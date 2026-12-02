@@ -13,17 +13,18 @@ Updated at the end of every session.
 | Glossary with hover definitions | First version: 249 terms (25 with hover off) |
 | Sample converted page | 5.06 Catch basin sumps and inserts (5.6) |
 | Demo calculator | WQv calculator |
-| Publishing (GitHub Pages) | Waiting: repository must be made public by the lead (see Open items) |
+| Publishing (GitHub Pages) | Live at https://iowastormwater.github.io/iowa-stormwater-manual/ (repository public; Pages source = GitHub Actions) |
 | Phase 1 (foundations) onward | Not started |
 
 ## Open items and questions for the lead
 
-- [ ] Make the repository public, then turn on GitHub Pages (step-by-step instructions given in chat 2026-12-02).
+- [x] Make the repository public and turn on GitHub Pages (done 2026-12-02).
 - [ ] Committee reaction to the prototype structure and the sample page.
 - [ ] Committee decisions on each contradiction (see the contradictions register on the site).
 - [ ] SF 455 / 2024 legislation content (no section of the manual names it).
 - [ ] Ask DNR for source files (InDesign, original figures and photos).
 - [ ] Decide whether new section numbers (e.g. 9.3) are too easily confused with old ones (e.g. 9.03).
+- [ ] **Credits calculator (later work item, lead 2026-12-02):** develop the site credit / BMP comparison calculator for the web edition, building on the lead's TR-55 BMP Comparison Calculator. Incorporate water quality, as a reviewer requested (details to get from the lead: pollutant loads such as TSS, TP and TN? removal credits? WQv compliance?).
 - [ ] Reconcile the lead's BMP Comparison Calculator assumptions with the manual (tree credit 10/20 cf vs 7.04's ~4-24 cf; CN point reductions vs poor/fair/good tables).
 
 ## Update priorities (from the lead, 2026-12-02)

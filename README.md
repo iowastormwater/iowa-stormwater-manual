@@ -6,7 +6,7 @@ hover glossary and built-in calculators.
 
 **Status:** prototype for committee review. Not an official Iowa DNR publication.
 
-- Site: https://iowastormwater.github.io/iowa-stormwater-manual/ (once publishing is turned on)
+- Site: https://iowastormwater.github.io/iowa-stormwater-manual/
 - Project status and history: [PROJECT_LOG.md](PROJECT_LOG.md)
 - How the repository is organized and how to work on it: [CLAUDE.md](CLAUDE.md), [data/README.md](data/README.md)
 

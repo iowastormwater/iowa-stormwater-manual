@@ -31,6 +31,7 @@ STATUS_INFO = {
 }
 WEB_INFO = {
     "outline": "Web page is an outline only. Read the original PDF for the full text.",
+    "imported": "The original text is pulled in, unedited, below the outline. It has not been converted or checked yet.",
     "converted": "Converted for the web; awaiting committee review.",
     "reviewed": "Converted and approved.",
 }

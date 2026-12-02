@@ -18,6 +18,7 @@ content** is, and how far the **web conversion** has gone.
 | Label | Meaning |
 | --- | --- |
 | Outline | The page shows its planned structure and links to the original PDF. |
+| Imported | The original text is pulled in, unedited, below the outline, so reviewers can see where it lands. Not yet converted or checked. |
 | Converted | The content has been converted for the web and is awaiting committee review. |
 | Reviewed | Converted and approved. |
 

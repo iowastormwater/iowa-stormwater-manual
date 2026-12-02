@@ -164,11 +164,10 @@
   group: Pretreatment
   value: 0.003
   units: cfs/ft
-  status: conflict
-  conflict: C-084
+  status: adopted
   applies_to: ['5.3', '11.4']
   source: 5.03 (2024)
-  notes: Placeholder from the newest current section; see C-084. Misprinted 0.0003 and 0.03 in places; table gives 0.0032.
+  notes: Value as stated in the current chapter. see C-084. Misprinted 0.0003 and 0.03 in places; table gives 0.0032. (C-084 lists the misprints or spreadsheet bugs to fix.)
 
 - id: buffer_2yr_cfs_per_ft
   name: Largest 2-year peak per foot of lawn buffer around ponds and wetlands

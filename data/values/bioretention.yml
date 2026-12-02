@@ -204,11 +204,10 @@
   group: Bioretention
   value: 5
   units: fps
-  status: conflict
-  conflict: C-020
+  status: adopted
   applies_to: ['8.3', '6.3', '9.7']
   source: 9.12 (2019); 7.07 (2016)
-  notes: Placeholder from the newest current section; see C-020. 7.06 uses 3 fps.
+  notes: 'Adopted from 9.12 (2019): 5 fps at the 10-year storm, 10 fps at the 100-year storm; older chapters said 3 fps (7.06) or 5 fps (7.07) (see C-020, resolved by rule).'
 
 - id: bioswale_velocity_full_credit_fps
   name: Bioswale WQv velocity for full credit

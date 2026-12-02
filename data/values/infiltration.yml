@@ -4,44 +4,40 @@
   group: Infiltration
   value: 2
   units: ft
-  status: conflict
-  conflict: C-001
+  status: adopted
   applies_to: ['7.2', '7.3', '7.4', '7.5', '8.3', '8.4', '9.6']
   source: '7.04 (2024); 9.13 (2024); 8 (2019); 7.02 (2025); 7.01, 7.05, 7.08 (2009: 4 ft)'
-  notes: Placeholder from the newest current section; see C-001. 2 ft is in every current section; 4 ft is in the 2009 infiltration sections.
+  notes: Adopted from 7.04 (2024), 8 (2019) and 9.13 (2024); older chapters 7.01, 7.05 and 7.08 said 4 ft (see C-001, resolved by rule).
 
 - id: setback_private_well_ft
   name: Setback from a private water supply well
   group: Infiltration
   value: 100
   units: ft
-  status: conflict
-  conflict: C-002
+  status: adopted
   applies_to: ['7.2', 3.6.4, '7.5', '9.3', '9.5']
   source: 8 (2019); 9.08 (2021); 9.09 (2019)
-  notes: Placeholder from the newest current section; see C-002. 7.02 says 250 ft; 7.06 and 7.07 say 50 ft.
+  notes: Adopted from 8 (2019), 9.08 (2021) and 9.09 (2019); older chapters said 50 ft (7.06, 7.07) or 250 ft (7.02) (see C-002, resolved by rule). Check against current Iowa well-siting rules.
 
 - id: setback_public_well_ft
   name: Setback from a public (municipal) water supply well
   group: Infiltration
   value: 1000
   units: ft
-  status: conflict
-  conflict: C-002
+  status: adopted
   applies_to: ['7.2', 3.6.4, '7.5']
   source: 8 (2019); 7.02 (2025); 7.05 (2009)
-  notes: Placeholder from the newest current section; see C-002. 7.06 and 7.07 say 100 ft.
+  notes: Adopted from 8 (2019); older chapters 7.06 and 7.07 said 100 ft (see C-002, resolved by rule).
 
 - id: setback_well_hotspot_ft
   name: Setback from wells where the watershed contains hotspots
   group: Infiltration
   value: 250
   units: ft
-  status: conflict
-  conflict: C-002
+  status: adopted
   applies_to: ['9.5', 3.6.4]
   source: 9.08 (2021)
-  notes: Placeholder from the newest current section; see C-002.
+  notes: Adopted from 9.08 (2021) for watersheds with hotspots; older chapter 7.02 applied 250 ft to all private wells (see C-002, resolved by rule).
 
 - id: setback_foundation_ft
   name: Setback from building foundations for infiltrating practices
@@ -146,57 +142,52 @@
 - id: infil_design_rate_loam_in_hr
   name: Design infiltration rate for an unmeasured loam soil
   group: Infiltration
-  value: null
+  value: 0.3
   units: in/hr
-  status: conflict
-  conflict: C-003
+  status: adopted
   applies_to: ['7.2', '7.3', '7.4']
-  source: 7.01, 7.08 (0.52); 7.02 (0.24)
-  notes: 'No defensible placeholder: the two tables differ by about 2 times. See C-003.'
+  source: 8 Table C8-S1-2 (2019)
+  notes: Adopted from 8 Table C8-S1-2 (2019; loam and silt loam, HSG B); older chapters said 0.52 (7.01, 7.08) or 0.24 (7.02) (see C-003, resolved by rule).
 
 - id: infil_design_rate_hsg_b_in_hr
   name: Design infiltration rate for HSG B soils (permeable pavement table)
   group: Infiltration
   value: 0.45
   units: in/hr
-  status: conflict
-  conflict: C-003
+  status: adopted
   applies_to: ['7.2', '7.5']
   source: 8 Table C8-S1-2 (2019)
-  notes: Placeholder from the newest current section; see C-003.
+  notes: 'Adopted from 8 Table C8-S1-2 (2019): HSG B is 0.45 in/hr for silty sands and 0.3 in/hr for loam and silt loam. Older chapters used Rawls texture tables (see C-003, resolved by rule).'
 
 - id: infil_safety_factor
   name: Divisor applied to measured infiltration rates
   group: Infiltration
   value: 2
   units: ''
-  status: conflict
-  conflict: C-004
+  status: adopted
   applies_to: ['7.2', '7.3', '7.4', '7.5']
   source: 8 (2019)
-  notes: Placeholder from the newest current section; see C-004. 7.01 multiplies by 0.5 (same as dividing by 2); 7.02 divides by 2.5-8.5; the 7.05 and 7.08 examples use none.
+  notes: Adopted from 8 (2019); older chapters multiplied by 0.5 (7.01), divided by 2.5-8.5 (7.02) or used no factor (7.05, 7.08) (see C-004, resolved by rule).
 
 - id: infil_cf_ratio_1
   name: Correction factor for a design-rate ratio of 1 (uniform soil)
   group: Infiltration
   value: 2.5
   units: ''
-  status: conflict
-  conflict: C-004
+  status: proposed
   applies_to: ['7.2']
   source: 7.02 Table C5-S8-3 (2025)
-  notes: Legacy; range 2.5-8.5 by layer ratio. See C-004.
+  notes: 'Superseded: from older chapter 7.02 Table C5-S8-3. The current rule divides measured rates by 2 (8, 2019; see C-004, resolved by rule). Kept for reference only; do not use unless the committee brings back layer-based factors.'
 
 - id: infil_cf_ratio_over_16
   name: Correction factor for a design-rate ratio over 16
   group: Infiltration
   value: 8.5
   units: ''
-  status: conflict
-  conflict: C-004
+  status: proposed
   applies_to: ['7.2']
   source: 7.02 Table C5-S8-3 (2025)
-  notes: See C-004.
+  notes: 'Superseded: from older chapter 7.02 Table C5-S8-3. The current rule divides measured rates by 2 (8, 2019; see C-004, resolved by rule). Kept for reference only; do not use unless the committee brings back layer-based factors.'
 
 - id: infil_drawdown_max_hr
   name: Maximum drawdown time for infiltration practices

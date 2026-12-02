@@ -357,11 +357,10 @@
   group: Detention
   value: 12
   units: ft
-  status: conflict
-  conflict: C-082
+  status: adopted
   applies_to: ['9.4']
   source: 9.11 (2019)
-  notes: Placeholder from the newest current section; see C-082. Workbook 7413 checks 10 ft.
+  notes: Value as stated in the current chapter. see C-082. Workbook 7413 checks 10 ft. (C-082 lists the misprints or spreadsheet bugs to fix.)
 
 - id: pond_deep_area_min_pct
   name: Share of wet pond area deeper than 8 ft (10 ft in the northern two tiers of counties)
@@ -377,11 +376,10 @@
   group: Detention
   value: 15
   units: '%'
-  status: conflict
-  conflict: C-082
+  status: adopted
   applies_to: ['9.4']
   source: 9.11 (2019)
-  notes: Placeholder from the newest current section; see C-082. Workbook 7413 CL_2 tests 25%.
+  notes: Value as stated in the current chapter. see C-082. Workbook 7413 CL_2 tests 25%. (C-082 lists the misprints or spreadsheet bugs to fix.)
 
 - id: pond_slope_near_pool_h
   name: Slope within 20 ft of the pond edge, horizontal per 1 vertical

@@ -9,7 +9,7 @@ Updated at the end of every session.
 | --- | --- |
 | Organization recommendations | Done (Claude Doc, 2026-12-02); lead's first comments received |
 | Site skeleton (all pages, status labels, links to PDFs) | Done (prototype) |
-| Design values register and contradictions register | First version: 232 design values (adopted/proposed/conflict), 120 contradictions, none decided yet |
+| Design values register and contradictions register | First version: 232 design values; 120 contradictions: 29 resolved by the lead's rule (newer chapters govern), 23 errors to fix during conversion, 68 need a committee decision |
 | Glossary with hover definitions | First version: 249 terms (25 with hover off) |
 | Sample converted page | 5.06 Catch basin sumps and inserts (5.6) |
 | Demo calculator | WQv calculator |

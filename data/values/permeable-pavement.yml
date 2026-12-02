@@ -4,11 +4,10 @@
   group: Permeable pavement
   value: 2
   units: ft
-  status: conflict
-  conflict: C-001
+  status: adopted
   applies_to: ['7.5']
   source: 8 (2019)
-  notes: Placeholder from the newest current section; see C-001.
+  notes: Adopted from 8 (2019), matching 7.04 and 9.13 (2024); older chapters said 4 ft (see C-001, resolved by rule).
 
 - id: pp_setback_foundation_ft
   name: Setback from building foundations
@@ -26,33 +25,30 @@
   group: Permeable pavement
   value: 100
   units: ft
-  status: conflict
-  conflict: C-002
+  status: adopted
   applies_to: ['7.5']
   source: 8 (2019)
-  notes: Placeholder from the newest current section; see C-002.
+  notes: Adopted from 8 (2019); older chapters said 50 ft (7.06, 7.07) or 250 ft (7.02) (see C-002, resolved by rule).
 
 - id: pp_setback_public_well_ft
   name: Setback from public water supply wells or upgradient hotspots
   group: Permeable pavement
   value: 1000
   units: ft
-  status: conflict
-  conflict: C-002
+  status: adopted
   applies_to: ['7.5']
   source: 8 (2019)
-  notes: Placeholder from the newest current section; see C-002.
+  notes: Adopted from 8 (2019); older chapters 7.06 and 7.07 said 100 ft (see C-002, resolved by rule).
 
 - id: pp_measured_rate_divisor
   name: Divisor applied to measured subgrade infiltration rates
   group: Permeable pavement
   value: 2
   units: ''
-  status: conflict
-  conflict: C-004
+  status: adopted
   applies_to: ['7.5']
   source: 8 (2019)
-  notes: Placeholder from the newest current section; see C-004.
+  notes: Adopted from 8 (2019); older chapters multiplied by 0.5 (7.01), divided by 2.5-8.5 (7.02) or used no factor (7.05, 7.08) (see C-004, resolved by rule).
 
 - id: pp_storage_porosity
   name: Porosity of No. 2 and No. 57 storage (bedding not counted)

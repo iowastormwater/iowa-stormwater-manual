@@ -51,8 +51,11 @@ The review found **{{ counts().conflicts }} contradictions and errors**.
   disagrees with a newer, committee-updated chapter, the newer chapter governs. The groundwater
   separation above is now {{ v('gw_separation_ft') }} everywhere. Errors that exist only in the older
   chapters will go away as those chapters are rewritten.
+- **{{ counts().fixes }} are errors in the newer material** (calculation mistakes, broken references,
+  spreadsheet bugs). They don't need a decision; they will be corrected as each page is converted.
 - **{{ counts().unresolved }} still need a decision.** These are places where two newer chapters
-  disagree with each other, or where a chapter disagrees with the design spreadsheets and templates.
+  disagree with each other, where a chapter disagrees with the design spreadsheets and templates, or
+  where only the older chapters cover a topic.
   Until each one is decided, the number shown is a placeholder, **highlighted in orange** wherever it
   appears. Hover over it to see the other values in use, or click it to see where each one comes from.
 

@@ -123,11 +123,10 @@
   group: Credits
   value: 1.3
   units: g/cm3
-  status: conflict
-  conflict: C-096
+  status: proposed
   applies_to: ['3.3', '12.4']
   source: 7.03 (2016); Specifications (2023)
-  notes: Printed as "80 lb/ft"; see C-096.
+  notes: From 7.03 (2016) and the Specifications (2023); 7.03 prints the units as "80 lb/ft" (see C-096, superseded by rule). Confirm when the soil health page is written.
 
 - id: sqr_penetrometer_max_psi
   name: Highest rod penetrometer reading to 8 in depth
@@ -213,22 +212,20 @@
   group: Credits
   value: 0.4
   units: in
-  status: conflict
-  conflict: C-097
+  status: adopted
   applies_to: ['4.5', '8.4']
   source: 7.04 appendix A (2024)
-  notes: Defined in feet but tabulated in inches; see C-097.
+  notes: Value as stated in the current chapter. Defined in feet but tabulated in inches; see C-097. (C-097 lists the misprints or spreadsheet bugs to fix.)
 
 - id: tree_ic_deciduous_in
   name: Canopy interception depth credited per deciduous tree
   group: Credits
   value: 0.14
   units: in
-  status: conflict
-  conflict: C-097
+  status: adopted
   applies_to: ['4.5', '8.4']
   source: 7.04 appendix A (2024)
-  notes: See C-097.
+  notes: Value as stated in the current chapter. See C-097. (C-097 lists the misprints or spreadsheet bugs to fix.)
 
 - id: tree_canopy_small_sf
   name: Canopy area credited for a small tree (medium 490, medium-large 600, large 710)

@@ -119,11 +119,10 @@
   group: Unified Sizing Criteria
   value: 2, 5 and 10
   units: yr
-  status: conflict
-  conflict: C-007
+  status: adopted
   applies_to: ['4.3', '9.1']
   source: '3.01 (2019); 1.04 #5 (2024)'
-  notes: Placeholder from the newest current section; see C-007. Legacy pages use the 5-year or 25-year storm.
+  notes: 'Adopted from 3.01 (2019) and 1.04 #5 (2024); older chapters used the 5-year or 25-year storm (see C-007, resolved by rule).'
 
 - id: qf_storms_yr
   name: Extreme flood protection (Qf) storms
@@ -225,11 +224,10 @@
   group: Curve numbers
   value: 1000
   units: ''
-  status: conflict
-  conflict: C-071
+  status: adopted
   applies_to: ['4.8']
   source: 2.06 Eq C3-S7-9; 2.07 Eq C3-S8-4
-  notes: Correct value. 2.05 Eq C3-S5-4 misprints it as 100; see C-071.
+  notes: Standard NRCS equation S = 1000/CN - 10, as printed in 2.06 and 2.07; the misprint of 100 in old 2.05 is superseded (see C-071, resolved by rule).
 
 - id: peak_rate_factor
   name: NRCS unit hydrograph peak rate factor for Iowa
@@ -357,33 +355,30 @@
   group: Design rainfall
   value: 2.67
   units: in
-  status: conflict
-  conflict: C-045
+  status: adopted
   applies_to: ['4.2']
   source: 2.02 Table C3-S2-3; 1.04 example (2024); 3.01 off-site example
-  notes: Placeholder from the newest current section; see C-045. Bulletin 71 value 2.38 in and 2.91 in still used in 2.07, 3.02 and 7.06.
+  notes: Adopted (NOAA Atlas 14) as used in 1.04 (2024) and the 3.01 off-site example; older chapters used Bulletin 71 values 2.38 in and 2.91 in (2.07, 3.02, 7.06) (see C-045, resolved by rule).
 
 - id: rainfall_24hr_2yr_central_in
   name: 24-hour rainfall, 2-year, central Iowa (Section 5), NOAA Atlas 14
   group: Design rainfall
   value: 3.08
   units: in
-  status: conflict
-  conflict: C-045
+  status: adopted
   applies_to: ['4.2']
   source: 2.02 Table C3-S2-3; 3.01 off-site example
-  notes: Placeholder from the newest current section; see C-045. Bulletin 71 value 2.91 in still used in 3.02 and 7.06.
+  notes: Adopted (NOAA Atlas 14) as used in the 3.01 off-site example (2019); older chapters used Bulletin 71 value 2.91 in (3.02, 7.06) (see C-045, resolved by rule).
 
 - id: rainfall_24hr_10yr_central_in
   name: 24-hour rainfall, 10-year, central Iowa (Section 5), NOAA Atlas 14
   group: Design rainfall
   value: 4.46
   units: in
-  status: conflict
-  conflict: C-045
+  status: adopted
   applies_to: ['4.2']
   source: 2.02 Table C3-S2-3; 5.05 example (2024)
-  notes: Placeholder from the newest current section; see C-045. Bulletin 71 value 4.27 in used in 2.07 and 7.06.
+  notes: Adopted (NOAA Atlas 14) as used in the 5.05 example (2024); older chapters used Bulletin 71 value 4.27 in (2.07, 7.06) (see C-045, resolved by rule).
 
 - id: rainfall_24hr_100yr_central_in
   name: 24-hour rainfall, 100-year, central Iowa (Section 5), NOAA Atlas 14

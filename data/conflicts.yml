@@ -17,7 +17,8 @@
   - value: 2 ft
     where: 7.02 p. 2 exclusion (2025); 7.06 p. 7 (2020); 7.07 p. 7 (2016); 7.04 p. 10 (2024); 8 p. 3 (2019); 9.13 p. 6 (2024); 10.01 p. 9 (2009)
   recommendation: Adopt one separation for all infiltration and filtration practices on the shared site evaluation page (7.2) and link to it from every practice. If a deeper separation is wanted for large infiltration basins, state it as an explicit exception.
-  decision: null
+  decision: 'Resolved by rule (lead, 2026-12-02): newer committee-updated chapters govern. Adopted: 2 ft (7.04, 2024; 8, 2019; 9.13, 2024).'
+  resolved_by: rule
 
 - id: C-002
   topic: Setback from private and public water supply wells
@@ -37,7 +38,8 @@
   - value: 250 ft from wells if the watershed has hotspots
     where: 9.08 p. 11
   recommendation: Adopt one setback table for wells (private and public) in the groundwater protection page and check it against current Iowa well-siting rules. Remove the numbers from the practice pages and link to the table.
-  decision: null
+  decision: 'Resolved by rule (lead, 2026-12-02): newer committee-updated chapters govern. Adopted: Private well 100 ft and public well 1,000 ft (8, 2019; 9.08, 2021; 9.09, 2019); 250 ft from wells where the watershed has hotspots (9.08, 2021).'
+  resolved_by: rule
 
 - id: C-003
   topic: Design infiltration rate for unmeasured soils (by texture or HSG)
@@ -50,10 +52,11 @@
     where: 7.01 p. 6-7 (2009); 7.08 p. 10 (2009)
   - value: 'Rawls lowest values: loam 0.24, sandy loam 0.5 in/hr'
     where: 7.02 Table C5-S8-2 p. 5 (2025)
-  - value: 'By HSG (Minnesota manual): A 1.63/0.8, B 0.45, C 0.3/0.2, D 0.06 in/hr'
+  - value: 'By HSG and texture (Minnesota manual): A 1.63/0.8, B 0.45/0.3, C 0.2, D 0.06 in/hr'
     where: 8 Table C8-S1-2 p. 17 (2019)
   recommendation: Adopt one design-rate table for the whole manual (7.2) and use it in every example. The two texture tables differ by about 2 times, so a loam passes the minimum rate under one and fails under the other.
-  decision: null
+  decision: 'Resolved by rule (lead, 2026-12-02): newer committee-updated chapters govern. Adopted: Table C8-S1-2 rates by HSG and texture: A 1.63 (gravels) and 0.8 (sand, loamy sand, sandy loam); B 0.45 (silty sands) and 0.3 (loam, silt loam); C 0.2; D 0.06 in/hr (8, 2019; checked on the rendered page).'
+  resolved_by: rule
 
 - id: C-004
   topic: Safety factor applied to measured infiltration rates
@@ -71,7 +74,8 @@
   - value: No factor applied in worked examples (0.8 and 0.96 in/hr used directly)
     where: 7.05 p. 17; 7.08 p. 14 (2009)
   recommendation: Adopt one safety-factor policy in 7.2 and apply it in every infiltration example and calculator.
-  decision: null
+  decision: 'Resolved by rule (lead, 2026-12-02): newer committee-updated chapters govern. Adopted: Divide measured infiltration rates by 2 (8, 2019).'
+  resolved_by: rule
 
 - id: C-005
   topic: Pretreatment volume required ahead of infiltration, bioretention and basin practices
@@ -88,7 +92,7 @@
     where: 5.04 p. 9 (2024); 9.08 p. 13 (2021); 9.09 p. 8 (2019); 9.13 p. 6 (2024); bioretention and detention checklists
   - value: 5% of WQv (2.5% for micro-forebays)
     where: 7.04 p. 9-17 (2024)
-  recommendation: Put one pretreatment sizing table in 5.1 (by downstream practice type) and remove the older 25%/50% rule from the infiltration pages unless the committee keeps it for high-rate soils.
+  recommendation: Put one pretreatment sizing table in 5.1 (by downstream practice type) and remove the older 25%/50% rule from the infiltration pages unless the committee keeps it for high-rate soils. Under the lead's rule (2026-12-02) the old 25%/50% rule (7.01, 7.05, 7.08) and 0.1 in per impervious acre (7.06, 7.07) drop out; the choice is between 10% (5.04, 9.08, 9.09, 9.13) and 5% (7.04).
   decision: null
 
 - id: C-006
@@ -122,7 +126,8 @@
   - value: 2- and 10-year predevelopment peaks; "usually the Q5"
     where: C3-S10 p. 6, 13 (old routing section)
   recommendation: Use the 3.01 definition everywhere and rewrite the legacy pages (2.01, 2.07, 9.07, old Ch 4, sand filters, old routing) to link to it.
-  decision: null
+  decision: 'Resolved by rule (lead, 2026-12-02): newer committee-updated chapters govern. Adopted: 2-, 5- and 10-year storms, each held to the same-event natural rate (3.01, 2019; 1.04 #5, 2024).'
+  resolved_by: rule
 
 - id: C-008
   topic: 'Recharge (runoff reduction) volume Rev: definition and target depth'
@@ -139,7 +144,7 @@
     where: 2.07 p. 11; 7.08 example; superseded old 1.04 in 7380 p. 39 (2009)
   - value: Rev not required at all
     where: Engineering Technical Documents (Green/Yellow/Red levels)
-  recommendation: Keep the 3.01 equation as the manual default, say in 1.04 that 1 inch is the default and 0.5 inch a local option, and remove the HSG-based method from 2.07 and 7.08.
+  recommendation: Keep the 3.01 equation as the manual default, say in 1.04 that 1 inch is the default and 0.5 inch a local option, and remove the HSG-based method from 2.07 and 7.08. Under the lead's rule (2026-12-02) the HSG-based Rev method (2.07, 7.08, old 1.04) drops out; still open between 3.01, the 1.04 local option and the Engineering Technical Documents.
   decision: null
 
 - id: C-009
@@ -171,7 +176,7 @@
     where: 2.04 p. 2; superseded old 1.04 in 7380 p. 44
   - value: Modified Rational not to be used for any detention design
     where: 3.01 p. 13 (2019)
-  recommendation: Adopt one limit (20 ac matches the newer documents) and state plainly that neither method is used for storage design.
+  recommendation: 'Adopt one limit (20 ac matches the newer documents) and state plainly that neither method is used for storage design. Under the lead''s rule (2026-12-02) 3.01 governs: Modified Rational is not used for detention design (2.01''s routing allowance drops out). The Rational area limit is still open because no current section states one.'
   decision: null
 
 - id: C-011
@@ -234,7 +239,7 @@
     where: 7.08 p. 6, 10 (2009)
   - value: 24-48 hr, 48 hr, 48-72 hr and 72 hr in different parts
     where: 8 p. 16, 25, 30, 32 (2019)
-  recommendation: Adopt one maximum drawdown time (and one minimum, if any) for all infiltration practices and use it in 7.2 and the calculators.
+  recommendation: Adopt one maximum drawdown time (and one minimum, if any) for all infiltration practices and use it in 7.2 and the calculators. Under the lead's rule (2026-12-02) the 2009 values (7.01, 7.05, 7.08) drop out; Chapter 8 itself still gives several drawdown times.
   decision: null
 
 - id: C-015
@@ -254,7 +259,7 @@
     where: 7.04 examples (2024)
   - value: '0.35'
     where: 8 Step 5 (2019); 9.13 (2024); bioretention checklists
-  recommendation: Adopt one design porosity per aggregate gradation in the shared aggregates table (11.8).
+  recommendation: Adopt one design porosity per aggregate gradation in the shared aggregates table (11.8). Under the lead's rule (2026-12-02) 0.40 (7.01) and 0.32-0.35 (7.05) drop out; still open because one 7.04 example uses 0.30.
   decision: null
 
 - id: C-016
@@ -289,7 +294,7 @@
     where: 7.04 p. 10 (2024)
   - value: Property line 10 ft vs 5 ft
     where: 7.05 p. 4; 9.09 p. 6 (10 ft); 7.06 p. 8; 7.07 p. 9 (5 ft)
-  recommendation: Adopt one setback table by practice type (surface vs lined vs infiltrating) on the site evaluation page.
+  recommendation: Adopt one setback table by practice type (surface vs lined vs infiltrating) on the site evaluation page. Under the lead's rule (2026-12-02) the 7.01, 7.05, 7.06 and 7.07 values drop out (including the 5 ft property line); still open between 25 ft (9.08, 9.09) and 10 ft (8; 7.04 liner).
   decision: null
 
 - id: C-018
@@ -307,7 +312,7 @@
     where: 7.07 (2016) (unverified)
   - value: Bioretention 75-90% sand; dry swale 60-80% sand plus compost
     where: Specifications p. 7, 23 (2023)
-  recommendation: Publish one media page (11.8) with named mixes and depths, and have 7.04, 7.06, 7.07 and the specifications point to it.
+  recommendation: Publish one media page (11.8) with named mixes and depths, and have 7.04, 7.06, 7.07 and the specifications point to it. Under the lead's rule (2026-12-02) the 7.06 and 7.07 mixes drop out; still open between 7.04 and the Specifications.
   decision: null
 
 - id: C-019
@@ -327,7 +332,7 @@
     where: 8 p. 24-29 (2019)
   - value: 4 in pipe unless otherwise specified; 6 in collectors and 4 in laterals for pavements
     where: Specifications p. 6 (2023)
-  recommendation: Adopt one minimum diameter (and a larger one where camera inspection is required) on the underdrain page.
+  recommendation: Adopt one minimum diameter (and a larger one where camera inspection is required) on the underdrain page. Under the lead's rule (2026-12-02) 8 in (7.06) and 6 in (7.07) drop out; still open between 4 in (7.04) and 6 in (8).
   decision: null
 
 - id: C-020
@@ -345,7 +350,8 @@
   - value: Under 10 ft/s called non-erosive for pretreatment exit
     where: 7.08 p. 5 (2009)
   recommendation: Adopt one entrance velocity limit for vegetated practices and drop the 10 ft/s "non-erosive" statement.
-  decision: null
+  decision: 'Resolved by rule (lead, 2026-12-02): newer committee-updated chapters govern. Adopted: 5 fps at the 10-year storm and 10 fps at the 100-year storm (9.12, 2019).'
+  resolved_by: rule
 
 - id: C-021
   topic: Pretreatment volume for small practices (planters, tree trenches, small bioretention)
@@ -424,7 +430,7 @@
     where: 7.07 (2016)
   - value: WQv 9 in recommended; CPv 18/24 in; 10-yr 24/30 in; 100-yr 48/60 in (recommended/allowable)
     where: 9.12 Table 9.12-3.1 p. 7 (2019)
-  recommendation: Keep the 9.12 table as the single ponding standard, delete the 2.07 statement, and adopt one surface drain time.
+  recommendation: Keep the 9.12 table as the single ponding standard, delete the 2.07 statement, and adopt one surface drain time. Under the lead's rule (2026-12-02) the 2.07, 7.06 and 7.07 values drop out; ponding is between 7.04 and 9.12, and no current section gives a surface drain time.
   decision: null
 
 - id: C-026
@@ -444,7 +450,7 @@
     where: 9.09 example (2019)
   - value: Under 10 ft/s called non-erosive
     where: 7.08 p. 5 (2009)
-  recommendation: Give separate, clearly labeled limits for vegetated spillways, armored outlets and pipe outfalls on the outfalls page (11.10).
+  recommendation: Give separate, clearly labeled limits for vegetated spillways, armored outlets and pipe outfalls on the outfalls page (11.10). Under the lead's rule (2026-12-02) the 7.08 statement drops out.
   decision: null
 
 - id: C-027
@@ -503,7 +509,7 @@
     where: 11 p. 9 (2024 draft)
   - value: Compost used by default in SQR Methods 5-8 (1 in compost replaces 3 in topsoil)
     where: 7.03 (2016); Specifications SQR section (2023)
-  recommendation: Add a native-planting variant to the SQR methods (compost-free or weed-free certified compost) and state it in both places.
+  recommendation: Add a native-planting variant to the SQR methods (compost-free or weed-free certified compost) and state it in both places. Under the lead's rule (2026-12-02) 7.03 drops out; still open between Chapter 11 and the Specifications.
   decision: null
 
 - id: C-031
@@ -672,7 +678,7 @@
     where: 7.04 p. 72-73 (2024)
   - value: Iowa native species only; invasive species avoided
     where: 11 (2024 draft)
-  recommendation: Remove non-native and invasive species from legacy tables and fix the 7.04 tree list.
+  recommendation: Remove non-native and invasive species from legacy tables and fix the 7.04 tree list. Under the lead's rule (2026-12-02) the 7.08 and C15-S2 plant lists drop out in favor of Chapter 11; the 7.04 tree list error is still open.
   decision: null
 
 - id: C-042
@@ -701,7 +707,7 @@
     where: Specifications SQR section (2023)
   - value: Screwdriver compaction test
     where: 11 (2024 draft)
-  recommendation: Adopt one verification procedure in the soil health page and the specification.
+  recommendation: Adopt one verification procedure in the soil health page and the specification. Under the lead's rule (2026-12-02) 7.03 drops out; still open between Chapter 11 and the Specifications.
   decision: null
 
 - id: C-044
@@ -715,7 +721,8 @@
   - value: Storage under pavement is standard practice
     where: 7.04 (2024); 8 (2019); 9.13 (2024)
   recommendation: Remove the 7.05 prohibition or limit it to trenches without pretreatment.
-  decision: null
+  decision: 'Resolved by rule (lead, 2026-12-02): newer committee-updated chapters govern. Adopted: Storage and infiltration under paved surfaces are allowed (7.04, 2024; 8, 2019; 9.13, 2024).'
+  resolved_by: rule
 
 - id: C-045
   topic: 'Design rainfall source: Bulletin 71 and TP-40 values still used beside NOAA Atlas 14'
@@ -733,7 +740,8 @@
   - value: 2.91 in used for both the 1-yr and 2-yr storm
     where: 7.06 example p. 26 (2020)
   recommendation: Store design rainfall once in a data file read by every page and calculator, and replace all Bulletin 71 values with Atlas 14 values (and later Atlas 15).
-  decision: null
+  decision: 'Resolved by rule (lead, 2026-12-02): newer committee-updated chapters govern. Adopted: NOAA Atlas 14 depths (1.04 example, 2024; 3.01 off-site example, 2019; 5.05 example, 2024); Bulletin 71 and TP-40 values drop out.'
+  resolved_by: rule
 
 - id: C-046
   topic: Errors in the regional rainfall depth table
@@ -748,7 +756,8 @@
   - value: Note says intensities beyond 6 hr come from Table C3-S2-2 (should be C3-S2-3)
     where: '2.02'
   recommendation: Correct the table against NOAA Atlas 14 before it is loaded into the rainfall data file.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-047
   topic: Unlabeled rainfall depths in the 3.01 examples
@@ -780,7 +789,7 @@
     where: 9.12 p. 10 (2019)
   - value: '"Events less than two inches (the Water Quality event)"'
     where: Engineering Technical Documents
-  recommendation: Use one sentence, with its source, in the glossary and on the water quality volume page.
+  recommendation: Use one sentence, with its source, in the glossary and on the water quality volume page. Under the lead's rule (2026-12-02) the 2.02 wording drops out; the current sections still word it differently.
   decision: null
 
 - id: C-049
@@ -797,7 +806,7 @@
     where: 3.01 (2019)
   - value: Ames 1960-2006 frequency used for the harvesting credit (69.67%)
     where: 6.03 p. 47 (2025)
-  recommendation: Correct the period of record and commission a multi-station analysis with current data; keep 1.25 in until it is done.
+  recommendation: Correct the period of record and commission a multi-station analysis with current data; keep 1.25 in until it is done. Under the lead's rule (2026-12-02) the 2.02 and 3.02 periods of record drop out; 6.03 uses Ames 1960-2006.
   decision: null
 
 - id: C-050
@@ -811,7 +820,8 @@
   - value: Atlas 14 is the manual rainfall source
     where: '2.02'
   recommendation: Tell users to enter Atlas 14 depths (and the matching distribution) in any modeling software.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-051
   topic: Mean storm depth (P6) used for capture-volume methods
@@ -883,7 +893,8 @@
   - value: Current criteria
     where: 1.04 (2024); 1.05 (2020); 3.01 (2019)
   recommendation: Archive the old Sections 4 and 5 as historical and post a 1.01-1.03-only file so the superseded criteria are not read as current.
-  decision: null
+  decision: 'Resolved by rule (lead, 2026-12-02): newer committee-updated chapters govern. Adopted: the current criteria in 1.04 (2024), 1.05 (2020) and 3.01 (2019); old Chapter 1 Sections 4-5 are historical only.'
+  resolved_by: rule
 
 - id: C-056
   topic: Design rules that exist only in the IDALS spreadsheets
@@ -918,7 +929,7 @@
     where: Old Ch 4 (2009)
   - value: Manufactured devices must be certified for 80% TSS to count as a WQ practice
     where: 5.05 (2024)
-  recommendation: Confirm whether any permit requires 80% TSS post-construction and reword 1.04; state that the manual credits volume (WQv), with certified devices as the exception.
+  recommendation: Confirm whether any permit requires 80% TSS post-construction and reword 1.04; state that the manual credits volume (WQv), with certified devices as the exception. Under the lead's rule (2026-12-02) the old Chapter 4 statement drops out.
   decision: null
 
 - id: C-058
@@ -932,7 +943,7 @@
     where: 1.04 p. 2 (2024)
   - value: Ordinance guidance written before the law (local options, fee-in-lieu, waivers)
     where: 3.01-7 (2019); 9.07 options (2009 text); Engineering Technical Documents
-  recommendation: Have the committee name the statute and its effect once on the legal status page, then review 3.01-7, 9.07 and the technical documents template against it.
+  recommendation: Have the committee name the statute and its effect once on the legal status page, then review 3.01-7, 9.07 and the technical documents template against it. Under the lead's rule (2026-12-02) the 9.07 options drop out.
   decision: null
 
 - id: C-059
@@ -1015,7 +1026,7 @@
     where: Engineering Technical Documents
   - value: Compaction handled only qualitatively
     where: '2.05'
-  recommendation: State the SQR curve-number rule on the credits page (4.5) and use it in every example and calculator.
+  recommendation: State the SQR curve-number rule on the credits page (4.5) and use it in every example and calculator. Under the lead's rule (2026-12-02) the 7.03 and 2.05 statements drop out; no current section states the rule (only the 3.01 example assumes it).
   decision: null
 
 - id: C-064
@@ -1029,7 +1040,8 @@
   - value: Credit is volume-based; certified manufactured devices may meet 80%
     where: 5.01-5.06 (2024)
   recommendation: Retire the old removal tables or show current BMP Database ranges as information only.
-  decision: null
+  decision: 'Resolved by rule (lead, 2026-12-02): newer committee-updated chapters govern. Adopted: volume-based crediting (5.01-5.06, 2024), with certified manufactured devices as the 80% TSS exception (5.05, 2024); old Chapter 4 removal tables are retired.'
+  resolved_by: rule
 
 - id: C-065
   topic: Rainwater harvesting WQv and Rev credit method
@@ -1072,7 +1084,7 @@
     where: 9.08 (2021)
   - value: 567 IAC 71.3 and Tech Bulletin 16 quoted from the DNR web
     where: 9.04 p. 25 (2021)
-  recommendation: Link to the current DNR dam safety rule from one page (11.9) instead of quoting thresholds.
+  recommendation: Link to the current DNR dam safety rule from one page (11.9) instead of quoting thresholds. Under the lead's rule (2026-12-02) the old 1.04 threshold drops out.
   decision: null
 
 - id: C-068
@@ -1087,7 +1099,7 @@
     where: 1.05 p. 8 (2020)
   - value: Waiver, fee-in-lieu or easements when downstream peaks increase
     where: 9.07 (2009 text)
-  recommendation: Write one waiver rule on the downstream assessment page (4.12).
+  recommendation: Write one waiver rule on the downstream assessment page (4.12). Under the lead's rule (2026-12-02) the 9.07 text drops out; still open between 1.04 and 1.05.
   decision: null
 
 - id: C-069
@@ -1127,7 +1139,8 @@
   - value: S = 1000/CN - 10 (correct)
     where: 2.06 Eq C3-S7-9; 2.07 Eq C3-S8-4
   recommendation: Correct the equation before it is used in any page or calculator.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-072
   topic: Rational method example uses old rainfall depths and has other errors
@@ -1142,7 +1155,8 @@
   - value: '"Error! Reference source not found." six times'
     where: 2.04 p. 4, 7
   recommendation: Rework the example with Atlas 14 intensities from the rainfall data file.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-073
   topic: Sand filter design example errors
@@ -1157,7 +1171,8 @@
   - value: hs computed with 40 sq ft instead of about 402-416 sq ft; df = 2 ft used for a 1.5 ft design
     where: 10.02 example
   recommendation: Issue an errata or remove the example until the sand filter pages are rewritten.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-074
   topic: Equation errors in the old channel and storage routing section
@@ -1170,7 +1185,8 @@
   - value: Garbled Muskingum coefficients; storage-indication equation sign error; frustum formula; "10.2" for 1.02; empty design example
     where: C3-S10 (old routing section)
   recommendation: Do not port the old equations; write a corrected storage-routing appendix for 11.5 and a channel-routing page for 11.6.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-075
   topic: Hydrodynamic separator bypass example sends more flow than the unit is rated for
@@ -1183,7 +1199,8 @@
   - value: Orifice gives 3.7 cfs, printed 3.8; heading says cubic feet but equation gives acre-feet
     where: 5.05 (2024)
   recommendation: Resize the diversion so the design flow stays at or below the rated flow, and fix the units.
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-076
   topic: Internal inconsistencies in 3.01 tables and examples
@@ -1198,7 +1215,8 @@
   - value: Table 3.01-2.5 (Qf) titled "Overbank Flood Protection Criteria Summary"
     where: 3.01 (2019)
   recommendation: Correct the tables when 3.01 is converted to web pages.
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-077
   topic: Equation errors in small storm hydrology
@@ -1211,7 +1229,8 @@
   - value: Bracket and exponent wrong in the adjusted CN equation; Table C3-S6-3 "0.7, 0.7, 2.0"
     where: 3.02 (2023)
   recommendation: Correct the equations; consider dropping the capture-volume method.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-078
   topic: Equation and text errors in runoff hydrographs
@@ -1224,7 +1243,8 @@
   - value: Missing "+" in Eq C3-S7-8; "=" for "+" in the lagged hydrograph; wrong column header and table numbers
     where: '2.06'
   recommendation: Fix or retire the hand methods when 2.06 is condensed.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-079
   topic: Copy and arithmetic errors in the dry and wet detention examples
@@ -1239,7 +1259,8 @@
   - value: 100-yr high water 105.79, 105.71 and 105.35 in different places; forebay "drains to the pilot channel"
     where: 9.11 p. 33 (2019)
   recommendation: Correct the examples (or replace them with one shared example and a calculator).
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-080
   topic: Two different answers for the same 80-acre example site
@@ -1252,7 +1273,8 @@
   - value: 1-yr developed volume 291,890 cf
     where: 9.02 Table 9.02-4.3 p. 10 (2019)
   recommendation: Use one set of example results across the detention pages.
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-081
   topic: Bugs in the permeable pavement design workbooks
@@ -1268,7 +1290,8 @@
   - value: Target subdrain rate uses WQv instead of the design volume when an override is entered
     where: Workbook 8945 Step 7
   recommendation: Fix the workbooks or replace them with the web calculator.
-  decision: null
+  decision: "Fix when the web calculator replaces this spreadsheet (2026-12-02). No committee decision needed."
+  resolved_by: fix
 
 - id: C-082
   topic: Bugs in the detention design review workbooks
@@ -1284,7 +1307,8 @@
   - value: Dry detention workbook uses wet pond labels and leaves example data in the template
     where: Workbook 7407
   recommendation: Fix the checks and labels, or replace the workbooks with the web checker.
-  decision: null
+  decision: "Fix when the web calculator replaces this spreadsheet (2026-12-02). No committee decision needed."
+  resolved_by: fix
 
 - id: C-083
   topic: Grass swale example inconsistencies
@@ -1299,7 +1323,8 @@
   - value: Watershed labeled 100% impervious in the figure vs 80% in the text
     where: 5.02 (2024)
   recommendation: Correct the example and finish the 10-year check.
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-084
   topic: Filter strip numeric errors
@@ -1314,7 +1339,8 @@
   - value: Underdrain coverage within two feet in Example 4A vs the 1 ft rule
     where: 5.03 p. 19 (2024)
   recommendation: Correct the numbers in the text and appendix.
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-085
   topic: Infiltration trench equation and example errors
@@ -1327,7 +1353,8 @@
   - value: '"I = 2.2/4 = 57.5%"; CPv volume given as 17,646 / 17,756 / 17,656 cf; orifice equation substituted wrongly'
     where: 7.05 example p. 17-20 (2009)
   recommendation: Rewrite the sizing equations and example when 7.05 is converted.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-086
   topic: Infiltration basin example errors
@@ -1340,7 +1367,8 @@
   - value: Basin depth 1 ft max (description) vs under 3 ft vs 24 in in the example
     where: 7.08 (2009)
   recommendation: Rework the example with the adopted design rate and safety factor.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-087
   topic: Errors in infiltration screening tables
@@ -1355,7 +1383,8 @@
   - value: Silt loam in HSG B (text) vs C (table)
     where: 7.01 (2009)
   recommendation: Rebuild the tables when 7.01 and 7.02 are merged.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-088
   topic: Green roof sizing logic and curve number errors
@@ -1368,7 +1397,8 @@
   - value: 50-yr CN 91 for 2.0 in storage, between 80 and 82 (likely 81)
     where: 6.02 Table C17-S1-7 (2015)
   recommendation: Correct both before the green roof page is converted.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-089
   topic: Errors in the stormwater management plan template examples
@@ -1383,7 +1413,8 @@
   - value: '"Appendix G Wetland Information (need to discuss)"'
     where: SWMP template p. 1 (2020)
   recommendation: Fix the template, then generate it from the same source as the web form.
-  decision: null
+  decision: "Fix when the web calculator replaces this spreadsheet (2026-12-02). No committee decision needed."
+  resolved_by: fix
 
 - id: C-090
   topic: Errors in the Engineering Technical Documents template
@@ -1397,7 +1428,8 @@
   - value: Red level written as "2- to 100-year" and "5-year to 100-year"
     where: Engineering Technical Documents
   recommendation: Correct the template when its defaults are moved into the manual.
-  decision: null
+  decision: "Fix when the web calculator replaces this spreadsheet (2026-12-02). No committee decision needed."
+  resolved_by: fix
 
 - id: C-091
   topic: Downstream assessment example stops before the 10% point
@@ -1410,7 +1442,8 @@
   - value: Example stops at the 80-ac junction, before the 100-ac 10% point
     where: 9.07 design example
   recommendation: Correct the example when 9.07 is rewritten and keep the 10% rule only there.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-092
   topic: Errors in the bioretention design review workbooks
@@ -1424,7 +1457,8 @@
   - value: Text copied from the permeable paver checklist; IWS uses a typed release rate; date field changes on every open
     where: Workbooks 7384, 7382
   recommendation: Fix before reissue or replace with the web calculator.
-  decision: null
+  decision: "Fix when the web calculator replaces this spreadsheet (2026-12-02). No committee decision needed."
+  resolved_by: fix
 
 - id: C-093
   topic: LID hydrology example arithmetic
@@ -1435,7 +1469,8 @@
   - value: '"Site BMP area = 1.1 acres" (should be 0.51 ac); "(0.30)(17in)" for 0.17; "(0,70)" and "1,22"'
     where: 2.07 examples
   recommendation: Correct or retire the examples with the PGC chart method.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-094
   topic: Time of concentration equation symbols and references
@@ -1446,7 +1481,8 @@
   - value: Sheet-flow equation shows "Ps" but defines P2; wrong equation and table numbers for n and CN
     where: '2.03'
   recommendation: Fix when equations are re-typeset for the web.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-095
   topic: Rainwater harvesting labels and arithmetic
@@ -1459,7 +1495,8 @@
   - value: Turf Kc 0.9 in the example vs 0.7 in Table 6.03-2-2
     where: 6.03 (2025)
   recommendation: Correct labels and arithmetic; explain the Kc choice.
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-096
   topic: Unit errors in soil quality restoration
@@ -1473,7 +1510,8 @@
   - value: '"2 gm/cm3 (120 lb/ft3)" (2.0 g/cm3 is about 125 lb/ft3 and too dense for subsoil)'
     where: 7.03 p. 13 (2016)
   recommendation: Correct the units and the assumed density.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-097
   topic: Tree credit units and example inconsistencies
@@ -1487,7 +1525,8 @@
   - value: Layer factor 1.318 in one layer and 1.484 in another; aggregate porosity 0.30 vs 0.35
     where: 7.04 Example 3 (2024)
   recommendation: Correct the units and examples; move the tree credit to the credits page.
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-098
   topic: Permeable pavement example arithmetic
@@ -1498,7 +1537,8 @@
   - value: CPv runoff 1.45 in then 1.44 in; adjusted CN 95 vs different values in workbook Table A
     where: 8 example (2019)
   recommendation: Use one adjusted-CN method in the chapter and workbooks.
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-099
   topic: Bioretention example and fact sheet errors
@@ -1511,7 +1551,8 @@
   - value: Fact sheet checks phosphorus removal but Table C5-S4-1 gives TP 5%
     where: 7.06 (2020)
   recommendation: Correct when 7.06 is converted.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-100
   topic: Sediment forebay example and wording errors
@@ -1524,7 +1565,8 @@
   - value: Option E spillway crest "between 0 and 6 inches below the permanent pool"; visible "New Example:" label
     where: 5.04 p. 16, 26 (2024)
   recommendation: Correct the example and reword Option E.
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-101
   topic: Symbols for overbank and extreme flood criteria
@@ -1571,7 +1613,7 @@
     where: 1.04 (2024); Engineering Technical Documents
   - value: '"Stormwater Management Report"'
     where: 3.01 p. 3 (2019)
-  recommendation: Use SWMP for the stormwater plan and spell out "soil management plan".
+  recommendation: Use SWMP for the stormwater plan and spell out "soil management plan". Under the lead's rule (2026-12-02) the old 1.02 use of SMP drops out.
   decision: null
 
 - id: C-104
@@ -1603,7 +1645,7 @@
     where: 1.04, 3.01 vs 2.01, 7.01, 7.05
   - value: '"STORMWATER" (covers) vs "STORM WATER" (running headers)'
     where: Most new-format files
-  recommendation: Use the glossary spelling everywhere.
+  recommendation: Use the glossary spelling everywhere. Under the lead's rule (2026-12-02) use CPv (1.04, 3.01), not Cpv (old 2.01, 7.01, 7.05); the sizing-criteria name is still open.
   decision: null
 
 - id: C-106
@@ -1690,7 +1732,8 @@
   - value: '#2 runoff reduction, #3 pollutants, #4 channel, #5 overbank, #6 extreme, #7 downstream analysis'
     where: 1.04 (2024)
   recommendation: Link by name and stable page address instead of guideline numbers.
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-112
   topic: Old chapter-section numbers used inside new-format sections
@@ -1707,7 +1750,8 @@
   - value: '"Equation 7.02-8-1", "Table 7.08-2"'
     where: 7.04 (2024)
   recommendation: Use the old-to-new number lookup to replace every old reference with a link to the new page.
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-113
   topic: References to routing documentation subsections that do not match
@@ -1723,7 +1767,8 @@
   - value: '"Sections 9.03-4 and 9.04" (9.03-4 does not exist)'
     where: 9.03 (2019)
   recommendation: Point all of these to the documentation list on 11.5 (or the submittal checklist).
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-114
   topic: Wrong section numbers for related practices
@@ -1740,8 +1785,9 @@
     where: 11 p. 22 (2024 draft)
   - value: Final site evaluation in "Chapter 5, section 7" (now 7.02)
     where: 7.01 (2009)
-  recommendation: Replace with links generated from pages.yml.
-  decision: null
+  recommendation: Replace with links generated from pages.yml. Under the lead's rule (2026-12-02) the 7.01 reference drops out.
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-115
   topic: Broken references and wrong running headers in the old hydrology chapter
@@ -1756,7 +1802,8 @@
   - value: Table and equation references to the wrong item
     where: 2.03; 2.05; 2.06
   recommendation: Rebuild references as links during conversion.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-116
   topic: Checklists referenced but not attached, or missing from lists
@@ -1772,7 +1819,8 @@
   - value: Bioretention checklists omitted from the list of tools
     where: About the manual (2022)
   recommendation: Link each practice to its checklist on 12.3.
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-117
   topic: Specifications keyed to old chapter numbers and missing from the section mapping
@@ -1784,7 +1832,8 @@
   - value: Headings cite Ch 5 S2/S4/S5, Ch 9 S3, Ch 10 S2-S4
     where: Specifications (2023)
   recommendation: Renumber the specification sections to the new outline and link both ways.
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-118
   topic: Dry and wet (enhanced) swales have no current design section
@@ -1799,8 +1848,9 @@
     where: Old Ch 4 (2009)
   - value: Dry swale specification and details exist
     where: Specifications (2023)
-  recommendation: Decide whether dry swales belong in bioswales (6.3) and map the old section there.
-  decision: null
+  recommendation: Decide whether dry swales belong in bioswales (6.3) and map the old section there. Under the lead's rule (2026-12-02) the old Chapter 4 listing drops out.
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 
 - id: C-119
   topic: Reference list stubs, duplicates and superseded sources
@@ -1811,7 +1861,8 @@
   - value: About 36 author-year stubs; one entry reads "Title of Publication"; six duplicate entries; newest entry 2005
     where: 13 References (2009)
   recommendation: Build one bibliography file with status (current or superseded) and generate page reference lists from it.
-  decision: null
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
 
 - id: C-120
   topic: Table numbering leftovers in the stormwater management plan section and template
@@ -1824,5 +1875,6 @@
   - value: Template tables numbered 1-18 vs 1.05-3.1 to 3.19
     where: SWMP template (2020)
   recommendation: Generate table numbers from one source for the web form and the template.
-  decision: null
+  decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
+  resolved_by: fix
 

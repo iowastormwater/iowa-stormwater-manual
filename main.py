@@ -240,14 +240,16 @@ def define_env(env):
     def conflicts_table():
         order = ["criteria", "rainfall data", "policy", "calculation error", "terminology", "cross-reference", "other"]
         open_ = [c for c in conflicts if not c.get("decision")]
-        done = [c for c in conflicts if c.get("decision")]
-        out = ["| Category | Open | Resolved | Total |", "| --- | --- | --- | --- |"]
+        fixes = [c for c in conflicts if c.get("decision") and c.get("resolved_by") == "fix"]
+        done = [c for c in conflicts if c.get("decision") and c.get("resolved_by") != "fix"]
+        out = ["| Category | Decision needed | Fix during conversion | Resolved | Total |", "| --- | --- | --- | --- | --- |"]
         cats = sorted({c.get("category", "other") for c in conflicts}, key=lambda k: order.index(k) if k in order else 99)
         for k in cats:
             o = sum(1 for c in open_ if c.get("category", "other") == k)
+            f_ = sum(1 for c in fixes if c.get("category", "other") == k)
             d = sum(1 for c in done if c.get("category", "other") == k)
-            out.append(f"| {k.capitalize()} | {o} | {d} | {o + d} |")
-        out.append(f"| **Total** | **{len(open_)}** | **{len(done)}** | **{len(conflicts)}** |\n")
+            out.append(f"| {k.capitalize()} | {o} | {f_} | {d} | {o + f_ + d} |")
+        out.append(f"| **Total** | **{len(open_)}** | **{len(fixes)}** | **{len(done)}** | **{len(conflicts)}** |\n")
 
         def entry(c):
             r = [f'### {c["id"]}: {c["topic"]} {{ #{c["id"].lower()} }}\n']
@@ -271,14 +273,23 @@ def define_env(env):
             return r
 
         out.append("## Open: decisions needed\n")
-        out.append("These are disagreements between current (committee-updated) chapters, or between a "
-                   "chapter and the design spreadsheets or templates. Each needs a committee decision.\n")
+        out.append("These are disagreements between current (committee-updated) chapters, between a chapter "
+                   "and the design spreadsheets or templates, or on topics only the older chapters cover (so "
+                   "there is no newer chapter to default to). Each needs a committee decision.\n")
         for k in cats:
             items = [c for c in open_ if c.get("category", "other") == k]
             if items:
                 out.append(f'<h3 class="cat-heading">{k.capitalize()} ({len(items)})</h3>\n')
                 for c in items:
                     out.extend(entry(c))
+        out.append("## Fix during conversion\n")
+        out.append("Calculation errors, broken cross-references and spreadsheet bugs in the newer material. "
+                   "They need correcting, not a decision: each will be fixed when its page is converted (and "
+                   "shown in a Correction box), or when a web calculator replaces the spreadsheet.\n")
+        out.append('??? note "Show items to fix"\n')
+        for c in fixes:
+            out.extend("    " + line if line else "" for line in "\n".join(entry(c)).split("\n"))
+        out.append("")
         out.append("## Resolved\n")
         out.append("Resolved by the project lead's rule (2026-12-02): where an older (2009-era) chapter "
                    "disagrees with a newer committee-updated chapter, the newer chapter governs. Errors that "
@@ -361,7 +372,8 @@ def define_env(env):
         return {"values": len(values), "conflicts": len(conflicts), "glossary": len(glossary),
                 "pages": len(pages),
                 "unresolved": sum(1 for c in conflicts if not c.get("decision")),
-                "resolved": sum(1 for c in conflicts if c.get("decision"))}
+                "resolved": sum(1 for c in conflicts if c.get("decision") and c.get("resolved_by") != "fix"),
+                "fixes": sum(1 for c in conflicts if c.get("resolved_by") == "fix")}
 
 
 def on_pre_page_macros(env):

@@ -1,0 +1,127 @@
+/* ISWMM web edition: Iowa DNR colors taken from the 2024 manual covers. */
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;700&display=swap");
+
+:root {
+  --iswmm-blue: #2a3e92;      /* DNR deep blue (cover band) */
+  --iswmm-cyan: #00adef;      /* accent line */
+  --iswmm-pale: #d8f1f9;      /* light blue band / NOTE column */
+  --iswmm-teal: #1b6f7a;      /* logo teal */
+  --md-primary-fg-color: var(--iswmm-blue);
+  --md-primary-fg-color--light: #4a5cab;
+  --md-primary-fg-color--dark: #1d2c6b;
+  --md-accent-fg-color: var(--iswmm-cyan);
+  --md-typeset-a-color: #2a54b8;
+}
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #1d2c6b;
+  --md-typeset-a-color: #7fcff5;
+  --iswmm-pale: #1d2b45;
+}
+
+/* Condensed, all-caps headings like the print manual */
+.md-typeset h1, .md-typeset h2, .md-header__title, .md-tabs__link {
+  font-family: "Roboto Condensed", Roboto, sans-serif;
+}
+.md-typeset h1 {
+  color: var(--iswmm-blue);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  border-left: 4px solid var(--iswmm-cyan);
+  padding-left: 0.5em;
+}
+[data-md-color-scheme="slate"] .md-typeset h1 { color: #c9d4ff; }
+.md-typeset h2 {
+  color: var(--iswmm-blue);
+  font-weight: 600;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--iswmm-pale);
+  padding-bottom: 0.15em;
+}
+[data-md-color-scheme="slate"] .md-typeset h2 { color: #c9d4ff; }
+.md-header { border-bottom: 3px solid var(--iswmm-cyan); }
+.md-tabs { background-color: var(--iswmm-blue); }
+
+/* Status banner (top of every page) */
+.iswmm-status {
+  border-left: 6px solid #888;
+  background: #f4f4f4;
+  padding: 0.6em 0.9em;
+  margin: 0 0 1.2em 0;
+  font-size: 0.72rem;
+  border-radius: 2px;
+}
+.iswmm-status p { margin: 0.3em 0; }
+.iswmm-status__label {
+  font-family: "Roboto Condensed", sans-serif;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  padding: 0.1em 0.5em; border-radius: 2px; color: #fff; background: #666;
+}
+.iswmm-status__num { font-weight: 600; margin-left: 0.5em; opacity: 0.8; }
+.iswmm-status--current { border-color: #2e7d32; background: #edf7ee; }
+.iswmm-status--current .iswmm-status__label { background: #2e7d32; }
+.iswmm-status--partly-updated { border-color: #9e7c00; background: #fff8e1; }
+.iswmm-status--partly-updated .iswmm-status__label { background: #9e7c00; }
+.iswmm-status--legacy { border-color: #c75000; background: #fff1e6; }
+.iswmm-status--legacy .iswmm-status__label { background: #c75000; }
+.iswmm-status--draft { border-color: var(--iswmm-cyan); background: var(--iswmm-pale); }
+.iswmm-status--draft .iswmm-status__label { background: #007bb0; }
+.iswmm-status--planned { border-color: #777; background: #f2f2f2; }
+.iswmm-status--planned .iswmm-status__label { background: #666; }
+[data-md-color-scheme="slate"] .iswmm-status { background: #23263a; }
+
+/* Badges in tables */
+.dv-badge { font-size: 0.85em; padding: 0.05em 0.45em; border-radius: 2px; color: #fff; background: #666; white-space: nowrap; }
+.dv-badge--adopted, .dv-badge--current { background: #2e7d32; }
+.dv-badge--proposed, .dv-badge--draft { background: #007bb0; }
+.dv-badge--conflict, .dv-badge--legacy { background: #c75000; }
+.dv-badge--partly-updated { background: #9e7c00; }
+.dv-badge--planned { background: #666; }
+
+/* Design values pulled from the register */
+.md-typeset a.dv {
+  text-decoration: none;
+  border-bottom: 1px dotted currentColor;
+  color: inherit;
+  font-weight: 600;
+}
+.md-typeset a.dv-conflict { background: #fff1e6; color: #8a3a00; border-bottom: 2px solid #c75000; padding: 0 0.15em; }
+.md-typeset a.dv-proposed { background: #e6f6fd; border-bottom: 2px solid #007bb0; padding: 0 0.15em; }
+[data-md-color-scheme="slate"] .md-typeset a.dv-conflict { background: #4a2a10; color: #ffc89a; }
+.dv-flag {
+  display: inline-block; width: 1.1em; height: 1.1em; line-height: 1.1em; text-align: center;
+  border-radius: 50%; background: #c75000; color: #fff; font-size: 0.7em; margin-left: 0.15em; vertical-align: 0.15em;
+}
+
+/* Design emphasis levels (Essential / Target / Ideal / Advisory / Caution) */
+.em {
+  font-family: "Roboto Condensed", sans-serif; font-size: 0.72em; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em; padding: 0.1em 0.45em; border-radius: 2px; color: #fff; white-space: nowrap; vertical-align: 0.1em;
+}
+.em-essential { background: var(--iswmm-blue); }
+.em-target { background: #00897b; }
+.em-ideal { background: #6a8f00; }
+.em-advisory { background: #6d6d6d; }
+.em-caution { background: #c62828; }
+
+/* NOTE column feel for admonitions */
+.md-typeset .admonition.note, .md-typeset details.note { border-color: var(--iswmm-cyan); }
+
+/* Home page */
+.iswmm-hero { background: var(--iswmm-blue); color: #fff; padding: 1.6em 1.4em 1.2em; margin: 0 0 1.5em; border-bottom: 1.2em solid var(--iswmm-pale); }
+.iswmm-hero h1 { color: #fff !important; border-left-color: var(--iswmm-cyan); margin: 0 0 0.4em; }
+.iswmm-hero p { margin: 0.3em 0; }
+.iswmm-hero a { color: #bfeaff; }
+.iswmm-logo { max-width: 340px; margin: 1em 0 0.5em; }
+.md-typeset .grid.cards > ul > li { border-top: 3px solid var(--iswmm-cyan); }
+
+/* Calculators */
+.calc { border: 1px solid var(--iswmm-pale); border-top: 4px solid var(--iswmm-blue); padding: 1em 1.2em; margin: 1em 0; border-radius: 2px; }
+.calc label { display: block; font-weight: 600; margin-top: 0.6em; }
+.calc input, .calc select { width: 100%; max-width: 18em; padding: 0.3em 0.4em; border: 1px solid #aab; border-radius: 2px; background: var(--md-default-bg-color); color: var(--md-typeset-color); }
+.calc .calc-out { margin-top: 1em; background: var(--iswmm-pale); padding: 0.8em 1em; border-radius: 2px; }
+.calc .calc-out strong { font-size: 1.15em; }
+.calc .calc-note { font-size: 0.8em; opacity: 0.85; }
+
+/* Winter markers woven into design text */
+.md-typeset .winter { color: #0b6fa4; }

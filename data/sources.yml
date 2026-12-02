@@ -1,0 +1,71 @@
+# Original ISWMM files posted by Iowa DNR (downloaded 2026-12-02).
+# Link pattern: https://www.iowadnr.gov/media/<id>/download?inline
+# format: new = committee-updated new format; old = 2009-era format; tool = spreadsheet/form/template
+"7379": {title: "About the manual", issued: "", format: new}
+"7380": {title: "Ch 1 Secs 1-5 (old format; covers 1.01-1.03 and superseded old 1.04-1.05)", issued: "2009-10-28", format: old}
+"7655": {title: "1.04 Stormwater Management Criteria", issued: "2024-09-24", format: new}
+"7366": {title: "1.05 Stormwater Management Plan", issued: "2020-06-24", format: new}
+"7418": {title: "Stormwater Management Plan Template (Word)", issued: "", format: tool}
+"7414": {title: "Engineering Technical Documents (Word)", issued: "", format: tool}
+"7415": {title: "Natural Resource Inventory Example Maps", issued: "", format: tool}
+"7417": {title: "Storm Sewer Design Tables (Excel)", issued: "", format: tool}
+"7381": {title: "2.01 Overview of Stormwater Hydrology (old Ch 3 Sec 1)", issued: "2009 text, 2023 reprint", format: old}
+"7385": {title: "2.02 Rainfall and Runoff Analysis (old Ch 3 Sec 2)", issued: "2009 text, 2023 reprint", format: old}
+"7386": {title: "2.03 Time of Concentration (old Ch 3 Sec 3)", issued: "2009 text, 2023 reprint", format: old}
+"7387": {title: "2.04 Rational Method (old Ch 3 Sec 4)", issued: "2009 text, 2023 reprint", format: old}
+"7388": {title: "2.05 NRCS TR-55 Methodology (old Ch 3 Sec 5)", issued: "2009 text, 2023 reprint", format: old}
+"7390": {title: "2.06 Runoff Hydrograph Determination (old Ch 3 Sec 7)", issued: "2009 text, 2023 reprint", format: old}
+"7391": {title: "2.07 LID Hydrology (old Ch 3 Sec 8)", issued: "2009 text, 2023 reprint", format: old}
+"7367": {title: "3.01 Unified Sizing Criteria", issued: "2019-12-31", format: new}
+"7389": {title: "3.02 Small Storm Hydrology (old Ch 3 Sec 6, partly updated)", issued: "2023-12", format: old}
+"7396": {title: "Ch 4 Secs 1-3: Intro to BMPs, Non-structural BMPs, Selecting Structural BMPs", issued: "2009-10-28", format: old}
+"7368": {title: "5.01 Pretreatment Practices", issued: "2024-06-10", format: new}
+"7656": {title: "5.02 Grass Swales", issued: "2024-10-16", format: new}
+"7657": {title: "5.03 Vegetative Filter Strip", issued: "2024-10-16", format: new}
+"7658": {title: "5.04 Sediment Forebay", issued: "2024-10-17", format: new}
+"7659": {title: "5.05 Hydrodynamic Devices", issued: "2024-09-24", format: new}
+"7660": {title: "5.06 Catch Basin Sumps and Inserts", issued: "2024-09-24", format: new}
+"7403": {title: "6.02 Green Roofs (old Ch 17)", issued: "2015-04-01", format: old}
+"9759": {title: "6.03 Rainwater Harvesting", issued: "2025-08-07", format: new}
+"7397": {title: "7.01 Infiltration BMPs (old Ch 5 Sec 1)", issued: "2009-10-28", format: old}
+"8643": {title: "7.02 Soils Testing Requirements for Infiltration Practices (old Ch 5 Sec 8)", issued: "revised 2025-07-17", format: old}
+"8642": {title: "7.03 Soil Quality Management and Restoration (old Ch 5 Sec 6)", issued: "2016-02-26", format: old}
+"7661": {title: "7.04 Tree Filter Systems (file titled Stormwater Planters and Tree Trenches)", issued: "2024-10-16", format: new}
+"8638": {title: "7.05 Infiltration Trenches (old Ch 5 Sec 2)", issued: "2009-10-28", format: old}
+"8640": {title: "7.06 Bioretention Systems (old Ch 5 Sec 4)", issued: "2020-06-12", format: old}
+"8641": {title: "7.07 Bioswales (old Ch 5 Sec 5)", issued: "2016-05-20", format: old}
+"8639": {title: "7.08 Infiltration Basins (old Ch 5 Sec 3)", issued: "2009-10-28", format: old}
+"7383": {title: "Bioretention design checklist: single cell (Excel, IDALS)", issued: "2023-01-12", format: tool}
+"7384": {title: "Bioretention design checklist: single cell with detention (Excel, IDALS)", issued: "2023-01-12", format: tool}
+"7382": {title: "Bioretention design checklist: multiple cells (Excel, IDALS)", issued: "2023-01-12", format: tool}
+"5596": {title: "Bioretention review checklist (fillable PDF)", issued: "2022-12-13", format: tool}
+"7399": {title: "8 Permeable Pavement Systems", issued: "2017-2019", format: new}
+"7409": {title: "Permeable pavement submittal list: paver simple (Excel)", issued: "", format: tool}
+"7410": {title: "Permeable pavement submittal list: paver single with detention (Excel)", issued: "", format: tool}
+"7408": {title: "Permeable pavement submittal list: paver multiple (Excel)", issued: "", format: tool}
+"8944": {title: "Permeable pavement design workbook: standalone system (Excel)", issued: "", format: tool}
+"8945": {title: "Permeable pavement design workbook: simple (Excel)", issued: "", format: tool}
+"8946": {title: "Permeable pavement design workbook: multiple paver areas (Excel)", issued: "", format: tool}
+"7369": {title: "9.01 Stormwater Detention BMPs", issued: "2019-12-31", format: new}
+"7370": {title: "9.02 Methods to Estimate Required Detention Storage", issued: "2019-12-31", format: new}
+"7371": {title: "9.03 Storage Routing for Final Detention Design", issued: "2019-12-31", format: new}
+"7392": {title: "Old Ch 3 Sec 10 Channel and Reservoir Routing", issued: "2009 text, 2023 reprint", format: old}
+"7372": {title: "9.04 Design and Modeling of Outlet Controls", issued: "2021-02-10", format: new}
+"7394": {title: "9.05 Water Balance Calculations (old Ch 3 Sec 13)", issued: "2009 text, 2023 reprint", format: old}
+"7395": {title: "9.07 Downstream Hydrologic Assessment (old Ch 3 Sec 14)", issued: "2009 text, 2023 reprint", format: old}
+"7373": {title: "9.08 Constructed Stormwater Wetlands", issued: "", format: new}
+"7374": {title: "9.09 Traditional Dry Detention", issued: "2019-12-31", format: new}
+"7375": {title: "9.10 Extended Dry Detention", issued: "2019-12-31", format: new}
+"7376": {title: "9.11 Wet Ponds", issued: "2019-12-31", format: new}
+"7377": {title: "9.12 Detention Retrofits", issued: "2019-12-31", format: new}
+"8932": {title: "9.13 Underground Detention", issued: "2024-09-24", format: new}
+"7378": {title: "9.14 Glossary", issued: "", format: new}
+"7412": {title: "Design review checklist: constructed wetlands (Excel, IDALS)", issued: "", format: tool}
+"7407": {title: "Design review checklist: dry/extended dry detention (Excel, IDALS)", issued: "", format: tool}
+"7413": {title: "Design review checklist: wet ponds (Excel, IDALS)", issued: "", format: tool}
+"7411": {title: "Supporting documentation checklist (Excel)", issued: "", format: tool}
+"7398": {title: "10.01-10.03 Sand Filters (old Ch 6)", issued: "2009-10-28", format: old}
+"4883": {title: "11 Native Landscaping (DRAFT 3)", issued: "2024-06-07", format: new}
+"7402": {title: "Old Ch 15 Secs 1-2 Channel Types and Structures; Open Channel Flow", issued: "2009-10-28", format: old}
+"7404": {title: "13 References (old Ch 18)", issued: "2009-10-28", format: old}
+"7416": {title: "ISWMM Design Standards Specifications", issued: "2023-01", format: tool}

@@ -1,0 +1,64 @@
+# Project log
+
+Running record of status, decisions and work sessions. Newest entries first in each section.
+Updated at the end of every session.
+
+## Status
+
+| Area | Status |
+| --- | --- |
+| Organization recommendations | Done (Claude Doc, 2026-12-02); lead's first comments received |
+| Site skeleton (all pages, status labels, links to PDFs) | Done (prototype) |
+| Design values register and contradictions register | First version (prototype) |
+| Glossary with hover definitions | First version (prototype) |
+| Sample converted page | 5.06 Catch basin sumps and inserts (5.6) |
+| Demo calculator | WQv calculator |
+| Publishing (GitHub Pages) | Waiting: repository must be made public by the lead (see Open items) |
+| Phase 1 (foundations) onward | Not started |
+
+## Open items and questions for the lead
+
+- [ ] Make the repository public, then turn on GitHub Pages (step-by-step instructions given in chat 2026-12-02).
+- [ ] Committee reaction to the prototype structure and the sample page.
+- [ ] Committee decisions on each contradiction (see the contradictions register on the site).
+- [ ] SF 455 / 2024 legislation content (no section of the manual names it).
+- [ ] Ask DNR for source files (InDesign, original figures and photos).
+- [ ] Decide whether new section numbers (e.g. 9.3) are too easily confused with old ones (e.g. 9.03).
+- [ ] Reconcile the lead's BMP Comparison Calculator assumptions with the manual (tree credit 10/20 cf vs 7.04's ~4-24 cf; CN point reductions vs poor/fair/good tables).
+
+## Update priorities (from the lead, 2026-12-02)
+
+Winter management with cost/benefit calculator; 12 Regenerative Conveyance (step pools); 7.02 Soils
+testing for infiltration; 7.08 Infiltration basins; 7.05 Infiltration trenches; 7.06 Bioretention
+into the new version; 9.07 Downstream hydrologic assessment; bioswale design spreadsheet tool; 3.01
+Unified Sizing Criteria (SF 455 implications, off-site flow, more examples); 2.05 NRCS TR-55; 3.02
+Small storm hydrology. Not exhaustive.
+
+## Phased plan
+
+0. Skeleton (done as prototype). 1. Foundations: shared pages, foundation calculators, committee
+settles contradictions. 2. Convert the 23 current sections. 3. Lead's priority items. 4. Remaining
+legacy and new pages.
+
+## Decisions
+
+| Date | Decision | By |
+| --- | --- | --- |
+| 2026-12-02 | Site may be public; content is not sensitive | Lead |
+| 2026-12-02 | Use DNR branding from the 2024 chapters | Lead |
+| 2026-12-02 | Start with a clickable prototype to react to | Lead |
+| 2026-12-02 | Winter/low-salt design woven into each practice's design principles, not a separate section | Lead |
+| 2026-12-02 | Single-source design values with a contradictions list | Lead |
+| 2026-12-02 | Platform: MkDocs Material on GitHub Pages, repository iowastormwater/iowa-stormwater-manual | Claude (proposed), lead agreed to GitHub |
+
+## Session notes
+
+### 2026-12-02
+
+- Set up GitHub account (iowastormwater) and connected it to Claude.
+- Downloaded all 68 files from the DNR ISWMM page; reviewed every file (notes in `reference/review-notes/`).
+- Studied the Minnesota Stormwater Manual (notes in `reference/minnesota-model-notes.md`; its practice pages were blocked by bot protection).
+- Wrote the organization and content recommendations (Claude Doc).
+- Lead's feedback: weave winter into design principles; build a single-source system for values that conflict; list all contradictions; public is fine; use DNR branding; build a prototype.
+- Built the prototype site: proposed structure (90 pages), status banners, design values and contradictions registers, glossary, sample page 5.6, WQv demo calculator, publishing workflow.
+- Note: Material for MkDocs reaches end of life May 2027; its maintained successor is Zensical (reads mkdocs.yml). Plan a migration in 2027.

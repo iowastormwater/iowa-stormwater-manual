@@ -1,0 +1,209 @@
+site_name: Iowa Stormwater Management Manual
+site_description: >-
+  Working web edition of the Iowa Stormwater Management Manual (ISWMM).
+  A draft for committee review; not yet an official Iowa DNR publication.
+site_url: https://iowastormwater.github.io/iowa-stormwater-manual/
+repo_url: https://github.com/iowastormwater/iowa-stormwater-manual
+repo_name: iowa-stormwater-manual
+edit_uri: edit/main/docs/
+copyright: >-
+  Content adapted from the Iowa Stormwater Management Manual, Iowa Department of Natural Resources.
+  Working draft for review.
+
+theme:
+  name: material
+  custom_dir: overrides
+  logo: assets/images/iswmm-mark.svg
+  favicon: assets/images/iswmm-mark.svg
+  font:
+    text: Roboto
+    code: Roboto Mono
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - search.suggest
+    - search.highlight
+    - search.share
+    - toc.follow
+    - content.action.edit
+    - content.tooltips
+    - content.tabs.link
+  icon:
+    edit: material/pencil-outline
+
+extra_css:
+  - assets/stylesheets/iswmm.css
+extra_javascript:
+  - assets/javascripts/mathjax-config.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+  - assets/javascripts/calculators.js
+
+plugins:
+  - search
+  - macros:
+      module_name: main
+      include_dir: includes
+      on_error_fail: true
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.snippets:
+      base_path: [includes]
+      auto_append:
+        - glossary-abbreviations.md
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra:
+  pdf_base: https://www.iowadnr.gov/media/
+  generator: false
+
+not_in_nav: |
+  /tools/_template.md
+
+nav:
+  - Home: index.md
+  - About:
+      - about/index.md
+      - Legal status: about/legal-status.md
+      - Design emphasis levels: about/emphasis-levels.md
+      - Page status labels: about/page-status.md
+      - What's new: about/whats-new.md
+  - Stormwater in Iowa:
+      - stormwater-in-iowa/index.md
+      - Regulations and permits: stormwater-in-iowa/regulations.md
+      - For local jurisdictions: stormwater-in-iowa/jurisdictions.md
+  - Planning & Site Design:
+      - planning/index.md
+      - Better site design and natural areas: planning/better-site-design.md
+      - Soil health and soil quality restoration: planning/soil-health.md
+      - Native landscaping and vegetation: planning/vegetation.md
+      - Choosing practices: planning/choosing-practices.md
+      - Design principles in every practice:
+          - planning/principles/index.md
+          - Winter operations and low-salt design: planning/principles/winter.md
+          - Maintenance and ownership: planning/principles/maintenance.md
+          - Construction and protection: planning/principles/construction.md
+          - Groundwater protection: planning/principles/groundwater.md
+          - Larger storms and changing rainfall: planning/principles/larger-storms.md
+          - Safety and access: planning/principles/safety.md
+          - Cost and life-cycle: planning/principles/cost.md
+  - Hydrology & Criteria:
+      - hydrology/index.md
+      - Iowa design rainfall: hydrology/rainfall.md
+      - Unified Sizing Criteria: hydrology/unified-sizing-criteria.md
+      - Water quality volume and small storms: hydrology/water-quality-volume.md
+      - Credits for site design: hydrology/credits.md
+      - Methods:
+          - Time of concentration: hydrology/time-of-concentration.md
+          - Rational method: hydrology/rational-method.md
+          - Curve number and TR-55: hydrology/curve-number-tr55.md
+          - Runoff hydrographs: hydrology/hydrographs.md
+          - Low impact development hydrology: hydrology/lid-hydrology.md
+      - Off-site flow: hydrology/offsite-flow.md
+      - Downstream hydrologic assessment: hydrology/downstream-assessment.md
+      - Modeling software: hydrology/modeling-software.md
+  - Practices:
+      - practices/index.md
+      - Pretreatment:
+          - pretreatment/index.md
+          - Grass swales: pretreatment/grass-swales.md
+          - Vegetative filter strips: pretreatment/filter-strips.md
+          - Sediment forebays: pretreatment/forebays.md
+          - Hydrodynamic separators: pretreatment/hydrodynamic-separators.md
+          - Catch basin sumps and inserts: pretreatment/catch-basin-sumps.md
+      - Conveyance:
+          - conveyance/index.md
+          - Regenerative conveyance (step pools): conveyance/regenerative-conveyance.md
+          - Bioswales: conveyance/bioswales.md
+          - Open channels: conveyance/open-channels.md
+      - Infiltration:
+          - infiltration/index.md
+          - Site evaluation and soil testing: infiltration/site-evaluation.md
+          - Infiltration trenches: infiltration/trenches.md
+          - Infiltration basins: infiltration/basins.md
+          - Permeable pavement: infiltration/permeable-pavement.md
+      - Biofiltration & Filtration:
+          - filtration/index.md
+          - Rain gardens: filtration/rain-gardens.md
+          - Bioretention: filtration/bioretention.md
+          - Stormwater planters and tree trenches: filtration/planters-tree-trenches.md
+          - Sand and media filters: filtration/sand-filters.md
+          - Proprietary filters: filtration/proprietary-filters.md
+      - Storage & Detention:
+          - detention/index.md
+          - Estimating detention storage: detention/storage-estimating.md
+          - Dry and extended dry detention: detention/dry-detention.md
+          - Wet ponds: detention/wet-ponds.md
+          - Constructed stormwater wetlands: detention/wetlands.md
+          - Underground detention: detention/underground.md
+          - Detention retrofits and hybrids: detention/retrofits.md
+      - Capture & Reuse:
+          - reuse/index.md
+          - Green roofs: reuse/green-roofs.md
+          - Rainwater harvesting: reuse/rainwater-harvesting.md
+      - Shared Design Components:
+          - components/index.md
+          - Hydraulics basics: components/hydraulics.md
+          - Outlet structures: components/outlets.md
+          - Flow splitters and diversions: components/flow-splitters.md
+          - Storage routing: components/storage-routing.md
+          - Channel routing: components/channel-routing.md
+          - Water balance: components/water-balance.md
+          - Underdrains, aggregates and media: components/underdrains-media.md
+          - Embankments, spillways and dam safety: components/embankments.md
+          - Outfalls and energy dissipation: components/outfalls.md
+  - Plans & Review:
+      - plans/index.md
+      - Stormwater management plan: plans/stormwater-management-plan.md
+      - Design review checklists: plans/checklists.md
+      - Specifications and details: plans/specifications.md
+  - Tools:
+      - tools/index.md
+      - WQv calculator (demo): tools/wqv-calculator.md
+  - Reference:
+      - reference/index.md
+      - Design values register: reference/design-values.md
+      - Contradictions register: reference/contradictions.md
+      - Glossary: reference/glossary.md
+      - References: reference/references.md
+      - Old-to-new section numbers: reference/section-numbers.md
+      - Original PDFs: reference/original-pdfs.md
+      - Project status dashboard: reference/status-dashboard.md

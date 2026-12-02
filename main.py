@@ -1,0 +1,358 @@
+"""
+Macros for the ISWMM web manual (mkdocs-macros-plugin).
+
+Single sources of truth (edit these, never the copies on pages):
+  data/pages.yml        page number, status, former numbers, source PDFs
+  data/sources.yml      original DNR files
+  data/values/*.yml     design values (every number a criterion depends on)
+  data/conflicts.yml    contradictions between original chapters
+  data/glossary.yml     glossary terms (also drive hover definitions)
+
+Use on a page:
+  {{ v('gw_separation_ft') }}        -> "4 ft", linked to the register, flagged if unresolved
+  {{ v('wq_rainfall_in', 'value') }} -> "1.25" (number only)
+"""
+import glob
+import html
+import json
+import os
+
+import yaml
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+PDF_URL = "https://www.iowadnr.gov/media/{id}/download?inline"
+
+STATUS_INFO = {
+    "current": ("Current", "Committee-updated content exists. The web text must keep its ideas; it may be streamlined."),
+    "partly-updated": ("Partly updated", "Some of the source was updated after 2009; the rest is legacy."),
+    "legacy": ("Legacy", "Carried over from the 2009 manual and scheduled for update. Where it conflicts with Unified Sizing Criteria (4.3), 4.3 governs."),
+    "draft": ("Draft", "New or revised content for review. Not adopted."),
+    "planned": ("Planned", "No source content exists yet. This page is an outline."),
+}
+WEB_INFO = {
+    "outline": "Web page is an outline only. Read the original PDF for the full text.",
+    "converted": "Converted for the web; awaiting committee review.",
+    "reviewed": "Converted and approved.",
+}
+
+
+def _load(path, default):
+    full = os.path.join(ROOT, path)
+    if not os.path.exists(full):
+        return default
+    with open(full, encoding="utf-8") as f:
+        data = yaml.safe_load(f)
+    return default if data is None else data
+
+
+def _load_values():
+    values = {}
+    for path in sorted(glob.glob(os.path.join(ROOT, "data", "values", "*.yml"))):
+        with open(path, encoding="utf-8") as f:
+            items = yaml.safe_load(f) or []
+        for item in items:
+            vid = item["id"]
+            if vid in values:
+                raise ValueError(f"Duplicate design value id '{vid}' in {path}")
+            item["_file"] = os.path.relpath(path, ROOT)
+            values[vid] = item
+    return values
+
+
+def _fmt_number(x):
+    if isinstance(x, float):
+        s = f"{x:,.4f}".rstrip("0").rstrip(".")
+        return s
+    if isinstance(x, int):
+        return f"{x:,}" if abs(x) >= 10000 else str(x)
+    return str(x)
+
+
+def _fmt_value(item):
+    val = item.get("value")
+    if val is None:
+        return "[under review]"
+    units = item.get("units") or ""
+    txt = _fmt_number(val)
+    if units in ("%",):
+        return f"{txt}%"
+    return f"{txt} {units}".strip()
+
+
+def _write_abbreviations(glossary):
+    """Glossary terms become hover definitions on every page (abbr extension)."""
+    lines = ["<!-- Generated from data/glossary.yml by main.py. Do not edit. -->", ""]
+    for term in glossary:
+        hover = term.get("hover") or term.get("definition", "")
+        hover = " ".join(str(hover).split())
+        if len(hover) > 220:
+            hover = hover[:217].rstrip() + "..."
+        for label in [term["term"]] + list(term.get("abbreviations", [])):
+            if term.get("hover_enabled", True) and label:
+                lines.append(f"*[{label}]: {hover}")
+    out = os.path.join(ROOT, "includes", "glossary-abbreviations.md")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
+def define_env(env):
+    pages = _load("data/pages.yml", {})
+    sources = _load("data/sources.yml", {})
+    values = _load_values()
+    conflicts = _load("data/conflicts.yml", [])
+    glossary = _load("data/glossary.yml", [])
+    glossary = sorted(glossary, key=lambda t: t["term"].lower())
+    _write_abbreviations([t for t in glossary if t.get("hover_enabled", True)])
+
+    conflicts_by_id = {c["id"]: c for c in conflicts}
+
+    # ---------- helpers ----------
+    def rel(target):
+        """Link from the current page to a site path like 'reference/design-values/'."""
+        url = env.page.url if env.page else ""
+        depth = url.count("/") if url else 0
+        return "../" * depth + target
+
+    def md(target):
+        """Markdown link from the current page's source file to another source file (MkDocs checks these)."""
+        here = os.path.dirname(env.page.file.src_path) if env.page else ""
+        return os.path.relpath(target, here or ".").replace(os.sep, "/")
+
+    def pdf_link(sid):
+        s = sources.get(str(sid), {})
+        title = s.get("title", f"File {sid}")
+        issued = s.get("issued")
+        label = f"{title}" + (f" ({issued})" if issued else "")
+        return f"[{label}]({PDF_URL.format(id=sid)})"
+
+    def page_sections(meta):
+        return set(str(x).split(" ")[0] for x in meta.get("formerly", []))
+
+    def conflicts_for_meta(meta):
+        secs = page_sections(meta)
+        path = env.page.file.src_path if env.page else ""
+        out = []
+        for c in conflicts:
+            csecs = set(str(s) for s in c.get("sections", []))
+            if (secs & csecs) or path in c.get("pages", []):
+                out.append(c)
+        return out
+
+    # ---------- page header and footer ----------
+    @env.macro
+    def v(vid, part="display"):
+        """Insert a design value from data/values/*.yml."""
+        if vid not in values:
+            raise KeyError(f"Unknown design value id '{vid}'. Add it to data/values/*.yml")
+        item = values[vid]
+        if part == "value":
+            return _fmt_number(item.get("value"))
+        if part == "units":
+            return item.get("units", "")
+        status = item.get("status", "adopted")
+        text = _fmt_value(item)
+        title = item.get("name", vid)
+        if status == "conflict" and item.get("conflict") in conflicts_by_id:
+            c = conflicts_by_id[item["conflict"]]
+            alts = "; ".join(f"{a.get('value')} ({a.get('where')})" for a in c.get("values", []))
+            title += f". UNDER REVIEW ({c['id']}): {alts}"
+        elif status == "proposed":
+            title += ". Proposed value, not yet adopted."
+        title = html.escape(title, quote=True)
+        mark = ' <span class="dv-flag" aria-hidden="true">!</span>' if status == "conflict" else ""
+        return (f'<a class="dv dv-{status}" href="{rel("reference/design-values/")}#{vid}" '
+                f'title="{title}">{html.escape(text)}{mark}</a>')
+
+    @env.macro
+    def page_banner():
+        path = env.page.file.src_path
+        meta = pages.get(path)
+        if not meta:
+            return ""
+        status = meta.get("status", "legacy")
+        label, desc = STATUS_INFO.get(status, (status, ""))
+        web = meta.get("web", "outline")
+        parts = [f'<div class="iswmm-status iswmm-status--{status}" markdown>']
+        num = meta.get("number")
+        parts.append(f'<span class="iswmm-status__label">{label}</span>'
+                     + (f' <span class="iswmm-status__num">Section {num}</span>' if num else ""))
+        parts.append("")
+        parts.append(f"{desc} {WEB_INFO.get(web, '')}")
+        if meta.get("formerly"):
+            parts.append("")
+            parts.append("**Formerly:** " + ", ".join(str(x) for x in meta["formerly"]))
+        if meta.get("sources"):
+            parts.append("")
+            parts.append("**Original source:** " + "; ".join(pdf_link(s) for s in meta["sources"]))
+        parts.append("</div>")
+        parts.append("")
+        return "\n".join(parts)
+
+    @env.macro
+    def open_issues():
+        path = env.page.file.src_path
+        meta = pages.get(path)
+        if not meta:
+            return ""
+        found = conflicts_for_meta(meta)
+        if not found:
+            return ""
+        out = ["", "## Open issues for this page", "",
+               "These contradictions or errors in the original chapters affect this page. "
+               "Each is tracked in the [contradictions register](" + md("reference/contradictions.md") + ").", ""]
+        for c in found:
+            out.append(f"- **[{c['id']}]({md('reference/contradictions.md')}#{c['id'].lower()})**: {c['topic']}. "
+                       + "; ".join(f"{a.get('value')} ({a.get('where')})" for a in c.get("values", [])))
+        return "\n".join(out) + "\n"
+
+    # ---------- registers ----------
+    @env.macro
+    def values_table(group=None):
+        rows = ["| ID | Design value | Value | Status | Applies to | Source |",
+                "| --- | --- | --- | --- | --- | --- |"]
+        items = sorted(values.values(), key=lambda i: (i.get("group", ""), i["id"]))
+        current_group = None
+        out = []
+        for item in items:
+            if group and item.get("group") != group:
+                continue
+            if item.get("group") != current_group:
+                if out:
+                    out.append("")
+                current_group = item.get("group")
+                out.append(f"### {current_group or 'Other'}")
+                out.append("")
+                out.extend(rows)
+            status = item.get("status", "adopted")
+            badge = f'<span class="dv-badge dv-badge--{status}">{status}</span>'
+            if status == "conflict" and item.get("conflict"):
+                badge += f' [{item["conflict"]}]({md("reference/contradictions.md")}#{item["conflict"].lower()})'
+            applies = ", ".join(str(a) for a in item.get("applies_to", []))
+            out.append(f'| <span id="{item["id"]}"></span>`{item["id"]}` | {item.get("name","")} '
+                       f'| **{_fmt_value(item)}** | {badge} | {applies} | {item.get("source","")} |')
+        return "\n".join(out) + "\n"
+
+    @env.macro
+    def conflicts_table():
+        cats = {}
+        for c in conflicts:
+            cats.setdefault(c.get("category", "other"), []).append(c)
+        order = ["criteria", "rainfall data", "policy", "calculation error", "terminology", "cross-reference", "other"]
+        out = []
+        counts = {k: len(v_) for k, v_ in cats.items()}
+        out.append("| Category | Count |\n| --- | --- |")
+        for k in order + sorted(set(cats) - set(order)):
+            if k in counts:
+                out.append(f"| {k.capitalize()} | {counts[k]} |")
+        out.append(f"| **Total** | **{len(conflicts)}** |\n")
+        for k in order + sorted(set(cats) - set(order)):
+            if k not in cats:
+                continue
+            out.append(f"## {k.capitalize()}\n")
+            for c in cats[k]:
+                out.append(f'### {c["id"]}: {c["topic"]} {{ #{c["id"].lower()} }}\n')
+                sev = c.get("severity", "")
+                secs = ", ".join(str(s) for s in c.get("sections", []))
+                out.append(f"**Severity:** {sev} &nbsp; **Original sections:** {secs}\n")
+                out.append("| Value or text found | Where |\n| --- | --- |")
+                for a in c.get("values", []):
+                    out.append(f"| {a.get('value','')} | {a.get('where','')} |")
+                out.append("")
+                if c.get("recommendation"):
+                    out.append(f"**Recommendation:** {c['recommendation']}\n")
+                linked = [vid for vid, it in values.items() if it.get("conflict") == c["id"]]
+                if linked:
+                    out.append("**Design values affected:** " + ", ".join(
+                        f"[`{vid}`]({md('reference/design-values.md')}#{vid})" for vid in linked) + "\n")
+                dec = c.get("decision")
+                out.append(f"**Decision:** {dec if dec else '_Pending._'}\n")
+        return "\n".join(out)
+
+    @env.macro
+    def status_dashboard():
+        counts = {}
+        for meta in pages.values():
+            counts[meta.get("status")] = counts.get(meta.get("status"), 0) + 1
+        out = ["| Source status | Pages |", "| --- | --- |"]
+        for k, (label, _) in STATUS_INFO.items():
+            out.append(f"| {label} | {counts.get(k, 0)} |")
+        out.append("")
+        out.append("| Section | Page | Source status | Web page | Formerly |")
+        out.append("| --- | --- | --- | --- | --- |")
+        for path, meta in pages.items():
+            label = STATUS_INFO.get(meta.get("status"), (meta.get("status"), ""))[0]
+            url = md(path)
+            out.append(f"| {meta.get('number','')} | [{meta.get('title')}]({url}) | "
+                       f'<span class="dv-badge dv-badge--{meta.get("status")}">{label}</span> | '
+                       f"{meta.get('web')} | {', '.join(str(x) for x in meta.get('formerly', []))} |")
+        return "\n".join(out) + "\n"
+
+    @env.macro
+    def section_lookup():
+        rows = []
+        for path, meta in pages.items():
+            for old in meta.get("formerly", []):
+                rows.append((str(old), meta, path))
+        rows.sort(key=lambda r: [int(p) if p.isdigit() else p for p in r[0].replace("-", ".").replace(" ", ".").split(".")] if r[0][0].isdigit() else [999, r[0]])
+        out = ["| Old section | Now | Page |", "| --- | --- | --- |"]
+        for old, meta, path in rows:
+            url = md(path)
+            out.append(f"| {old} | {meta.get('number','')} | [{meta.get('title')}]({url}) |")
+        return "\n".join(out) + "\n"
+
+    @env.macro
+    def pdf_table():
+        out = ["| File | Issued | Format |", "| --- | --- | --- |"]
+        for sid, s in sources.items():
+            out.append(f"| [{s['title']}]({PDF_URL.format(id=sid)}) | {s.get('issued','')} | {s.get('format','')} |")
+        return "\n".join(out) + "\n"
+
+    @env.macro
+    def glossary_page():
+        out = []
+        letters = sorted({t["term"][0].upper() for t in glossary})
+        out.append(" · ".join(f"[{L}](#{L.lower()})" for L in letters) + "\n")
+        current = None
+        for t in glossary:
+            L = t["term"][0].upper()
+            if L != current:
+                current = L
+                out.append(f"\n## {L} {{ #{L.lower()} }}\n")
+            abbr = f" ({', '.join(t['abbreviations'])})" if t.get("abbreviations") else ""
+            out.append(f"**{t['term']}**{abbr}")
+            out.append(f": {t.get('definition','')}")
+            if t.get("source"):
+                out.append(f"    *Source: {t['source']}*")
+            out.append("")
+        return "\n".join(out) + "\n"
+
+    @env.macro
+    def values_json(*ids):
+        data = {}
+        for vid in ids:
+            it = values[vid]
+            data[vid] = {"value": it.get("value"), "units": it.get("units"), "status": it.get("status"),
+                         "name": it.get("name")}
+        return f'<script>window.ISWMM_VALUES = Object.assign(window.ISWMM_VALUES || {{}}, {json.dumps(data)});</script>'
+
+    @env.macro
+    def counts():
+        return {"values": len(values), "conflicts": len(conflicts), "glossary": len(glossary),
+                "pages": len(pages),
+                "unresolved": sum(1 for c in conflicts if not c.get("decision"))}
+
+
+def on_pre_page_macros(env):
+    """Add the status banner under the H1 and the open-issues list at the end of every page."""
+    md = env.markdown
+    if env.page.file.src_path.startswith("index.md"):
+        return
+    lines = md.split("\n")
+    for i, line in enumerate(lines):
+        if line.startswith("# "):
+            lines.insert(i + 1, "\n{{ page_banner() }}\n")
+            break
+    else:
+        lines.insert(0, "{{ page_banner() }}\n")
+    env.markdown = "\n".join(lines) + "\n\n{{ open_issues() }}\n"

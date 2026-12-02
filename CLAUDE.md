@@ -1,0 +1,89 @@
+# CLAUDE.md: Iowa Stormwater Management Manual web edition
+
+Instructions for Claude (and anyone else) working in this repository. Read this first, then
+PROJECT_LOG.md for current status. Update both at the end of every session.
+
+## What this project is
+
+Converting the Iowa Stormwater Management Manual (ISWMM, Iowa DNR) from ~68 PDF/Word/Excel files
+into a web "wiki book" (MkDocs Material, hosted on GitHub Pages). The project lead is exploring this
+with permission and will bring it back to a larger committee. The Minnesota Stormwater Manual
+(stormwater.pca.state.mn.us) is the model, but this edition should go further (built-in
+calculators, single-source design values, hover glossary, status labels).
+
+The project lead is new to GitHub: explain any GitHub step they must take in detailed, numbered steps.
+Before building something significant, check the project lead's instructions are complete; they
+prefer to give instructions first and react to a concrete prototype.
+
+## Project lead's instructions (2026-12-02)
+
+- **Purpose:** bring the existing manual into a format that is easier to update and use.
+- **Audience:** engineers, city staff, IDALS staff, DNR, developers, builders, regulators,
+  legislators, and sometimes the public (e.g., HOA boards). Use technical language but avoid jargon;
+  plain, straightforward wording, not academic writing.
+- **Old vs new chapters:** the manual has new (committee-updated) chapters and old (2009-era)
+  chapters. Mark old ones clearly; they need updating. Track this in `data/pages.yml`.
+- **New chapters:** were worked on by a large committee. Keep all main points and ideas;
+  streamlining, improving and reducing repetition are fine. No wholesale changes to the ideas.
+- **Old chapters and new content:** summarize, update and improve. New content is needed (see the
+  priority list in PROJECT_LOG.md). Updates are also needed as new research comes out.
+- **Structure:** reorganization is badly needed. Background -> design principles -> practices by
+  function (pretreatment, conveyance, infiltration, filtration, storage, reuse) with BMPs as
+  subsections. Numbering convention can change later.
+- **Redundancy:** say things once and link to them.
+- **Cross-cutting principles are baked in, not tacked on.** Winter operations and designing for low
+  salt use must be part of each practice's siting, design criteria, materials/vegetation and
+  maintenance (marked inline with `:material-snowflake: **Winter:**`), not a paragraph at the end.
+  Same approach for maintenance, construction protection, soil health, groundwater, larger storms,
+  safety and cost.
+- **Contradictions:** must be addressed, and values must be easy to change consistently across the
+  whole book. Every design number lives once in `data/values/*.yml` and is inserted with
+  `{{ v('id') }}`. Every contradiction is listed in `data/conflicts.yml`.
+- **Credits:** develop methods for soil quality restoration, timber stand improvement, tree planting
+  and natural areas, building on the lead's TR-55 BMP Comparison Calculator.
+- **Features wanted:** search, linked glossary, interactive calculators, downloadable PDFs,
+  suggest-an-edit.
+- **Branding:** use the look of the updated (2024) chapters: DNR blue #2A3E92, cyan #00ADEF, pale
+  blue #D8F1F9, condensed all-caps headings, Iowa DNR logo. Approved by the lead.
+- **Visibility:** the site may be public; the content is not sensitive.
+
+## How the site works
+
+- `mkdocs.yml`: navigation and theme. `main.py`: macros (status banner, open issues, registers,
+  `v()`); runs during the build.
+- `data/pages.yml`: number, status, former numbers and source files for every page. The status
+  banner, dashboard and old-to-new lookup come from here. Change status here, not on pages.
+- `data/values/*.yml`: design values. `data/conflicts.yml`: contradictions. `data/glossary.yml`:
+  glossary and hover definitions. See `data/README.md` for formats.
+- `scripts/check_data.py` runs before every build; `scripts/make_outline_pages.py` creates outline
+  pages for new entries in pages.yml (never overwrites).
+- Pushing to `main` builds and publishes via `.github/workflows/deploy.yml` (`mkdocs build --strict`).
+- Local preview: `pip install -r requirements.txt && mkdocs serve`.
+
+## Rules for converting a section
+
+1. Work from the **visible** PDF pages (render with `pdftoppm`), not raw `pdftotext` output: several
+   PDFs (5.02-5.05, 9.10, 1.04) contain hidden or duplicated text in their text layer. Never publish
+   hidden text from the PDFs.
+2. Follow the practice template in `scripts/make_outline_pages.py`; see
+   `docs/pretreatment/catch-basin-sumps.md` as the worked example.
+3. Every design number goes through `{{ v('id') }}`. Add new values to `data/values/`.
+4. Tag criteria with emphasis badges: `<span class="em em-essential">Essential</span>` (also
+   em-target, em-ideal, em-advisory, em-caution).
+5. Mark anything not in the source as "Proposed addition". Flag errors in a Correction or Caution
+   box rather than silently fixing them in legacy content.
+6. Link shared material (WQv, construction, maintenance, setbacks) instead of repeating it.
+7. Update `data/pages.yml` (web: converted), PROJECT_LOG.md and `docs/about/whats-new.md`.
+
+## Writing style
+
+Plain and direct. Short sentences. Numbers with units. No academic phrasing. Write for a city
+engineer and an HOA board member at the same time.
+
+## Sources
+
+- Original files: https://www.iowadnr.gov/environmental-protection/water-quality/stormwater-program/iswmm-manual
+  (file ids in `data/sources.yml`; link pattern https://www.iowadnr.gov/media/<id>/download?inline).
+- Full review notes for every original file: `reference/review-notes/A.md` ... `G.md`.
+- Organization recommendations (Claude Doc): https://claude.ai/artifact/US2xhBbndBxL2S5s24KNZo
+- Lead's BMP Comparison Calculator summary: https://claude.ai/artifact/6b4z4on1GuGmVNFm4Sb47c

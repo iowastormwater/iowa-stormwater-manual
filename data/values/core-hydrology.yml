@@ -1,0 +1,46 @@
+# Core hydrology and sizing values. See data/README.md for the schema.
+- id: wq_rainfall_in
+  name: Water quality design storm depth (90th-percentile storm)
+  group: Unified Sizing Criteria
+  value: 1.25
+  units: in
+  status: adopted
+  applies_to: ["4.3", "4.4"]
+  source: "3.01 (2019); 1.04 (2024)"
+  notes: "Derived from one Ames gauge, 1960-2006 (3.02). A statewide re-analysis is recommended."
+
+- id: rv_intercept
+  name: Runoff coefficient equation Rv = a + b x I, intercept a
+  group: Unified Sizing Criteria
+  value: 0.05
+  units: ""
+  status: adopted
+  applies_to: ["4.4"]
+  source: "3.01; 3.02"
+
+- id: rv_slope
+  name: Runoff coefficient equation Rv = a + b x I, slope b (per percent impervious)
+  group: Unified Sizing Criteria
+  value: 0.009
+  units: ""
+  status: adopted
+  applies_to: ["4.4"]
+  source: "3.01; 3.02"
+
+- id: unrestored_open_space_impervious_pct
+  name: Share of pervious open space counted as impervious when soil quality restoration is less than the minimum depth
+  group: Credits
+  value: 50
+  units: "%"
+  status: adopted
+  applies_to: ["4.3", "4.4", "4.5"]
+  source: "3.01; IDALS checklists; Engineering Technical Documents"
+
+- id: sqr_min_depth_in
+  name: Minimum soil quality restoration depth for open space to count as fully pervious
+  group: Credits
+  value: 4
+  units: in
+  status: adopted
+  applies_to: ["3.3", "4.5"]
+  source: "IDALS checklists; 3.01"

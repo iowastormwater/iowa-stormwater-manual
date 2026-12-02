@@ -1,0 +1,89 @@
+# Catch basin sumps and inserts (new 5.6; original 5.06, issued 9.24.2024). See data/README.md for the schema.
+# Every number here is stated in 5.06. Worked-example inputs (area, Tc, rainfall intensity) are not design values
+# and stay on the page.
+- id: cbs_wqv_credit_max_pct
+  name: Maximum WQv credit for a catch basin sump, as a share of the previously unmanaged WQv passing through it (credit = sump volume, up to this cap)
+  group: Pretreatment - catch basin sumps
+  value: 10
+  units: "%"
+  status: adopted
+  applies_to: ["5.6"]
+  source: "5.06-1 C (ESSENTIAL); 5.06-8 checklist"
+  notes: "Same 10% cap as the 5.01 pretreatment credit rule."
+
+- id: cbs_min_sump_depth_in
+  name: Minimum sump depth below the downstream outlet invert
+  group: Pretreatment - catch basin sumps
+  value: 12
+  units: in
+  status: adopted
+  applies_to: ["5.6"]
+  source: "5.06-1 D, Condition and depth (TARGET); 5.06-8 checklist"
+
+- id: cbs_volume_pct_ponds
+  name: Minimum sump pretreatment volume upstream of dry and wet basins and stormwater wetlands, as a share of the WQv not already provided upstream
+  group: Pretreatment - catch basin sumps
+  value: 10
+  units: "%"
+  status: adopted
+  applies_to: ["5.6"]
+  source: "5.06-1 D, Storage (TARGET); 5.06-8 checklist"
+  notes: "Matches the 5.04 forebay rule (10% WQv). See contradictions register: pretreatment sizing."
+
+- id: cbs_volume_pct_small_infiltration
+  name: Minimum sump pretreatment volume upstream of small infiltration-based practices (bioretention, tree trenches, planters), as a share of the WQv not already provided upstream
+  group: Pretreatment - catch basin sumps
+  value: 5
+  units: "%"
+  status: adopted
+  applies_to: ["5.6"]
+  source: "5.06-1 D, Storage (TARGET); 5.06-8 checklist"
+  notes: "5.04 asks only 2.5% WQv for micro-forebays ahead of the same practices. See contradictions register: pretreatment sizing."
+
+- id: cbs_clogging_factor_pct
+  name: Clogging factor applied to covers, baffles, screens or inserts over the outlet when checking that the inlet design flow can pass (design flow divided by this share open)
+  group: Pretreatment - catch basin sumps
+  value: 50
+  units: "%"
+  status: adopted
+  applies_to: ["5.6"]
+  source: "5.06-2 A, step 5 (untagged)"
+  notes: "Use a more restrictive factor if the manufacturer recommends one."
+
+- id: cbs_cleanout_trigger_pct
+  name: Sediment level that triggers cleanout, as a share of the sump's sediment collection capacity
+  group: Pretreatment - catch basin sumps
+  value: 50
+  units: "%"
+  status: adopted
+  applies_to: ["5.6"]
+  source: "5.06-4, Table 5.06-4-1"
+  notes: "Applies during construction and after."
+
+- id: cbs_inspections_first_year
+  name: Minimum inspections of the sediment collection area in the first year
+  group: Pretreatment - catch basin sumps
+  value: 4
+  units: per year
+  status: adopted
+  applies_to: ["5.6"]
+  source: "5.06-4, Table 5.06-4-1"
+
+- id: cbs_inspections_per_year
+  name: Minimum inspections of the sediment collection area per year after the first year
+  group: Pretreatment - catch basin sumps
+  value: 2
+  units: per year
+  status: adopted
+  applies_to: ["5.6"]
+  source: "5.06-4, Table 5.06-4-1"
+  notes: "More often if sediment buildup is often observed."
+
+- id: cbs_typical_cleanouts_per_year
+  name: Typical number of sediment cleanouts per year (expected, not a requirement)
+  group: Pretreatment - catch basin sumps
+  value: "1 to 2"
+  units: per year
+  status: adopted
+  applies_to: ["5.6"]
+  source: "5.06-4, Table 5.06-4-1"

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="ISWMM">
+  <circle cx="24" cy="24" r="22" fill="#ffffff"/>
+  <circle cx="24" cy="19" r="9" fill="#f6b21a"/>
+  <path d="M4 30 C14 24, 22 36, 44 28 L44 34 C24 42, 14 30, 4 36 Z" fill="#00adef"/>
+  <path d="M4 36 C14 30, 24 42, 44 34 L44 38 A22 22 0 0 1 4 38 Z" fill="#2a3e92"/>
+</svg>

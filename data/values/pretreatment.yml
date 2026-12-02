@@ -1,0 +1,247 @@
+# Pretreatment sizing and credits (catch basin sump values are in catch-basin-sumps.yml). See data/README.md.
+- id: pretreat_forebay_pct_wqv
+  name: Pretreatment storage upstream of ponds, wetlands, detention, infiltration basins and underground systems (share of untreated WQv)
+  group: Pretreatment
+  value: 10
+  units: '%'
+  status: conflict
+  conflict: C-005
+  applies_to: ['5.1', '5.4', '9.3', '9.5', '9.6', '7.4']
+  source: 5.04 (2024); 9.08 (2021); 9.09 (2019); 9.13 (2024)
+  notes: Placeholder from the newest current section; see C-005. The 2009 infiltration sections require 25% (50% on fast soils).
+
+- id: pretreat_infiltration_pct_wqv
+  name: Pretreatment volume ahead of infiltration trenches and basins (2009 rule)
+  group: Pretreatment
+  value: 25
+  units: '%'
+  status: conflict
+  conflict: C-005
+  applies_to: ['7.3', '7.4']
+  source: 7.01; 7.05; 7.08 (2009)
+  notes: Legacy rule, 50% where infiltration exceeds 2 in/hr. See C-005.
+
+- id: pretreat_bioretention_in_per_imp_ac
+  name: Forebay volume ahead of bioretention and bioswales, per impervious acre
+  group: Pretreatment
+  value: 0.1
+  units: in
+  status: conflict
+  conflict: C-005
+  applies_to: ['8.3', '6.3']
+  source: 7.06 (2020); 7.07 (2016)
+  notes: Legacy; about 8-10% of WQv. See C-005.
+
+- id: pretreat_small_practice_pct_wqv
+  name: Pretreatment ahead of planters, tree trenches and small infiltration practices
+  group: Pretreatment
+  value: 5
+  units: '%'
+  status: conflict
+  conflict: C-021
+  applies_to: ['8.4', '5.1']
+  source: 7.04 (2024)
+  notes: Placeholder from the newest current section; see C-021.
+
+- id: pretreat_micro_forebay_pct_wqv
+  name: Micro-forebay volume ahead of bioretention and planters
+  group: Pretreatment
+  value: 2.5
+  units: '%'
+  status: conflict
+  conflict: C-021
+  applies_to: ['5.4', '8.4']
+  source: 5.04 (2024); 7.04 (2024)
+  notes: Placeholder from the newest current section; see C-021.
+
+- id: pretreat_credit_cap_pct_wqv
+  name: Largest WQv credit for a pretreatment practice (share of the WQv passing through it)
+  group: Pretreatment
+  value: 10
+  units: '%'
+  status: conflict
+  conflict: C-060
+  applies_to: ['5.1', '5.2', '5.3', '5.4']
+  source: 5.01 (2024); 7.06 (2020)
+  notes: Placeholder from the newest current section; see C-060. 5.02 says swales do not count toward WQv.
+
+- id: pretreat_omit_area_ac
+  name: Drainage area below which pretreatment may be omitted if already stabilized
+  group: Pretreatment
+  value: 0.25
+  units: ac
+  status: conflict
+  conflict: C-031
+  applies_to: ['5.1', '9.3', '9.5']
+  source: 9.08 (2021)
+  notes: Placeholder from the newest current section; see C-031. 9.09 uses 0.50 ac.
+
+- id: pretreat_construction_cf_per_ac
+  name: Extra forebay storage when construction continues upstream, per disturbed acre
+  group: Pretreatment
+  value: 3600
+  units: cf
+  status: adopted
+  applies_to: ['5.4', '9.5']
+  source: 9.08 (2021)
+
+- id: swale_collection_pct_wqv
+  name: Grass swale sediment collection area volume (at 1 ft depth)
+  group: Pretreatment
+  value: 5
+  units: '%'
+  status: adopted
+  applies_to: ['5.2']
+  source: 5.02 (2024)
+
+- id: swale_wqv_velocity_max_fps
+  name: Largest WQv peak velocity in a grass swale
+  group: Pretreatment
+  value: 1
+  units: fps
+  status: adopted
+  applies_to: ['5.2', '6.3']
+  source: 5.02 ESSENTIAL (2024); 7.07 full-credit velocity (2016)
+
+- id: swale_side_slope_min_h
+  name: Flattest-allowed grass swale side slope, horizontal per 1 vertical (6:1 preferred)
+  group: Pretreatment
+  value: 4
+  units: H:1V
+  status: conflict
+  conflict: C-036
+  applies_to: ['5.2']
+  source: 5.02 text (2024)
+  notes: Placeholder from the newest current section; see C-036. The 5.02 figure says 3:1.
+
+- id: swale_long_slope_range_pct
+  name: Grass swale longitudinal slope (underdrain below 2%)
+  group: Pretreatment
+  value: 1-4
+  units: '%'
+  status: adopted
+  applies_to: ['5.2']
+  source: 5.02 (2024)
+
+- id: swale_min_travel_time_s
+  name: Minimum travel time through a grass swale at the WQv velocity (L = 60 x V)
+  group: Pretreatment
+  value: 60
+  units: s
+  status: adopted
+  applies_to: ['5.2']
+  source: 5.02 (2024)
+
+- id: swale_max_tributary_imp_ac
+  name: Largest tributary impervious area for a commercial or industrial grass swale
+  group: Pretreatment
+  value: 1
+  units: ac
+  status: adopted
+  applies_to: ['5.2']
+  source: 5.02 ESSENTIAL (2024)
+
+- id: strip_max_paved_flow_ft
+  name: Longest paved flow path draining to a filter strip
+  group: Pretreatment
+  value: 60
+  units: ft
+  status: adopted
+  applies_to: ['5.3']
+  source: 5.03 ESSENTIAL (2024)
+
+- id: strip_min_length_ft
+  name: Minimum filter strip length (also at least 0.5 x paved flow length)
+  group: Pretreatment
+  value: 10
+  units: ft
+  status: adopted
+  applies_to: ['5.3']
+  source: 5.03 (2024)
+
+- id: level_spreader_cfs_per_ft
+  name: Largest WQv peak per foot of level spreader
+  group: Pretreatment
+  value: 0.003
+  units: cfs/ft
+  status: conflict
+  conflict: C-084
+  applies_to: ['5.3', '11.4']
+  source: 5.03 (2024)
+  notes: Placeholder from the newest current section; see C-084. Misprinted 0.0003 and 0.03 in places; table gives 0.0032.
+
+- id: buffer_2yr_cfs_per_ft
+  name: Largest 2-year peak per foot of lawn buffer around ponds and wetlands
+  group: Pretreatment
+  value: 0.0075
+  units: cfs/ft
+  status: adopted
+  applies_to: ['5.3']
+  source: 5.03 (2024)
+
+- id: strip_min_flow_length_spreader_ft
+  name: Minimum flow length below a level spreader
+  group: Pretreatment
+  value: 30
+  units: ft
+  status: adopted
+  applies_to: ['5.3']
+  source: 5.03 ESSENTIAL (2024)
+
+- id: forebay_wet_depth_range_ft
+  name: Wet forebay permanent pool depth (ideal)
+  group: Pretreatment
+  value: 2-4
+  units: ft
+  status: adopted
+  applies_to: ['5.4']
+  source: 5.04 IDEAL (2024)
+
+- id: forebay_max_depth_ft
+  name: Largest forebay depth
+  group: Pretreatment
+  value: 4
+  units: ft
+  status: adopted
+  applies_to: ['5.4', '9.5']
+  source: 5.04 (2024); 9.08 (2021)
+
+- id: forebay_side_slope_max_h
+  name: Steepest forebay side slope, horizontal per 1 vertical
+  group: Pretreatment
+  value: 3
+  units: H:1V
+  status: conflict
+  conflict: C-036
+  applies_to: ['5.4']
+  source: 5.04 ESSENTIAL (2024)
+  notes: Placeholder from the newest current section; see C-036. The checklist wording reverses the rule.
+
+- id: forebay_cleanout_pct_full
+  name: Clean the forebay when it is this full
+  group: Pretreatment
+  value: 50
+  units: '%'
+  status: adopted
+  applies_to: ['5.4', '9.5', 3.6.2]
+  source: 5.04 (2024); 9.08 (2021)
+
+- id: hds_tss_pretreatment_pct
+  name: Certified TSS removal for a manufactured device used as pretreatment
+  group: Pretreatment
+  value: 50
+  units: '%'
+  status: adopted
+  applies_to: ['5.5']
+  source: 5.05 ESSENTIAL (2024)
+
+- id: hds_tss_wq_pct
+  name: Certified TSS removal for a manufactured device used as a water quality practice
+  group: Pretreatment
+  value: 80
+  units: '%'
+  status: conflict
+  conflict: C-057
+  applies_to: ['5.5', '4.3']
+  source: 5.05 ESSENTIAL (2024)
+  notes: Placeholder from the newest current section; see C-057.

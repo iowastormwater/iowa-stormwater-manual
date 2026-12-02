@@ -1,0 +1,386 @@
+# Infiltration siting, testing and design rates. See data/README.md for the schema.
+- id: gw_separation_ft
+  name: Minimum separation from the bottom of an infiltration or filtration practice to seasonal high groundwater or bedrock
+  group: Infiltration
+  value: 2
+  units: ft
+  status: conflict
+  conflict: C-001
+  applies_to: ['7.2', '7.3', '7.4', '7.5', '8.3', '8.4', '9.6']
+  source: '7.04 (2024); 9.13 (2024); 8 (2019); 7.02 (2025); 7.01, 7.05, 7.08 (2009: 4 ft)'
+  notes: Placeholder from the newest current section; see C-001. 2 ft is in every current section; 4 ft is in the 2009 infiltration sections.
+
+- id: setback_private_well_ft
+  name: Setback from a private water supply well
+  group: Infiltration
+  value: 100
+  units: ft
+  status: conflict
+  conflict: C-002
+  applies_to: ['7.2', 3.6.4, '7.5', '9.3', '9.5']
+  source: 8 (2019); 9.08 (2021); 9.09 (2019)
+  notes: Placeholder from the newest current section; see C-002. 7.02 says 250 ft; 7.06 and 7.07 say 50 ft.
+
+- id: setback_public_well_ft
+  name: Setback from a public (municipal) water supply well
+  group: Infiltration
+  value: 1000
+  units: ft
+  status: conflict
+  conflict: C-002
+  applies_to: ['7.2', 3.6.4, '7.5']
+  source: 8 (2019); 7.02 (2025); 7.05 (2009)
+  notes: Placeholder from the newest current section; see C-002. 7.06 and 7.07 say 100 ft.
+
+- id: setback_well_hotspot_ft
+  name: Setback from wells where the watershed contains hotspots
+  group: Infiltration
+  value: 250
+  units: ft
+  status: conflict
+  conflict: C-002
+  applies_to: ['9.5', 3.6.4]
+  source: 9.08 (2021)
+  notes: Placeholder from the newest current section; see C-002.
+
+- id: setback_foundation_ft
+  name: Setback from building foundations for infiltrating practices
+  group: Infiltration
+  value: 10
+  units: ft
+  status: conflict
+  conflict: C-017
+  applies_to: ['7.2', '7.5', '8.3', '8.4']
+  source: 8 (2019)
+  notes: Placeholder from the newest current section; see C-017. Older sections and the detention sections use 25 ft.
+
+- id: setback_property_line_ft
+  name: Setback from property lines
+  group: Infiltration
+  value: 10
+  units: ft
+  status: conflict
+  conflict: C-017
+  applies_to: ['7.2', '9.3', '9.5']
+  source: 9.08, 9.09 (2019-2021); 7.05
+  notes: Placeholder from the newest current section; see C-017. 7.06 and 7.07 use 5 ft.
+
+- id: setback_septic_ft
+  name: Setback from septic tanks and drain fields
+  group: Infiltration
+  value: 100
+  units: ft
+  status: adopted
+  applies_to: ['7.2', '7.5']
+  source: 8 (2019); 7.05 (2009)
+  notes: Detention sections use 50 ft for basins that do not infiltrate.
+
+- id: setback_surface_water_ft
+  name: Setback from surface water for infiltrating practices
+  group: Infiltration
+  value: 100
+  units: ft
+  status: adopted
+  applies_to: ['7.2', '7.5']
+  source: 8 (2019); 7.05 (2009)
+
+- id: karst_setback_upslope_ft
+  name: Exclusion distance upslope of karst features
+  group: Infiltration
+  value: 300
+  units: ft
+  status: proposed
+  applies_to: ['7.2', 3.6.4]
+  source: 7.02 (2025)
+  notes: Legacy section (Wisconsin-based); downslope distance 100 ft.
+
+- id: karst_setback_downslope_ft
+  name: Exclusion distance downslope of karst features
+  group: Infiltration
+  value: 100
+  units: ft
+  status: proposed
+  applies_to: ['7.2', 3.6.4]
+  source: 7.02 (2025)
+
+- id: remediation_site_exclusion_ft
+  name: Exclusion distance from closed remediation sites
+  group: Infiltration
+  value: 500
+  units: ft
+  status: proposed
+  applies_to: ['7.2', 3.6.4]
+  source: 7.02 (2025)
+
+- id: infil_max_site_slope_pct
+  name: Steepest contributing site slope for infiltration practices (screening)
+  group: Infiltration
+  value: 20
+  units: '%'
+  status: conflict
+  conflict: C-013
+  applies_to: ['7.2', '7.3', '7.4']
+  source: 7.02 (2025); 7.08 (2009)
+  notes: No current section states it; 20% is the newest (7.02). 7.01 uses 15%; 7.05 uses 6% at the footprint. See C-013.
+
+- id: infil_min_rate_in_hr
+  name: Minimum infiltration rate for an infiltration practice without an underdrain
+  group: Infiltration
+  value: 0.5
+  units: in/hr
+  status: conflict
+  conflict: C-033
+  applies_to: ['7.2', '7.3', '7.4']
+  source: 7.01, 7.05, 7.08 (2009)
+  notes: No current section states it; 7.01 also uses 0.52. Permeable pavement needs an underdrain below 1 in/hr. See C-033.
+
+- id: pp_underdrain_threshold_in_hr
+  name: Infiltration rate below which permeable pavement needs an underdrain
+  group: Infiltration
+  value: 1
+  units: in/hr
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 (2019)
+
+- id: infil_design_rate_loam_in_hr
+  name: Design infiltration rate for an unmeasured loam soil
+  group: Infiltration
+  value: null
+  units: in/hr
+  status: conflict
+  conflict: C-003
+  applies_to: ['7.2', '7.3', '7.4']
+  source: 7.01, 7.08 (0.52); 7.02 (0.24)
+  notes: 'No defensible placeholder: the two tables differ by about 2 times. See C-003.'
+
+- id: infil_design_rate_hsg_b_in_hr
+  name: Design infiltration rate for HSG B soils (permeable pavement table)
+  group: Infiltration
+  value: 0.45
+  units: in/hr
+  status: conflict
+  conflict: C-003
+  applies_to: ['7.2', '7.5']
+  source: 8 Table C8-S1-2 (2019)
+  notes: Placeholder from the newest current section; see C-003.
+
+- id: infil_safety_factor
+  name: Divisor applied to measured infiltration rates
+  group: Infiltration
+  value: 2
+  units: ''
+  status: conflict
+  conflict: C-004
+  applies_to: ['7.2', '7.3', '7.4', '7.5']
+  source: 8 (2019)
+  notes: Placeholder from the newest current section; see C-004. 7.01 multiplies by 0.5 (same as dividing by 2); 7.02 divides by 2.5-8.5; the 7.05 and 7.08 examples use none.
+
+- id: infil_cf_ratio_1
+  name: Correction factor for a design-rate ratio of 1 (uniform soil)
+  group: Infiltration
+  value: 2.5
+  units: ''
+  status: conflict
+  conflict: C-004
+  applies_to: ['7.2']
+  source: 7.02 Table C5-S8-3 (2025)
+  notes: Legacy; range 2.5-8.5 by layer ratio. See C-004.
+
+- id: infil_cf_ratio_over_16
+  name: Correction factor for a design-rate ratio over 16
+  group: Infiltration
+  value: 8.5
+  units: ''
+  status: conflict
+  conflict: C-004
+  applies_to: ['7.2']
+  source: 7.02 Table C5-S8-3 (2025)
+  notes: See C-004.
+
+- id: infil_drawdown_max_hr
+  name: Maximum drawdown time for infiltration practices
+  group: Infiltration
+  value: 72
+  units: hr
+  status: conflict
+  conflict: C-014
+  applies_to: ['7.2', '7.3', '7.4', '7.5']
+  source: 8 (2019, dmax); 7.05; 7.08 (2009)
+  notes: Placeholder from the newest current section; see C-014. 7.01 uses 48 hr; Chapter 8 also states 48 hr in places.
+
+- id: trench_max_drainage_area_ac
+  name: Largest drainage area for an infiltration trench
+  group: Infiltration
+  value: 5
+  units: ac
+  status: conflict
+  conflict: C-012
+  applies_to: ['7.3']
+  source: 7.05 (2009); 7.01 (commercial)
+  notes: No current section; 7.01 allows 10 ac for residential sites. See C-012.
+
+- id: basin_max_drainage_area_ac
+  name: Recommended largest drainage area for an infiltration basin
+  group: Infiltration
+  value: 10
+  units: ac
+  status: conflict
+  conflict: C-012
+  applies_to: ['7.4']
+  source: 7.08 (2009); 7.01
+  notes: No current section; 7.08 also gives 5-25 ac and 50 ac (combined). See C-012.
+
+- id: infil_max_clay_pct
+  name: Largest clay content for infiltration soils
+  group: Infiltration
+  value: 30
+  units: '%'
+  status: proposed
+  applies_to: ['7.2', '7.4']
+  source: 7.01; 7.08 (2009)
+  notes: Legacy; silt plus clay under 40% also recommended.
+
+- id: stone_porosity
+  name: Design porosity of No. 2 and No. 57 stone storage
+  group: Infiltration
+  value: 0.35
+  units: ''
+  status: conflict
+  conflict: C-015
+  applies_to: ['7.3', '7.4', '7.5', '8.3', '8.4', '9.6', '11.8']
+  source: 8 (2019); 9.13 (2024)
+  notes: Placeholder from the newest current section; see C-015. 7.01 uses 0.40; 7.05 0.32-0.35; 7.04 0.30-0.35.
+
+- id: pp_surface_infil_rate_in_hr
+  name: Long-term surface infiltration design rate for permeable pavement
+  group: Infiltration
+  value: 10
+  units: in/hr
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 Step 4 (2019); PP workbooks
+
+- id: pp_cda_ratio_vehicular
+  name: Largest ratio of contributing impervious area to permeable pavement area (roads and parking)
+  group: Infiltration
+  value: 3
+  units: ''
+  status: conflict
+  conflict: C-029
+  applies_to: ['7.5']
+  source: 8 (2019)
+  notes: Placeholder from the newest current section; see C-029. 5 for driveways, patios and pedestrian areas.
+
+- id: pp_cda_ratio_pedestrian
+  name: Largest ratio of contributing area to permeable pavement area (driveways, patios, pedestrian)
+  group: Infiltration
+  value: 5
+  units: ''
+  status: conflict
+  conflict: C-029
+  applies_to: ['7.5']
+  source: 8 (2019)
+  notes: Placeholder from the newest current section; see C-029.
+
+- id: pp_max_surface_slope_pct
+  name: Steepest permeable pavement surface slope
+  group: Infiltration
+  value: 8
+  units: '%'
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 (2019)
+  notes: Terrace the subgrade at 4% or more.
+
+- id: pp_max_road_speed_mph
+  name: Highest road speed for permeable pavement
+  group: Infiltration
+  value: 40
+  units: mph
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 (2019)
+
+- id: pp_storage_depth_min_in
+  name: Minimum No. 2 storage layer depth under vehicular permeable pavement
+  group: Infiltration
+  value: 8
+  units: in
+  status: conflict
+  conflict: C-028
+  applies_to: ['7.5', '12.4']
+  source: 8 Table C8-S1-1 (2019)
+  notes: Placeholder from the newest current section; see C-028. 6 in for pedestrian uses; specifications differ on layers.
+
+- id: pp_subdrain_drawdown_hr
+  name: Time for the permeable pavement subdrain to drain the stored WQv
+  group: Infiltration
+  value: 48
+  units: hr
+  status: conflict
+  conflict: C-029
+  applies_to: ['7.5']
+  source: 8 Step 7 (2019); PP workbooks
+  notes: Placeholder from the newest current section; see C-029.
+
+- id: test_count_trench_per_lf
+  name: 'Infiltration trench test pits or borings: one per this many linear feet (minimum 2)'
+  group: Soil testing
+  value: 100
+  units: ft
+  status: conflict
+  conflict: C-016
+  applies_to: ['7.2', '7.3']
+  source: 7.02 Table C5-S8-1 (2025)
+  notes: Legacy; 7.05 uses one per 5,000 sq ft. See C-016.
+
+- id: test_count_bioretention_per_lf
+  name: 'Bioretention test pits or borings: one per this many linear feet (minimum 2)'
+  group: Soil testing
+  value: 50
+  units: ft
+  status: conflict
+  conflict: C-016
+  applies_to: ['7.2', '8.3']
+  source: 7.02 Table C5-S8-1 (2025)
+  notes: See C-016.
+
+- id: test_count_basin
+  name: Number of in-hole conductivity tests for an infiltration basin
+  group: Soil testing
+  value: 3
+  units: ''
+  status: conflict
+  conflict: C-016
+  applies_to: ['7.2', '7.4']
+  source: 7.01; 7.08 (2009)
+  notes: 7.02 has no basin row. See C-016.
+
+- id: test_presoak_hr
+  name: Presoak time before field infiltration test readings
+  group: Soil testing
+  value: 24
+  units: hr
+  status: proposed
+  applies_to: ['7.2']
+  source: 7.02 (2025)
+  notes: Legacy; four 1-hour readings follow.
+
+- id: test_depth_below_bottom_in
+  name: Field test casing depth below the practice bottom
+  group: Soil testing
+  value: 24
+  units: in
+  status: proposed
+  applies_to: ['7.2']
+  source: 7.02 (2025)
+
+- id: infil_bulk_density_max_g_cm3
+  name: Highest soil bulk density at the floor of an infiltration basin
+  group: Infiltration
+  value: 1.45
+  units: g/cm3
+  status: proposed
+  applies_to: ['7.4']
+  source: 7.08 (2009)

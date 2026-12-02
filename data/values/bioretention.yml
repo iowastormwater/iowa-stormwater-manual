@@ -1,0 +1,269 @@
+# Bioretention, planters, tree trenches and bioswales. See data/README.md for the schema.
+- id: bio_ponding_wqv_in
+  name: Bioretention ponding depth for the WQv
+  group: Bioretention
+  value: 9
+  units: in
+  status: conflict
+  conflict: C-025
+  applies_to: ['8.3', '8.2', '8.4', '9.7']
+  source: 9.12 Table 9.12-3.1 (2019); 7.06 (6-9 in)
+  notes: Placeholder from the newest current section; see C-025. 2.07 says 6 in maximum; 7.04 allows 3-9 in.
+
+- id: bio_ponding_cpv_rec_in
+  name: Ponding over bioretention for CPv, recommended
+  group: Bioretention
+  value: 18
+  units: in
+  status: adopted
+  applies_to: ['8.3', '9.7']
+  source: 9.12 Table 9.12-3.1 (2019)
+  notes: Allowable 24 in.
+
+- id: bio_ponding_cpv_max_in
+  name: Ponding over bioretention for CPv, allowable
+  group: Bioretention
+  value: 24
+  units: in
+  status: adopted
+  applies_to: ['8.3', '9.7']
+  source: 9.12 Table 9.12-3.1 (2019); 7.06 Step 11; checklist 7384
+
+- id: bio_ponding_10yr_max_in
+  name: Ponding over bioretention for the 10-year storm, allowable
+  group: Bioretention
+  value: 30
+  units: in
+  status: adopted
+  applies_to: ['8.3', '9.7']
+  source: 9.12 Table 9.12-3.1 (2019); checklist 7384
+  notes: Recommended 24 in.
+
+- id: bio_ponding_100yr_max_in
+  name: Ponding over bioretention for the 100-year storm, allowable
+  group: Bioretention
+  value: 60
+  units: in
+  status: adopted
+  applies_to: ['8.3', '9.7']
+  source: 9.12 Table 9.12-3.1 (2019); checklist 7384
+  notes: Recommended 48 in.
+
+- id: bio_release_min_pct_allowable
+  name: Lowest release from bioretention with detention, as a share of the allowable rate
+  group: Bioretention
+  value: 50
+  units: '%'
+  status: adopted
+  applies_to: ['8.3', '9.7']
+  source: 9.12 (2019)
+
+- id: bio_surface_drain_max_hr
+  name: Longest time for surface ponding over bioretention to drain
+  group: Bioretention
+  value: 24
+  units: hr
+  status: conflict
+  conflict: C-025
+  applies_to: ['8.3', '8.2', '6.3']
+  source: 7.06 (2020)
+  notes: Legacy; 7.06 targets 4-12 hr and 7.07 uses 12 hr. See C-025.
+
+- id: bio_media_depth_range_in
+  name: Bioretention media depth (no trees)
+  group: Bioretention
+  value: 18-30
+  units: in
+  status: conflict
+  conflict: C-018
+  applies_to: ['8.3', '8.4', '11.8']
+  source: 7.04 (2024); 7.06 (2020)
+  notes: Placeholder from the newest current section; see C-018.
+
+- id: bio_media_depth_trees_range_in
+  name: Planter media depth with trees
+  group: Bioretention
+  value: 36-60
+  units: in
+  status: conflict
+  conflict: C-018
+  applies_to: ['8.4', '11.8']
+  source: 7.04 (2024)
+  notes: Placeholder from the newest current section; see C-018.
+
+- id: bio_media_sand_pct
+  name: Sand share of bioretention media (no trees)
+  group: Bioretention
+  value: 75-90
+  units: '%'
+  status: adopted
+  applies_to: ['8.3', '8.4', '11.8', '12.4']
+  source: 7.04 (2024); 7.06 (2020); Specifications (2023)
+
+- id: bio_media_compost_max_pct
+  name: Largest compost share of bioretention media
+  group: Bioretention
+  value: 10
+  units: '%'
+  status: conflict
+  conflict: C-018
+  applies_to: ['8.3', '8.4', '6.3', '11.8']
+  source: 7.04 (2024); 7.06 (2020)
+  notes: Placeholder from the newest current section; see C-018. The 7.07 example uses 20%.
+
+- id: bio_media_topsoil_max_pct
+  name: Largest topsoil share of bioretention media (no trees)
+  group: Bioretention
+  value: 25
+  units: '%'
+  status: adopted
+  applies_to: ['8.3', '8.4', '11.8']
+  source: 7.04 (2024); 7.06 (2020); Specifications (2023)
+
+- id: bio_media_k_ft_day
+  name: Media hydraulic conductivity k in the filter area equation
+  group: Bioretention
+  value: 2
+  units: ft/day
+  status: adopted
+  applies_to: ['8.3', '8.4']
+  source: 7.04 (2024); 7.06 Step 8 (2020); bioretention checklists
+
+- id: bio_filter_time_day
+  name: Filtration time tf in the filter area equation
+  group: Bioretention
+  value: 1
+  units: day
+  status: adopted
+  applies_to: ['8.3', '8.4']
+  source: 7.04 (2024); 7.06 Step 8 (2020)
+
+- id: bio_footprint_pct_imp
+  name: Planning-level bioretention footprint as a share of impervious area
+  group: Bioretention
+  value: 3-7
+  units: '%'
+  status: conflict
+  conflict: C-034
+  applies_to: ['8.3']
+  source: 7.06 Step 8 (2020)
+  notes: Legacy; 7.06 also says 5-10%. See C-034.
+
+- id: bio_stone_depth_min_in
+  name: Minimum stone depth below bioretention media
+  group: Bioretention
+  value: 12
+  units: in
+  status: conflict
+  conflict: C-035
+  applies_to: ['8.3', '11.8']
+  source: 7.06 (2020)
+  notes: Legacy; checklists default to 9 in. See C-035.
+
+- id: underdrain_min_diameter_in
+  name: Minimum underdrain diameter for bioretention, planters and tree trenches
+  group: Bioretention
+  value: 4
+  units: in
+  status: conflict
+  conflict: C-019
+  applies_to: ['8.3', '8.4', '6.3', '7.5', '11.8']
+  source: 7.04 (2024)
+  notes: Placeholder from the newest current section; see C-019. 7.06 says 8 in; 7.07 and Chapter 8 say 6 in; 8 in where cameras are used.
+
+- id: underdrain_coverage_pct
+  name: Share of the filter area within 1 ft of an underdrain
+  group: Bioretention
+  value: 10
+  units: '%'
+  status: adopted
+  applies_to: ['8.3', '5.3', '11.8']
+  source: 7.06 Step 10 (2020); 5.03 (2024); checklists
+
+- id: iws_hrt_target_hr
+  name: Internal water storage target hydraulic residence time
+  group: Bioretention
+  value: 6-8
+  units: hr
+  status: proposed
+  applies_to: ['8.3']
+  source: 7.06 (2020)
+  notes: Legacy section, partly updated.
+
+- id: iws_unsaturated_media_min_in
+  name: Minimum unsaturated media above internal water storage
+  group: Bioretention
+  value: 18
+  units: in
+  status: proposed
+  applies_to: ['8.3']
+  source: 7.06 (2020)
+
+- id: bio_entrance_velocity_max_fps
+  name: Largest entrance velocity into bioretention and practices in series (10-year storm)
+  group: Bioretention
+  value: 5
+  units: fps
+  status: conflict
+  conflict: C-020
+  applies_to: ['8.3', '6.3', '9.7']
+  source: 9.12 (2019); 7.07 (2016)
+  notes: Placeholder from the newest current section; see C-020. 7.06 uses 3 fps.
+
+- id: bioswale_velocity_full_credit_fps
+  name: Bioswale WQv velocity for full credit
+  group: Bioretention
+  value: 1
+  units: fps
+  status: proposed
+  applies_to: ['6.3']
+  source: 7.07 (2016)
+
+- id: bioswale_residence_full_credit_min
+  name: Bioswale average residence time for full credit
+  group: Bioretention
+  value: 10
+  units: min
+  status: proposed
+  applies_to: ['6.3']
+  source: 7.07 (2016)
+
+- id: bioswale_residence_factor_max_pct
+  name: Largest residence-time credit factor for bioswales
+  group: Bioretention
+  value: 200
+  units: '%'
+  status: conflict
+  conflict: C-069
+  applies_to: ['6.3']
+  source: 7.07 (2016)
+  notes: Legacy; policy to confirm. See C-069.
+
+- id: bioswale_min_length_ft
+  name: Minimum bioswale length
+  group: Bioretention
+  value: 100
+  units: ft
+  status: proposed
+  applies_to: ['6.3']
+  source: 7.07 (2016)
+
+- id: tree_trench_footprint_pct_imp
+  name: Planning-level tree trench footprint as a share of impervious area
+  group: Bioretention
+  value: 5-10
+  units: '%'
+  status: conflict
+  conflict: C-034
+  applies_to: ['8.4']
+  source: 7.04 (2024)
+  notes: Placeholder from the newest current section; see C-034.
+
+- id: tree_soil_within_ft
+  name: Soil volume counts only within this distance of the tree
+  group: Bioretention
+  value: 50
+  units: ft
+  status: adopted
+  applies_to: ['8.4', '4.5']
+  source: 7.04 (2024)

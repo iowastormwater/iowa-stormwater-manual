@@ -9,8 +9,8 @@ Updated at the end of every session.
 | --- | --- |
 | Organization recommendations | Done (Claude Doc, 2026-12-02); lead's first comments received |
 | Site skeleton (all pages, status labels, links to PDFs) | Done (prototype) |
-| Design values register and contradictions register | First version (prototype) |
-| Glossary with hover definitions | First version (prototype) |
+| Design values register and contradictions register | First version: 232 design values (adopted/proposed/conflict), 120 contradictions, none decided yet |
+| Glossary with hover definitions | First version: 249 terms (25 with hover off) |
 | Sample converted page | 5.06 Catch basin sumps and inserts (5.6) |
 | Demo calculator | WQv calculator |
 | Publishing (GitHub Pages) | Waiting: repository must be made public by the lead (see Open items) |
@@ -61,4 +61,5 @@ legacy and new pages.
 - Wrote the organization and content recommendations (Claude Doc).
 - Lead's feedback: weave winter into design principles; build a single-source system for values that conflict; list all contradictions; public is fine; use DNR branding; build a prototype.
 - Built the prototype site: proposed structure (90 pages), status banners, design values and contradictions registers, glossary, sample page 5.6, WQv demo calculator, publishing workflow.
+- Registers built from the review notes and checked against the source text; unverified items are marked "(unverified)" in data/conflicts.yml.
 - Note: Material for MkDocs reaches end of life May 2027; its maintained successor is Zensical (reads mkdocs.yml). Plan a migration in 2027.

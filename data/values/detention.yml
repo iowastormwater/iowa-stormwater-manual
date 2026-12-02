@@ -1,0 +1,452 @@
+# Detention practices, outlets, embankments and maintenance access. See data/README.md for the schema.
+- id: min_orifice_in
+  name: Smallest orifice diameter allowed
+  group: Detention
+  value: 3
+  units: in
+  status: conflict
+  conflict: C-023
+  applies_to: ['11.3', '9.3', '9.5', '9.6', '4.4']
+  source: 9.13 (2024); 3.02 (2023); 9.08 (2021)
+  notes: Placeholder from the newest current section; see C-023. 9.04, 9.09 and 9.10 avoid orifices under 4 in.
+
+- id: drilled_cap_threshold_in
+  name: Orifices smaller than this use a drilled cap or perforated riser
+  group: Detention
+  value: 4
+  units: in
+  status: conflict
+  conflict: C-023
+  applies_to: ['11.3', '9.3']
+  source: 9.04 (2021); 9.10 (2019)
+  notes: Placeholder from the newest current section; see C-023.
+
+- id: orifice_cd
+  name: Orifice discharge coefficient (square edge)
+  group: Detention
+  value: 0.6
+  units: ''
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04 (2021); 3.02; 9.08
+
+- id: weir_c_rectangular
+  name: Sharp-crested rectangular weir coefficient
+  group: Detention
+  value: 3.33
+  units: ''
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04 (2021); 9.08
+
+- id: weir_c_broad_crested
+  name: Broad-crested weir coefficient (low end of range)
+  group: Detention
+  value: 2.6
+  units: ''
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04 (2021); 9.08; 9.09
+
+- id: trash_rack_open_area_ratio
+  name: Trash rack open area as a multiple of the controlled orifice area
+  group: Detention
+  value: 10
+  units: ''
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04 (2021)
+
+- id: trash_rack_bar_spacing_max_in
+  name: Largest trash rack bar spacing where public entrapment is a concern
+  group: Detention
+  value: 4
+  units: in
+  status: adopted
+  applies_to: ['11.3', 3.6.6]
+  source: 9.04 (2021)
+  notes: 9.11 uses 3 in bars on pond intakes.
+
+- id: max_depth_cpv_pref_ft
+  name: Maximum rise above the outlet or pool for CPv, preferred
+  group: Detention
+  value: 2.0
+  units: ft
+  status: adopted
+  applies_to: ['9.3', '9.4', '9.5']
+  source: 9.08 Table 9.08-1-1; 9.10 Table 9.10-1.1; 9.11
+
+- id: max_depth_10yr_pref_ft
+  name: Maximum rise for the 10-year storm, preferred
+  group: Detention
+  value: 3
+  units: ft
+  status: adopted
+  applies_to: ['9.3', '9.4', '9.5']
+  source: 9.08-9.11 depth tables
+  notes: Allowable 4 ft.
+
+- id: max_depth_10yr_allow_ft
+  name: Maximum rise for the 10-year storm, allowable
+  group: Detention
+  value: 4
+  units: ft
+  status: adopted
+  applies_to: ['9.3', '9.4', '9.5']
+  source: 9.08-9.11 depth tables; detention workbooks
+
+- id: max_depth_100yr_pref_ft
+  name: Maximum rise for the 100-year storm, preferred
+  group: Detention
+  value: 5
+  units: ft
+  status: adopted
+  applies_to: ['9.3', '9.4', '9.5']
+  source: 9.08-9.11 depth tables
+  notes: Allowable 6 ft.
+
+- id: max_depth_100yr_allow_ft
+  name: Maximum rise for the 100-year storm, allowable
+  group: Detention
+  value: 6
+  units: ft
+  status: adopted
+  applies_to: ['9.3', '9.4', '9.5']
+  source: 9.08-9.11 depth tables; detention workbooks
+
+- id: dam_freeboard_ft
+  name: Dam crest above the 100-year high water (freeboard)
+  group: Detention
+  value: 1
+  units: ft
+  status: adopted
+  applies_to: ['11.9', '9.3', '9.4', '9.5']
+  source: 9.08 (2021); 9.09 (2019); workbooks
+
+- id: aux_spillway_below_crest_ft
+  name: Auxiliary spillway crest below the dam crest
+  group: Detention
+  value: 1.5
+  units: ft
+  status: adopted
+  applies_to: ['11.9', '9.3', '9.4', '9.5']
+  source: 9.08 (2021); 9.09 (2019); workbooks
+
+- id: aux_spillway_design_storm_yr
+  name: Auxiliary spillway passes this storm without overtopping (small basins and retrofits)
+  group: Detention
+  value: 500
+  units: yr
+  status: conflict
+  conflict: C-039
+  applies_to: ['11.9', '9.7']
+  source: 9.04 (2021); 9.12 (2019)
+  notes: Placeholder from the newest current section; see C-039.
+
+- id: dam_crest_width_ft
+  name: Minimum embankment crest width (6 ft if reachable from pavement, dry basins)
+  group: Detention
+  value: 10
+  units: ft
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.08 (2021); 9.09 (2019)
+
+- id: embankment_slope_max_h
+  name: Steepest embankment slope, horizontal per 1 vertical (4:1 preferred)
+  group: Detention
+  value: 3
+  units: H:1V
+  status: adopted
+  applies_to: ['11.9', '9.3', '9.5']
+  source: 9.08 (2021); 9.09 (2019)
+
+- id: basin_slope_below_cpv_h
+  name: Side slope below the CPv level, horizontal per 1 vertical
+  group: Detention
+  value: 6
+  units: H:1V
+  status: adopted
+  applies_to: ['9.3', '9.4']
+  source: 9.09; 9.10 (2019); workbooks
+
+- id: basin_floor_slope_turf_pct
+  name: Minimum dry basin floor slope with turf (0.5% with native vegetation)
+  group: Detention
+  value: 1.5
+  units: '%'
+  status: adopted
+  applies_to: ['9.3']
+  source: 9.09 p. 11 (2019)
+
+- id: basin_length_width_min
+  name: Minimum length-to-width ratio for dry basins and ponds
+  group: Detention
+  value: 2
+  units: ''
+  status: adopted
+  applies_to: ['9.3', '9.4']
+  source: 9.09 (2019); workbooks
+
+- id: no_woody_veg_from_toe_ft
+  name: No woody vegetation within this distance of the embankment toe
+  group: Detention
+  value: 25
+  units: ft
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.08 (2021)
+
+- id: access_path_width_ft
+  name: Minimum maintenance access path width
+  group: Maintenance access
+  value: 12
+  units: ft
+  status: conflict
+  conflict: C-022
+  applies_to: [3.6.2, '5.4', '9.3', '9.4', '9.5']
+  source: 5.04 (Oct 2024); 9.08 (2021); 9.09 (2019)
+  notes: Placeholder from the newest current section; see C-022. 1.04 (Sept 2024) says 15 ft.
+
+- id: access_path_cross_slope_max_pct
+  name: Largest cross slope on a maintenance access path (5% preferred)
+  group: Maintenance access
+  value: 8
+  units: '%'
+  status: adopted
+  applies_to: [3.6.2, '5.4', '9.3', '9.4', '9.5']
+  source: 1.04 (2024); 5.04 (2024); 9.08 (2021)
+
+- id: access_path_long_slope_max_pct
+  name: Largest longitudinal slope on a maintenance access path
+  group: Maintenance access
+  value: 12
+  units: '%'
+  status: adopted
+  applies_to: [3.6.2]
+  source: 1.04 (2024)
+
+- id: nonerosive_velocity_fps
+  name: Non-erosive velocity for vegetated auxiliary spillways
+  group: Detention
+  value: 5
+  units: fps
+  status: conflict
+  conflict: C-026
+  applies_to: ['11.9', '11.10']
+  source: 9.04 (2021); 5.04 (2024)
+  notes: Placeholder from the newest current section; see C-026. 9.08 allows 10 fps up to the 100-year storm.
+
+- id: outfall_velocity_surface_max_fps
+  name: Largest outfall velocity discharging to a surface channel
+  group: Detention
+  value: 10
+  units: fps
+  status: conflict
+  conflict: C-026
+  applies_to: ['11.10']
+  source: 9.08 (2021); 9.09 (2019)
+  notes: Placeholder from the newest current section; see C-026.
+
+- id: underground_storage_fs_pct
+  name: Extra storage allowance for underground systems over the preliminary estimate
+  group: Detention
+  value: 30-40
+  units: '%'
+  status: conflict
+  conflict: C-024
+  applies_to: ['9.6']
+  source: 9.13 (2024)
+  notes: Placeholder from the newest current section; see C-024.
+
+- id: underground_isolator_sump_in
+  name: Minimum sump depth at the isolator row entry structure
+  group: Detention
+  value: 24
+  units: in
+  status: adopted
+  applies_to: ['9.6']
+  source: 9.13 (2024)
+
+- id: underground_rev_drain_hr
+  name: Rev storage below an underground outlet drains within
+  group: Detention
+  value: 24
+  units: hr
+  status: adopted
+  applies_to: ['9.6']
+  source: 9.13 (2024)
+
+- id: wetland_pool_wqv_multiple
+  name: Wetland permanent pool volume as a multiple of WQv (minimum)
+  group: Detention
+  value: 1
+  units: ''
+  status: adopted
+  applies_to: ['9.5', '9.7']
+  source: 9.08 (2021); 9.12 Table 9.12-3.2
+
+- id: pond_pool_wqv_multiple
+  name: Wet pond permanent pool volume as a multiple of WQv (minimum)
+  group: Detention
+  value: 2
+  units: ''
+  status: adopted
+  applies_to: ['9.4', '9.1', '9.7']
+  source: 9.01; 9.11 (2019); 9.12 Table 9.12-3.2
+
+- id: wetland_deep_pool_max_pct
+  name: Deep pool (36 in or more) share of wetland pool surface area, maximum
+  group: Detention
+  value: 25
+  units: '%'
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 (2021); workbook 7412
+
+- id: wetland_marsh_volume_min_pct
+  name: Marsh volume, minimum share (of permanent pool or of WQv)
+  group: Detention
+  value: 25
+  units: '%'
+  status: conflict
+  conflict: C-027
+  applies_to: ['9.5']
+  source: 9.08 (2021)
+  notes: Placeholder from the newest current section; see C-027. The basis differs between pages.
+
+- id: wetland_flow_path_ratio
+  name: Wetland flow path length as a multiple of the straight-line distance
+  group: Detention
+  value: 3
+  units: ''
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 (2021); workbook 7412
+
+- id: wetland_min_drainage_area_ac
+  name: Typical minimum drainage area for a constructed wetland
+  group: Detention
+  value: 10
+  units: ac
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 (2021)
+  notes: Smaller allowed if over 65% impervious.
+
+- id: pond_min_drainage_area_ac
+  name: Minimum drainage area for a wet pond
+  group: Detention
+  value: 10
+  units: ac
+  status: adopted
+  applies_to: ['9.4']
+  source: 9.11 (2019)
+
+- id: pond_watershed_ratio_min
+  name: Minimum watershed-to-pond area ratio (20:1 preferred)
+  group: Detention
+  value: 12
+  units: ''
+  status: adopted
+  applies_to: ['9.4']
+  source: 9.11 (2019)
+
+- id: pond_design_depth_ft
+  name: Wet pond design depth (so 8-10 ft remains after sediment)
+  group: Detention
+  value: 12
+  units: ft
+  status: conflict
+  conflict: C-082
+  applies_to: ['9.4']
+  source: 9.11 (2019)
+  notes: Placeholder from the newest current section; see C-082. Workbook 7413 checks 10 ft.
+
+- id: pond_deep_area_min_pct
+  name: Share of wet pond area deeper than 8 ft (10 ft in the northern two tiers of counties)
+  group: Detention
+  value: 25
+  units: '%'
+  status: adopted
+  applies_to: ['9.4']
+  source: 9.11 (2019); workbook 7413
+
+- id: pond_shallow_area_max_pct
+  name: Largest shallow (bench) share of the wet pond area
+  group: Detention
+  value: 15
+  units: '%'
+  status: conflict
+  conflict: C-082
+  applies_to: ['9.4']
+  source: 9.11 (2019)
+  notes: Placeholder from the newest current section; see C-082. Workbook 7413 CL_2 tests 25%.
+
+- id: pond_slope_near_pool_h
+  name: Slope within 20 ft of the pond edge, horizontal per 1 vertical
+  group: Detention
+  value: 8
+  units: H:1V
+  status: adopted
+  applies_to: ['9.4', 3.6.6]
+  source: 9.11 (2019); workbook 7413
+
+- id: pond_intake_depth_ft
+  name: First-stage withdrawal depth below the permanent pool
+  group: Detention
+  value: 3-4
+  units: ft
+  status: adopted
+  applies_to: ['9.4', '11.3']
+  source: 9.11 (2019)
+
+- id: shallow_zone_depth_ft
+  name: Depth separating shallow and deep zones in pond and wetland blends
+  group: Detention
+  value: 1.5
+  units: ft
+  status: conflict
+  conflict: C-106
+  applies_to: ['9.7', '9.4', '9.5']
+  source: 9.12 (2019); workbook 7412
+  notes: Placeholder from the newest current section; see C-106. Wet pond workbook uses a 3 ft default.
+
+- id: safety_bench_width_ft
+  name: Wetland safety bench width around the deep pool
+  group: Detention
+  value: 10
+  units: ft
+  status: adopted
+  applies_to: ['9.5', 3.6.6]
+  source: 9.08 (2021)
+  notes: 'Wet ponds: 4-6 ft at 2-3 ft depth or 6-10 ft at 1-2 ft depth (9.11).'
+
+- id: pretreat_dry_basin_pct_wqv
+  name: Forebay volume for dry basins, even if not managing WQv
+  group: Detention
+  value: 10
+  units: '%'
+  status: conflict
+  conflict: C-005
+  applies_to: ['9.3']
+  source: 9.09 (2019)
+  notes: Placeholder from the newest current section; see C-005.
+
+- id: retrofit_large_site_ac
+  name: Drainage area dividing small and large detention retrofits
+  group: Detention
+  value: 40
+  units: ac
+  status: adopted
+  applies_to: ['9.7']
+  source: 9.12 (2019)
+
+- id: forebay_cleanout_years
+  name: Typical wetland forebay cleanout interval (or at half full)
+  group: Detention
+  value: 5
+  units: yr
+  status: adopted
+  applies_to: ['9.5', 3.6.2]
+  source: 9.08 (2021)

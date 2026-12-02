@@ -81,7 +81,7 @@ calculators built in.
 - **Every design value stored once.** Numbers in the text come from the
   [design values register](reference/design-values.md). Change a value there and every page and
   calculator updates. Values still in dispute are flagged in orange, like this:
-  <a class="dv dv-conflict" href="reference/design-values/">4 ft <span class="dv-flag">!</span></a>.
+  {{ v('gw_separation_ft') }} (separation to groundwater, which the original chapters give as either 2 or 4 ft).
 - **Contradictions tracked in the open.** The [contradictions register](reference/contradictions.md)
   lists every place the original chapters disagree. Each affected page lists its open issues.
 - **Clear status on every page.** Current, Legacy, Draft or Planned. See

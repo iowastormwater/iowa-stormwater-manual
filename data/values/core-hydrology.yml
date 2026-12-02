@@ -44,3 +44,363 @@
   status: adopted
   applies_to: ["3.3", "4.5"]
   source: "IDALS checklists; 3.01"
+
+- id: rev_depth_in
+  name: Recharge (runoff reduction) volume target depth over impervious area
+  group: Unified Sizing Criteria
+  value: 1
+  units: in
+  status: conflict
+  conflict: C-008
+  applies_to: ['4.3', '4.5']
+  source: '3.01 Eq 3.01-2-1 (2019); 1.04 #2 (2024)'
+  notes: Placeholder from the newest current section; see C-008. 1.04 allows a 0.5 in local goal; 2.07 and old 1.04 use HSG-based depths.
+
+- id: rev_impervious_factor
+  name: Recharge volume factor applied to impervious area (Rev = factor x impervious area x depth)
+  group: Unified Sizing Criteria
+  value: 0.95
+  units: ''
+  status: conflict
+  conflict: C-008
+  applies_to: ['4.3']
+  source: 3.01 Eq 3.01-2-1 (2019)
+  notes: Placeholder from the newest current section; see C-008.
+
+- id: rev_drawdown_hr
+  name: Time within which volume credited to Rev must be used or exfiltrated
+  group: Unified Sizing Criteria
+  value: 72
+  units: hr
+  status: adopted
+  applies_to: ['4.3', '10.3', '8.3']
+  source: 3.01 (2019)
+
+- id: cpv_storm_return_yr
+  name: Channel protection volume (CPv) design storm, 24-hour
+  group: Unified Sizing Criteria
+  value: 1
+  units: yr
+  status: adopted
+  applies_to: ['4.3', '4.4', '9.3']
+  source: '3.01 (2019); 1.04 #4 (2024)'
+
+- id: cpv_drawdown_min_hr
+  name: Minimum extended detention (drawdown) time for CPv
+  group: Unified Sizing Criteria
+  value: 24
+  units: hr
+  status: adopted
+  applies_to: ['4.3', '4.4', '9.3', '9.4', '9.5']
+  source: '3.01 (2019); 1.04 #4 (2024); 9.08-9.11'
+
+- id: cpv_drawdown_max_hr
+  name: Maximum time for full drawdown of CPv storage
+  group: Unified Sizing Criteria
+  value: 72
+  units: hr
+  status: proposed
+  applies_to: ['4.3', '11.5']
+  source: Engineering Technical Documents; 9.03-3 (24-72 hr drawdown check)
+  notes: Not stated in 3.01; recommended in the technical documents template.
+
+- id: cpv_ponding_max_ft
+  name: Maximum CPv ponding depth above the lowest outlet (allowable)
+  group: Unified Sizing Criteria
+  value: 2.5
+  units: ft
+  status: adopted
+  applies_to: ['4.3', '9.3', '9.4', '9.5']
+  source: 9.08 Table 9.08-1-1; 9.10 Table 9.10-1.1; 9.11 (2019-2021); Engineering Technical Documents
+  notes: Preferred 2.0 ft.
+
+- id: qp_storms_yr
+  name: Overbank flood protection (Qp) storms
+  group: Unified Sizing Criteria
+  value: 2, 5 and 10
+  units: yr
+  status: conflict
+  conflict: C-007
+  applies_to: ['4.3', '9.1']
+  source: '3.01 (2019); 1.04 #5 (2024)'
+  notes: Placeholder from the newest current section; see C-007. Legacy pages use the 5-year or 25-year storm.
+
+- id: qf_storms_yr
+  name: Extreme flood protection (Qf) storms
+  group: Unified Sizing Criteria
+  value: 25, 50 and 100
+  units: yr
+  status: adopted
+  applies_to: ['4.3', '9.1']
+  source: '3.01 (2019); 1.04 #6 (2024)'
+
+- id: release_rate_basis
+  name: Allowable release rate for the 2- to 100-year storms
+  group: Unified Sizing Criteria
+  value: Lesser of same-event natural rate and existing 5-yr rate
+  units: ''
+  status: conflict
+  conflict: C-006
+  applies_to: ['4.3', '9.2', '12.2']
+  source: 3.01 (2019); 9.02 (2019); 9.08 (2021); 9.13 (2024); IDALS workbooks
+  notes: Placeholder from the newest current section; see C-006. 3.01 makes the 5-yr existing check optional.
+
+- id: natural_cn_max
+  name: Highest curve number allowed for the natural (meadow) condition
+  group: Unified Sizing Criteria
+  value: 71
+  units: ''
+  status: conflict
+  conflict: C-009
+  applies_to: ['4.3', '2.3']
+  source: 3.01 (2019)
+  notes: Placeholder from the newest current section; see C-009. Templates use 58 as the default cap.
+
+- id: natural_cn_local_cap
+  name: Optional local cap on the natural-condition curve number (HSG B meadow)
+  group: Unified Sizing Criteria
+  value: 58
+  units: ''
+  status: adopted
+  applies_to: ['4.3', '2.3']
+  source: 3.01 (2019); 3.01 appendix (Ankeny study)
+
+- id: cn_meadow_hsg_a
+  name: Curve number, meadow in good condition (natural condition), HSG A
+  group: Curve numbers
+  value: 30
+  units: ''
+  status: adopted
+  applies_to: ['4.3', '4.8', '3.4']
+  source: 3.01; 2.05; 11 Table 11-2-1
+
+- id: cn_meadow_hsg_b
+  name: Curve number, meadow in good condition (natural condition), HSG B
+  group: Curve numbers
+  value: 58
+  units: ''
+  status: adopted
+  applies_to: ['4.3', '4.8', '3.4']
+  source: 3.01; 2.05; 11 Table 11-2-1
+
+- id: cn_meadow_hsg_c
+  name: Curve number, meadow in good condition (natural condition), HSG C
+  group: Curve numbers
+  value: 71
+  units: ''
+  status: adopted
+  applies_to: ['4.3', '4.8', '3.4']
+  source: 3.01; 2.05; 11 Table 11-2-1
+
+- id: cn_meadow_hsg_d
+  name: Curve number, meadow in good condition (natural condition), HSG D
+  group: Curve numbers
+  value: 78
+  units: ''
+  status: adopted
+  applies_to: ['4.3', '4.8', '3.4']
+  source: 3.01; 2.05; 11 Table 11-2-1
+
+- id: cn_impervious
+  name: Curve number for impervious surfaces (and pond or permeable pavement surfaces)
+  group: Curve numbers
+  value: 98
+  units: ''
+  status: adopted
+  applies_to: ['4.8', '4.5']
+  source: 2.05; IDALS workbooks; Engineering Technical Documents
+
+- id: ia_ratio
+  name: Initial abstraction ratio Ia/S in the curve number runoff equation
+  group: Curve numbers
+  value: 0.2
+  units: ''
+  status: adopted
+  applies_to: ['4.8']
+  source: 2.05; 2.06; 2.07
+  notes: Stated in legacy hydrology pages; a note on Ia = 0.05S research is recommended.
+
+- id: cn_s_constant
+  name: Constant in the retention equation S = constant/CN - 10
+  group: Curve numbers
+  value: 1000
+  units: ''
+  status: conflict
+  conflict: C-071
+  applies_to: ['4.8']
+  source: 2.06 Eq C3-S7-9; 2.07 Eq C3-S8-4
+  notes: Correct value. 2.05 Eq C3-S5-4 misprints it as 100; see C-071.
+
+- id: peak_rate_factor
+  name: NRCS unit hydrograph peak rate factor for Iowa
+  group: Hydrographs
+  value: 484
+  units: ''
+  status: proposed
+  applies_to: ['4.9', '11.5']
+  source: 2.06; 2.05 (WinTR-55); Engineering Technical Documents
+  notes: Stated only in legacy sections and the template.
+
+- id: rational_max_area_ac
+  name: Largest drainage area for the Rational method (peak flow only, not storage)
+  group: Hydrology methods
+  value: 20
+  units: ac
+  status: conflict
+  conflict: C-010
+  applies_to: ['4.7', '4.1']
+  source: 2.02 (under 20 ac); Engineering Technical Documents
+  notes: Placeholder from the newest current section; see C-010. No current section states it; 20 ac is the newer and more common limit (2.01 and 2.04 say 160 ac).
+
+- id: tc_min_min
+  name: Minimum time of concentration
+  group: Hydrology methods
+  value: 5
+  units: min
+  status: conflict
+  conflict: C-011
+  applies_to: ['4.6', '4.7']
+  source: Engineering Technical Documents; 2.03 (0.1 hr)
+  notes: Placeholder from the newest current section; see C-011. No current section states it; 2.03 uses 0.1 hr (6 min).
+
+- id: sheet_flow_max_ft
+  name: Maximum sheet-flow length in time of concentration calculations
+  group: Hydrology methods
+  value: 100
+  units: ft
+  status: proposed
+  applies_to: ['4.6']
+  source: 2.03; Engineering Technical Documents (50 ft lawn post-development)
+  notes: Legacy section; template limits developed lawn sheet flow to 50 ft.
+
+- id: time_step_small_min
+  name: Hydrograph time step for subareas under 10 ac
+  group: Hydrology methods
+  value: 1
+  units: min
+  status: conflict
+  conflict: C-032
+  applies_to: ['4.13', '11.5', '4.3']
+  source: 3.01 (2019); 9.03 (2019)
+  notes: Placeholder from the newest current section; see C-032. 9.02 applies the 1-min step below 20 ac.
+
+- id: time_step_large_min
+  name: Hydrograph time step for subareas of 10 ac or more
+  group: Hydrology methods
+  value: 2
+  units: min
+  status: adopted
+  applies_to: ['4.13', '11.5', '4.3']
+  source: 3.01 (2019); 9.03 (2019)
+
+- id: stage_storage_interval_ft
+  name: Largest stage interval in stage-storage tables submitted for review
+  group: Hydrology methods
+  value: 1
+  units: ft
+  status: adopted
+  applies_to: ['11.5', '12.2']
+  source: 9.03-3 (2019)
+  notes: 9.03 suggests 0.5-1 ft increments.
+
+- id: detention_storage_fs
+  name: Safety factor on the preliminary detention storage estimate (surface basins)
+  group: Detention storage
+  value: 1.15
+  units: ''
+  status: conflict
+  conflict: C-024
+  applies_to: ['9.2', '9.3', '9.4', '9.5']
+  source: 9.02 (2019); 9.08 (2021); 9.10 (2019)
+  notes: Placeholder from the newest current section; see C-024. Permeable pavement workbooks use 1.2.
+
+- id: downstream_ten_pct
+  name: Downstream analysis extends to the point where the site is this share of the drainage area
+  group: Downstream assessment
+  value: 10
+  units: '%'
+  status: adopted
+  applies_to: ['4.12']
+  source: '1.04 #7 (2024); 9.07; C3-S10'
+
+- id: structure_freeboard_100yr_ft
+  name: Lowest opening of structures above the 100-year high water near BMPs and overland flow paths
+  group: Overland flow
+  value: 1
+  units: ft
+  status: adopted
+  applies_to: ['4.3', '4.11']
+  source: 3.01-3.C (2019)
+
+- id: structure_freeboard_floodplain_ft
+  name: Lowest opening above the 100-year high water in FEMA floodplains or watersheds over 80 ac
+  group: Overland flow
+  value: 3
+  units: ft
+  status: adopted
+  applies_to: ['4.3', '4.11']
+  source: 3.01-3.C (2019)
+
+- id: wq_storm_exceedance_pct
+  name: Share of rainfall events at or below the water quality storm
+  group: Unified Sizing Criteria
+  value: 90
+  units: '%'
+  status: conflict
+  conflict: C-048
+  applies_to: ['4.2', '4.4']
+  source: 2.02 (90.6%, Ames 1960-2006); 1.04; 3.01
+  notes: Placeholder from the newest current section; see C-048. 9.12 says 98% of events fall below the CPv level.
+
+- id: rainfall_24hr_1yr_central_in
+  name: 24-hour rainfall, 1-year, central Iowa (Section 5), NOAA Atlas 14
+  group: Design rainfall
+  value: 2.67
+  units: in
+  status: conflict
+  conflict: C-045
+  applies_to: ['4.2']
+  source: 2.02 Table C3-S2-3; 1.04 example (2024); 3.01 off-site example
+  notes: Placeholder from the newest current section; see C-045. Bulletin 71 value 2.38 in and 2.91 in still used in 2.07, 3.02 and 7.06.
+
+- id: rainfall_24hr_2yr_central_in
+  name: 24-hour rainfall, 2-year, central Iowa (Section 5), NOAA Atlas 14
+  group: Design rainfall
+  value: 3.08
+  units: in
+  status: conflict
+  conflict: C-045
+  applies_to: ['4.2']
+  source: 2.02 Table C3-S2-3; 3.01 off-site example
+  notes: Placeholder from the newest current section; see C-045. Bulletin 71 value 2.91 in still used in 3.02 and 7.06.
+
+- id: rainfall_24hr_10yr_central_in
+  name: 24-hour rainfall, 10-year, central Iowa (Section 5), NOAA Atlas 14
+  group: Design rainfall
+  value: 4.46
+  units: in
+  status: conflict
+  conflict: C-045
+  applies_to: ['4.2']
+  source: 2.02 Table C3-S2-3; 5.05 example (2024)
+  notes: Placeholder from the newest current section; see C-045. Bulletin 71 value 4.27 in used in 2.07 and 7.06.
+
+- id: rainfall_24hr_100yr_central_in
+  name: 24-hour rainfall, 100-year, central Iowa (Section 5), NOAA Atlas 14
+  group: Design rainfall
+  value: 7.12
+  units: in
+  status: adopted
+  applies_to: ['4.2']
+  source: 2.02 Table C3-S2-3; 1.04 example (2024); 3.01 off-site example
+
+- id: mean_storm_depth_in
+  name: Mean storm depth P6 (for capture-volume methods)
+  group: Design rainfall
+  value: 0.62
+  units: in
+  status: conflict
+  conflict: C-051
+  applies_to: ['4.4']
+  source: 2.02 (Ames)
+  notes: Legacy only; 3.02 uses 0.57 in. See C-051.

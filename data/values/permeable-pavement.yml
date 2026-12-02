@@ -1,0 +1,156 @@
+# Permeable pavement. See data/README.md for the schema.
+- id: pp_separation_ft
+  name: Separation from top of subgrade to seasonal high water table (else liner and underdrain)
+  group: Permeable pavement
+  value: 2
+  units: ft
+  status: conflict
+  conflict: C-001
+  applies_to: ['7.5']
+  source: 8 (2019)
+  notes: Placeholder from the newest current section; see C-001.
+
+- id: pp_setback_foundation_ft
+  name: Setback from building foundations
+  group: Permeable pavement
+  value: 10
+  units: ft
+  status: conflict
+  conflict: C-017
+  applies_to: ['7.5']
+  source: 8 (2019)
+  notes: Placeholder from the newest current section; see C-017.
+
+- id: pp_setback_private_well_ft
+  name: Setback from private wells and septic systems
+  group: Permeable pavement
+  value: 100
+  units: ft
+  status: conflict
+  conflict: C-002
+  applies_to: ['7.5']
+  source: 8 (2019)
+  notes: Placeholder from the newest current section; see C-002.
+
+- id: pp_setback_public_well_ft
+  name: Setback from public water supply wells or upgradient hotspots
+  group: Permeable pavement
+  value: 1000
+  units: ft
+  status: conflict
+  conflict: C-002
+  applies_to: ['7.5']
+  source: 8 (2019)
+  notes: Placeholder from the newest current section; see C-002.
+
+- id: pp_measured_rate_divisor
+  name: Divisor applied to measured subgrade infiltration rates
+  group: Permeable pavement
+  value: 2
+  units: ''
+  status: conflict
+  conflict: C-004
+  applies_to: ['7.5']
+  source: 8 (2019)
+  notes: Placeholder from the newest current section; see C-004.
+
+- id: pp_storage_porosity
+  name: Porosity of No. 2 and No. 57 storage (bedding not counted)
+  group: Permeable pavement
+  value: 0.35
+  units: ''
+  status: conflict
+  conflict: C-015
+  applies_to: ['7.5']
+  source: 8 Step 5 (2019); PP workbooks
+  notes: Placeholder from the newest current section; see C-015.
+
+- id: pp_subdrain_min_diameter_in
+  name: Minimum permeable pavement underdrain diameter (8 in for camera inspection)
+  group: Permeable pavement
+  value: 6
+  units: in
+  status: conflict
+  conflict: C-028
+  applies_to: ['7.5', '12.4']
+  source: 8 (2019)
+  notes: Placeholder from the newest current section; see C-028. Specifications give 4 in laterals.
+
+- id: pp_subdrain_spacing_ft
+  name: Typical underdrain spacing (collection length = area x 10% / 2)
+  group: Permeable pavement
+  value: 20
+  units: ft
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 Step 7 (2019); PP workbooks
+
+- id: pp_paver_bedding_in
+  name: No. 8 bedding layer under pavers
+  group: Permeable pavement
+  value: 2
+  units: in
+  status: conflict
+  conflict: C-028
+  applies_to: ['7.5', '12.4']
+  source: 8 Table C8-S1-1 (2019)
+  notes: Placeholder from the newest current section; see C-028. Specifications say 1.5-2 in.
+
+- id: pp_filter_layer_in
+  name: No. 57 filter (choker) layer under pavers and porous asphalt
+  group: Permeable pavement
+  value: 4
+  units: in
+  status: adopted
+  applies_to: ['7.5', '12.4']
+  source: 8 Table C8-S1-1 (2019); Specifications (2023)
+
+- id: pp_aggregate_beyond_footprint_pct
+  name: Largest share of required storage that may extend beyond the pavement footprint
+  group: Permeable pavement
+  value: 10
+  units: '%'
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 Part C (2019)
+
+- id: pp_conveyance_storm_yr
+  name: Storms above this return period need an overflow conveyance path
+  group: Permeable pavement
+  value: 10
+  units: yr
+  status: conflict
+  conflict: C-029
+  applies_to: ['7.5']
+  source: 8 example (2019)
+  notes: Chapter 8 says 5-year in the text and 10-year in the example; neither is newer. See C-029.
+
+- id: pp_sweep_per_yr
+  name: Minimum vacuum or sweeping events per year (spring and fall)
+  group: Permeable pavement
+  value: 2
+  units: ''
+  status: adopted
+  applies_to: ['7.5', 3.6.2]
+  source: 8 (2019)
+
+- id: pp_min_pc_void_pct
+  name: Pervious concrete void content range
+  group: Permeable pavement
+  value: 15-25
+  units: '%'
+  status: proposed
+  applies_to: ['7.5', '12.4']
+  source: Specifications (2023)
+  notes: Only in the specifications.
+
+- id: pp_wb_storage_fs
+  name: Storage safety factor used in the permeable pavement detention workbooks
+  group: Permeable pavement
+  value: 1.2
+  units: ''
+  status: conflict
+  conflict: C-024
+  applies_to: ['7.5', '12.3']
+  source: Workbooks 8944, 8946
+  notes: Spreadsheet only; 9.02 uses 1.15. See C-024.

@@ -6,7 +6,8 @@
   group: Pretreatment - catch basin sumps
   value: 10
   units: "%"
-  status: adopted
+  status: conflict
+  conflict: C-060
   applies_to: ["5.6"]
   source: "5.06-1 C (ESSENTIAL); 5.06-8 checklist"
   notes: "Same 10% cap as the 5.01 pretreatment credit rule."
@@ -25,7 +26,8 @@
   group: Pretreatment - catch basin sumps
   value: 10
   units: "%"
-  status: adopted
+  status: conflict
+  conflict: C-005
   applies_to: ["5.6"]
   source: "5.06-1 D, Storage (TARGET); 5.06-8 checklist"
   notes: "Matches the 5.04 forebay rule (10% WQv). See contradictions register: pretreatment sizing."
@@ -35,7 +37,8 @@
   group: Pretreatment - catch basin sumps
   value: 5
   units: "%"
-  status: adopted
+  status: conflict
+  conflict: C-021
   applies_to: ["5.6"]
   source: "5.06-1 D, Storage (TARGET); 5.06-8 checklist"
   notes: "5.04 asks only 2.5% WQv for micro-forebays ahead of the same practices. See contradictions register: pretreatment sizing."

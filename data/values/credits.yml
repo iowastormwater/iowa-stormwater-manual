@@ -1,0 +1,309 @@
+# Site design credits: soil quality restoration, trees, treatment trains, harvesting. See data/README.md.
+- id: sqr_cn_good_hsg_b
+  name: Curve number, open space with 8 in or more of soil quality restoration, HSG B
+  group: Credits
+  value: 61
+  units: ''
+  status: conflict
+  conflict: C-063
+  applies_to: ['4.5', '3.3', '4.8']
+  source: 7.03 (TR-55 good); IDALS workbooks; SWMP template
+  notes: Placeholder from the workbooks (39/61/74/80 for HSG A-D). The rule is not stated in a current section; see C-063.
+
+- id: sqr_cn_fair_hsg_b
+  name: Curve number, open space with 4-8 in of soil quality restoration, HSG B
+  group: Credits
+  value: 69
+  units: ''
+  status: conflict
+  conflict: C-063
+  applies_to: ['4.5', '3.3', '4.8']
+  source: 7.03 (TR-55 fair); IDALS workbooks
+  notes: 'Workbooks: 49/69/79/84 for HSG A-D. See C-063.'
+
+- id: sqr_cn_poor_hsg_b
+  name: Curve number, open space with less than 4 in of soil quality restoration, HSG B
+  group: Credits
+  value: 79
+  units: ''
+  status: conflict
+  conflict: C-063
+  applies_to: ['4.5', '3.3', '4.8']
+  source: 7.03 (TR-55 poor); IDALS workbooks
+  notes: 'Workbooks: 68/79/86/89 for HSG A-D. See C-063.'
+
+- id: cn_row_crop_hsg_b
+  name: Curve number, row crop contoured with crop residue, good, HSG B (existing condition)
+  group: Credits
+  value: 74
+  units: ''
+  status: proposed
+  applies_to: ['4.3', '4.8']
+  source: IDALS workbooks; 1.04 example; SWMP template
+  notes: 'Workbooks: 64/74/81/85 for HSG A-D.'
+
+- id: unique_area_cn_default
+  name: Default curve number for user-defined "unique" or "other" areas (e.g. green roofs)
+  group: Credits
+  value: 92
+  units: ''
+  status: proposed
+  applies_to: ['4.5']
+  source: IDALS detention and permeable pavement workbooks
+  notes: Spreadsheet only.
+
+- id: sqr_target_depth_in
+  name: Soil quality restoration depth for full credit (healthy soil profile)
+  group: Credits
+  value: 8
+  units: in
+  status: proposed
+  applies_to: ['3.3', '4.5']
+  source: 7.03 (2016); 3.01 examples; Specifications (2023)
+  notes: Legacy section and examples.
+
+- id: sqr_storage_8in_5pct_in
+  name: Water storage in 8 in of restored soil at 5% organic matter
+  group: Credits
+  value: 2.22
+  units: in
+  status: adopted
+  applies_to: ['3.3', '4.5', '5.3']
+  source: 3.01 Example 2 (2019); 5.03 (2024); 7.03 (2016)
+
+- id: sqr_avail_water_1pct_in_per_in
+  name: Available water capacity of restored silt loam at 1% organic matter
+  group: Credits
+  value: 0.13
+  units: in/in
+  status: adopted
+  applies_to: ['3.3', '4.5']
+  source: 7.03 Table C5-S6-6; 5.03 Table 5.03-1-2 (2024)
+  notes: Rises to 0.39 in/in at 8% organic matter.
+
+- id: sqr_avail_water_8pct_in_per_in
+  name: Available water capacity of restored silt loam at 8% organic matter
+  group: Credits
+  value: 0.39
+  units: in/in
+  status: adopted
+  applies_to: ['3.3', '4.5']
+  source: 7.03 Table C5-S6-6; 5.03 Table 5.03-1-2 (2024)
+
+- id: sqr_adjacent_divisor_in
+  name: Excess soil storage is divided by this depth to get the adjacent impervious area multiplier
+  group: Credits
+  value: 1.1875
+  units: in
+  status: proposed
+  applies_to: ['3.3', '4.5']
+  source: 7.03 Table C5-S6-8 (2016)
+  notes: Legacy section.
+
+- id: sqr_adjacent_max_slope_pct
+  name: Steepest slope for counting restored soil toward adjacent impervious area
+  group: Credits
+  value: 6
+  units: '%'
+  status: proposed
+  applies_to: ['3.3', '4.5']
+  source: 7.03 (2016)
+
+- id: sqr_om_min_pct
+  name: Minimum organic matter for a healthy soil profile (3-5% preferred)
+  group: Credits
+  value: 2
+  units: '%'
+  status: proposed
+  applies_to: ['3.3']
+  source: 7.03 (2016)
+
+- id: sqr_bulk_density_max_g_cm3
+  name: Highest bulk density for a healthy soil profile
+  group: Credits
+  value: 1.3
+  units: g/cm3
+  status: conflict
+  conflict: C-096
+  applies_to: ['3.3', '12.4']
+  source: 7.03 (2016); Specifications (2023)
+  notes: Printed as "80 lb/ft"; see C-096.
+
+- id: sqr_penetrometer_max_psi
+  name: Highest rod penetrometer reading to 8 in depth
+  group: Credits
+  value: 200
+  units: psi
+  status: proposed
+  applies_to: ['3.3', '12.4']
+  source: 7.03 (2016); Specifications (2023)
+  notes: Stricter than the Minnesota value (300 psi); confirm the basis.
+
+- id: sqr_shovel_tests_per_ac
+  name: Shovel test holes per acre for SQR verification (minimum 1)
+  group: Credits
+  value: 1
+  units: ''
+  status: adopted
+  applies_to: ['3.3', '12.4']
+  source: 7.03 (2016); Specifications (2023)
+
+- id: sqr_penetrometer_tests_per_ac
+  name: Penetrometer tests per acre for SQR verification (minimum 10)
+  group: Credits
+  value: 10
+  units: ''
+  status: adopted
+  applies_to: ['3.3', '12.4']
+  source: 7.03 (2016); Specifications (2023)
+
+- id: sqr_test_depth_below_tillage_in
+  name: Verification test depth below the tillage or treated depth
+  group: Credits
+  value: 4
+  units: in
+  status: conflict
+  conflict: C-043
+  applies_to: ['3.3', '12.4']
+  source: 7.03 (2016)
+  notes: Legacy; the specification says 2 in. See C-043.
+
+- id: compost_topsoil_equivalent_in
+  name: Depth of topsoil replaced by 1 in of compost in SQR
+  group: Credits
+  value: 3
+  units: in
+  status: conflict
+  conflict: C-030
+  applies_to: ['3.3', '12.4']
+  source: 7.03 (2016); Specifications (2023)
+  notes: Chapter 11 discourages compost under native plantings. See C-030.
+
+- id: treatment_min_pct_wqv
+  name: Minimum share of its WQv a practice must treat to earn any credit
+  group: Credits
+  value: 30
+  units: '%'
+  status: conflict
+  conflict: C-062
+  applies_to: ['4.5', '9.7', '8.4', '12.3']
+  source: 9.12 (2019, in editing braces); 7.04 (2024)
+  notes: Placeholder from the newest current section; see C-062. Workbooks apply it differently.
+
+- id: treatment_max_pct_wqv
+  name: Largest share of its contributing WQv a single practice may claim (no over-treatment trading)
+  group: Credits
+  value: 100
+  units: '%'
+  status: adopted
+  applies_to: ['4.5', '9.7']
+  source: 9.12 (2019)
+
+- id: tree_credit_max_distance_ft
+  name: Tree trunk within this distance of impervious surface to earn canopy credit
+  group: Credits
+  value: 20
+  units: ft
+  status: adopted
+  applies_to: ['4.5', '8.4']
+  source: 7.04 appendix A (2024)
+
+- id: tree_ic_conifer_in
+  name: Canopy interception depth credited per conifer tree
+  group: Credits
+  value: 0.4
+  units: in
+  status: conflict
+  conflict: C-097
+  applies_to: ['4.5', '8.4']
+  source: 7.04 appendix A (2024)
+  notes: Defined in feet but tabulated in inches; see C-097.
+
+- id: tree_ic_deciduous_in
+  name: Canopy interception depth credited per deciduous tree
+  group: Credits
+  value: 0.14
+  units: in
+  status: conflict
+  conflict: C-097
+  applies_to: ['4.5', '8.4']
+  source: 7.04 appendix A (2024)
+  notes: See C-097.
+
+- id: tree_canopy_small_sf
+  name: Canopy area credited for a small tree (medium 490, medium-large 600, large 710)
+  group: Credits
+  value: 320
+  units: sf
+  status: adopted
+  applies_to: ['4.5', '8.4']
+  source: 7.04 appendix A (2024)
+
+- id: tree_canopy_large_sf
+  name: Canopy area credited for a large tree
+  group: Credits
+  value: 710
+  units: sf
+  status: adopted
+  applies_to: ['4.5', '8.4']
+  source: 7.04 appendix A (2024)
+
+- id: tree_soil_small_individual_cf
+  name: Soil volume for a small tree (individual pit)
+  group: Credits
+  value: 640
+  units: cf
+  status: adopted
+  applies_to: ['8.4', '4.5']
+  source: 7.04 Table 7.04-2-1 (2024)
+  notes: Shared pits 430 cf.
+
+- id: tree_soil_large_individual_cf
+  name: Soil volume for a large tree (individual pit)
+  group: Credits
+  value: 1420
+  units: cf
+  status: adopted
+  applies_to: ['8.4', '4.5']
+  source: 7.04 Table 7.04-2-1 (2024)
+  notes: Shared pits 950 cf.
+
+- id: rwh_wqv_credit_divisor_pct
+  name: Share of annual rainfall volume from storms of 1.25 in or less (divisor for harvesting credit)
+  group: Credits
+  value: 69.67
+  units: '%'
+  status: conflict
+  conflict: C-065
+  applies_to: ['10.3', '4.5']
+  source: 6.03 Table 6.03-2-8 (2025)
+  notes: Placeholder from the newest current section; see C-065. Based on the Ames 1960-2006 record.
+
+- id: rwh_yield_gal_per_in_1000sf
+  name: Harvest yield per inch of rain per 1,000 sq ft of roof
+  group: Credits
+  value: 620
+  units: gal
+  status: adopted
+  applies_to: ['10.3']
+  source: 6.03 (2025)
+  notes: Efficiency 90% for hard surfaces, 35-50% for vegetated surfaces.
+
+- id: green_roof_storage_in_per_in
+  name: Green roof storage per inch of growing media
+  group: Credits
+  value: 0.2
+  units: in
+  status: proposed
+  applies_to: ['10.2', '4.5']
+  source: 6.02 Table C17-S1-6 (2015)
+  notes: Legacy section.
+
+- id: native_cover_year3_pct
+  name: Native planting cover required by year 3 (90% native)
+  group: Credits
+  value: 95
+  units: '%'
+  status: adopted
+  applies_to: ['3.4']
+  source: 11 (2024 draft)

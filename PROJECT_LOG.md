@@ -14,6 +14,7 @@ Updated at the end of every session.
 | Sample converted page | 5.06 Catch basin sumps and inserts (5.6) |
 | Demo calculator | WQv calculator |
 | Publishing (GitHub Pages) | Live at https://iowastormwater.github.io/iowa-stormwater-manual/ (repository public; Pages source = GitHub Actions) |
+| Original text import | Done 2026-12-02: unedited visible text of 49 pages' source sections (1,328 PDF pages) pulled in under each outline (web status "imported") |
 | Phase 1 (foundations) onward | Not started |
 
 ## Open items and questions for the lead
@@ -63,4 +64,6 @@ legacy and new pages.
 - Lead's feedback: weave winter into design principles; build a single-source system for values that conflict; list all contradictions; public is fine; use DNR branding; build a prototype.
 - Built the prototype site: proposed structure (90 pages), status banners, design values and contradictions registers, glossary, sample page 5.6, WQv demo calculator, publishing workflow.
 - Registers built from the review notes and checked against the source text; unverified items are marked "(unverified)" in data/conflicts.yml.
+- Lead asked to simplify the front page for sharing and explain contradictions; done. Drafted a share email in the lead's voice (in chat; not sent).
+- Imported the unedited original text into 49 pages (scripts in `scripts/original-text/`). Only text confirmed visible by OCR is kept, so hidden PDF text is excluded; this also drops some table values and figure labels (about 1,300 lines of 71,000), noted on each page. Not imported: superseded old 1.04/1.05 in the old Ch 1 PDF, the SWMP Word template, glossary 9.14 (replaced by the site glossary), spreadsheets, and image-only NRI maps. After any re-import, search docs for hidden strings before committing.
 - Note: Material for MkDocs reaches end of life May 2027; its maintained successor is Zensical (reads mkdocs.yml). Plan a migration in 2027.

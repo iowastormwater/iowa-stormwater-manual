@@ -58,6 +58,7 @@ prefer to give instructions first and react to a concrete prototype.
 - `scripts/check_data.py` runs before every build; `scripts/make_outline_pages.py` creates outline
   pages for new entries in pages.yml (never overwrites).
 - Pushing to `main` builds and publishes via `.github/workflows/deploy.yml` (`mkdocs build --strict`).
+- `scripts/original-text/`: imports the unedited original text (visible text only) into pages between ORIGINAL-TEXT markers. Converting a page means replacing that block with converted content.
 - Local preview: `pip install -r requirements.txt && mkdocs serve`.
 
 ## Rules for converting a section

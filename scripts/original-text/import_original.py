@@ -79,8 +79,9 @@ INTRO = """## Original text (unedited)
 !!! warning "Unedited text from the original manual"
     This is the text of the original section, pulled in automatically so reviewers can see where
     the content lands in the new structure. It has **not** been edited, checked or reorganized, and
-    it may contain extraction errors. Tables, equations and figures do not convert well: use the
-    **PDF page** links to see the original page. Numbers here are not linked to the
+    it may contain extraction errors. Tables, equations and figures do not convert well, and some
+    table values and figure labels are left out on purpose (only text confirmed visible on the page
+    is kept). Use the **PDF page** links to see the original page. Numbers here are not linked to the
     [design values register]({up}reference/design-values.md), and contradictions in this text are
     tracked in the [contradictions register]({up}reference/contradictions.md).
 """

@@ -32,7 +32,11 @@ def norm_tokens(s):
     return [t.lower() for t in TOKEN.findall(s)]
 
 
+PRIVATE = re.compile("[\ue000-\uf8ff\ufffd]")
+
+
 def escape_md(s):
+    s = PRIVATE.sub("", s)
     s = s.replace("\\", "\\\\")
     for ch in "*_`[]$":
         s = s.replace(ch, "\\" + ch)
@@ -182,7 +186,13 @@ def main():
             seen.append(l)
             kept.append(l)
         stats["kept"] += len(kept)
+        kept = [l for l in kept if PRIVATE.sub("", l["text"]).strip()]
         if not kept:
+            continue
+        leaders = sum(1 for l in kept if re.search(r"\.{5,}", l["text"]))
+        if leaders >= 4 and leaders >= 0.25 * len(kept):
+            out.append(f"*[PDF page {pnum}]({URL.format(id=fid, p=pnum)}): table of contents, not imported.*")
+            out.append("")
             continue
 
         out.append(f"*[PDF page {pnum}]({URL.format(id=fid, p=pnum)})*")

@@ -25,7 +25,7 @@ PDF_URL = "https://www.iowadnr.gov/media/{id}/download?inline"
 STATUS_INFO = {
     "current": ("Current", "Committee-updated content exists. The web text must keep its ideas; it may be streamlined."),
     "partly-updated": ("Partly updated", "Some of the source was updated after 2009; the rest is legacy."),
-    "legacy": ("Legacy", "Carried over from the 2009 manual and scheduled for update. Where it conflicts with Unified Sizing Criteria (4.3), 4.3 governs."),
+    "legacy": ("Legacy", "Carried over from the 2009 manual and scheduled for update. Where it conflicts with a current chapter, the current chapter governs."),
     "draft": ("Draft", "New or revised content for review. Not adopted."),
     "planned": ("Planned", "No source content exists yet. This page is an outline."),
 }
@@ -136,6 +136,8 @@ def define_env(env):
         out = []
         for c in conflicts:
             csecs = set(str(s) for s in c.get("sections", []))
+            if c.get("decision"):
+                continue
             if (secs & csecs) or path in c.get("pages", []):
                 out.append(c)
         return out
@@ -236,38 +238,55 @@ def define_env(env):
 
     @env.macro
     def conflicts_table():
-        cats = {}
-        for c in conflicts:
-            cats.setdefault(c.get("category", "other"), []).append(c)
         order = ["criteria", "rainfall data", "policy", "calculation error", "terminology", "cross-reference", "other"]
-        out = []
-        counts = {k: len(v_) for k, v_ in cats.items()}
-        out.append("| Category | Count |\n| --- | --- |")
-        for k in order + sorted(set(cats) - set(order)):
-            if k in counts:
-                out.append(f"| {k.capitalize()} | {counts[k]} |")
-        out.append(f"| **Total** | **{len(conflicts)}** |\n")
-        for k in order + sorted(set(cats) - set(order)):
-            if k not in cats:
-                continue
-            out.append(f"## {k.capitalize()}\n")
-            for c in cats[k]:
-                out.append(f'### {c["id"]}: {c["topic"]} {{ #{c["id"].lower()} }}\n')
-                sev = c.get("severity", "")
-                secs = ", ".join(str(s) for s in c.get("sections", []))
-                out.append(f"**Severity:** {sev} &nbsp; **Original sections:** {secs}\n")
-                out.append("| Value or text found | Where |\n| --- | --- |")
-                for a in c.get("values", []):
-                    out.append(f"| {a.get('value','')} | {a.get('where','')} |")
-                out.append("")
-                if c.get("recommendation"):
-                    out.append(f"**Recommendation:** {c['recommendation']}\n")
-                linked = [vid for vid, it in values.items() if it.get("conflict") == c["id"]]
-                if linked:
-                    out.append("**Design values affected:** " + ", ".join(
-                        f"[`{vid}`]({md('reference/design-values.md')}#{vid})" for vid in linked) + "\n")
-                dec = c.get("decision")
-                out.append(f"**Decision:** {dec if dec else '_Pending._'}\n")
+        open_ = [c for c in conflicts if not c.get("decision")]
+        done = [c for c in conflicts if c.get("decision")]
+        out = ["| Category | Open | Resolved | Total |", "| --- | --- | --- | --- |"]
+        cats = sorted({c.get("category", "other") for c in conflicts}, key=lambda k: order.index(k) if k in order else 99)
+        for k in cats:
+            o = sum(1 for c in open_ if c.get("category", "other") == k)
+            d = sum(1 for c in done if c.get("category", "other") == k)
+            out.append(f"| {k.capitalize()} | {o} | {d} | {o + d} |")
+        out.append(f"| **Total** | **{len(open_)}** | **{len(done)}** | **{len(conflicts)}** |\n")
+
+        def entry(c):
+            r = [f'### {c["id"]}: {c["topic"]} {{ #{c["id"].lower()} }}\n']
+            secs = ", ".join(str(s) for s in c.get("sections", []))
+            r.append(f"**Severity:** {c.get('severity', '')} &nbsp; **Original sections:** {secs}\n")
+            r.append("| Value or text found | Where |\n| --- | --- |")
+            for a in c.get("values", []):
+                r.append(f"| {a.get('value','')} | {a.get('where','')} |")
+            r.append("")
+            dec = c.get("decision")
+            if dec:
+                r.append(f"**Decision:** {dec}\n")
+            elif c.get("recommendation"):
+                r.append(f"**Recommendation:** {c['recommendation']}\n")
+            linked = [vid for vid, it in values.items() if it.get("conflict") == c["id"]]
+            if linked:
+                r.append("**Design values affected:** " + ", ".join(
+                    f"[`{vid}`]({md('reference/design-values.md')}#{vid})" for vid in linked) + "\n")
+            if not dec:
+                r.append("**Decision:** _Pending._\n")
+            return r
+
+        out.append("## Open: decisions needed\n")
+        out.append("These are disagreements between current (committee-updated) chapters, or between a "
+                   "chapter and the design spreadsheets or templates. Each needs a committee decision.\n")
+        for k in cats:
+            items = [c for c in open_ if c.get("category", "other") == k]
+            if items:
+                out.append(f'<h3 class="cat-heading">{k.capitalize()} ({len(items)})</h3>\n')
+                for c in items:
+                    out.extend(entry(c))
+        out.append("## Resolved\n")
+        out.append("Resolved by the project lead's rule (2026-12-02): where an older (2009-era) chapter "
+                   "disagrees with a newer committee-updated chapter, the newer chapter governs. Errors that "
+                   "exist only in older chapters are superseded and will be replaced when those chapters are "
+                   "converted. Kept here as a record.\n")
+        out.append('??? note "Show resolved items"\n')
+        for c in done:
+            out.extend("    " + line if line else "" for line in "\n".join(entry(c)).split("\n"))
         return "\n".join(out)
 
     @env.macro
@@ -341,7 +360,8 @@ def define_env(env):
     def counts():
         return {"values": len(values), "conflicts": len(conflicts), "glossary": len(glossary),
                 "pages": len(pages),
-                "unresolved": sum(1 for c in conflicts if not c.get("decision"))}
+                "unresolved": sum(1 for c in conflicts if not c.get("decision")),
+                "resolved": sum(1 for c in conflicts if c.get("decision"))}
 
 
 def on_pre_page_macros(env):

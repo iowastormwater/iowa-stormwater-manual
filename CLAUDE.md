@@ -39,6 +39,10 @@ prefer to give instructions first and react to a concrete prototype.
 - **Contradictions:** must be addressed, and values must be easy to change consistently across the
   whole book. Every design number lives once in `data/values/*.yml` and is inserted with
   `{{ v('id') }}`. Every contradiction is listed in `data/conflicts.yml`.
+- **Rule for contradictions (2026-12-02):** where an old (2009-era) chapter disagrees with a new,
+  committee-updated chapter, default to the new chapter (record it in `decision` with
+  `resolved_by: rule`). Errors only in old chapters are superseded. Disagreements between new
+  chapters, or between a chapter and the IDALS spreadsheets/templates, stay open for the committee.
 - **Credits:** develop methods for soil quality restoration, timber stand improvement, tree planting
   and natural areas, building on the lead's TR-55 BMP Comparison Calculator.
 - **Features wanted:** search, linked glossary, interactive calculators, downloadable PDFs,

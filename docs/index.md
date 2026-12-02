@@ -45,28 +45,27 @@ In a stack of separate PDFs, these differences are easy to miss. In a website th
 hidden, because each design number is stored in **one place** and shown everywhere it is used.
 That way, a decision made once updates the whole manual.
 
-The review found **{{ counts().conflicts }} contradictions and errors**. Until each one is decided:
+The review found **{{ counts().conflicts }} contradictions and errors**.
 
-- The number shown is a placeholder, usually taken from the newest committee-updated chapter.
-- It is **highlighted in orange** wherever it appears, like this: {{ v('gw_separation_ft') }}.
-  Hover over it to see the other values in use, or click it to see where each one comes from.
-- Each page lists its own open issues at the bottom.
+- **{{ counts().resolved }} are resolved by a simple rule:** where an older (2009-era) chapter
+  disagrees with a newer, committee-updated chapter, the newer chapter governs. The groundwater
+  separation above is now {{ v('gw_separation_ft') }} everywhere. Errors that exist only in the older
+  chapters will go away as those chapters are rewritten.
+- **{{ counts().unresolved }} still need a decision.** These are places where two newer chapters
+  disagree with each other, or where a chapter disagrees with the design spreadsheets and templates.
+  Until each one is decided, the number shown is a placeholder, **highlighted in orange** wherever it
+  appears. Hover over it to see the other values in use, or click it to see where each one comes from.
 
-All of them are listed in the [contradictions register](reference/contradictions.md), with where
-each value appears and a recommendation.
+Each page lists its own open issues at the bottom. All of them are in the
+[contradictions register](reference/contradictions.md), with where each value appears and a
+recommendation.
 
 ## What needs to be decided
 
-For each contradiction, someone needs to pick one value (or one method) for the whole manual. Not
-all of them carry equal weight. The ones that affect the most designs are:
-
-- Separation to groundwater and well setbacks for infiltration practices
-- Design infiltration rates and the safety factor applied to soil tests
-- How much pretreatment is required ahead of infiltration and bioretention
-- The basis for allowable release rates from detention
-- Which rainfall data to use statewide
-
-Once a decision is made, it is entered once and every page updates.
+For each open item, someone needs to pick one value (or one method) for the whole manual. The
+[contradictions register](reference/contradictions.md) lists them by topic, starting with the design
+criteria that affect the most projects. Once a decision is made, it is entered once and every page
+updates.
 
 ## Coming from the PDF manual?
 

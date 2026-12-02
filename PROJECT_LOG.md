@@ -46,6 +46,7 @@ legacy and new pages.
 
 | Date | Decision | By |
 | --- | --- | --- |
+| 2026-12-02 | Contradictions: where an old chapter disagrees with a new committee-updated chapter, the new chapter governs; old-only errors are superseded | Lead |
 | 2026-12-02 | Site may be public; content is not sensitive | Lead |
 | 2026-12-02 | Use DNR branding from the 2024 chapters | Lead |
 | 2026-12-02 | Start with a clickable prototype to react to | Lead |

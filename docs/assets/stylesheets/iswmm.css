@@ -112,7 +112,7 @@
 .iswmm-hero h1 { color: #fff !important; border-left-color: var(--iswmm-cyan); margin: 0 0 0.4em; }
 .iswmm-hero p { margin: 0.3em 0; }
 .iswmm-hero a { color: #bfeaff; }
-.iswmm-logo { max-width: 340px; margin: 1em 0 0.5em; }
+.md-typeset img.iswmm-logo { max-width: 300px; width: 300px; margin: 1em 0 0.5em; }
 .md-typeset .grid.cards > ul > li { border-top: 3px solid var(--iswmm-cyan); }
 
 /* Calculators */

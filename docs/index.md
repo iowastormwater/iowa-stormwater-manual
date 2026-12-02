@@ -8,93 +8,71 @@ hide:
 
 # Iowa Stormwater Management Manual
 
-**Web edition: working draft for committee review.**
-The manual's guidance, organized by what practices do, with every design value stored once and
-calculators built in.
+**Web edition: an early prototype for review.**
 
 </div>
 
-!!! warning "This is a prototype to react to"
-    This site shows the **proposed organization** of the web manual. Most pages are outlines that
-    link to the original Iowa DNR PDF. One section,
-    [5.6 Catch basin sumps and inserts](pretreatment/catch-basin-sumps.md), is converted in full
-    as a sample. Use the comment and edit links on any page, or tell the project lead what you
-    think.
+This is a working prototype of the Iowa Stormwater Management Manual (ISWMM) as a website instead of
+a set of PDFs. It is not an official Iowa DNR publication, and nothing here changes the current
+manual. The goal is a manual that is easier to use and easier to keep up to date.
 
-## Find what you need
+## What to look at
 
-<div class="grid cards" markdown>
+1. **The organization.** Use the menus at the top. The manual is reorganized from background, to
+   planning and design principles, to practices grouped by what they do (pretreatment, conveyance,
+   infiltration, filtration, detention, and capture and reuse). Most pages are outlines for now.
+   Each one links to the original PDF section it comes from.
+2. **One finished sample page:** [Catch basin sumps and inserts](pretreatment/catch-basin-sumps.md).
+   This is what every practice page would look like once converted. Winter operations and low-salt
+   design are built into the design criteria and maintenance, not added at the end.
+3. **The contradictions**, explained below.
 
--   :material-book-open-variant: **Stormwater in Iowa**
+Every page has a colored label at the top showing whether its content is **Current** (updated by
+the committee in 2019-2025), **Legacy** (carried over from 2009 and due for an update), **Draft**
+or **Planned** (still to be written).
 
-    ---
+## Why some numbers are flagged in orange
 
-    Basics, regulations and permits, and guidance for local jurisdictions.
+The manual's chapters were written at different times, from 2009 to 2025, by different groups. As
+a result, they don't always agree. For example:
 
-    [Start here](stormwater-in-iowa/index.md)
+- The required separation between the bottom of an infiltration practice and groundwater is
+  **4 ft** in the 2009 chapters and **2 ft** in the newer ones.
+- The setback from a private well is **50, 100 or 250 ft**, depending on which chapter you read.
+- Some chapters use current NOAA Atlas 14 rainfall; others still use rainfall data from the 1960s and 1990s.
 
--   :material-map-marker-path: **Planning and site design**
+In a stack of separate PDFs, these differences are easy to miss. In a website they can't stay
+hidden, because each design number is stored in **one place** and shown everywhere it is used.
+That way, a decision made once updates the whole manual.
 
-    ---
+The review found **{{ counts().conflicts }} contradictions and errors**. Until each one is decided:
 
-    The design process, better site design, soil health, native vegetation, and choosing practices.
+- The number shown is a placeholder, usually taken from the newest committee-updated chapter.
+- It is **highlighted in orange** wherever it appears, like this: {{ v('gw_separation_ft') }}.
+  Hover over it to see the other values in use, or click it to see where each one comes from.
+- Each page lists its own open issues at the bottom.
 
-    [Plan a site](planning/index.md)
+All of them are listed in the [contradictions register](reference/contradictions.md), with where
+each value appears and a recommendation.
 
--   :material-weather-pouring: **Hydrology and criteria**
+## What needs to be decided
 
-    ---
+For each contradiction, someone needs to pick one value (or one method) for the whole manual. Not
+all of them carry equal weight. The ones that affect the most designs are:
 
-    Iowa design rainfall, the Unified Sizing Criteria, water quality volume, and credits for site design.
+- Separation to groundwater and well setbacks for infiltration practices
+- Design infiltration rates and the safety factor applied to soil tests
+- How much pretreatment is required ahead of infiltration and bioretention
+- The basis for allowable release rates from detention
+- Which rainfall data to use statewide
 
-    [Size it](hydrology/unified-sizing-criteria.md)
-
--   :material-water-check: **Practices by function**
-
-    ---
-
-    Pretreatment, conveyance, infiltration, filtration, detention, and capture and reuse.
-
-    [Browse practices](practices/index.md)
-
--   :material-snowflake: **Winter and low-salt design**
-
-    ---
-
-    Built into the design of every practice: siting, materials, plants and maintenance.
-
-    [Design principles](planning/principles/index.md)
-
--   :material-calculator-variant: **Tools**
-
-    ---
-
-    Calculators that use the same design values as the text.
-
-    [Open tools](tools/index.md)
-
-</div>
-
-## What makes this edition different
-
-- **Organized by function.** Practices are grouped by what they do, with shared material in one place.
-- **Every design value stored once.** Numbers in the text come from the
-  [design values register](reference/design-values.md). Change a value there and every page and
-  calculator updates. Values still in dispute are flagged in orange, like this:
-  {{ v('gw_separation_ft') }} (separation to groundwater, which the original chapters give as either 2 or 4 ft).
-- **Contradictions tracked in the open.** The [contradictions register](reference/contradictions.md)
-  lists every place the original chapters disagree. Each affected page lists its open issues.
-- **Clear status on every page.** Current, Legacy, Draft or Planned. See
-  [page status labels](about/page-status.md) and the [status dashboard](reference/status-dashboard.md).
-- **Glossary on hover.** Technical terms such as WQv and CPv show their definition when you hover over them.
-- **Always traceable.** Every page links to the original PDF it came from, and the full history of
-  changes is kept on GitHub.
+Once a decision is made, it is entered once and every page updates.
 
 ## Coming from the PDF manual?
 
-Use the [old-to-new section number lookup](reference/section-numbers.md), or search for the old
-number (for example "7.06") in the search box.
+Search for an old section number (for example "7.06") or use the
+[old-to-new section number lookup](reference/section-numbers.md).
 
 <img class="iswmm-logo" src="assets/images/iowa-dnr-logo.png" alt="Iowa Department of Natural Resources">
 
-*Adapted from the Iowa Stormwater Management Manual, Iowa Department of Natural Resources.*
+*Adapted from the Iowa Stormwater Management Manual, Iowa Department of Natural Resources. Working draft.*

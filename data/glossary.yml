@@ -1,0 +1,1804 @@
+- term: Absorption
+  abbreviations: []
+  definition: Water taken up and held by soil, plants or other materials.
+  hover: Water taken up and held by soil, plants or other materials.
+  source: '9.14'
+  hover_enabled: false
+- term: Acre-foot
+  abbreviations:
+  - ac-ft
+  definition: A volume equal to one foot of water spread over one acre (43,560 square feet). One acre-foot equals
+    43,560 cubic feet.
+  hover: 'Volume of water one foot deep over one acre: 43,560 cubic feet.'
+  source: 9.14 (as 'Acre-feet')
+  hover_enabled: true
+- term: Active construction
+  abbreviations: []
+  definition: A site where building or site work has disturbed the soil and the disturbed areas have not yet been
+    stabilized with permanent vegetation or other permanent cover.
+  hover: Site where soil is disturbed and not yet stabilized with permanent cover.
+  source: '9.14'
+  hover_enabled: true
+- term: Adaptive management
+  abbreviations: []
+  definition: Managing a site through a repeating cycle of doing the work, monitoring the results, evaluating them
+    and adjusting the approach, so that uncertainty is reduced over time. Commonly used for establishing and maintaining
+    native plantings.
+  hover: Repeating cycle of doing, monitoring, evaluating and adjusting management to reduce uncertainty over time.
+  source: '11'
+  hover_enabled: true
+- term: Adjusted curve number
+  abbreviations: []
+  definition: A curve number recalculated for the small water quality storm (1.25 inches). Standard curve numbers
+    underestimate runoff from small storms, so adjusted values are used when computing WQv runoff hydrographs and
+    peak flows.
+  hover: Curve number recalculated for the 1.25-inch water quality storm, since standard CNs underestimate small-storm
+    runoff.
+  source: 3.01; 3.02; 5.02-5.06 (added)
+  hover_enabled: true
+- term: Advisory (design emphasis level)
+  abbreviations:
+  - ADVISORY
+  definition: A label on design criteria marking practices, techniques or deviations that should be avoided in most
+    circumstances. Older sections (9.08-9.11) used ADVISORY for general advice; the newer sections (5.02-5.06, 7.04,
+    9.13) use the meaning given here.
+  hover: 'Design emphasis label: a practice or deviation that should be avoided in most circumstances.'
+  source: '5.02-5.06; 7.04; 9.13; 9.08-9.11 (definitions differ: see contradictions register)'
+  hover_enabled: true
+- term: Air conditioning condensate
+  abbreviations: []
+  definition: Water that condenses from humid air on an air conditioner's cooling coil. It can be collected and
+    reused as a non-potable water supply.
+  hover: Water condensed on an air conditioner's cooling coil; can be reused as non-potable water.
+  source: '6.03'
+  hover_enabled: true
+- term: Allowable high water depth
+  abbreviations: []
+  definition: The maximum depth of temporary storage above the permanent pool that the manual recommends for a stormwater
+    wetland or pond during a given design storm.
+  hover: Maximum recommended depth of temporary storage above the permanent pool of a wetland or pond for a design
+    storm.
+  source: 9.14; 9.08
+  hover_enabled: true
+- term: Allowable release rate
+  abbreviations: []
+  definition: The maximum peak flow rate that may leave a site, practice or watershed during a given storm. In the
+    Unified Sizing Criteria it is usually the peak rate the same storm would produce under natural conditions, unless
+    the local jurisdiction sets a different limit.
+  hover: Maximum peak outflow allowed for a storm; usually the natural-condition peak for the same storm unless
+    local rules differ.
+  source: '9.14 (as ''Allowable flow rates''); 3.01 (reconciled: 9.14 said historic or existing conditions, 3.01
+    uses natural conditions)'
+  hover_enabled: true
+- term: American Association of State Highway and Transportation Officials
+  abbreviations:
+  - AASHTO
+  definition: A national organization of state transportation agencies that publishes design guidelines, material
+    specifications and test methods used in road construction, including aggregate gradations used in permeable
+    pavement.
+  hover: National body that publishes highway design guidelines, material specifications and test methods.
+  source: '8'
+  hover_enabled: true
+- term: Annual exceedance probability
+  abbreviations:
+  - AEP
+  definition: 'The chance that a storm or flow of a given size will be equaled or exceeded in any one year. It is
+    the inverse of the recurrence interval: the "100-year" storm has a 1% annual exceedance probability, and the
+    "2-year" storm a 50% probability.'
+  hover: Chance a storm or flow is equaled or exceeded in any one year; the 100-year storm has a 1% AEP.
+  source: '9.14 (as ''Annual recurrence chance''); 2.02 (corrected: separated from recurrence interval)'
+  hover_enabled: true
+- term: Anti-stripping agent
+  abbreviations: []
+  definition: An additive that improves the bond between asphalt binder and aggregate, so the binder does not separate
+    (strip) from the stone when wet. Used in porous asphalt mixes.
+  hover: Additive that helps asphalt binder stick to aggregate so it does not strip off when wet.
+  source: '8'
+  hover_enabled: true
+- term: Articulated blocks
+  abbreviations: []
+  definition: Concrete blocks that interlock or are linked together to form a flexible, continuous armor surface
+    over an area, such as a channel lining or overflow route.
+  hover: Interlocking concrete blocks forming a flexible, continuous armor surface.
+  source: '7.04'
+  hover_enabled: true
+- term: Asphalt sealant
+  abbreviations: []
+  definition: A protective coating applied to conventional asphalt to limit cracking and keep water out. Sealants
+    close surface pores, so they should not be applied to porous asphalt.
+  hover: Coating that protects asphalt from cracking and water; never used on porous asphalt.
+  source: '8'
+  hover_enabled: true
+- term: Atlas 14
+  abbreviations: []
+  definition: 'NOAA Atlas 14, Volume 8 (2013): the National Oceanic and Atmospheric Administration''s precipitation-frequency
+    estimates for the Midwest, including Iowa. It gives rainfall depths for each duration and recurrence interval
+    and is the current rainfall data source for design storms in the manual.'
+  hover: NOAA's 2013 precipitation-frequency estimates for Iowa; the current source of design storm rainfall depths.
+  source: 2.02; 1.04 (added)
+  hover_enabled: true
+- term: Backflow preventer
+  abbreviations: []
+  definition: A device that stops water from flowing backward through a pipe. It protects the drinking (potable)
+    water system from a non-potable supply, such as harvested rainwater. Double check valves and reduced pressure
+    zone (RPZ) assemblies are common types.
+  hover: Device that stops reverse flow, protecting the potable water system from a non-potable supply.
+  source: 6.03 (spelled 'Backflow Preventor' there)
+  hover_enabled: true
+- term: Baffle
+  abbreviations: []
+  definition: A wall, plate or barrier placed in the flow path to slow water, redirect it, lengthen its path or
+    hold back floating material.
+  hover: Barrier in the flow path that slows, redirects or lengthens flow or holds back floating material.
+  source: '8'
+  hover_enabled: false
+- term: Base flow
+  abbreviations: []
+  definition: The sustained, low flow in a stream between storms, mostly fed by groundwater. Development tends to
+    reduce base flow because less water soaks into the ground.
+  hover: Sustained low stream flow between storms, mostly fed by groundwater.
+  source: 9.14; 3.01
+  hover_enabled: true
+- term: Bedding aggregate
+  abbreviations: []
+  definition: The thin layer of small, clean aggregate on which permeable pavers are laid. It sits above the filter
+    aggregate and gives the pavers a level, uniform support.
+  hover: Thin layer of small clean stone that permeable pavers are laid on.
+  source: '8'
+  hover_enabled: true
+- term: Bentonite
+  abbreviations: []
+  definition: A natural clay that swells greatly when wet, forming a barrier to water movement. Used in pond and
+    wetland liners and pipe seals.
+  hover: Clay that swells when wet, forming a barrier to water; used in liners.
+  source: '9.14'
+  hover_enabled: true
+- term: Berm
+  abbreviations: []
+  definition: A raised bank of compacted earth used to direct, hold or separate water, for example to divide cells
+    or lengthen a flow path.
+  hover: Raised bank of compacted earth used to direct, hold or separate water.
+  source: 9.14; 9.08
+  hover_enabled: false
+- term: Best management practice
+  abbreviations:
+  - BMP
+  - BMPs
+  definition: A structural feature or management practice used to improve the quality of stormwater runoff or to
+    reduce its volume or peak rate. Examples include bioretention cells, permeable pavement, wet ponds and soil
+    quality restoration.
+  hover: Structural feature or management practice that improves the quality or reduces the volume or rate of stormwater
+    runoff.
+  source: 9.14; 1.04; 5.02-5.06; 7.04; 8; 9.13 (wording differs slightly; combined)
+  hover_enabled: true
+- term: Biochemical reactions
+  abbreviations: []
+  definition: Biological and chemical processes that change nutrients or other compounds into different compounds.
+    An example is anaerobic bacteria converting nitrate in water to nitrogen gas (denitrification).
+  hover: Biological and chemical processes that convert nutrients or other compounds, such as nitrate to nitrogen
+    gas.
+  source: '9.14'
+  hover_enabled: true
+- term: Biocontrol
+  abbreviations: []
+  definition: Using natural enemies, such as insects, to reduce populations of invasive species.
+  hover: Using natural enemies to reduce invasive species populations.
+  source: '11'
+  hover_enabled: true
+- term: Bioretention
+  abbreviations: []
+  definition: A planted, shallow depression filled with an engineered soil mix, often with an underdrain. Runoff
+    ponds briefly on the surface, then filters through the soil, where plants and soil remove pollutants; some water
+    soaks into the ground below.
+  hover: Planted depression with engineered soil (often an underdrain) that filters and infiltrates runoff.
+  source: '8; 7.06 (corrected: chapter 8 called it a ''process'' rather than a practice)'
+  hover_enabled: true
+- term: Bioswale
+  abbreviations: []
+  definition: A vegetated channel built with an engineered soil mix and usually an underdrain. It carries runoff
+    while filtering it and letting some water soak into the ground.
+  hover: Vegetated channel with engineered soil and usually an underdrain that conveys, filters and infiltrates
+    runoff.
+  source: 7.07 (added)
+  hover_enabled: true
+- term: Blackwater
+  abbreviations: []
+  definition: Wastewater containing human waste, such as from toilets. It must not be mixed with harvested rainwater.
+  hover: Wastewater containing human waste.
+  source: '6.03'
+  hover_enabled: true
+- term: Booster pump station
+  abbreviations: []
+  definition: A pump station that takes in water that is already under pressure and raises it to a higher pressure.
+  hover: Pump station that raises already-pressurized water to a higher pressure.
+  source: '6.03'
+  hover_enabled: true
+- term: Buffer zone
+  abbreviations: []
+  definition: 'The outermost zone of a stormwater wetland or pond: a perimeter strip at least 25 feet wide outside
+    the 100-year high water elevation and the embankment grading, kept in vegetation.'
+  hover: Vegetated perimeter strip, at least 25 ft wide, outside the 100-year high water level of a wetland or pond.
+  source: '9.08'
+  hover_enabled: true
+- term: Bulletin 71
+  abbreviations: []
+  definition: Rainfall Frequency Atlas of the Midwest (Midwestern Climate Center, Bulletin 71, 1992). The rainfall
+    source used in the 2009-era chapters; it has been replaced by NOAA Atlas 14 for current design.
+  hover: 1992 Midwest rainfall frequency atlas used in older chapters; replaced by NOAA Atlas 14.
+  source: 2.02; 2.04; 2.06; 2.07 (added)
+  hover_enabled: true
+- term: California bearing ratio
+  abbreviations:
+  - CBR
+  definition: A penetration test that measures the strength of subgrade soil or base material compared with a standard
+    crushed rock. Used to design pavement thickness.
+  hover: Penetration test comparing the strength of subgrade or base material to standard crushed rock.
+  source: '8'
+  hover_enabled: true
+- term: Catch basin insert
+  abbreviations: []
+  definition: A basket, tray or filter placed inside a storm inlet to catch trash, debris and coarse sediment before
+    it enters the storm sewer.
+  hover: Basket, tray or filter inside a storm inlet that catches trash, debris and coarse sediment.
+  source: 5.06 (added)
+  hover_enabled: true
+- term: Catch basin sump
+  abbreviations: []
+  definition: A storm inlet with its floor set below the outlet pipe so that sediment and debris settle in the bottom
+    and can be removed by a vacuum truck.
+  hover: Storm inlet with a deepened floor below the outlet pipe where sediment and debris settle.
+  source: 5.06 (added)
+  hover_enabled: true
+- term: Caution (design emphasis level)
+  abbreviations:
+  - CAUTION
+  definition: A label on design guidance that highlights an item needing the designer's careful consideration.
+  hover: 'Design emphasis label: an item needing the designer''s careful consideration.'
+  source: 5.02-5.06; 7.04; 9.13
+  hover_enabled: true
+- term: Certification letter
+  abbreviations: []
+  definition: A letter from the New Jersey Department of Environmental Protection (NJDEP) stating the approved conditions,
+    such as maximum treatment flow rate, for a manufactured treatment device like a hydrodynamic separator.
+  hover: NJDEP letter stating the approved conditions (e.g., maximum treatment flow rate) for a manufactured treatment
+    device.
+  source: '5.05'
+  hover_enabled: true
+- term: Channel flow
+  abbreviations: []
+  definition: Flow in a well-defined swale, channel, stream, storm sewer or culvert. It is usually deeper and faster
+    than shallow concentrated flow and is the last segment in a time of concentration calculation.
+  hover: Flow in a defined channel, stream or pipe; deeper and faster than shallow concentrated flow.
+  source: 9.14; 2.03
+  hover_enabled: true
+- term: Channel protection volume
+  abbreviations:
+  - CPv
+  definition: One of the Unified Sizing Criteria. The runoff from the 1-year, 24-hour storm is held as extended
+    detention and released slowly, with a drawdown of at least 24 hours, to protect downstream channels from erosion.
+  hover: Runoff from the 1-year, 24-hour storm, released slowly over at least 24 hours to protect stream channels.
+  source: 3.01; 3.02
+  hover_enabled: true
+- term: Check dam
+  abbreviations: []
+  definition: A small dam or weir built across a swale or channel to slow flow, pond water briefly and trap sediment.
+  hover: Small dam across a swale or channel that slows flow and traps sediment.
+  source: 5.02; 5.04 (added)
+  hover_enabled: true
+- term: Chemical decomposition
+  abbreviations: []
+  definition: The breakdown of pollutants or other chemical compounds into simpler compounds.
+  hover: Breakdown of pollutants or compounds into simpler compounds.
+  source: '9.14'
+  hover_enabled: true
+- term: Choker aggregate
+  abbreviations: []
+  definition: A layer of small stone placed between the soil mix and the coarser storage aggregate to keep soil
+    from washing down into the stone layer.
+  hover: Layer of small stone that keeps soil mix from washing into the storage stone below.
+  source: '7.04'
+  hover_enabled: true
+- term: Clean washed aggregate
+  abbreviations: []
+  definition: Crushed stone that has been washed to remove dust, clay, soil and organic material, so that its voids
+    stay open for water storage and flow.
+  hover: Stone washed free of dust, clay and fines so its voids stay open.
+  source: '8'
+  hover_enabled: true
+- term: Clean Water Act
+  abbreviations:
+  - CWA
+  definition: The main federal law (1972) controlling discharges of pollutants to waters of the United States. It
+    is the basis for NPDES stormwater permits and for Section 404 permits for filling wetlands and streams.
+  hover: Federal law controlling pollutant discharges to U.S. waters; basis of NPDES and Section 404 permits.
+  source: 1.03 (added)
+  hover_enabled: true
+- term: Concrete grid pavers
+  abbreviations:
+  - CGP
+  definition: Concrete pavers with large openings that are filled with gravel, sand, soil or turf, allowing water
+    to pass through.
+  hover: Concrete pavers with large openings filled with gravel or turf.
+  source: '8'
+  hover_enabled: true
+- term: Constructed stormwater wetland
+  abbreviations: []
+  definition: A shallow, planted pool system built to treat runoff through settling, filtration and plant uptake.
+    It has marsh and pool zones below the permanent pool and extended detention storage above it.
+  hover: Shallow planted pool system that treats runoff by settling, filtration and plant uptake.
+  source: 9.08 (added)
+  hover_enabled: true
+- term: Cubic foot
+  abbreviations:
+  - CF
+  definition: A unit of volume equal to a cube one foot on each side (about 7.48 gallons). Stormwater volumes are
+    often given in cubic feet.
+  hover: Volume of a cube one foot on each side (about 7.48 gallons).
+  source: 9.14 (as 'CF (cubic feet)')
+  hover_enabled: true
+- term: Curve number
+  abbreviations:
+  - CN
+  definition: An NRCS runoff parameter, ranging from about 30 to 100, that reflects how much runoff a surface produces
+    based on its hydrologic soil group, land cover and condition. Higher numbers mean more runoff. Used in TR-55
+    and TR-20 methods.
+  hover: NRCS runoff index (about 30-100) based on soil group and land cover; higher means more runoff.
+  source: 5.02-5.06; 2.05
+  hover_enabled: true
+- term: Deep pool zone
+  abbreviations: []
+  definition: In a stormwater wetland, the area 36 inches or more below the permanent pool, usually near the outlet.
+    Deep pools should cover no more than 25% of the permanent pool surface area.
+  hover: Wetland zone 36 inches or more below the permanent pool; no more than 25% of pool area.
+  source: '9.08 (depth zones differ between sections: see contradictions register)'
+  hover_enabled: true
+- term: Design storm
+  abbreviations: []
+  definition: A rainfall event of a set depth, duration and time pattern (for example the 1.25-inch water quality
+    storm, or the 100-year, 24-hour storm) used to size and check stormwater practices.
+  hover: Rainfall of set depth, duration and pattern used to size and check stormwater practices.
+  source: 2.02; 3.01 (added)
+  hover_enabled: true
+- term: Detention
+  abbreviations: []
+  definition: Temporary storage of runoff that is released at a controlled rate through an outlet, reducing downstream
+    peak flows. Compare with retention.
+  hover: Temporary storage of runoff released at a controlled rate to reduce downstream peak flows.
+  source: 9.01 (added)
+  hover_enabled: false
+- term: Detention basin
+  abbreviations: []
+  definition: A basin that temporarily stores runoff and releases it at a controlled rate through an outlet structure.
+    A dry detention basin drains completely between storms; a wet pond keeps a permanent pool.
+  hover: Basin that temporarily stores runoff and releases it at a controlled rate.
+  source: '8 (corrected: chapter 8 definition was garbled); 9.01; 9.09'
+  hover_enabled: true
+- term: Detention zone
+  abbreviations: []
+  definition: In a stormwater wetland or pond, the area above the channel protection volume high water elevation
+    and below the 100-year, 24-hour high water elevation. It floods only during larger storms.
+  hover: Area between the CPv and 100-year high water levels of a wetland or pond; floods only in larger storms.
+  source: '9.08'
+  hover_enabled: true
+- term: Dewatering
+  abbreviations: []
+  definition: Temporarily lowering the water in a wetland or pond, usually to allow maintenance or to help new seeding
+    and vegetation become established.
+  hover: Temporarily lowering water in a wetland or pond for maintenance or plant establishment.
+  source: '9.14'
+  hover_enabled: true
+- term: Direct surface runoff
+  abbreviations: []
+  definition: Rain or snowmelt that flows over the ground surface or through pipes to a stream or other water body
+    without first passing through the soil or the media of an infiltration practice.
+  hover: Rain or snowmelt flowing over the surface or through pipes to a water body without passing through soil.
+  source: '9.14'
+  hover_enabled: true
+- term: Disturbed acre
+  abbreviations: []
+  definition: One acre (43,560 square feet) of land where vegetation has been removed and soil disturbed for construction.
+    Construction permits and many local rules use disturbed area as a threshold.
+  hover: An acre of land where vegetation is removed and soil disturbed for construction.
+  source: '9.14'
+  hover_enabled: true
+- term: Drawdown time
+  abbreviations: []
+  definition: The time it takes for water stored in a practice to drain after a storm, for example to empty the
+    extended detention volume of a pond or the ponded water in a bioretention cell. Each practice section sets its
+    own target drawdown time.
+  hover: Time for stored water to drain from a practice after a storm.
+  source: 8 (generalized from permeable pavement); 9.14; 3.01
+  hover_enabled: true
+- term: Dry detention basin
+  abbreviations: []
+  definition: A basin that holds runoff temporarily during and after a storm and drains completely between storms.
+    Traditional dry detention controls peak flows but provides little water quality treatment.
+  hover: Basin that holds runoff briefly and drains completely between storms; mainly peak-flow control.
+  source: 9.09 (added)
+  hover_enabled: true
+- term: Ecological enhancement
+  abbreviations: []
+  definition: Improving an existing natural area, such as adding native flower species to a prairie or removing
+    undesirable trees from an oak woodland.
+  hover: Improving an existing natural area, such as adding native species or removing undesirable trees.
+  source: '11'
+  hover_enabled: true
+- term: Ecological lift
+  abbreviations: []
+  definition: The gain in habitat and biodiversity created by adding new habitat features or improving existing
+    ones.
+  hover: Gain in habitat and biodiversity from new or improved habitat features.
+  source: '9.14'
+  hover_enabled: true
+- term: Ecological restoration
+  abbreviations: []
+  definition: Converting a non-natural area, such as turf grass or cropland, to a native plant community such as
+    prairie or wetland. More broadly, improving the environment's biodiversity, resilience and ecosystem services.
+  hover: Converting turf or cropland to a native plant community such as prairie or wetland.
+  source: '11'
+  hover_enabled: true
+- term: Ecosystem services
+  abbreviations: []
+  definition: Benefits that healthy natural systems provide to people, such as clean air and water, flood control,
+    groundwater recharge, soil building, wildlife habitat and recreation.
+  hover: Benefits nature provides to people, such as clean water, flood control and groundwater recharge.
+  source: '11'
+  hover_enabled: true
+- term: Edge restraint
+  abbreviations: []
+  definition: A fixed border, such as a concrete curb or band, around permeable pavers that keeps them from shifting
+    or spreading over time.
+  hover: Fixed border such as a curb that keeps permeable pavers from shifting.
+  source: '8 (corrected: chapter 8 described it as ''pavement'')'
+  hover_enabled: true
+- term: Emergency spillway
+  abbreviations: []
+  definition: An overflow route, usually an armored or grassed channel through or around an embankment, that safely
+    passes flows larger than the principal outlet can carry and protects the embankment from overtopping.
+  hover: Overflow route that safely passes flows larger than the principal outlet can carry.
+  source: 9.04; 9.08-9.11 (added)
+  hover_enabled: true
+- term: Emergent wetland vegetation
+  abbreviations: []
+  definition: Plants rooted in soil under shallow water whose stems and leaves rise above the water surface, such
+    as cattails, bulrushes and sedges.
+  hover: Plants rooted under shallow water with stems and leaves above the surface, such as cattails.
+  source: '9.14'
+  hover_enabled: true
+- term: Engineered soil mix
+  abbreviations: []
+  definition: A blend of sand, topsoil and compost, mixed to a specification, used in bioretention, bioswales and
+    tree trenches to filter water and support plants.
+  hover: Specified blend of sand, topsoil and compost used in bioretention.
+  source: 7.06; 7.04 (added)
+  hover_enabled: true
+- term: Erosion
+  abbreviations: []
+  definition: The wearing away and movement of soil or rock by water, wind, ice or chemical processes.
+  hover: Wearing away and movement of soil or rock by water, wind or other forces.
+  source: '8'
+  hover_enabled: false
+- term: Essential (design emphasis level)
+  abbreviations:
+  - ESSENTIAL
+  definition: A label on design criteria marking an element seen as critical to a practice's performance, operation
+    or appearance. Essential items should rarely be deviated from.
+  hover: 'Design emphasis label: critical to performance; should rarely be deviated from.'
+  source: 5.02-5.06; 7.04; 9.08-9.13
+  hover_enabled: true
+- term: Evapotranspiration
+  abbreviations: []
+  definition: The combined loss of water to the air by evaporation from soil and water surfaces and by transpiration
+    from plants.
+  hover: Water loss to the air by evaporation plus plant transpiration.
+  source: 9.14; 1.04
+  hover_enabled: true
+- term: Exfiltration
+  abbreviations: []
+  definition: Water leaving a practice or drainage system by soaking into the surrounding or underlying soil.
+  hover: Water leaving a practice by soaking into the surrounding soil.
+  source: 8; 7.06
+  hover_enabled: true
+- term: Extended detention
+  abbreviations:
+  - ED
+  definition: Capturing runoff and releasing it slowly over a set period, typically at least 24 hours, so that sediment
+    settles and downstream channels are protected. Extended detention is the usual way to meet the channel protection
+    volume.
+  hover: Capturing runoff and releasing it slowly, typically over at least 24 hours.
+  source: 9.14; 3.01; 9.10
+  hover_enabled: true
+- term: Extended dry detention
+  abbreviations: []
+  definition: A dry detention basin designed with a small outlet so that runoff from frequent storms (including
+    the channel protection volume) drains over at least 24 hours, improving settling and channel protection. It
+    drains completely between storms.
+  hover: Dry basin that releases frequent-storm runoff slowly (24+ hours) and drains completely between storms.
+  source: 9.10 (added)
+  hover_enabled: true
+- term: Extreme flood protection
+  abbreviations:
+  - Qf
+  - Qe
+  definition: One of the Unified Sizing Criteria. Peak outflow from the 25-, 50- and 100-year storms is limited
+    to the peak that the same storm would produce under natural conditions (or the local limit). Section 3.01 uses
+    the symbol Qf; sections 9.08 and 9.13 use Qe for this criterion and Qf for overbank flood protection.
+  hover: Unified Sizing Criteria for 25- to 100-year storms; peak outflow limited to natural-condition peaks. Symbol
+    Qf (3.01) or Qe (9.08, 9.13).
+  source: '3.01; 9.08; 9.09; 9.10; 9.13 (symbols differ: see contradictions register)'
+  hover_enabled: true
+- term: Filter
+  abbreviations: []
+  definition: A device that removes suspended solids from water, generally particles larger than about 1 micron.
+    Finer particles need membrane filtration.
+  hover: Device that removes suspended solids from water.
+  source: '6.03'
+  hover_enabled: false
+- term: Filter aggregate
+  abbreviations: []
+  definition: In a permeable paver system, the layer of aggregate between the bedding aggregate and the storage
+    aggregate. Its gradation keeps the smaller bedding stone from moving down into the larger storage stone.
+  hover: Paver-system stone layer that keeps bedding stone from moving into the storage stone.
+  source: '8'
+  hover_enabled: true
+- term: Filter media
+  abbreviations: []
+  definition: Granular material, such as sand or engineered soil mix, that lets water pass through while holding
+    back particles and pollutants.
+  hover: Granular material that passes water but holds back particles and pollutants.
+  source: 8 (as 'Filter material/media/medium')
+  hover_enabled: true
+- term: Filtration
+  abbreviations: []
+  definition: Removing pollutants by passing water through vegetation, soil or other media that strain out or hold
+    particles.
+  hover: Removing pollutants by passing water through vegetation, soil or media.
+  source: 9.14; 8
+  hover_enabled: false
+- term: First flush
+  abbreviations: []
+  definition: The first part of runoff at the start of a storm, which often carries higher concentrations of pollutants
+    washed off surfaces.
+  hover: First runoff of a storm, often carrying higher pollutant concentrations.
+  source: 5.01; 1.04; 7.04 (added)
+  hover_enabled: true
+- term: Floating material
+  abbreviations: []
+  definition: Trash, debris, oil and other buoyant materials carried on the surface of stormwater runoff. Also called
+    floatables.
+  hover: Trash, debris, oil and other buoyant material carried on runoff.
+  source: 5.05; 9.13; 7.04 (as 'Floatable debris'; combined)
+  hover_enabled: true
+- term: Floating vegetation
+  abbreviations: []
+  definition: Aquatic plants that float on the water surface, either free-floating or rooted with floating leaves.
+  hover: Aquatic plants that float on the water surface.
+  source: '9.14'
+  hover_enabled: true
+- term: Flooded suction pump station
+  abbreviations: []
+  definition: A pump station drawing from a tank or vessel whose water level is always above the pump inlet, so
+    the pump stays primed.
+  hover: Pump station drawing from a tank whose water level is always above the pump inlet.
+  source: '6.03'
+  hover_enabled: true
+- term: Floodplain
+  abbreviations: []
+  definition: Low land next to a stream or river that is flooded during high flows. The regulatory floodplain is
+    usually the area flooded by the 100-year (1% annual chance) flood.
+  hover: Low land along a stream flooded in high flows; regulatory floodplain is the 1% annual chance flood area.
+  source: 9.09; 1.03 (added)
+  hover_enabled: true
+- term: Forebay
+  abbreviations: []
+  definition: A small basin or pool at the inlet of a pond, wetland or other practice where heavier sediment settles.
+    Sediment can be removed from the forebay instead of from the main practice.
+  hover: Small basin at a practice inlet where heavy sediment settles for easy removal.
+  source: 9.14; 5.04
+  hover_enabled: true
+- term: Freeboard
+  abbreviations: []
+  definition: The vertical distance between the design high water level and the top of the embankment or other point
+    of uncontrolled overflow. It provides a safety margin.
+  hover: Vertical safety margin between design high water and the top of an embankment.
+  source: '9.14'
+  hover_enabled: true
+- term: Frost heave
+  abbreviations: []
+  definition: Upward movement of the ground when water in the soil freezes and expands.
+  hover: Upward ground movement when soil water freezes and expands.
+  source: '8'
+  hover_enabled: true
+- term: Genetic origin
+  abbreviations: []
+  definition: The location, usually given by county, where a seed or plant originally came from (not where the nursery
+    is). Also called provenance. Local genetic origin helps plants survive Iowa conditions.
+  hover: Where a seed or plant originally came from (its provenance), usually by county.
+  source: '11'
+  hover_enabled: true
+- term: Geotechnical investigation
+  abbreviations: []
+  definition: Surface and subsurface exploration of a site, such as soil borings and lab tests, to determine soil
+    types, strength, groundwater levels and infiltration potential.
+  hover: Soil borings and tests to determine soil, groundwater and infiltration conditions.
+  source: 8; 7.02
+  hover_enabled: true
+- term: Grass swale
+  abbreviations: []
+  definition: A broad, shallow channel with dense grass that carries runoff slowly so that coarse sediment settles
+    and is filtered. In this manual grass swales serve as a pretreatment practice.
+  hover: Shallow grassed channel that slows runoff so sediment settles; used as pretreatment.
+  source: 5.02 (added)
+  hover_enabled: true
+- term: Green infrastructure
+  abbreviations: []
+  definition: Practices that use soil, plants and natural processes to manage stormwater where it falls, such as
+    bioretention, green roofs, permeable pavement, tree trenches and rainwater harvesting.
+  hover: Practices using soil, plants and natural processes to manage stormwater where it falls.
+  source: 5.05; 7.04 (added)
+  hover_enabled: true
+- term: Green roof
+  abbreviations: []
+  definition: A roof covered with growing media and plants that holds and evaporates rainfall, reducing runoff from
+    the building.
+  hover: Roof with growing media and plants that holds and evaporates rainfall.
+  source: 6.03; 6.02
+  hover_enabled: true
+- term: Greywater
+  abbreviations: []
+  definition: Used water from sinks, showers and laundry. It may contain soaps and other contaminants but does not
+    include toilet waste (see blackwater).
+  hover: Used water from sinks, showers and laundry; excludes toilet waste.
+  source: '6.03'
+  hover_enabled: true
+- term: Groundwater
+  abbreviations: []
+  definition: Water below the ground surface that fills the spaces in soil and rock. In rainwater harvesting (6.03),
+    the term refers to water from wells or foundation drains used as a supply.
+  hover: Water below ground that fills spaces in soil and rock.
+  source: '6.03 (reconciled: 6.03 defines it only as well or foundation-drain water)'
+  hover_enabled: false
+- term: High marsh zone
+  abbreviations: []
+  definition: In a stormwater wetland, the area from the permanent pool level down to 6 inches deep. It supports
+    the greatest density and variety of wetland plants.
+  hover: Wetland zone from the pool surface to 6 inches deep; most dense and varied plants.
+  source: '9.08'
+  hover_enabled: true
+- term: High water elevation
+  abbreviations: []
+  definition: The highest water level reached in temporary storage in a wetland, pond or other practice during a
+    given storm.
+  hover: Highest water level reached in a wetland or pond during a given storm.
+  source: 9.14 (as 'High water elevation (or level)')
+  hover_enabled: true
+- term: Hotspot
+  abbreviations: []
+  definition: A land use or activity that produces higher concentrations of pollutants, such as metals, hydrocarbons
+    or hazardous materials, than typical urban runoff. Examples include gas stations, vehicle service areas and
+    some industrial sites. Infiltration at hotspots may need restrictions or liners.
+  hover: Land use producing more pollutants than typical urban runoff, such as gas stations.
+  source: 1.04; 5.02-5.06; 8 (as 'Stormwater hotspots')
+  hover_enabled: true
+- term: Hydrodynamic separator
+  abbreviations:
+  - HDS
+  definition: A manufactured underground device that uses swirling flow, settling and baffles to remove sediment,
+    trash and floating material from runoff. Used mainly for pretreatment.
+  hover: Manufactured underground device using swirl and settling to remove sediment, trash and floatables.
+  source: 5.05 (added)
+  hover_enabled: true
+- term: Hydrograph
+  abbreviations: []
+  definition: A graph of flow rate over time at a given point, showing how runoff rises and falls during and after
+    a storm.
+  hover: Graph of flow rate over time at a point.
+  source: 2.06 (added)
+  hover_enabled: true
+- term: Hydrologic soil group
+  abbreviations:
+  - HSG
+  definition: NRCS grouping of soils into four classes (A to D) by runoff potential, shown on county soil maps.
+    HSG A soils, such as sands, infiltrate well and produce the least runoff; HSG D soils, such as dense clays,
+    produce the most. Dual groups (e.g., A/D) apply when a high water table limits drainage.
+  hover: NRCS soil class A-D by runoff potential; A infiltrates best, D produces the most runoff.
+  source: 9.14; 1.04; 5.02-5.06; 9.13
+  hover_enabled: true
+- term: Ideal (design emphasis level)
+  abbreviations:
+  - IDEAL
+  definition: A label on design criteria marking the recommended best practice. Designers are encouraged to include
+    ideal items, but they are less critical than essential or target items.
+  hover: 'Design emphasis label: recommended best practice, less critical than Essential or Target.'
+  source: 5.02-5.06; 7.04; 9.13
+  hover_enabled: true
+- term: Impervious cover
+  abbreviations: []
+  definition: Surfaces that do not let water soak in, such as roofs, pavement and sidewalks. Compacted gravel drives
+    and lots behave much like impervious surfaces; how gravel is counted in calculations depends on the practice
+    section or local rules.
+  hover: Surfaces that do not let water soak in, such as roofs and pavement.
+  source: '1.04; 5.02-5.05; 9.13; 5.06 (''Impervious surfaces''); 9.14 (''Impervious area''); 8 (corrected: 9.14
+    classed all gravel roads as impervious)'
+  hover_enabled: true
+- term: In-situ soil
+  abbreviations: []
+  definition: Soil in its natural, original position, as opposed to fill or imported material.
+  hover: Soil in its natural, original position.
+  source: '8'
+  hover_enabled: true
+- term: Infiltration
+  abbreviations: []
+  definition: Water soaking into the ground or passing through the surface of soil, aggregate or other permeable
+    material. Infiltration rate is usually expressed in inches per hour.
+  hover: Water soaking into the ground through the soil surface.
+  source: 9.14; 8 (wording differs; combined)
+  hover_enabled: true
+- term: Infiltration basin
+  abbreviations: []
+  definition: A shallow, vegetated basin built on permeable soils that holds runoff until it soaks into the ground,
+    reducing runoff volume and pollutants.
+  hover: Vegetated basin on permeable soils that holds runoff until it soaks in.
+  source: '8 (corrected: chapter 8 definition did not mention infiltration); 7.08'
+  hover_enabled: true
+- term: Infiltration rate
+  abbreviations: []
+  definition: The speed at which water enters the soil, usually in inches per hour. Measured by field testing to
+    size infiltration practices.
+  hover: Speed at which water enters soil, usually inches per hour.
+  source: 8; 7.02
+  hover_enabled: true
+- term: Infiltration trench
+  abbreviations: []
+  definition: A narrow trench filled with stone that stores runoff in its voids until it soaks into the surrounding
+    soil.
+  hover: Stone-filled trench that stores runoff until it soaks into the soil.
+  source: 7.05 (added)
+  hover_enabled: true
+- term: Integrated pest management
+  abbreviations:
+  - IPM
+  definition: An approach to controlling pests and weeds that relies on monitoring and a combination of methods,
+    using pesticides or herbicides only when needed and targeted at the specific pest, to reduce risk to people,
+    wildlife and beneficial organisms.
+  hover: Pest control based on monitoring and combined methods, using chemicals only when needed and targeted.
+  source: '11'
+  hover_enabled: true
+- term: Interception credit
+  abbreviations: []
+  definition: Water quality treatment credit given for rainfall caught by tree canopy before it reaches the ground.
+  hover: Treatment credit for rainfall caught by tree canopy.
+  source: '7.04'
+  hover_enabled: true
+- term: Internal water storage
+  abbreviations:
+  - IWS
+  definition: A design in which the outlet of the underdrain is raised so that a saturated zone stays in the bottom
+    of a bioretention cell or similar practice. It increases infiltration and creates conditions for nitrogen removal
+    (denitrification).
+  hover: Raised underdrain outlet that keeps a saturated zone in the bottom of bioretention to boost infiltration
+    and nitrogen removal.
+  source: 7.06; 3.01 (added)
+  hover_enabled: true
+- term: Invasive species
+  abbreviations: []
+  definition: Non-native plants or animals that spread aggressively and cause, or are likely to cause, harm to the
+    environment, the economy or human health, for example by crowding out native species.
+  hover: Non-native species that spread aggressively and cause environmental, economic or health harm.
+  source: 11; 9.14 (definitions differ; follows 11, the newer section)
+  hover_enabled: true
+- term: Invert elevation
+  abbreviations: []
+  definition: The elevation of the lowest inside point of a pipe, channel or structure opening. Also called the
+    flowline elevation.
+  hover: Elevation of the lowest inside point of a pipe or opening (flowline).
+  source: 7.04 (as 'Invert elevation' and 'Flowline elevation'; combined)
+  hover_enabled: true
+- term: Iowa Department of Agriculture and Land Stewardship
+  abbreviations:
+  - IDALS
+  definition: State agency whose Division of Soil Conservation and Water Quality supports urban conservation practices
+    and publishes design and review checklists used with this manual.
+  hover: State agency that supports urban conservation practices and publishes design checklists.
+  source: 4883; checklists 7382-7413 (added)
+  hover_enabled: true
+- term: Iowa Department of Natural Resources
+  abbreviations:
+  - IDNR
+  - DNR
+  definition: The state agency that publishes and maintains this manual with a volunteer technical committee, and
+    that issues NPDES stormwater permits in Iowa.
+  hover: State agency that maintains this manual and issues NPDES stormwater permits in Iowa.
+  source: 1.04; 5.02-5.06 (added)
+  hover_enabled: true
+- term: Isolator row
+  abbreviations: []
+  definition: A row of underground storage chambers wrapped in filter fabric that receives runoff first, so sediment
+    is trapped where it can be inspected and cleaned out. It can serve as pretreatment for underground detention.
+  hover: Fabric-wrapped first row of underground chambers that traps sediment for cleanout.
+  source: 9.13 (added)
+  hover_enabled: true
+- term: Jurisdictional wetland
+  abbreviations: []
+  definition: A wetland regulated under federal law (Clean Water Act Section 404, administered by the U.S. Army
+    Corps of Engineers) and/or state law. Which wetlands are jurisdictional depends on current federal rules, which
+    changed after the 2023 Sackett v. EPA decision. Contact USACE for a determination before disturbing any wetland.
+  hover: Wetland regulated under federal or state law; contact USACE for a determination before disturbing it.
+  source: '9.14 (corrected: outdated ''hydraulically connected'' test and ''regulated to the USACE'' wording)'
+  hover_enabled: true
+- term: Karst
+  abbreviations: []
+  definition: Landscape formed where limestone or other soluble bedrock dissolves, creating sinkholes, caves and
+    underground channels. Infiltrating runoff in karst can cause sinkholes or carry pollutants quickly to groundwater.
+  hover: Landscape over soluble bedrock with sinkholes and underground channels; infiltration risks groundwater.
+  source: 3.01; 7.01; 8 (added)
+  hover_enabled: true
+- term: Level spreader
+  abbreviations: []
+  definition: A device that turns concentrated flow into sheet flow by spreading water evenly over a level lip,
+    such as a level weir, slotted drain or level berm.
+  hover: Device with a level lip that spreads concentrated flow into sheet flow.
+  source: '9.14'
+  hover_enabled: true
+- term: Liner
+  abbreviations: []
+  definition: A layer of compacted clay, bentonite or synthetic material with very low permeability, used to limit
+    water movement between a practice and the surrounding soil, for example to keep a permanent pool or protect
+    groundwater.
+  hover: Low-permeability clay, bentonite or synthetic layer that limits water movement into the soil.
+  source: '9.14'
+  hover_enabled: false
+- term: Local jurisdiction
+  abbreviations: []
+  definition: A city, county or other local agency that adopts and enforces stormwater requirements. Iowa DNR does
+    not enforce the manual's criteria; local jurisdictions decide what to require.
+  hover: City, county or other local agency that adopts and enforces stormwater requirements.
+  source: '7.04'
+  hover_enabled: false
+- term: Low impact development
+  abbreviations:
+  - LID
+  definition: A site design approach that manages rainfall close to where it falls by preserving natural areas and
+    soils, reducing impervious cover and using small distributed practices that infiltrate, store and treat runoff.
+  hover: Site design that manages rainfall where it falls with natural areas and small distributed practices.
+  source: 2.07; 1.04 (added)
+  hover_enabled: true
+- term: Low marsh zone
+  abbreviations: []
+  definition: In a stormwater wetland, the area 6 to 18 inches below the permanent pool. It supports several emergent
+    wetland plant species.
+  hover: Wetland zone 6 to 18 inches below the permanent pool.
+  source: '9.08'
+  hover_enabled: true
+- term: Manufactured treatment device
+  abbreviations:
+  - MTD
+  definition: A proprietary, factory-built stormwater treatment product, such as a hydrodynamic separator or cartridge
+    filter. Its performance should be shown by third-party certification.
+  hover: Proprietary factory-built treatment product, such as a hydrodynamic separator.
+  source: 5.05 (added)
+  hover_enabled: true
+- term: Maximum treatment flow rate
+  abbreviations:
+  - MTFR
+  definition: The highest flow rate, usually in cubic feet per second, at which a certified manufactured treatment
+    device achieves its rated sediment (TSS) removal, as listed in its certification letter.
+  hover: Highest flow at which a certified device achieves its rated TSS removal.
+  source: '5.05'
+  hover_enabled: true
+- term: Membrane filtration
+  abbreviations: []
+  definition: Filtration through a membrane that removes very fine particles, smaller than about 1 micron (e.g.,
+    ultrafiltration or microfiltration).
+  hover: Filtration through a membrane that removes particles smaller than about 1 micron.
+  source: '6.03'
+  hover_enabled: true
+- term: Mesic
+  abbreviations: []
+  definition: Moderately moist, usually describing soil conditions between dry (xeric) and wet.
+  hover: Moderately moist soil conditions.
+  source: '11'
+  hover_enabled: true
+- term: Microtopography
+  abbreviations: []
+  definition: Small berms, mounds and depressions built within a stormwater wetland to lengthen the flow path and
+    create varied water depths and habitats.
+  hover: Small mounds and depressions in a wetland that lengthen flow paths and vary depths.
+  source: '9.14'
+  hover_enabled: true
+- term: Mix design
+  abbreviations: []
+  definition: The selection and proportions of ingredients, such as aggregate, binder and water, for concrete or
+    asphalt to reach the required strength, durability and, for pervious mixes, void space.
+  hover: Selected ingredients and proportions for a concrete or asphalt mix.
+  source: '8'
+  hover_enabled: true
+- term: Modified rational method
+  abbreviations: []
+  definition: A simplified variation of the rational method used to estimate detention storage. The manual advises
+    against using it for preliminary or final design of detention storage.
+  hover: Simplified rational-method storage estimate; not to be used for detention design.
+  source: 3.01; 9.02; 2.01 (added)
+  hover_enabled: true
+- term: Multi-stage outlet
+  abbreviations: []
+  definition: An outlet structure with several openings at different elevations. Small low openings restrict outflow
+    from frequent storms; larger, higher openings pass the flows from big storms.
+  hover: Outlet with openings at several levels to control small and large storms separately.
+  source: 9.14; 9.04
+  hover_enabled: true
+- term: Municipal separate storm sewer system
+  abbreviations:
+  - MS4
+  definition: A publicly owned storm drainage system (streets, ditches, pipes) that is separate from sanitary sewers.
+    Larger Iowa cities and some other entities need an NPDES MS4 permit and must manage post-construction runoff.
+  hover: Public storm drainage system separate from sanitary sewers; larger systems need an NPDES MS4 permit.
+  source: '1.04'
+  hover_enabled: true
+- term: National Oceanic and Atmospheric Administration
+  abbreviations:
+  - NOAA
+  definition: The federal agency that publishes precipitation-frequency data (NOAA Atlas 14) used for design storms.
+  hover: Federal agency that publishes the Atlas 14 rainfall data.
+  source: 2.02 (added)
+  hover_enabled: true
+- term: National Pollutant Discharge Elimination System
+  abbreviations:
+  - NPDES
+  definition: The Clean Water Act permit program for discharges to waters, administered in Iowa by DNR. It covers
+    construction sites (General Permit No. 2), MS4s and industrial stormwater.
+  hover: Clean Water Act permit program, run in Iowa by DNR, covering construction, MS4 and industrial stormwater.
+  source: 1.04; 5.02-5.06; 9.08-9.13
+  hover_enabled: true
+- term: Native plants
+  abbreviations: []
+  definition: Plants that occurred naturally in a region before European settlement and are adapted to its soils
+    and climate. In Iowa, native prairie and wetland plants have deep roots that improve infiltration.
+  hover: Plants naturally occurring in a region and adapted to its soils and climate.
+  source: '11'
+  hover_enabled: true
+- term: Native soils
+  abbreviations: []
+  definition: Soils that have not been disturbed by mass grading or other urban development. County soil maps are
+    more reliable where soils are native.
+  hover: Soils not disturbed by mass grading or development.
+  source: '9.14'
+  hover_enabled: true
+- term: Natural conditions
+  abbreviations: []
+  definition: 'The pre-settlement reference condition used to set allowable release rates: meadow in good condition
+    with natural flow lengths and slopes. 3.01 caps the curve number for natural conditions at 71, whatever the
+    soil type; jurisdictions may set a lower cap.'
+  hover: 'Pre-settlement reference used for release rates: meadow in good condition, CN no higher than 71.'
+  source: 9.14; 3.01 (reconciled)
+  hover_enabled: true
+- term: Natural Resources Conservation Service
+  abbreviations:
+  - NRCS
+  - SCS
+  definition: The U.S. Department of Agriculture agency, formerly the Soil Conservation Service (SCS), that developed
+    the curve number, TR-55 and TR-20 methods and publishes soil surveys.
+  hover: USDA agency (formerly SCS) behind the curve number, TR-55, TR-20 and soil surveys.
+  source: 1.04; 2.05
+  hover_enabled: true
+- term: New Jersey Corporation for Advanced Technology
+  abbreviations:
+  - NJCAT
+  definition: An organization that verifies the performance of stormwater manufactured treatment devices using standard
+    test protocols. Its verification supports NJDEP certification.
+  hover: Organization that verifies the performance of stormwater treatment devices.
+  source: 5.05; 9.13
+  hover_enabled: true
+- term: New Jersey Department of Environmental Protection
+  abbreviations:
+  - NJDEP
+  definition: The New Jersey agency whose certification of manufactured treatment devices the manual accepts as
+    evidence of performance.
+  hover: New Jersey agency whose device certifications the manual accepts.
+  source: '5.05'
+  hover_enabled: true
+- term: Non-potable water
+  abbreviations: []
+  definition: Water that is not safe to drink, such as rainwater, stormwater, greywater and blackwater.
+  hover: Water not safe to drink.
+  source: '6.03'
+  hover_enabled: true
+- term: Nonwoven geotextile
+  abbreviations: []
+  definition: A felt-like fabric made of bonded synthetic fibers, used to separate soil layers while letting water
+    pass.
+  hover: Felt-like synthetic fabric that separates soil layers while passing water.
+  source: '8'
+  hover_enabled: true
+- term: Nutrients
+  abbreviations: []
+  definition: Substances needed for growth, mainly nitrogen and phosphorus. In excess in runoff, they cause algae
+    blooms in lakes and streams.
+  hover: Nitrogen and phosphorus; in excess they cause algae blooms.
+  source: '8'
+  hover_enabled: false
+- term: Observation well
+  abbreviations: []
+  definition: A perforated vertical pipe installed in a practice's stone or soil layers to check water levels and
+    how quickly the system drains.
+  hover: Vertical perforated pipe to check water levels and drainage in a practice.
+  source: '8'
+  hover_enabled: true
+- term: Off-line practice
+  abbreviations: []
+  definition: A practice that receives only part of the runoff, usually the water quality flow, through a diversion;
+    larger flows bypass it.
+  hover: Practice that receives only diverted small-storm flow; large flows bypass it.
+  source: 3.01; 7.06; 3.02 (added)
+  hover_enabled: true
+- term: On-line practice
+  abbreviations: []
+  definition: A practice that receives all runoff from its drainage area, including large storms, which must pass
+    safely through or over it.
+  hover: Practice that receives all runoff, including large storms.
+  source: 5.05; 9.01 (added)
+  hover_enabled: true
+- term: Orifice
+  abbreviations: []
+  definition: An opening of set size in a plate, wall or pipe cap used to limit the rate of flow out of a practice.
+  hover: Opening of set size used to limit outflow from a practice.
+  source: 7.04 (as 'Orifice opening'); 8; 9.04
+  hover_enabled: true
+- term: Outflow point
+  abbreviations: []
+  definition: The location where stormwater runoff leaves the boundary of a project site or study area.
+  hover: Where runoff leaves a project site or study area.
+  source: '5.01'
+  hover_enabled: true
+- term: Outlet
+  abbreviations: []
+  definition: The structure or opening through which water leaves a practice, such as an orifice, weir, riser or
+    pipe.
+  hover: Structure or opening through which water leaves a practice.
+  source: 9.04 (added)
+  hover_enabled: false
+- term: Outlet restriction
+  abbreviations: []
+  definition: A control, such as an orifice or weir, that limits outflow so that water is stored upstream and released
+    at a set rate.
+  hover: Control that limits outflow so water is stored upstream.
+  source: '9.14'
+  hover_enabled: true
+- term: Overbank flood protection
+  abbreviations:
+  - Qp
+  definition: One of the Unified Sizing Criteria. Peak outflow from the 2-, 5- and 10-year storms is limited to
+    the peak the same storm would produce under natural conditions (or the local limit), to avoid surcharging storm
+    sewers and flooding small urban streams. Sections 9.08 and 9.13 use the symbol Qf for this criterion.
+  hover: Unified Sizing Criteria for 2- to 10-year storms; peak outflow limited to natural-condition peaks. Symbol
+    Qp (Qf in 9.08, 9.13).
+  source: '3.01; 9.08; 9.09; 9.10; 9.13 (symbols differ: see contradictions register)'
+  hover_enabled: true
+- term: Overflow crest
+  abbreviations: []
+  definition: The elevation at which water spills over a feature and continues downstream, such as the top of a
+    check dam or overflow structure.
+  hover: Elevation where water spills over a check dam or overflow structure.
+  source: '5.02'
+  hover_enabled: true
+- term: Peak discharge
+  abbreviations: []
+  definition: The highest flow rate reached during a storm at a given point, usually in cubic feet per second (cfs).
+  hover: Highest flow rate during a storm at a point, usually in cfs.
+  source: 2.05; 3.01 (added)
+  hover_enabled: true
+- term: Percolation
+  abbreviations: []
+  definition: The movement of water down through soil, aggregate or sand.
+  hover: Movement of water down through soil, stone or sand.
+  source: '9.14'
+  hover_enabled: true
+- term: Permanent pool
+  abbreviations: []
+  definition: The standing water kept in a wet pond or wetland between storms. Its level is set by the lowest outlet
+    opening or spillway crest.
+  hover: Standing water kept in a wet pond or wetland between storms.
+  source: 9.14; 9.11
+  hover_enabled: true
+- term: Permeable pavement
+  abbreviations: []
+  definition: Pavement that lets water pass through its surface into a stone storage layer below, where it is held
+    until it soaks into the soil or drains slowly through an underdrain. Types include permeable pavers, pervious
+    concrete and porous asphalt.
+  hover: Pavement that lets water through into a stone storage layer below.
+  source: '8'
+  hover_enabled: true
+- term: Permeable pavers
+  abbreviations: []
+  definition: Concrete or other unit pavers laid with gaps filled with small clean stone, so water drains between
+    them into the aggregate layers below.
+  hover: Unit pavers with stone-filled gaps that let water drain through.
+  source: '8'
+  hover_enabled: true
+- term: Pervious concrete
+  abbreviations: []
+  definition: Concrete made with little or no sand so it has connected voids that let water pass through.
+  hover: Concrete with little or no sand so water passes through its voids.
+  source: '8'
+  hover_enabled: true
+- term: Plant uptake
+  abbreviations: []
+  definition: Plants taking in nutrients or other compounds through their roots and using them for growth or converting
+    them to other compounds.
+  hover: Plants absorbing nutrients or other compounds through their roots.
+  source: '9.14'
+  hover_enabled: true
+- term: Plastic turf reinforcing grid
+  abbreviations:
+  - PTRG
+  definition: Flexible interlocking plastic grid units with large openings filled with gravel or turf, allowing
+    infiltration while supporting traffic.
+  hover: Plastic grid with openings filled with gravel or turf that supports traffic.
+  source: '8'
+  hover_enabled: true
+- term: Porosity
+  abbreviations: []
+  definition: The fraction of a soil or aggregate's total volume that is void space, usually given as a percentage.
+    Clean storage stone is often taken as about 35-40%.
+  hover: Share of a material's volume that is empty space, as a percentage.
+  source: 9.14; 8
+  hover_enabled: true
+- term: Porous asphalt
+  abbreviations: []
+  definition: Asphalt mixed with little or no fine aggregate so it has connected voids that let water pass through.
+  hover: Asphalt with few fines so water passes through its voids.
+  source: 8 (glossary 'Pervious asphalt' reconciled with body text 'Porous asphalt')
+  hover_enabled: true
+- term: Potable water
+  abbreviations: []
+  definition: Water that is safe to drink.
+  hover: Water that is safe to drink.
+  source: '6.03'
+  hover_enabled: true
+- term: Prairie remnant
+  abbreviations: []
+  definition: An area of original tallgrass prairie that has never been plowed or developed.
+  hover: Original tallgrass prairie never plowed or developed.
+  source: '9.14'
+  hover_enabled: true
+- term: Pre-harvest water
+  abbreviations: []
+  definition: Water used to irrigate food crops while they are growing. It does not include water used to wash or
+    process crops after harvest.
+  hover: Water used to irrigate food crops while growing.
+  source: '6.03'
+  hover_enabled: true
+- term: Preferred high water depth
+  abbreviations: []
+  definition: The target depth of temporary storage above the permanent pool that the manual recommends for a stormwater
+    wetland or pond during a given design storm. It is lower than the allowable high water depth.
+  hover: Target depth of temporary storage above the permanent pool for a design storm.
+  source: 9.14; 9.08
+  hover_enabled: true
+- term: Pretreatment
+  abbreviations: []
+  definition: Practices or features upstream of a water quality BMP that remove heavier sediment, trash and debris
+    before they reach it, ideally where they can be easily removed. Examples include forebays, grass swales, filter
+    strips, hydrodynamic separators and catch basin sumps. Pretreatment may be credited for up to 10% of the WQv
+    passing through the practice.
+  hover: Practices upstream of a BMP that remove heavy sediment, trash and debris first.
+  source: '5.01; 5.02-5.06; 9.13; 3.01 (definitions differ: see contradictions register)'
+  hover_enabled: true
+- term: Principal spillway
+  abbreviations: []
+  definition: The main outlet of a pond or basin, usually a riser and pipe, that passes design flows without using
+    the emergency spillway.
+  hover: Main outlet of a pond, usually a riser and pipe.
+  source: 9.04 (added)
+  hover_enabled: true
+- term: Proctor density test
+  abbreviations: []
+  definition: A lab test that finds the moisture content at which a soil compacts to its maximum dry density. Used
+    to specify and check compaction.
+  hover: Lab test of the moisture at which soil reaches maximum compaction.
+  source: '8'
+  hover_enabled: true
+- term: Rainwater
+  abbreviations: []
+  definition: Water collected from rain or snowmelt, usually from rooftops.
+  hover: Water collected from precipitation, usually from roofs.
+  source: '6.03'
+  hover_enabled: false
+- term: Rainwater harvesting
+  abbreviations: []
+  definition: Capturing rainwater, mainly from roofs, and storing it for later non-potable uses such as irrigation
+    or toilet flushing.
+  hover: Capturing and storing roof rainwater for non-potable reuse.
+  source: '1.04; 6.03 (reconciled: 1.04 said ''stormwater runoff'', 6.03 distinguishes roof rainwater)'
+  hover_enabled: true
+- term: Rational method
+  abbreviations: []
+  definition: A simple formula (Q = CiA) for estimating peak runoff from small drainage areas using a runoff coefficient
+    (C), rainfall intensity (i) and drainage area (A). Used mainly for storm sewer and inlet sizing.
+  hover: Peak runoff formula Q = CiA for small drainage areas.
+  source: 2.04 (added)
+  hover_enabled: true
+- term: Recharge volume
+  abbreviations:
+  - Rev
+  definition: One of the Unified Sizing Criteria. The runoff from 1 inch of rain on impervious surfaces (Rev = 0.95
+    x impervious area x 1 inch) that should be infiltrated or retained on site to reduce runoff volume and recharge
+    groundwater. Meeting Rev in full also satisfies WQv for that area.
+  hover: Runoff from 1 inch of rain on impervious area to be infiltrated or retained on site.
+  source: 3.01; 7.04
+  hover_enabled: true
+- term: Recurrence interval
+  abbreviations: []
+  definition: 'The average time between storms or floods of a given size, such as the "100-year" storm. It is a
+    long-term average, not a schedule: a 100-year storm has a 1% chance of occurring in any year and can occur in
+    back-to-back years. Also called return period.'
+  hover: Average time between storms of a given size; a 100-year storm has a 1% chance each year.
+  source: '9.14 (corrected: 9.14 described it as an annual probability)'
+  hover_enabled: true
+- term: Redevelopment
+  abbreviations: []
+  definition: Construction on land where buildings, roads, parking or other improvements already exist or previously
+    existed.
+  hover: Construction on land that already has or had improvements.
+  source: 5.05; 9.13
+  hover_enabled: false
+- term: Refugia
+  abbreviations: []
+  definition: Areas where plants or animals can survive unfavorable conditions, such as an unburned part of a prairie
+    where insects survive a prescribed burn.
+  hover: Areas where species can survive adverse conditions, such as unburned prairie.
+  source: '11'
+  hover_enabled: true
+- term: Remote drivers
+  abbreviations: []
+  definition: Electrical devices that control voltage and current to lighting fixtures, located away from the light,
+    for example outside a tree trench.
+  hover: Devices that regulate power to lights, mounted away from the fixture.
+  source: '7.04'
+  hover_enabled: true
+- term: Residence time
+  abbreviations: []
+  definition: The average time water stays in a treatment system. Also called detention time or hydraulic retention
+    time. (7.04 uses hydraulic retention time for the time a planter or trench takes to drain completely, which
+    is a drawdown time.)
+  hover: Average time water stays in a treatment system.
+  source: 8; 7.04 (definitions differ; reconciled)
+  hover_enabled: true
+- term: Resuspension
+  abbreviations: []
+  definition: When sediment or debris already trapped in a practice is picked up and carried off again by moving
+    water.
+  hover: Trapped sediment picked up and carried off again by flowing water.
+  source: 5.05; 9.13
+  hover_enabled: true
+- term: Retention
+  abbreviations: []
+  definition: Holding runoff on site so it does not leave as surface flow, by infiltration, evaporation, plant use
+    or reuse. Compare with detention.
+  hover: Keeping runoff on site through infiltration, evaporation or reuse.
+  source: 3.01 (added)
+  hover_enabled: false
+- term: Reverse osmosis
+  abbreviations: []
+  definition: Membrane treatment that removes dissolved solids from water. It usually needs finer filtration upstream.
+  hover: Membrane treatment that removes dissolved solids.
+  source: '6.03'
+  hover_enabled: true
+- term: Rim elevation
+  abbreviations: []
+  definition: The elevation of the top of a manhole lid or inlet grate.
+  hover: Elevation of a manhole lid or inlet grate.
+  source: '7.04'
+  hover_enabled: true
+- term: Riser
+  abbreviations: []
+  definition: A vertical pipe or box outlet structure in a pond or basin, often with orifices and weirs at several
+    levels and an open top for overflow.
+  hover: Vertical outlet structure in a pond with openings at several levels.
+  source: 9.04 (added)
+  hover_enabled: false
+- term: Rolled erosion control product
+  abbreviations:
+  - RECP
+  - RECPs
+  definition: A temporary blanket or netting of straw, coconut fiber or similar material rolled onto bare soil to
+    hold it and the seed in place until vegetation grows.
+  hover: Temporary blanket rolled onto soil to hold it and seed in place.
+  source: 5.02; 9.08 (added)
+  hover_enabled: true
+- term: Runoff
+  abbreviations: []
+  definition: Rain or snowmelt that flows over the land surface instead of soaking into the ground.
+  hover: Rain or snowmelt flowing over land instead of soaking in.
+  source: 9.14 (as 'Direct surface runoff')
+  hover_enabled: false
+- term: Runoff coefficient
+  abbreviations:
+  - Rv
+  definition: 'Rv is the volumetric runoff coefficient: the fraction of rainfall that becomes runoff, used to compute
+    WQv. Rv = 0.05 + 0.009 x I, where I is percent impervious cover. (The rational method uses a separate peak-flow
+    coefficient, C.)'
+  hover: 'Rv: fraction of rain that becomes runoff; Rv = 0.05 + 0.009 x percent impervious.'
+  source: 3.01; 5.01
+  hover_enabled: true
+- term: Safety bench
+  abbreviations: []
+  definition: A shallow, nearly flat shelf around the edge of a wet pond that reduces the risk of someone falling
+    into deep water, supports aquatic plants and reduces shoreline erosion.
+  hover: Shallow shelf around a pond edge for safety, plants and erosion control.
+  source: '9.11 (''shallow'' depths differ between sections: see contradictions register)'
+  hover_enabled: true
+- term: Savanna
+  abbreviations: []
+  definition: An area with scattered trees spaced far enough apart that sunlight reaches grasses and wildflowers
+    below.
+  hover: Area of scattered trees with grassland beneath.
+  source: '9.14'
+  hover_enabled: false
+- term: Seasonal high water table
+  abbreviations: []
+  definition: The highest level groundwater normally reaches during the year, determined from soil borings, soil
+    color patterns or geotechnical investigation. Infiltration practices need separation from it.
+  hover: Highest normal yearly groundwater level, from soil borings or tests.
+  source: 5.05; 9.13; 9.14 (as 'High water table'; combined)
+  hover_enabled: true
+- term: Sediment
+  abbreviations: []
+  definition: Soil, rock and organic particles that are carried by water and settle out.
+  hover: Soil, rock and organic particles carried by water.
+  source: '8'
+  hover_enabled: false
+- term: Sediment loading
+  abbreviations: []
+  definition: The amount of sediment carried by runoff to a practice or point, often in tons or cubic feet.
+  hover: Amount of sediment carried by runoff to a point.
+  source: '9.14'
+  hover_enabled: true
+- term: Semi-wet zone
+  abbreviations: []
+  definition: In a stormwater wetland or pond, the area above the permanent pool but below the channel protection
+    volume high water level. It floods often and drains within about 24 to 48 hours. Also called the extended detention
+    zone.
+  hover: Area above the permanent pool and below CPv high water; floods often.
+  source: '9.08'
+  hover_enabled: true
+- term: Setback
+  abbreviations: []
+  definition: A required horizontal distance between two features, such as a practice and a building, well or property
+    line.
+  hover: Required horizontal distance between two features.
+  source: '9.14'
+  hover_enabled: false
+- term: Settleable solids
+  abbreviations: []
+  definition: Particles large enough to sink out of still or slowly moving water by gravity.
+  hover: Particles large enough to sink out of slow water.
+  source: 5.05; 9.13
+  hover_enabled: true
+- term: Settling
+  abbreviations: []
+  definition: Particles sinking out of water by gravity where flow slows down. Larger, heavier particles settle
+    faster than fine ones.
+  hover: Particles sinking out of slow-moving water.
+  source: '9.14'
+  hover_enabled: false
+- term: Shallow concentrated flow
+  abbreviations: []
+  definition: Runoff that has gathered into small rills or gullies after sheet flow but before reaching a defined
+    channel or storm sewer. It is the middle segment in a time of concentration calculation.
+  hover: Runoff in small rills before reaching a defined channel.
+  source: 9.14; 2.03
+  hover_enabled: true
+- term: Shallow pool zone
+  abbreviations: []
+  definition: In a stormwater wetland, the area 18 to 36 inches below the permanent pool. It supports little emergent
+    vegetation but may support submerged or floating plants. Other sections define 'shallow' differently (9.11 safety
+    bench 1-3 ft; 9.12 1.5 ft).
+  hover: Wetland zone 18 to 36 inches below the permanent pool.
+  source: '9.08; 9.11; 9.12 (definitions differ: see contradictions register)'
+  hover_enabled: true
+- term: Sheet flow
+  abbreviations: []
+  definition: Runoff in a thin, even layer across a surface without gathering into channels. It usually lasts only
+    a short distance (no more than about 100 feet) before concentrating, unless level spreaders are used.
+  hover: Thin even layer of runoff across a surface.
+  source: 9.14; 2.03
+  hover_enabled: true
+- term: Soil quality restoration
+  abbreviations:
+  - SQR
+  definition: Rebuilding healthy soil after construction by loosening compacted subsoil and respreading topsoil
+    or adding compost, so the soil holds and soaks in water. Areas without SQR to at least 4 inches are treated
+    as 50% impervious when computing WQv and Rev.
+  hover: Rebuilding soil after construction with topsoil or compost so it soaks in water.
+  source: '9.14; 1.04; 5.02-5.06; 9.13; 3.01 (corrected: 9.14 cited old ''Chapter 5, Section 6''; now Soil Quality
+    Management and Restoration)'
+  hover_enabled: true
+- term: Statewide Urban Design and Specifications
+  abbreviations:
+  - SUDAS
+  definition: Iowa's standard design manual and construction specifications for public improvements, such as streets,
+    sewers and stormwater, maintained through Iowa State University.
+  hover: Iowa's standard design manual and construction specifications for public improvements.
+  source: 1.05; 5.02; 9.08-9.11 (added)
+  hover_enabled: true
+- term: Stop logs
+  abbreviations: []
+  definition: Removable boards or panels in an outlet structure used to block flow or to set the water level held
+    upstream.
+  hover: Removable boards in an outlet that set the upstream water level.
+  source: '5.01'
+  hover_enabled: true
+- term: Storage aggregate
+  abbreviations: []
+  definition: The layer of clean, open-graded stone below a permeable pavement or other practice whose voids store
+    runoff until it soaks in or drains away.
+  hover: Clean stone layer whose voids store runoff.
+  source: 8 (as 'Storage area')
+  hover_enabled: true
+- term: Storage tank
+  abbreviations: []
+  definition: A tank or vessel that holds harvested water for later use, connected to a plumbing or irrigation system.
+    Also called a cistern.
+  hover: Tank holding harvested water for reuse; a cistern.
+  source: '6.03'
+  hover_enabled: true
+- term: Stormwater
+  abbreviations: []
+  definition: Water from rain or snowmelt that runs off land and impervious surfaces. In rainwater harvesting (6.03),
+    stormwater means runoff from surfaces other than roofs.
+  hover: Runoff from rain or snowmelt.
+  source: '8; 6.03 (reconciled: 6.03 excludes roof runoff)'
+  hover_enabled: false
+- term: Stormwater management plan
+  abbreviations: []
+  definition: The document a developer submits showing how a project meets local stormwater requirements and the
+    Unified Sizing Criteria, including calculations, practice designs and maintenance plans.
+  hover: Document showing how a project meets stormwater requirements.
+  source: 1.05 (added)
+  hover_enabled: true
+- term: Stormwater pollution prevention plan
+  abbreviations:
+  - SWPPP
+  definition: The plan required under the NPDES construction permit (General Permit No. 2) describing erosion and
+    sediment controls and other measures used during construction.
+  hover: Plan required under the NPDES construction permit for erosion and sediment control.
+  source: 1.04; 5.02-5.06; 9.08-9.13
+  hover_enabled: true
+- term: Stormwater quality
+  abbreviations: []
+  definition: The level of pollutants, such as sediment, nutrients, bacteria and metals, in runoff and in the streams,
+    lakes and pipes that receive it.
+  hover: Level of pollutants in runoff and receiving waters.
+  source: '9.14'
+  hover_enabled: true
+- term: Stormwater quantity
+  abbreviations: []
+  definition: The rate or volume of runoff produced from an area by a given storm.
+  hover: Rate or volume of runoff from a storm.
+  source: 9.14; 1.04 (as 'Water quantity')
+  hover_enabled: true
+- term: Stormwater rate
+  abbreviations: []
+  definition: The flow rate of runoff passing a point, measured as volume per unit of time, commonly in cubic feet
+    per second (cfs).
+  hover: Runoff flow rate past a point, usually in cfs.
+  source: '9.14 (corrected: 9.14 called it a volume)'
+  hover_enabled: true
+- term: Stormwater volume
+  abbreviations: []
+  definition: The total amount of runoff from a storm, commonly in cubic feet, acre-feet or watershed-inches.
+  hover: Total runoff from a storm, in cubic feet, acre-feet or watershed-inches.
+  source: '9.14'
+  hover_enabled: true
+- term: Stream migration
+  abbreviations: []
+  definition: The sideways movement of a stream channel across its valley over time.
+  hover: Sideways movement of a stream channel over time.
+  source: '9.14'
+  hover_enabled: true
+- term: Submerged vegetation
+  abbreviations: []
+  definition: Aquatic plants that grow entirely below the water surface of the permanent pool.
+  hover: Aquatic plants growing entirely underwater.
+  source: '9.14'
+  hover_enabled: true
+- term: Submersible pump station
+  abbreviations: []
+  definition: A pump station where the pump and motor sit under water, such as a submersible turbine, sump or effluent
+    pump.
+  hover: Pump station with the pump and motor under water.
+  source: '6.03'
+  hover_enabled: true
+- term: Suction lift pump station
+  abbreviations: []
+  definition: A pump station drawing from a tank whose water level is always below the pump inlet. The height it
+    can lift water is limited, so it must be sized by an engineer.
+  hover: Pump station lifting water from a tank below the pump inlet.
+  source: '6.03'
+  hover_enabled: true
+- term: Surface inlet
+  abbreviations: []
+  definition: A structure that captures surface runoff and sends it to a stormwater practice or storm sewer.
+  hover: Structure capturing surface runoff into a practice or sewer.
+  source: '7.04'
+  hover_enabled: true
+- term: Surface water
+  abbreviations: []
+  definition: Water open to the air, such as lakes, rivers, streams, ponds and reservoirs.
+  hover: Water open to the air, such as lakes and streams.
+  source: '6.03'
+  hover_enabled: false
+- term: Tackifier
+  abbreviations: []
+  definition: An adhesive added to soil, mulch or seed to bind materials together and hold them in place.
+  hover: Adhesive that binds soil, mulch or seed in place.
+  source: '7.04'
+  hover_enabled: true
+- term: Tailwater
+  abbreviations: []
+  definition: High water at the downstream end of a pipe or channel that slows or blocks flow out of the system.
+  hover: High downstream water that slows flow out of a pipe or channel.
+  source: 5.05; 9.13
+  hover_enabled: true
+- term: Tank pre-filter
+  abbreviations: []
+  definition: A filter in the gravity pipe leading to a storage tank that removes debris before water enters the
+    tank.
+  hover: Filter that removes debris before water enters a storage tank.
+  source: '6.03'
+  hover_enabled: true
+- term: Tannins
+  abbreviations: []
+  definition: Natural organic compounds, often from leaves and wood, that can stain water and affect its taste and
+    quality.
+  hover: Organic compounds that stain water and affect taste.
+  source: '6.03'
+  hover_enabled: true
+- term: Target (design emphasis level)
+  abbreviations:
+  - TARGET
+  definition: A label on design criteria marking an element important to a practice's performance that should be
+    included where possible. Deviations are allowed if meeting it is shown to be infeasible or in conflict with
+    other requirements; designers should explain the reason.
+  hover: 'Design emphasis label: important; include if at all possible and explain any deviation.'
+  source: 5.02-5.06; 7.04; 9.08-9.13
+  hover_enabled: true
+- term: Temporary storage
+  abbreviations: []
+  definition: Water held above the permanent pool of a pond or wetland, or within a dry practice, during and after
+    a storm before release. Its volume is the stored area times depth between the permanent pool and the high water
+    elevation.
+  hover: Water held above the permanent pool during and after a storm.
+  source: '9.14'
+  hover_enabled: true
+- term: Time of concentration
+  abbreviations:
+  - Tc
+  definition: The time it takes runoff to travel from the hydraulically most distant point of a drainage area to
+    its outlet. It is the sum of sheet flow, shallow concentrated flow and channel flow travel times.
+  hover: Travel time of runoff from the farthest point of a drainage area to its outlet.
+  source: 1.04; 5.02-5.06; 9.13; 2.03
+  hover_enabled: true
+- term: Toe elevation
+  abbreviations: []
+  definition: The elevation at the bottom of a slope or streambank, usually at or below the normal water's edge.
+  hover: Elevation at the bottom of a slope or streambank.
+  source: '1.04'
+  hover_enabled: true
+- term: Topography
+  abbreviations: []
+  definition: The shape and elevation changes of the land surface.
+  hover: Shape and elevation changes of the land.
+  source: '9.14'
+  hover_enabled: false
+- term: Total maximum daily load
+  abbreviations:
+  - TMDL
+  definition: The largest amount of a pollutant a water body can receive and still meet water quality standards,
+    and the plan that allocates reductions among sources.
+  hover: Pollutant limit a water body can take and still meet standards.
+  source: 3.01 (added)
+  hover_enabled: true
+- term: Total suspended solids
+  abbreviations:
+  - TSS
+  definition: Particles of sediment and other solids carried in water, measured by filtering a sample. TSS removal
+    is the main measure of treatment performance; the manual expects about 80% TSS removal from practices sized
+    for WQv.
+  hover: Suspended particles in water; main measure of treatment performance.
+  source: 3.01; 5.05 (added)
+  hover_enabled: true
+- term: TR-20
+  abbreviations: []
+  definition: 'NRCS Technical Release 20: a computer model for watershed runoff hydrographs and routing using curve
+    numbers. Often run through software.'
+  hover: NRCS watershed runoff and routing model using curve numbers.
+  source: 5.02-5.06 (added)
+  hover_enabled: true
+- term: TR-55
+  abbreviations: []
+  definition: 'NRCS Technical Release 55, Urban Hydrology for Small Watersheds: methods using curve numbers and
+    time of concentration to estimate runoff volume, peak flow and hydrographs.'
+  hover: NRCS urban hydrology method using curve numbers and time of concentration.
+  source: 1.04; 2.05
+  hover_enabled: true
+- term: Transpiration
+  abbreviations: []
+  definition: Water taken up by plant roots and released to the air as vapor through the leaves.
+  hover: Water released to the air through plant leaves.
+  source: '9.14'
+  hover_enabled: true
+- term: Trash rack
+  abbreviations: []
+  definition: A grate or cage over an outlet opening that keeps trash and debris from clogging it.
+  hover: Grate over an outlet that keeps debris from clogging it.
+  source: 9.04; 9.08-9.11 (added)
+  hover_enabled: true
+- term: Treatment train
+  abbreviations: []
+  definition: A series of practices that runoff passes through in order, such as pretreatment, then a water quality
+    practice, then detention, each doing a different job. Rules for crediting WQv across practices in series are
+    given in 9.12 and 5.01.
+  hover: Series of practices runoff passes through in order, each doing a different job.
+  source: 9.12; 5.01 (added)
+  hover_enabled: true
+- term: Tree trench
+  abbreviations: []
+  definition: A row of street trees planted in a trench of structural or engineered soil and stone, connected by
+    pipes, that stores and filters runoff from paved areas.
+  hover: Row of trees in an engineered soil trench that stores and filters runoff.
+  source: 7.04 (added)
+  hover_enabled: true
+- term: Turf reinforcement mat
+  abbreviations:
+  - TRM
+  - TRMs
+  definition: A permanent synthetic mat that reinforces grass roots and soil in channels and on slopes, letting
+    vegetation withstand higher flow velocities.
+  hover: Permanent synthetic mat reinforcing grass in channels and slopes.
+  source: 5.02; 5.04; 9.08-9.11 (added)
+  hover_enabled: true
+- term: U.S. Army Corps of Engineers
+  abbreviations:
+  - USACE
+  definition: The federal agency that issues Section 404 permits for placing fill in wetlands and other waters of
+    the United States and makes jurisdictional determinations.
+  hover: Federal agency issuing Section 404 wetland and waterway permits.
+  source: 9.14 (added)
+  hover_enabled: true
+- term: U.S. Environmental Protection Agency
+  abbreviations:
+  - EPA
+  definition: The federal environmental agency that administers the Clean Water Act and the Underground Injection
+    Control program, and oversees Iowa's NPDES program.
+  hover: Federal agency administering the Clean Water Act and UIC program.
+  source: 3.01; 9.13 (added)
+  hover_enabled: true
+- term: Underdrain
+  abbreviations: []
+  definition: A perforated pipe in the stone layer at the bottom of a practice, such as bioretention or permeable
+    pavement, that collects water that does not soak into the native soil and carries it to a storm sewer or outlet.
+    Also called a subdrain.
+  hover: Perforated pipe at the bottom of a practice that drains water not soaking into the soil.
+  source: 5.02; 5.03; 7.04; 8 (wording differs; combined)
+  hover_enabled: true
+- term: Underground detention
+  abbreviations: []
+  definition: Detention storage built below ground in pipes, chambers, vaults or stone, often used where surface
+    space is limited.
+  hover: Detention storage below ground in pipes, chambers or vaults.
+  source: 9.13 (added)
+  hover_enabled: true
+- term: Underground Injection Control
+  abbreviations:
+  - UIC
+  definition: The EPA program regulating wells and similar subsurface systems that put fluids underground. Some
+    infiltration designs, such as deep dry wells or certain underground systems, may fall under UIC rules.
+  hover: EPA program regulating systems that put fluids underground.
+  source: 3.01; 9.13
+  hover_enabled: true
+- term: Unified Sizing Criteria
+  abbreviations:
+  - USC
+  definition: 'The set of stormwater quality and quantity goals the manual recommends: Recharge Volume (Rev), Water
+    Quality Volume (WQv), Channel Protection Volume (CPv), Overbank Flood Protection (Qp) and Extreme Flood Protection
+    (Qf).'
+  hover: 'The manual''s sizing goals: Rev, WQv, CPv, Qp and Qf.'
+  source: 3.01; 1.04; 5.02-5.06; 7.04; 9.13
+  hover_enabled: true
+- term: Urbanized area
+  abbreviations: []
+  definition: An area where residential, commercial or industrial uses are built, under construction or planned,
+    usually in or near cities. (For MS4 permits, 'urbanized area' has a specific U.S. Census meaning.)
+  hover: Area with built, ongoing or planned urban land uses.
+  source: '9.14'
+  hover_enabled: true
+- term: Vegetated filter strip
+  abbreviations: []
+  definition: A gently sloped strip of dense vegetation that runoff crosses as sheet flow, slowing it so sediment
+    settles and is filtered. Used as pretreatment.
+  hover: Gently sloped vegetated strip that slows sheet flow so sediment settles.
+  source: 5.03; 8 (as 'Filter strip')
+  hover_enabled: true
+- term: Vegetative buffer
+  abbreviations: []
+  definition: An area of native or other dense vegetation that runoff crosses evenly, slowing it so sediment settles
+    or is filtered; often protects streams, wetlands or ponds.
+  hover: Area of dense vegetation that slows runoff so sediment settles.
+  source: '9.14'
+  hover_enabled: true
+- term: Volatilization
+  abbreviations: []
+  definition: A substance changing to a gas and escaping to the air.
+  hover: Substance changing to a gas and escaping to air.
+  source: '9.14'
+  hover_enabled: true
+- term: Water distribution system
+  abbreviations: []
+  definition: The pipes, valves, sprinklers and other parts that deliver harvested water from storage to its end
+    use.
+  hover: Pipes and valves delivering harvested water to its use.
+  source: '6.03'
+  hover_enabled: true
+- term: Water quality impairment
+  abbreviations: []
+  definition: When a stream, river or lake does not support its designated uses because pollutant levels exceed
+    water quality standards. Impaired waters are listed by DNR and may need a TMDL.
+  hover: Water body failing its uses because pollutants exceed standards.
+  source: 1.04; 5.05; 9.13
+  hover_enabled: true
+- term: Water quality volume
+  abbreviations:
+  - WQv
+  definition: 'One of the Unified Sizing Criteria: the runoff from a 1.25-inch rainfall that should be captured
+    and treated. About 90% of rainfall events in Iowa are 1.25 inches or less. WQv = P x Rv x A (P = 1.25 in).'
+  hover: Runoff from the 1.25-inch storm to be captured and treated; about 90% of Iowa rainfall events are smaller.
+  source: '3.01; 1.04; 5.02-5.06; 7.04; 9.13; 9.12 (90% vs 98% statistic differs: see contradictions register)'
+  hover_enabled: true
+- term: Watershed
+  abbreviations: []
+  definition: The area of land that drains to a given stream, lake or other point.
+  hover: Land area that drains to a given point.
+  source: 9.14; 8
+  hover_enabled: false
+- term: Watershed-inch
+  abbreviations: []
+  definition: A volume equal to one inch of water spread over the whole watershed area.
+  hover: One inch of water over the whole watershed.
+  source: '9.14'
+  hover_enabled: true
+- term: Weighted curve number
+  abbreviations:
+  - CNw
+  definition: The area-weighted average of the curve numbers for the different land covers and soils in a drainage
+    area.
+  hover: Area-weighted average curve number for a drainage area.
+  source: 1.04; 5.05; 9.13
+  hover_enabled: true
+- term: Weir
+  abbreviations: []
+  definition: A wall or notch over which water flows, used to control and measure outflow from a pond or structure.
+  hover: Wall or notch that controls flow over its crest.
+  source: 9.04 (added)
+  hover_enabled: true
+- term: Wellhead protection area
+  abbreviations: []
+  definition: The area around a drinking water well where infiltration of surface water may be discouraged to protect
+    the water supply.
+  hover: Area around a drinking water well where infiltration may be discouraged.
+  source: '7.04'
+  hover_enabled: true
+- term: Wet pond
+  abbreviations: []
+  definition: A pond with a permanent pool that treats runoff by settling and biological uptake between storms,
+    with temporary storage above for channel and flood protection.
+  hover: Pond with a permanent pool that treats runoff by settling, plus storage above.
+  source: 9.11 (added)
+  hover_enabled: true
+- term: Xeric
+  abbreviations: []
+  definition: Dry, describing soil conditions (as opposed to mesic or wet).
+  hover: Dry soil conditions.
+  source: '11'
+  hover_enabled: true

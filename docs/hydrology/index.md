@@ -1,7 +1,7 @@
 # Hydrology overview and method selection
 
-This page explains the basic ideas of stormwater hydrology and tells designers which method to use
-for which job. Reviewers use it to check that the right method was used.
+The basic ideas of stormwater hydrology, and which method to use for which job. Reviewers use it to
+check that the right method was used.
 
 !!! warning "Not yet updated"
     This section still relies on the old text (2.01; re-issued 2023 without content changes). The
@@ -10,7 +10,7 @@ for which job. Reviewers use it to check that the right method was used.
 
 ## Proposed outline
 
-1. **Key ideas in plain words**: what controls runoff, and the main processes (interception,
+1. **Basic ideas**: what controls runoff, and the main processes (interception,
    depression storage, infiltration, rainfall excess).
 2. **Small storms and large storms**: water quality problems come from frequent small storms;
    flooding from rare large ones.
@@ -33,7 +33,7 @@ for which job. Reviewers use it to check that the right method was used.
 | Large or complex systems, regional detention | Continuous simulation (SWMM, HEC-HMS) | [Modeling software](modeling-software.md) |
 | Ungaged streams, larger watersheds | USGS regression equations and StreamStats | *(proposed addition)* |
 
-## Key points from the current text
+## What the current text says
 
 - (old text) Endorsed methods: Rational, NRCS TR-55/WinTR-55, USGS regression equations, small-storm
   methods (WQv), LID hydrology and water balance.

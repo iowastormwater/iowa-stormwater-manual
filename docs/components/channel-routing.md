@@ -24,7 +24,7 @@ the reviewers who check their models.
    rain-on-snow check is useful.
 6. **Worked example and calculator**: a corrected Muskingum-Cunge example and a small calculator.
 
-## Key points from the current text
+## What the current text says
 
 - Muskingum coefficients C0, C1 and C2 sum to 1; x from 0 to 0.5; time step no more than the time
   to peak divided by 5 (old text).

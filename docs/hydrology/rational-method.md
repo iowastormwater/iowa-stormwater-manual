@@ -22,7 +22,7 @@ never used to size storage.
 6. **Rational method calculator**: linked to the Tc and rainfall tools, with a composite C builder.
 7. **Worked example**: redone with Atlas 14 intensities and matching site data.
 
-## Key points from the current text
+## What the current text says
 
 - (old text) \( Q = C_f\,C\,i\,A \) (Q in cfs, i in in/hr, A in acres). Composite C by area weighting.
 - (old text) C values by land use, soil group and return period; for example single-family

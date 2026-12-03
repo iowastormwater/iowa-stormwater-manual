@@ -22,7 +22,7 @@ planners use this page at the layout stage; councils use it to see why site desi
 6. **Limits**: frozen soil and disconnected areas in winter, and snow storage on pervious areas that
    can take meltwater without salt damage.
 
-## Key points from the current text
+## What the current text says
 
 - (old text) LID aims to mimic predevelopment hydrology with small distributed practices.
   Predevelopment is meadow in good condition (curve numbers

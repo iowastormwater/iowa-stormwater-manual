@@ -31,7 +31,7 @@ agencies choose a conveyance practice.
 - [Bioswales](bioswales.md): swales with engineered soil and check dams that convey, treat and infiltrate.
 - [Open channels](open-channels.md): channel linings and grade control; defers to SUDAS where it applies.
 
-## Key points from the current text
+## What the current text says
 
 - The original manual has no conveyance overview. Conveyance content comes from 7.07 Bioswales
   (2016), 5.02 Grass Swales (2024, current) and old Chapter 15 (2009) channel types and

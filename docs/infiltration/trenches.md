@@ -30,7 +30,7 @@ reviewers and owners who inspect and maintain them.
 9. **Credits**: Rev, WQv and CPv.
 10. **Design checklist**: generated from the tagged criteria.
 
-## Key points from the current text
+## What the current text says
 
 - Drainage area {{ v('trench_max_drainage_area_ac') }} or less (open, C-012); HSG A or B (limited
   C); no fill; site slope 6% or less across the footprint (2009 text).

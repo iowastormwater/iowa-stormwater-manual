@@ -1,7 +1,7 @@
 # Choosing practices
 
-This page helps designers, reviewers and owners pick the right practices for a site and combine them
-into a treatment train. It will hold the interactive practice selection tool.
+How to pick practices for a site and combine them into a treatment train. The interactive practice
+selection tool will go here.
 
 !!! warning "Not yet updated"
     This section still relies on the 2009 text (4.01-4.03). The proposed outline below shows what the
@@ -24,7 +24,7 @@ into a treatment train. It will hold the interactive practice selection tool.
    spill response and smart salting.
 8. **Cost and maintenance burden**: relative cost and upkeep as selection factors.
 
-## Key points from the current text
+## What the current text says
 
 - Replaced by a current chapter: credit is volume-based (WQv). The 2009 percent-removal tables (EPA
   1993, Georgia 2001) no longer apply. Certified manufactured devices may still count as water

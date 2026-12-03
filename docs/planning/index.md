@@ -1,8 +1,8 @@
 # The design process
 
-This page sets out the order of work for a project's stormwater design, from the first site visit to
-long-term maintenance, and links to the page for each step. Designers use it to plan their work;
-reviewers and city staff use it to check what should be done, and when.
+The order of work for a project's stormwater design, from the first site visit to long-term
+maintenance, with a link to the page for each step. Reviewers and city staff can use it to check
+what should be done, and when.
 
 !!! warning "Not yet updated"
     This section still relies on the 2009 text (1.02). The proposed outline below shows what the
@@ -29,7 +29,7 @@ reviewers and city staff use it to check what should be done, and when.
 10. **Design principles at each step**: a short table showing where winter, groundwater, safety,
     larger storms and cost enter the sequence.
 
-## Key points from the current text
+## What the current text says
 
 - (2009 text) Work in three phases: collect and analyze site data, evaluate and choose options, then
   build and evaluate.

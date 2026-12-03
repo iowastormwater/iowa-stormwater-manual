@@ -10,7 +10,7 @@ describes the project, the site before and after, the methods used to size storm
 practices (BMPs), and the results. Reviewers working for the local jurisdiction use it to decide whether the proposed
 improvements generally comply with local requirements.
 
-This page sets a standard order and content, so reviewers find the same information in the same place in every plan.
+This page sets a standard order and content so reviewers find the same information in the same place in every plan.
 The same format also serves agencies that review projects for grant funding.
 
 !!! abstract "At a glance"

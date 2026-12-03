@@ -1,8 +1,7 @@
 # Iowa design rainfall
 
-This page is the one source of design rainfall depths and intensities for every page and calculator
-in the manual. Designers use it to look up the storm they must design for; reviewers use it to check
-the numbers.
+Design rainfall depths and intensities for every page and calculator in the manual. Designers look
+up the storm they must design for; reviewers check the numbers.
 
 !!! warning "Not yet updated"
     This section still relies on the old text (2.02; data from 2013-2015, re-issued 2023). The
@@ -38,7 +37,7 @@ Central Iowa (Section 5) 24-hour depths, NOAA Atlas 14:
 | 100-year | {{ v('rainfall_24hr_100yr_central_in') }} |
 | Water quality storm (statewide) | {{ v('wq_rainfall_in') }} |
 
-## Key points from the current text
+## What the current text says
 
 - (2015 tables) Depths are averages of Atlas 14 values at county seats in each of nine climate
   sections (from SUDAS 2015). Statewide 100-year 24-hour depths range from 7.12 in (Section 5) to

@@ -28,7 +28,7 @@ civil engineers, building owners and the city staff who review green roof credit
 9. **Credits**: Rev, WQv and larger-storm curve numbers.
 10. **Design checklist**: generated from the tagged criteria.
 
-## Key points from the current text
+## What the current text says
 
 - Types: extensive (2-6 in media), semi-intensive (6-12 in) and intensive (over 12 in).
 - Loads: about 7 lb/sq ft per inch of saturated media (4 in = 28 psf; 12 in = 84 psf). Slopes over

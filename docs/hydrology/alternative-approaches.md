@@ -2,8 +2,8 @@
 
 The [Unified Sizing Criteria](unified-sizing-criteria.md) are written for the most common case: each
 site manages its own runoff with practices on the site, sized for standard design storms. Some
-cities and counties may want to offer other ways to meet the same goals. This page describes options
-a local jurisdiction **may choose** to offer. None of them is required by this manual. Whether an
+cities and counties may want to offer other ways to meet the same goals. Below are options
+a local jurisdiction may choose to offer. None is required by this manual. Whether an
 option is available, and how it works, depends on the city or county.
 
 !!! info "New section: proposed for committee review"

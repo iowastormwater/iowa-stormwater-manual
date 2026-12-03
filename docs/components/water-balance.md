@@ -24,7 +24,7 @@ permanent-pool practices and harvesting systems.
 6. **Data**: Iowa monthly rainfall and evaporation from current sources.
 7. **Example and calculator**: an Iowa monthly example (average and dry year) and a calculator.
 
-## Key points from the current text
+## What the current text says
 
 - Change in pool volume: \( \Delta V = (P + R + B_f) - (I + E + E_t + O) \) (old text).
 - Runoff Q = 0.9 x P x Rv; the 0.9 accounts for storms under 0.1 in that make no runoff; WinTR-55

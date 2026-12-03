@@ -1,7 +1,7 @@
 # Modeling software
 
-Most stormwater designs are now modeled in software rather than by hand. This page will say which
-programs are acceptable and which settings they must use, so results are consistent across the
+Most stormwater designs are now modeled in software rather than by hand. This page will list the
+acceptable programs and the settings they must use, so results are consistent across the
 state. Designers use it to set up models; reviewers use it as a checklist.
 
 !!! warning "Not yet updated"
@@ -36,7 +36,7 @@ state. Designers use it to set up models; reviewers use it as a checklist.
 | Stage-storage interval | {{ v('stage_storage_interval_ft') }} | 9.03 |
 | Water quality storm | Do not model the {{ v('wq_rainfall_in') }} storm with the standard CN; use the adjusted CN | [Water quality volume](water-quality-volume.md) |
 
-## Key points from the current text
+## What the current text says
 
 - 3.01 (2019): any software that runs the TR-20/TR-55 methods may be used. Subareas under 10 acres
   need a 1-minute time step (open contradiction with other time-step guidance).

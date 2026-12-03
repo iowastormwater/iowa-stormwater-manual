@@ -6,8 +6,8 @@ description: How to calculate the water quality volume (WQv), the runoff coeffic
 # Water quality volume and small storms
 
 The water quality volume (WQv) is the runoff a site must capture and treat to protect water quality. It is the
-runoff from the {{ v('wq_rainfall_in') }} water quality storm. This page is the one place the manual explains how to
-calculate it. Every practice page links here instead of repeating the method.
+runoff from the {{ v('wq_rainfall_in') }} water quality storm. The method for calculating it is given
+here only; practice pages link here.
 
 Use this page to:
 
@@ -33,10 +33,9 @@ Try the [WQv calculator](../tools/wqv-calculator.md).
 
 !!! tip "Start with the site"
 
-    Restoring soil, keeping existing woods and disconnecting roofs shrink these volumes before any practice is built:
-    on a 10-acre residential example they cut the WQv left for downstream practices by 62% and the Rev by 66%. See
-    [Site design practices](../site-design/index.md#what-it-adds-up-to) and try your own site in the
-    [Site design and BMP calculator](../tools/bmp-calculator.md).
+    Restoring soil, keeping existing woods and disconnecting roofs reduce these volumes. In the 10-acre residential
+    [example](../site-design/index.md#what-it-adds-up-to), they cut the WQv left for downstream
+    practices by 62% and the Rev by 66%. Try your own site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
 
 ## The water quality storm
 

@@ -24,7 +24,7 @@ designers and plan reviewers.
    Manning's n in small channels and culverts.
 6. **Orifices and weirs**: a link to Outlet structures (not restated).
 
-## Key points from the current text
+## What the current text says
 
 - Manning's equation and continuity for uniform flow; energy (Bernoulli) equation, critical depth
   \( Q^2/g = A^3/T \) and critical slope (2009 text).

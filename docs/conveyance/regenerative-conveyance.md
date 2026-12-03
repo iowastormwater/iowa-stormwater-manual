@@ -28,7 +28,7 @@ repairs.
 9. **Credits**: pool storage, media voids and infiltration toward WQv and CPv.
 10. **Design checklist**: checklist from the tagged criteria, plus alternatives and Iowa examples.
 
-## Key points from the current text
+## What the current text says
 
 - No original section covers step pools or regenerative conveyance.
 - The 2009 Chapter 15 text covers only conventional channel types and open-channel hydraulics, now

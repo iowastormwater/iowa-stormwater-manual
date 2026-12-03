@@ -1,7 +1,7 @@
 # Design principles in every practice
 
 Some principles shape the design of every practice. Each has one page with the full guidance. Each
-practice page then applies it **inside** its own siting, design, vegetation and maintenance
+practice page then applies it inside its own siting, design, vegetation and maintenance
 sections, rather than in a paragraph at the end.
 
 <div class="grid cards" markdown>

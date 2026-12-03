@@ -21,7 +21,7 @@ they can afford to keep working.
    numbers.
 6. **Life-cycle cost calculator**: pulls practice sizes from the other calculators.
 
-## Key points from the current text
+## What the current text says
 
 - Old Chapter 4 (2009) Table C4-S3-7 rates practices only as low, moderate or high capital cost and
   maintenance burden. This is the only cost information in the practice chapters.

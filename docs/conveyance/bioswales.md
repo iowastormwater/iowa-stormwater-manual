@@ -27,7 +27,7 @@ for designers of roadside and site drainage and the agencies that mow and mainta
 9. **Credits**: the partial credit table.
 10. **Design checklist**: generated from the tagged criteria.
 
-## Key points from the current text
+## What the current text says
 
 - Full WQv credit when the WQv peak passes at {{ v('bioswale_velocity_full_credit_fps') }} or less
   with an average residence time of {{ v('bioswale_residence_full_credit_min') }} or more; length =

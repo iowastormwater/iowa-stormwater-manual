@@ -29,21 +29,20 @@ what each label means, and the [status dashboard](../reference/status-dashboard.
 ## Why some numbers are flagged in orange
 
 The original chapters were written at different times, from 2009 to 2025, by different groups, and
-they don't always agree. In a set of separate PDFs this is easy to miss. In the web edition each
-design number is stored in **one place** and shown everywhere it is used, so a decision made once
-updates the whole manual.
+they don't always agree. In the web edition each design number is stored once and shown everywhere
+it is used, so one decision updates the whole manual.
 
 The review found **{{ counts().conflicts }} contradictions and errors**:
 
-- **{{ counts().resolved }} are resolved by a simple rule:** where an older (2009-era) chapter
+- **{{ counts().resolved }} are resolved by a rule:** where an older (2009-era) chapter
   disagrees with a newer, committee-updated chapter, the newer chapter governs. For example, the
   separation to groundwater is now {{ v('gw_separation_ft') }} everywhere (older chapters said 4 ft).
 - **{{ counts().fixes }} are errors in the newer material** (calculation mistakes, broken references,
   spreadsheet bugs). They need correcting, not a decision.
 - **{{ counts().unresolved }} need a committee decision**: places where two newer chapters disagree,
   where a chapter disagrees with the design spreadsheets or templates, or where only older chapters
-  cover a topic. Until each is decided, the number shown is a placeholder, **highlighted in orange**
-  wherever it appears. Hover over it to see the other values, or click it to see where each one comes from.
+  cover a topic. Until each is decided, the number shown is a placeholder, highlighted in orange
+  wherever it appears. Hover over it to see the other values; click it to see their sources.
 
 Each page lists its open review items at the bottom. All of them are in the
 [contradictions register](../reference/contradictions.md).

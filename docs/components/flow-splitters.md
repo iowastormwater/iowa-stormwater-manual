@@ -26,7 +26,7 @@ filters, and the reviewers who check them.
 7. **Worked example and calculator**: a checked Iowa example and a diversion designer with the
    automatic recheck.
 
-## Key points from the current text
+## What the current text says
 
 - The water quality flow should be computed with the WQv peak flow method on
   [Water quality volume](../hydrology/water-quality-volume.md); shortcut methods can undersize a

@@ -28,7 +28,7 @@ infiltrates.
    needed.
 7. **Mounding and basements**: when to check groundwater mounding, and foundation setbacks and liners.
 
-## Key points from the current text
+## What the current text says
 
 - Separation from the practice bottom to seasonal high groundwater or bedrock: {{ v('gw_separation_ft') }}.
   The 2009 chapters (7.01, 7.05, 7.08) said 4 ft; the newer chapters govern (resolved contradiction).

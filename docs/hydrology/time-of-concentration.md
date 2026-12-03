@@ -26,7 +26,7 @@ check the flow path and inputs.
 8. **Worked example**: using an Iowa 2-year, 24-hour depth.
 9. **Limits**: frozen ground shortens Tc; snowmelt cannot be estimated this way.
 
-## Key points from the current text
+## What the current text says
 
 - (old text) The NRCS velocity method is adopted. Other methods need approval.
 - (old text) Sheet flow: \( T_t = 0.007 (nL)^{0.8} / (P_2^{0.5} S^{0.4}) \), with L no more than

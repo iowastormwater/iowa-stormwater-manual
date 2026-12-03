@@ -30,7 +30,7 @@ HOAs who mow and inspect basins.
 9. **Credits**: Rev, WQv and CPv.
 10. **Design checklist**: generated from the tagged criteria.
 
-## Key points from the current text
+## What the current text says
 
 - No HSG D; no clay over {{ v('infil_max_clay_pct') }} or silt plus clay over 40% (frost heave);
   no fill (2009 text).

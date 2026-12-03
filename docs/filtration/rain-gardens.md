@@ -30,7 +30,7 @@ for homeowners, HOA boards and landscapers, and for the city staff and designers
 9. **Credits**: Rev and WQv for site plans; local cost-share programs.
 10. **Design checklist**: one page for review of residential rain gardens.
 
-## Key points from the current text
+## What the current text says
 
 - No design section exists. 7.01 (2009) lists rain gardens as an infiltration practice; 7.06 (2020)
   describes cells that rely solely on soils with good percolation, with no sizing or criteria.

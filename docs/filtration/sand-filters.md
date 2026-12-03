@@ -32,7 +32,7 @@ reviewers and owners.
 9. **Credits**: WQv treatment credit.
 10. **Design checklist**: generated from the tagged criteria.
 
-## Key points from the current text
+## What the current text says
 
 - Not for residential use. Surface filter up to 10 ac, perimeter up to 2 ac, underground about 1 ac
   (open, C-040); site slope 6% or less; head 5 ft (surface) or 2-3 ft (perimeter) (2009 text).

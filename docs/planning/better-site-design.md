@@ -33,7 +33,7 @@ procedures in this manual give preliminary volumes, so space for practices can b
 rather than squeezed in later.
 
 Many ordinances focus on runoff **rates**. But development also increases runoff **volume**, which detention basins
-do not remove. Better site design is one of the few tools that reduces volume. For example, simply placing 8 inches of
+do not remove. Better site design is one of the few tools that reduces volume. For example, placing 8 inches of
 topsoil instead of 4 on a 40-acre subdivision cuts its 1-year storm runoff by about 25%. See
 [Why the criteria matter](../hydrology/unified-sizing-criteria.md#why-the-criteria-matter).
 
@@ -70,7 +70,7 @@ development to avoid disturbing the sensitive areas.
 Table 3.2-1. What a natural resource inventory covers. Items and sources from the DNR *Natural Resource Inventory
 Example Maps* (2021). Data sources and web addresses change; check they are current.
 
-The DNR's example maps show each item for real Iowa sites. The inventory also feeds the pre-project conditions part
+The DNR's example maps show each item for Iowa sites. The inventory also feeds the pre-project conditions part
 of the [stormwater management plan](../plans/stormwater-management-plan.md) and the
 [stream buffer](../hydrology/unified-sizing-criteria.md#stream-buffers) width.
 

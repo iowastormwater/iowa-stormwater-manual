@@ -31,7 +31,7 @@ HOAs and owners who maintain the cells.
 9. **Credits**: credit in proportion to the WQv treated, as in the IDALS workbooks.
 10. **Design checklist**: generated from the tagged criteria.
 
-## Key points from the current text
+## What the current text says
 
 - Drainage area 0.5-2 ac of impervious per cell; footprint {{ v('bio_footprint_pct_imp') }} of
   impervious area (open, C-034); hotspots need a liner and shutoff valve (2020 text).

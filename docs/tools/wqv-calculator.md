@@ -1,8 +1,8 @@
 # WQv calculator (demo)
 
 This demo calculates the water quality volume (WQv) for a site. It reads its numbers from the
-[design values register](../reference/design-values.md), the same place the text gets them. If the
-committee changes the water quality storm depth there, this calculator and every page change together.
+[design values register](../reference/design-values.md), as the text does, so a change to the water
+quality storm depth there updates this calculator and every page.
 
 {{ values_json('wq_rainfall_in', 'rv_intercept', 'rv_slope', 'unrestored_open_space_impervious_pct', 'sqr_min_depth_in') }}
 

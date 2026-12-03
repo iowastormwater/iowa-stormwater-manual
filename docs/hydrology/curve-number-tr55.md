@@ -29,7 +29,7 @@ behind the site design credits and the BMP comparison calculator.
 9. **CN and runoff calculator**: the base of the lead's BMP Comparison Calculator.
 10. **Limits**: frozen ground and snowmelt are not modeled; when to use a wetter condition.
 
-## Key points from the current text
+## What the current text says
 
 - Runoff: \( Q = \dfrac{(P - I_a)^2}{P - I_a + S} \), with \( S = \dfrac{1000}{CN} - 10 \) and
   \( I_a = 0.2\,S \) (constant {{ v('cn_s_constant', 'value') }}, ratio {{ v('ia_ratio', 'value') }}).

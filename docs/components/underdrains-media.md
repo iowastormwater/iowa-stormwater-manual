@@ -46,7 +46,7 @@ reviewers.
 | Underdrain coverage of the filter area | {{ v('underdrain_coverage_pct') }} | Adopted |
 | Permeable pavement subdrain spacing | {{ v('pp_subdrain_spacing_ft') }} | Adopted (Ch 8) |
 
-## Key points from the current text
+## What the current text says
 
 - 7.06 (2020): media 18-30 in; choker 2-3 in of 3/8 in chip; at least 12 in of 1-2 in stone with
   porosity 0.35-0.40; underdrain at least 8 in, 3 in above the base; IWS residence time 6-8 hr.

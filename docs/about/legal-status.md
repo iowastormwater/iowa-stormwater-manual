@@ -5,21 +5,21 @@ description: The manual is guidance, not regulation. Iowa DNR owns it; local jur
 
 # Legal status
 
-This page explains what the manual is and is not, in legal terms. The original manual said this in about five
-places, in slightly different words. It is said once here, and other pages link to it.
+The original manual described its legal status in about five places, in slightly different words. This page
+replaces them, and other pages link to it.
 
 !!! abstract "In short"
 
-    - The manual is **guidance, not a regulation**. Iowa DNR does not enforce its sizing and design criteria.
-    - **Cities and counties** decide whether to adopt it and how to enforce it, within limits set by state law.
-    - Some **grant programs** require designs to follow it.
-    - It **does not replace any permit**. Construction stormwater, floodplain, dam safety and other permits still apply.
+    - The manual is guidance, not a regulation. Iowa DNR does not enforce its sizing and design criteria.
+    - Cities and counties decide whether to adopt it and how to enforce it, within limits set by state law.
+    - Some grant programs require designs to follow it.
+    - It does not replace any permit. Construction stormwater, floodplain, dam safety and other permits still apply.
 
 ## Who owns the manual
 
-The Iowa Stormwater Management Manual (ISWMM) is owned and maintained by the **Iowa Department of Natural
-Resources (DNR)**. Updates are drafted by consultants hired by the state and reviewed by a **technical advisory
-committee** of volunteers from cities, counties, government agencies, non-profit groups and consulting firms. Draft
+The Iowa Stormwater Management Manual (ISWMM) is owned and maintained by the Iowa Department of Natural
+Resources (DNR). Updates are drafted by consultants hired by the state and reviewed by a technical advisory
+committee of volunteers from cities, counties, government agencies, non-profit groups and consulting firms. Draft
 sections go through review and comment before the committee approves them for posting.
 
 !!! note "This web edition"
@@ -30,15 +30,15 @@ sections go through review and comment before the committee approves them for po
 
 ## Guidance, not regulation
 
-- State and federal agencies generally **do not review or approve the design** of post-construction stormwater
+- State and federal agencies generally do not review or approve the design of post-construction stormwater
   practices (the practices that stay in place after a development is built). DNR has no review process for the
   design of most of them.
-- State and federal permits cover **pollution during construction** and some other impacts (wetlands, floodplains,
+- State and federal permits cover pollution during construction and some other impacts (wetlands, floodplains,
   dams). They do not usually involve review of post-construction practice designs.
-- So **local jurisdictions** (cities, counties and other agencies) adopt and enforce post-construction requirements
+- So local jurisdictions (cities, counties and other agencies) adopt and enforce post-construction requirements
   through their own ordinances and policies. Communities with a municipal separate storm sewer system (MS4) permit
   often have specific duties under that permit to set and enforce water quality and quantity standards.
-- Because DNR does not enforce it, the manual is written as a **guideline rather than a standard**. Words that
+- Because DNR does not enforce it, the manual is written as a guideline rather than a standard. Words that
   signal a requirement ("shall", "must") are generally avoided. To show how important each criterion is, current
   sections tag criteria with [design emphasis levels](emphasis-levels.md) (Essential, Target, Ideal, Advisory,
   Caution).
@@ -65,8 +65,8 @@ The full checklist for writing local ordinances and policies is on
 [For local jurisdictions](../stormwater-in-iowa/jurisdictions.md).
 
 **Include a "state and federal law" clause.** When a jurisdiction adopts or amends an ordinance or policy based on
-this manual, it should state that the standards will be enforced **to the extent allowed under state and federal
-law**. Then a change in state or federal law does not force the jurisdiction to rewrite its own rules each time.
+this manual, it should state that the standards will be enforced "to the extent allowed under state and federal
+law". Then a change in state or federal law does not force the jurisdiction to rewrite its own rules each time.
 
 ## Grant programs
 

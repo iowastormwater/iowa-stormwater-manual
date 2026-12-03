@@ -1,8 +1,8 @@
 # Stormwater basics
 
-This page explains why stormwater needs managing in Iowa: how building on land changes where rain
-goes, what runoff carries, and why small storms matter as much as big ones. It is the starting point
-for everyone, from council members and HOA boards to design engineers.
+Why stormwater needs managing in Iowa: how building on land changes where rain goes, what runoff
+carries, and why small storms matter as much as big ones. Written for council members and HOA boards
+as well as design engineers.
 
 !!! warning "Not yet updated"
     This section still relies on the 2009 text (1.01). The proposed outline below shows what the
@@ -29,7 +29,7 @@ for everyone, from council members and HOA boards to design engineers.
 8. **Larger storms and changing rainfall**: one paragraph and a link.
 9. **Who does what**: a short box linking permits and local rules.
 
-## Key points from the current text
+## What the current text says
 
 - (2009 text) Development replaces vegetation and soil with hard surfaces. Runoff volume and peak flow
   go up; infiltration and groundwater recharge go down.
@@ -47,7 +47,7 @@ for everyone, from council members and HOA boards to design engineers.
 
 - Replace the 1983-2000 pollutant data (NURP, Horner 1994, Bastian 1997, EPA 2000) with current
   national and Iowa data.
-- Add chloride (road salt) as a key Iowa pollutant. The 2009 text never mentions it.
+- Add chloride (road salt) as a main Iowa pollutant. The 2009 text never mentions it.
 - Tell the "development increases runoff" story once, here, with one Iowa example. Today it is told in
   at least five places (old 1.01, 1.04, 3.01, 3.02, 2.01).
 - Rewrite in plain language for non-engineers. Medium priority: low technical risk, but this is the

@@ -28,7 +28,7 @@ Design Manual covers a channel, SUDAS governs.
 8. **Cost**: compared with vegetated and step-pool alternatives.
 9. **Design checklist**: generated from the tagged criteria.
 
-## Key points from the current text
+## What the current text says
 
 - Channel types need approval of the jurisdictional engineer (2009 text).
 - Type I: top width 15 ft or less; centerline radius 400 ft (slope over 3 ft/mile), 300 ft (under

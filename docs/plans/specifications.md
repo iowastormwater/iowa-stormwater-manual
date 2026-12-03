@@ -10,7 +10,7 @@ stormwater practices, with standard detail drawings. They complement the design 
 build and how big; the specification says what materials to use, how to place them, how to check the work and how to
 pay for it.
 
-This page summarizes them and links to the file. It does not reproduce them. Copy the specification text from the
+This page summarizes them and links to the file. Copy the specification text from the
 source document into the project manual and edit it for the project.
 
 !!! abstract "At a glance"

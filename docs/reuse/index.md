@@ -28,7 +28,7 @@ roofs and rainwater harvesting for designers, building owners and the city staff
 - [Green roofs](green-roofs.md): vegetated roof systems.
 - [Rainwater harvesting](rainwater-harvesting.md): cisterns and rain barrels that store runoff for reuse.
 
-## Key points from the current text
+## What the current text says
 
 - Section 6.01 (Rainfall Collection and Reuse BMPs) was listed but never written. 6.02 Green Roofs
   (2015, old format) and 6.03 Rainwater Harvesting (2025, current) stand alone.

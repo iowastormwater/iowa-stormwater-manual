@@ -11,7 +11,7 @@ and are reviewed by the state's urban conservationists, but any designer or revi
 questions with the sizing calculations from the matching chapter of this manual, so a designer fills in one file and a
 reviewer gets the same set of answers every time.
 
-This page explains what each file is for and links to it. The design rules themselves are on the practice pages; where
+Below is what each file is for, with a link to it. The design rules themselves are on the practice pages; where
 a file and a practice page disagree, the practice page shows the open issue.
 
 !!! abstract "At a glance"

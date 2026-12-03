@@ -25,7 +25,7 @@ designers who propose them and the city staff who decide whether to accept them.
 7. **Cost**: capital and replacement-media cost ranges.
 8. **Credits**: only the certified removal at the certified flow rate.
 
-## Key points from the current text
+## What the current text says
 
 - The original manual has no current section on manufactured filters. Old Chapter 11 Section 1
   ("Proprietary Mechanical Systems", 2009) is not among the current files.

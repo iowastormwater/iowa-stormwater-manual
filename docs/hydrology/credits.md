@@ -2,10 +2,9 @@
 
 Site design choices that keep runoff from forming, such as restoring compacted soil, preserving
 woods and prairie, and planting trees, earn credit toward the Unified Sizing Criteria. This page
-lists every credit rule in one place, says where each is stated and whether it is current or
-proposed, and links to the page that explains it. Designers, reviewers and developers use it to see
-what a better site layout is worth. The [Site design and BMP calculator](../tools/bmp-calculator.md)
-applies the same rules.
+lists each credit rule, where it is stated, whether it is current or proposed, and the page that
+explains it. The [Site design and BMP calculator](../tools/bmp-calculator.md) applies the same
+rules.
 
 !!! warning "Not yet updated"
     No current chapter gathers the credit rules. Today they are spread across 3.01, 5.03, 7.03, 7.04,

@@ -1,7 +1,7 @@
 # Soil health and soil quality restoration
 
 Healthy, uncompacted soil is the base of every stormwater practice in this manual. It soaks up and holds rain, grows
-plants without much watering, and filters what passes through it. This page states the principle once. The methods,
+plants without much watering, and filters what passes through it. The methods,
 specifications, verification and credits are on the practice page,
 **[Soil quality restoration](../site-design/soil-quality-restoration.md)**.
 

@@ -6,8 +6,7 @@ description: What the Essential, Target, Ideal, Advisory and Caution labels on d
 # Design emphasis levels
 
 The manual is [guidance, not regulation](legal-status.md), so it generally avoids "shall" and "must". Instead,
-current sections tag each design criterion with a label that shows how important it is. This page defines the
-labels once. Practice pages show them as colored badges at the end of a criterion, and each practice's design
+current sections tag each design criterion with a label that shows how important it is. Practice pages show them as colored badges at the end of a criterion, and each practice's design
 checklist is grouped by them.
 
 ## The five levels

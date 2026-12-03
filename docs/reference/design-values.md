@@ -1,7 +1,7 @@
 # Design values register
 
-Every design number the manual's criteria depend on is stored once, here. Pages and calculators
-pull their numbers from this register, so changing a value here changes it everywhere in the book.
+Every design number the manual's criteria depend on is stored here. Pages and calculators pull
+their numbers from this register, so changing a value here changes it everywhere.
 
 - <span class="dv-badge dv-badge--adopted">adopted</span> Stated consistently in a current, committee-updated section.
 - <span class="dv-badge dv-badge--proposed">proposed</span> Suggested where the original is silent, or stated only in a spreadsheet. Needs committee approval.

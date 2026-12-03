@@ -10,8 +10,8 @@ Site-scale practices have usually not been required to manage off-site runoff. B
 or around a site's practices changes how well they work. A practice that ignores it may be too small to treat the
 site's own runoff or to meet its release rates.
 
-This page explains the choices and how to set allowable release rates in each case. It is for designers and
-reviewers of sites with run-on from upstream. The criteria themselves are on
+This page covers the choices and how to set allowable release rates in each case, for sites with run-on from
+upstream. The criteria themselves are on
 [Unified Sizing Criteria](unified-sizing-criteria.md); direct discharge and multiple discharge points are under
 [Special cases](unified-sizing-criteria.md#special-cases) there.
 

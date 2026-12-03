@@ -9,7 +9,7 @@ Most stormwater practices that fail do so because of how they were built, not ho
 sediment clogs filters and buries plants, heavy equipment compacts soils that were meant to soak up water, and
 outlets set at the wrong elevation change how a basin works.
 
-This page holds the construction guidance that applies to every practice. It replaces text that was repeated, almost
+Construction guidance that applies to every practice is here. It replaces text that was repeated, almost
 word for word, in 5.02-5.06, 6.03, 7.04 and 9.08-9.13. Each practice page keeps only its own sequencing,
 observation and record-drawing items and links here for the rest.
 

@@ -34,10 +34,9 @@ Local adoption choices are on [For local jurisdictions](../stormwater-in-iowa/ju
 
 !!! tip "Start with the site"
 
-    Restoring soil, keeping existing woods and disconnecting roofs shrink these volumes before any practice is built:
-    on a 10-acre residential example they cut the WQv left for downstream practices by 62% and the Rev by 66%. See
-    [Site design practices](../site-design/index.md#what-it-adds-up-to) and try your own site in the
-    [Site design and BMP calculator](../tools/bmp-calculator.md).
+    Restoring soil, keeping existing woods and disconnecting roofs reduce these volumes. In the 10-acre residential
+    [example](../site-design/index.md#what-it-adds-up-to), they cut the WQv left for downstream
+    practices by 62% and the Rev by 66%. Try your own site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
 
 !!! tip "Other ways to comply"
     Some cities and counties may offer alternatives to site-by-site compliance, such as a local design storm
@@ -67,7 +66,7 @@ What this means:
   gallons) and more than five times the natural runoff. Its peak rate is double the farm field and 36 times the
   natural rate.
 - In the 100-year storm, runoff is 16% higher than the farm field (99,000 cf, or 741,000 gallons).
-- Simply placing 8 inches of topsoil instead of 4 cuts the 1-year runoff by 25% (38,000 cf). The increase over the
+- Placing 8 inches of topsoil instead of 4 cuts the 1-year runoff by 25% (38,000 cf). The increase over the
   farm field drops from about 50% to 12%.
 - Detention ponds that control only peak rates do not remove the extra volume. On larger rivers, where floods last
   days or weeks, that volume still adds to flooding. Subdrains and footing drains reduce groundwater recharge further.

@@ -66,7 +66,7 @@ factor above, govern final design.
     The well setbacks should be checked against current Iowa well-siting rules (Iowa Administrative Code 567) and any local
     wellhead protection plan before the updated page is published. *(proposed addition)*
 
-## Key points from the current text
+## What the current text says
 
 - 7.01 (2009): HSG A-C only; no fill; three in-hole tests for basins, each at least 0.5 in/hr. Its
   4 ft separation, setbacks and 0.5 multiplier are replaced by the values above.

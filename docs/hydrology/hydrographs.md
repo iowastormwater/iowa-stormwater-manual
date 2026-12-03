@@ -1,8 +1,8 @@
 # Runoff hydrographs
 
 A hydrograph shows how runoff rises and falls during a storm. Detention, channel protection and
-downstream checks all need hydrographs, not just a peak flow. This page explains the unit hydrograph
-idea behind the NRCS method so designers can set up models correctly and reviewers can check them.
+downstream checks all need hydrographs, not only a peak flow. Understanding the unit hydrograph
+behind the NRCS method helps designers set up models correctly and reviewers check them.
 
 !!! warning "Not yet updated"
     This section still relies on the old text (2.06; re-issued 2023 without content changes). The
@@ -22,7 +22,7 @@ idea behind the NRCS method so designers can set up models correctly and reviewe
 7. **Snowmelt**: snowmelt and rain-on-snow hydrographs are longer and larger in volume, and when a
    continuous or snowmelt model is warranted.
 
-## Key points from the current text
+## What the current text says
 
 - (old text) Unit hydrograph peak \( q_p = 484\,A\,Q / t_p \) (A in square miles), with
   \( t_p = 0.6\,T_c + D/2 \), about 2/3 Tc; D = 0.133 Tc; so \( q_p = 726\,A\,Q / T_c \).
@@ -35,7 +35,7 @@ idea behind the NRCS method so designers can set up models correctly and reviewe
 
 ## Main updates needed
 
-- Low-medium priority: mostly obsolete hand methods, so shrinking it is quick.
+- Low-medium priority: mostly obsolete hand methods that can be cut.
 - Delete the TR-55 tabular method as design guidance (NRCS retired the manual tables) and archive the
   worksheets and the Hickory Hills example.
 - Move routing to [channel routing](../components/channel-routing.md) and

@@ -5,9 +5,8 @@ description: How cities and counties adopt the manual, set thresholds and choose
 
 # For local jurisdictions
 
-This page is for city and county staff, councils and boards that adopt or update a post-construction stormwater
-ordinance or policy based on this manual. It covers who enforces the criteria, when they apply, the choices a
-jurisdiction must make.
+For city and county staff, councils and boards that adopt or update a post-construction stormwater ordinance or
+policy based on this manual: who enforces the criteria, when they apply, and the choices a jurisdiction must make.
 
 !!! abstract "At a glance"
 

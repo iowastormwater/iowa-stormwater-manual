@@ -2,8 +2,7 @@
 
 Every practice will someday see a storm bigger than the one it was sized for. This page covers safe
 overflow paths, checks beyond the 100-year storm, and the move from NOAA Atlas 14 to Atlas 15.
-Designers and reviewers use it on every project; councils and the public use it to understand flood
-risk.
+It applies to every project and explains flood risk for councils and the public.
 
 !!! warning "Not yet updated"
     This is a new section. The proposed outline below shows what it will cover. Related rules are
@@ -12,7 +11,7 @@ risk.
 
 ## Proposed outline
 
-1. **Design for failure, not just the design storm**: show where water goes when a practice is full,
+1. **Design for failure as well as the design storm**: show where water goes when a practice is full,
    clogged or frozen, including ice-covered inlets and rain on frozen ground.
 2. **Overflow paths and freeboard**: one set of overland flow and freeboard rules, with easements,
    linked from every practice.
@@ -24,7 +23,7 @@ risk.
 7. **Snowmelt and spring floods**: rain on snow and frozen ground as an Iowa flood driver.
 8. **Safety in large storms**: deep water and fast flow; link [safety and access](safety.md).
 
-## Key points from the current text
+## What the current text says
 
 - 3.01 (2019): design for the 25-, 50- and 100-year storms (Qf: {{ v('qf_storms_yr') }}) and review the
   500-year overflow path. "Events larger than the 100-year will occur."

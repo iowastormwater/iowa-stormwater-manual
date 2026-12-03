@@ -34,7 +34,7 @@ helps designers, city staff and developers decide when infiltration fits and whi
 - [Permeable pavement](permeable-pavement.md): pervious concrete, porous asphalt and permeable
   pavers over a stone reservoir.
 
-## Key points from the current text
+## What the current text says
 
 - Infiltration suits HSG A-C soils; minimum rate 0.52 in/hr (loam) or 0.5 in/hr (2009 text; open,
   C-033). Clay under 20% and silt plus clay under 40% recommended; over 30% clay unsuitable.

@@ -1,8 +1,7 @@
 # References
 
 This page will list the works cited across the manual, with full details and working links, and the
-standards the manual depends on. It is for anyone who wants to check a source or find the current
-edition of a standard.
+standards the manual depends on, with their current editions.
 
 !!! warning "Not yet updated"
     This section still relies on the 2009 reference list (old Chapter 18, numbered 13). The proposed
@@ -22,7 +21,7 @@ edition of a standard.
 5. **How citations work**: short author-year citations in the text with a hover preview and an
    automatic reference list on each page.
 
-## Key points from the current text
+## What the current text says
 
 - One alphabetical list of 175 numbered entries for the whole 2009 manual, with no chapter
   attribution (2009 text).

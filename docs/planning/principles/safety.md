@@ -7,7 +7,7 @@ description: Dam safety, deep water and safety benches, fencing, grates and tras
 
 Stormwater practices hold water, sometimes deep and fast-moving, often next to homes, trails and schools. Good design
 keeps people, especially children, from falling into deep water or being drawn into an outlet, and keeps maintenance
-crews safe. This page collects the safety guidance that was repeated in 9.04, 9.08-9.13 and 5.04-5.06. Practice
+crews safe. This page replaces the safety guidance that was repeated in 9.04, 9.08-9.13 and 5.04-5.06. Practice
 pages link here and add only their own items.
 
 !!! abstract "At a glance"

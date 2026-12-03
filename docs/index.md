@@ -135,7 +135,7 @@ Guidance for planning, designing, building and maintaining stormwater practices 
 <div markdown>
 
 - [Glossary](reference/glossary.md): every term, also shown when you hover over it in the text
-- [Design values](reference/design-values.md): every design number in one place
+- [Design values](reference/design-values.md): every design number used in the manual
 - [Design review checklists](plans/checklists.md)
 - [Specifications and details](plans/specifications.md)
 
@@ -143,7 +143,7 @@ Guidance for planning, designing, building and maintaining stormwater practices 
 
 <div markdown>
 
-- [Old-to-new section numbers](reference/section-numbers.md): coming from the PDF manual?
+- [Old-to-new section numbers](reference/section-numbers.md): where each PDF section now lives
 - [Original PDFs](reference/original-pdfs.md)
 - [Legal status](about/legal-status.md): how the manual is used
 - [What's new](about/whats-new.md)

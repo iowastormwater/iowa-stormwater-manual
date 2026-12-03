@@ -32,7 +32,7 @@ helps designers and reviewers choose among them.
 - [Sand and media filters](sand-filters.md): surface, perimeter and underground sand filters.
 - [Proprietary filters](proprietary-filters.md): manufactured cartridge and media filters.
 
-## Key points from the current text
+## What the current text says
 
 - The original manual has no filtration overview. Content is spread across 7.04 (2024, current),
   7.06 (2020), 7.07 (2016) and old Chapter 6 sand filters (2009), each restating media, underdrain

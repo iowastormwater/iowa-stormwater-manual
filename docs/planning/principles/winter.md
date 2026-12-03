@@ -1,8 +1,8 @@
 # Winter operations and low-salt design
 
-Iowa practices spend a third of the year cold, frozen or snow-covered. This page holds the shared
-guidance on snow storage, salt use, salt-tolerant materials and frozen inlets and outlets that every
-practice page links to. Designers, property managers, plow contractors and city staff all use it.
+Iowa practices spend a third of the year cold, frozen or snow-covered. This page covers snow
+storage, salt use, salt-tolerant materials and frozen inlets and outlets for every practice. It is
+written for designers, property managers, plow contractors and city staff.
 
 !!! warning "Not yet updated"
     This is a new section. The proposed outline below shows what it will cover. The original manual
@@ -24,7 +24,7 @@ practice page links to. Designers, property managers, plow contractors and city 
 7. **Winter cost-benefit calculator**: what a low-salt design saves over its life.
 8. **How each practice addresses winter**: where winter appears on each practice group's pages.
 
-## Key points from the current text
+## What the current text says
 
 - "Salt" and "chloride" appear zero times in sections 9.08 through 9.13.
 - Only permeable pavement (8) has a winter section.

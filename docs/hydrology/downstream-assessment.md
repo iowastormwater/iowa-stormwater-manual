@@ -2,7 +2,7 @@
 
 Holding a site's peak flow to its natural rate does not always protect land downstream. Delayed
 releases can line up with peaks from other streams, and extra runoff volume keeps flows high longer.
-This page explains when to check downstream, how far to look (the ten-percent rule), and what to do
+This page covers when to check downstream, how far to look (the ten-percent rule), and what to do
 if there is a problem. Designers run the check; reviewers and councils use it to decide on detention,
 regional facilities and waivers.
 
@@ -28,7 +28,7 @@ regional facilities and waivers.
    channel erosion.
 8. **What to submit**: items for the stormwater management plan.
 
-## Key points from the current text
+## What the current text says
 
 - (old text) Controlling the site peak can make downstream flooding worse, because of timing and
   added volume. Detention low in a watershed can raise main-stem peaks; mid-watershed storage often
@@ -91,7 +91,7 @@ regional facilities and waivers.
 
     **Cross-cutting** *(proposed additions)*
 
-    - :material-snowflake: **Winter:** spring snowmelt on frozen ground is a real Iowa downstream flood
+    - :material-snowflake: **Winter:** spring snowmelt on frozen ground is an Iowa downstream flood
       driver and is not captured by single-event design storms.
     - Larger storms: link [larger storms and changing rainfall](../planning/principles/larger-storms.md).
     - Submittal checklist in the [stormwater management plan](../plans/stormwater-management-plan.md).

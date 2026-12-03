@@ -1,8 +1,7 @@
 # Regulations and permits
 
-This page tells designers, developers, city staff and regulators which permits may apply to a
-project that changes land or drainage in Iowa, and who issues them. The manual itself is guidance;
-these permits are separate requirements.
+The permits that may apply to a project that changes land or drainage in Iowa, and who issues them.
+The manual itself is guidance; these permits are separate requirements.
 
 !!! warning "Not yet updated"
     This section still relies on the 2009 text (1.03). The proposed outline below shows what the
@@ -26,7 +25,7 @@ these permits are separate requirements.
 8. **Agencies and programs**: DNR, USACE, IDALS, soil and water conservation districts, and grant and
    loan programs that require the manual.
 
-## Key points from the current text
+## What the current text says
 
 - (2009 text) DNR runs the NPDES program under Clean Water Act Section 402 and has three stormwater
   general permits: No. 1 industrial, No. 2 construction disturbing 1 acre or more, and No. 3 asphalt,
@@ -43,8 +42,8 @@ these permits are separate requirements.
 
 ## Main updates needed
 
-- **High priority.** This section is legally stale and is what regulators and legislators will read
-  first. It is short, so it is quick to rewrite.
+- High priority. This section is legally out of date, and regulators and legislators will read it
+  first. It is short to rewrite.
 - Rewrite the "waters of the United States" text after *Sackett v. EPA* (2023) and later rules, and
   update nationwide permit numbers.
 - Replace lists that change (MS4 holders, dam safety thresholds, USACE districts) with links to the

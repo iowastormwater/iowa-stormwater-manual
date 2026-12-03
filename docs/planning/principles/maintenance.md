@@ -9,7 +9,7 @@ Every stormwater practice needs maintenance. A practice that is not maintained f
 grows over with invasive plants or clogs, and stops doing its job. Downstream practices then need more frequent
 maintenance or repair.
 
-This page holds the maintenance and ownership guidance that applies to every practice. It replaces text repeated in
+Maintenance and ownership guidance that applies to every practice is here. It replaces text repeated in
 5.02-5.06, 7.04, 9.08-9.13 and 3.01. Each practice page keeps its own maintenance schedule and links here for the
 rest.
 

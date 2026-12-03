@@ -30,7 +30,7 @@ is for designers and plan reviewers.
 - [Embankments, spillways and dam safety](embankments.md): Embankment design, auxiliary spillways and when a dam permit is needed.
 - [Outfalls and energy dissipation](outfalls.md): Outfall protection, riprap aprons and energy dissipators.
 
-## Key points from the current text
+## What the current text says
 
 - The original manual has no shared components part; this material was repeated in each practice
   section with different values.

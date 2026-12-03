@@ -204,7 +204,7 @@ support wildlife, improve soil and water quality, store carbon and absorb noise.
 
 ### Erosion
 
-- Many deep-rooted natives resist erosion very well once established, **but some take a few years to establish**,
+- Many deep-rooted natives resist erosion very well once established, but some take a few years to establish,
   leaving areas exposed. Key concerns are inflow and outflow points of practices and slopes steeper than about
   {{ v('veg_steep_slope_pct') }}. Gentler slopes can also erode, especially along concentrated flow paths, stream
   banks and floodplains.
@@ -389,7 +389,7 @@ streets, parking lots and rights-of-way.**
   mowed strip can be narrower than the deck.
 - **Short mixes.** The "short" seed mixes in [Example seed mixes](#example-seed-mixes) help edges look tidy and limit
   lodging. Using only a few short species at the edge is riskier: low diversity fails more often and lets in weeds.
-- Edges tell the public the area is cared for. They can also be designed as **fire breaks** for prescribed burns;
+- Edges tell the public the area is cared for. They can also be designed as fire breaks for prescribed burns;
   see [Prescribed burning](#prescribed-burning).
 - :material-snowflake: **Winter:** Where the edge meets a salted street, sidewalk or lot, use salt-tolerant species
   in the strip nearest the pavement, and do not plan snow storage on the planting. Plowed snow piles carry salt and
@@ -399,7 +399,7 @@ streets, parking lots and rights-of-way.**
 ### Paths
 
 Plan paths for maintenance, access to key infrastructure (such as a pond outlet or shoreline) and public movement.
-They can be paved, gravel or simply mowed. Where prairie, savanna or wetland will be managed with prescribed fire
+They can be paved, gravel or mowed. Where prairie, savanna or wetland will be managed with prescribed fire
 (often the cheapest method), paths can be burn breaks. A shorter mix along paths may be easier to maintain but may
 still need occasional mowing. Plants from next to the path tend to creep in over time, so paths may need more
 frequent mowing to stay open.
@@ -521,7 +521,7 @@ genus are listed). Unflagged species are not necessarily intolerant; they are ju
 
 ### Septic fields
 
-Over septic fields, use species suited to **dry prairie** (see [Table 3.4-8](#seed-mix-selection): mixes #1 and
+Over septic fields, use species suited to dry prairie (see [Table 3.4-8](#seed-mix-selection): mixes #1 and
 #3). Their roots remove nutrients before they reach groundwater, and dry-site plants are less likely to root into the
 saturated zone around septic pipes and clog them. Dry prairie beats lawn over a septic field, because lawns need
 more watering and mowing equipment on the field. When planting over an existing field, do not add soil or till
@@ -574,7 +574,7 @@ page:
 
 ### Runoff from native landscapes
 
-For runoff modeling, native landscapes are usually given the curve number (CN) for **meadow in good condition**
+For runoff modeling, native landscapes are usually given the curve number (CN) for meadow in good condition
 for the site's hydrologic soil group (HSG). Meadow has one of the lowest CNs in NRCS TR-55 and TR-20, which many
 programs use. Native areas therefore produce less runoff volume and lower peak flows than almost any other land use,
 which can shrink downstream storm sewers and detention. See [Curve number and TR-55](../hydrology/curve-number-tr55.md).
@@ -648,7 +648,7 @@ and knowledge. **Hire qualified contractors to install and maintain native lands
   and give better results.
 - **Keep the same contractor** for installation and at least {{ v('sh_establishment_years') }} of establishment
   management. Success can only be judged over several years, and one contractor cannot blame another.
-- On many stormwater projects, use **two bids and contracts**: one for earthwork and infrastructure (usually under a
+- On many stormwater projects, use two bids and contracts: one for earthwork and infrastructure (usually under a
   year) and one for vegetation installation and establishment (at least {{ v('sh_establishment_years') }}). This
   attracts better bidders and lets the earthwork contractor close out on time. The bids can be let together so the
   owner knows the full cost. See [Maintenance contracts](#maintenance-and-establishment-contracts).
@@ -839,7 +839,7 @@ establishment period. SUDAS Section 9010, Part 3.10 and 9030, Part 3.13 can be c
 
 #### Monitoring
 
-Monitoring is critical during site preparation, installation and establishment, **especially for native seeding**,
+Monitoring is critical during site preparation, installation and establishment, especially for native seeding,
 and should guide long-term management.
 
 1. Before restoration starts, a qualified person (for example a restoration or landscape ecologist or a landscape
@@ -856,7 +856,7 @@ and should guide long-term management.
 
 #### Evaluation of establishment (performance standards)
 
-Plans and bid packages should include measurable **performance standards** at set points during establishment.
+Plans and bid packages should include measurable performance standards at set points during establishment.
 They may mean fewer bidders or higher bids, but they set clear expectations and give better results. Example for a
 typical native seeding:
 
@@ -1225,7 +1225,7 @@ fast, holds the soil and helps the natives establish. Too much nurse crop can ho
 ## Example seed mixes
 
 These 15 example mixes were developed for creating, restoring or enhancing native plant communities. Many also suit
-the vegetated parts of stormwater practices, but **pay special attention to how wet the practice is**: depth of
+the vegetated parts of stormwater practices, but pay special attention to how wet the practice is: depth of
 water and how often, how deep and how long it floods, so the species will persist.
 
 The mixes use species the USDA NRCS considers native throughout Iowa. More regional species can be added for more
@@ -1244,7 +1244,7 @@ diversity. Besides moisture and sunlight, the mixes were designed for:
 
 !!! note "Planned: searchable plant database"
 
-    The seed mixes on this page come from `data/plants.yml`, which holds every mix and species in one place. A
+    The seed mixes on this page come from `data/plants.yml`, which holds every mix and species. A
     searchable plant database is planned, with filters for BMP planting zone, moisture, salt tolerance, height and
     shade, and later bloom time and color, inundation tolerance and live-plant (plug, shrub and tree) lists. It would
     also feed a "Vegetation" box on each practice page and a seed-mix calculator (area to pounds of seed per

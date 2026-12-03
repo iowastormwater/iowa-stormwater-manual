@@ -1,0 +1,447 @@
+/**
+ * TR-55 Reference Data Tables
+ * Source: USDA NRCS Technical Release 55, 2nd Edition, June 1986
+ */
+window.TR55 = window.TR55 || {};
+
+// ---------------------------------------------------------------------------
+// Curve Number Tables (TR-55 Table 2-2)
+// ---------------------------------------------------------------------------
+TR55.CN_TABLE = {
+  // Table 2-2a: Urban/Development
+  'Impervious (paved, roofs)':            { A: 98, B: 98, C: 98, D: 98 },
+  'Gravel roads':                         { A: 76, B: 85, C: 89, D: 91 },
+  'Open space — Good (grass >75%)':       { A: 39, B: 61, C: 74, D: 80 },
+  'Open space — Fair (grass 50-75%)':     { A: 49, B: 69, C: 79, D: 84 },
+  'Residential 1/8 acre (65% imp)':       { A: 77, B: 85, C: 90, D: 92 },
+  'Residential 1/4 acre (38% imp)':       { A: 61, B: 75, C: 83, D: 87 },
+  'Residential 1/3 acre (30% imp)':       { A: 57, B: 72, C: 81, D: 86 },
+  'Residential 1/2 acre (25% imp)':       { A: 54, B: 70, C: 80, D: 85 },
+  'Residential 1 acre (20% imp)':         { A: 51, B: 68, C: 79, D: 84 },
+  'Residential 2 acre (12% imp)':         { A: 46, B: 65, C: 77, D: 82 },
+  'Commercial (85% imp)':                 { A: 89, B: 92, C: 94, D: 95 },
+  'Industrial (72% imp)':                 { A: 81, B: 88, C: 91, D: 93 },
+
+  // Table 2-2c: Agricultural / Natural
+  'Meadow (continuous grass)':            { A: 30, B: 58, C: 71, D: 78 },
+  'Brush — Good':                         { A: 30, B: 48, C: 65, D: 73 },
+  'Brush — Fair':                         { A: 35, B: 56, C: 70, D: 77 },
+  'Woods — Poor':                         { A: 45, B: 66, C: 77, D: 83 },
+  'Woods — Fair':                         { A: 36, B: 60, C: 73, D: 79 },
+  'Woods — Good':                         { A: 30, B: 55, C: 70, D: 77 },
+  'Woods-grass combination (50/50)':      { A: 43, B: 65, C: 76, D: 82 },
+  'Fallow — Bare soil':                   { A: 77, B: 86, C: 91, D: 94 },
+  'Cultivated — Straight row, poor':      { A: 72, B: 81, C: 88, D: 91 },
+  'Cultivated — Straight row, good':      { A: 67, B: 78, C: 85, D: 89 },
+  'Pasture — Poor':                       { A: 68, B: 79, C: 86, D: 89 },
+  'Pasture — Fair':                       { A: 49, B: 69, C: 79, D: 84 },
+  'Pasture — Good':                       { A: 39, B: 61, C: 74, D: 80 }
+};
+
+// Organized lists for UI dropdowns
+TR55.COVER_GROUPS = {
+  'Development': [
+    'Impervious (paved, roofs)',
+    'Gravel roads',
+    'Open space — Good (grass >75%)',
+    'Open space — Fair (grass 50-75%)',
+    'Residential 1/8 acre (65% imp)',
+    'Residential 1/4 acre (38% imp)',
+    'Residential 1/3 acre (30% imp)',
+    'Residential 1/2 acre (25% imp)',
+    'Residential 1 acre (20% imp)',
+    'Residential 2 acre (12% imp)',
+    'Commercial (85% imp)',
+    'Industrial (72% imp)'
+  ],
+  'Agricultural / Natural': [
+    'Meadow (continuous grass)',
+    'Brush — Good',
+    'Brush — Fair',
+    'Woods — Poor',
+    'Woods — Fair',
+    'Woods — Good',
+    'Woods-grass combination (50/50)',
+    'Fallow — Bare soil',
+    'Cultivated — Straight row, poor',
+    'Cultivated — Straight row, good',
+    'Pasture — Poor',
+    'Pasture — Fair',
+    'Pasture — Good'
+  ]
+};
+
+// ---------------------------------------------------------------------------
+// Manning's n for Sheet Flow (TR-55 Table 3-1)
+// ---------------------------------------------------------------------------
+TR55.SHEET_FLOW_N = {
+  'Smooth surfaces (concrete, asphalt)': 0.011,
+  'Fallow (no residue)':                 0.05,
+  'Cultivated: residue cover ≤20%':      0.06,
+  'Cultivated: residue cover >20%':      0.17,
+  'Grass: short grass prairie':          0.15,
+  'Grass: dense (Bermuda)':             0.24,
+  'Range (natural)':                     0.13,
+  'Woods: light underbrush':             0.40,
+  'Woods: dense underbrush':             0.80
+};
+
+// ---------------------------------------------------------------------------
+// Unit Peak Discharge Coefficients (TR-55 Appendix F, Table F-1)
+// Keyed by rainfall distribution type, then arrays of {iaP, C0, C1, C2}
+// ---------------------------------------------------------------------------
+TR55.IA_P_RATIOS = [0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50];
+
+TR55.UNIT_PEAK_COEFFICIENTS = {
+  'II': [
+    { iaP: 0.10, C0: 2.55323, C1: -0.61512, C2: -0.16403 },
+    { iaP: 0.15, C0: 2.53125, C1: -0.61698, C2: -0.15217 },
+    { iaP: 0.20, C0: 2.47317, C1: -0.51848, C2: -0.17083 },
+    { iaP: 0.25, C0: 2.39628, C1: -0.44431, C2: -0.17584 },
+    { iaP: 0.30, C0: 2.30726, C1: -0.37619, C2: -0.16972 },
+    { iaP: 0.35, C0: 2.24876, C1: -0.34488, C2: -0.15415 },
+    { iaP: 0.40, C0: 2.17772, C1: -0.30155, C2: -0.14228 },
+    { iaP: 0.45, C0: 2.10339, C1: -0.25543, C2: -0.12691 },
+    { iaP: 0.50, C0: 2.02735, C1: -0.20282, C2: -0.09489 }
+  ],
+  'I': [
+    { iaP: 0.10, C0: 2.30550, C1: -0.51429, C2: -0.11750 },
+    { iaP: 0.15, C0: 2.27044, C1: -0.50908, C2: -0.10339 },
+    { iaP: 0.20, C0: 2.23537, C1: -0.50387, C2: -0.08929 },
+    { iaP: 0.25, C0: 2.18219, C1: -0.48488, C2: -0.06589 },
+    { iaP: 0.30, C0: 2.10624, C1: -0.45695, C2: -0.02835 },
+    { iaP: 0.35, C0: 2.00303, C1: -0.40769, C2:  0.01983 },
+    { iaP: 0.40, C0: 1.87733, C1: -0.32274, C2:  0.05754 },
+    { iaP: 0.45, C0: 1.76312, C1: -0.15644, C2:  0.00453 },
+    { iaP: 0.50, C0: 1.67889, C1: -0.06930, C2:  0.0     }
+  ],
+  'IA': [
+    { iaP: 0.10, C0: 2.03250, C1: -0.31583, C2: -0.13748 },
+    { iaP: 0.15, C0: 1.97614, C1: -0.28215, C2: -0.07100 },
+    { iaP: 0.20, C0: 1.91978, C1: -0.24847, C2: -0.00453 },
+    { iaP: 0.25, C0: 1.83842, C1: -0.19826, C2:  0.02507 },
+    { iaP: 0.30, C0: 1.72657, C1: -0.14735, C2:  0.03038 },
+    { iaP: 0.35, C0: 1.63417, C1: -0.08284, C2:  0.01373 },
+    { iaP: 0.40, C0: 1.55606, C1: -0.03477, C2: -0.01038 },
+    { iaP: 0.45, C0: 1.48924, C1: -0.00263, C2: -0.01605 },
+    { iaP: 0.50, C0: 1.42541, C1:  0.01908, C2: -0.01044 }
+  ],
+  'III': [
+    { iaP: 0.10, C0: 2.47317, C1: -0.51848, C2: -0.17083 },
+    { iaP: 0.15, C0: 2.43965, C1: -0.51202, C2: -0.16515 },
+    { iaP: 0.20, C0: 2.39628, C1: -0.44431, C2: -0.17584 },
+    { iaP: 0.25, C0: 2.33477, C1: -0.38275, C2: -0.17476 },
+    { iaP: 0.30, C0: 2.26505, C1: -0.30800, C2: -0.15639 },
+    { iaP: 0.35, C0: 2.21004, C1: -0.25432, C2: -0.11468 },
+    { iaP: 0.40, C0: 2.14511, C1: -0.19597, C2: -0.09747 },
+    { iaP: 0.45, C0: 2.07883, C1: -0.14735, C2: -0.05765 },
+    { iaP: 0.50, C0: 2.01583, C1: -0.10033, C2: -0.02196 }
+  ]
+};
+
+// ---------------------------------------------------------------------------
+// Pond and Swamp Adjustment Factor (TR-55 Table 4-2)
+// ---------------------------------------------------------------------------
+TR55.POND_SWAMP_FP = [
+  { pct: 0.0, Fp: 1.00 },
+  { pct: 0.2, Fp: 0.97 },
+  { pct: 1.0, Fp: 0.87 },
+  { pct: 3.0, Fp: 0.75 },
+  { pct: 5.0, Fp: 0.72 }
+];
+
+// ---------------------------------------------------------------------------
+// Default Rainfall Depths — central Iowa (inches, 24-hr)
+// ---------------------------------------------------------------------------
+TR55.DEFAULT_RAINFALL = {
+  '1-yr':   2.5,
+  '2-yr':   3.1,
+  '5-yr':   3.9,
+  '10-yr':  4.5,
+  '25-yr':  5.5,
+  '50-yr':  6.3,
+  '100-yr': 7.2,
+  '200-yr': 8.0,   // approx NOAA Atlas 14 range; editable per locale
+  '500-yr': 9.3    // approx NOAA Atlas 14 range; editable per locale
+};
+
+TR55.RETURN_PERIODS = ['1-yr', '2-yr', '5-yr', '10-yr', '25-yr', '50-yr', '100-yr', '200-yr', '500-yr'];
+
+// Internal key for the optional user-defined "storm of record" (a custom total
+// depth, e.g. the largest 24-hr rainfall on record). Not a frequency storm, so
+// it is excluded from the climate-uplift %, but it is calculated and displayed
+// alongside the return periods when the user enables it.
+TR55.RECORD_STORM_KEY = 'Storm of record';
+
+// Ordered list of the storms present in a rainfall map (or a results.periods
+// map): the standard return periods first, in canonical order, then any extra
+// custom storms (the storm of record) appended. Keeps table/column order stable
+// whether or not the custom storm is enabled.
+TR55.orderedPeriods = function (map) {
+  if (!map) return TR55.RETURN_PERIODS.slice();
+  var out = [];
+  TR55.RETURN_PERIODS.forEach(function (rp) {
+    if (map[rp] !== undefined && map[rp] !== null) out.push(rp);
+  });
+  Object.keys(map).forEach(function (k) {
+    if (TR55.RETURN_PERIODS.indexOf(k) === -1 && out.indexOf(k) === -1) out.push(k);
+  });
+  return out;
+};
+
+// ---------------------------------------------------------------------------
+// Hydrologic Soil Groups
+// ---------------------------------------------------------------------------
+TR55.HSG_LIST = ['A', 'B', 'C', 'D'];
+
+TR55.HSG_LABEL = {
+  A: 'A — Low runoff (sand)',
+  B: 'B — Moderate (loam)',
+  C: 'C — Slow (sandy clay loam)',
+  D: 'D — High runoff (clay)'
+};
+
+// ---------------------------------------------------------------------------
+// Estimated effective impervious fraction (%) by cover type.
+// Used only for the Simple Method (water quality) runoff coefficient Rv.
+// Values follow the % impervious embedded in the TR-55 cover descriptions;
+// natural / pervious covers are treated as ~0% directly connected impervious.
+// ---------------------------------------------------------------------------
+TR55.IMPERVIOUS_FRACTION = {
+  'Impervious (paved, roofs)':            100,
+  'Gravel roads':                          0,
+  'Open space — Good (grass >75%)':        0,
+  'Open space — Fair (grass 50-75%)':      0,
+  'Residential 1/8 acre (65% imp)':       65,
+  'Residential 1/4 acre (38% imp)':       38,
+  'Residential 1/3 acre (30% imp)':       30,
+  'Residential 1/2 acre (25% imp)':       25,
+  'Residential 1 acre (20% imp)':         20,
+  'Residential 2 acre (12% imp)':         12,
+  'Commercial (85% imp)':                 85,
+  'Industrial (72% imp)':                 72,
+  'Meadow (continuous grass)':             0,
+  'Brush — Good':                          0,
+  'Brush — Fair':                          0,
+  'Woods — Poor':                          0,
+  'Woods — Fair':                          0,
+  'Woods — Good':                          0,
+  'Woods-grass combination (50/50)':       0,
+  'Fallow — Bare soil':                    0,
+  'Cultivated — Straight row, poor':       0,
+  'Cultivated — Straight row, good':       0,
+  'Pasture — Poor':                        0,
+  'Pasture — Fair':                        0,
+  'Pasture — Good':                        0
+};
+
+// ---------------------------------------------------------------------------
+// Editable assumptions / settings.
+// Everything a user might reasonably want to tune lives here so the
+// Assumptions & Settings panel can edit a single object. Each value carries a
+// short rationale in the comments; the panel surfaces these to the user.
+// ---------------------------------------------------------------------------
+TR55.CONFIG = {
+
+  // --- Soil Quality Restoration -------------------------------------------
+  // Decompaction / compost-amendment improves infiltration on PERVIOUS areas.
+  // Modeled as a direct curve-number reduction (CN points off) for the chosen
+  // sub-area. Impervious cover (CN ~98) is unaffected — you can't restore soil
+  // under pavement. CN won't drop below `minCN` (or the cover's HSG-A value).
+  soilRestoration: {
+    // Soil Quality Restoration credit, in CN points removed from the PERVIOUS
+    // (open-space) portion of a cover, by depth of topsoil amendment. The credit
+    // is scaled by each cover's pervious fraction (impervious area earns none),
+    // so a developed lot earns a smaller composite reduction than open ground.
+    // Calibrated so Residential 1/4-acre @ HSG B (62% pervious) reads 75/70/67.
+    perviousCnCredit: {
+      'None':   0,
+      '4-8 in': 8,
+      '8+ in':  13
+    },
+    minCN: 30        // absolute floor for a restored curve number
+  },
+
+  // --- Water Quality: Simple Method (Schueler 1987) -----------------------
+  // L (lb/yr) = 0.2266 * R * C * A
+  //   R  = annual runoff depth (in) = P_annual * Pj * Rv
+  //   Rv = 0.05 + 0.009 * I   (I = % impervious)
+  //   C  = event mean concentration (mg/L);  A = area (acres)
+  waterQuality: {
+    annualRainfall: 35.0,   // in/yr — central Iowa approx; edit per locale
+    pj: 0.9,                // fraction of storms producing measurable runoff
+    loadFactor: 0.2266,     // unit conversion (in·mg/L·acre -> lb)
+    wqvPrecip: 1.25,        // Iowa Water Quality Volume storm depth (in), ISWMM
+    // ISWMM C5-S6 Section H: developed open space (lawns) that is NOT restored to
+    // >=4" of healthy soil generates WQv runoff and is counted as this % impervious
+    // for the unified-sizing volumes; SQR'd (>=4") open space counts as 0%. This is
+    // what lets SQR lower the required WQv. Natural/preserved covers are exempt.
+    // Set to 0 to disable (required volumes revert to hard-surface imperviousness only).
+    unrestoredOpenSpacePct: 50,
+    // Starting value for each post-development scenario's pretreatment credit
+    // (% of WQv). The user enters the real number on the scenario card; manual
+    // sections cite 2.5%, 5% or up to 10%, so it depends on what the
+    // jurisdiction allows.
+    pretreatmentCreditPct: 5,
+    tssRemovalTarget: 80,   // % TSS removal expected of practices treating the WQv
+    emc: {                  // event mean concentrations, mg/L (typical mixed urban)
+      'TSS': 80.0,
+      'TP':  0.26,
+      'TN':  2.00
+    }
+  },
+
+  // --- Unified Sizing volumes (ISWMM) --------------------------------------
+  // Each required volume is the runoff generated from a small design rainfall
+  // depth (inches). Rev = first 0.5", RRv = first 1.0", WQv = 1.25". Nesting:
+  // infiltrate the 1" runoff-reduction volume and WQv is satisfied; recharge is
+  // the 0.5" portion.
+  unifiedSizing: {
+    revDepth: 0.5,
+    rrvDepth: 1.0,
+    wqvDepth: 1.25
+  },
+
+  // --- Topsoil infiltration capacity (ISWMM Ch.5-S6 topsoil storage tables) --
+  // Soil Quality Restoration provides available water storage = (capacity per
+  // inch of topsoil, by soil organic matter % and texture; Table C5-S6-6) x
+  // restoration depth. The first 1.25" (the WQv rainfall that falls directly on
+  // the restored area) is reserved; the EXCESS storage above that is available
+  // to treat the WQv of adjacent impervious run-on (Table C5-S6-8). The
+  // capacityPerInch 'Silt loam' column reproduces Table C5-S6-6 exactly.
+  topsoil: {
+    texture: 'Silt loam',         // 'Silt loam' (matches ISWMM Table C5-S6-6) or 'Silty clay loam'
+    somPercent: 4,                // soil organic matter % (typical minimum 4)
+    directRainfallInches: 1.25,   // WQv rainfall falling directly on the SQR area (ISWMM C5-S6)
+    sqrDepthInches: { 'None': 0, '4-8 in': 4, '8+ in': 8 },
+    capacityPerInch: {            // inches of storage per inch of topsoil, by SOM %
+      'Silt loam':       { 1: 0.13, 2: 0.17, 3: 0.20, 4: 0.24, 5: 0.28, 6: 0.31, 7: 0.35, 8: 0.39 },
+      'Silty clay loam': { 1: 0.09, 2: 0.12, 3: 0.15, 4: 0.18, 5: 0.20, 6: 0.23, 7: 0.26, 8: 0.287 }
+    }
+  },
+
+  // --- Jurisdiction options (defaults reproduce current behavior) ----------
+  jurisdiction: {
+    // Override impervious % for residential lot covers (used in the Rv-based
+    // water-quality / recharge volumes). Defaults match the NRCS values in the
+    // cover names; some manuals use higher values (e.g. 1/4-acre = 50%).
+    imperviousPct: {
+      'Residential 1/4 acre (38% imp)': 38,
+      'Residential 1/3 acre (30% imp)': 30,
+      'Residential 1/2 acre (25% imp)': 25
+    },
+    // Soil-restoration curve-number model:
+    //   'credit'    = textbook cover CN minus a pervious CN credit (default)
+    //   'condition' = developed/lot pervious soil set by condition:
+    //                 Poor (None) / Fair (4-8") / Good (8+"), recombined with
+    //                 impervious; matches manuals that default open space to poor.
+    openSpaceConditionBasis: 'credit'
+  },
+
+  // --- Rainfall adjustment factors (default = no change) -------------------
+  // Total multiplier on a storm's depth =
+  //   climateFactor x (1 + climateUpliftPct[return period]/100) x (post-dev ? proposedFactor : 1)
+  rainfall: {
+    climateFactor: 1.0,    // blanket multiplier on design-storm rainfall for ALL scenarios
+    proposedFactor: 1.0,   // additional multiplier on post-development scenarios only
+    // Per-storm climate-change uplift, as a PERCENT added to each return period's
+    // depth (climate change raises rare, intense storms more than common ones).
+    // All default to 0 (no change). Fill from a jurisdiction's projections or use
+    // a preset below. Applied on top of climateFactor to every scenario.
+    climateUpliftPct: {
+      '1-yr': 0, '2-yr': 0, '5-yr': 0, '10-yr': 0, '25-yr': 0,
+      '50-yr': 0, '100-yr': 0, '200-yr': 0, '500-yr': 0
+    }
+  },
+
+  // --- Detention sizing: TR-55 Chapter 6 simplified storage ---------------
+  // Vs/Vr = C0 + C1*r + C2*r^2 + C3*r^3,  r = qo/qi
+  //   qo = allowable peak outflow (pre-development peak), qi = developed peak,
+  //   Vr = developed runoff volume.  Valid for r in ~[0, 0.9].
+  detentionStorageCoeff: {
+    'I':   { C0: 0.660, C1: -1.76, C2: 1.96, C3: -0.730 },
+    'IA':  { C0: 0.660, C1: -1.76, C2: 1.96, C3: -0.730 },
+    'II':  { C0: 0.682, C1: -1.43, C2: 1.64, C3: -0.804 },
+    'III': { C0: 0.682, C1: -1.43, C2: 1.64, C3: -0.804 },
+    // MSE3/MSE4 are Type II-like NOAA Atlas 14 shapes; TR-55 Ch.6 predates them
+    // and publishes no coefficients, so they intentionally reuse the Type II set.
+    'MSE3': { C0: 0.682, C1: -1.43, C2: 1.64, C3: -0.804 },
+    'MSE4': { C0: 0.682, C1: -1.43, C2: 1.64, C3: -0.804 }
+  },
+
+  // --- Newly planted trees: per-tree retained runoff volume (cubic feet) ----
+  // Counts toward the detention storage requirement and the water-quality
+  // runoff-reduction credit. Peak discharge is left unchanged (a handful of
+  // new trees barely moves the peak). Evergreens intercept more than deciduous.
+  treePlanting: {
+    deciduousVolumeCf: 10,
+    evergreenVolumeCf: 20
+  },
+
+  // --- Detention storage safety factor (ISWMM/IDALS applies 1.15) -----------
+  // Required detention storage is multiplied by this and rounded to 100 cf.
+  detentionSafetyFactor: 1.15
+};
+
+// ---------------------------------------------------------------------------
+// Iowa / ISWMM 24-hr rainfall depths (inches) — one-click preset
+// ---------------------------------------------------------------------------
+TR55.IOWA_RAINFALL = {
+  '1-yr':   2.64,
+  '2-yr':   3.06,
+  '5-yr':   3.81,
+  '10-yr':  4.50,
+  '25-yr':  5.53,
+  '50-yr':  6.40,
+  '100-yr': 7.33,
+  '200-yr': 7.95,   // NOAA Atlas 14 Vol 8, central Iowa point
+  '500-yr': 9.29    // NOAA Atlas 14 Vol 8, central Iowa point
+};
+
+// ---------------------------------------------------------------------------
+// Climate-change uplift presets (PERCENT added to each storm's depth).
+// ILLUSTRATIVE starting points only — they follow the general pattern that
+// rarer, more intense storms increase more than common ones. Replace with your
+// jurisdiction's downscaled projections. Selecting a preset just fills the
+// per-storm % boxes, which stay fully editable.
+// ---------------------------------------------------------------------------
+TR55.CLIMATE_UPLIFT_PRESETS = {
+  'None (0%)': {
+    '1-yr': 0, '2-yr': 0, '5-yr': 0, '10-yr': 0, '25-yr': 0,
+    '50-yr': 0, '100-yr': 0, '200-yr': 0, '500-yr': 0
+  },
+  // Roughly Clausius-Clapeyron: a modest, near-uniform bump on all storms.
+  'Uniform +7%': {
+    '1-yr': 7, '2-yr': 7, '5-yr': 7, '10-yr': 7, '25-yr': 7,
+    '50-yr': 7, '100-yr': 7, '200-yr': 7, '500-yr': 7
+  },
+  // Graduated — mid-century, moderate warming (larger increases for rarer storms).
+  'Graduated — mid-century': {
+    '1-yr': 5, '2-yr': 6, '5-yr': 8, '10-yr': 9, '25-yr': 11,
+    '50-yr': 13, '100-yr': 15, '200-yr': 17, '500-yr': 20
+  },
+  // Graduated — late-century, higher warming.
+  'Graduated — late-century': {
+    '1-yr': 8, '2-yr': 10, '5-yr': 13, '10-yr': 15, '25-yr': 18,
+    '50-yr': 21, '100-yr': 24, '200-yr': 27, '500-yr': 30
+  }
+};
+
+// ---------------------------------------------------------------------------
+// Open-space curve numbers by hydrologic condition (TR-55), used by the
+// "condition" soil-restoration basis: Poor (no restoration) / Fair (4-8") /
+// Good (8+").
+// ---------------------------------------------------------------------------
+TR55.OPEN_SPACE_CONDITION_CN = {
+  poor: { A: 68, B: 79, C: 86, D: 89 },
+  fair: { A: 49, B: 69, C: 79, D: 84 },
+  good: { A: 39, B: 61, C: 74, D: 80 }
+};
+
+// Effective impervious % for a cover, honoring any jurisdiction override.
+TR55.imperviousFor = function (cover) {
+  var j = TR55.CONFIG.jurisdiction;
+  if (j && j.imperviousPct && j.imperviousPct[cover] !== undefined) return j.imperviousPct[cover];
+  var f = TR55.IMPERVIOUS_FRACTION[cover];
+  return f === undefined ? 0 : f;
+};

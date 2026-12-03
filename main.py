@@ -394,3 +394,16 @@ def on_pre_page_macros(env):
     else:
         lines.insert(0, "{{ page_banner() }}\n")
     env.markdown = "\n".join(lines) + "\n\n{{ open_issues() }}\n"
+
+
+def on_post_build(env):
+    """Publish the design values register as JSON for calculators (assets/data/design-values.json)."""
+    values = _load_values()
+    out = {"generated": __import__("datetime").date.today().isoformat(),
+           "note": "Design values from the ISWMM web edition register (data/values/*.yml).",
+           "values": {vid: {k: v for k, v in item.items() if not k.startswith("_")} for vid, item in values.items()}}
+    site_dir = env.conf["site_dir"]
+    path = os.path.join(site_dir, "assets", "data", "design-values.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, separators=(",", ":"), default=str)

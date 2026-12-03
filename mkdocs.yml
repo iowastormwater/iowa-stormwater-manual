@@ -97,6 +97,10 @@ extra:
   pdf_base: https://www.iowadnr.gov/media/
   generator: false
 
+exclude_docs: |
+  tools/calculator-app/README.md
+  tools/calculator-app/WQv-Open-Issues.md
+
 nav:
   - Home: index.md
   - About:
@@ -196,6 +200,7 @@ nav:
       - Specifications and details: plans/specifications.md
   - Tools:
       - tools/index.md
+      - Site design and BMP calculator: tools/bmp-calculator.md
       - Iowa design rainfall lookup: tools/rainfall.md
       - WQv calculator (demo): tools/wqv-calculator.md
   - Reference:

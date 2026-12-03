@@ -108,6 +108,7 @@ plans/checklists.md: {number: "12.3", title: "Design review checklists", status:
 plans/specifications.md: {number: "12.4", title: "Specifications and details", status: current, web: converted, kind: topic, formerly: [], sources: ["7416"], summary: "Construction specifications and standard details for stormwater practices."}
 
 tools/index.md: {number: "", title: "Tools and calculators", status: draft, web: converted, kind: hub, formerly: [], sources: [], summary: "Interactive calculators built on the manual's design values."}
+tools/bmp-calculator.md: {number: "", title: "Site design and BMP calculator", status: draft, web: converted, kind: tool, formerly: [], sources: [], summary: "Compare pre-development, conventional and better-site-design scenarios; account for the water quality volume practice by practice."}
 tools/rainfall.md: {number: "", title: "Iowa design rainfall lookup", status: draft, web: converted, kind: tool, formerly: [], sources: [], summary: "NOAA Atlas 14 rainfall depths for every Iowa county."}
 tools/wqv-calculator.md: {number: "", title: "WQv calculator (demo)", status: draft, web: converted, kind: tool, formerly: [], sources: ["7367"], summary: "Water quality volume for a site, using the design values register."}
 

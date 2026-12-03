@@ -1,2893 +1,1196 @@
+---
+title: Stormwater planters and tree trenches
+description: Concrete planter boxes filled with bioretention media, and tree trenches with structural cells or structural soils, that treat runoff from streets, sidewalks, parking lots and roofs in dense urban areas.
+---
+
 # Stormwater planters and tree trenches
 
-Contained bioretention and tree trenches for streets and dense sites.
+Stormwater planters and tree trenches treat runoff where there is little green space: along streets, in downtowns and
+in parking lots. Both hold soil below the surface that filters runoff and supports healthy trees and plants.
 
-!!! info "This page is an outline"
-    The full text is in the original PDF linked in the box above. The headings below show how this
-    practice will be organized on the web, using the standard practice template. Winter operations and
-    low-salt design are part of each heading, not a separate section.
+- A **stormwater planter** is a concrete box, precast or cast in place, filled with layers like a
+  [bioretention cell](bioretention.md): mulch, engineered soil and stone. Runoff enters at the surface, ponds briefly,
+  then soaks through the layers.
+- A **tree trench** has no box and no surface ponding. Runoff is caught in an inlet and piped into the soil through a
+  perforated pipe set just below the surface, or soaks in through permeable pavement. Structural cells or structural
+  soils hold up the pavement above the roots without compacting the soil.
 
-## At a glance
+They mainly address the recharge volume (Rev) and water quality volume (WQv). They are too small for the larger-storm
+criteria, but they do reduce the runoff rate reaching downstream practices. The soil volume guidance for trees can be
+used for any street tree, not only stormwater practices.
 
-*Function, Unified Sizing Criteria elements it can meet, typical uses, site limits, relative cost,
-maintenance effort and winter performance, in one card.*
+<figure markdown>
+  ![A brick-paved walk running between a row of young trees on the left and a long, narrow stormwater planting of tall native grasses and flowers on the right, in front of a modern brick building.](../assets/images/filtration/planters-tree-trenches/planters-along-walk.jpg){ loading=lazy }
+  <figcaption>Figure 8.4-1. Trees and a linear planting treating runoff from a walk and adjacent paving.</figcaption>
+</figure>
+
+!!! info "Name of this practice"
+
+    The DNR web page lists section 7.04 as "Tree Filter Systems". The document itself is titled "Stormwater Planters
+    and Tree Trenches", and its page headers say "Tree and Planter Systems". This page uses the document title. See
+    the contradictions register (C-104).
+
+!!! abstract "At a glance"
+
+    | | |
+    | --- | --- |
+    | **Function** | [Filtration](index.md), with infiltration where soils allow. Filters runoff through soil and stone and supports trees. |
+    | **Unified Sizing Criteria** | WQv and Rev. A practice must treat at least {{ v('treatment_min_pct_wqv') }} of the WQv routed to it to earn any credit. Larger storms: no meaningful storage, but lower peak flows downstream. Trees also earn a small canopy interception credit. |
+    | **Typical uses** | Street rights-of-way, downtown sidewalks, parking lots and plazas, roof downspouts next to buildings, linear rows of street trees. |
+    | **Site limits** | Planter box about {{ v('rp_planter_footprint_pct_imp') }} of the impervious area treated; tree trench footprint {{ v('tree_trench_footprint_pct_imp') }}. Needs depth to a storm sewer for the underdrain, {{ v('gw_separation_ft') }} to seasonal high groundwater (or a liner), and early utility coordination. |
+    | **Relative cost** | Higher than surface bioretention per area treated. Inlet sumps cost more than curb cuts; structural cells cost more than structural soils. See [Cost](#cost). |
+    | **Maintenance effort** | Frequent in the first year (inspect after each rain of {{ v('rp_inspect_rain_in') }} or more), then regular: pretreatment cleanout, mulch, weeding, plant care and pavement cleaning. |
+    | **Winter performance** | Salt and other deicers in runoff and snowmelt can harm plants; some studies show salt is flushed through tree trenches by early spring rains. Plowed snow can block curb cuts and inlets. Winter sand loads the pretreatment area. *(snow and sand: proposed addition)* |
 
 ## When to use it
 
-*Applications, site limits and special cases. Setbacks link to the shared table on
-[Site evaluation and soil testing](../infiltration/site-evaluation.md).*
+**Types and how they compare**
 
-- :material-snowflake: **Winter:** where snow will be stored and plowed, and whether the practice will
-  receive salt-laden runoff.
+| | Stormwater planter | Tree trench |
+| --- | --- | --- |
+| **Structure** | Concrete planter box | No box; surface can match the surrounding pavement |
+| **How water enters** | At the surface, through a curb cut, inlet sump or flume, into a ponding area | Through an inlet and an elevated perforated drain, or through permeable pavement |
+| **Footprint** | Smaller for the same treatment volume | Larger; set by the soil volume the trees need |
+| **Plants** | Trees, shrubs, native grasses and wildflowers | Trees |
+| **Maintenance** | Sediment and debris are visible at the surface | Fewer inlets can serve several trees; maintenance is mostly at inlets and cleanouts |
+| **Safety** | Ponding and drop-offs at the box edge | No surface ponding; may be safer for pedestrians |
+
+Stormwater planters have been used on many Iowa projects. Tree trenches are newer to Iowa but are used elsewhere in the
+United States, Canada and Europe.
+
+<figure markdown>
+  ![Cross-section of a planter box between a street curb and a sidewalk. A sump inlet structure at the curb feeds an entry flume into the planter. Inside the concrete walls are a ponding area, mulch, bioretention soil mix, choker aggregate, storage aggregate and an underdrain near the bottom.](../assets/images/filtration/planters-tree-trenches/planter-section-detail.png){ loading=lazy }
+  <figcaption>Figure 8.4-2. Stormwater planter. 1 precast or cast-in-place concrete wall; 2 entry flume; 3 ponding area; 4 sump inlet structure (or curb cut); 5 mulch; 6 bioretention soil mix; 7 choker aggregate; 8 storage aggregate; 9 underdrain.</figcaption>
+</figure>
+
+<figure markdown>
+  ![Cross-section of a tree trench under a sidewalk. An inlet structure at the curb feeds water into structural soils or cells below a concrete or paver surface and subbase. Choker and storage aggregate layers and an underdrain lie at the bottom.](../assets/images/filtration/planters-tree-trenches/tree-trench-detail.png){ loading=lazy }
+  <figcaption>Figure 8.4-3. Tree trench. 1 concrete or paver surface; 2 subbase aggregate; 3 structural soils or cells; 4 choker aggregate; 5 storage aggregate; 6 underdrain.</figcaption>
+</figure>
+
+**Best fits**
+
+- Dense urban areas where green space is scarce, especially linear spaces in street rights-of-way and parking lots.
+- Places where trees are wanted anyway. The same soil that supports the tree stores and filters runoff.
+- Small drainage areas, alone or in series with other practices (see [Special cases](#special-cases)).
+
+**Less suited**
+
+- Large drainage areas or the larger-storm criteria, unless paired with other practices.
+- Steep streets, unless planters are stepped or a curb bump-out is added (see [Topography](#site-feasibility)).
+
+**Not covered here: proprietary "green inlets"**
+
+Some companies sell inlet boxes with pretreatment and soil for a plant. They usually hold only enough soil for plants up
+to large-shrub size and should not be used to grow trees. While 7.04 was written, concerns were raised about past
+performance and promised infiltration rates (for example, units in Cedar Falls), so they are not covered. Local
+jurisdictions should review the maker's design materials, specifications and test results before accepting one as a
+water quality practice. See [Proprietary filters](proprietary-filters.md).
 
 ## Design criteria
 
-*Each criterion tagged with its [design emphasis level](../about/emphasis-levels.md). Numbers come from
-the [design values register](../reference/design-values.md), so they match everywhere.*
+Badges show the [design emphasis level](../about/emphasis-levels.md) given in 7.04. Items without a badge are
+guidance that 7.04 does not tag.
 
-- :material-snowflake: **Winter:** freeze-proof inlets and outlets, frost depth, salt-tolerant materials,
-  and layout choices that reduce the need for salt.
+**Design process** (7.04): 1. site evaluation and planning; 2. divide the site into drainage subareas and size
+preliminarily; 3. size the water entry and subsurface storage; 4. prepare the planting plan and choose tree species;
+5. develop the maintenance plan; 6. fit the practice into the site's stormwater plan.
+
+### Site feasibility
+
+**Soils and drainage**
+
+- Planters and tree trenches can be built in any soil. Most trees will not tolerate long-saturated roots, so the
+  system must drain.
+- Provide an underdrain in most cases. Omit it only where subsoil percolation after construction is shown to drain the
+  whole system within {{ v('rp_subsoil_drain_hr') }}. <span class="em em-essential">Essential</span>
+
+**Space**
+
+- Planter box: typically about {{ v('rp_planter_footprint_pct_imp') }} of the impervious area treated.
+- Tree trench: set by the area and depth of soil the trees need; often {{ v('tree_trench_footprint_pct_imp') }} of the
+  impervious area treated. These are planning estimates; detailed calculations set the actual size.
+
+**Topography**
+
+- The surface inside a planter box must be level. On slopes, plan how to handle the grade difference to the
+  surroundings; several planters, trenches or stepped cells may be needed. Gutter slope also makes it harder to catch
+  flow at a curb cut or inlet.
+- In tree trenches on slopes, less of the soil and stone can store water, because storage only reaches the overflow
+  elevation at the lowest point. A curb bump-out may be needed at the lowest inlet to catch the design flow.
+  <span class="em em-caution">Caution</span>
+
+<figure markdown>
+  ![A tree in a planter box behind a black metal railing along a sloping street, with a sidewalk and a commercial building behind.](../assets/images/filtration/planters-tree-trenches/tree-trench-railing-steep-slope-ames.jpg){ loading=lazy }
+  <figcaption>Figure 8.4-4. Tree trench on a steep slope, with a railing. Ames, Iowa.</figcaption>
+</figure>
+
+**Outfall**
+
+- The storm sewer must be deep enough for the underdrain to connect. The local jurisdiction may require extra drop
+  between the underdrain and the downstream pipe so high flows do not back up into the system. A surface inlet in the
+  planter may serve as the large-storm overflow.
+
+**Utilities**
+
+- Locate and survey all existing utilities before or early in design. Coordinate early with utility owners to reduce
+  conflicts, understand future maintenance needs, and agree on horizontal and vertical clearances. Relocate utilities
+  before construction where needed. The practice can bridge over a utility that is deep enough not to be affected by
+  tree installation. <span class="em em-essential">Essential</span>
+
+**Groundwater**
+
+- Provide at least {{ v('gw_separation_ft') }} between the bottom of the planter or trench and the seasonal high
+  water table. Where this cannot be met, line the sides and bottom with a low-permeability geotextile up to the point
+  where the separation is met. <span class="em em-essential">Essential</span>
+- Check with the local jurisdiction for limits on infiltrating practices in wellhead protection areas. See
+  [Groundwater protection](../planning/principles/groundwater.md). <span class="em em-essential">Essential</span>
+
+**Buildings**
+
+- Where the planter or trench is within {{ v('rp_basement_liner_ft') }} of a foundation with a basement or other
+  occupied space below grade, line the sides and bottom with an impermeable geotextile up to the point where that
+  distance is met. Geotechnical or structural engineers may recommend more protection or larger setbacks.
+  <span class="em em-essential">Essential</span>
+- Set trees far enough from buildings for the mature canopy, and choose species for the space available.
+  <span class="em em-essential">Essential</span>
+
+<figure markdown>
+  ![Plan view of a planter next to a building wall, with a tree canopy drawn over it. Dimension shows 10 feet from the building to the planter, with a note that an impermeable liner is needed when closer.](../assets/images/filtration/planters-tree-trenches/setback-detail.png){ loading=lazy }
+  <figcaption>Figure 8.4-5. Building setback: 1 building; 2 impermeable liner where the planter is less than {{ v('rp_basement_liner_ft') }} from a building with a basement; 3 tree canopy grows clear of the building.</figcaption>
+</figure>
+
+**Salt and snow**
+
+- :material-snowflake: **Winter:** Some plants are sensitive to runoff and snowmelt with salt and other deicers.
+  Where heavy deicer use is expected, choose plants using the guidance in
+  [Native landscaping and vegetation](../planning/vegetation.md). <span class="em em-target">Target</span>
+- :material-snowflake: **Winter:** Limit salt on permeable pavement near trenches and planters. Some studies show that
+  high salt concentrations are flushed through tree trenches by early spring rains. See
+  [Winter operations and low-salt design](../planning/principles/winter.md).
+- :material-snowflake: **Winter:** Do not plan snow storage on planters, tree trenches or their inlets. Snow piles
+  block curb cuts, bury plants, compact soil and concentrate salt in the meltwater that enters the practice. Mark
+  planter edges and inlets so plow crews can avoid them, and protect walls and curbs from plow blades.
+  *(proposed addition)*
+
+**Pedestrian safety**
+
+- Ponding depth and slopes can leave a {{ v('rp_grade_difference_in') }} drop from the pavement to the planter soil.
+  Small railings or fences can keep people from stepping or falling in. <span class="em em-target">Target</span>
+- Along parking stalls, set the planter back far enough for car doors to open and passengers to get out.
+  <span class="em em-target">Target</span>
+- Where parallel parking is allowed, set planter boxes at least {{ v('rp_curb_setback_parallel_in') }} behind the back
+  of curb. <span class="em em-target">Target</span>
+- :material-snowflake: **Winter:** Railings and curbs at planter edges also guide pedestrians when snow hides the
+  edge. *(proposed addition)*
+- See [Safety and access](../planning/principles/safety.md).
+
+**Local requirements**
+
+- Consult the local review authority early. Local rules may cover sight distance, plant restrictions and utility
+  protection, and may decide whether these practices suit a location. <span class="em em-essential">Essential</span>
+
+### Water entry
+
+- Whatever entry method is used, it must let the peak flow from the design storm enter the practice and pass into the
+  subsurface storage. Usually the design storm is the water quality storm ({{ v('wq_rainfall_in') }}). See
+  [Sizing](#sizing). <span class="em em-essential">Essential</span>
+
+**Curb cuts**
+
+- A curb opening lets gutter flow from a street or parking lot into the planter. Best at a low point, where all runoff
+  is funneled in; on a sloped gutter some flow bypasses.
+- Set the opening at least {{ v('rp_curb_cut_drop_in') }} below the adjacent gutter so flow slopes into the practice.
+  <span class="em em-target">Target</span>
+- :material-snowflake: **Winter:** Plowed snow and ice can close curb cuts, so meltwater runs past the practice. Keep
+  openings clear after plowing, and expect less capture in winter. *(proposed addition)*
+
+<figure markdown>
+  ![A narrow concrete planter along a curb. At the entry, where street water flows in, a small rock-filled concrete box slows the flow; flowering plants grow beyond.](../assets/images/filtration/planters-tree-trenches/curb-cut-entry-coralville.jpg){ loading=lazy }
+  <figcaption>Figure 8.4-6. Curb cut entry from a street into a stormwater planter. Coralville, Iowa.</figcaption>
+</figure>
+
+**Inlet sump structures**
+
+- An inlet set at the gutter, not connected to the storm sewer, acts as a pretreatment sump. Water rises until it
+  reaches a pipe, opening or flume into the planter, or (for tree trenches) the elevated perforated drain.
+- Sumps cost more than curb cuts but keep the planter cleaner and need much less maintenance. Curb cuts let more
+  sediment and debris into the planter.
+- The sump can be a modified SUDAS SW-507 or SW-501 inlet. See [Pretreatment](#pretreatment) and
+  [Catch basin sumps](../pretreatment/catch-basin-sumps.md).
+
+<figure markdown>
+  ![Cross-section of a curb intake with a deep sump below the gutter inlet. An opening in the back wall leads to the planter box ponding area or a flume.](../assets/images/filtration/planters-tree-trenches/sw507-detail.png){ loading=lazy }
+  <figcaption>Figure 8.4-7. Sump inlet (modified SUDAS SW-507): 1 curb intake; 2 inlet from gutter; 3 pretreatment sump storage depth; 4 opening to planter box; 5 planter box ponding area (or flume to ponding area).</figcaption>
+</figure>
+
+**Elevated perforated drain**
+
+A perforated pipe set high in the soil carries water from an inlet sump or roof drain into the trench (or planter)
+soil.
+
+- Provide at least {{ v('rp_elevated_drain_cover_in') }} of soil cover over the pipe, and keep it below any subbase or
+  compacted subgrade under adjacent pavement. <span class="em em-target">Target</span>
+- Set it as high as possible, so water passes through as much soil as possible before reaching the underdrain.
+  <span class="em em-target">Target</span>
+- Protect the inlet end with a removable grate rodent guard (similar to SUDAS Figure 4040.233).
+  <span class="em em-target">Target</span>
+- Provide a cleanout at the ends of the perforated drain for inspection and cleaning.
+  <span class="em em-target">Target</span>
+- Roof drains connected to the elevated drain need a bypass for larger storms so the downspout or roof drain cannot
+  surcharge (see [Roof drain connections](#special-cases)).
+
+**Permeable pavement or infiltration trench**
+
+- Place permeable pavement over the structural cells or soils, or connect it hydraulically, so water passes through
+  the aggregate under the pavers into the planter or trench. <span class="em em-essential">Essential</span>
+  See [Permeable pavement](../infiltration/permeable-pavement.md).
+- A rock infiltration trench can also carry flow to the planter surface or the trench's elevated drain.
+
+<figure markdown>
+  ![A young tree in a sidewalk planting area paved with permeable pavers, next to a street with a light-rail train beyond.](../assets/images/filtration/planters-tree-trenches/tree-trench-permeable-pavers.jpg){ loading=lazy }
+  <figcaption>Figure 8.4-8. Tree trench installed under permeable pavers.</figcaption>
+</figure>
+
+### Pretreatment
+
+- Use pretreatment to capture the heaviest sediment and debris before it reaches the planter or trench. Without it,
+  sediment clogs the soil and the practice stops infiltrating and treating runoff. The method depends on how water
+  enters. <span class="em em-essential">Essential</span>
+- Size pretreatment to store at least {{ v('pretreat_small_practice_pct_wqv') }} of the target WQv.
+  <span class="em em-target">Target</span>
+- Space is often too tight for that. Where storage is smaller, expect to inspect and clean the pretreatment area more
+  often. <span class="em em-caution">Caution</span>
+- :material-snowflake: **Winter:** Winter sand is often the largest sediment load at street inlets, and much of it
+  arrives with spring melt. Plan a cleanout right after snowmelt. *(proposed addition)*
+
+!!! info "Pretreatment sizing differs between sections"
+
+    7.04 targets {{ v('pretreat_small_practice_pct_wqv') }} of the WQv for planters and tree trenches and
+    {{ v('pretreat_micro_forebay_pct_wqv') }} for micro-forebays. Other current sections use 10% of the WQv. See the
+    [contradictions register](../reference/contradictions.md) (C-005, C-021) and [Pretreatment](../pretreatment/index.md).
+
+**Inlet sumps**
+
+- Set the sump invert {{ v('rp_sump_inlet_depth_ft') }} below the point where flow enters the practice. The first
+  flush enters the sump, and heavy sediment settles where it can be removed. A pipe from the sump usually connects to
+  an elevated drain; a surface opening is usually set near the ponding elevation of the planter.
+- A trash screen over a surface overflow opening keeps floatables out. Keep at least
+  {{ v('rp_trash_screen_min_spacing_in') }} clear between bars. <span class="em em-target">Target</span> Screens can
+  also be left off, and floatables removed from the planter surface.
+
+<figure markdown>
+  ![A concrete curb inlet with a round cast-iron lid set into a sidewalk, with two small rectangular openings in its side that spill into a planter of daylilies.](../assets/images/filtration/planters-tree-trenches/sw507-sump-inlet-coralville.jpg){ loading=lazy }
+  <figcaption>Figure 8.4-9. SUDAS SW-507 inlet modified with a sump, and two small openings that overflow into the planter. Coralville, Iowa.</figcaption>
+</figure>
+
+**Edger with openings (micro-forebay)**
+
+- Inside the planter or trench, build an edger or short curb as a flow stop just past the entry. Cut small vertical
+  openings so water enters the ponding area slowly.
+- Set the top of the edger at least {{ v('rp_edger_drop_in') }} below the curb cut.
+- Between the curb cut and the edger, use pavers, articulated blocks, articulated mats or another solid surface. Heavy
+  sediment collects here and is removed with a scoop or shovel.
+- Micro-forebays hold less, so target {{ v('pretreat_micro_forebay_pct_wqv') }} of the WQv, and inspect and clean
+  them often. <span class="em em-target">Target</span> See [Sediment forebays](../pretreatment/forebays.md).
+
+<figure markdown>
+  ![Plan view of a micro-forebay. Water from a curb opening crosses a stabilized entry into a stabilized forebay area, then passes through small openings in an edger into the planter box.](../assets/images/filtration/planters-tree-trenches/microforebay-detail.png){ loading=lazy }
+  <figcaption>Figure 8.4-10. Micro-forebay at a planter entry: 1 curb opening; 2 stabilized water entry; 3 stabilized forebay area; 4 edger with small openings.</figcaption>
+</figure>
+
+<figure markdown>
+  ![A rusted steel edger plate forms a small pretreatment area just inside a curb cut, ahead of a planting of grasses and flowers.](../assets/images/filtration/planters-tree-trenches/metal-edger-forebay-des-moines.jpg){ loading=lazy }
+  <figcaption>Figure 8.4-11. Metal edger used as a pretreatment area at a curb cut. Des Moines, Iowa.</figcaption>
+</figure>
+
+**Permeable pavement**
+
+- The pavement surface itself acts as pretreatment. Clean it on schedule and replace the stone chips between pavers so
+  it keeps infiltrating. See [Permeable pavement](../infiltration/permeable-pavement.md).
+
+### Ponding area (planters)
+
+- Where water enters at the surface, provide a level ponding area, at one elevation end to end and side to side.
+- Set the ponding surface so that at full ponding depth the water is at or below the adjacent gutter or entry point.
+- Ponding depth typically ranges {{ v('rp_ponding_range_in') }}. Planters often use shallower ponding to reduce the
+  drop from the surrounding pavement; the minimum is {{ v('rp_ponding_min_in') }}, less than for a typical
+  bioretention cell. <span class="em em-target">Target</span>
+
+### Planter box structure
+
+- The box is usually a raised curb around the ponding area, or a hardscape edge flush with the surroundings.
+- Walls can extend down to the bottom of the storage layers, cast in place or precast. Openings in the walls let water
+  and roots move into adjacent structural cells or soils.
+- Where trees are planted in the box, make the wall openings tall and wide enough for roots to grow freely into enough
+  soil, structural cells or structural soil around the box (see [Tree soil volume](#tree-soil-volume)). Opening size
+  depends on the root pattern of the species.
+
+### Soil media and aggregate layers
+
+!!! note "Shared with bioretention"
+
+    Media, aggregate, underdrain and internal water storage details are shared with [bioretention](bioretention.md).
+    They are given here for now and will move to
+    [Underdrains, aggregates and media](../components/underdrains-media.md) once the bioretention section is updated.
+    7.04 does not cover internal water storage.
+
+- Inside the box, use a bioretention cross-section: hardwood mulch, modified (engineered) soil, choker aggregate and
+  storage aggregate. The mix depends on whether the planter supports trees or shrubs.
+- **Choker aggregate:** 1/2 in stone, Iowa DOT Section 4125 Gradation No. 20 (ASTM D448 Size 7), or 3/8 in stone,
+  Iowa DOT Section 4125 Gradation No. 21 (ASTM D448 Size 8).
+- **Storage aggregate:** Iowa DOT Section 4115 Gradation No. 3, Class 2 durability crushed stone (ASTM D448 Size 57).
+
+**Table 8.4-1. Planter box modified soil layer** (7.04 Table 7.04-1-1)
+
+| | No trees or shrubs | With trees or shrubs |
+| --- | --- | --- |
+| Sand | {{ v('bio_media_sand_pct') }} | {{ v('rp_media_trees_sand_pct') }} |
+| Topsoil | 0-{{ v('bio_media_topsoil_max_pct') }} | {{ v('rp_media_trees_topsoil_pct') }} |
+| Compost | 0-{{ v('bio_media_compost_max_pct') }} | {{ v('rp_media_trees_compost_pct') }} |
+| Depth of modified soil layer | {{ v('bio_media_depth_range_in') }} | {{ v('bio_media_depth_trees_range_in') }} |
+
+!!! info "Media mix under review"
+
+    7.04 cites the 2020 bioretention section (Table C5-S4-7) as the source, but that table gives 50% sand, 40% topsoil
+    and 10% compost for cells with trees, not the ranges above. The 2023 Specifications give another mix. See C-018.
+
+<figure markdown>
+  ![Cross-section of a planter box between two concrete walls. From top: ponding area, mulch, a thick bioretention soil mix, a thin choker aggregate layer, and storage aggregate with an underdrain set a little above the bottom.](../assets/images/filtration/planters-tree-trenches/planter-layers-detail.png){ loading=lazy }
+  <figcaption>Figure 8.4-12. Planter layers: 1 wall; 2 ponding area; 3 mulch; 4 bioretention soil mix; 5 choker aggregate; 6 storage aggregate; 7 underdrain; 8 underdrain set {{ v('rp_underdrain_above_bottom_in') }} above the bottom of the storage aggregate.</figcaption>
+</figure>
+
+### Structural cells
+
+Structural cells are modular, usually proprietary frames that carry pavement loads while holding uncompacted soil
+inside. They extend rooting and storage space beyond a planter or under a sidewalk, and can be shaped around utilities
+with careful layout.
+
+- Base the subsurface storage in structural cells on the manufacturer's recommendations.
+  <span class="em em-essential">Essential</span>
+- This manual does not endorse any product. Review options with the local jurisdiction. Examples include Silva Cells
+  (DeepRoot), RootSpace (GreenBlue Urban) and Stratavault (Citygreen).
+- Items for product selection or specifications <span class="em em-essential">Essential</span>:
+    - Support AASHTO H-20 loads and any local requirements.
+    - Designed and tested for growing tree roots and for filtering, detaining or retaining rainwater.
+    - Each cell or stack structurally independent, so stacks can be removed later for utility work.
+    - Roots and water can move between cells, at the edges of the system and into surrounding soil.
+
+<figure markdown>
+  ![Cross-section of structural cells under pavement. Columns of soil cell units hold planting soil, with an open void space at the top for ponding, an elevated perforated drain near the top, and choker and storage aggregate with an underdrain at the bottom.](../assets/images/filtration/planters-tree-trenches/cells-detail.png){ loading=lazy }
+  <figcaption>Figure 8.4-13. Structural cells: 1 concrete or paver surface; 2 subbase; 3 8 in ponding depth (void space); 4 soil cell units; 5 elevated perforated drain; 6 31 in planting soil; 7 3 in choker aggregate; 8 9 in storage aggregate; 9 underdrain at least {{ v('rp_underdrain_above_bottom_in') }} above the bottom of the storage aggregate (dimensions from 7.04 Example 3).</figcaption>
+</figure>
+
+<figure markdown>
+  ![Workers on a city street setting black plastic structural cell frames in an excavation along a curb.](../assets/images/filtration/planters-tree-trenches/structural-cells-construction.jpg){ loading=lazy }
+  <figcaption>Figure 8.4-14. Structural cells under construction.</figcaption>
+</figure>
+
+### Structural soils
+
+Structural soils are rock-based mixes compacted to support pavement while roots grow through the soil in the voids
+between stones. They let roots spread under paving next to a planter or trench.
+
+- Stone is uniformly graded and crushed or angular, for porosity, compaction and load transfer. Pores are large
+  enough for roots. Stone must not crush significantly during compaction.
+- Soil holds enough nutrients and water for trees. A tackifier can keep soil evenly spread in the voids.
+- Permeable geotextiles often keep fines from road or sidewalk base out of the structural soil. Under permeable pavers,
+  the choker course can do this instead.
+- Compact to {{ v('rp_structural_soil_compaction_pct') }} of Standard Proctor density, placed in lifts, with
+  geotechnical compaction testing.
+
+**Table 8.4-2. Structural soils for tree trenches** (7.04 Table 7.04-1-2)
+
+| Type | Median stone size | Soil | Tackifier | Approximate porosity |
+| --- | --- | --- | --- | --- |
+| CU-Soil (Cornell University) | 1 in (0.5-1.5 in; 20-40 mm)\* | Gravel < 5%, sand 20-45%, silt 20-50%, clay 20-40%; CEC > 10; pH 5.5-6.5; organic content 2-5% by dry weight | Hydrogel (coated potassium propenoate-propenamide copolymer) | {{ v('rp_cu_soil_porosity') }} |
+| B.C. Soil | 75 mm (60-80 mm) | Sand 45-55%, silt 25-35%, clay 0-10%, silt + clay 25-45%; pH 6.0-7.0; organic content 15-20%\*\* | Stabilizer | {{ v('rp_bc_soil_porosity') }} |
+| Stockholm method | 4-6 in (100-150 mm) | Nutrient-retaining soil | | {{ v('rp_stockholm_soil_porosity') }} |
+
+\* Larger or smaller stones are accepted if no more than 10% are above or below the range. \*\* City of Vancouver, B.C.
+specification.
+
+**Cells or soils?**
+
+- Cells hold more soil in the same space. About {{ v('rp_structural_soil_aggregate_pct') }} of a structural soil's
+  volume is sand or stone, so structural soils need a larger area to give a tree the same soil. Soils do not need the
+  purchase and installation of load-bearing cells.
+- Structural soils can be dug up and replaced with little loss during later utility work. Cells are likely to be
+  damaged and need replacement.
+
+<figure markdown>
+  ![Close-up of a structural soil mix: angular gray stones coated and bound with dark soil.](../assets/images/filtration/planters-tree-trenches/structural-soil-mix.jpg){ loading=lazy }
+  <figcaption>Figure 8.4-15. Example of a structural soil mix.</figcaption>
+</figure>
+
+### Underdrains, outlets and overflows
+
+**Underdrains** (also see the note under [Soil media and aggregate layers](#soil-media-and-aggregate-layers))
+
+- Underdrains are usually needed; the only exception is highly permeable subsoil (see
+  [Site feasibility](#site-feasibility)).
+- Use perforated pipe at least {{ v('underdrain_min_diameter_in') }} in diameter, of a material allowed by SUDAS
+  Section 4040. Where larger cleaning or camera equipment is wanted, use at least
+  {{ v('rp_underdrain_camera_diameter_in') }}. Use solid pipe for risers, cleanouts and sections beyond the aggregate.
+  <span class="em em-target">Target</span>
+- Set the underdrain at least {{ v('rp_underdrain_above_bottom_in') }} above the bottom of the storage layer so water
+  can freely enter it. <span class="em em-target">Target</span>
+- Provide a cleanout (SUDAS Section 4040) at the upstream end of each underdrain.
+  <span class="em em-target">Target</span>
+- Make bends with a radius of at least {{ v('rp_underdrain_bend_radius_ft') }}, and/or put a cleanout near the bend so
+  the pipe downstream can be reached. <span class="em em-target">Target</span>
+- Inside a planter, set the cleanout lid {{ v('rp_cleanout_above_ponding_in') }} above the ponding surface so it is
+  easy to find. Cleanout types differ in the planter and in adjacent paving. <span class="em em-target">Target</span>
+- :material-snowflake: **Winter:** Set underdrain outlets and orifice caps where they will not freeze shut, such as
+  inside a storm structure below frost. *(proposed addition)*
+
+**Outlet control**
+
+- The underdrain usually connects to a downstream storm inlet. It may need a cap with an orifice to give the desired
+  hydraulic retention time. Put the orifice inside a storm structure or other place where it can be reached for
+  maintenance. <span class="em em-target">Target</span>
+- Put an orifice cap on any underdrain larger than {{ v('rp_orifice_cap_pipe_threshold_in') }} so the system does not
+  drain too fast. In most installations the typical minimum orifice of {{ v('min_orifice_in') }} applies. An orifice as
+  small as {{ v('rp_orifice_min_no_surface_in') }} may be used on underdrains that take no direct surface flow.
+  <span class="em em-target">Target</span> See [Outlet control](#outlet-control-orifice) under Sizing.
+
+<figure markdown>
+  ![End view and side view of a PVC underdrain with a threaded cap; a small orifice is drilled in the center of the cap.](../assets/images/filtration/planters-tree-trenches/orifice-detail.png){ loading=lazy }
+  <figcaption>Figure 8.4-16. Orifice control on an underdrain outlet: 1 PVC underdrain; 2 threaded PVC cap; 3 drilled or cut orifice, sized by the designer.</figcaption>
+</figure>
+
+**Overflows**
+
+- Where water enters through a curb cut or inlet sump, that entry is usually the overflow: once the planter is full,
+  more runoff stays in the gutter and goes to the next practice or inlet.
+- Where the entry is at a low point in a street or parking lot, provide another inlet or surface overflow route in or
+  near the practice for larger storms. Design it to meet local storm sewer capacity and flood protection requirements.
+  <span class="em em-essential">Essential</span> See [Designing for larger storms](../planning/principles/larger-storms.md).
+
+<figure markdown>
+  ![A precast concrete planter box under construction, set in gravel, with a green overflow riser inside and a row of small holes along the top of the wall.](../assets/images/filtration/planters-tree-trenches/overflow-inlet-coralville.jpg){ loading=lazy }
+  <figcaption>Figure 8.4-17. Overflow inlet in a planter box during construction. Small holes in the box let water move into adjacent rock storage. Coralville, Iowa.</figcaption>
+</figure>
+
+### Maintenance access
+
+- Identify, with the party responsible for maintenance, a clear path for maintenance vehicles and equipment to the
+  planter or trench. Adjacent streets, walks or parking usually serve. <span class="em em-essential">Essential</span>
+  See [Maintenance and ownership](../planning/principles/maintenance.md).
+
+### Irrigation
+
+- Avoid plants that need permanent irrigation. Permanent irrigation keeps the soil wet and reduces the capacity to
+  treat runoff.
+- Temporary irrigation is often needed to establish trees and plants, and may be useful on phased projects where the
+  roof or paving that will supply the practice is not built yet.
+
+### Electrical and lighting
+
+Lighting and outlets can be included, but must allow for ponding for a few hours after storms and for the effects of
+light on plants. Include or consult a lighting designer or electrical engineer to develop details and specifications.
+<span class="em em-target">Target</span>
+
+- Put fixtures and outlets above the ponding depth, with protection against solids and water entry. Placing fixtures
+  above the ponding depth also widens the choice of fixtures.
+- Use time-clock controls to turn off up-lighting of trees after a set time.
+- Consider the wavelength of light for tree health.
+- Put remote drivers outside areas where water collects; locate them to serve several planters while keeping runs
+  short.
+- Consider the effects of other lighting, including pole- and bench-mounted lights.
+- More guidance is in [Lighting guidance](#lighting-guidance) below.
+
+### Special cases
+
+- **Adjacent permeable pavement.** Not required, but a way to treat more runoff than the planter or trench surface can
+  accept.
+- **Hybrid systems.** Tree trenches, permeable pavers, planter boxes, underground infiltration and native landscaping
+  can be combined, sometimes sharing underground storage. The designer must understand the purpose of each element to
+  combine them well.
+- **Practices in series.** Planters and trenches are small; several may be needed. If one practice cannot hold its
+  share of the WQv, the excess goes to the next practice downstream. Practices upstream can also reduce the volume a
+  planter must treat. See [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md) and
+  [Detention retrofits and hybrids](../detention/retrofits.md).
+- **Roof drain connections.** Roof water can go to the planter surface or straight into the storage layers through an
+  elevated drain. If below the surface, make sure the target flow can leave the drain pipe fast enough to enter the
+  storage, and give larger storms a bypass. <span class="em em-essential">Essential</span> Keep at least
+  {{ v('rp_roof_drain_cover_in') }} of cover below paving over a subsurface roof drain connection. A manhole with a
+  diversion weir set at the storage depth can split flow, with the large-storm overflow to the storm sewer.
+
+<figure markdown>
+  ![Cross-section of a building wall with an exterior downspout. A pipe below the pavement carries roof water to elevated perforated drains in a planter; a downspout outlet above grade handles large storms.](../assets/images/filtration/planters-tree-trenches/roofdrain-detail.png){ loading=lazy }
+  <figcaption>Figure 8.4-18. Roof downspout connection: 1 planter or tree trench; 2 exterior downspout; 3 downspout outlet for large-storm overflow; 4 subsurface roof drain connection (at least {{ v('rp_roof_drain_cover_in') }} of cover below paving); 5 options for elevated perforated drain locations; 6 underdrain.</figcaption>
+</figure>
 
 ## Sizing
 
-*Method, a link to the calculator, and one Iowa worked example. Shared calculations such as the
-[water quality volume](../hydrology/water-quality-volume.md) are linked, not repeated.*
+Check two things: (1) the design flow can **enter** the practice, and (2) the practice can **store** the volume to be
+treated. A future [planter and tree trench calculator](../tools/index.md) would chain these steps.
+
+### Water entry
+
+- To earn credit for all or part of the WQv, the practice must capture the peak flow from the water quality storm and
+  route it to the storage layers. The same applies to any larger design storm.
+  <span class="em em-essential">Essential</span>
+- **Peak flow.** Compute the WQv peak flow to the inlet with TR-55 software, using the adjusted curve number for the
+  water quality storm (see [Water quality volume](../hydrology/water-quality-volume.md) and
+  [Curve number and TR-55](../hydrology/curve-number-tr55.md)). Add any bypass flow from upstream.
+- **Curb cuts and inlets.** Find the share of the flow the inlet captures with SUDAS Design Manual Section 2C-3. Only
+  the captured share (and the same share of the WQv) can be counted as entering the practice; the rest goes to the
+  next practice downstream. Check the opening from a sump to the planter as an orifice and as a weir, and use the
+  smaller capacity (see [Hydraulics](../components/hydraulics.md)).
+- **Elevated perforated drains.** If the drain's capacity is less than the WQv peak flow from the inlet or roof drain,
+  count only the drain's capacity as entering the practice; the excess goes downstream.
+  <span class="em em-essential">Essential</span> Required pipe length:
+
+\[ L = \frac{Q}{B \times C_d \times A_o \times \sqrt{2 g h}} \]
+
+where Q is the design flow (cfs); B = {{ v('rp_perf_clogging_factor', 'value') }} (the share of openings counted as
+open in soil; see the correction below); \(C_d\) = {{ v('orifice_cd', 'value') }}; \(A_o\) is the perforation open
+area per foot of pipe (sf/ft, from the pipe maker); g = 32.2 ft/s²; and h = {{ v('rp_perf_head_fraction', 'value') }}
+× pipe diameter (ft).
+
+- **Permeable pavement.** Size the paver area to accept the WQv peak flow at the long-term surface rate of
+  {{ v('pp_surface_infil_rate_in_hr') }}. If the pavers accept only part of the peak, count only that part; the rest
+  goes downstream. <span class="em em-essential">Essential</span>
+
+\[ A_{pp} = \frac{Q \times 3600 \text{ s/hr} \times 12 \text{ in/ft}}{ {{ v('pp_surface_infil_rate_in_hr', 'value') }} \text{ in/hr} } \]
+
+### Storage in the planter
+
+Size the ponding area with the bioretention filter-area equation (see [Bioretention](bioretention.md)):
+
+\[ A_f = \frac{WQv \times d_f}{k \times (h_f + d_f) \times t_f} \]
+
+where \(A_f\) is the ponding (filter) area (sf); \(d_f\) the depth of the filter bed (ft), from the surface to the
+underdrain flowline; k = {{ v('bio_media_k_ft_day') }}; \(h_f\) the average ponding depth (ft), half the maximum; and
+\(t_f\) = {{ v('bio_filter_time_day') }}. The WQv treated by the ponding area is credited to the storage directly
+below it.
+
+### Storage in structural cells, structural soils and aggregate
+
+\[ V = \sum A \times D \times \eta \]
+
+for each layer: footprint A (sf), depth D (ft) and porosity η (Table 8.4-2 for structural soils; the maker's data for
+cells; {{ v('stone_porosity') }} for storage stone). Count this storage only if all of these hold
+<span class="em em-essential">Essential</span>:
+
+- A water entry method (permeable pavers, elevated perforated drain) is sized to deliver runoff directly to these
+  layers.
+- The design does not rely on water passing through the planter's ponding area. The filter-area equation assumes the
+  storage below a planter is about the same size as its ponding area, so the ponding area cannot convey enough flow to
+  a larger footprint.
+- Only storage above the underdrain counts, unless subsoil percolation is measured by an approved test **and**
+  calculations show the storage below the underdrain drains into the subsoil within {{ v('rp_subsoil_drain_hr') }}.
+  The same applies to systems without underdrains.
+
+### Tree soil volume
+
+Enough rootable soil is vital to grow and keep healthy trees, whether or not they are part of a stormwater practice.
+
+- Provide the soil volume in Table 8.4-3, typically to a depth of {{ v('rp_tree_soil_depth_ft') }} below finished
+  grade. <span class="em em-ideal">Ideal</span>
+- These volumes are goals for adequate soil, not a requirement for each tree or a reason to plant fewer trees.
+  <span class="em em-ideal">Ideal</span>
+- Count only soil within {{ v('tree_soil_within_ft') }} of the tree. Where trees are closer together than that, use
+  the shared volumes and do not count the soil between two trees twice.
+- Structural soil counts only for its soil share: divide the needed soil volume by the soil fraction (for a mix that
+  is 30% soil, 1 cf of soil needs 1 / 0.30 = 3.33 cf of structural soil). Structural cells need no reduction.
+
+<figure markdown>
+  ![Plan view of a tree at the center of a large green circle. Two example soil zones are drawn around the trunk: a long, narrow 8 by 45 foot rectangle and a 20 by 20 foot square. The circle marks 50 feet from the tree, beyond which soil is not counted.](../assets/images/filtration/planters-tree-trenches/soilvol-detail.png){ loading=lazy }
+  <figcaption>Figure 8.4-19. Ways soil volume can be laid out around a tree: 1 an 8 ft × 45 ft zone; 2 a 20 ft × 20 ft zone; 3 do not count soil more than {{ v('tree_soil_within_ft') }} from the tree.</figcaption>
+</figure>
+
+**Table 8.4-3. Target soil volume by tree size** (7.04 Table 7.04-2-1; source MnDOT 2013)
+
+| Tree size (see [tree list](#tree-list)) | Individual tree | Per tree, soil shared by several trees |
+| --- | --- | --- |
+| Small | {{ v('tree_soil_small_individual_cf') }} | {{ v('rp_tree_soil_small_shared_cf') }} |
+| Medium | {{ v('rp_tree_soil_medium_individual_cf') }} | {{ v('rp_tree_soil_medium_shared_cf') }} |
+| Medium-large | {{ v('rp_tree_soil_mlarge_individual_cf') }} | {{ v('rp_tree_soil_mlarge_shared_cf') }} |
+| Large | {{ v('tree_soil_large_individual_cf') }} | {{ v('rp_tree_soil_large_shared_cf') }} |
+
+If the soil is short, the extra area needed is:
+
+\[ \text{Additional area (sf)} = \frac{\text{volume shortfall (cf)}}{\text{soil depth (ft)} \times \text{soil fraction}} \]
+
+### Outlet control (orifice)
+
+Use the methods on [Water quality volume](../hydrology/water-quality-volume.md) to find the release rate that drains
+the system over {{ v('rp_drawdown_hr') }} in the design storm (usually the WQv storm). Then size the orifice:
+
+\[ A = \frac{Q_a}{C \sqrt{2 g h}} \]
+
+where A is the orifice area (sf), \(Q_a\) the allowable release (cfs), C = {{ v('orifice_cd', 'value') }}, and h the
+head from the orifice centroid to the top of the storage (ft). Respect the minimum orifice sizes under
+[Outlet control](#underdrains-outlets-and-overflows).
+
+### Worked examples
+
+All examples use one street-side drainage area: 3,000 sf (0.0689 ac), 100% impervious, draining to a sump inlet in
+front of a downtown building.
+
+??? example "Example 1. Inlet capture"
+
+    **Peak flow.** TR-55 (Hydraflow Hydrographs): adjusted CN 99, Tc 5 min, Type II, {{ v('wq_rainfall_in') }}
+    24-hour storm, 1-minute steps. **Q = 0.126 cfs.**
+
+    **WQv.** Rv = 0.95. \( WQv = 0.95 \times 1.25 / 12 \times 0.0689 \text{ ac} = 0.00682 \text{ ac-ft} = 297 \text{ cf} \).
+
+    **Capture.** SUDAS 2C-3 calculations (given) show the inlet captures 85% of the WQv peak.
+
+    | | To the planter (85%) | Bypass to the next practice (15%) |
+    | --- | --- | --- |
+    | Peak flow | 0.107 cfs | 0.019 cfs |
+    | WQv | 252 cf | 45 cf |
+
+??? example "Example 2. Planter ponding area"
+
+    Cross-section: 3 in ponding; 3 in mulch; 18 in modified soil; 3 in choker; 9 in storage aggregate above the
+    underdrain flowline. WQv = 297 cf (no bypass assumed; with Example 1's bypass it would be 252 cf).
+
+    \( h_f = 3 / 2 = 1.5 \text{ in} = 0.125 \text{ ft} \); \( d_f = 3 + 18 + 3 + 9 = 33 \text{ in} = 2.75 \text{ ft} \)
+
+    \[ A_f = \frac{297 \times 2.75}{2 \times (0.125 + 2.75) \times 1} = 142 \text{ sf} \]
+
+    A 6 ft × 24 ft ponding area (144 sf) works.
+
+??? example "Example 3. Structural cells around a smaller planter"
+
+    Same drainage area, but a tree trench with a 6 ft × 12 ft (72 sf) planter and structural cells around it.
+    Planter section: 3 in mulch, 48 in modified soil (for a tree), 3 in choker, 9 in storage above the underdrain:
+    \( d_f = 63 \text{ in} = 5.25 \text{ ft} \).
+
+    \[ WQv_{planter} = \frac{A_f \times k \times (h_f + d_f) \times t_f}{d_f} = \frac{72 \times 2 \times (0.125 + 5.25) \times 1}{5.25} = 147 \text{ cf} \]
+
+    The remaining 297 − 147 = **150 cf** (51%) must be stored in the cells and delivered by another entry method (an
+    elevated drain sized for 51% of the peak; see Example 10).
+
+    Cells (one product, 3-high system): 8 in void layer, η = {{ v('rp_cell_void_porosity', 'value') }}; 31 in planting
+    soil, η = {{ v('rp_cell_soil_porosity', 'value') }}; 9 in aggregate above the underdrain, η = 0.30.
+
+    \[ V = A \times [(0.667 \times 0.92) + (2.583 \times 0.25) + (0.75 \times 0.30)] = 1.484 \text{ ft} \times A \]
+
+    \( A = 150 / 1.484 = 101 \text{ sf} \). Cells 3.5 ft wide around three sides of the box:
+    3.5 × 13 + 2 × 3.5 × 10.5 = **119 sf**. Check: void 73 cf + soil 77 cf + aggregate 27 cf = 177 cf in the cells,
+    plus 147 cf in the planter = **324 cf** ≥ 297 cf.
+
+??? example "Example 4. Structural soils around the same planter"
+
+    Count only storage below the ponding depth and above the underdrain flowline: 43 in (3.583 ft) of structural soil
+    and 9 in (0.75 ft) of aggregate (η = {{ v('stone_porosity', 'value') }}).
+
+    | | CU-Soil (η = {{ v('rp_cu_soil_porosity', 'value') }}) | B.C. Soil (η = {{ v('rp_bc_soil_porosity', 'value') }}) |
+    | --- | --- | --- |
+    | Storage per sf | 3.583 × 0.26 + 0.75 × 0.35 = 1.194 ft | 3.583 × 0.33 + 0.75 × 0.35 = 1.445 ft |
+    | Area for 150 cf | 150 / 1.194 = 126 sf | 150 / 1.445 = 104 sf |
+    | Layout around three sides | 4 ft wide: 4 × 13 + 2 × 4 × 11 = 140 sf | 3.5 ft wide: 119 sf |
+    | Check | Soil 130 cf + aggregate 36 cf + planter 147 cf = 313 cf | |
+
+??? example "Example 5. Soil volume for a tree in Example 4"
+
+    Planter: 72 sf × 4 ft = 288 cf. Structural soil (CU, 30% soil as 7.04 assumes): 119 sf × 3.583 ft × 0.30 =
+    128 cf. **Total 416 cf**, not enough for a small tree ({{ v('tree_soil_small_individual_cf') }}).
+
+    For a medium tree: (980 − 416) / (3.583 × 0.30) = **525 sf** more structural soil, for 119 + 525 = 644 sf in all
+    (288 + 692 = 980 cf).
+
+    | Tree size | Target (cf) | Shortfall (cf) | Extra structural soil area (sf) |
+    | --- | --- | --- | --- |
+    | Medium | {{ v('rp_tree_soil_medium_individual_cf', 'value') }} | 564 | 524 |
+    | Medium-large | {{ v('rp_tree_soil_mlarge_individual_cf', 'value') }} | 784 | 730 |
+    | Large | {{ v('tree_soil_large_individual_cf', 'value') }} | 1,004 | 935 |
+
+    With structural cells no soil-fraction reduction applies, so the area needed is much smaller.
+
+??? example "Example 6. Linear tree trench: soil volume"
+
+    An 8 ft wide verge between sidewalk and street, 4 ft of modified soil, trees 30 ft apart (so soil is shared):
+    30 × 8 × 4 = **960 cf per tree**, more than the {{ v('rp_tree_soil_large_shared_cf') }} a large tree needs when
+    soil is shared. If short, widen the verge or add structural soil or cells under adjacent paving.
+
+??? example "Example 7. Linear tree trench: WQv storage"
+
+    If an inlet and elevated perforated drain spread WQv runoff along the trench in Example 6, each tree's 240 sf of
+    trench stores: 240 × 4 × 0.33 + 240 × 0.75 × 0.35 = **380 cf** (soil plus 9 in of aggregate above the underdrain).
+
+??? example "Example 8. Permeable pavers as the entry"
+
+    The 3,000 sf now drains only from the street; another 1,824 sf drains to an 8 ft wide strip of permeable pavers in
+    the verge. TR-55 (same assumptions as Example 1): Q = 0.076 cfs.
+
+    \[ A_{pp} = \frac{0.076 \times 3600 \times 12}{10} = 328 \text{ sf} \]
+
+    The pavers are 70 ft × 8 ft = 560 sf, more than enough. The WQv can be stored under the pavers (design per
+    [Permeable pavement](../infiltration/permeable-pavement.md)), or the pavers can pass water to structural soils,
+    cells or the planter soil. Connect the pavers hydraulically to those layers: directly through continuous aggregate
+    and soil, or with a paver underdrain tied into the elevated drain.
+
+??? example "Example 9. Opening from an inlet sump into a planter"
+
+    Opening 3 ft wide × 3 in tall, bottom 3 in below the gutter. WQv peak 0.126 cfs.
+
+    \[ \text{Orifice: } Q = 0.60 \times (3 \times 0.25) \times \sqrt{2 \times 32.2 \times 0.125} = 1.28 \text{ cfs} \]
+
+    \[ \text{Weir: } Q = 3.3 \times 3 \times 0.25^{1.5} = 1.24 \text{ cfs} \]
+
+    Head is half the opening height (1.5 in) for the orifice and the full height (3 in) for the weir. The weir gives
+    the lower capacity, still far above 0.126 cfs, so the opening is large enough.
+
+??? example "Example 10. Elevated perforated drain length"
+
+    6 in N-12 HDPE pipe with 1.0 sq in (1/144 sf) of open area per foot; h = 0.75 × 6 in = 4.5 in = 0.375 ft.
+
+    \[ L = \frac{0.126}{0.25 \times 0.60 \times \frac{1}{144} \times \sqrt{2 \times 32.2 \times 0.375}} = 25 \text{ ft} \]
+
+    For Example 3, where only 51% of the flow goes to the cells: Q = 0.126 × 0.51 = 0.064 cfs, so **L = 13 ft** of
+    drain within the cell or soil footprint. The inlet to the drain can be set in the planter above the soil but below
+    the ponding depth, or in a catch basin, with enough capacity for the design flow.
+
+??? example "Example 11. Underdrain capacity and orifice"
+
+    Head from the ponding surface to the underdrain center: 3 + 48 + 9 − 4 = 56 in = 4.67 ft. Underdrain 24 ft long
+    along the planter.
+
+    \[ Q = 24 \times 0.25 \times 0.60 \times \frac{1}{144} \times \sqrt{2 \times 32.2 \times 4.67} = 0.43 \text{ cfs} \]
+
+    That is about 3.4 times the WQv inflow, so water would drain as fast as the media allows. To hold water longer,
+    7.04 targets a release of 25% of the WQv peak inflow (0.126 × 0.25 = 0.0315 cfs):
+
+    \[ A = \frac{0.0315}{0.60 \sqrt{2 \times 32.2 \times 4.67}} = 0.0030 \text{ sf}; \quad D = \sqrt{4A/\pi} = 0.062 \text{ ft} = 0.74 \text{ in} \]
+
+    Put the cap inside a storm inlet or manhole where it can be removed to clear blockages.
+
+!!! warning "Correction"
+
+    - **Example 9:** 7.04 leaves the opening area out of the orifice equation and prints **1.70 cfs**. With the 0.75 sf
+      area, the orifice capacity is **1.28 cfs**. The weir result (printed 1.23, computed 1.24 cfs) still governs, and
+      the conclusion does not change.
+    - **Example 5:** the CU-Soil footprint from Example 4 is 140 sf, but Example 5 uses 119 sf (the B.C. Soil
+      footprint). With 140 sf the structural soil holds 150 cf of soil, the total is 438 cf, and a medium tree needs
+      about 504 sf more, not 525 sf. The 30% soil fraction for CU-Soil is assumed; Table 7.04-1-2 does not give it.
+    - **Example 4:** the text counts 43 in of structural soil, but the figure is labeled 31 in.
+    - **Example 3:** 150 / 1.484 = 101 sf (printed 102); the layer volumes are 73, 77 and 27 cf (printed 73, 76 and
+      26), for a total of 324 cf (printed 322). The conclusion does not change.
+    - **Example 6:** 7.04 says the large-tree volume is "950 square feet"; it is 950 cubic feet.
+    - **Example 7:** the soil in Example 6 is modified (tree bioretention) soil, for which 7.04 gives η = 0.30, but the
+      calculation uses B.C. Soil (0.33). With 0.30 the storage is 351 cf per tree.
+    - **Example 11:** the 0.74 in orifice is smaller than the {{ v('rp_orifice_min_no_surface_in') }} minimum that 7.04
+      itself allows for underdrains without direct surface flow; use at least that size. 7.04 prints 0.42 cfs and
+      "3.5 times" (0.43 cfs and 3.4 computed). The head uses Example 3's 48 in soil but the 24 ft length of Example 2's
+      planter, and the 25% release target is not explained.
+    - **Perforated pipe equation:** 7.04 defines B as the "portion of openings blocked by soil (0.25)" but multiplies by
+      it, which treats 25% of openings as open (75% blocked). The examples are conservative; the definition is
+      reworded above.
+
+!!! info "Storage porosity under review"
+
+    Example 3 uses 0.30 for the storage aggregate and Example 4 uses 0.35. Other current sections use 0.35. See C-015.
 
 ## Vegetation and materials
 
-*Plant zones and materials. Plant lists come from the
-[native landscaping and vegetation](../planning/vegetation.md) database.*
+- Plant planters with species suited to bioretention, which drains fast. See
+  [Native landscaping and vegetation](../planning/vegetation.md).
+- Choose trees suited to the soil, groundwater and planned ponding. With underdrains, trees should tolerate
+  well-drained soils. Also consider sun, air pollution and traffic.
+- Space overstory trees no closer than about {{ v('rp_overstory_tree_spacing_ft') }} center to center; smaller trees
+  may be closer.
+- Consider each species' suitability now and in a changing climate, availability from nurseries, and the diversity of
+  the local tree canopy. Landscape architects, foresters or other experts may help select species.
+- :material-snowflake: **Winter:** Choose salt-tolerant trees and plants where deicers will be used (see
+  [Salt and snow](#site-feasibility)). The tree list below does not rate salt tolerance; adding a column is a
+  *proposed addition*.
 
-- :material-snowflake: **Winter:** salt tolerance of plants and media; snow load and plow damage.
+### Tree list
+
+**Table 8.4-4. Recommended trees for stormwater planters and tree trenches** (7.04 appendix; adapted from the
+Minnesota Stormwater Manual tree species list)
+
+Size classes by mature height: small {{ v('rp_tree_small_height_ft') }}, medium {{ v('rp_tree_medium_height_ft') }},
+large more than {{ v('rp_tree_large_height_ft') }}. Growth rate: S slow, M moderate, R rapid.
+
+!!! danger "Caution: maples are listed although the notes say they were removed"
+
+    The notes under the 7.04 tree list say maples were removed because Iowa already has a high share of maples, and the
+    Iowa DNR suggests using them in a more limited way. Yet red maple and Freeman maple are the first two entries. This
+    page shows the list as printed, with those rows marked. The committee needs to decide whether to delete them
+    (C-041).
+
+??? info "Tree list (49 species)"
+
+    | Scientific name | Common name | Height (ft) | Canopy (ft) | Size | Growth |
+    | --- | --- | --- | --- | --- | --- |
+    | *Acer rubrum* ² (see caution) | Red maple | 68 | 35 | Large | R |
+    | *Acer* × *freemanii* ² (see caution) | Freeman maple | 60 | 40 | Large | R |
+    | *Alnus incana* ssp. *rugosa* ¹ ² | Speckled alder | 25 | 10 | Small | R |
+    | *Alnus maritima* | Seaside alder | 20 | 20 | Small | M |
+    | *Amelanchier* spp. ² | Juneberry, serviceberry | 20 | 15 | Small | M |
+    | *Betula nigra* 'Cully' and 'BNMFT' ¹ ² | Heritage and Dura-Heat river birch | 50 | 30 | Large | R |
+    | *Betula populifolia* ² | Gray birch | 25 | 30 | Small | R |
+    | *Carpinus betulus* ² | European hornbeam | 30 | 30 | Medium | S |
+    | *Carpinus caroliniana* ² | American hornbeam | 30 | 20 | Medium | S |
+    | *Catalpa speciosa* ² | Northern catalpa | 60 | 25 | Large | R |
+    | *Celtis occidentalis* ² | Common hackberry | 60 | 60 | Large | R |
+    | *Cercis canadensis* ² | Eastern redbud | 30 | 25 | Small | S |
+    | *Cladrastis kentukea* ² | Yellowwood, Kentucky yellowwood | 40 | 20 | Large | M |
+    | *Crataegus crus-galli* var. *inermis* ² | Thornless cockspur hawthorn | 30 | 25 | Small | M |
+    | *Crataegus phaenopyrum* ² | Washington hawthorn | 30 | 25 | Small | M |
+    | *Ginkgo biloba* ² | Ginkgo (male only) | 80 | 30 | Large | S |
+    | *Gleditsia triacanthos* var. *inermis* ² | Thornless common honeylocust | 70 | 40 | Medium | R |
+    | *Gymnocladus dioicus* ² | Kentucky coffeetree | 100 | 30 | Large | S |
+    | *Hamamelis virginiana* | Common witchhazel | 25 | 20 | Small | M |
+    | *Larix decidua* ³ | European larch | 99 | 30 | Large | M |
+    | *Larix laricina* ¹ | Tamarack | 80 | 20 | Large | R |
+    | *Liquidambar styraciflua* | Sweet gum | 80 | 40 | Large | R |
+    | *Maackia amurensis* ² | Amur maackia | 30 | 15 | Small | |
+    | *Malus* spp. ² | Crabapple | 30 | 20 | Small | M |
+    | *Nyssa sylvatica* | Black tupelo | 50 | 25 | Medium | M |
+    | *Ostrya virginiana* ² | American hophornbeam, ironwood | 45 | 20 | Medium | S |
+    | *Phellodendron amurense* ² | Amur corktree | 45 | 25 | Medium | |
+    | *Populus deltoides* ¹ ² | Eastern cottonwood | 100 | 50 | Large | R |
+    | *Prunus sargentii* ² | Sargent cherry | 40 | 25 | Medium | R |
+    | *Prunus virginiana* ² | Chokecherry | 30 | 18 | Small-medium | R |
+    | *Pyrus fauriei* 'Westwood' ² | Korean Sun pear | 12 | 15 | Small | M |
+    | *Pyrus ussuriensis* ² | Ussurian pear, Chinese pear | 25 | 15 | Small | S |
+    | *Quercus bicolor* ² | Swamp white oak | 100 | 60 | Large | R |
+    | *Quercus macrocarpa* ² | Bur oak | 90 | 60 | Large | S |
+    | *Quercus rubra* ² | Red oak | 81 | 40 | Large | M |
+    | *Salix babylonica* | Weeping or Babylon willow | 70 | 70 | Medium | R |
+    | *Salix nigra* ¹ | Black willow | 100 | 35 | Large | R |
+    | *Sorbus alnifolia* ² | Korean mountainash | 50 | 30 | Medium | M |
+    | *Sorbus americana* ³ | American mountainash | 40 | 15 | Medium | M |
+    | *Sorbus* × *hybrida*, *Sorbus* × *thuringiaca* ² | Oak-leaf mountainash | 35 | 26 | Medium | |
+    | *Syringa reticulata* ² | Japanese tree lilac | 30 | 25 | Medium | M |
+    | *Taxodium distichum* ² | Common baldcypress | 70 | 40 | Large | M |
+    | *Tilia americana* ² | Basswood | 100 | 35 | Large | M |
+    | *Tilia cordata* ² | Littleleaf linden | 100 | 35 | Large | M |
+    | *Tilia* × *euchlora* ² | Crimean linden, Caucasian lime | 60 | 20 | Large | M |
+    | *Tilia tomentosa* | Silver linden | 70 | 40 | Large | R |
+    | *Ulmus* hybrids ² | Elm hybrids | 70 | 40 | Large | R |
+
+    Sources: ¹ Shaw and Schmidt 2003; ² Bassuk et al. 2009; ³ USDA NRCS Plants Database. Also Missouri Botanical
+    Garden, NC State, Cornell and Morton Arboretum plant databases.
+
+    **Removed from the list (7.04 notes):** ash (emerald ash borer); aspen (climate change projections); European
+    alder (invasive potential); shagbark hickory (limited nursery availability near Iowa); and maples (see caution
+    above). If used, maples, aspen and shagbark hickory count as large trees.
+
+!!! warning "Correction"
+
+    - Spelling corrected from 7.04: *Ginkgo* (printed "Gingko"), *Quercus macrocarpa* ("macropcarpa"), *Gleditsia
+      triacanthos* ("tricanthos"), *Alnus maritima* ("maritimia"), yellowwood ("yellowood").
+    - Some size classes do not match the height ranges: yellowwood (40 ft) and river birch (50 ft) are listed as
+      large; honeylocust and weeping willow (70 ft) as medium; Korean Sun pear (12 ft) is below the small range. These
+      are shown as printed. The committee or a forester should also check hardiness in Iowa for baldcypress, sweet gum
+      and Korean Sun pear. *(review note)*
 
 ## Construction
 
-*Only the steps specific to this practice. General requirements are on
-[Construction and protection of practices](../planning/principles/construction.md).*
+General construction requirements (SWPPP and NPDES General Permit No. 2 coverage when the project disturbs one acre or
+more, perimeter controls and site exits, observation, walk-through, acceptance and permit records) are on
+[Construction and protection](../planning/principles/construction.md). Items specific to planters and tree trenches:
+
+**Protection**
+
+- Divert runoff away from the planter or trench during construction and excavation. Block the water entry while soils
+  upstream are disturbed. Keep construction runoff off any permeable pavement.
+- There are usually no erosion controls inside the practice. Pretreatment is sized for post-construction loads, not
+  construction sediment; inspect it and remove sediment regularly while construction continues upstream.
+- Avoid driving equipment on the excavation footprint.
+
+**Sequence** (adapt to the project; new development and retrofits in existing rights-of-way differ)
+
+1. Recheck utility locations just before construction; pothole where needed to confirm position and depth.
+2. Install other underground utilities first, including the storm sewer that the underdrains connect to, and extend
+   connections to the practice footprint.
+3. Install temporary diversions to keep stormwater out of the footprint.
+4. Excavate the planter box or trench, including subsurface storage.
+5. Install conduits and electrical provisions, and any pretreatment inlet sumps.
+6. Build deep planter box walls or curbs (cast in place or precast). Precast sections save time; verify utilities
+   before designing them so openings and shapes fit, and use as few "typical" panels as possible to cut cost. Openings
+   can let roots reach adjacent storage, cells or soil. Shallow curbs can wait (step 9).
+7. Install adjacent storage aggregate, structural cells or soils: aggregate up to the underdrain; underdrains and
+   their connections, including to the storm sewer and any overflow inlets; the rest of the storage and soil, left
+   loosely compacted, with trees and shrubs set at the right depth; pretreatment areas; mulch and smaller plants.
+   Follow the maker's guidelines for proprietary systems. For deep boxes, wait to fill the box itself until step 11.
+8. Install permeable pavers next to the box, if any.
+9. For shallow-curb planters, install the storage layers before the curb.
+10. Install adjacent paving. Protect permeable pavement from tracking and washed sediment; store no materials
+    (including mulch and landscaping) on or near it.
+11. For deep boxes, fill the box only after upstream areas are fully stabilized, following step 7.
+12. Install remaining electrical items, plants, trees and mulch.
+13. Remove temporary diversions.
+14. Install railings and pedestrian safety items.
+15. Finish, clean up and inspect.
+16. Water and maintain plants through the warranty or establishment period.
+
+**Observation** (owner's representative, frequently)
+
+- Topsoil stripping, stockpiling and re-spreading done as specified.
+- Each layer (excavation, aggregate, soil, mulch) observed and photographed before the next is placed.
+- Rough grading matches plan elevations; compaction test results provided (often by a geotechnical engineer).
+- Storm sewer and structures at the planned dimensions, locations and elevations, with proper installation, trench
+  compaction and compaction around structures. Keep them free of sediment and check again at the final walk-through.
+- Excavation for boxes and storage matches the planned depth, width and length within tolerance; ponding depth
+  verified; installation follows the specified sequence.
+- Lighting and electrical equipment have the correct materials, seals and elevations.
+- Adjacent permeable or other paving built as specified.
+- Trees, shrubs and plants installed properly; mulch type and depth as specified.
+
+**Record documentation** (for record drawings)
+
+- Horizontal and vertical limits of the subsurface storage.
+- Underdrain position and elevation at every change in alignment or grade.
+- Rim, invert and flowline elevations of inlet sumps, storm structures, pipes and other utilities.
+- Top elevation around the planter box, and the surface elevation inside it.
+- Plants installed, with their condition recorded (photos or video) at the start and end of the warranty. Warranty
+  per SUDAS or the project specifications.
+
+<figure markdown>
+  ![Long precast concrete planter walls set in a trench excavation beside a street, with soil piles and construction equipment behind.](../assets/images/filtration/planters-tree-trenches/precast-planters-la-crosse.jpg){ loading=lazy }
+  <figcaption>Figure 8.4-20. Precast planter boxes being installed. La Crosse, Wisconsin.</figcaption>
+</figure>
 
 ## Operation and maintenance
 
-*Schedule table and a short owner or HOA summary.*
+General maintenance guidance (plans, ownership, disposal) is on
+[Maintenance and ownership](../planning/principles/maintenance.md).
 
-- :material-snowflake: **Winter:** snow management, deicer limits, and spring clean-out of winter sand.
+**Responsibility:** establish during design who is responsible for routine and long-term maintenance, and give that
+party a maintenance plan. Without maintenance, the practice infiltrates and filters less, and the plants may not
+survive. <span class="em em-essential">Essential</span>
+
+**Short-term:** the contract should set the warranty period and establishment care. At minimum, water trees, shrubs
+and plants thoroughly at planting and regularly without rain through the first growing season.
+
+| Activity | Schedule |
+| --- | --- |
+| Inspect pretreatment for sediment and debris; remove them. Check for erosion at inflow points and repair. | After each rain of {{ v('rp_inspect_rain_in') }} or more in the first year; then adjust to what you observe |
+| Remove and replace annual plants. Inspect trees and shrubs for insect or disease damage. | Seasonally, as applicable |
+| Clean the surface of any permeable pavement (see [Permeable pavement](../infiltration/permeable-pavement.md)). | At least {{ v('pp_sweep_per_yr', 'value') }} times a year |
+| Inspect storm inlets and outlets for sediment and debris; remove as needed. | At least {{ v('rp_inlet_inspections_per_yr', 'value') }} times a year |
+| Inspect mulch; replenish; remove weeds. | At least monthly in the growing season |
+| Cut native forbs and wildflowers to {{ v('rp_native_cut_height_in') }} and remove the cuttings. | Yearly, in the dormant winter period |
+| Monitor vegetation and replant as needed. | Yearly, after the short-term period |
+| :material-snowflake: **Late fall:** remove leaves from sumps, curb cuts and planter surfaces; check overflows and orifice caps are open; mark planter edges and inlets for plow crews. *(proposed addition)* | Before the first snow |
+| :material-snowflake: **Spring:** remove winter sand and grit from pretreatment areas and planter entries; check plants and walls for salt and plow damage; flush or replace mulch heavily loaded with sand. *(proposed addition)* | Right after snowmelt |
+
+<figure markdown>
+  ![Autumn leaves filling a small concrete sump at the entry to a planted stormwater planter.](../assets/images/filtration/planters-tree-trenches/leaves-in-sump-la-crosse.jpg){ loading=lazy }
+  <figcaption>Figure 8.4-21. Fall leaves collected in a sump and needing removal. La Crosse, Wisconsin, five years after installation.</figcaption>
+</figure>
+
+## Signage
+
+Signs are optional. They can explain the purpose and benefits of the practice to the public, and warn maintenance
+staff against harmful practices such as broadcast herbicide on native plantings. See the shared guidance on
+[design principles](../planning/principles/index.md).
+
+<figure markdown>
+  ![An educational sign on a post beside a planted stormwater feature, with diagrams and text explaining how the system works.](../assets/images/filtration/planters-tree-trenches/educational-sign-la-crosse.jpg){ loading=lazy }
+  <figcaption>Figure 8.4-22. Educational sign. Western Technical College, La Crosse, Wisconsin.</figcaption>
+</figure>
 
 ## Cost
 
-*Construction and life-cycle cost ranges, with year and source.*
+7.04 gives no cost figures. It notes that inlet sumps cost more than curb cuts but reduce maintenance inside the
+planter; structural cells cost more per unit than structural soils but hold more soil per unit of volume; and standard
+precast planter panels reduce cost. Cost data is planned; see [Cost and life-cycle](../planning/principles/cost.md).
 
 ## Credits
 
-*What the practice earns toward Rev, WQv and CPv. See [Credits for site design](../hydrology/credits.md).*
+- **WQv and Rev:** the volume stored in the ponding area, soil, structural cells or soils and aggregate above the
+  underdrain (see [Sizing](#sizing)), limited to the share of the WQv that the water entry can actually deliver.
+  <span class="em em-essential">Essential</span>
+- **Minimum treatment:** a practice must be sized to treat at least {{ v('treatment_min_pct_wqv') }} of the WQv
+  allowed to enter it to count as treating any of the WQv (7.04, citing 9.12). See C-062.
+- **Excess volume** that a practice cannot hold goes to the next practice downstream.
+- **Larger storms:** no meaningful storage, but peak flows to downstream practices are reduced.
+- **Tree canopy interception:** below.
+
+See [Credits for site design](../hydrology/credits.md) for the manual-wide discussion of credits, including trees
+outside planters and trenches.
+
+### Tree canopy interception credit
+
+A tree whose trunk center is within {{ v('tree_credit_max_distance_ft') }} of impervious surface can earn a small WQv
+credit, if it has adequate soil volume (see [Tree soil volume](#tree-soil-volume)).
+
+\[ \text{Credit (cf)} = \frac{I_c \text{ (in)}}{12} \times \text{canopy area (sf)} \]
+
+where \(I_c\), the interception depth, is {{ v('tree_ic_conifer_in') }} for conifers and
+{{ v('tree_ic_deciduous_in') }} for deciduous trees.
+
+**Table 8.4-5. Canopy interception credit per tree** (7.04 appendix A; adapted from the Minnesota Stormwater Manual)
+
+| Tree size | Canopy area | Conifer credit (cf) | Deciduous credit (cf) |
+| --- | --- | --- | --- |
+| Small | {{ v('tree_canopy_small_sf') }} | 11 | 4 |
+| Medium | {{ v('rp_tree_canopy_medium_sf') }} | 16 | 6 |
+| Medium-large | {{ v('rp_tree_canopy_mlarge_sf') }} | 20 | 7 |
+| Large | {{ v('tree_canopy_large_sf') }} | 24 | 8 |
+
+- If the area under the tree drains to a water quality practice, deduct the credit from the volume assigned to that
+  practice. If not, apply it against the WQv of the area that would otherwise leave the site untreated.
+- The credit is small; designers may skip it.
+
+!!! warning "Correction"
+
+    7.04 defines \(I_c\) in feet but tabulates it in inches (0.40 and 0.14), with two columns both headed "Ic (inches)"
+    and no conifer/deciduous labels. The credits in the table only work with inches divided by 12, as written above.
+    The appendix also numbers its equation and tables "7.02-8-1", "7.02-8-2", "7.08-2" and "Equation 7.08-2-1", and its
+    lighting exhibits "7.02-8-x"; the 7.04 checklist sends readers to "Table 7.04-2-3" for soil volumes, which are in
+    Table 7.04-2-1 (Table 8.4-3 here). See C-097 and C-112.
 
 ## Design checklist
 
-*Generated from the Essential and Target criteria above, so it always matches the text.*
+Regenerated from the tagged criteria above. Use it to review plans.
+
+**Essential**
+
+- [ ] Underdrain provided, unless subsoil is shown to drain the system within {{ v('rp_subsoil_drain_hr') }}.
+- [ ] Utilities located and surveyed; utility owners consulted on conflicts, maintenance and clearances.
+- [ ] At least {{ v('gw_separation_ft') }} to seasonal high groundwater, or a low-permeability liner up to that level.
+- [ ] Impermeable liner where within {{ v('rp_basement_liner_ft') }} of a foundation with a basement or occupied space below grade.
+- [ ] Trees set back from buildings for the mature canopy; species chosen for the space.
+- [ ] Local limits on infiltrating practices in wellhead protection areas checked.
+- [ ] Local requirements (sight distance, plants, utilities) checked with the review authority.
+- [ ] Water entry passes the design peak flow into the subsurface storage.
+- [ ] Permeable pavers over, or hydraulically connected to, the cells or soils.
+- [ ] Pretreatment provided.
+- [ ] Structural cell storage based on the manufacturer's recommendations.
+- [ ] Structural cells: H-20 loads; designed for roots and stormwater; stacks independent; roots and water can move between cells and into surrounding soil.
+- [ ] Overflow inlet or surface overflow path meets local storm sewer and flood protection requirements.
+- [ ] Maintenance vehicle path identified with the responsible party.
+- [ ] Roof drains connected to an elevated drain have a bypass for larger storms.
+- [ ] WQv credit only for flow the practice can capture and route to storage.
+- [ ] Elevated drain sized; only its capacity counted; excess assigned downstream.
+- [ ] Paver area sized; only the captured share counted; excess assigned downstream.
+- [ ] Storage in cells or soils counted only with a sized entry, not through the ponding area, and only above the underdrain (unless tested and shown to drain within {{ v('rp_subsoil_drain_hr') }}).
+- [ ] Party responsible for maintenance named; maintenance plan provided.
+
+**Target**
+
+- [ ] Plants chosen with salt and deicer use in mind.
+- [ ] Railings or fences where needed to keep pedestrians out.
+- [ ] Planter set back from parking stalls for car doors.
+- [ ] Planter at least {{ v('rp_curb_setback_parallel_in') }} behind the back of curb where parallel parking is allowed.
+- [ ] Curb cut at least {{ v('rp_curb_cut_drop_in') }} below the gutter.
+- [ ] Elevated drain with at least {{ v('rp_elevated_drain_cover_in') }} of soil cover, below paving subbase.
+- [ ] Elevated drain set as high as possible.
+- [ ] Removable grate rodent guard on the elevated drain inlet.
+- [ ] Cleanouts at the ends of the elevated drain.
+- [ ] Pretreatment stores at least {{ v('pretreat_small_practice_pct_wqv') }} of the WQv ({{ v('pretreat_micro_forebay_pct_wqv') }} for micro-forebays).
+- [ ] Trash screen bars at least {{ v('rp_trash_screen_min_spacing_in') }} apart.
+- [ ] Ponding surface level; ponding depth {{ v('rp_ponding_range_in') }}.
+- [ ] Underdrain at least {{ v('underdrain_min_diameter_in') }} ({{ v('rp_underdrain_camera_diameter_in') }} for cameras), SUDAS 4040 materials.
+- [ ] Underdrain at least {{ v('rp_underdrain_above_bottom_in') }} above the bottom of the storage layer.
+- [ ] Cleanout at the upstream end of each underdrain.
+- [ ] Underdrain bends with at least {{ v('rp_underdrain_bend_radius_ft') }} radius, or a cleanout near the bend.
+- [ ] Cleanout lids in the planter {{ v('rp_cleanout_above_ponding_in') }} above the ponding surface.
+- [ ] Orifice cap, where used, inside a structure where it can be maintained.
+- [ ] Lighting designer or electrical engineer consulted.
+- [ ] Orifice cap on underdrains over {{ v('rp_orifice_cap_pipe_threshold_in') }}; orifice at least {{ v('min_orifice_in') }} ({{ v('rp_orifice_min_no_surface_in') }} without direct surface flow).
+
+**Ideal**
+
+- [ ] Tree soil extends {{ v('rp_tree_soil_depth_ft') }} below finished grade.
+- [ ] Soil volume per tree meets Table 8.4-3.
+
+**Caution**
+
+- [ ] On slopes, a curb bump-out at the lowest inlet if needed to capture the design flow.
+- [ ] Where pretreatment storage is small, more frequent inspection and cleaning planned.
+
+**Winter** *(proposed addition)*
+
+- [ ] No snow storage on planters, trenches or inlets; edges and inlets marked for plow crews.
+- [ ] Underdrain outlets and orifice caps protected from freezing.
+- [ ] Spring cleanout of winter sand in the maintenance plan.
+
+??? info "How this checklist differs from the 7.04 appendix"
+
+    - The appendix lists 20 Essential, 20 Target, 2 Ideal and 2 Caution items, and no Advisory items. All are kept.
+    - Appendix Essential item 5 (tree setback from buildings) has no tag in the 7.04 body text; it is tagged Essential
+      here to match the appendix. Target item 10 combines the 5% and 2.5% pretreatment rules; they are one item here.
+    - Ideal item 2 refers to "Table 7.04-2-3"; the soil volumes are in Table 7.04-2-1 (Table 8.4-3 here).
+    - The winter items are new.
 
 ## References
 
-<!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
-
-## Original text (unedited)
-
-!!! warning "Unedited text from the original manual"
-    This is the text of the original section, pulled in automatically so reviewers can see where
-    the content lands in the new structure. It has **not** been edited, checked or reorganized, and
-    it may contain extraction errors. Tables, equations and figures do not convert well, and some
-    table values and figure labels are left out on purpose (only text confirmed visible on the page
-    is kept). Use the **PDF page** links to see the original page. Numbers here are not linked to the
-    [design values register](../reference/design-values.md), and contradictions in this text are
-    tracked in the [contradictions register](../reference/contradictions.md).
-
-### From 7.04 Tree Filter Systems / Stormwater Planters and Tree Trenches (2024)
-
-[Open the original PDF](https://www.iowadnr.gov/media/7661/download?inline)
-
-*[PDF page 1](https://www.iowadnr.gov/media/7661/download?inline#page=1)*
-
-#### IOWA STORMWATER
-
-#### MANAGEMENT MANUAL
-
-#### 7.04	STORMWATER PLANTERS
-
-#### AND TREE TRENCHES
-
-*[PDF page 2](https://www.iowadnr.gov/media/7661/download?inline#page=2): table of contents, not imported.*
-
-*[PDF page 3](https://www.iowadnr.gov/media/7661/download?inline#page=3)*
-
-#### 7.04-1  DESIGN
-
-#### A. SUMMARY
-
-Tree and planter stormwater best management practices (BMPs) are typically located in a more intensely developed urban environment, where greenspace is scarce. They are most often appropriate for linear arrangements within street rights-of-ways and in parking lots. They feature subsurface soil elements that support the growth of healthy trees and plants. They can also be configured to meet stormwater management requirements, particularly those for smaller storm events. While this section of ISWMM is focused on the design of these systems to manage stormwater, some design components (such as providing adequate soil volume for tree growth) can be adapted to promote healthy tree growth in non-stormwater management applications. These systems can be used alone or paired with other stormwater BMPs installed in series to collectively meet treatment requirements.
-
-#### DESIGN PROCESS OVERVIEW
-
-1\.	 Complete Site Evaluation and Planning
-
-2\.	 Develop Site Into Watershed Subareas and Evaluate Preliminary Sizing
-
-3\.	 Size Water Entry and Subsurface Storage Elements
-
-4\.	 Prepare Planting Plan / Select Appropriate Tree Species
-
-5\.	 Develop Maintenance Plan
-
-6\.	 Integrate into Stormwater Plan
-
-#### MAINTENANCE REQUIREMENTS
-
-1\.	 Designate Responsible Parties for Maintenance
-
-2\.	 Complete Construction Sequencing
-
-3\.	 Remove Accumulated Sediment and Debris Frequently from Pretreatment Area
-
-See Section 7-04-2 for details on the  
-design process and Section 7.04-4  
-for more detail on maintenance  
-requirements.
-
-4\.	 Perform Regularly Occurring Maintenance on Pavement Surfaces, Inlets and Plant Materials
-
-*[PDF page 4](https://www.iowadnr.gov/media/7661/download?inline#page=4)*
-
-SECTION 7.04   TREE AND PLANTER SYSTEMS
-
-#### B. APPLICATIONS
-
-There are different types of tree and planter stormwater BMPs. Where there are some similarities in their arrangement and function, there are some key differences between the practice types. These types of practices are usually used to address either the Recharge Volume (Rev) or Water Quality volume (WQv) elements of the Unified Sizing Criteria. They typically have insufficient capacity to fully address the requirements for larger storm events. However, their presence may reduce the rate of runoff being directed to downstream stormwater management practices used to address those larger events.
-
-Within this section, these practices are described as stormwater planters and tree trenches. Stormwater planters have already been used in multiple projects across the state at the time of publication of this section. Tree trenches are newer to Iowa but have been adopted for use in other states and municipalities across the United States, Canada and Europe. The designer should understand how these practices are similar and how they differ when deciding to include these types of practices for stormwater management.
-
-STORMWATER PLANTERS
-
-Stormwater planters typically include a concrete “planting box” area that is often surrounded by paved surfaces and other urban landscapes. These structures can be pre-cast concrete boxes or cast in place structures.  Runoff is typically introduced into the planter box at the surface of the planter where it may pond temporarily before it is infiltrated through layers of soil and aggregate media. The materials placed within planter boxes are often constructed similar to bioretention cells, planted with native plans which would be appropriate for a bioretention cell.
-
-6 - Bioretention Soil Mix Layer 7 - Choker Aggregate Layer 8 - Storage Aggregate Layer
-
-1 - Pre-cast or Cast-in-Place Concrete Wall
-
-4 - Sump Inlet Structure (or curb cut) 5 - Mulch Layer
-
-See the Bioretention Systems section of ISWMM for more information about the design and construction of bioretention cells.
-
-See photo examples on pages 16, 19, 23, 57, 59 and 61.
-
-Cross section of a planter box.
-
-*[PDF page 5](https://www.iowadnr.gov/media/7661/download?inline#page=5)*
-
-SECTION 7.04  TREE AND PLANTER SYSTEMS
-
-TREE TRENCHES
-
-Tree trenches can be used to meet water quality treatment goals while also supporting the healthy growth of trees. By adding uncompacted root zone space, these systems can include individual trees or multiple trees that are connected by trenches. These are filled with soil and interlocking aggregate or manufactured open structure systems below the surface that can support a structural load from the surface without causing soil compaction. The trenches can be installed in linear strips or scattered across a small area.
-
-When the root growth zone extends below adjacent paved areas, structural cell or structural soils are used to provide the required volume of soil while providing structural strength to support the pavement surface.
-
-Runoff to be treated is typically captured in an inlet and then routed into the soil materials through a perforated drain that is elevated at a shallow depth within the soil material. Sometimes runoff is collected through permeable pavements above the structure cell or soil material.
-
-1 - Concrete or Paver Surface  
-2 - Subbase Aggregate  
-3 - Structural Soils or Cells  
-4 - Choker Aggregate Layer  
-5 - Storage Aggregate Layer  
-6 - Underdrain
-
-Example of a tree trench cross-section.
-
-COMPARING STORMWATER PLANTERS AND TREE TRENCHES
-
-##### While there are some similarities between tree trenches and
-
-##### stormwater planters, they are separate types of stormwater
-
-BMPs. Stormwater planters may require a smaller footprint area than a tree trench, when treating a similar volume of runoff. Since water ponds at the surface, most maintenance needs and sediment removal will be visible at the surface. Stormwater planters offer the flexibility of plant materials which includes both trees and native grasses and wildflowers.
-
-Tree trenches do not require the construction of a planter box. Since there is no surface ponding, the ground surface around the tree can be more similar to the surrounding paved areas, which may provide greater pedestrian safety in some areas. The use of the elevated drain may allow fewer storm inlets to be used as collection points to deliver flow to multiple trees along the tree trench installation.
-
-Tree trench installed under permeable pavers..
-
-*[PDF page 6](https://www.iowadnr.gov/media/7661/download?inline#page=6)*
-
-PROPRIETARY “GREEN INLETS”
-
-Some companies market proprietary systems that are advertised to include pretreatment and soil media to promote tree growth while improving water quality. These systems typically only have enough soil capacity to sustain plants up to the size of large shrubs and should not be used to attempt to grow trees of any size.
-
-During the development of this section, concerns were expressed with past project performance and promises of high infiltration rates. For this reason, these systems are not covered within this section. It is recommended that local jurisdictions should evaluate manufacturers’ design materials, specifications and testing results prior to including such products as a water quality practice.  (1)
-
-Examples of green inlets installed in Cedar Falls.
-
-Sources: (1) Minnesota Stormwater Manual, Types of Tree BMPs
-
-*[PDF page 7](https://www.iowadnr.gov/media/7661/download?inline#page=7)*
-
-STRUCTURAL CELL AND SOIL MATERIALS
-
-##### Structural cells
-
-Soil volume for tree root growth and stormwater management can be provided within a tree trench or expanded beyond the open surface footprint of the stormwater planter by using structural cells to support paved surfaces. These cells are typically proprietary products that are used to support finished surfaces above the soil media installed within the grid of the structural cells.
-
-These cells are often modular in design, which allows for the footprint of the rooting and bioretention zone to be shaped for specific sites. They can be used to support soils around utilities, but it requires some planning to position the cells to provide adequate structural support to the surface while working around potential utility conflicts. (2)
-
-See photographs on page 21.
-
-1 - Concrete or Paver Surface  
-2 - Subbase Aggregate  
-3 - 8" Ponding Depth (Void Space)  
-4 - Soil Cell Units  
-5 - Elevated Perforated Drain  
-6 - 31" Planting Soil Depth  
-7 - 3" Choker Aggregate Layer  
-8 - 9" Storage Aggregate Layer  
-9 - Underdrain Set at Least 3" Above Bottom  
-of Storage Aggregate Layer
-
-Illustration of structural cells.
-
-Sources: (2) Minnesota Stormwater Manual, Types of Tree BMPs.
-
-*[PDF page 8](https://www.iowadnr.gov/media/7661/download?inline#page=8)*
-
-STRUCTURAL SOILS
-
-Structural soils are soil media designed to be compacted to provide structural support to adjacent paved surfaces while still permitting tree root growth through the media. It may be used below paved areas adjacent to stormwater planters and tree trenches to allow tree roots to expand outward from the surface footprint of a planter or trench. (3)
-
-1 - Concrete or Paver Surface 2 - Subbase Aggregate 3 - Structural Soils or Cells 4 - Elevated Perforated Drain (if used for water entry) 5 - 3" Choker Aggregate Layer 6 - 9" (min) Storage Aggregate Layer 7 - Underdrain Set at Least 3" Above Bottom of Storage Aggregate Layer
-
-See photographs on page 21.
-
-Illustration of a tree trench.
-
-Sources: (3) Stormwater Tree Trench. Toronto and Region Conservation Authority.
-
-*[PDF page 9](https://www.iowadnr.gov/media/7661/download?inline#page=9)*
-
-#### C. SITE FEASIBILITY
-
-SOILS
-
-Stormwater planters and tree trenches can be placed within any type of soils. However, if the existing soils have limited ability for infiltration or percolation, subdrain systems are needed to collect excess water after it has filtered through the system. Most tree species will not tolerate having saturated roots for lengthy periods of time. Tree trenches and planters must drain properly in order to provide healthy soil for tree growth.
-
-Subdrainage systems should be provided in most cases unless it can be demonstrated that subsoil percolation rates after construction are expected to be high enough that the system can be fully drained within 24 hours.  ESSENTIAL
-
-REQUIRED SPACE
-
-The planter box portion of a stormwater planter will typically need be about 5% of the impervious area expected to be treated by the practice. The area required for tree trenches depends on the area and depth required to provide the required soil volume to support tree growth. The footprint area will frequently range between 5-10% of the impervious area to be treated, but detailed design calculations will need to be completed to determine the actual required footprint.
-
-TOPOGRAPHY
-
-It is more challenging, but not impossible to install stormwater planters and tree trenches on steeper grades. The surface within a planter box needs to be level, so consideration needs to be given on how to address the difference between the surface elevation within the planter and the proposed surfaces around the perimeter. In some cases, multiple planters or trenches or stepped cells may be needed to provide for a level surface ponding area within a planter box in areas with greater slope. The slope of the adjacent gutter may also make it more difficult to intercept runoff at the throat of a curb cut or intake structure.
-
-In tree trenches, steeper surface slopes may mean that less of the soil and aggregate layers may be available for water storage, since the volume used for storage can only extend up to the overflow elevation at the lowest point in the system. When working on slopes, a curb bump out may be needed at the lowest inlet to ensure the desired flow is captured.  CAUTION
-
-Tree trench on a steep slope in Ames, Iowa.
-
-*[PDF page 10](https://www.iowadnr.gov/media/7661/download?inline#page=10)*
-
-OUTFALL ELEVATION
-
-There needs to be adequate depth in the nearby storm sewer network to allow connection from the subdrainage system. In some cases, a surface inlet may be placed in the planter boxes for large storm overflow. The local jurisdiction may require additional elevation drop between the subdrain and the downstream pipe network to make sure that high flows don’t surcharge back into the system subdrain.
-
-1 - Outlet Structure  
-2 - Underdrain Pipe from Tree Trench  
-or Stormwater Planter  
-3 - Downstream Storm Sewer Pipe
-
-*(Figure or table text: D1; 0.8(D1); D2; 0.8(D2); Illustration of an outfall elevation.; UTILITIES)*
-
-Existing or proposed utilities can create challenges with installation of system structural elements and plantings. It is critically important to locate all utilities prior to design. If utilities need to be relocated, that work should be completed prior to construction of the stormwater practice. In some cases, these elements can be designed to bridge over existing utilities as long as the utility is installed at a depth where it will not be impacted by tree installation. In any case, all existing utilities should be located and surveyed prior to design or early in the design phase. The designer should coordinate with the local utility early in the planning process to reduce potential conflicts, understand future maintenance needs and discuss required horizontal and vertical clearances. ESSENTIAL
-
-WATER TABLE
-
-A minimum separation of two (2) feet should be provided between the bottom of the planter or trench and the seasonally highwater table. Where this separation can’t be provided, a low permeability geotextile should be provided along the sides and bottom of the planter or trench at least up to the point where that level of separation is provided. (4) ESSENTIAL
-
-SURROUNDING BUILDINGS
-
-Sources: (4) Stormwater Tree Trench. Toronto and Region Conservation Authority.
-
-When the footprint of the planter or trench is within ten (10) feet of a building foundation with a basement or other occupied space below grade, an impermeable geotextile should be provided along the sides and bottom of the planter or trench at least to the point where that level of separation is provided. In any case, geotechnical or structural engineers may recommend additional protections or setback requirements. ESSENTIAL
-
-*[PDF page 11](https://www.iowadnr.gov/media/7661/download?inline#page=11)*
-
-ADDITIONAL SETBACKS
-
-Trees should be setback from buildings a sufficient distance to accommodate the expected growth of the tree canopy. Tree species should be selected based on the available space for canopy growth.
-
-Check with local jurisdictions if there are restrictions on infiltration-based practices within wellhead protection areas. ESSENTIAL
-
-1 - Building Structure 2 - Impermeable liner when planter is less than 10' from building with basement 3 - Canopy growth of tree clear of building
-
-10'
-
-Illustration of a building setback.
-
-SALT APPLICATIONS
-
-Some types of vegetation are particularly sensitive to runoff and snowmelt containing salt and other ice melt compounds. Refer to the ISWMM Native Landscaping section (Section 11) for guidance on plant selection where heavy use of ice melt compounds is expected. TARGET
-
-Salt applications should be limited on permeable pavement areas that may be installed close to trenches or planters. However, some studies have shown that high salt concentrations are flushed through a tree trench system with early spring rains (5).
-
-Sources: (5) Application of Stormwater Tree Trenches in the City of Vancouver. 2018.
-
-*[PDF page 12](https://www.iowadnr.gov/media/7661/download?inline#page=12)*
-
-PEDESTRIAN SAFETY
-
-Railing along sidewalk in Coralville, Iowa.
-
-In some applications, ponding depths and surrounding slopes may result in 12 to 24 inches of elevation difference between the soil surface within the planter and surrounding paved surfaces. Small railings or fences may be used to prevent pedestrians from stepping or falling into the planter or trench surface area. When located along parking stalls, the planter box should be set back far enough to allow car doors to open and allow passengers to exit the vehicle. Planter boxes should be set at least 24 inches behind the back of curb when placed along streets where parallel parking is allowed. TARGET
-
-Safety features along sidewalk and boardwalk in Des Moines, Iowa.
-
-LOCAL REQUIREMENTS
-
-Each local jurisdiction may have requirements that may be applicable such as (but not limited to) sight vision clearance, plant material restrictions and utility protections. The designer should consult the local review authority early in the planning process to determine if there are any local requirements that could influence the proposed design or determine if these types of practices are suitable at a given location. ESSENTIAL
-
-*[PDF page 13](https://www.iowadnr.gov/media/7661/download?inline#page=13)*
-
-#### D. DESIGN ELEMENTS AND CRITERIA
-
-WATER ENTRY METHODS
-
-There are several methods that can be used to allow runoff to enter the stormwater planter or tree trench for treatment. Whatever method is chosen, it needs the capacity to allow the expected peak flow rate for the desired storm event to enter the BMP and pass into the subsurface storage elements. Most typically, the storm event to be intercepted and treated will be the Water Quality event (WQv – 1.25” rainfall). ESSENTIAL
-
-##### Curb Cuts
-
-A cut opening the curb may be used to allow runoff from the gutter of an adjacent street or parking lot area into the planter box. This option may be best applied where the opening is located at a low point of the pavement so all runoff is easily funneled into the practice. Some flow might bypass the curb cut if it is used along a gutter that has slope running past the opening. The opening into the planter should be set at least one (1) inch below the adjacent gutter elevation to make sure there is positive slope from the gutter into the practice.  TARGET
-
-See Part 7.04-2 of this section for  
-additional information on checking  
-for flow bypass at curb cuts and  
-inlets.
-
-Curb cut entry from street into stormwater planter in Coralville, Iowa.
-
-Small curb openings allow water to enter from sidewalk areas in Coralville, Iowa.
-
-*[PDF page 14](https://www.iowadnr.gov/media/7661/download?inline#page=14)*
-
-##### Inlet Sump Structure
-
-1 - Modified SW-507 Curb Intake 2 - Inlet from Gutter 3 - Pretreatment Sump Storage Depth 4 - Opening to Planter Box 5 - Planter Box Ponding Area (or Flume to Ponding Area)
-
-An inlet structure may be used to intercept flow running along the edge of the practice. This inlet will not be connected to the conventional storm drain network. allowing the bottom of the structure to act as a pretreatment collection sump. Water will build up to a point where it reaches a pipe, cut opening or flume that allows water to enter the planter box. For tree trenches, water typically will build up until it can flow into the elevated perforated drain.
-
-Installing an inlet sump structure is more expensive than a curb cut, but keeps the planter looking cleaner with much less maintenance. Direct curb cuts the planter will allow more sediment and debris into the planter, requiring additional maintenance and repairs within the planter box itself.
-
-This sump inlet is a modified SUDAS Type SW-507 structure.
-
-See photo examples on pages 16, 19, 23, 57, 59 and 61.
-
-1 - Modified SW-507 Curb Intake  
-2 - Inlet from Gutter  
-3 - Pretreatment Sump Storage Depth  
-4 - Opening to Planter Box  
-5 - Planter Box Ponding Area (or Flume to  
-Ponding Area)  
-6 - Optional Center Pier to Divide Opening  
-to Planter Box
-
-This is a top view of the sump inlet which is a modified SW-507 structure.
-
-*[PDF page 15](https://www.iowadnr.gov/media/7661/download?inline#page=15)*
-
-1 - Modified SW-501 Curb Intake  
-2 - Pretreatment Sump Storage Depth  
-3 - Opening to Planter Box  
-4 - Flume to Ponding Area  
-(may be covered with grate)
-
-This sump inlet is a modified SW-501 structure.
-
-See photo examples on pages 16, 19, 23, 57, 59 and 61.
-
-1 - Modified SW-501 Curb Intake  
-2 - Pretreatment Sump Storage Depth  
-3 - Opening to Planter Box  
-4 - Flume to Ponding Area  
-(may be covered with grate)
-
-This is a top view of the sump inlet which is a modified SW-501 structure.
-
-*[PDF page 16](https://www.iowadnr.gov/media/7661/download?inline#page=16)*
-
-##### Elevated Perforated Drain
-
-An elevated perforated drain can be used to collect runoff from inlet structures or roof drains and direct it to the soil layers within the tree trench (or stormwater planter). The elevated drain should have at least six (6) inches of soil cover above the pipe and be located below any subbase or compacted subgrade materials under the adjacent paved surfaces. It should be located as high as possible so that runoff has to percolate through as much soil as possible before reaching the underdrain outlet. The inlet side of the elevated drain should be protected by a removable grate rodent guard (similar to as detailed in SUDAS Figure 4040.233). A cleanout should be provided at the endpoints of the perforated drain line, allowing for inspection and cleaning of the perforated drain. TARGET
-
-When it is desired to direct roof water to the perforated drain, there needs to be a method to allow flow from larger storm events to bypass the subdrain so that there isn’t a risk of surcharging flow into the downspout or roof drain system.
-
-1 - Modified SW-507 Curb Intake (or SW-501)  
-2 - Inlet from Gutter  
-3 - Pretreatment Sump Storage Depth  
-4 - Elevated Perforated Drain  
-5 - Tee  
-6 - Removable Subdrain Grate
-
-Illustration of an elevated drain.
-
-1 - Modified SW-507 Curb Intake  
-(or SW-501)  
-2 - Inlet from Gutter  
-3 - Pretreatment Sump Storage Depth  
-4 - Elevated Perforated Drain  
-5 - Tee  
-6 - Removable Subdrain Grate
-
-This is a top view of the elevated drain illustration.
-
-*[PDF page 17](https://www.iowadnr.gov/media/7661/download?inline#page=17)*
-
-##### Permeable Pavements Systems or Infiltration Trenches
-
-Permeable pavement systems can be used to intercept runoff flowing across areas above or adjacent to the footprint of the planter or trench. The paver area should be positioned over the structural cell or soil elements, or otherwise hydraulically connected so flow may pass through the aggregate layers beneath the pavers and enter the subsurface elements of the planter or trench. ESSENTIAL  A rock infiltration trench can also be used to capture flows and route them to the surface of the planter box, or the elevated drain of the tree trench.
-
-Permeable pavers between each planter box and within the adjacent parking stalls are used to direct
-
-runoff into the subsurface storage layers surrounding this planter box in Coralville, Iowa.
-
-PRE-TREATMENT
-
-See Section 7.04-4 for maintenance recommendations for pretreatment structures.
-
-Pre-treatment measures are used to capture the heaviest sediments and debris and allow them to settle out of flow before they are conveyed into the planter or trench. This will reduce the potential for sediments or other debris from clogging and reducing the infiltration potential of the installed soils. The method used for pretreatment will vary depending on the method used to introduce runoff into the BMP. Without effective pretreatment, practices are more likely to be corrupted by debris and sediments, reducing their ability to infiltrate and treat stormwater. ESSENTIAL
-
-For stormwater planters and tree trenches, the target should be to provide a pretreatment practice that has the ability to store at least 5% of the target WQv volume. TARGET
-
-However, there is often limited space available with these types of practices to meet that requirement. If the provided pretreatment storage is less than optimal, it should be expected that the pre-treatment area will need to be inspected and cleaned out more frequently.  CAUTION
-
-*[PDF page 18](https://www.iowadnr.gov/media/7661/download?inline#page=18)*
-
-##### Inlet Sump Structures
-
-Inlet structures can be used as a pretreatment device, as noted previously. The inlet can be constructed to have an invert that is two (2) to four (4) feet below the point where flow will be directed into the practice. As noted previously, a pipe or structure overflow opening can be used on the side opposite the gutter to allow runoff to enter the BMP.
-
-See Section 5.06 for more  
-information about the planning,  
-design and maintenance of inlet  
-sump structures.
-
-If a pipe is used, it will often be set so it connects to an elevated perforated drain. If a surface overflow opening is used, it will often be set close to the elevation of the surface storage or ponding area that is located downstream.  In either case, the first flush of runoff will enter the structure allowing sediments and heavier debris to settle into the bottom of the intake where they can be removed.
-
-A trash screen can be used to prevent floatable debris from being washed into the practice. If a trash screen is used over a surface overflow opening into a planter box, the clear spacing between any bars should not be less than two (2) inches.  TARGET Alternatively, screens may be omitted, and any floatable debris would be removed from the surface of the planter box if it was washed into the practice.
-
-SUDAS Type SW-507 inlet modified to include a sump, with two small openings that overflow into the planter box in Coralville, Iowa.
-
-A small concrete sump is located under the small grate at the curb cut in this photo in Coralville, Iowa.
-
-*[PDF page 19](https://www.iowadnr.gov/media/7661/download?inline#page=19)*
-
-##### Edger with Openings
-
-See Section 5.04 for more information about the planning, design and maintenance of microforebay pretreatment structures.
-
-Within the footprint of the planter or tree trench, create an edger or short curb section to act as a flow stop which will slow the velocity of flow where runoff enters the practice. The curb or wall should have smaller vertical cuts or openings to allow flow to slowly enter the surface storage or ponding area within the BMP.  The top elevation of the curb or wall should be set at least one (1) inch below the elevation of the curb cut. Between the flow stop and the curb cut, use pavers, articulated blocks, articulated mat sections or another solid surface. This is where heavier sediments and debris will most typically collect. Sediment and other debris can be removed from the surface of the pretreatment area with a scoop or shovel. These "micro-forebays" will typically have less storage capacity, so a target pretreatment volume of 2.5% of the WQv is recommended. Because of their limited capacity, these applications will need to be inspected and cleaned frequently. TARGET
-
-A cast in place concrete curb box is located downstream of the curb cut at the entry point to this planter box in Coralville.
-
-A metal edger is used as a pretreatment area at a curb cut at this location in Des Moines.
-
-FLOW
-
-FLOW
-
-FLOW
-
-Illustration of a possible configuration of a micro-forebay at the entry point to a planter box.
-
-1 - Curb Opening  
-2 - Stabilized Water Entry Into Planter Box  
-3 - Stabilized Forebay Area  
-4 - Edger with Small Openings
-
-*[PDF page 20](https://www.iowadnr.gov/media/7661/download?inline#page=20)*
-
-##### Permeable Pavements
-
-The surface of the permeable pavements system essentially acts as a pretreatment device. Scheduled cleaning of the surface of the pavement to remove collected sediment particles and replacement of rock chips between pavers is needed to allow it to continue to function at the desired infiltration capacity.
-
-The surface of the permeable pavers at this location acts as a pretreatment measure for the subsurface elements surrounding these planter
-
-boxes. The pavers and planter boxes work as a series of practices to collectively manage for water quality from Coralville.
-
-*[PDF page 21](https://www.iowadnr.gov/media/7661/download?inline#page=21)*
-
-SURFACE STORAGE OR PONDING AREA
-
-Note that the recommended  
-minimum ponding depth of three  
-inches is less than required for  
-typical bioretention cells. This  
-allowance is to reduce the elevation  
-difference between the ponding  
-surface and the expected finished  
-grades around the perimeter of the  
-planter.
-
-The level surface area within the planter box below the elevation of the
-
-When water is introduced into the planter box at the surface, a ponding area is required to allow the water to collect until it can infiltrate into the subsurface storage elements. This is similar to the ponding area used within bioretention cells. The surface of the ponding area should be level at one elevation from end to end and side to side. The surface of the ponding area should be set so that when water rises to the expected ponding depth, the water level will be at or below the adjacent gutter elevation or surface water entry point. This ponding
-
-##### depth will typically range between three (3) to nine
-
-(9) inches. Planter boxes often have smaller ponding depths to allow for an overall shallower dispersion and to reduce the difference in elevation between the ponding surface and the surrounding paved areas. TARGET
-
-adjacent street gutter is the ponding area at this location in Coralville.
-
-STRUCTURAL DESIGN OF PLANTER BOX
-
-Frequently, there will be a structural edge creating a planter box around the planter to separate it from surrounding sidewalk, roadway or parking areas. It is typically a raised curb that extends around any surface ponding area. In some cases, the curb may be constructed as a hardscape edge that is flush with the surface around the planter or trench area.
-
-See Section 7-04-3 for details on about planter box construction options.
-
-In other cases, the curb may be constructed as walls that extend down to the bottom of the subsurface storage elements. These walls may include openings to allow for water movement and root growth into structural cells or soils that are located immediately adjacent to the perimeter of the planter box. These curbs or walls can be cast-in-place or constructed out of precast concrete panels.
-
-If trees are planned to be installed within the planter box, the walls of the planter box should include openings that are tall and wide enough to allow for free growth of the tree's root structure into soils, structural cells or structural soils that are installed in sufficient volume around the planter box to support the desired tree.
-
-The width and depth of the  
-openings will vary depending  
-on the root growth pattern of  
-the selected tree(s).
-
-See page 32 for more information about soil volume required to support tree growth.
-
-Cast in place planter box during construction in Coralville.
-
-*[PDF page 22](https://www.iowadnr.gov/media/7661/download?inline#page=22)*
-
-SUBSURFACE STORAGE ELEMENTS
-
-##### Soil matrix
-
-Choker aggregate layer should be one of the following:
-
-1/2" aggregate complying with Iowa  
-DOT Spec Section 4125, Gradation  
-No. 20 (AASHTO M43 / ASTM D448,  
-Size 7)
-
-Within the planter box, bioretention planters use a cross-section like what was described in the Bioretention Systems section of ISWMM. The typical cross-section includes layers of hardwood mulch, modified soil, and aggregate. The specific makeup of the engineered soil medium will vary depending if the BMP is intended to support trees or shrubs. The required ponding depth in that section may be reduced to three (3) inches to reduce the elevation difference between the surface of the ponding area and the surrounding finished surfaces outside of the planter box. Refer to ISWMM Section 7.06 (currently Chapter 5, Section 4) for detailed information.
-
-3/8" aggregate complying with Iowa  
-DOT Spec Section 4125, Gradation  
-No. 21 (AASHTO M43 / ASTM D448,  
-Size 8)
-
-Storage aggregate layer should be  
-Iowa DOT Section 4115, Gradation  
-No. 3, Class 2 durability crushed  
-stone (AASHTO M43 / ASTM D448,  
-Size 57)
-
-1 - Pre-cast or Cast-in Place  
-Concrete Wall  
-2 - Ponding Area  
-3 - Mulch Layer  
-4 - Bioretention Soil Mix Layer  
-5 - Choker Aggregate Layer  
-6 - Storage Aggregate Layer  
-7 - Underdrain  
-8 - Set underdrain 3" above  
-bottom of Storage Aggregate
-
-Cross section of a planter box.
-
-Underdrain materials should be  
-perforated pipe (solid pipe should be  
-used for riser or cleanout sections  
-and sections extending beyond the  
-aggregate layers) complying with  
-with Iowa SUDAS Specification  
-Section 4040.
-
-*(Figure or table text: Table 7.04-1-1; PLANTER BOX MODIFIED SOIL LAYER; No Trees or Shrubs With Trees or Shrubs; 75 - 90% 45 - 55%; 0 - 25% 35 - 45%; 0 - 10% 0 - 10%)*
-
-##### Depth of Modified Soil Layer
-
-18 - 30 inches 36 - 60 inches
-
-Source: ISWMM Bioretention Systems section, Table C5-S4-7
-
-*[PDF page 23](https://www.iowadnr.gov/media/7661/download?inline#page=23)*
-
-##### Structural Cells
-
-The subsurface storage elements within structural soil cells should be based on the recommendations of the manufacturer of the proprietary system. ESSENTIAL  They are most typically constructed of modular elements used to provide structural support which are filled with soil and aggregate materials. The structural cells can have a higher cost for the product but also have a higher volume of soil used per unit of overall system volume.This manual does not endorse specific manufacturers for use. The designer should evaluate potential options and review those with the local jurisdiction to determine if a specific system is acceptable for use, based on site conditions. (6) However, a few examples are:
-
-- Silva Cells: from Deeproot Green Infrastructure
-
-- RootSpace: by GreenBlue Urban
-
-- Stratavault: by CityGreen
-
-Structural cells under construction. The following information could be integrated into product selection criteria or project specifications (7):
-
-- The structure should be designed to support AASHTO H-20 loads and any local jurisdictional requirements.
-
-- The cells should be designed and tested for the purpose of growing tree roots, rainwater filtering, detention and/or retention.
-
-- Each soil cell or stack should be structurally independent of all adjacent soil stack so that a single stack or group of stacks can be removed later to facilitate future utility installation or repairs.
-
-- The design of each cell should facilitate the movement of roots and water between each cell, the edges of the cell system and surrounding soils. ESSENTIAL
-
-##### Structural Soils – Rock Based
-
-Rock based structural soils use washed rock (stones without fine materials on them) to provide load bearing capacity. The rock materials are mixed with soil to protect soil within the void spaces from compaction. The general parameters for these types of systems are:
-
-- Stones are uniformly graded and crushed or angular for maximum porosity, compaction, and structural interface.
-
-- Mean pore space needs to be large enough to accommodate root growth.
-
-- Significant crushing of stone should not occur during compaction.
-
-##### Soils need to have sufficient nutrient and water holding
-
-capacity to support tree growth. A tackifier can be used to keep the soil uniformly distributed within the void spaces within the aggregate layers (8).
-
-Permeable geotextiles are frequently used to prevent the migration of fine particles from the road or sidewalk base materials into the structural soils. However, for installations below permeable pavers, the choker aggregate course may be used for that function. Compaction to 95% Standard Proctor Density is achieved by planning the materials in lifts and providing geotechnical compaction testing. (9)
-
-Sources:  
-(6) Minnesota Stormwater Manual, Types  
-of Tree BMPs.  
-(7) Specification for Tree Planting  
-Solutions in Hard Boulevard Areas, City  
-of Toronto  
-(8) Minnesota Stormwater Manual, Types  
-of Tree BMPs.  
-(9) Stormwater Tree Trenches,  
-Sustainable Technologies Evaluation  
-Program.
-
-Example of a structural soil mix.
-
-*[PDF page 24](https://www.iowadnr.gov/media/7661/download?inline#page=24)*
-
-##### Table 7.04-1-2
-
-##### SPECIFICATIONS FOR STORMWATER TREE TRENCHES USING STRUCTURAL SOILS
-
-Choker aggregate layer should be one of the following:
-
-Structural Soil Type Median Stone Size
-
-(range)  
-Soil Texture  
-Tackifying Agent  
-Approximate
-
-*(Figure or table text: Porosity; Hydrogel; 1 inch; Gravel:               &lt;5%)*
-
-1/2" aggregate complying with Iowa  
-DOT Spec Section 4125, Gradation  
-No. 20 (AASHTO M43 / ASTM D448,  
-Size 7)
-
-*(Figure or table text: Sand:                 20-45%; (0.5 - 1.5 inches); Silt:                    20-50%; CU1; Clay:                  20-40%)*
-
-(coated potassium  
-propenoate-  
-propenamide  
-0.26
-
-(20 - 40 mm)\*
-
-3/8" aggregate complying with Iowa  
-DOT Spec Section 4125, Gradation  
-No. 21 (AASHTO M43 / ASTM D448,  
-Size 8)
-
-*(Figure or table text: Cation Exchange Capacity (CEC)   &gt;10; (Cornell University) - Soil™; Organic Content: 2-5% by dry weight; Sand:                  45-55%)*
-
-Storage aggregate layer should be  
-Iowa DOT Section 4115, Gradation  
-No. 3, Class 2 durability crushed  
-stone (AASHTO M43 / ASTM D448,  
-Size 57)
-
-*(Figure or table text: Silt:                     25-35%; Clay:                     0-10%; Stabilizer 0.33; B.C. Soil10 75 mm / 60 - 80 mm; Silt + Clay:          25-45%; pH:                      6.0-7.0; Organic Content: 15-20%\*\*)*
-
-Underdrain materials should be perforated pipe (solid pipe should be used for riser or cleanout sections and sections extending beyond the aggregate layers) complying with comply with Iowa SUDAS Specification Section 4040.
-
-*(Figure or table text: 4 to 6 inches; Nutrient retaining soil; 0.30; Stockholm Soil Method11; (100 to 150 mm); Note:)*
-
-\* Larger or smaller stone sizes are accepted as long as they do not comprise more than 10% above or 10% below the indicated range.
-
-\*\* Soil texture is the City of Vancouver, British Columbia specification for structural soils
-
-Source: (10) Stormwater Tree Trenches. LID SWM Planning and Design Guide. (11) Planting Beds in the City of Stockholm. 2009.
-
-COMPARING STRUCTURAL CELLS AND SOILS
-
-Soil cells that use a weight bearing support structure typically allow for greater volumes of soil in the same space compared to sand or aggregate based structural soils (about 70% of the volume within structural soils is occupied in the sand or aggregate elements). So structural soils will typically require a larger area to provide soil support for tree growth. However, structural soils do not require the purchase and installation of the weight bearing support cells.
-
-Structural soils may allow the system to not need to be disturbed when nearby utility work is performed. The soils can dug be up and replaced with little material loss. Soil cells are likely to be damaged or destroyed and would likely need replaced for similar utility work.
-
-*[PDF page 25](https://www.iowadnr.gov/media/7661/download?inline#page=25)*
-
-UNDERDRAINS
-
-Underdrains will typically be required to allow excess water to be drained after it has been treated by flowing through the system. The only exception will be locations with high permeability subsoils (as noted previously). The underdrains should be at least four (4) inches in diameter and constructed from perforated pipe materials as allowed within Iowa Statewide Urban Design and Specifications (SUDAS) Section 4040. If it is desired to accommodate larger cleaning and camera inspection equipment, a minimum of eight (8)-inch diameter pipe material should be used. TARGET
-
-The underdrains should be set at least three (3) inches above the bottom of the subsurface storage elements, to ensure that water can freely enter the perforated underdrain. A cleanout structure (compliant with SUDAS Section 4040) should be provided at the upstream end of each underdrain. If bends in the underdrain are necessary, provide a curved radius of at least 5 feet and/or place a cleanout near the bend allowing access to the portion of the underdrain downstream of the bend. TARGET
-
-Photograph of a subdrain being installed in Coralville.
-
-The type of cleanout may vary depending if the cleanout lid is to be positioned within the planter box or within adjacent surfaces. If located within the planter box, it is recommended to set the lid of the cleanout one (1) to three (3) inches above the surface of the ponding area, so that it can be easily located when needed. TARGET
-
-OUTLETS AND OVERFLOWS
-
-If surface runoff enters the planter box or elevated drain through a curb cut or inlet sump structure, those features will typically act as the system overflow point. When the volume available above the ponding surface within the planter or trench is full, no additional water will be able to flow into the system. Any additional runoff will bypass the practice and flow down the gutter to the next practice, storm sewer inlet or surface overflow point.
-
-The exception to this may be if the entry point to the planter or trench is located near a low point in the street profile or parking area. In those locations there may need to be another inlet or surface overflow route within or near the BMP that would allow runoff from larger storm events to leave the practice. In such a case, any overflow inlet and/or surface overflow path should be designed to meet local storm sewer capacity and flood protection requirements. ESSENTIAL
-
-The underdrain system typically will connect to a downstream storm sewer inlet. The underdrain may need a cap with an orifice opening  to ensure the desired hydraulic retention time in the system is provided. TARGET
-
-See an illustration of a cap with orifice on page 33.
-
-An overflow inlet shown during construction in a planter box in Coralville. The small holes in the side of the box allow for subsurface water movement into adjacent subsurface rock chambers.
-
-In this location, the inlet itself acts as an overflow.  Once the planter box is full of water to the gutter elevation, water will continue downstream to the next storm inlet (in La Crosse, WI).
-
-See Section 7-04-2 for details on the design process for sizing outlet conditions for underdrains.
-
-*[PDF page 26](https://www.iowadnr.gov/media/7661/download?inline#page=26)*
-
-LANDSCAPING / VEGETATION
-
-Stormwater planters are typically designed with high-permeability soil media. For this reason, plants should be selected that would be expected to be compatible with bioretention systems. Any tree species planned for tree trenches or stormwater planters should be selected that are suitable for the soils, groundwater levels and planned inundation of the system. The use of subdrains typically would mean that tree species selected should be tolerant of well drained soils. Additionally, sun exposure, air pollution, and traffic are all factors to consider when selecting tree species. Overstory trees should be typically spaced no closer than 30 feet from center to center. Smaller trees may be more closely spaced. The appendix of this section has a list of recommended trees, although landscape architects, foresters or other experts may be consulted to select tree species, based on the considerations noted in this section.
-
-Stormwater planters in La Crosse, WI include native perennials and trees.
-
-MAINTENANCE ACCESS
-
-See Section 7.04-4 for more detail on maintenance requirements.
-
-Adjacent streets, sidewalks or parking lots typically can be used to provide an access path where a small truck or other maintenance vehicles could be positioned near the practice. The clear path for maintenance vehicles and equipment to the planter or trench should be identified with the party responsible for maintenance during the design process. ESSENTIAL
-
-IRRIGATION
-
-The type of vegetation selected may influence if permanent irrigation is needed. Use of permanent irrigation could keep the soils within the planter or trench frequently saturated, limiting its capacity to treat stormwater runoff. It is advised to avoid selecting plant materials that will require permanent irrigation if the vegetation is part of a system designed to infiltrate and treat stormwater runoff. In many cases, temporary irrigation may be needed to help establish and sustain desired trees and vegetation. Irrigation may also be useful in the case of phased projects where roof drains or other paved surfaces in the future may supply stormwater planters and tree trenches built in advance with water, but in the interim the water needs of plant material are not being met from storm events.
-
-*[PDF page 27](https://www.iowadnr.gov/media/7661/download?inline#page=27)*
-
-ELECTRICAL AND LIGHTING ACCOMODATIONS
-
-Lighting and electric outlets can be included in the design of stormwater planters and tree trenches. However, for planter boxes, the design of these systems needs to consider the effects of ponding water that may be present for a few hours after a storm event. The lighting design also needs to consider the effects lighting elements may have on the growth of desired vegetation.
-
-The following is a list of a few key things to consider when incorporating lighting into stormwater planters and tree trenches. More extensive guidance is included in the Appendix of this section. In all these applications, the design team should include or consult with lighting designers and/or electrical engineers to evaluate these considerations and develop the appropriate construction details and specifications for a given project. TARGET
-
-- Within stormwater planters where water is expected to pond, place fixtures and electrical outlets above the expected ponding depth. Select fixtures with proper protection from solids and water entry.
-
-- Lighting systems should include time-clock lighting controls to turn off up-lighting of trees after a set period.
-
-- Consider the wavelength of light for proper tree growth and health.
-
-- Remote drivers should be placed outside of areas where water can accumulate. Select a location for drivers to serve multiple planters or trenches while reducing the overall distances to fixtures.
-
-- Consider the effects of other lighting, including pole mounted and bench mounted lights.
-
-- Placing fixtures above the expected depth of water ponding may widen the selection.
-
-This planter box in Coralville includes lighting and an electrical outlet.
-
-*[PDF page 28](https://www.iowadnr.gov/media/7661/download?inline#page=28)*
-
-#### E. SPECIAL CASE ADAPTATIONS
-
-ADJACENT PERMEABLE PAVEMENT SYSTEMS
-
-Permeable pavement systems are not required to be installed near stormwater planters or tree trenches. However, they can be used as one way to increase treatment capacity beyond what the surface area of the planter or trench can handle.
-
-HYBRID SYSTEMS
-
-Several different elements, such as tree trenches, permeable pavers, box planters, underground infiltration facilities, native landscaping, and other elements can be combined in creative ways to form hybrid systems.  These hybrid solutions can better fit a site situation, provide added amenities, and give greater performance. The challenge becomes integrating the various recommendations and guidelines for design when various elements are combined. This will require the designer understand the intent and underlying purpose of the various elements so they can be combined effectively. In some cases, multiple practices can be combined to access and share underground storage and treatment facilities and capacity for a more efficient and cost-effective design.
-
-PRACTICES IN SERIES
-
-Stormwater planters and tree trenches are typically small in surface area and therefore each practice has a limited ability to manage stormwater. Multiple practices may be necessary to completely meet the treatment goals for a given area. If an individual BMP isn’t sized to completely meet the desired WQv treatment volume, the excess volume above its capacity can be assumed to be routed to the next available practice downstream. In some cases, practices could be installed upstream of a planter or trench to reduce the amount of WQv volume the planter or trench is expected to treat.
-
-See Section 3.01 (Unified Sizing  
-Criteria) and 9.12 (Stormwater  
-Detention Combinations and  
-Retrofits) for more information and  
-limitations for using stormwater  
-BMPs in series to meet management  
-goals.
-
-*[PDF page 29](https://www.iowadnr.gov/media/7661/download?inline#page=29)*
-
-ROOF DRAIN CONNECTIONS
-
-Drainage from adjacent roofs can either be introduced to the surface of the planter box or can be routed directly into the subsurface storage elements by using an elevated subsurface drainage pipe. If it is introduced below the surface, the designer needs to make sure the target flowrate to be treated can escape the elevated surface drainpipe quickly enough to enter the storage elements of the planter. The system should also be designed so flows from larger events (that aren’t expected to be treated by the BMP) can bypass the system. ESSENTIAL
-
-1 - Stormwater Planter or Tree Trench System 2 - Exterior Downspout 3 - Downspout Outlet for Large Storm Overflow 4 - Subsurface Roof Drain Connection (provide at least 12" cover below paving) 5 - Options for Elevated Perforated Drain Locations 6 - Underdrain
-
-Roof downspout connection elements.
-
-1 - Roof Drain Outflow 2 - Precast or Cast-in-Place Manhole 3 - Diversion Weir 4 - Concrete Fill (or Optional Pretreatment Sump) 5 - Outflow to Elevated Perforated Drain
-
-6 - Set Weir Height at Desired Subsurface  
-Storage Depth  
-7 - Concrete Fillet  
-8 - Large Storm Overflow Connection to  
-Storm Sewer
-
-Underground roof drain connection.
-
-*[PDF page 30](https://www.iowadnr.gov/media/7661/download?inline#page=30)*
-
-#### SECTION 7.04-2
-
-#### SIZING CALCULATIONS
-
-#### A. CALCULATION PROCEDURES
-
-The basic concept of sizing stormwater planters and tree trenches is to verify that:
-
-1\) There is adequate capacity for the flow to be treated to enter the practice.
-
-2\) There is adequate capacity within the practice to store the volume to be treated.
-
-This part of this section of ISWMM will describe how to evaluate these sizing criteria for various elements of stormwater planters and tree trenches.
-
-WATER ENTRY METHOD SIZING
-
-To be credited as managing all or a certain portion of the WQv requirements, the practices must be designed to be able to capture the peak rate of flow from that storm event and route it to the subsurface storage elements. If it is desired to use these practices to manage runoff from a larger storm event, the same principle would apply. ESSENTIAL
-
-##### Curb cut or Inlet Sump Structure
-
-As per ISWMM Section 9.12, each  
-BMP must be sized to treat at least  
-30% of the WQV volume allowed  
-to enter the practice to qualify as  
-treating any portion of the WQv  
-requirements.
-
-Calculate the peak flow rate to the inlet. This should be completed using software running the NRCS TR-55 computational method using the appropriate Curve Number (CN) for the design event. For the WQv, the CN is typically adjusted as described in the ISWMM Small Storm Hydrology section (Section 3.02 – currently titled Chapter 3, Section 6).
-
-Evaluate the capacity to capture the peak flow for the design event based on methods described in Iowa SUDAS Design Section 2C. Section 2C-3 specifically includes the calculations used to size inlets and determine what portion of flow is intercepted and what share will bypass the inlet and continue flowing downstream over the surface.
-
-It may also be necessary to perform orifice or weir flow calculations to check the capacity of the opening from an inlet sump structure leading to a planter or trench when that type of configuration is used.
-
-For calculating WQv treatment requirements, only the portion of flow calculated as captured can be assumed to enter the planter or trench for treatment. For example, if calculations show that at a given inlet can capture 80% of the peak flow expected to be directed to it during the WQv event, the adjacent planter or trench can at most be expected to treat that portion of the WQv from that area. Any remaining volume should be assumed to be directed to the next available treatment practice downstream.
-
-*[PDF page 31](https://www.iowadnr.gov/media/7661/download?inline#page=31)*
-
-ELEVATED PERFORATED DRAINS
-
-Calculations are required to select the appropriate size and length of pipe when an elevated drain is used to allow runoff from an inlet sump structure or roof drain to percolate directly into the subsurface storage elements of the planter or trench. When calculating WQv treatment requirements, if the capacity of the elevated perforated drain is less than the WQv peak flow collected by the inlet sump structure or roof drain, the flow portion assumed to be entering the practice should match the capacity of the elevated perforated drain. Any excess flow beyond the capacity of the elevated drain should be assumed to be directed to the next available treatment practice downstream. ESSENTIAL
-
-The length of pipe required can be found from the following equation:
-
-L=Q/(B\* Cd\* Ao\* √2gh)
-
-##### Equation 7.04-2-1
-
-Where:
-
-L = Length of perforated pipe required (feet)
-
-Q = Design flow rate for the WQv treatment volume (cfs)
-
-B = Clogging factor (portion of openings blocked by soil materials = 0.25)
-
-Cd = Orifice coefficient (0.6)
-
-Ao = Perforation open area per unit length of pipe (square feet per foot)
-
-g = gravitational constant (32.2 ft/s2)
-
-H = head (use 3/4 of pipe diameter to represent the elevation difference at the top of the pipe to the centroid of perforations) in feet
-
-Source: (12) Flow through Perforated Pipe. LID SWM Planning and Design Guide.
-
-PERMEABLE PAVERS
-
-Calculate the peak flow rate expected during the design event (typically WQv event) to the permeable paver area. Use the NRCS TR-55 computational method as described above. The surface area of the paver installation should be sufficiently sized to be able to capture the peak flow rate expected to be generated during the event to be treated.
-
-Refer to ISWMM Section 8 for  
-additional information on the design  
-and sizing of permeable paver  
-installations.
-
-For calculating WQv treatment requirements, if the paver area is sized to capture only a portion of the peak flow rate, only the captured portion can be assumed to enter the subsurface elements around the planter or trench for treatment. Any remaining volume should be assumed to be directed to the next available treatment practice downstream. ESSENTIAL
-
-##### Equation 7.04-2-2
-
-sec
-
-inch  
-foot  
-(  
-)
-
-hr
-
-##### 10 inch/hour
-
-##### x 12
-
-##### App =
-
-Where:
-
-App = Minimum area of permeable pavement required (in square feet)
-
-Q = peak flow rate of runoff to the paver area during the WQv storm event (in cubic feet per second, cfs)
-
-*[PDF page 32](https://www.iowadnr.gov/media/7661/download?inline#page=32)*
-
-SUBSURFACE STORAGE ELEMENT SIZING
-
-##### Surface Storage or Ponding Area
-
-The ponding area used when water is introduced into the planter box at the surface should be sized using the calculation method for bioretention cells, as described in more detail in the Bioretention Systems section of ISWMM. The WQv volume to be treated is used to calculate the required ponding area, based on the percolation rate of the subsurface elements, the ponding depth of the surface and the desired system drawdown time.
-
-##### Equation 7.04-2-3
-
-Af = Required area to treat WQv volume (square feet, SF)
-
-WQv = Water Quality volume to be treated (cubic feet, CF)
-
-df = depth of filter bed material (feet – typically measured from surface to flowline of underdrain)
-
-k = 	coefficient of permeability (2 foot / day)
-
-hf = 	average ponding depth (in feet – take maximum ponding depth \[in inches\] and divide by 2) in feet
-
-tf = 	time to drain modified soil layer (1 day)
-
-The WQv treated by the ponding area will be credited to the volume of subsurface storage elements located directly below the footprint of the ponding area.
-
-1 - Ponding Area 2 - Subsurface Storage Elements
-
-This illustration shows the vailable surface storage and ponding areas in planter boxes.
-
-SOIL STRUCTURAL CELLS OR STRUCTURAL SOIL
-
-The storage volume within soil structural cells, structural soils and aggregate materials may be used to meet the WQv treatment volume as follows:
-
-Porosity values for common structural soils are listed in Table 7.04-1-2 (page 22).
-
-##### Equation 7.04-2-4
-
-Available WQv treatment volume (cubic feet) = Total Volume of Structural Cells or Soils (cubic feet) x porosity
-
-*[PDF page 33](https://www.iowadnr.gov/media/7661/download?inline#page=33)*
-
-Equation 7.04-2-4 is applicable as long as the following conditions are met:
-
-- There should be an appropriately sized water entry method that allows stormwater runoff to enter those features. For example, permeable pavers or elevated perforated drains that are properly sized could be used to introduce runoff into these subsurface storage elements.
-
-- The design of the adjacent structural cells or soils should not rely on water movement through the surface storage or ponding areas within the planter box that have been sized based on the equations used for bioretention cells.
-
-- Those calculations assume that the subsurface elements below the bioretention cell are close to the same size as the surface ponding area.
-
-- The surface ponding area within the planter box will be the limiting factor which would not be sized large enough to convey the desired flowrate to an expanded subsurface footprint.
-
-- Only the volume of the cells or soils above the underdrain should be counted for use in Equation 7.04-2.4 unless:
-
-- The percolation rate for subsoils below the installation has been determined through approved testing methods.
-
-- Calculations show that the volume stored below the underdrains can be percolated into subsoil layers within 24 hours.
-
-- These requirements would apply to any planter or trench systems that are installed without underdrains. ESSENTIAL
-
-Structural Soil Option Structural Cell Option
-
-The illustration shows the available storage depth for structural soil and structural cell options.
-
-Left of the breakline shows the structural soil option.
-
-Right of the breakline shows the structural cell option.
-
-1 - Concrete or Paver Surface  
-2 - Subbase Material  
-3 - Elevated Perforated Drain  
-4 - Structural Cell Element  
-5 - Modified Soil Mix  
-6 - Structural Soil Mix  
-7 - Aggregate Layers  
-8 - Underdrain  
-9 - Available Storage Depth
-
-Available storage depth in structural cells and soils.
-
-Illustration
-
-Breakline
-
-*[PDF page 34](https://www.iowadnr.gov/media/7661/download?inline#page=34)*
-
-RECOMMENDED SOIL VOLUMES REQUIRED TO SUSTAIN TREES
-
-Adequate rootable soil volume is vital to growing and sustaining healthy trees. The following table lists the volume of soil that is recommended  based on tree sizes (see the appendix for a list of tree species and relative size). Typically, this soil volume should extend to a minimum depth three (3) to five (5) feet below the finished surface elevation.  IDEAL
-
-Trees need sufficient soil to thrive, even if they are not part of a stormwater management practice. The guidelines in this section aren’t intended to require certain soil volumes for each tree (or to reduce the number of trees to fit within an available volume). The goal is for designers to consider these guidelines as a potential goal for adequate soil support for trees. IDEAL
-
-##### Table 7.04-2-1
-
-##### TARGET SOIL VOLUME BY TREE TYPE
-
-Recommended Tree Soil Volume Per
-
-See page 42 for more information on calculating soil volume available in structural soils.
-
-Relative Tree Size
-
-Recommended Tree Soil Volume with Individual Tree
-
-Tree When Soil Volume is Shared by
-
-(CF)
-
-Multiple Trees (CF)
-
-See the appendix for a complete list of recommended tree species.
-
-1,200
-
-1,420
-
-Source: (13) Report for Design/Schematic Level Specifications for Soils and Tree Planting. Minnesota Department of Transportation. 2013.
-
-Reference to tree sizes by species: Minnesota Stormwater Manual. https://stormwater.pca.state.mn.us/index.php?title=Tree\_species\_list\_-\_morphology
-
-1 - Example 8' x 45' Soil Volume Around Tree 2 - Example 20' x 20' Soil Volume Around Tree 3 - Don't Count Soil Beyond 50' from Tree
-
-Examples of how soil volume can be distributed around individual trees.
-
-*[PDF page 35](https://www.iowadnr.gov/media/7661/download?inline#page=35)*
-
-OUTLET UNDERDRAIN FLOW CONTROL
-
-To prevent the planter or trench system from draining too quickly, a cap with an orifice opening should be installed on the end of any subdrain that is larger than four (4) inches in diameter. Since most installations have fairly small watershed areas, the typical minimum orifice diameter of three (3) inches will often be applicable. TARGET
-
-A minimum orifice size of 1 inch may be used on underdrains if they do not intercept any direct surface flow.
-
-However, designers can use the methods listed in the ISWMM Small Storm Hydrology section to calculate the allowable release rate to provide a twenty-four (24) hour drawdown period from the system during the design storm event (typically the WQv event). Once the allowable release rate is known, the orifice can be sized by solving the equation below:
-
-##### Equation 7.04-2-5
-
-A = Qa / \[C x (2gh)1/2\]
-
-A = Target orifice cross-sectional area (square feet, SF)
-
-Qa = Peak allowable release rate to provide extended detention (cubic feet per second, cfs)
-
-g = Gravitational constant (32.2 ft/sec2)
-
-h = Elevation head: difference in elevation between centroid of orifice and top of subsurface storage elements (feet)
-
-C = Coefficient for orifices (typically = 0.6)
-
-Example of orifice control on underdrain outlet. 1 - Underdrain PVC Pipe 2 - Threaded PVC Cap 3 - Drilled or Cut Orifice Opening (Size Determined by Designer)
-
-*[PDF page 36](https://www.iowadnr.gov/media/7661/download?inline#page=36)*
-
-#### B. DESIGN EXAMPLES
-
-Design examples included are as follows:
-
-1\) Accounting for curb cut or sump inlet interception rate
-
-2\) Sizing the surface ponding area within a stormwater planter
-
-3\) Sizing treatment volume provided by structural cells
-
-4\) Sizing treatment volume provided by structural soils
-
-5\) Recommended tree soil volume calculations
-
-6\) Recommended tree soil volume calculations for linear tree trenches
-
-7\) Using linear tree trench applications to meet WQv requirements
-
-8\) Adjacent permeable paver installation calculations
-
-9\) Overflow from inlet structure into planter box
-
-10\) Sizing elevated perforated drains
-
-11\) Sizing overflow subdrain
-
-Note that each application will be unique and not all of the above calculations will be required for each project.
-
-INLET CAPACITY CALCULATION
-
-##### Example #1 - Accounting for curb cut or sump inlet interception rate
-
-For this example, assume that interception and bypass calculations have been completed based on the procedures and equations listed in SUDAS Section 2C-3.
-
-Step 1 – Calculate peak rate of flow to inlet expected during WQv event:
-
-A storm inlet is planned to be used to intercept runoff and divert it to a stormwater planter. A subarea draining to an inlet has 3,000 square feet (0.0689 acres) of area draining to it (100% impervious). Calculations were performed using TR-55 methods following the Small Storm Hydrology section of ISWMM. The adjusted Curve Number (CN) using Equation C3-S6-3 was determined to be 99.
-
-Using the following assumptions:
-
-- Time of concentration (Tc) = 5 minutes
-
-- Type II rainfall distribution
-
-- 1.25” rainfall, 24-hour storm duration
-
-- 1-minute calculation increments
-
-Using Hydraflow Hydrographs software to complete the TR-55 calculations, the peak flowrate from this area was found to be 0.126 cubic feet per second (cfs). (If there was any bypass flow from upstream areas, that would need to be added to this value.)
-
-Step 2 – Calculate the WQv volume from the area draining to the inlet:
-
-The Water Quality Volume to be treated is calculated based on Equations C3-S6-1 and C3-S6-2 in the Small Storm Hydrology section of ISWMM.
-
-If there is any bypass flow from upstream areas the expected rate and volume of bypass flow should be added to these calculations.
-
-*[PDF page 37](https://www.iowadnr.gov/media/7661/download?inline#page=37)*
-
-Step 2a – Calculate WQv runoff coefficient (Rv):
-
-Rv = 0.05 + 0.009 (I)
-
-Where Rv = runoff coefficient and I = impervious cover (%)
-
-Rv = 0.05 + 0.009 (100) = 0.95
-
-Step 2b – Calculate WQv treatment volume (WQv):
-
-*(Figure or table text: WQv = Rv x P x A / 12; Where:; WQv = water quality volume (acre-feet); A = drainage area (acres))*
-
-P = Water Quality event rainfall = 1.25 inches
-
-WQv = 0.95 x 1.25 x 0.0689 acres / 12 = 0.00682 acre-feet
-
-Multiplying by 43,560 square feet / acre results in:
-
-WQv = 0.00682 acre-feet x 43,560 square feet / acre = 297 cubic feet (CF).
-
-1 - Watershed Boundary  
-2 - Building Facade  
-3 - Sump Inlet Structure  
-4 - Openings in Planter Box for Sidewalk Runoff  
-5 - Planter Box Ponding Area
-
-Watershed illustration for Example #1.
-
-Step 3 – Determine the portion of flow intercepted by the inlet.
-
-Multiply the WQv peak flow rate and treatment volume by the interception rate calculated for the storm inlet (or curb cut) to determine how much flow is diverted to the BMP and the remaining flow that will bypass.
-
-If the inlet interception calculations were solved and found that 85% of this flow was expected to be intercepted and diverted to the stormwater planter:
-
-- Flow to the planter would be:
-
-- 85% x WQv peak flow = 85% x 0.126 cfs = 0.107 cfs
-
-The result of the inlet interception calculations is given for this example. In practice, the procedures listed in SUDAS Section 2C-3 would be used to determine the interception ratio for the design storm event (WQv in this example).
-
-- Flow bypassing the planter would then be 0.019 cfs. This flow would need to be assigned to the next practice or storm collection point downstream.
-
-- The WQv treatment volume to be directed to the planter would be;
-
-- 85% x WQv volume = 85% x 297 CF = 252 CF
-
-- The WQv treatment volume bypassing the inlet would be 45 CF. This WQv volume would need to be assigned to the next practice downstream.
-
-*[PDF page 38](https://www.iowadnr.gov/media/7661/download?inline#page=38)*
-
-SIZING STORMWATER PLANTERS AND TREE TRENCHES
-
-Example #2 – Sizing the surface ponding area within a stormwater planter
-
-For this example, a stormwater planter is proposed to be located along a street in a downtown shopping district between the sidewalk and the back of curb of the street.  Building facades are directly adjacent to the sidewalk. The plan view of the watershed to the stormwater planter is similar to that shown for Example #1.
-
-The area draining to the practice is 3,000 square feet (0.0689 acres), with 100% impervious cover. The watershed subarea properties used in Example #2 are the same as used in Example #1.
-
-The surface ponding area is sized using Equation 7-04-2-3:
-
-Af =           Required area to treat WQv volume (square feet, SF)
-
-WQv =       297 CF (solved in Example #1)
-
-If some of the flow from this area  
-were bypassing the bioretention cell,  
-the WQv used for design could be  
-reduced.
-
-k =             2 foot / day
-
-tf = 	           1 day
-
-For this example, the designer has chosen to use this cross-section for the subsurface elements within the planter:
-
-For instance, in Example #1, because 15% of the flow was bypassing the inlet leading to the stormwater planter, the WQv routed into the planter was only 252 CF.
-
-- 3-inch surface ponding depth
-
-- Filter bed materials
-
-- 3-inch wood mulch layer
-
-In such a case, the remaining 45 CF should be directed to another water quality practice downstream.
-
-- 18-inch modified soil layer
-
-- 3-inch choker aggregate layer
-
-- 9-inch storage aggregate layer (portion above flowline of subdrain)
-
-In this case:
-
-hf =        average ponding depth = 3 inches / 2 = 1.5 inches = 0.125 feet
-
-df =        depth of filter bed material = 3+18+3+9 = 33 inches = 2.75 feet
-
-𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴= 297 𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶∗2.75 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓
-
-2 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓 𝐶𝐶𝐶𝐶𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑∗(0.125 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓+ 2.75 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓) ∗1 𝐶𝐶𝐶𝐶𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑
-
-Af =         142 square feet
-
-The stormwater planter could have an interior dimension where ponding could occur of 6 feet x 24 feet (144 square feet) and meet this requirement.
-
-1 - Ponding Area 2 - Sump Inlet Structure 3 - Ponding Depth
-
-Ponding area for Example #2.
-
-*[PDF page 39](https://www.iowadnr.gov/media/7661/download?inline#page=39)*
-
-##### Example #3 – Sizing treatment volume provided by structural cells
-
-The watershed for this example is the same as the setting used for Example #2, but a tree trench is proposed to be used. The planter box used to create a ponding area within the tree trench is reduced in size to 6 feet x 12 feet (72 square feet). Structural cells are planned around the planter box to allow for tree root growth and to provide storage for any remaining treatment volume above the capacity of the area within the planter box.
-
-To determine the capacity of the planter box, Equation 7.04-2-3 can be re-arranged as follows:
-
-*(Figure or table text: q; \[𝑘𝑘𝑘𝑘 (ℎ𝐴𝐴𝐴𝐴+ 𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶)\]; 𝑊𝑊𝑊𝑊𝑄𝑄𝑄𝑄𝑊𝑊𝑊𝑊= 𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴∗; WQv =         treatment volume capacity (CF); 𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶; Af =             72 square feet; k = 	             2 foot / day; tf = 	            1 day)*
-
-hf =            (same as Example #2) = 0.125 feet
-
-For this example, the designer has chosen to use this cross-section for the subsurface elements within the planter:
-
-- 3-inch wood mulch layer
-
-- 48-inch modified soil layer (to support tree growth)
-
-- 3-inch choker aggregate layer
-
-- 9-inch storage aggregate layer (portion above flowline of subdrain)
-
-- df = 	3+48+3+9 = 63 inches = 5.25 feet
-
-൤2 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓
-
-𝐶𝐶𝐶𝐶𝑑𝑑𝑑𝑑𝑑𝑑𝑑𝑑∗(0.125 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓+ 5.25 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓)൨
-
-𝑊𝑊𝑊𝑊𝑄𝑄𝑄𝑄𝑊𝑊𝑊𝑊= 72 𝑆𝑆𝑆𝑆𝐶𝐶𝐶𝐶∗
-
-WQv = 147 cubic feet
-
-5.25 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓
-
-As solved in Example #2, the total WQv to be treated is 297 CF, so the remaining 150 CF (51% of the WQv to be treated) needs to be stored in the surrounding structural cells.
-
-Note that since the planter box is at capacity, the remaining flow will need to be introduced into the structural cells by another entry method, such as permeable pavers or an elevated perforated drain. See Example #10 for more information. For this example, the elevated drain would need to have capacity for 51% (150 CF / 297 CF = 51%) of the peak flow expected from the WQv event.
-
-This example will use Silva Cells to provide the additional storage volume adjacent to the planter box. Other manufactured systems can be sized in a similar manner. Silva cells will include layers for soil materials and aggregate. Sometimes, a “ponding layer” is provided at the top of the system which provides void space where water can be stored before it infiltrates into the soil layers.
-
-The treatment volume capacity for each layer can be computed as:
-
-##### Equation 7.04-2-6
-
-##### V = A x D x η
-
-- V = Volume Capacity (cubic feet)
-
-- A = Footprint Area (square feet)
-
-- D = Depth of Material (feet)
-
-- ƞ = porosity
-
-*[PDF page 40](https://www.iowadnr.gov/media/7661/download?inline#page=40)*
-
-For this example, the following parameters will be used, based on Silva Cells (3x system):
-
-- Ponding depth of 8” (0.667 feet), porosity = 0.92 (some space occupied by structural cell materials)
-
-- Planting depth of 31” (2.583 feet), porosity = 0.25
-
-Solve for the volume in each zone and then add them together to find the total volume treated.
-
-- Aggregate depth of 9” (0.75 feet) above subdrain, porosity = 0.30
-
-V = A x Dpond x ηpond + A x Dsoil x ηsoil + A x Dagg x ηagg  
-\[  
-\[  
-\[  
-\]  
-\]  
-\]
-
-V = \[A x (0.667 feet) x 0.92\] + \[A x (2.583 feet) x 0.25\] + \[A x (0.75 feet) x 0.30\]
-
-V = (1.484 feet ) x A
-
-To find the required footprint area to store the required treatment volume, the equation can be rearranged:
-
-A = V / (1.484 feet)
-
-Silva cell systems are currently provided in three heights: 1x, 2x and 3x.
-
-A = 150 cubic feet / (1.484 feet) = 102 square feet
-
-This could be provided by installing the structural cells in a zone within 3.5 feet around three sides of the 6' x 12' planter box.
-
-A = 3.5 feet x 13 feet + 2 x 3.5 feet x 10.5 feet = 119 square feet.
-
-Rechecking for total capacity:
-
-Volume available in ponding layer: V = A x D x n = 119 SF x 0.667 feet x 0.92 =      73 CF
-
-\= 175 CF
-
-Volume available in soil layer: V = A x D x n = 119 SF x 2.583 feet x 0.25 =      76 CF
-
-#### \]
-
-Volume available in aggregate layers: V = A x D x n = 119 SF x 0.75 feet x 0.30 =        26 CF
-
-Volume available in planter box: 147 CF
-
-Total WQv capacity: 322 CF
-
-The porosity of the ponding depth was calculated based on information provided by the manufacturer. The ponding depth zone is primarily open space, except for the volume occupied by the structural cell materials that support the pavement layers above.
-
-1 - Concrete or Paver Surface  
-2 - Subbase Aggregate  
-3 - 8" Ponding Depth (Void Space)  
-4 - Soil Cell Units  
-5 - Elevated Perforated Drain  
-6 - 31" Planting Soil Depth  
-7 - 3" Choker Aggregate Layer  
-8 - 9" Storage Aggregate Layer  
-9 - Underdrain Set at Least 3" Above Bottom  
-of Storage Aggregate Layer
-
-Structural cell cross-section for Example #3.
-
-The volume stored below the subdrain may be counted if it can be demonstrated though testing that subsoil layers have the capacity to drain the volume below the subdrain within 24 hours.
-
-*[PDF page 41](https://www.iowadnr.gov/media/7661/download?inline#page=41)*
-
-1 - 6' x 12' Planter Box Ponding  
-Area  
-2 - 6' x 12' Planter Box Precast or  
-Cast-in-Place Wall  
-3 - Footprint of Structural Cells
-
-Footprint area of structural cells from Example #3.
-
-##### Example #4 – Sizing treatment volume provided by structural soils
-
-This example has similar parameters to Example #3, except structural soils are proposed to provide the additional required storage around the planter box.
-
-Only the volume that is below the expected ponding depth and above the flowline of the subdrain should be counted towards treating the WQv volume. For this example, there is 43 inches (3.583 feet) of structural soil and 9 inches (0.75 feet) of aggregate materials located above the flowline of the subdrain.
-
-Different types of structural soils may have a different porosity to be used for calculations. Porosity values for Cornell University (CU) soils and British Columbia (B.C.) soils can be found in Table 7.04-1-2. The porosity for the aggregate material can be assumed to be 0.35.
-
-1 - Concrete or Paver Surface  
-2 - Subbase Aggregate  
-3 - 31" Structural Soil Depth  
-4 - Elevated Drain  
-5 - 3" Choker Aggregate Layer  
-6 - 9" (min) Storage Aggregate Layer  
-7 - Underdrain Set at Least 3" Above  
-Bottom of Aggregate
-
-Structural soil cross-section for Example #4.
-
-*[PDF page 42](https://www.iowadnr.gov/media/7661/download?inline#page=42)*
-
-The treatment volume capacity for each layer can be computed as:
-
-Equation 7.04-2-6
-
-##### V = A x D x η
-
-- V = Volume Capacity (cubic feet)
-
-- A = Footprint Area (square feet)
-
-- D = Depth of Material (feet)
-
-- ƞ = porosity
-
-For this example, using CU soils and the cross-section previously described:
-
-##### \[
-
-##### \] \[
-
-##### \]
-
-V = A x Dsoil x ηsoil + A x Dagg x ηagg
-
-V  
-A  
-(3 583 f  
-)  
-0 26  
-A (0 75 f  
-)  
-0 35
-
-V = \[A x (3.583 feet) x 0.26\] + \[A x (0.75 feet) x 0.35\]
-
-V = (1.194 feet ) x A
-
-To find the required footprint area to store the required treatment volume, the equation can be rearranged:
-
-A = V / (1.194 feet)
-
-A = 150 cubic feet / (1.194 feet) = 126 square feet
-
-This could be provided by installing the structural soil under 4 feet around three sides of the 6' x 12' planter box.
-
-A = 4 feet x 13 feet + 2 x 4 feet x 11 feet = 140 square feet.
-
-Rechecking for total capacity:
-
-Volume available in structural soil: V = A x D x n  = 140 SF x 3.583 feet x 0.26 = 130 CF
-
-#### \] = 166 CF
-
-Volume available in aggregate layers: V = A x D x n  = 140 SF x 0.75   feet x 0.35 = 36 CF
-
-*(Figure or table text: Volume available in planter box: 147 CF; Total WQv capacity: 313 CF; 4' 4'; 13'; 4'; 4')*
-
-1 - Planter Box Ponding Area  
-2 - Planter Box Precast or  
-Cast-in-Place Wall  
-3 - Footprint of Structural Soils
-
-Footprint for CU soils from Example #4.
-
-*[PDF page 43](https://www.iowadnr.gov/media/7661/download?inline#page=43)*
-
-If BC soils were used for this same application:
-
-##### \[
-
-##### \] \[
-
-##### \]
-
-##### V = A x Dsoil x ηsoil + A x Dagg x ηagg
-
-V = \[A x (3.583 feet) x 0.33\] + \[A x  (0.75 feet) x 0.35\]
-
-V = (1.445 feet ) x A
-
-To find the required footprint area to store the required treatment volume, the equation can be rearranged:
-
-A = V / (1.445 feet)
-
-A = 150 cubic feet / (1.445 feet) = 104 square feet
-
-This could be provided by installing the structural soil for 3.5 feet around three sides of the planter box.
-
-A = 3.5 feet x 13 feet + 2 x 3.5 feet x 10.5 feet = 119 square feet.
-
-1 - 6' x 12' Planter Box Ponding Area 2 - 6' x 12' Planter Box Precast of Cast-in-Place Wall 3 - Footprint of Structural Soils
-
-*(Figure or table text: 3.5' 3.5'; 13'; 3.5'; 3.5'; Footprint for BC soils from Example #4.)*
-
-*[PDF page 44](https://www.iowadnr.gov/media/7661/download?inline#page=44)*
-
-##### Example #5 – Recommended tree soil volume calculations
-
-Once a tree trench has been sized to be able to provide the appropriate storage to manage the WQv treatment volume, the amount of soil provided to support the desired tree(s) can be checked.
-
-Structural soils use high proportions of sand or aggregates which displace soil needed for nutrient and water holding capacity to sustain plants. Unless the volume of structural soil provided for the planting is increased proportionally, a tree will achieve a smaller stature when compared to a stormwater planter or tree trench using a majority soil growing media.
-
-The correction factor (%) will vary based on the selected structural soil type.
-
-Therefore, it is recommended to look up the aggregate mixes of the selected structural soil and apply a scaling factor relative to the soil content of the mixes. For example, if a structural soil contained 30% soil and 70% aggregate, a total volume of 3.33 cubic feet (1 cubic foot / 0.30) would be needed to equal 1 cubic foot of actual soil material to support tree growth.
-
-For structural cells, there is no aggregate material, so the correction factor is 1.0.
-
-Using the information from Example #4, the planter box may only be large enough to support one tree. The total soil volume available to the tree would be:
-
-Volume (planter box) = 72 square feet area x 4 feet soil depth = 288 cubic feet
-
-Volume (structural soil, CU soil example) = 119 square feet area x 3.583 feet soil depth x 30% = 128 cubic feet
-
-Total soil volume = 416 cubic feet
-
-##### Table 7.04-2-2
-
-##### TARGET SOIL VOLUME BY TREE TYPE
-
-See the appendix for a copy of the tree species list, to determine which tree size is applicable.
-
-Minimum Tree Soil Volume Per Tree When Soil Volume is Shared by Multiple
-
-Relative Tree Size Minimum Tree Soil Volume with
-
-*(Figure or table text: Individual Tree (CF); Trees (CF); Small; Medium; Medium-Large 1,200; Large 1,420; Copy of Table 7.04-2-1 for user convenience.)*
-
-This volume is not sufficient to support a small tree.
-
-The additional area required to support larger trees could be solved as:
-
-##### Equation 7.04-2-7
-
-Additional area (square feet) = Volume shortfall (cubic feet) / \[Depth of soil media (feet) x correction factor (%)\]
-
-To support a medium size tree in this example:
-
-Additional structural soil area (square feet) = (980 CF – 416 CF) / (3.583 feet x 30%) = 525 square feet
-
-Therefore, the total structural soil area recommended would be 119 square feet (size at start of this example) + 525 square feet = 644 square feet.
-
-*[PDF page 45](https://www.iowadnr.gov/media/7661/download?inline#page=45)*
-
-Expanding the CU soil area on each side of the planter box as shown below would provide the additional recommended soil volume.
-
-Volume (planter box) = 72 square feet area x 4 feet soil depth = 288 cubic feet
-
-Volume (structural soil, CU soil example) = 644 square feet area x 3.583 feet soil depth x 30% = 692 cubic feet
-
-*(Figure or table text: Total soil volume = 980 cubic feet; 18' 18'; 13'; 7'; 7')*
-
-Expanded structure soils to support trees from Example #5. 1 - 6' x 12' Planter Box Ponding Area 2 - 6' x 12' Planter Box Precast or Cast-in-Place 3 - Footprint of Structural Soils
-
-Repeating this calculation for larger trees using the parameters from this example, the recommended additional area would be as listed in Table 7.04-2-3.
-
-##### Table 7.04-2-3
-
-##### RECOMMENDED STRUCTURAL SOIL AREA TO SUPPORT A TREE FROM THIS EXAMPLE
-
-The footprint area of structural soils could be increased to provide the recommended soil volume for the desired size of tree.
-
-##### Recommended Additional
-
-##### Relative Tree Size
-
-##### Recommended Tree Soil
-
-##### Volume with Individual Tree
-
-##### Shortfall in Soil Volume
-
-##### with Original Design (CF)
-
-*(Figure or table text: Structural Soil Area (SF); (CF); Medium; Medium-Large 1,200)*
-
-Large 1,420 1,004
-
-The shortfall in soil volume in Table  
-7.04-2-3 is calculated for this  
-example, based on the soil volume  
-provided in Example #5 (416 CF)  
-subtracted from the recommended  
-soil volume.
-
-A similar procedure can be followed to evaluate the soil volume to support trees using the soil volume contained within structural cells. However, since the soil layers within the structural cells do not use aggregate materials to provide strength, the volume of the soil mix layers within the cell is almost completely usable to support plant growth. So the reduction factor noted for structural soils does not apply. This means the footprint of the soil support area for a tree may be significantly smaller when structural cells are used, compared to structural soils.
-
-The additional structural soil area outside the planter box is calculated using the methods listed in this example compared to the original footprint in Example #5 (119 SF).
-
-*[PDF page 46](https://www.iowadnr.gov/media/7661/download?inline#page=46)*
-
-Example #6 – Recommended tree soil volume calculations for linear tree trenches
-
-When longer or larger tree trenches are created using a continuous subsurface installation of amended soils, structural soils and/or structural cells the calculation methods can be amended as follows:
-
-- Only the soil material located within 50 feet of the center of any tree should be counted toward meeting the target soil volume for that tree
-
-- Recommended soil volumes can be reduced when multiple trees are located within 50 feet (center to center)
-
-- If the soil volume is shared between multiple trees and trees are located closer than 50 feet apart, don’t double count the soil volume located between two trees.
-
-Consider an example, where the landscape area (verge) between a sidewalk and street is 8 feet wide. A modified soil depth of 4 feet is proposed. Trees are to be spaced 30 feet center to center.
-
-The soil volume for each tree would be:
-
-Volume (cubic feet) = Length (feet) x Width (feet) x Depth (feet)
-
-Volume = 30 feet x 8 feet x 4 feet = 960 cubic feet
-
-From the values listed in Table 7.04-2-1, it can be seen that this volume exceeds the 950 square feet required to support a large tree. If there had been a shortfall in soil volume, the width of the verge could have been widened, or  structural soils (or structural cells) could be installed under adjacent paved areas to provide for the required root growth area.
-
-30'
-
-8'
-
-Example of footprint of tree trench from Example #6.
-
-1 - 30' x 8' x 4' Tree Soil Support Zone 2 - 30' Tree Spacing
-
-*[PDF page 47](https://www.iowadnr.gov/media/7661/download?inline#page=47)*
-
-Example #7 – Using linear tree trench applications to meet WQv requirements
-
-If flow from the WQv event could be captured in a storm inlet and then distributed into a linear tree trench through an elevated perforated pipe, the available volume within the linear tree trench could be used to address the WQv treatment volume requirements.
-
-Using the information in Example #6, the available storage volume within the soil provided around each tree can be found as:
-
-##### V = A x D x η
-
-- V = Volume Capacity (cubic feet)
-
-- A = Footprint Area (square feet) = (8 feet x 30 feet) = 240 square feet
-
-- D = Depth of Material (feet) = 4 feet (BC soil) and 0.75 feet (9" of aggregate above subdrain)
-
-- ƞ = porosity = projected to be 0.30 (for a tree based bioretention soil mix) 0.33 (for BC soil layers) and 0.35 (for aggregate layers)
-
-V = \[A x Dsoil x nsoil\] + \[A x Dagg x nagg\]
-
-V = \[(240 SF) x 4 feet x 0.33\] + \[(240 SF) x 0.75 x 0.35\] = 379.8 cubic feet
-
-In this example, if stormwater could be distributed along the trench using an elevated perforated subdrain, each tree (240 square feet of trench area in this example) has the capacity to treat 380 cubic feet of the WQv treatment volume.
-
-8'
-
-30'
-
-Footprint area of tree trench footprint from Example #7.
-
-*[PDF page 48](https://www.iowadnr.gov/media/7661/download?inline#page=48)*
-
-SIZING WATER ENTRY METHODS
-
-##### Example #8 – Adjacent permeable paver installation calculations
-
-Permeable pavers can be used as one method to allow runoff to enter the subsurface elements of a stormwater planter or tree trench.
-
-Equation C3-S6-3 can be found in the Small Storm Hydrology section of ISWMM.
-
-What if the parameters for the planter box designed in Example #2 were changed so that the 3,000 square feet of impervious area was just from within the street? An additional 1,824 square feet of area draining toward the street is to be intercepted by an 8-foot-wide strip of permeable pavers installed in the verge area between the sidewalk and street.
-
-For the area draining to the paver installation, calculations were performed using TR-55 methods following the Small Storm Hydrology section of ISWMM. The adjusted Curve Number (CN) using Equation C3-S6-3 was determined to be 99.
-
-Using the following assumptions:
-
-- Time of concentration (Tc) = 5 minutes
-
-- Type II rainfall distribution
-
-- 1.25” rainfall, 24-hour storm duration
-
-- 1-minute calculation increments
-
-Using Hydraflow Hydrographs software to complete the TR-55 calculations, the peak flowrate from this area was found to be 0.076 cubic feet per second (cfs).
-
-The area required to intercept this flow can be determined using Equation C8-S1-3 from the ISWMM Permeable Pavement Systems section.
-
-*(Figure or table text: ℎ𝑟𝑟𝑟𝑟∗12 𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑠𝑠𝑠𝑠ℎ; 𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓൰; 𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴=; 10 𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑠𝑠𝑠𝑠ℎ𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓 ℎ𝐴𝐴𝐴𝐴𝑜𝑜𝑜𝑜𝑟𝑟𝑟𝑟)*
-
-In this equation, App is the required area of permeable pavers (in square feet) and Q is the peak flow rate expected to be conveyed through the paver surface.
-
-*(Figure or table text: ℎ𝑟𝑟𝑟𝑟∗12 𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑠𝑠𝑠𝑠ℎ; 𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓൰; 𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴=; App = 328 square feet; 10 𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑠𝑠𝑠𝑠ℎ𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓 ℎ𝐴𝐴𝐴𝐴𝑜𝑜𝑜𝑜𝑟𝑟𝑟𝑟; 1,824 SF to permeable pavers)*
-
-1 - Watershed Boundary  
-2 - Building Facade  
-3 - Sump Inlet Structure  
-4 - Openings in Planter Box for Sidewalk Runoff  
-5 - Planter Box Ponding Area
-
-PERMEABLE PAVER AREA
-
-3,000 SF directed to intake or planter box
-
-Watershed area for Example #8.
-
-*[PDF page 49](https://www.iowadnr.gov/media/7661/download?inline#page=49)*
-
-In this example, the paver surface is expected to be 70 feet long x 8 feet wide = 560 square feet
-
-- This exceeds the required area, so this design is sufficient to capture the WQv runoff from this area.
-
-- The WQv treatment volume could be satisfied by storing this volume below the permeable paver installation. In this case, the methods listed in ISWMM Section 8 for designing the depth of storage and underdrains beneath the permeable pavers should be followed.
-
-- In some cases, the paver system is simply used as a means to capture runoff and direct it to structural soils, structural cells or even the soil layers within a planter box.
-
-- In those cases, the structural soils or structural cells should be sized to contain the runoff volume directed to them.
-
-- The permeable pavers should be hydraulically connected to the structural soils or structural cells so that water may move freely between the rock and soil layers of each practice. This can be accomplished by having the aggregate and soil layers between each practice directly connect, or by providing a perforated subdrain installed below the pavers to the elevated perforated drain within the structural soils or structural cells.
-
-A similar method could be used  
-to connect permeable pavement  
-subdrains to the elevated subdrains  
-within structural cell or structural soil  
-installations.
-
-Cross-section of method  
-to connect subdrain from  
-permeable paver installation to  
-elevated perforated subdrain.
-
-1 - Permeable Pavers  
-2 - Minimum 6" Aggregate Above Underdrain  
-3 - 8" Paver Underdrain  
-4 - Minimum 3" Aggregate Below Underdrain  
-5 - Planter Box Wall  
-6 - Ponding Depth  
-7 - 3" Mulch Layer
-
-8 - 6" Bioretention Soil Mix Above Elevated Perforated Drain 9 - Bioretention Soil Mix Below Elevated Perforated Brain 10 - Connection from Paver Underdrain to Elevated Perforated Drain 11 - Elevated Perforated Drain
-
-*[PDF page 50](https://www.iowadnr.gov/media/7661/download?inline#page=50)*
-
-##### Example #9 – Overflow from inlet structure into planter box
-
-The capacity of the opening from a curb cut or structure opening will typically be evaluated using equations for sizing flow through orifices or weirs. In some cases, it will be necessary to evaluate the opening as both an orifice and a weir, with the method resulting in the least capacity used for design.
-
-Orifice equation:  Equation 7.04-2-8
-
-Where:
-
-##### 𝑄𝑄𝑄𝑄𝐴𝐴𝐴𝐴= 𝐶𝐶𝐶𝐶𝐴𝐴𝐴𝐴∗𝐴𝐴𝐴𝐴 √(2𝑔𝑔𝑔𝑔𝑔𝑔𝑔𝑔)
-
-Qo = flow through the orifice (cubic feet per second)
-
-A = area of the orifice (square feet)
-
-Co = orifice coefficient (typically, 0.6)
-
-g = gravitational constant (32.2 ft/s2)
-
-H = head (elevation difference between water elevation upstream of orifice and centroid of orifice opening)
-
-Weir equation:  Equation 7.04-2-9
-
-Where:
-
-Qw = flow across weir opening (cubic foot per second)
-
-Cw = weir coefficient (3.3 for sharp crested weirs, 2.6 for broad-crested weirs)
-
-L = length of weir measured perpendicular to flow direction (feet)
-
-H = head (elevation difference between water elevation upstream of weir and crest elevation of weir)
-
-For this example, the parameters listed for Example #1 are to be used. An inlet sump structure is being used to capture flow and deliver it to a ponding area within the planter box. There will be a 3-foot wide by 3 inch tall opening provided in the back of the inlet, which allows water to flow from the inlet into the planter box. The bottom of this opening will be set 3 inches below the gutter elevation to ensure that water ponding in the planter box or in the inlet structure isn't backing up into the gutter during the WQv event.
-
-The peak flowrate from the WQv storm event was computed as 0.126 cfs in Example #1.
-
-*[PDF page 51](https://www.iowadnr.gov/media/7661/download?inline#page=51)*
-
-Using the orifice equation, the capacity of this opening would be found to be:
-
-*(Figure or table text: 𝑄𝑄𝑄𝑄𝐴𝐴𝐴𝐴= 0.60 ∗( √\[2 ∗32.2 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓; 𝑠𝑠𝑠𝑠𝑓𝑓𝑓𝑓𝑠𝑠𝑠𝑠2 ∗൬1.5 𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑠𝑠𝑠𝑠ℎ𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓; 12 𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑠𝑠𝑠𝑠ℎ/𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓൰\]; Qo = 1.70 cfs)*
-
-Using the weir equation, the capacity of this opening would be found to be:
-
-The head condition (h) in the orifice equation in this example is equal to half the height of the opening (3" / 2) - since it is measured to the centroid of the opening.
-
-p  
-y  
-p  
-g
-
-For the weir equation, the head condition is equal to the full height of the opening (3").
-
-Qw = 1.23 cfs
-
-𝑄𝑄𝑄𝑄𝑄𝑄𝑄𝑄= 3.3 ∗3 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓∗( 3 𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑠𝑠𝑠𝑠ℎ𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓 12 𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑠𝑠𝑠𝑠ℎ𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓/𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓)1.5
-
-In this case, the weir condition results in the lower capacity. It is well above the expected WQv peak flow rate of 0.126 cfs, so the opening is sufficiently sized to allow the peak flow from the WQv event to enter the planter box from the inlet structure.
-
-*(Figure or table text: 3"; opening area to the planter box; 3'; Cross-Section of the opening area to the; planter box described in Example #9.)*
-
-*[PDF page 52](https://www.iowadnr.gov/media/7661/download?inline#page=52)*
-
-##### Example #10 – Sizing elevated perforated drains
-
-When a perforated drain is used as the water entry method to distribute flow into the subsurface elements of a stormwater planter or tree trench, an adequate length of pipe needs to be provided so that the perforations have sufficient open area to allow the design flow to be distributed into the surrounding soils.
-
-The length of pipe required can be found from the following equation:
-
-##### Equation 7.04-2-10
-
-Where:
-
-##### 𝐿𝐿𝐿𝐿= 𝑄𝑄𝑄𝑄/(𝐵𝐵𝐵𝐵𝐵 𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶∗ 𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴∗ ඥ2𝑔𝑔𝑔𝑔𝑔)
-
-L = Length of perforated pipe required (feet)
-
-Q = Design flow rate for the WQv treatment volume (cfs)
-
-B = Clogging factor (portion of openings blocked by soil materials = 0.25)
-
-Cd = Orifice coefficient (0.6)
-
-Ao = Perforation open area per unit length of pipe (square feet per foot)
-
-g = gravitational constant (32.2 ft/s2)
-
-H = head (use 3/4 of pipe diameter to represent the elevation difference at the top of the pipe to the centroid of perforations) in feet
-
-Pipe manufacturer data sheets can be used to identify the open area per unit length of pipe which will vary based on pipe material and diameter.
-
-Using the parameters from Example #1 and the following information:
-
-- If 6” N-12 HDPE pipe material is to be used, the open area is 1.0 square inches (1/144 square feet) per linear foot
-
-𝐿𝐿𝐿𝐿= 0.126 𝑠𝑠𝑠𝑠𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴/(0.25 ∗ 0.60 ∗( 1
-
-L = 25 feet
-
-144 𝑆𝑆𝑆𝑆𝐶𝐶𝐶𝐶) ∗ ඨ2(32.2 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓  
-𝑠𝑠𝑠𝑠2)(0.75 ∗6 𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑠𝑠𝑠𝑠ℎ𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓∗  
-1 𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓  
-12 𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑠𝑠𝑠𝑠ℎ𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓)
-
-At least this length of elevated perforated drain would be needed to direct the design flow rate into the stormwater planter or tree trench.
-
-If the perforated drain is only be used to route part of the design flow into the practice, it would only need to be sized for that portion of the design flow. For example, following what was described in Example #3 – 49% of the design flow volume was expected to be directed to the surface ponding in a planter box. That leaves 51% of the design volume that would need to be directed into the structural cells by a perforated subdrain.
-
-The design flowrate for the perforated drain would be 0.126 cfs x 51% = 0.064 cfs. In that situation:
-
-𝐿𝐿𝐿𝐿= 0.064 𝑠𝑠𝑠𝑠𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴/(0.25 ∗ 0.60 ∗( 1
-
-L = 13 feet - this would need to be the length of pipe located within the structural cell (or soil) footprint
-
-144 𝑆𝑆𝑆𝑆𝐶𝐶𝐶𝐶/𝐿𝐿𝐿𝐿𝐶𝐶𝐶𝐶) ∗ ඨ2(32.2 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓 𝑠𝑠𝑠𝑠2)(0.75 ∗6 𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑠𝑠𝑠𝑠ℎ𝑓𝑓𝑓𝑓𝑠𝑠𝑠𝑠𝑠 1 𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓 12 𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑖𝑠𝑠𝑠𝑠ℎ𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓)
-
-*[PDF page 53](https://www.iowadnr.gov/media/7661/download?inline#page=53)*
-
-D
-
-3/4 D
-
-Elevation head as assumed for elevated perforated subdrains.
-
-The inlet into the elevated perforated drain could be an inlet set above the surface of the soil within the planter box, but below the ponding depth. The inlet would need to have capacity to convey the design flow into the elevated drain.
-
-Another option would be to place the inlet within a catch basin designed to route flow into the BMP. See illustration on page 16.
-
-3.5' 3.5' 13'
-
-*(Figure or table text: 3.5' 7'; 7' 3.5'; Plan view of elevated perforated; drain from Example #10.)*
-
-4 - Inlet to Elevated Perforated Drain 5 - Elevated Perforated Drain 6 - Cleanout
-
-1 - 6' x 12' Planter Box Ponding Area  
-2 - 6" Planter Box Precast or  
-Cast-in-Place Wall  
-3 - Footprint of Structural Cells
-
-*[PDF page 54](https://www.iowadnr.gov/media/7661/download?inline#page=54)*
-
-SIZING OUTFLOW CONTROLS
-
-##### Example #11 – Sizing outflow subdrain
-
-The capacity of the outflow subdrain system will typically have ample capacity to allow flow to pass through the system. For this reason, it may be necessary to place a cap with an orifice where the subdrain exits to the storm sewer system.
-
-The capacity of the subdrain system can be calculated as per Equation 7.04-2-11.
-
-*(Figure or table text: Equation 7.04-2-11; Where:; 𝑄𝑄𝑄𝑄= 𝐿𝐿𝐿𝐿𝐿𝐿𝐿𝐿𝐿𝐿 𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶∗ 𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴∗ ඥ2𝑔𝑔𝑔𝑔𝑔; Q = Outflow capacity from the subdrain (cfs))*
-
-L = Length of perforated pipe required (feet)
-
-B = Clogging factor (portion of openings blocked by soil materials = 0.25)
-
-Cd = Orifice coefficient (0.6)
-
-Ao = Perforation open area per unit length of pipe (square feet per foot)
-
-g = gravitational constant (32.2 ft/s2)
-
-H = head (difference between high water of ponding elevation of system and the invert of the subdrain pipe)
-
-Using the parameters from Example #3, the head condition would be the sum of:
-
-- Ponding depth = 3 inches
-
-- Soil media depth = 48 inches
-
-- Aggregate depth above flowline of subdrain = 9 inches
-
-- Center orifice in subdrain – subtract pipe radius = - 4 inches
-
-- Total elevation head = 56 inches (4.67 feet)
-
-For this example, the length of the pipe could be the subdrain length measured horizontally along the planter box, which would be 24 feet.
-
-*(Figure or table text: 𝑄𝑄𝑄𝑄= 24 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓∗0.25 ∗ 0.60 ∗1; 𝐿𝐿𝐿𝐿𝐶𝐶𝐶𝐶) ∗ ඨ2 ∗32.2 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓; 𝑠𝑠𝑠𝑠2 ∗4.67 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓; Q = 0.42 cfs)*
-
-This capacity is 3.5 times the expected flowrate into the practice during the WQv event. So water will be free to move through the system as quickly as allowed by the soil media and aggregate layers.
-
-For this reason, a cap with an orifice opening placed on the end of the subdrain pipe could be used to increase retention time within the system. However, to accomplish this, a small sized orifice opening may be required.
-
-*[PDF page 55](https://www.iowadnr.gov/media/7661/download?inline#page=55)*
-
-The orifice equation can be rearranged to solve for the required orifice area:
-
-*(Figure or table text: 𝑄𝑄𝑄𝑄𝐴𝐴𝐴𝐴= 𝐶𝐶𝐶𝐶𝐴𝐴𝐴𝐴∗𝐴𝐴𝐴𝐴 √(2𝑔𝑔𝑔𝑔𝑔𝑔𝑔𝑔); 𝐴𝐴𝐴𝐴= 𝑄𝑄𝑄𝑄𝐴𝐴𝐴𝐴; Where:; 𝐶𝐶𝐶𝐶𝐴𝐴𝐴𝐴∗ ඥ2𝑔𝑔𝑔𝑔𝑔𝑔𝑔𝑔)*
-
-Qo = flow through the orifice (cubic feet per second) – target 25% of WQv peak inflow rate to practice, 0.126 cfs (from information in previous examples) x 25%
-
-A = area of the orifice (square feet)
-
-Co = orifice coefficient (typically, 0.6)
-
-g = gravitational constant (32.2 ft/s2)
-
-H = head (elevation difference between water elevation upstream of orifice and centroid of orifice opening), 4.67 feet from the previous information provided for this example
-
-*(Figure or table text: (0.126 ݏ∗0.25) ∗ ට2 ∗32.2݂ݐ; ݏ2 ∗5 ݐ; ܣ=; 0.60; 𝐴𝐴𝐴𝐴= (0.126 𝑠𝑠𝑠𝑠𝐴𝐴𝐴𝐴𝐴𝐴𝐴𝐴∗0.25))*
-
-0.60 ∗ ට2 ∗32.2 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓 𝑠𝑠𝑠𝑠2 ∗4.67 𝐴𝐴𝐴𝐴𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓
-
-A = 0.003 square feet
-
-The diameter of a circular orifice can be solved by:
-
-##### 𝐷𝐷𝐷𝐷= ඥ4𝐴𝐴𝐴𝐴/𝜋𝜋𝜋𝜋
-
-D = 0.062 feet = 0.74 inches
-
-A minimum orifice size of 1 inch may be used on underdrains if they do not intercept any direct surface flow.
-
-This is smaller than the minimum orifice size of 3 inches recommended in the Small Storm section of ISWMM. However, since there is no surface flow into the subdrain, the opportunity for clogging an orifice of this size should be minimal, so it could be used. The cap on the subdrain should be located inside of a storm inlet structure or manhole where it could be removed and replaced as needed to clear any obstruction.
-
-1 - Threaded Cap on Subdrain 2 - Orifice Drilled in Cap, Centered on Subdrain 3 - Elevation Head Used to Calculate Flow Through Orrifice 4 - Ponding Depth
-
-Illustration showing definition of head
-
-elevation for Example #11.
-
-*[PDF page 56](https://www.iowadnr.gov/media/7661/download?inline#page=56)*
-
-#### CONSTRUCTION
-
-#### SECTION 7.04-3
-
-#### A.	 EROSION AND SEDIMENT CONTROLS
-
-If the stormwater planter or tree trench is part of a project whose total disturbed area exceeds one acre (including all parts of a common plan of development) a stormwater pollution prevention plan (SWPPP) shall be prepared.
-
-Prior to construction, coverage under the State of Iowa’s NPDES General Permit No. 2 shall be obtained (or, if required, coverage through an individual permit).
-
-The SWPPP document will meet state and local regulatory requirements and will detail the structural and non-structural pollution prevention best management practices (BMPs) that are to be employed at the site.
-
-EXTERIOR PROTECTION
-
-Around the perimeter of the overall construction site, all perimeter and site exit controls should be installed prior to any landdisturbing activities. Such controls may include (but are not limited to) site construction exits, perimeter sediment controls, construction perimeter fencing, waste collection, sanitary facilities, and concrete washout containment systems.
-
-During construction and excavation, runoff should be diverted away from the planter or tree trench. If there are disturbed soils from active construction upstream of the practice, the water entry point to the practice should be blocked to prevent sediment laden runoff from entering the practice. If permeable pavers are being used in the area around the practice, it is particularly important to prevent construction runoff from being washed across those surfaces.
-
-INTERIOR PROTECTION
-
-There typically will not be sediment or erosion controls located within the planter or trench itself. Keep in mind that pretreatment measures are intended to capture the heaviest sediments and debris from post-construction runoff. They are not sized to deal with heavier sediment loads expected during site construction. If there is active construction upstream of the practice, these features will need to be regularly inspected and accumulated sediment or debris removed.
-
-#### B. CONSTRUCTION SEQUENCING
-
-The exact construction sequencing of these types of practices may vary greatly depending on the nature of the project. Staging a project in a newly developing area or a large construction site may be very different than a retrofit within an existing right-of-way in a more densely developed urban area. Generally, construction may follow these steps, but they will need to be adapted on a case-by-case basis.
-
-1\. Verify location of any utility conflict prior to starting major construction activities (this should be done before the design phase, but it is wise to have contractor recheck just before construction). In some cases, it may be necessary to pothole existing utilities to verify their exact position and depth to see if any adjustments to the design are needed. 2. Install other subsurface utilities prior to construction of the planter or trench. Specifically, any storm sewer system which will be used to connect underdrains or system drain outlets should be completed.
-
-a. Extend any underdrain or storm sewer connections to the footprint of the planter or trench installation. 3. Install any temporary flow diversions to prevent stormwater flow from entering the footprint of the planter or trench installation.
-
-*[PDF page 57](https://www.iowadnr.gov/media/7661/download?inline#page=57)*
-
-4\. Excavate the area required for the structural planter box or tree trench (including any subsurface storage elements as applicable). Throughout construction, avoid driving equipment on the footprint of the excavation area as much as possible. 5. Install conduits or make provisions for electrical installations (as applicable). Install any pre-treatment inlet sump structures (as applicable). 7. For installations with structural planter box elements that extend several feet into the ground, install these features. (For installations with shallow curbs used to create the box, these might be delayed.)
-
-a. Boxes are typically constructed with either cast-in place or pre-cast concrete walls or curbs.
-
-b. Using pre-cast wall sections may reduce the time required to install each box.
-
-c. If pre-cast sections are used, it is advised to verify utility locations prior to the design of the sections, so any required openings or shape adjustments can be accommodated.
-
-i. The pre-cast sections can have openings to accommodate root growth to storage aggregate or structural cells or soil adjacent to the planter box.
-
-ii. If multiple planters or boxes are planned, it is advised to design the planters so that they can be assembled as few “typical” panel sections as possible. Having panels of similar dimensions that can be used at multiple locations will allow for more efficient production and delivery of the pre-cast sections, which can reduce cost.
-
-d. For deeper installations, delay installation of the subsurface storage elements that are within the planter box until Step 12, then proceed as noted.
-
-8\. Install the adjacent storage aggregate, structural cell, or soils (as applicable).
-
-a. Install the storage aggregate materials up to the elevation of the underdrain.
-
-b. Install the underdrain and make connections to underdrains from adjacent aggregate, structural cells, and soil installations.
-
-i. Connect underdrain to the downstream storm sewer system.
-
-ii. Install any overflow inlets within the planter box (as applicable).
-
-c. Install the remaining subsurface storage materials and soils (leave soil materials loosely compacted). If trees or shrubs are proposed, integrate installation of those at the correct depths as storage materials are installed.
-
-d. Install any pre-treatment areas proposed within the planter box.
-
-e. Install surface mulch and smaller plant materials (as applicable).
-
-Precast planter boxes being installed
-
-in La Crosse, Wisconsin.
-
-*[PDF page 58](https://www.iowadnr.gov/media/7661/download?inline#page=58)*
-
-Permeable pavers being installed next to a planter box.
-
-Follow manufacturer’s installation guidelines if proprietary systems are being used.
-
-10\.	 For installations with a shallow curb (either cast-in-place or precast) which is used to create the planter box, install the subsurface storage elements prior to installing the shallow curb.
-
-11\.	 Install adjacent pavement surfacing. Protect any permeable pavement areas from any tracking or wash of sediment or debris. Do not allow storage of materials (including landscaping or mulch materials) on or near the permeable pavement installation.
-
-12\.	 For deeper planter boxes with pre-cast or cast-in-place walls, install the subsurface storage materials within the planter box only after upstream areas have been fully stabilized. Once construction proceeds follow steps listed in item 8.a through 8.e above.
-
-13\.	 Install any remaining electrical items, plants, trees and mulch materials.
-
-14\.	 Remove any temporary flow diversions to prevent stormwater flow from entering the footprint of the planter or trench installation.
-
-15\.	 Install any railings or pedestrian safety items.
-
-16\.	 Complete any final installation items. Perform cleanup and final inspection.
-
-17\.	 Complete watering and other maintenance activities for planted vegetation through any warranty or establishment and short-term maintenance period.
-
-Planter box construction
-
-in Coralville.
-
-*[PDF page 59](https://www.iowadnr.gov/media/7661/download?inline#page=59)*
-
-Cast in place flume construction in La Crosse, Wisconsin.
-
-Installing grates over flume constructed in La Crosse, Wisconsin
-
-Precast mockup of planter boxes to test methods of assembly for those to be in stalled in La Crosse, Wisconsin.
-
-Precast foundation units placed prior to installation of precast planter boxes to be installed in La Crosse, Wisconsin.
-
-*[PDF page 60](https://www.iowadnr.gov/media/7661/download?inline#page=60)*
-
-#### C. CONSTRUCTION OBSERVATION
-
-A designated representative of the owner should observe construction operations on a frequent basis to confirm the following:
-
-- Site area topsoil stripping, stockpiling and re-spread activities have been completed as specified (as applicable).
-
-- At each stage of construction observe the excavation, aggregate installation, soil materials and mulch before the subsequent layers of material have been installed. Document these stages of construction with photos or video.
-
-- Rough grading of surrounding areas generally conforms to plan elevations and test results have been provided that demonstrate that compaction requirements have been met. (Compaction tests are often performed by a geotechnical engineer and provided for owner review.)
-
-- Storm sewer and pipe structures are installed to the dimension, location and elevations specified on the plans. Verify that proper installation techniques and trench compaction techniques have been followed. (Compaction tests performed by a geotechnical engineer and provided for owner review.)
-
-- Proper compaction around all storm structures should be verified.
-
-- Storm facilities should be kept free of sediment and debris during construction and inspected again at a final site walkthrough.
-
-- The excavation for the planter boxes and subsurface storage elements should match the depth, width and length as identified on the construction documents within specified tolerances. The correct ponding depth within the planter box should be verified.
-
-- The installation of the planter boxes and subsurface storage elements should follow the sequences as identified in the contract documents.
-
-- Site lighting or electrical equipment should be installed with the correct materials with proper seals and at appropriate elevations as per contract documents.
-
-- Installation of adjacent permeable pavers or other paved surfaces is completed as per the requirements of the contract documents.
-
-- Proposed trees, shrubs and other plants are installed properly within the planter or tree trench.
-
-- The proper mulch materials are installed to the specified depth within the planter or trench.
-
-- Complete a walk-through with the designer and contractor to identify any items which are not in compliance with project requirements. Document said issues in a punch list and confirm when all such items are installed.
-
-- As needed by the local jurisdiction, author a letter of acceptance noting either conformance with construction documents, or any allowed deviation thereof.
-
-If the project is required to be permitted under the State of Iowa’s NPDES General Permit No. 2, qualified personnel shall be employed to complete the following until final establishment:
-
-- Maintain and update the SWPPP document and retain records.
-
-- Conduct site inspections as required by the general permit.
-
-- Throughout construction, work with the erosion and sediment control contractor to coordinate proper installation of all BMPs.
-
-- Verify that exterior sediment and erosion BMPs are in place prior to initiation of site disturbing activities.
-
-- Observe that interior BMPs are implemented as site work progresses.
-
-- Complete site inspection reports, make recommendations for additional BMPs as necessary.
-
-- Upon final establishment of permanent vegetation (as defined by the permit), recommend to the owner that the site Notice of Discontinuation be completed and submitted to the Iowa Department of Natural Resources (DNR).
-
-*[PDF page 61](https://www.iowadnr.gov/media/7661/download?inline#page=61)*
-
-POST-CONSTRUCTION DOCUMENTATION
-
-During construction, records should be kept by the contractor (and site observer) that will allow record drawings of constructed improvements to be provided to the owner. To demonstrate that the project has complied with contract documents, these
-
-##### records should include, but not be limited to, the following:
-
-- The horizontal and vertical position of the extents of the subsurface storage elements.
-
-- The position and elevation of underdrains at changes of horizontal or vertical alignment.
-
-- All rim, invert and flowline elevation of inlet sump structures, storm structures and pipes, or any other utilities included as part of the project.
-
-- The top elevation around the perimeter of the planter box.
-
-- The surface elevation within the planter box.
-
-- Confirmation that required trees, shrubs and other plants have been installed. Record their condition for documentation of condition at beginning and end of warranty period (recommended to use photos or video to record their condition) Warranty requirements should follow SUDAS requirements or otherwise as identified in project specifications.
-
-A concrete flume below a metal gate connects two sump inlets to the stormwater planter box in La Crosse,
-
-Wisconsin. For record drawings, the information listed above would need to be surveyed.
-
-*[PDF page 62](https://www.iowadnr.gov/media/7661/download?inline#page=62)*
-
-#### SECTION 7.04-4 	 MAINTENANCE
-
-#### A.	 SHORT-TERM MAINTENANCE
-
-The contract documents should identify the warranty period or short-term maintenance activities that are needed to ensure that trees, shrubs or other proposed plants are properly established after initial installation.
-
-At minimum, trees, shrubs and plants should be thoroughly watered during installation and regularly in the absence of rain through the first growing season.
-
-#### B.	 ROUTINE OR LONG-TERM MAINTENANCE
-
-During the design process, the entity responsible for routine and long-term maintenance should be established. These tasks are necessary to maintain the planter’s or trench’s ability to function and support the desired vegetation and stormwater function. The capacity of the system to infiltrate and filter runoff may be reduced or desired plants may not be maintained if these tasks are not completed. A maintenance plan should be provided to the responsible party for its execution. ESSENTIAL
-
-##### Table 7.04-4-1
-
-#### ACTIVITY
-
-#### SCHEDULE
-
-After each rain event of 0.25 inch or larger for first year. Adjust frequency of maintenance based on observations after that.
-
-Inspect pre-treatment features for sediment deposition and debris. Remove collected sediment and debris. Check for erosion near inflow points to planter box (make repairs as needed).
-
-Seasonally, as applicable.
-
-Remove and replace annual vegetation. Inspect trees and shrubs for evidence of damage from insects or disease.
-
-At least two (2) times annually.
-
-Clean the surfaces of any permeable pavement installations (refer to ISWMM Section 8 for list of required activities).
-
-At least three (3) times annually.
-
-Inspect storm inlets and outlets for sediment and debris. Remove sediment and debris as necessary.
-
-At least one (1) time per month during growing season.
-
-Inspect wood mulch. Replenish mulch materials and remove weeds as necessary.
-
-Annually during dormant period.
-
-For installations with native forbs or wildflowers, cut vegetation down to three (3) inch height during dormant winter period. Remove cut vegetation.
-
-Annually (after short-term maintenance period).
-
-Monitor vegetation and perform replacement planting as necessary.
-
-*[PDF page 63](https://www.iowadnr.gov/media/7661/download?inline#page=63)*
-
-This photo was taken in La Crosse, Wisconsin in September, five years after installation.
-
-Fall leaves have collected in the sump and need to be removed.
-
-*[PDF page 64](https://www.iowadnr.gov/media/7661/download?inline#page=64)*
-
-#### SECTION 7.04-5
-
-#### SIGNAGE RECOMMENDATIONS
-
-Signage may be provided as an educational tool to explain the purpose, function and benefits of the stormwater planter or tree trench to the general public. Signage may also be used to advise maintenance staff against discouraged practices, such as broad application of herbicides to native plantings.
-
-An educational sign installed at Western Technical College in La Crosse, Wisconsin.
-
-*[PDF page 65](https://www.iowadnr.gov/media/7661/download?inline#page=65)*
-
-#### SECTION 7.04-6 	 GLOSSARY
-
-##### Articulated blocks
-
-Blocks that interlock together to cover an area with a solid surface.
-
-##### Best management practice
-
-##### (BMPs)
-
-A feature designed to meet stormwater water quality or quantity management goals.
-
-##### Choker aggregate
-
-Small stone material used to keep soil mix layers from migrating down into the storage aggregate layers.
-
-##### Floatable debris
-
-Debris and materials that are buoyant or typically float in stormwater runoff.
-
-##### Flowline elevation
-
-The elevation of the bottom of the inside of a storm sewer pipe.
-
-##### Hydraulic retention time
-
-The amount of time it takes for stormwater to completely drain out of the subsurface elements of a stormwater planter or tree trench.
-
-##### Interception credit
-
-Water quality treatment credit based on rainfall intercepted by the canopy of trees.
-
-##### Invert elevation
-
-Another name for flowline elevation. The invert is the lowest part of the inside of a pipe.
-
-##### Local jurisdiction
-
-Any state, county or other regulatory agency that administers stormwater requirements at a local level.
-
-##### Orifice opening
-
-A hole through a wall or plate which are often used to limit the rate of water flow out of a stormwater BMP.
-
-##### Recharge volume (Rev)
-
-One of the Unified Sizing Criteria intended to reduce overall surface runoff volumes. See also ISWMM Section 3.01 (Unified Sizing Criteria).
-
-##### Remote drivers
-
-Devices that regulate voltage and current to lighting sources.
-
-##### Rim elevation
-
-The elevation of a manhole lid or grate of an inlet structure.
-
-##### Surface inlet
-
-A structure designed to capture stormwater runoff and convey it to a stormwater BMP or storm sewer system.
-
-##### Tackifier
-
-Adhesive compounds that help bind structural soil materials together.
-
-##### Underdrain
-
-A perforated pipe used to capture subsurface water and direct it to a storm sewer system or surface outlet point.
-
-##### Unified Sizing Criteria (USC)
-
-The set of measurement standards used throughout the ISWMM documents to evaluate management of quality and quantity of stormwater runoff. See also ISWMM Section 3.01 (Unified Sizing Criteria).
-
-##### Water Quality volume (WQv)
-
-One of ISWMM's Unified Sizing Criteria, defined as the runoff generated by a 1.25-inch rainfall event. Over 90% of all rainfall events in Iowa are at or less than this amount of rain. See also ISWMM Section 3.01 (Unified Sizing Criteria).
-
-##### Wellhead protection area
-
-Areas around wells used as drinking water sources where infiltration of surface water may be discouraged.
-
-*[PDF page 66](https://www.iowadnr.gov/media/7661/download?inline#page=66)*
-
-#### SECTION 7.04-7
-
-#### RESOURCES AND REFERENCES
-
-Bassuk, N. et al. 2009. Recommended Urban Trees: Site Assessment and Tree Selection for Stress Tolerance. Urban Horticulture Institute, Dept of Horticulture, Cornell University, Ithaca, NY.
-
-Cornell Woody Plant Database https://woodyplants.cals.cornell.edu/home
-
-Dirr, M.. 1998. Dirr's Hardy Trees and Shrubs: An Illustrated Encyclopedia, 5th Ed.. Timber Press, Inc. Portland, OR.
-
-Minnesota Stormwater Manual. Online manual, including the following sections:
-
-https://stormwater.pca.state.mn.us/index.php?title=Types\_of\_tree\_BMPs
-
-https://stormwater.pca.state.mn.us/index.php?title=Tree\_species\_list\_-\_morphology
-
-https://stormwater.pca.state.mn.us/index.php?title=Calculating\_credits\_for\_tree\_trenches\_and\_tree\_boxes
-
-Missouri Botanical Gardens https://www.missouribotanicalgarden.org/PlantFinder/plantfindersearch.aspx
-
-Morton Arboretum Plant Database https://mortonarb.org/plant-and-protect/trees-and-plants/
-
-NC State Plant Database https://plants.ces.ncsu.edu/
-
-Shaw, D. and R. Schmidt. 2003. Plants for Stormwater Design: Species Selection for the Upper Midwest. Minnesota Pollution Control Agency (MPCA).
-
-Stormwater Tree Trench - Low Impact Development Planning and Design Fact Sheet. 2021. Toronto and Region Conservation Authority, et al.
-
-Specification for Tree Planting Solutions in Hard Boulevard Areas. City of Toronto.
-
-Stormwater Tree Trenches. LID SWM Planning and Design Guide.
-
-sustainabletechnologies.ca
-
-Stormwater Tree Trenches. Sustainable Technologies Evaluation Program.
-
-https://wiki.sustainabletechnologies.ca/wiki/Stormwater\_Tree\_Trenches
-
-Planting Beds in the City of Stockholm - A Handbook. 2009.
-
-Report for Design/Schematic Level Specifications for Soils, and Tree Planting. The Kestrel Design Group Team (The Kestrel Design Group Inc, with Dr. William Hunt, PE and Ryan Winston, PE - North Carolina State University, Dwayne Stenlund – Minnesota Department of Transportation, James Urban – Urban Trees and Soils). 2013.
-
-USDA NRCS Plants Database. www.usda.plants.gov
-
-Vega, Osvaldo. Application of Stormwater Tree Trenches in the City of Vancouver. Prepared for the Green Infrastructure Implementation Branch, City of Vancouver. August 2018.
-
-*[PDF page 67](https://www.iowadnr.gov/media/7661/download?inline#page=67)*
-
-#### SECTION 7.04-8 	        APPENDIX
-
-KEY DESIGN PARAMETER CHECKLIST
-
-There are important aspects of this manual to consider when jurisdictions seek to create stormwater ordinances or policies that reference or adopt this manual. The Iowa Department of Natural Resources (IDNR) is responsible for the creation and maintenance of this manual, working with a technical committee of local volunteers. However, regulation and enforcement of post-construction stormwater management is primarily left to local jurisdictions.
-
-Therefore, the IDNR does not enforce as requirements, the sizing and design criteria set for this document. For this reason, the language used within this manual has purposefully been written as a guideline, rather than a standard. This means certain language that conveys something is required (i.e. shall, must, etc.) is generally avoided. This has the potential to leave “gray areas” as to what may be interpreted to be required and what is recommended or optional, if this manual is adopted and referenced by local jurisdictions as a standard.
-
-Throughout this section, different design parameters or considerations have been grouped into key categories:
-
-ESSENTIAL
-
-An element of the design of a BMP seen as critical to its proper performance, operation or aesthetics.
-
-##### These aspects should be most important for
-
-##### inclusion and compliance and should rarely be
-
-deviated from.
-
-An element of the design of a BMP seen as the recommended approach for its proper performance, operation or aesthetics. Designers are encouraged to include these in designs as best practice. However, these items are seen as less critical as those noted as essentials or targets.
-
-TARGET
-
-CAUTION
-
-These are notes or design guidance to highlight items for the designers’ careful consideration.
-
-These are practices, techniques or potential deviations from the design ethic that should be avoided in most circumstances.
-
-An element of the design of a BMP seen as important to its proper performance, operation or aesthetics.
-
-##### These aspects should be included in designs, if
-
-at all possible. However, there is more flexibility to allow deviations if it can be demonstrated that it is infeasible to meet the requirement at a given location, or if a certain requirement is in conflict with other requirements. Designers should explain any reason
-
-##### for deviation from targets, for the consideration of
-
-the jurisdiction as part of their review.
-
-*[PDF page 68](https://www.iowadnr.gov/media/7661/download?inline#page=68)*
-
-1\. Subdrainage systems should be provided in most cases unless it can be demonstrated that subsoil percolation rates after construction are expected to be high enough that the system can be fully drained within 24 hours. (page 7) 2. The designer should coordinate with the local utility early in the planning process to reduce potential conflicts, understand future maintenance needs and discuss required horizontal and vertical clearances. (page 8) 3. A minimum separation of two (2) feet should be provided between the bottom of the planter or trench and the seasonally high-water table. Where this separation can’t be provided, a low permeability geotextile should be provided along the sides and bottom of the planter or trench at least up to the point where that level of separation is provided. (page 8) 4. When the footprint of the planter or trench is within ten (10) feet of a building foundation with a basement or other occupied space below grade, an impermeable geotextile should be provided along the sides and bottom of the planter or trench at least to the point where that level of separation is provided. In any case, geotechnical or structural engineers may recommend additional protections or setback requirements. (page 8) 5. Trees should be setback from buildings a sufficient distance to accommodate the expected growth of the tree canopy. Tree species should be selected based on the available space for canopy growth. (page 9) 6. Check with local jurisdictions if there are restrictions on infiltration-based practices within wellhead protection areas. (page 9) 7. Each local jurisdiction may have requirements that may be applicable such as (but not limited to) sight vision clearance, plant material restrictions and utility protections. The designer should consult the local review authority early in the planning process to determine if there are any local requirements that could influence the proposed design or determine if these types of practices are suitable at a given location. (page 10) 8. The water entry point to the stormwater planter or tree trench needs the capacity to allow the expected peak flow rate for the desired storm event to enter the BMP and pass into the subsurface storage elements. (page 11) 9. When used, permeable paver areas should be positioned over the structural cell or soil elements, or otherwise hydraulically connected so flow may pass through the aggregate layers beneath the pavers and enter the subsurface elements of the planter or trench. (page 15)
-
-10\.	 Pre-treatment measures should be used to capture the heaviest sediments and debris and allow them to settle out of flow before they are conveyed into the planter or trench. (page 15)
-
-11\.	 The subsurface storage elements within structural soil cells should be based on the recommendations of the manufacturer of the proprietary system. (page 21)
-
-12\.	 The following information could be integrated into product selection criteria or project specifications (page 21):
-
-- The structure should be designed to support AASHTO H-20 loads and any local jurisdictional requirements.
-
-- The cells should be designed and tested for the purpose of growing tree roots, rainwater filtering, detention and/or retention.
-
-- Each soil cell or stack should be structurally independent of all adjacent soil stack so that a single stack or group of stacks can be removed later to facilitate future utility installation or repairs.
-
-- The design of each cell should facilitate the movement of roots and water between each cell, the edges of the cell system and surrounding soils.
-
-13\.	 Any overflow inlet and/or surface overflow path should be designed to meet local storm sewer capacity and flood protection requirements. (page 23)
-
-14\.	 The clear path for maintenance vehicles and equipment to the planter or trench should be identified with the party responsible for maintenance during the design process. (page 24)
-
-15\.	 When roof drains are directly connected to an elevated drain, they should also be designed so flows from larger events (that aren’t expected to be treated by the BMP) can bypass the system. (page 27)
-
-16\.	 To be credited as managing all or a certain portion of the WQv requirements, the practices must be designed to be able to capture the peak rate of flow from that storm event and route it to the subsurface storage elements. (page 28)
-
-17\.	 When elevated drains are used to direct flow into the subsurface storage elements of the planter or trench, calculations are required to select the appropriate size and length of pipe. (page 29)
-
-a. When calculating WQv treatment requirements, if the capacity of the elevated perforated drain is less than the WQv peak flow collected by the inlet sump structure or roof drain, the flow portion assumed to be entering the
-
-*[PDF page 69](https://www.iowadnr.gov/media/7661/download?inline#page=69)*
-
-practice should match the capacity of the elevated perforated drain.
-
-b. Any excess flow beyond the capacity of the elevated drain should be assumed to be directed to the next available treatment practice downstream.
-
-18\.	 When permeable pavers are used to convey flow into a stormwater planter or trench, if the paver area is sized to capture only a portion of the peak flow rate, only the captured portion can be assumed to enter the subsurface elements around the planter or trench for treatment. (page 29)
-
-a. Any remaining volume should be assumed to be directed to the next available treatment practice downstream.
-
-19\.	 To receive full credit for storage within structural soils and cells, the following conditions need to be met (page 31):
-
-a. There should be an appropriately sized water entry method that allows stormwater runoff to enter those features.
-
-b. The design of the adjacent structural cells or soils should not rely on water movement through the surface storage or ponding areas within the planter box that have been sized based on the equations used for bioretention cells.
-
-i. Those calculations assume that the subsurface elements below the bioretention cell are close to the same size as the surface ponding area.
-
-ii. The surface ponding area within the planter box will be the limiting factor which would not be sized large enough to convey the desired flowrate to an expanded subsurface footprint.
-
-c. Only the volume of the cells or soils above the underdrain should be counted for use in Equation 7.04-2.4 unless:
-
-i. The percolation rate for subsoils below the installation has been determined through approved testing methods.
-
-ii. Calculations show that the volume stored below the underdrains can be percolated into subsoil layers within 24 hours.
-
-These requirements would apply to any planter or trench systems that are installed without underdrains.
-
-20\.	 During the design process, the entity responsible for routine and long-term maintenance should be established. A maintenance plan should be provided to the responsible party for its execution. (page 60)
-
-TARGET
-
-1\. Consider potential for salt and other snow melt compound applications when selecting plant materials. (page 9) 2. Small railings or fences may be desired to prevent pedestrians from stepping or falling into the planter or trench surface area. (page 10) 3. When located along parking stalls, the planter box should be set back far enough to allow car doors to open and allow passengers to exit the vehicle. (page 10) 4. Planter boxes should be set at least 24 inches behind the back of curb when placed along streets where parallel parking is allowed. (page 10) 5. The curb opening into the planter should be set at least one (1) inch below the adjacent gutter elevation to make sure there is positive slope from the gutter into the practice. (page 11) 6. The elevated drain should have at least six (6) inches of soil cover above the pipe and be located below any subbase or compacted subgrade materials under the adjacent paved surfaces. (page 14) 7. The elevated drain should be located as high as possible so that runoff has to percolate through as much soil as possible before reaching the underdrain outlet. (page 14) 8. The inlet side of the elevated drain should be protected by a removable grate rodent guard (similar to as detailed in SUDAS Figure 4040.233). (page 14) 9. A cleanout should be provided at the endpoints of the perforated drain line, allowing for inspection and cleaning of the perforated drain. (page 14)
-
-10\.	 For stormwater planters and tree trenches, the target should be to provide a pretreatment practice that has the ability to store at least 5% of the target WQv volume. (page 15)  When used, micro-forebays should have a pretreatment volume of 2.5% of the WQv. (page 17)
-
-*[PDF page 70](https://www.iowadnr.gov/media/7661/download?inline#page=70)*
-
-11\.	 If a trash screen is used over a surface overflow opening into a planter box, the clear spacing between any bars should not be less than two (2) inches. (page 16)
-
-12\.	 The surface of the ponding area within a planter box should be level at one elevation from end to end and side to side. This ponding depth will typically range between three (3) to nine (9) inches. (page 19)
-
-13\.	 When used, underdrains should be at least four (4) inches in diameter and constructed from perforated pipe materials as allowed within Iowa Statewide Urban Design and Specifications (SUDAS) Section 4040. If it is desired to accommodate larger cleaning and camera inspection equipment, a minimum of eight (8)-inch diameter pipe material should be used. (page 23)
-
-14\.	 Underdrains should be set at least three (3) inches above the bottom of the subsurface storage elements, to ensure that water can freely enter the perforated underdrain. (page 23)
-
-15\.	 A cleanout structure (compliant with SUDAS Section 4040) should be provided at the upstream end of each underdrain. (page 23)
-
-16\.	 If bends in the underdrain are necessary, provide a curved radius of at least 5 feet and/or place a cleanout near the bend allowing access to the portion of the underdrain downstream of the bend. (page 23)
-
-17\.	 The type of cleanout may vary depending if the cleanout lid is to be positioned within the planter box or within adjacent surfaces. If located within the planter box, it is recommended to set the lid of the cleanout one (1) to three (3) inches above the surface of the ponding area, so that it can be easily located when needed. (page 23)
-
-18\.	 The underdrain may need a cap with an orifice opening to ensure the desired hydraulic retention time in the system is provided. When used, the orifice should be placed inside a storm structure or other location where it can be accessed for maintenance. (page 23)
-
-19\.	 The design team should include or consult with lighting designers and/or electrical engineers to evaluate these considerations and develop the appropriate construction details and specifications for a given project. (page 25)
-
-20\.	 To prevent the planter or trench system from draining too quickly, a cap with an orifice opening should be installed on the end of any subdrain that is larger than four (4) inches in diameter. In most installations the typical minimum orifice diameter of three (3) inches will often be applicable. A minimum orifice size of one (1) inch may be used on underdrains if they do not intercept any direct surface flow. (page 33)
-
-1\. The soil volume for trees should extend to a depth three (3) to five (5) feet below the finished surface elevation. (page 32) 2. Refer to Table 7.04-2-3 for guidance on soil volumes recommended to sustain trees. (page 32)
-
-CAUTION
-
-1\. When on steeper slopes, a curb bump out may be needed at the lowest inlet to ensure the desired flow is captured. (page 7) 2. If the provided pre-treatment storage is less than optimal, it should be expected that the pre-treatment area will need to be inspected and cleaned out more frequently. (page 15)
-
-*[PDF page 71](https://www.iowadnr.gov/media/7661/download?inline#page=71)*
-
-#### A. TREE CANOPY INTERCEPTION CREDITS
-
-##### Tree Canopy Interception
-
-A WQv treatment credit may be applied to trees whose trunk center is located within 20 feet of an impervious surface area. To qualify for the interception credit, the tree must have an adequate adjacent soil volume to support the tree as described in the upcoming Surface Storage Element Sizing part of this section. The interception credits can be calculated as follows:
-
-WQv interception credit volume (cubic feet, CF) = Ic (feet) x canopy protection area (square feet, SF)  (Equation 7.02-8-1)
-
-Where Ic  = interception coefficient (capacity of tree canopy to intercept rainfall)
-
-##### Table 7.02-8-1
-
-#### CANOPY PROTECTION AREA BY TREE TYPE
-
-##### All Trees
-
-##### 0.40
-
-##### 0.14
-
-*(Figure or table text: Table 7.02-8-2; CANOPY PROTECTION AREA BY TREE TYPE; Coniferous Tree WQv; Relative Tree Size Canopy Protection; Interception Credit; Deciduous Tree WQv Interception; Area (SF); (CF); Credit (CF); Small; Medium; Medium-Large; Large)*
-
-Table 7.08-2 works out the WQv credits using Equation 7.08-2-1 based on the type and size of each tree. Since the interception credit itself is small, designers may decide to skip completing these calculations.  If the area beneath the tree drains to a downstream stormwater quality BMP, the credit volume may be deducted from the volume that would have otherwise been assigned to that practice. If the area beneath the tree does not drain to a water quality BMP, then the credit can be applied against the WQv requirements of that area that would have otherwise left the site study area without treatment.
-
-Adapted from Source: Calculating credits for tree trenches and tree boxes - Minnesota Stormwater Manual (state.mn.us)
-
-*[PDF page 72](https://www.iowadnr.gov/media/7661/download?inline#page=72)*
-
-In the following table is a list of recommended trees for stormwater planters and tree trenches. The list identifies the relative tree size species for each tree species on that list.
-
-*(Figure or table text: Height at; Relative Tree; Relative Growth Rate to Maturity (S =; Scientific Name Common Name; Maturity; Size4; slow, M = moderate,)*
-
-##### Canopy
-
-##### Diameter at
-
-##### Maturity (ft)
-
-##### (ft)
-
-##### R = rapid)
-
-Acer rubrum 2  
-Red maple  
-Large  
-R
-
-Acer x freemanii 2  
-Freeman maple  
-Large  
-R
-
-Alnus incana ssp. rugosa 1,2  
-Speckled alder  
-Small  
-R
-
-Alnus maritimia  
-Seaside Alder  
-Small  
-M
-
-Amelanchier spp. 2  
-Juneberry/serviceberry  
-Small  
-M
-
-Large R
-
-Betula nigra 'Cully' & ' BNMFT' 1,2 Heritage and Dura-Heat river birch
-
-Betula populifolia 2  
-Gray birch  
-Small  
-R
-
-Carpinus betulus 2  
-European hornbeam  
-Medium  
-S
-
-Carpinus caroliniana 2  
-American hornbeam  
-Medium  
-S
-
-Catalpa speciosa 2  
-Narthern catalpa  
-Large  
-R
-
-Celtis occidentalis 2  
-Common hackberry  
-Large  
-R
-
-Cercis canadensis 2  
-Eastern redbud  
-Small  
-S
-
-Large M
-
-Cladrastis kentukea 2 Yellowood, Kentucky yellowood
-
-Small M
-
-Crataegus crus-galli var. inermis 2 Thornless cockspur hawthorn
-
-Crataegus phaenopyrum 2  
-Washington hawthorn  
-Small  
-M
-
-Gingko biloba 2  
-Gingko – male only  
-Large  
-S
-
-Medium R
-
-Gleditsia tricanthos var. inermis 2 Thornless common honeylocust
-
-Gymnocladus dioicus 2  
-Kentucky coffeetree  
-Large  
-S
-
-Hamamelis virginiana  
-Common witchhazel  
-Small  
-M
-
-Larix decidua 3  
-European larch  
-Large  
-M
-
-Larix laricina 1  
-Tamarack  
-Large  
-R
-
-Liquidambar styraciflua  
-Sweet gum  
-Large  
-R
-
-Maackia amurensis 2 Amur maackia Small
-
-Malus spp. 2  
-Crabapple spp.  
-Small  
-M
-
-Nyssa sylvatica  
-Black tupelo  
-Medium  
-M
-
-Medium S
-
-Ostrya virginiana 2 American hophornbeam, ironwood
-
-Phellodendron amurense 2 Amur corktree Medium
-
-Populus deltoides 1,2  
-Eastern cottonwood  
-Large  
-R
-
-Prunus sargentii 2  
-Sargent cherry  
-Medium  
-R
-
-Prunus virginiana 2  
-Chokecherry  
-Small-medium  
-R
-
-Pyrus fauriei 'Westwood' 2  
-Korean SunTM pear  
-Small  
-M
-
-Small S
-
-Pyrus ussuriensis 2 Ussurian pear, Chinese pear
-
-Quercus bicolor 2  
-Swamp white oak  
-Large  
-R
-
-*[PDF page 73](https://www.iowadnr.gov/media/7661/download?inline#page=73)*
-
-Source materials:
-
-##### Relative Tree
-
-##### Rate to Maturity (S =
-
-Scientific Name  
-Common Name  
-Height at  
-Maturity (ft)
-
-##### Size4
-
-Minnesota Stormwater Manual
-
-##### Canopy
-
-##### Diameter at
-
-##### Maturity (ft)
-
-Quercus macropcarpa 2  
-Bur oak  
-Large  
-S
-
-https://stormwater.pca.state.mn.us/ index.php?title=Tree\_species\_list\_-\_ morphology
-
-Quercus rubra 2  
-Red oak  
-Large  
-M
-
-Medium R
-
-Salix babylonica Weeping or Babylon willow
-
-Salix nigra 1  
-Black willow  
-Large  
-R
-
-Missouri Botanical Gardens https:// www.missouribotanicalgarden.org/ PlantFinder/plantfindersearch.aspx
-
-Sorbus alnifolia 2  
-Korean mountainash  
-Medium  
-M
-
-Sorbus americana 3  
-American mountainash  
-Medium  
-M
-
-NC State Plant Database https://plants.ces.ncsu.edu/
-
-Sorbus x hybrida, Sorbus x  
-thuringiaca 2  
-Oak-leaf mountainash  
-medium
-
-Cornell Woody Plant Database
-
-Syringa reticulata 2  
-Japanese tree lilac  
-Medium  
-M
-
-Taxodium distichum 2  
-Common baldcypress  
-Large  
-M
-
-https://woodyplants.cals.cornell.edu/
-
-Tilia americana 2  
-Basswood  
-Large  
-M
-
-Morton Arboretum Plant Database
-
-Tilia cordata 2  
-Littleleaf linden  
-Large  
-M
-
-Large M
-
-https://mortonarb.org/plant-andprotect/trees-and-plants/
-
-Tilia x euchlora 2 Crimean linden, Caucasian lime
-
-Tilia tomentosa  
-Silver linden  
-Large  
-R
-
-Ulmus x species 2  
-Elm hybrids  
-Large  
-R
-
-Adapted from Source: Tree species list - morphology - Minnesota Stormwater Manual (state.mn.us)
-
-1 Shaw, D. and R. Schmidt. 2003. Plants for Stormwater Design: Species Selection for the Upper Midwest. Minnesota Pollution Control Agency (MPCA).
-
-2 Bassuk, N. et al. 2009. Recommended Urban Trees: Site Assessment and Tree Selection for Stress Tolerance. Urban Horticulture Institute, Dept of Horticulture, Cornell University, Ithaca, NY.
-
-3 USDA NRCS Plants Database. www.usda.plants.gov
-
-4 Small = 15 to 30 feet, Medium = 30 to 50 feet, Large &gt; 50 feet
-
-The list has been adapted based on multiple sources as listed at the end of this table. When selecting plant species based on site specific conditions consider plant species suitability for the site in the near and long-term, availability in the nursery industry, and desirable species based on local tree canopy diversity.
-
-Some notes about this list:
-
-- Maple trees were removed from the selected list as Iowa has a high percentage of maple trees, which could be a liability if a pest or disease issue arose that affected those species. Therefore, the Iowa Department of Natural Resources suggests that maples be used in a more limited way in designed plantings. (If used, maple trees would fall into the "large" tree size category.)
-
-- Ash trees were removed from the list, due to the presence of the Emerald ash borer in Iowa. Planting new ashes are not recommended.
-
-- Aspen trees were removed from the list as climate change projections suggest that some tree species that were suitable in Iowa may not fare well under warmer conditions with changes to historical rainfall. (If used, aspen trees would fall into the "large" tree size category.)
-
-- European alder was removed from the list as they are a species of concern for invasive potential.
-
-- Shagbark hickory was removed from the list due to limited nursery sales, or discontinued for sale in states adjacent to Iowa. The status of this species in Iowa should be checked if being considered. (If used, shagbark hickory trees would fall into the "large" tree size category.)
-
-*[PDF page 74](https://www.iowadnr.gov/media/7661/download?inline#page=74)*
-
-#### B. ELECTRICAL AND LIGHTING GUIDANCE
-
-Lighting has been proven to have adverse effects on plant life. Lighting without proper shielding and lighting controls can disrupt the natural sleep and wake cycle of certain kinds of plants. The effects of this can result in reduced flowering and foliage, shortened life span, increased susceptibility to air pollution and water stress during growing season, and disruption of natural relationships with pollinators.
-
-Lighting also effects the circadian rhythm of humans and plant life, as well as insects and other species of animals. Nocturnal mammals and insects rely on the natural day and night path of the sun to indicate sleep/wake cycles which allow for proper time for recouperation. Increased nighttime lighting has led to reduction in the restorative sleep cycle of certain insects which can affect reproduction resulting in smaller populations and decreased pollination of plants. By decreasing the number of pollinators and by making nighttime pollinators less effective, we risk the health and wellness of our plant life.
-
-The following is a list of things to do and things to avoid when designing electrical systems in stormwater planters and tree trenches.
-
-##### Up-lighting Trees
-
-DO THE FOLLOWING:
-
-- Consider the species of tree and how it will look during other times of year (i.e. Winter) – determine if controls are needed to turn off lighting when foliage is less desirable.
-
-- Consider the root system and growth rate of the tree and allow flexibility for lighting to move as tree grows
-
-» Allow for adjustable aiming of the fixtures. Minimum 12” from tree base is a good starting point but should be evaluated based on tree species and coordinated with root structure.
-
-- Select fixtures with proper ingress protection rating to allow placement in an outdoor environment (see exhibit 7.02-8- 1).
-
-- Consider vandalism on public facing applications. The fixture may need to be mounted differently or feature tamper resistant hardware.
-
-- Design any lighting system with proper lighting controls featuring time-clock capabilities to turn lighting off after a reasonable curfew.
-
-- Consider the wavelength of the light you want to use when designing for proper tree health/growth
-
-» Trees photosensitivity lies in the blue spectrum. This is observed in the reflection of the green coloring in foliage.
-
-» Lighting on trees should consider exposure both in spectrum (exhibit 7.02-8-2) and duration to ensure proper growth and encourage natural photosynthesis cycles.
-
-- Properly design enclosures of remote drivers and consider maximum run distances to fixtures.
-
-- Properly shield fixtures to ensure minimal glare and more focused lighting on the target.
-
-DON’T DO THE FOLLOWING:
-
-- Design outdoor lighting without proper lighting controls.
-
-» Tree lighting should be turned off at a reasonable curfew nightly.
-
-» Never leave on all night as this can damage the health of the tree.
-
-- Place drivers within an area where water can accumulate – proper NEMA rated (exhibit 7.02-8-3) enclosures should be used for all electrical connections and components.
-
-- Place drivers in sealed air-tight boxes when not properly rated for such enclosures.
-
-*[PDF page 75](https://www.iowadnr.gov/media/7661/download?inline#page=75)*
-
-- Utilize dry location drivers outdoors.
-
-- Shine lighting straight upwards into the night sky.
-
-» Improper aiming and shielding of fixtures increases night sky brightness and results in light pollution and “sky glow” (reduced ability to see night sky/stars).
-
-##### Pedestrian Light Poles
-
-DO THE FOLLOWING:
-
-- Space light poles evenly to ensure maximum uniformity and decreased shadowing from adjacent trees.
-
-- Ensure proper optics and shielding to decrease light trespass on adjacent properties, walkways, or planting beds – be a good neighbor!
-
-- Consider pole height with city recommendations and required output to meeting uniformity and minimum light level standards.
-
-- Consider glare and upward light pollution to create a sustainable and comfortable design that promotes health of flora, fauna and humans.
-
-- Decrease lighting during period of vacancy and after curfew hours.
-
-- Select fixtures with proper ingress protection rating to allow placement in an outdoor environment.
-
-DON’T DO THE FOLLOWING:
-
-- Increase light output to increase lighting level and uniformity. Instead review the optics and efficacy of the fixture.
-
-- Design outdoor lighting without proper lighting controls. Poles should dim when areas are unoccupied and should be time-clock controlled with curfew hours where appropriate.
-
-- Design light pole locations without proper bases for mounting.
-
-- Place light poles within planting boxes or tree trenches without proper bases. It is not recommended to place in these locations at all if possible.
-
-» Consider bases in submersed locations.  Elevation of footing should be above the expected ponding depth to avoid water getting into pole base or conduit.
-
-» Structural engineer should be consulted based on soil conditions in the area.
-
-- Design light poles with receptacles within areas where water accumulation is common/likely.
-
-*[PDF page 76](https://www.iowadnr.gov/media/7661/download?inline#page=76)*
-
-##### Exhibit 7.02-8-1:
-
-*[PDF page 77](https://www.iowadnr.gov/media/7661/download?inline#page=77)*
-
-##### Exhibit 7.02-8-2:
-
-##### Exhibit 7.02-8-23
-
-Resources (Lighting Impact Research):
-
-https://www.extension.purdue.edu/extmedia/fnr/fnr-faq-17.pdf
-
-https://www.bbc.com/future/article/20230308-how-light-pollution-disrupts-plants-senses
-
-https://depts.washington.edu/hortlib/pal/night-light-and-plant-growth/
-
-Additional Resources (Lighting Impact Research)
-
-https://www.smithsonianmag.com/smart-news/light-pollution-contributes-insect-apocalypse-180973642/
-
-https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8386932/
-
-https://www.darksky.org/3-insects-affected-by-light-pollution/
-
-<!-- ORIGINAL-TEXT:END -->
+- Bassuk, N., et al. 2009. *Recommended Urban Trees: Site Assessment and Tree Selection for Stress Tolerance.* Urban
+  Horticulture Institute, Cornell University, Ithaca, NY.
+- Cornell Woody Plant Database. <https://woodyplants.cals.cornell.edu/home>
+- Dirr, M. 1998. *Dirr's Hardy Trees and Shrubs: An Illustrated Encyclopedia.* Timber Press, Portland, OR.
+- Kestrel Design Group, with W. Hunt, R. Winston (North Carolina State University), D. Stenlund (MnDOT) and J. Urban.
+  2013. *Report for Design/Schematic Level Specifications for Soils and Tree Planting.* Minnesota Department of
+  Transportation.
+- Minnesota Pollution Control Agency. *Minnesota Stormwater Manual*: Types of tree BMPs; Tree species list,
+  morphology; Calculating credits for tree trenches and tree boxes. <https://stormwater.pca.state.mn.us/>
+- Missouri Botanical Garden Plant Finder. <https://www.missouribotanicalgarden.org/PlantFinder/plantfindersearch.aspx>
+- Morton Arboretum plant database. <https://mortonarb.org/plant-and-protect/trees-and-plants/>
+- NC State Extension Plant Toolbox. <https://plants.ces.ncsu.edu/>
+- Shaw, D., and R. Schmidt. 2003. *Plants for Stormwater Design: Species Selection for the Upper Midwest.* Minnesota
+  Pollution Control Agency.
+- City of Stockholm. 2009. *Planting Beds in the City of Stockholm: A Handbook.*
+- City of Toronto. *Specification for Tree Planting Solutions in Hard Boulevard Areas.*
+- Toronto and Region Conservation Authority, et al. 2021. *Stormwater Tree Trench: Low Impact Development Planning and
+  Design Fact Sheet.*
+- Sustainable Technologies Evaluation Program. *Stormwater Tree Trenches* and *Flow through Perforated Pipe*, LID SWM
+  Planning and Design Guide. <https://wiki.sustainabletechnologies.ca/wiki/Stormwater_Tree_Trenches>
+- USDA NRCS PLANTS Database. <https://plants.usda.gov>
+- Vega, O. 2018. *Application of Stormwater Tree Trenches in the City of Vancouver.* City of Vancouver, Green
+  Infrastructure Implementation Branch.
+- Iowa Statewide Urban Design and Specifications (SUDAS): Design Manual Section 2C (inlets); Specifications Section
+  4040 (subdrains).
+
+## Lighting guidance
+
+??? info "Electrical and lighting guidance (7.04 appendix B)"
+
+    Lighting without proper shielding and controls can disrupt the natural day-night cycle of plants. This can reduce
+    flowering and foliage, shorten life span, raise stress from air pollution and drought, and disrupt pollinators.
+    Night lighting also disrupts nocturnal insects and animals, reducing pollination.
+
+    **Up-lighting trees: do**
+
+    - Consider the species and how it looks through the year (for example, in winter); add controls to turn lighting
+      off when foliage is less attractive.
+    - Allow fixtures to move and be re-aimed as the tree grows. About {{ v('rp_uplight_offset_in') }} from the tree base
+      is a starting point; adjust for the species and root structure.
+    - Use fixtures with an ingress protection (IP) rating suited to the outdoor location.
+    - Consider vandalism; use tamper-resistant mounting where needed.
+    - Use time-clock controls that turn lighting off after a reasonable curfew.
+    - Consider wavelength: trees are most sensitive to blue light. Limit both spectrum and duration of exposure.
+    - Design enclosures for remote drivers and respect maximum run lengths to fixtures.
+    - Shield fixtures to cut glare and focus light on the target.
+
+    **Up-lighting trees: don't**
+
+    - Light trees without controls, or leave them lit all night.
+    - Put drivers where water collects. Use properly NEMA-rated enclosures for all electrical connections, and don't
+      seal drivers in air-tight boxes they are not rated for.
+    - Use dry-location drivers outdoors.
+    - Shine light straight up into the sky (sky glow).
+
+    **Pedestrian light poles: do**
+
+    - Space poles evenly for uniform light and less shadow from trees.
+    - Use optics and shielding to limit light trespass onto neighbors, walks and planting beds.
+    - Set pole height with city recommendations and light-level standards.
+    - Limit glare and upward light.
+    - Dim lights when areas are vacant and after curfew.
+    - Use fixtures with a suitable IP rating.
+
+    **Pedestrian light poles: don't**
+
+    - Raise light output to fix uniformity; review optics and efficacy instead.
+    - Install poles without lighting controls or proper bases.
+    - Place poles inside planters or tree trenches if it can be avoided. If unavoidable, set footings above the
+      ponding depth and have a structural engineer check the base for the soil.
+    - Put receptacles on poles where water often collects.
+
+    Resources listed in 7.04: Purdue Extension FNR-FAQ-17; BBC Future (2023) on light pollution and plants;
+    University of Washington horticulture library, "Night light and plant growth"; Smithsonian Magazine on light
+    pollution and insects; NCBI PMC8386932; DarkSky International.

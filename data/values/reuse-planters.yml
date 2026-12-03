@@ -1,0 +1,797 @@
+# Stormwater planters and tree trenches (8.4) and rainwater harvesting (10.3). See data/README.md for the schema.
+- id: rp_subsoil_drain_hr
+  name: Subsoil must drain the system within this time to omit an underdrain (and to count storage below the underdrain)
+  group: Planters and tree trenches
+  value: 24
+  units: hr
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 7, 31 (2024)
+
+- id: rp_planter_footprint_pct_imp
+  name: Planning-level stormwater planter box area as a share of the impervious area treated
+  group: Planters and tree trenches
+  value: 5
+  units: '%'
+  status: conflict
+  conflict: C-034
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 7 (2024)
+  notes: Planning estimate only; see C-034.
+
+- id: rp_basement_liner_ft
+  name: Impermeable liner needed when a planter or trench is within this distance of a foundation with a basement or occupied space below grade
+  group: Planters and tree trenches
+  value: 10
+  units: ft
+  status: conflict
+  conflict: C-017
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 8 (2024)
+  notes: See C-017 (building setbacks).
+
+- id: rp_curb_cut_drop_in
+  name: Curb cut opening set at least this far below the adjacent gutter
+  group: Planters and tree trenches
+  value: 1
+  units: in
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 11 (2024)
+
+- id: rp_sump_inlet_depth_ft
+  name: Depth of a pretreatment inlet sump below the point where flow enters the practice
+  group: Planters and tree trenches
+  value: 2-4
+  units: ft
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 16 (2024)
+
+- id: rp_trash_screen_min_spacing_in
+  name: Smallest clear bar spacing for a trash screen over an overflow opening into a planter box
+  group: Planters and tree trenches
+  value: 2
+  units: in
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 16 (2024)
+
+- id: rp_edger_drop_in
+  name: Top of a micro-forebay edger or flow stop set at least this far below the curb cut
+  group: Planters and tree trenches
+  value: 1
+  units: in
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 17 (2024)
+
+- id: rp_ponding_range_in
+  name: Typical ponding depth in a stormwater planter
+  group: Planters and tree trenches
+  value: 3-9
+  units: in
+  status: conflict
+  conflict: C-025
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 19 (2024)
+  notes: 7.04 allows 3 in in planters; 9.12 recommends 9 in for bioretention. See C-025.
+
+- id: rp_ponding_min_in
+  name: Smallest ponding depth allowed in a planter box
+  group: Planters and tree trenches
+  value: 3
+  units: in
+  status: conflict
+  conflict: C-025
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 19-20 (2024)
+  notes: See C-025.
+
+- id: rp_grade_difference_in
+  name: Typical drop from surrounding pavement to the planter soil surface (where railings may be needed)
+  group: Planters and tree trenches
+  value: 12-24
+  units: in
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 10 (2024)
+
+- id: rp_curb_setback_parallel_in
+  name: Planter box set back at least this far behind the back of curb where parallel parking is allowed
+  group: Planters and tree trenches
+  value: 24
+  units: in
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 10 (2024)
+
+- id: rp_elevated_drain_cover_in
+  name: Minimum soil cover over an elevated perforated drain
+  group: Planters and tree trenches
+  value: 6
+  units: in
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 14 (2024)
+
+- id: rp_roof_drain_cover_in
+  name: Minimum cover below paving over a subsurface roof drain connection
+  group: Planters and tree trenches
+  value: 12
+  units: in
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 27 figure (2024)
+
+- id: rp_underdrain_camera_diameter_in
+  name: Minimum underdrain diameter where camera inspection or larger cleaning equipment is wanted
+  group: Planters and tree trenches
+  value: 8
+  units: in
+  status: conflict
+  conflict: C-019
+  applies_to:
+  - '8.4'
+  - '11.8'
+  source: 7.04 p. 23 (2024)
+  notes: Chapter 8 says 6 in minimum, 8 in for cameras. See C-019.
+
+- id: rp_underdrain_above_bottom_in
+  name: Underdrain set at least this far above the bottom of the storage aggregate
+  group: Planters and tree trenches
+  value: 3
+  units: in
+  status: adopted
+  applies_to:
+  - '8.4'
+  - '11.8'
+  source: 7.04 p. 23 (2024)
+
+- id: rp_underdrain_bend_radius_ft
+  name: Smallest radius for a bend in an underdrain (or add a cleanout near the bend)
+  group: Planters and tree trenches
+  value: 5
+  units: ft
+  status: adopted
+  applies_to:
+  - '8.4'
+  - '11.8'
+  source: 7.04 p. 23 (2024)
+
+- id: rp_cleanout_above_ponding_in
+  name: Height of a cleanout lid above the ponding surface inside a planter box
+  group: Planters and tree trenches
+  value: 1-3
+  units: in
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 23 (2024)
+
+- id: rp_overstory_tree_spacing_ft
+  name: Closest typical spacing of overstory trees, center to center
+  group: Planters and tree trenches
+  value: 30
+  units: ft
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 24 (2024)
+
+- id: rp_structural_soil_compaction_pct
+  name: Compaction of structural soil, percent of Standard Proctor density
+  group: Planters and tree trenches
+  value: 95
+  units: '%'
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 21 (2024)
+
+- id: rp_cu_soil_porosity
+  name: Approximate porosity of CU-Soil (Cornell University) structural soil
+  group: Planters and tree trenches
+  value: 0.26
+  units: ''
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 Table 7.04-1-2 (2024)
+
+- id: rp_bc_soil_porosity
+  name: Approximate porosity of B.C. structural soil
+  group: Planters and tree trenches
+  value: 0.33
+  units: ''
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 Table 7.04-1-2 (2024)
+
+- id: rp_stockholm_soil_porosity
+  name: Approximate porosity of Stockholm-method structural soil
+  group: Planters and tree trenches
+  value: 0.3
+  units: ''
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 Table 7.04-1-2 (2024)
+
+- id: rp_structural_soil_aggregate_pct
+  name: Approximate share of structural soil volume taken up by sand or aggregate
+  group: Planters and tree trenches
+  value: 70
+  units: '%'
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 22, 42 (2024)
+  notes: The soil share (about 30%) is the correction factor for tree soil volume.
+
+- id: rp_cell_void_porosity
+  name: Porosity of the open "ponding" layer at the top of a structural cell system (example, one product)
+  group: Planters and tree trenches
+  value: 0.92
+  units: ''
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 Example 3 (2024)
+  notes: Example value for one product; use the manufacturer's figure.
+
+- id: rp_cell_soil_porosity
+  name: Porosity of planting soil inside structural cells (example)
+  group: Planters and tree trenches
+  value: 0.25
+  units: ''
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 Example 3 (2024)
+
+- id: rp_tree_mix_porosity
+  name: Porosity of a tree bioretention soil mix used for storage
+  group: Planters and tree trenches
+  value: 0.3
+  units: ''
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 Example 7 (2024)
+
+- id: rp_perf_clogging_factor
+  name: Factor applied to the open area of perforated pipe in soil (B)
+  group: Planters and tree trenches
+  value: 0.25
+  units: ''
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 Eq. 7.04-2-1 (2024)
+  notes: 7.04 calls it the portion of openings blocked but uses it as the portion still open; see the correction box.
+
+- id: rp_perf_head_fraction
+  name: Head on a perforated pipe as a fraction of pipe diameter
+  group: Planters and tree trenches
+  value: 0.75
+  units: ''
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 Eq. 7.04-2-1 (2024)
+
+- id: rp_tree_soil_depth_ft
+  name: Depth below finished surface to which tree soil volume should extend
+  group: Planters and tree trenches
+  value: 3-5
+  units: ft
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 32 (2024)
+
+- id: rp_tree_soil_medium_individual_cf
+  name: Soil volume for a medium tree (individual pit)
+  group: Planters and tree trenches
+  value: 980
+  units: cf
+  status: adopted
+  applies_to:
+  - '8.4'
+  - '4.5'
+  source: 7.04 Table 7.04-2-1 (2024)
+
+- id: rp_tree_soil_mlarge_individual_cf
+  name: Soil volume for a medium-large tree (individual pit)
+  group: Planters and tree trenches
+  value: 1200
+  units: cf
+  status: adopted
+  applies_to:
+  - '8.4'
+  - '4.5'
+  source: 7.04 Table 7.04-2-1 (2024)
+
+- id: rp_tree_soil_small_shared_cf
+  name: Soil volume per small tree where soil is shared by several trees
+  group: Planters and tree trenches
+  value: 430
+  units: cf
+  status: adopted
+  applies_to:
+  - '8.4'
+  - '4.5'
+  source: 7.04 Table 7.04-2-1 (2024)
+
+- id: rp_tree_soil_medium_shared_cf
+  name: Soil volume per medium tree where soil is shared
+  group: Planters and tree trenches
+  value: 660
+  units: cf
+  status: adopted
+  applies_to:
+  - '8.4'
+  - '4.5'
+  source: 7.04 Table 7.04-2-1 (2024)
+
+- id: rp_tree_soil_mlarge_shared_cf
+  name: Soil volume per medium-large tree where soil is shared
+  group: Planters and tree trenches
+  value: 800
+  units: cf
+  status: adopted
+  applies_to:
+  - '8.4'
+  - '4.5'
+  source: 7.04 Table 7.04-2-1 (2024)
+
+- id: rp_tree_soil_large_shared_cf
+  name: Soil volume per large tree where soil is shared
+  group: Planters and tree trenches
+  value: 950
+  units: cf
+  status: adopted
+  applies_to:
+  - '8.4'
+  - '4.5'
+  source: 7.04 Table 7.04-2-1 (2024)
+
+- id: rp_tree_canopy_medium_sf
+  name: Canopy area credited for a medium tree
+  group: Planters and tree trenches
+  value: 490
+  units: sf
+  status: adopted
+  applies_to:
+  - '8.4'
+  - '4.5'
+  source: 7.04 appendix A (2024)
+
+- id: rp_tree_canopy_mlarge_sf
+  name: Canopy area credited for a medium-large tree
+  group: Planters and tree trenches
+  value: 600
+  units: sf
+  status: adopted
+  applies_to:
+  - '8.4'
+  - '4.5'
+  source: 7.04 appendix A (2024)
+
+- id: rp_tree_small_height_ft
+  name: Mature height of a "small" tree in the 7.04 list
+  group: Planters and tree trenches
+  value: 15-30
+  units: ft
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 tree list note 4 (2024)
+
+- id: rp_tree_medium_height_ft
+  name: Mature height of a "medium" tree in the 7.04 list
+  group: Planters and tree trenches
+  value: 30-50
+  units: ft
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 tree list note 4 (2024)
+
+- id: rp_tree_large_height_ft
+  name: Mature height above which a tree is "large" in the 7.04 list
+  group: Planters and tree trenches
+  value: 50
+  units: ft
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 tree list note 4 (2024)
+
+- id: rp_orifice_cap_pipe_threshold_in
+  name: Underdrains larger than this diameter get a cap with an orifice
+  group: Planters and tree trenches
+  value: 4
+  units: in
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 33 (2024)
+
+- id: rp_orifice_min_no_surface_in
+  name: Smallest orifice on an underdrain that takes no direct surface flow
+  group: Planters and tree trenches
+  value: 1
+  units: in
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 33 (2024)
+
+- id: rp_drawdown_hr
+  name: Drawdown period used to set the underdrain release rate
+  group: Planters and tree trenches
+  value: 24
+  units: hr
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 p. 33 (2024)
+
+- id: rp_inspect_rain_in
+  name: First-year inspections after every rain of at least this depth
+  group: Planters and tree trenches
+  value: 0.25
+  units: in
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 Table 7.04-4-1 (2024)
+
+- id: rp_inlet_inspections_per_yr
+  name: Minimum inspections of storm inlets and outlets per year
+  group: Planters and tree trenches
+  value: 3
+  units: ''
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 Table 7.04-4-1 (2024)
+
+- id: rp_native_cut_height_in
+  name: Height to cut native forbs and wildflowers during the dormant period
+  group: Planters and tree trenches
+  value: 3
+  units: in
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 Table 7.04-4-1 (2024)
+
+- id: rp_uplight_offset_in
+  name: Starting distance of an up-light fixture from the tree base
+  group: Planters and tree trenches
+  value: 12
+  units: in
+  status: adopted
+  applies_to:
+  - '8.4'
+  source: 7.04 appendix B (2024)
+
+- id: rp_rwh_eff_hard_pct
+  name: Collection efficiency factor for hard surfaces (roofs, pavement)
+  group: Rainwater harvesting
+  value: 90
+  units: '%'
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 10, 40 (2025)
+
+- id: rp_rwh_eff_vegetated_pct
+  name: Collection efficiency factor for green roofs, soil and vegetated surfaces
+  group: Rainwater harvesting
+  value: 35-50
+  units: '%'
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 10, 40 (2025)
+
+- id: rp_rwh_runoff_c
+  name: Runoff coefficient used to size a tank pre-filter
+  group: Rainwater harvesting
+  value: 1.0
+  units: ''
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 13 (2025)
+
+- id: rp_rwh_prefilter_storm_yr
+  name: Return period of rainfall intensity used to size a tank pre-filter
+  group: Rainwater harvesting
+  value: 2-5
+  units: yr
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 13 (2025)
+
+- id: rp_rwh_prefilter_mesh_um
+  name: Typical pre-filter screen size
+  group: Rainwater harvesting
+  value: 350-1000
+  units: µm
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 11 (2025)
+
+- id: rp_rwh_suction_lift_max_ft
+  name: Largest vertical drop from pump to water surface for a suction lift pump
+  group: Rainwater harvesting
+  value: 10
+  units: ft
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 23 (2025)
+
+- id: rp_rwh_psi_to_ft
+  name: Feet of head per psi of water pressure
+  group: Rainwater harvesting
+  value: 2.31
+  units: ft/psi
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 25 (2025)
+
+- id: rp_rwh_uv_wavelength_nm
+  name: UV wavelength used for disinfection
+  group: Rainwater harvesting
+  value: 254
+  units: nm
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 27 (2025)
+
+- id: rp_rwh_drip_filter_um
+  name: Typical filtration level for drip irrigation
+  group: Rainwater harvesting
+  value: 100
+  units: µm
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 26 (2025)
+
+- id: rp_rwh_chlorine_residual_ppm
+  name: Residual chlorine kept in a day tank recirculation system
+  group: Rainwater harvesting
+  value: 2-3
+  units: ppm
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 33 (2025)
+
+- id: rp_rwh_dye_ppm
+  name: Typical dye concentration for toilet-flushing water
+  group: Rainwater harvesting
+  value: 2-10
+  units: ppm
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 34 (2025)
+
+- id: rp_rwh_eff_spray_pct
+  name: Irrigation equipment efficiency, sprays
+  group: Rainwater harvesting
+  value: 65
+  units: '%'
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 37 (2025)
+
+- id: rp_rwh_eff_rotor_pct
+  name: Irrigation equipment efficiency, rotors
+  group: Rainwater harvesting
+  value: 75
+  units: '%'
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 37 (2025)
+
+- id: rp_rwh_eff_drip_pct
+  name: Irrigation equipment efficiency, drip emitters
+  group: Rainwater harvesting
+  value: 90
+  units: '%'
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 37 (2025)
+
+- id: rp_rwh_record_years
+  name: Years of recent daily precipitation to gather for design
+  group: Rainwater harvesting
+  value: 5-10
+  units: yr
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 39 (2025)
+
+- id: rp_rwh_credit_min_years
+  name: Fewest years of recent rainfall in the daily simulation used for the WQv credit
+  group: Rainwater harvesting
+  value: 5
+  units: yr
+  status: adopted
+  applies_to:
+  - '10.3'
+  - '4.5'
+  source: 6.03 p. 45 (2025)
+
+- id: rp_rwh_normal_period_yr
+  name: Length of record used to judge a normal precipitation year (NOAA)
+  group: Rainwater harvesting
+  value: 30
+  units: yr
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 39 (2025)
+
+- id: rp_rwh_irrigation_season
+  name: Outdoor irrigation season assumed in Iowa
+  group: Rainwater harvesting
+  value: April 16 to October 15
+  units: ''
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 39, 41 (2025)
+
+- id: rp_rwh_dry_days_after_rain
+  name: Days without irrigation after a rain above the ET-based cutoff
+  group: Rainwater harvesting
+  value: 1-2
+  units: days
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 41 (2025)
+
+- id: rp_rwh_initial_tank_gal
+  name: Starting volume in the tank for a simulation
+  group: Rainwater harvesting
+  value: 1000
+  units: gal
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 41 (2025)
+
+- id: rp_rwh_rev_050_pct
+  name: Share of annual rainfall volume from storms of 0.50 in or less (Rev credit divisor)
+  group: Rainwater harvesting
+  value: 29.51
+  units: '%'
+  status: conflict
+  conflict: C-065
+  applies_to:
+  - '10.3'
+  - '4.5'
+  source: 6.03 Table 6.03-2-9 (2025)
+  notes: Ames 1960-2006 record; see C-065 and C-049.
+
+- id: rp_rwh_rev_075_pct
+  name: Share of annual rainfall volume from storms of 0.75 in or less (Rev credit divisor)
+  group: Rainwater harvesting
+  value: 43.89
+  units: '%'
+  status: conflict
+  conflict: C-065
+  applies_to:
+  - '10.3'
+  - '4.5'
+  source: 6.03 Table 6.03-2-9 (2025)
+  notes: See C-065.
+
+- id: rp_rwh_rev_100_pct
+  name: Share of annual rainfall volume from storms of 1.00 in or less (Rev credit divisor)
+  group: Rainwater harvesting
+  value: 57.82
+  units: '%'
+  status: conflict
+  conflict: C-065
+  applies_to:
+  - '10.3'
+  - '4.5'
+  source: 6.03 Table 6.03-2-9 (2025)
+  notes: See C-065.
+
+- id: rp_rwh_rev_depth_range_in
+  name: Range of local Rev design rainfall depths
+  group: Rainwater harvesting
+  value: 0.50-1.00
+  units: in
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 47 (2025)
+
+- id: rp_rwh_ecoli_tests_per_yr
+  name: Minimum E. coli tests per year for water used on food crops (FDA pre-harvest)
+  group: Rainwater harvesting
+  value: 1
+  units: ''
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 56 (2025)
+
+- id: rp_rwh_commissioning_months
+  name: Months of monthly water sampling when a new system starts
+  group: Rainwater harvesting
+  value: 3
+  units: ''
+  status: adopted
+  applies_to:
+  - '10.3'
+  source: 6.03 p. 56 (2025)
+
+- id: rp_media_trees_sand_pct
+  name: Sand share of planter media with trees or shrubs
+  group: Planters and tree trenches
+  value: 45-55
+  units: '%'
+  status: conflict
+  conflict: C-018
+  applies_to: ['8.4', '11.8']
+  source: 7.04 Table 7.04-1-1 (2024)
+  notes: 7.06 (2020) gives 50% for cells with trees; see C-018.
+
+- id: rp_media_trees_topsoil_pct
+  name: Topsoil share of planter media with trees or shrubs
+  group: Planters and tree trenches
+  value: 35-45
+  units: '%'
+  status: conflict
+  conflict: C-018
+  applies_to: ['8.4', '11.8']
+  source: 7.04 Table 7.04-1-1 (2024)
+  notes: 7.06 (2020) gives 40%; see C-018.
+
+- id: rp_media_trees_compost_pct
+  name: Compost share of planter media with trees or shrubs
+  group: Planters and tree trenches
+  value: 0-10
+  units: '%'
+  status: conflict
+  conflict: C-018
+  applies_to: ['8.4', '11.8']
+  source: 7.04 Table 7.04-1-1 (2024)
+  notes: 7.06 (2020) gives 10%; see C-018.

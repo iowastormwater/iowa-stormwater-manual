@@ -1,69 +1,123 @@
 # Infiltration basins
 
-Shallow basins that infiltrate runoff through the basin floor.
+An infiltration basin is a shallow, flat-bottomed, grassed basin that holds runoff until it soaks
+into the soil through the basin floor. This page is for designers and reviewers of basins, and for
+the owners and HOAs who mow and inspect them.
 
-!!! info "This page is an outline"
-    The full text is in the original PDF linked in the box above. The headings below show how this
-    practice will be organized on the web, using the standard practice template. Winter operations and
-    low-salt design are part of each heading, not a separate section.
+!!! warning "Not yet updated"
+    This section still relies on the 2009 text (7.08). The outline below lists what the updated
+    section should cover. Until it is written, use the original text below or the original PDF with
+    care. Where it conflicts with a current chapter, the current chapter governs: siting values come
+    from [Site evaluation and soil testing](site-evaluation.md).
 
-## At a glance
+## What the updated section should cover
 
-*Function, Unified Sizing Criteria elements it can meet, typical uses, site limits, relative cost,
-maintenance effort and winter performance, in one card.*
+### At a glance
 
-## When to use it
+- Function (infiltration; WQv, Rev and, when combined with detention, CPv and larger storms),
+  typical uses, site limits, relative cost, maintenance effort and winter performance.
 
-*Applications, site limits and special cases. Setbacks link to the shared table on
-[Site evaluation and soil testing](../infiltration/site-evaluation.md).*
+### When to use it
 
-- :material-snowflake: **Winter:** where snow will be stored and plowed, and whether the practice will
-  receive salt-laden runoff.
+- KEEP: no HSG D; no clay over {{ v('infil_max_clay_pct') }} (proposed); no fill; basin floor nearly
+  flat; drainage area limits (open, C-012: {{ v('basin_max_drainage_area_ac') }} recommended maximum).
+- UPDATE: link all screening, separation ({{ v('gw_separation_ft') }}), well setbacks and slope
+  limits to [Site evaluation and soil testing](site-evaluation.md).
+- ADD: when to combine with detention (link [Dry detention](../detention/dry-detention.md)) and when
+  a [sand filter](../filtration/sand-filters.md) or [bioretention](../filtration/bioretention.md)
+  is the better choice.
+- ADD :material-snowflake: **Winter:** do not use the basin for snow storage; avoid basins that
+  receive runoff from heavily salted lots where groundwater is shallow or wells are near. *(proposed addition)*
 
-## Design criteria
+### Design criteria
 
-*Each criterion tagged with its [design emphasis level](../about/emphasis-levels.md). Numbers come from
-the [design values register](../reference/design-values.md), so they match everywhere.*
+- KEEP: floor flat; side slopes 3:1 or flatter (4:1 for mowing); dense water-tolerant turf; drain
+  time; ponding depth; forebay; overflow and auxiliary spillway; buffer.
+- UPDATE design rate: measured rate divided by {{ v('infil_safety_factor') }} (the 2009 example used
+  the raw double-ring rate).
+- UPDATE drawdown: one maximum (open, C-014: {{ v('infil_drawdown_max_hr') }}). Settle the
+  inter-storm time (72 hr in 7.05 vs 96 hr in 7.08).
+- UPDATE velocity: drop "non-erosive under 10 ft/s"; use the adopted entrance velocity
+  ({{ v('bio_entrance_velocity_max_fps') }} at the 10-year storm, C-020) and the outfall limits on
+  [Outfalls](../components/outfalls.md) (C-026 open).
+- UPDATE pretreatment: link [Forebays](../pretreatment/forebays.md); the amount is open (C-005).
+- KEEP and expand :material-snowflake: **Winter:** a bypass or low-level outlet so snowmelt on a
+  frozen floor does not pond for weeks; inlet and outlet sized for ice; keep plowed snow out.
+- KEEP safety (best in the 2009 chapters): fencing where needed, safety bench if deeper than 3 ft,
+  signs, auxiliary spillway. Link [Safety and access](../planning/principles/safety.md).
+- ADD: groundwater mounding check for large basins (method on [Site evaluation](site-evaluation.md)).
+- Floor soil bulk density limit {{ v('infil_bulk_density_max_g_cm3') }} (proposed).
 
-- :material-snowflake: **Winter:** freeze-proof inlets and outlets, frost depth, salt-tolerant materials,
-  and layout choices that reduce the need for salt.
+### Sizing
 
-## Sizing
+- One storage method shared with [infiltration trenches](trenches.md). Use bottom area in the
+  infiltration term (the 2009 example used top area). Replace the truncated hydrograph method with
+  [storage routing](../components/storage-routing.md).
+- Link [WQv](../hydrology/water-quality-volume.md); new Iowa worked example; basin calculator.
 
-*Method, a link to the calculator, and one Iowa worked example. Shared calculations such as the
-[water quality volume](../hydrology/water-quality-volume.md) are linked, not repeated.*
+### Vegetation and materials
 
-## Vegetation and materials
+- UPDATE: replace "tall fescue and Bermuda grass" (Bermuda is a southern grass; C-041) with
+  Iowa-suited cool-season or native mixes from [Native landscaping and vegetation](../planning/vegetation.md).
+- :material-snowflake: **Winter:** salt-tolerant species on side slopes and near inlets from salted
+  pavement.
 
-*Plant zones and materials. Plant lists come from the
-[native landscaping and vegetation](../planning/vegetation.md) database.*
+### Construction
 
-- :material-snowflake: **Winter:** salt tolerance of plants and media; snow load and plow damage.
+- KEEP: do not use the basin as a sediment basin during construction; bring it online only after the
+  drainage area is stabilized (the 2009 text says 90% build-out).
+- ADD: keep equipment off the floor; deep-till the floor if compacted; post-construction
+  infiltration test. Link [Construction and protection](../planning/principles/construction.md).
 
-## Construction
+### Operation and maintenance
 
-*Only the steps specific to this practice. General requirements are on
-[Construction and protection of practices](../planning/principles/construction.md).*
+- KEEP the 2009 list, including "do not mow when wet", sediment removal from the forebay, and
+  tilling and reseeding when drawdown slows.
+- :material-snowflake: **Winter:** keep inlets and the low-level outlet free of ice; no snow piles;
+  spring removal of traction sand from the forebay; limit deicer use in the drainage area.
+- Owner and HOA summary; link [Maintenance and ownership](../planning/principles/maintenance.md).
 
-## Operation and maintenance
+### Cost, credits and checklist
 
-*Schedule table and a short owner or HOA summary.*
+- ADD cost ranges; credits toward Rev, WQv and CPv; checklist from tagged criteria.
 
-- :material-snowflake: **Winter:** snow management, deicer limits, and spring clean-out of winter sand.
+## What the current text says
 
-## Cost
+- No HSG D; no clay over 30% or silt plus clay over 40% (frost heave); no fill (2009 text).
+- Cores to 5 ft or more below the bottom; 6-8 borings; three in-hole conductivity tests within
+  12-15 ft, each at least 0.5 in/hr; bulk density 1.45 g/cm3 or less (2009 text). Test counts are
+  open (C-016).
+- Watershed slope 20% or less; basin floor under 5%; 4 ft to water table or bedrock
+  (**replaced:** {{ v('gw_separation_ft') }}); wells 100 ft; structures 25 ft down-gradient (2009 text).
+- Drainage area 5-25 ac for water quality only; 10 ac recommended maximum; up to 50 ac when combined
+  with detention (2009 text; open, C-012).
+- Pretreatment 25% of WQv (50% if the rate is over 2 in/hr) (2009 text; open, C-005).
+- Side slopes 3:1 or flatter; drain within 72 hr (48 hr conservative); depth "1 ft or less", "under
+  3 ft" and 24 in in the example (2009 text).
+- Winter: bypass or low-level outlet for snowmelt. Safety: fencing, safety shelf over 3 ft, signs
+  (2009 text).
+- Maximum depth from the design rate and drain time (Table C5-S3-2, Rawls rates; **replaced** by
+  the adopted rates on [Site evaluation](site-evaluation.md)).
 
-*Construction and life-cycle cost ranges, with year and source.*
+## Updates needed
 
-## Credits
+- **Lead priority (7.08).** Convert to the new format with emphasis tags.
+- Errors (C-086, superseded): the example's infiltration term uses top area instead of bottom area;
+  Equation C5-S3-5 is garbled; depth limits disagree. Figures C5-S3-3 and -4 share a caption; the
+  text says "trench" in places.
+- "Exit velocities non-erosive (under 10 ft/sec)" is wrong for grass. "Settling velocities increased
+  by the infiltration rate" is doubtful.
+- Bermuda grass (C-041). Removal rates from 1983-2001: update.
+- No basin row in the 7.02 testing table; no mounding method.
+- Gaps: chloride and groundwater, construction acceptance testing, cost.
+- All figures are 1987-era schematics: redraw.
 
-*What the practice earns toward Rev, WQv and CPv. See [Credits for site design](../hydrology/credits.md).*
+## Related pages
 
-## Design checklist
-
-*Generated from the Essential and Target criteria above, so it always matches the text.*
-
-## References
+- [Infiltration overview](index.md) and [Site evaluation and soil testing](site-evaluation.md)
+- [Infiltration trenches](trenches.md) (shared sizing method)
+- [Dry detention](../detention/dry-detention.md) (combined infiltration and detention)
+- [Forebays](../pretreatment/forebays.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

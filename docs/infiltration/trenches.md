@@ -1,69 +1,133 @@
 # Infiltration trenches
 
-Stone-filled trenches and dry wells that infiltrate runoff.
+An infiltration trench is a stone-filled excavation that holds runoff until it soaks into the
+surrounding soil. Dry wells are the small, roof-drain version. This page is for designers sizing
+trenches, and for reviewers and owners who inspect and maintain them.
 
-!!! info "This page is an outline"
-    The full text is in the original PDF linked in the box above. The headings below show how this
-    practice will be organized on the web, using the standard practice template. Winter operations and
-    low-salt design are part of each heading, not a separate section.
+!!! warning "Not yet updated"
+    This section still relies on the 2009 text (7.05). The outline below lists what the updated
+    section should cover. Until it is written, use the original text below or the original PDF with
+    care. Where it conflicts with a current chapter, the current chapter governs: siting values come
+    from [Site evaluation and soil testing](site-evaluation.md).
 
-## At a glance
+## What the updated section should cover
 
-*Function, Unified Sizing Criteria elements it can meet, typical uses, site limits, relative cost,
-maintenance effort and winter performance, in one card.*
+### At a glance
 
-## When to use it
+- Function (infiltration; WQv and Rev; limited CPv), typical uses (parking lot edges, medians, roof
+  drains, retrofits), site limits, relative cost, maintenance effort and winter performance.
 
-*Applications, site limits and special cases. Setbacks link to the shared table on
-[Site evaluation and soil testing](../infiltration/site-evaluation.md).*
+### When to use it
 
-- :material-snowflake: **Winter:** where snow will be stored and plowed, and whether the practice will
-  receive salt-laden runoff.
+- KEEP: small drainage areas (largest area open, C-012: {{ v('trench_max_drainage_area_ac') }});
+  HSG A and B soils (limited C); not in fill; needs pretreatment.
+- UPDATE: link all screening, separation ({{ v('gw_separation_ft') }}) and setbacks to
+  [Site evaluation and soil testing](site-evaluation.md) instead of restating them.
+- UPDATE: allow trenches under pavement (C-044, resolved by rule: current chapters allow storage and
+  infiltration under paved surfaces).
+- ADD variants: dry wells for roof drains, underground chambers (link
+  [Underground detention](../detention/underground.md)), trench along a swale.
+- ADD :material-snowflake: **Winter:** do not site trenches where snow will be piled or where
+  heavily salted runoff drains toward shallow groundwater or a well; chloride passes straight
+  through. Keep snow storage areas downslope or on vegetated ground. *(proposed addition)*
 
-## Design criteria
+### Design criteria
 
-*Each criterion tagged with its [design emphasis level](../about/emphasis-levels.md). Numbers come from
-the [design values register](../reference/design-values.md), so they match everywhere.*
+Tag each criterion with an [emphasis level](../about/emphasis-levels.md).
 
-- :material-snowflake: **Winter:** freeze-proof inlets and outlets, frost depth, salt-tolerant materials,
-  and layout choices that reduce the need for salt.
+- KEEP: geometry (depth 3-8 ft, width usually under 25 ft), observation well, overflow path for
+  larger storms, grass buffer.
+- UPDATE drawdown: one maximum drawdown time (open, C-014: {{ v('infil_drawdown_max_hr') }}).
+- UPDATE design rate: field-measured rate divided by {{ v('infil_safety_factor') }}, or the adopted
+  HSG table on [Site evaluation](site-evaluation.md). The 2009 example used the raw rate.
+- UPDATE pretreatment: link [Pretreatment](../pretreatment/index.md); drop the 2009 rule of 25% of
+  WQv (50% over 2 in/hr) and the "three techniques" rule. The amount is open (C-005).
+- ADD :material-snowflake: **Winter:** keep the top of the stone and the inlet below the frost line
+  where practical, or design a bypass for frozen conditions; protect the surface from compacted snow
+  and plow damage; avoid sand-based traction material in the drainage area or capture it upstream.
+  KEEP the 2009 cold weather paragraph as a starting point.
+- ADD safety: deep excavations and confined-space entry for dry wells and chambers (link
+  [Safety and access](../planning/principles/safety.md)).
 
-## Sizing
+### Sizing
 
-*Method, a link to the calculator, and one Iowa worked example. Shared calculations such as the
-[water quality volume](../hydrology/water-quality-volume.md) are linked, not repeated.*
+- One storage method shared with [infiltration basins](basins.md): storage volume, maximum depth
+  from design rate and drawdown time, footprint, and sloped-wall geometry. Fix Equation C5-S2-1 (T
+  was dropped) and define T once (fill time, not drain time).
+- Stone porosity from the register: {{ v('stone_porosity') }} (open, C-015).
+- Link the [WQv](../hydrology/water-quality-volume.md) and [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
+  pages instead of re-deriving them. A new Iowa worked example with NOAA Atlas 14 rainfall
+  ([Rainfall](../hydrology/rainfall.md)) and a trench calculator.
 
-## Vegetation and materials
+### Vegetation and materials
 
-*Plant zones and materials. Plant lists come from the
-[native landscaping and vegetation](../planning/vegetation.md) database.*
+- UPDATE stone: clean, washed crushed stone to Iowa DOT and SUDAS gradations (link
+  [Underdrains, aggregates and media](../components/underdrains-media.md)); drop "non-crushed
+  limestone" and "septic rock".
+- KEEP: sand bottom layer, geotextile on the sides and below the top layer, optional pea gravel top.
+- :material-snowflake: **Winter:** salt-tolerant grass for buffers next to salted pavement (link
+  [Native landscaping and vegetation](../planning/vegetation.md)).
 
-- :material-snowflake: **Winter:** salt tolerance of plants and media; snow load and plow damage.
+### Construction
 
-## Construction
+- ADD a practice-specific sequence: build after the drainage area is stabilized; keep construction
+  traffic off the trench footprint; excavate with light equipment; no sediment-laden flow into the
+  trench; post-construction infiltration test. General text: link
+  [Construction and protection](../planning/principles/construction.md).
 
-*Only the steps specific to this practice. General requirements are on
-[Construction and protection of practices](../planning/principles/construction.md).*
+### Operation and maintenance
 
-## Operation and maintenance
+- KEEP the 2009 inspection table (observation well readings after storms, clean pretreatment,
+  replace the top layer when ponding persists, rebuild on failure).
+- :material-snowflake: **Winter:** check for ice blocking inlets; no snow piles on the trench;
+  remove spring sediment and traction sand from pretreatment; limit deicer use in the drainage area
+  (link [Winter operations and low-salt design](../planning/principles/winter.md)).
+- Owner and HOA summary; link [Maintenance and ownership](../planning/principles/maintenance.md).
 
-*Schedule table and a short owner or HOA summary.*
+### Cost, credits and checklist
 
-- :material-snowflake: **Winter:** snow management, deicer limits, and spring clean-out of winter sand.
+- ADD construction and life-cycle cost ranges with year and source (see [Cost](../planning/principles/cost.md)).
+- Credits toward Rev, WQv and CPv; link [Credits](../hydrology/credits.md).
+- Design checklist generated from the tagged criteria.
 
-## Cost
+## What the current text says
 
-*Construction and life-cycle cost ranges, with year and source.*
+- Drainage area 5 ac or less; HSG A or B (limited C); measured infiltration rate at least 0.5 in/hr;
+  no fill (2009 text).
+- Site slope 6% or less across the footprint; up-gradient under 5%; down-gradient 15% or less (2009 text).
+- 4 ft to water table and bedrock (2009 text). **Replaced:** {{ v('gw_separation_ft') }} now governs.
+- Setbacks: property line 10 ft, foundation 25 ft, private well 100 ft, public well 1,000 ft,
+  septic 100 ft, surface water 100 ft (2009 text). Foundation and property-line setbacks are open
+  (C-017).
+- One test hole per 5,000 sq ft, minimum 2 (2009 text). Not under pavement (**replaced**, C-044).
+- Drains within 6-72 hr (48 hr typical); depth 3-8 ft; stone 1-3 in with porosity 0.32-0.35;
+  4-6 in sand bottom; geotextile on sides; observation well 4-6 in; grass buffer 20-25 ft (2009 text).
+- Pretreatment 25% of WQv (2009 text; open, C-005).
+- Cold weather: sanding clogs; salting risks chloride in groundwater; keep the surface free of
+  compacted snow; build partly below the frost line (2009 text).
 
-## Credits
+## Updates needed
 
-*What the practice earns toward Rev, WQv and CPv. See [Credits for site design](../hydrology/credits.md).*
+- **Lead priority (7.05).** Convert to the new format with emphasis tags.
+- Equation and example errors (C-085, superseded): Equation C5-S2-1 drops T; T is defined as fill
+  time and as drain time; "I = 2.2/4 = 57.5%" should be 2.3/4; three different CPv volumes; the
+  orifice equation is substituted wrongly; "Marshould County". The example uses the measured rate
+  (0.8 in/hr) with no safety factor.
+- Old cross-references and terms (Cpv, "Chapter 5"); pollutant removal data from 1987-1992 and a
+  "California" table: replace with International Stormwater BMP Database summaries.
+- Conflicts with current chapters: separation (C-001), setbacks (C-002, C-017), pretreatment (C-005),
+  drawdown (C-014), porosity (C-015), pavement (C-044).
+- Gaps: construction sequence and acceptance testing, cost, safety, dry wells and chambers, winter
+  and chloride guidance.
+- All 12 figures are 1987-era drawings: redraw.
 
-## Design checklist
+## Related pages
 
-*Generated from the Essential and Target criteria above, so it always matches the text.*
-
-## References
+- [Infiltration overview](index.md) and [Site evaluation and soil testing](site-evaluation.md)
+- [Infiltration basins](basins.md) (shared sizing method)
+- [Underground detention](../detention/underground.md)
+- [Specifications and details](../plans/specifications.md) (infiltration trench specification and detail)
+- [Groundwater protection](../planning/principles/groundwater.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

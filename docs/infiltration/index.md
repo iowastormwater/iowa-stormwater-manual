@@ -1,13 +1,103 @@
 # Infiltration overview
 
-When infiltration is appropriate and how infiltration practices compare.
+Infiltration practices hold runoff and let it soak into the ground. They reduce runoff volume,
+recharge groundwater and remove many pollutants, but they only work on suitable soils and in places
+where groundwater is protected. This page helps designers, city staff and developers decide when
+infiltration fits a site and which practice to use.
+
+!!! warning "Not yet updated"
+    This section still relies on the 2009 text (7.01). The outline below lists what the updated
+    section should cover. Until it is written, use the original text below or the original PDF with
+    care. Where it conflicts with a current chapter, the current chapter governs. Siting, testing and
+    design rates are now on [Site evaluation and soil testing](site-evaluation.md).
 
 ## Pages in this part
 
-- [Site evaluation and soil testing](site-evaluation.md): Screening, setbacks, number and type of soil tests, design infiltration rates and safety factors. One page for every infiltration practice.
-- [Infiltration trenches](trenches.md): Stone-filled trenches and dry wells that infiltrate runoff.
-- [Infiltration basins](basins.md): Shallow basins that infiltrate runoff through the basin floor.
-- [Permeable pavement](permeable-pavement.md): Pervious concrete, porous asphalt and permeable pavers over a stone reservoir.
+- [Site evaluation and soil testing](site-evaluation.md): screening, setbacks, number and type of
+  soil tests, design infiltration rates and safety factors. One page for every infiltration practice.
+- [Infiltration trenches](trenches.md): stone-filled trenches and dry wells.
+- [Infiltration basins](basins.md): shallow grassed basins that infiltrate through the floor.
+- [Permeable pavement](permeable-pavement.md): pervious concrete, porous asphalt and permeable
+  pavers over a stone reservoir.
+
+## What the updated section should cover
+
+### What infiltration does
+
+- KEEP a short plain-language explanation of how water moves into soil (the wetting front,
+  saturated and unsaturated soil) in one paragraph. Move definitions (vadose zone, hydraulic
+  conductivity, Darcy's law) to the [Glossary](../reference/glossary.md) and the Darcy equation to
+  [Hydraulics basics](../components/hydraulics.md).
+- What infiltration earns toward the [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
+  (Rev and WQv first; CPv only with enough storage).
+
+### When to infiltrate and when not to
+
+- A short decision list that links to [Site evaluation](site-evaluation.md) for the numbers:
+  soils (HSG A-C), separation to groundwater or bedrock ({{ v('gw_separation_ft') }}), well and
+  septic setbacks, karst, fill, contaminated soils, hotspots.
+- ADD groundwater protection policy (link [Groundwater protection](../planning/principles/groundwater.md)):
+  hotspots, wellhead areas, karst, chloride.
+- ADD :material-snowflake: **Winter:** frozen soil cuts infiltration in winter and early spring, so
+  every practice needs a safe overflow; salt (chloride) is not removed by soil and moves to
+  groundwater, so keep snow storage and heavily salted runoff away from infiltration where
+  groundwater is shallow or wells are near; design the site to need less salt. Link
+  [Winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+
+### Choosing a practice
+
+- A comparison table: trench, basin, permeable pavement, bioretention, rain garden, tree trench,
+  underground chamber. Columns: drainage area, footprint, soils, depth to groundwater, pretreatment,
+  maintenance, winter performance, cost. *(proposed addition)*
+- UPDATE: rain gardens and native landscaping are listed as practices in 7.01; point them to
+  [Rain gardens](../filtration/rain-gardens.md) and [Native landscaping](../planning/vegetation.md).
+
+### Shared design rules (link, do not repeat)
+
+- Pretreatment: [Pretreatment](../pretreatment/index.md) (amount open, C-005).
+- Drawdown time: one value (open, C-014: {{ v('infil_drawdown_max_hr') }}).
+- Design rate and safety factor: measured rate divided by {{ v('infil_safety_factor') }}
+  ([Site evaluation](site-evaluation.md)).
+- Stone storage, underdrains and observation wells: [Underdrains, aggregates and media](../components/underdrains-media.md).
+- Overflow for larger storms: [Larger storms and changing rainfall](../planning/principles/larger-storms.md).
+- Construction protection of infiltration areas: [Construction and protection](../planning/principles/construction.md).
+- Soil health and compaction: [Soil health and soil quality restoration](../planning/soil-health.md).
+
+## What the current text says
+
+- Infiltration practices suit HSG A-C soils; minimum infiltration rate 0.52 in/hr (loam) or 0.5 in/hr
+  (2009 text; open, C-033).
+- Clay under 20% and silt plus clay under 40% recommended; over 30% clay unsuitable (frost heave)
+  (2009 text).
+- 4 ft to seasonal high water table and bedrock (2009 text). **Replaced:** {{ v('gw_separation_ft') }}.
+- Setbacks over 25 ft from buildings, slopes and pavement; over 100 ft from wells and bridges; no fill;
+  slopes under 15% (2009 text). **Replaced** by the adopted table on [Site evaluation](site-evaluation.md).
+- Measured rate multiplied by 0.5 (Bouwer). **Replaced:** divide by {{ v('infil_safety_factor') }}.
+- Unmeasured rates from Rawls 1982 (sand 8.27, loam 0.52, silt loam 0.27, clay 0.02 in/hr).
+  **Replaced** by the Chapter 8 HSG table (C-003).
+- A point system (Swedish, 1983) rates site suitability: under 20 points unsuitable, 20-30 suitable,
+  over 30 good (2009 text).
+- WQv drains within 48 hr; pretreat 25% of WQv (50% if over 2 in/hr); stone porosity 0.40; 10-year
+  overflow; 6 in observation well; trenches and basins up to 10 ac (residential) or 5 ac
+  (commercial) (2009 text; open, C-005, C-012, C-014, C-015).
+
+## Updates needed
+
+- High priority: this is the hub for the lead's priority sections (7.02, 7.05, 7.08).
+- Errors (C-087, superseded): Table C5-S1-1 column heads do not match its values, and two values fall
+  outside their own ranges; the point table gives bare ground 5 points (likely 0); silt loam is
+  HSG B in the text and C in the table.
+- "ASTM D5084 ... Bouwer-Rice" is wrong (D5084 is a lab test). "Chapter 5, section 7" should be 7.02
+  (C-114).
+- Old terms (Cpv, Qp, truncated hydrograph) and "Chapter" cross-references.
+- Cut the textbook soil physics to a paragraph; move numbers to [Site evaluation](site-evaluation.md).
+- Gaps: winter and chloride, karst, contaminated soils, a practice comparison table.
+
+## Related pages
+
+- [Groundwater protection](../planning/principles/groundwater.md)
+- [Choosing practices](../planning/choosing-practices.md)
+- [Biofiltration and filtration overview](../filtration/index.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

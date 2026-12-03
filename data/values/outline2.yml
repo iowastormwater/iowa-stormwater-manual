@@ -1,0 +1,42 @@
+# Values added by the outline2 pass (infiltration, filtration, conveyance, reuse and component outlines).
+# See data/README.md for the schema. Design infiltration rates complete the adopted
+# Table C8-S1-2 set (C-003, resolved by rule) alongside the two rates in infiltration.yml.
+- id: o2_infil_design_rate_hsg_a_gravel_in_hr
+  name: Design infiltration rate for an unmeasured HSG A soil (gravels, sandy gravels)
+  group: Infiltration
+  value: 1.63
+  units: in/hr
+  status: adopted
+  applies_to: ['7.2', '7.3', '7.4', '7.5', '8.2', '8.3']
+  source: 8 Table C8-S1-2 (2019)
+  notes: Adopted from 8 Table C8-S1-2 (2019); older chapters used Rawls texture tables (see C-003, resolved by rule).
+
+- id: o2_infil_design_rate_hsg_a_sand_in_hr
+  name: Design infiltration rate for an unmeasured HSG A soil (sand, loamy sand, sandy loam)
+  group: Infiltration
+  value: 0.8
+  units: in/hr
+  status: adopted
+  applies_to: ['7.2', '7.3', '7.4', '7.5', '8.2', '8.3']
+  source: 8 Table C8-S1-2 (2019)
+  notes: Adopted from 8 Table C8-S1-2 (2019); older chapters gave 1.02-8.27 (7.01, 7.08) or 0.5-3.60 (7.02) in/hr for these textures (see C-003, resolved by rule).
+
+- id: o2_infil_design_rate_hsg_c_in_hr
+  name: Design infiltration rate for an unmeasured HSG C soil
+  group: Infiltration
+  value: 0.2
+  units: in/hr
+  status: adopted
+  applies_to: ['7.2', '7.3', '7.4', '7.5', '8.2', '8.3']
+  source: 8 Table C8-S1-2 (2019)
+  notes: Adopted from 8 Table C8-S1-2 (2019) (see C-003, resolved by rule).
+
+- id: o2_infil_design_rate_hsg_d_in_hr
+  name: Design infiltration rate for an unmeasured HSG D soil
+  group: Infiltration
+  value: 0.06
+  units: in/hr
+  status: adopted
+  applies_to: ['7.2', '7.3', '7.4', '7.5', '8.2', '8.3']
+  source: 8 Table C8-S1-2 (2019)
+  notes: Adopted from 8 Table C8-S1-2 (2019) (see C-003, resolved by rule).

@@ -1,10 +1,172 @@
 # Site evaluation and soil testing
 
-Screening, setbacks, number and type of soil tests, design infiltration rates and safety factors. One page for every infiltration practice.
+This page is the single place for deciding whether a site can infiltrate runoff, how many soil tests
+to run, and what infiltration rate to design with. Every infiltration and filtration practice links
+here instead of repeating its own screening rules. It is written for designers, geotechnical
+engineers and the city staff who review their soil reports.
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+!!! warning "Not yet updated"
+    This section still relies on the 2009 text (7.01 §E-F) and the Wisconsin-based 7.02 text
+    (revised 2025 but not converted). The outline below lists what the updated section should cover.
+    Until it is written, use the adopted values in the table below, and the original text below or
+    the original PDF with care. Where it conflicts with a current chapter, the current chapter governs.
+
+## Adopted siting values
+
+These values were settled by the lead's rule of 2026-12-02 (where a 2009-era chapter disagrees with a
+committee-updated chapter, the current chapter governs). They come from Chapter 8 Permeable Pavement
+(2019), 7.04 Stormwater Planters and Tree Trenches (2024), 9.08-9.09 (2019-2021) and 9.13 (2024).
+Use them now, even though the rest of this page is still an outline. Values marked with a flag are
+still open for the committee.
+
+| Siting item | Value | Status and basis |
+| --- | --- | --- |
+| Separation from practice bottom to seasonal high groundwater or bedrock | {{ v('gw_separation_ft') }} | Adopted (C-001). Older 7.01, 7.05 and 7.08 said 4 ft. |
+| Setback from a private water supply well | {{ v('setback_private_well_ft') }} | Adopted (C-002). Older text said 50 ft or 250 ft. |
+| Setback from a public (municipal) water supply well | {{ v('setback_public_well_ft') }} | Adopted (C-002). |
+| Setback from wells where the drainage area has hotspots | {{ v('setback_well_hotspot_ft') }} | Adopted (C-002, from 9.08). |
+| Setback from septic tanks and drain fields | {{ v('setback_septic_ft') }} | Adopted. |
+| Setback from surface water | {{ v('setback_surface_water_ft') }} | Adopted. |
+| Setback from building foundations | {{ v('setback_foundation_ft') }} | Open (C-017): 10 ft or 25 ft. |
+| Setback from property lines | {{ v('setback_property_line_ft') }} | Open (C-017): 10 ft or 5 ft. |
+| Steepest contributing site slope | {{ v('infil_max_site_slope_pct') }} | Open (C-013). |
+| Measured rates: safety factor | Divide by {{ v('infil_safety_factor') }} | Adopted (C-004). Replaces the 0.5 multiplier (7.01) and the 2.5-8.5 correction factors (7.02). |
+| Minimum infiltration rate without an underdrain | {{ v('infil_min_rate_in_hr') }} | Open (C-033). Permeable pavement needs an underdrain below {{ v('pp_underdrain_threshold_in_hr') }}. |
+| Longest drawdown time | {{ v('infil_drawdown_max_hr') }} | Open (C-014). |
+
+**Design infiltration rates for unmeasured soils** (Chapter 8 Table C8-S1-2; adopted, C-003). Use
+these only for planning or where testing is not required. Field-measured rates, divided by the safety
+factor above, govern final design.
+
+| Hydrologic soil group | Typical textures | Design rate |
+| --- | --- | --- |
+| A | Gravels, sandy gravels | {{ v('o2_infil_design_rate_hsg_a_gravel_in_hr') }} |
+| A | Sand, loamy sand, sandy loam | {{ v('o2_infil_design_rate_hsg_a_sand_in_hr') }} |
+| B | Silty sands | {{ v('infil_design_rate_hsg_b_in_hr') }} |
+| B | Loam, silt loam | {{ v('infil_design_rate_loam_in_hr') }} |
+| C | Sandy clay loam | {{ v('o2_infil_design_rate_hsg_c_in_hr') }} |
+| D | Clay loam, silty clay loam, sandy clay, silty clay, clay | {{ v('o2_infil_design_rate_hsg_d_in_hr') }} |
+
+!!! note "Check before relying on the setbacks"
+    The well setbacks should be checked against current Iowa well-siting rules (Iowa Administrative
+    Code 567) and any local wellhead protection plan before the updated page is published.
+    *(proposed addition)*
+
+## What the updated section should cover
+
+### Purpose and scope
+
+- One page for every infiltration and filtration practice: [trenches](trenches.md),
+  [basins](basins.md), [permeable pavement](permeable-pavement.md),
+  [bioretention](../filtration/bioretention.md), [rain gardens](../filtration/rain-gardens.md),
+  [planters and tree trenches](../filtration/planters-tree-trenches.md),
+  [bioswales](../conveyance/bioswales.md) and [underground detention](../detention/underground.md).
+- KEEP the four-step structure from 7.02: (1) desktop screening, (2) field verification, (3) testing at
+  each practice location, (4) soil and site evaluation report. Tie each step to a plan stage
+  (Step 1 before the preliminary plat, Step 2 before the final plat).
+
+### Step 1: Desktop screening and exclusions
+
+- One harmonized table of exclusions and setbacks (the adopted table above), stated once.
+- KEEP the 7.02 exclusions: karst ({{ v('karst_setback_upslope_ft') }} upslope,
+  {{ v('karst_setback_downslope_ft') }} downslope; proposed), channels draining to karst, closed
+  remediation sites within {{ v('remediation_site_exclusion_ft') }} (proposed), fill soils.
+- KEEP the 7.01 soil screening: no HSG D for infiltration; clay over {{ v('infil_max_clay_pct') }}
+  (proposed) is unsuitable because of low rates and frost heave.
+- ADD hotspots, wellhead protection areas, contaminated soils and brownfields, with a link to
+  [Groundwater protection](../planning/principles/groundwater.md).
+- ADD :material-snowflake: **Winter:** screen out locations that will receive snow storage or
+  heavily salted runoff where groundwater is shallow or a drinking water source is near. Chloride is
+  not removed by soil and moves to groundwater. Prefer lined or underdrained practices there.
+  *(proposed addition)*
+- ADD a screening map layer list: Web Soil Survey, Iowa Geological Survey karst and depth-to-bedrock
+  maps, private and public well databases, DNR contaminated sites. *(proposed addition)*
+
+### Step 2: Field verification
+
+- KEEP soil descriptions per the USDA Field Book (texture, Munsell color, redoximorphic features for
+  seasonal high water, structure, compaction).
+- KEEP: thaw frozen soil before describing or testing it.
+- ADD :material-snowflake: **Winter:** do not run infiltration tests in frozen ground; note the
+  season of any water-table reading, and confirm seasonal high water from redox features rather than
+  a single winter or late-summer reading. *(proposed addition)*
+
+### Step 3: Testing at each practice
+
+- One table of required borings, pits and tests by practice and size. UPDATE 7.02 Table C5-S8-1:
+  rename Wisconsin step numbers, and ADD rows for infiltration basins and permeable pavement (both
+  missing). Current counts are open (C-016): trench one per {{ v('test_count_trench_per_lf') }}
+  (minimum 2), bioretention one per {{ v('test_count_bioretention_per_lf') }} (minimum 2), basin
+  {{ v('test_count_basin') }} in-hole tests.
+- Name the test methods: ASTM D3385 double-ring infiltrometer, ASTM D8152 modified Philip-Dunne,
+  Guelph permeameter and borehole (in-hole) tests. Replace "a current ASTM standard". Remove the
+  ASTM D5084 reference (a lab test, not a field test).
+- KEEP the 7.02 field test details as one option: casing {{ v('test_depth_below_bottom_in') }} below
+  the practice bottom, {{ v('test_presoak_hr') }} presoak, four 1-hour readings (both proposed).
+- Design rate: the adopted HSG table above for unmeasured soils; measured rates divided by
+  {{ v('infil_safety_factor') }}. Explain plainly why a safety factor is needed (clogging and
+  compaction over time) and that the old 7.02 layer-ratio correction factors no longer apply.
+- ADD a groundwater mounding check for large infiltration areas (basins, large trenches, permeable
+  pavement over large footprints): name a method (Hantush; the USGS mounding spreadsheet) and when
+  it is required.
+- ADD a design-rate calculator: texture or HSG, optional measured rates, output design rate and
+  number of tests. See [Tools](../tools/index.md).
+
+### Step 4: Soil and site evaluation report
+
+- A downloadable report template and review checklist (site map, boring logs, test results, design
+  rate, separation and setback checks, mounding result).
+
+### After construction
+
+- Link to [Construction and protection of practices](../planning/principles/construction.md) for
+  protecting infiltration areas from compaction, and ADD acceptance testing of the finished practice
+  (a post-construction infiltration test). *(proposed addition)*
+
+## What the current text says
+
+- 7.01 (2009) screening: HSG A-C only; 4 ft to water table and bedrock; 25 ft from buildings; 100 ft
+  from wells; no fill; slopes under 15%; three in-hole conductivity tests for basins, each at least
+  0.5 in/hr. **Replaced:** separation is now {{ v('gw_separation_ft') }} and well setbacks follow the
+  adopted table.
+- 7.01 (2009) point system (Swedish, 1983): under 20 points unsuitable, 20-30 suitable, over 30 good.
+- 7.01 (2009) measured rates multiplied by 0.5 (Bouwer). **Replaced** by divide by
+  {{ v('infil_safety_factor') }}.
+- 7.02 (revised 2025) exclusions: slopes over 20%; within 250 ft of a private well or 1,000 ft of a
+  municipal well; 300 ft upslope or 100 ft downslope of karst; less than 2 ft to groundwater or
+  bedrock; closed remediation sites within 500 ft. **Replaced:** the private well setback is now
+  {{ v('setback_private_well_ft') }}.
+- 7.02 Table C5-S8-1: rain gardens need only Step 2 data; trenches one test per 100 lf (minimum 2),
+  with a pit, 15-ft borings and a mounding check for trenches serving over 2,000 sq ft of impervious
+  area; bioretention one per 50 lf (minimum 2); swales one per 1,000 lf (minimum 2). No basin row.
+- 7.02 Table C5-S8-2 unmeasured rates (loam 0.24, sandy loam 0.5 in/hr) and Table C5-S8-3 correction
+  factors (2.5 to 8.5). **Replaced** by the Chapter 8 HSG table above.
+- 7.02 field test: 5 in by 30 in casing set 24 in below the practice bottom; 24-hour presoak; four
+  1-hour readings. Soil pH 6.5 or more and organic matter over 1% suggested for pollutant removal.
+
+## Updates needed
+
+- **Lead priority (7.02).** Rewrite for Iowa and merge with 7.01 §E-F.
+- Remove untranslated Wisconsin references: "Steps 1l and 1m", "1i3, 1i4, 1i5", "Step B", the
+  3- and 5-foot fines exemptions, and "Design manual reference 2E-4, 2E-2, 2I-3" (SUDAS chapters,
+  unexplained). Tables are called "Table 1/2/3" in the text but labeled C5-S8-1 to -3. "Hantuch"
+  should be Hantush.
+- 7.01 errors (C-087, superseded): Table C5-S1-1 columns do not match their values; the point table
+  gives bare ground 5 points (likely 0); silt loam is HSG B in the text and C in the table. 7.01
+  refers to "Chapter 5, section 7" for final site evaluation; it is 7.02, now this page (C-114).
+- Settle the open items with the committee: foundation and property-line setbacks (C-017), slope
+  (C-013), minimum rate (C-033), drawdown time (C-014), test counts (C-016).
+- Add an Iowa groundwater mounding method; none is given though 7.02 requires a mounding check.
+- Add chloride and winter guidance (see above) and link [Winter operations and low-salt design](../planning/principles/winter.md).
+- Redraw the field test figure; add the report template and the calculator.
+
+## Related pages
+
+- [Infiltration overview](index.md)
+- [Groundwater protection](../planning/principles/groundwater.md)
+- [Soil health and soil quality restoration](../planning/soil-health.md)
+- [Permeable pavement](permeable-pavement.md) (source of the adopted values)
+- [Design values register](../reference/design-values.md) and [Contradictions register](../reference/contradictions.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

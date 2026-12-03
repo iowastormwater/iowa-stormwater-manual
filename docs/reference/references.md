@@ -1,10 +1,74 @@
 # References
 
-Works cited.
+This page will list the works cited across the manual, with full details and working links, and the
+standards and rules the manual depends on. It is for anyone who wants to check a source or find the
+current edition of a standard.
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+!!! warning "Not yet updated"
+    This section still relies on the 2009 reference list (old Chapter 18, numbered 13). The outline
+    below lists what the updated section should cover. Until it is written, use the original list
+    below with care: its newest entry is from 2005, many entries are incomplete and several sources
+    have been replaced. Where it conflicts with a current chapter, the current chapter governs.
+    Current chapters carry their own source lists.
+
+## What the updated section should cover
+
+### A proposed citation approach (for the lead's decision)
+
+1. **One bibliography file** in the repository (for example `data/references.yml`, or BibTeX or
+   CSL-JSON) with a stable key for each work (for example `claytor-schueler-1996`), full details, a
+   DOI or permanent link, an archived copy link, the access date, a status (current, superseded by
+   another key, or historical) and the pages that cite it.
+2. **Short author-year citations in the text**, rendered as links with a hover preview by a build
+   macro, like the design values and glossary. Each page gets an automatic reference list at the
+   bottom; this page is generated from the same file, with "cited on" links and filters by topic and
+   status.
+3. **Three separate lists:** works cited; further reading and resources (as the native landscaping
+   chapter already does); and a **standards and regulations register** (SUDAS sections, Iowa DOT
+   specifications, ASTM and AASHTO standards, Iowa Administrative Code 567, NPDES General Permit
+   No. 2, each with edition and effective date), because these change on their own schedules.
+4. **Automatic link checking** in the build, falling back to archived copies, and a visible
+   "superseded source" flag so readers of 2009-era pages see that a method is dated.
+5. **Clean-up:** merge duplicates, complete or drop the stubs, correct errors, add modern
+   replacements. Do this as each chapter is converted, since citations change with the text.
+
+### Sources to add or update
+
+- Replace superseded sources: Bulletin 71 with NOAA Atlas 14 Volume 8 (and Atlas 15 when released);
+  TR-55 version 2.31 and WinTR-55 (2005) with current NRCS tools and NEH 630 chapters; HEC-22 (1996)
+  with the current edition; the Maryland 2000, Georgia 2001 and Virginia 1999 manuals with current
+  editions; Winer 2000 and CWP pollutant summaries with the International Stormwater BMP Database.
+- Add missing sources: the Minnesota Stormwater Manual, SUDAS, Iowa DNR NPDES permits, Iowa research
+  (Iowa State University, UNI Tallgrass Prairie Center), green infrastructure literature since 2005,
+  regenerative conveyance guidance, and winter and low-salt guidance (for example Minnesota smart salting
+  materials). *(proposed addition)*
+
+## What the current text says
+
+- One alphabetical list of 175 numbered entries for the whole 2009 manual, with no chapter
+  attribution (2009 text).
+- Median publication year 1992; newest entry 2005; 64 entries before 1990 (2009 text).
+- About 36 entries are author-year stubs with no title; one entry reads "Title of Publication" (2009 text).
+- Only 12 web links, most dead or moved (2009 text).
+
+## Updates needed
+
+- Duplicates (C-119, superseded): #4 = #165, #7 = #166, #29 = #35, #34 = #105, #88 = #123, and
+  #54/#66/#76 (Georgia manual).
+- Errors: "Chow, CN" should be Chow, VT; "Hantuch" should be Hantush; "VA DEC" should be DCR;
+  #170 is numbered twice; "Peformance" and "Proceeedings" are misspelled; #5 (municipal wastewater
+  treatment plants) is not relevant.
+- Many in-text citations in the old chapters cannot be matched to a full entry because of the stubs.
+- The current chapters use different citation styles (numbered sidebar sources, resource lists);
+  bring them into the one bibliography.
+- Decide the citation approach above with the lead before converting more chapters.
+
+## Related pages
+
+- [Glossary](glossary.md)
+- [Design values register](design-values.md)
+- [Original PDFs](original-pdfs.md)
+- [Specifications and details](../plans/specifications.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

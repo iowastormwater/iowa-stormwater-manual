@@ -1,10 +1,90 @@
 # Hydraulics basics
 
-Manning's equation, critical depth, orifices and weirs.
+This page collects the basic hydraulics used across the manual: Manning's equation, continuity,
+specific energy, critical depth, the Froude number and hydraulic jumps. Practice pages for swales,
+bioswales, step pools, channels and outlets link here instead of restating the equations. It is a
+reference for designers and plan reviewers.
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+!!! warning "Not yet updated"
+    This section still relies on the 2009 text (old Chapter 15 Section 2, Open Channel Flow). The
+    outline below lists what the updated section should cover. Until it is written, use the original
+    text below or the original PDF with care. Where it conflicts with a current chapter, the current
+    chapter governs. Orifices, weirs and risers are covered by the current
+    [Outlet structures](outlets.md) page (9.04, 2021).
+
+## What the updated section should cover
+
+### Uniform flow
+
+- KEEP: Manning's equation and continuity, in US units, typed as equations (not images).
+- UPDATE: one Manning's n table (or link to one): open channels, grass linings that vary with flow
+  depth (shared with [Grass swales](../pretreatment/grass-swales.md) and [Bioswales](../conveyance/bioswales.md)),
+  pipes. The 2009 text points to an old time-of-concentration table (C3-S3-2).
+- ADD a normal-depth calculator for trapezoidal, triangular, rectangular, parabolic and circular
+  sections, replacing the 2009 nomographs. See [Tools](../tools/index.md).
+
+### Energy and critical flow
+
+- KEEP: specific energy, critical depth (\( Q^2/g = A^3/T \)), the Froude number, critical slope,
+  subcritical and supercritical flow; the rule to keep normal depth away from critical depth (within
+  about 10%).
+- FIX: the truncated definition of the kinetic energy coefficient.
+
+### Gradually varied flow
+
+- KEEP: backwater and drawdown profiles in plain words and figures; when to use a model (HEC-RAS)
+  instead of hand methods.
+
+### Hydraulic jumps
+
+- KEEP: sequent depth for rectangular channels, the trapezoidal channel method, jump length and the
+  sloping channel correction; these are needed for drop structures and step pools
+  ([Regenerative conveyance](../conveyance/regenerative-conveyance.md)).
+- UPDATE: replace the multi-page sequent depth tables with a calculator.
+- KEEP the trapezoidal example (b = 10 ft, side slope 1.5:1, Q = 200 cfs, d1 = 1 ft, d2 = 3.65 ft)
+  after re-checking it.
+
+### Lining stability
+
+- ADD: the permissible shear stress (tractive force) method (FHWA HEC-15; NRCS NEH 654 TS14) to
+  replace the 1926-1954 permissible velocity tables, which list invasive plants (C-041).
+- :material-snowflake: **Winter:** ice reduces flow area and raises Manning's n in small channels
+  and culverts; check critical structures for partial ice blockage. *(proposed addition)*
+
+### Orifices and weirs
+
+- Link [Outlet structures](outlets.md) (orifice \( C_d \) {{ v('orifice_cd') }}, rectangular weir
+  {{ v('weir_c_rectangular') }}, broad-crested weir {{ v('weir_c_broad_crested') }}; adopted). Do not
+  restate them here.
+
+## What the current text says
+
+- Definitions: critical flow, Froude number, hydraulic jump, normal depth, specific energy,
+  subcritical and supercritical flow (2009 text).
+- Manning's equation and continuity for uniform flow (2009 text).
+- Energy (Bernoulli) equation, critical depth, critical slope (2009 text).
+- Non-uniform flow profiles: backwater, drawdown and jump (2009 text).
+- Hydraulic jump: rectangular sequent depth \( d_2/d_1 = \tfrac{1}{2}\left(\sqrt{1 + 8F_1^2} - 1\right) \);
+  trapezoidal tables (King and Brater); USBR sloping-channel correction; jump length about
+  6.9 (d2 - d1) for rectangular channels (2009 text).
+- Manning nomographs and permissible velocity tables for erodible and grass linings (2009 text).
+
+## Updates needed
+
+- Re-typeset every equation; the 2009 equations render poorly and the rectangular jump equation shows
+  a stray minus sign.
+- Fix numbering ("C15-C2-x" should be C15-S2) and broken references ("Equation 7", "9", "10",
+  "2O-2-1"); "King & Barter" should be Brater; remove highway-source leftovers.
+- Replace permissible velocity tables (outdated; kudzu and other invasive species, C-041).
+- Replace nomographs and long tables with calculators.
+- Redraw the figures.
+
+## Related pages
+
+- [Outlet structures](outlets.md)
+- [Open channels](../conveyance/open-channels.md)
+- [Channel routing](channel-routing.md)
+- [Shared design components](index.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

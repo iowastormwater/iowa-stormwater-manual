@@ -1,10 +1,75 @@
 # Water balance
 
-Checking that wet ponds, wetlands and cisterns keep enough water.
+A water balance checks whether a wet pond, a stormwater wetland or a cistern will hold enough water
+through dry months. It adds up what comes in (rain, runoff, baseflow) and what goes out (infiltration,
+evaporation, plant use, overflow, and for cisterns, water use) month by month. This page is for
+designers of permanent-pool practices and harvesting systems.
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+!!! warning "Not yet updated"
+    This section still relies on the 2009-era text (9.05, old Chapter 3 Section 13, re-issued 2023).
+    The outline below lists what the updated section should cover. Until it is written, use the
+    original text below or the original PDF with care. Where it conflicts with a current chapter, the
+    current chapter governs. Rainwater harvesting has its own current daily simulation in
+    [Rainwater harvesting](../reuse/rainwater-harvesting.md) (6.03, 2025).
+
+## What the updated section should cover
+
+### When a water balance is needed
+
+- [Wet ponds](../detention/wet-ponds.md) and [stormwater wetlands](../detention/wetlands.md) (to keep
+  the permanent pool and planting zones wet); cisterns ([Rainwater harvesting](../reuse/rainwater-harvesting.md));
+  any practice with a liner question.
+
+### The method
+
+- KEEP the basic equation \( \Delta V = (P + R + B_f) - (I + E + E_t + O) \) and each term, in plain words.
+- UPDATE runoff: use Rv from the [WQv](../hydrology/water-quality-volume.md) page
+  (Rv = {{ v('rv_intercept', 'value') }} + {{ v('rv_slope', 'value') }} x I) and fix the reversed
+  definition ("ratio of rainfall to runoff").
+- KEEP infiltration by Darcy's law with a gradient of 1.0 for bottoms and 0.5 for sides steeper than
+  4:1; link [Site evaluation](../infiltration/site-evaluation.md) for rates.
+- ADD: a design condition (for example a dry year or a 1-in-10 drought) and an acceptable drawdown
+  tied to wetland planting zones. *(proposed addition; committee to set)*
+- ADD: one method shared with harvesting, where demand replaces evapotranspiration.
+- :material-snowflake: **Winter:** ice cover stops evaporation; frozen soils stop infiltration;
+  snowmelt is a large spring inflow; a pool lowered in fall for ice should still protect plants.
+  *(proposed addition)*
+
+### Data
+
+- Iowa monthly precipitation and lake evaporation from current sources (Iowa Environmental Mesonet;
+  NOAA NCEI), with working links. Note that Iowa pan evaporation data cover May to September only.
+
+### Example and tool
+
+- An Iowa worked example (monthly, average and dry year) and a monthly water balance calculator
+  (drainage area, Rv or curve number, pool stage-storage, soil or liner, station). See [Tools](../tools/index.md).
+
+## What the current text says
+
+- A water balance should be done for wet ponds and constructed wetlands; a rigorous balance is
+  beyond the scope of the manual (old text).
+- Change in pool volume = inflows (rain, runoff, baseflow) minus outflows (infiltration,
+  evaporation, evapotranspiration, overflow) (old text).
+- Runoff Q = 0.9 x P x Rv; the 0.9 accounts for the 8-9% of storms under 0.1 in that make no runoff;
+  WinTR-55 can be used instead (old text).
+- Infiltration I = A x Kh x Gh, with Gh = 1.0 for bottoms and 0.5 for sides steeper than about 4:1 (old text).
+- Monthly evaporation for Iowa from pan data (May-September); wetland evapotranspiration is poorly
+  documented; overflow ignored for average conditions (old text).
+
+## Updates needed
+
+- Fix the reversed Rv definition; define Q/P; "two other methods have been proposed" but one is given.
+- Update links (Mesonet climodat path changed; "National Climatic Data Center" is now NCEI; a likely
+  dead Iowa agriculture climatology link) and the old "Chapter 5" reference (now
+  [Site evaluation](../infiltration/site-evaluation.md)).
+- Gaps: no example, no design condition, no drawdown target, no winter, no climate variability.
+
+## Related pages
+
+- [Wet ponds](../detention/wet-ponds.md) and [Stormwater wetlands](../detention/wetlands.md)
+- [Rainwater harvesting](../reuse/rainwater-harvesting.md)
+- [Rainfall](../hydrology/rainfall.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

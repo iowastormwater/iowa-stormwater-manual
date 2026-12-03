@@ -1,69 +1,154 @@
 # Bioretention
 
-Engineered soil cells, with or without underdrains, that filter and infiltrate runoff.
+A bioretention cell is a shallow planted depression with an engineered soil mix. Runoff ponds on the
+surface, filters through the soil and either soaks into the ground or leaves through an underdrain.
+It is the most widely used practice in this manual. This page is for designers and plan reviewers,
+and for the cities, HOAs and owners who maintain the cells.
 
-!!! info "This page is an outline"
-    The full text is in the original PDF linked in the box above. The headings below show how this
-    practice will be organized on the web, using the standard practice template. Winter operations and
-    low-salt design are part of each heading, not a separate section.
+!!! warning "Not yet updated"
+    This section still relies on the 2020 text (7.06), which updated the soil mix and added internal
+    water storage but kept the old format and numbering. The outline below lists what the updated
+    section should cover. Until it is written, use the original text below or the original PDF with
+    care. Where it conflicts with a current chapter, the current chapter governs. The IDALS design
+    review workbooks (7383, 7384, 7382) and form 542-1535 still apply to cost-share projects.
 
-## At a glance
+## What the updated section should cover
 
-*Function, Unified Sizing Criteria elements it can meet, typical uses, site limits, relative cost,
-maintenance effort and winter performance, in one card.*
+### At a glance
 
-## When to use it
+- Function (filtration and infiltration; WQv, Rev; CPv and larger storms with ponding above the
+  cell), typical uses (parking islands, commercial and residential sites, streetscapes), site limits,
+  relative cost, maintenance effort and winter performance.
 
-*Applications, site limits and special cases. Setbacks link to the shared table on
-[Site evaluation and soil testing](../infiltration/site-evaluation.md).*
+### When to use it
 
-- :material-snowflake: **Winter:** where snow will be stored and plowed, and whether the practice will
-  receive salt-laden runoff.
+- KEEP: impervious drainage area of about 0.5-2 ac per cell; hotspots need a liner and shutoff valve.
+- UPDATE: link screening, separation ({{ v('gw_separation_ft') }}) and setbacks to
+  [Site evaluation and soil testing](../infiltration/site-evaluation.md). The 7.06 setbacks (private
+  well 50 ft, municipal well 100 ft) are replaced by {{ v('setback_private_well_ft') }} and
+  {{ v('setback_public_well_ft') }} (C-002). Foundation and property-line setbacks are open (C-017).
+- ADD: when to use a [rain garden](rain-gardens.md) (small, residential, no underdrain) or a
+  [planter or tree trench](planters-tree-trenches.md) instead.
+- ADD :material-snowflake: **Winter:** decide where plowed snow goes before siting cells in parking
+  lots; cells are not snow storage areas unless designed for it (sediment and salt load, plant
+  damage); use a lined or underdrained cell where salted runoff drains toward shallow groundwater.
+  *(proposed addition)*
 
-## Design criteria
+### Design criteria
 
-*Each criterion tagged with its [design emphasis level](../about/emphasis-levels.md). Numbers come from
-the [design values register](../reference/design-values.md), so they match everywhere.*
+Tag each criterion with an [emphasis level](../about/emphasis-levels.md). Bring in the rules that the
+IDALS workbooks hold but the text lacks (see Updates needed).
 
-- :material-snowflake: **Winter:** freeze-proof inlets and outlets, frost depth, salt-tolerant materials,
-  and layout choices that reduce the need for salt.
+- Ponding: WQv {{ v('bio_ponding_wqv_in') }} (open, C-025); CPv {{ v('bio_ponding_cpv_rec_in') }}
+  recommended, {{ v('bio_ponding_cpv_max_in') }} allowed; 10-year {{ v('bio_ponding_10yr_max_in') }};
+  100-year {{ v('bio_ponding_100yr_max_in') }} (adopted from 9.12).
+- Surface drain time (open, C-025: {{ v('bio_surface_drain_max_hr') }}).
+- Entrance velocity {{ v('bio_entrance_velocity_max_fps') }} at the 10-year storm (adopted, C-020;
+  replaces 7.06's 3 fps).
+- Footprint check (open, C-034: {{ v('bio_footprint_pct_imp') }} of impervious area).
+- Geometry: 10-30 ft wide; length at least twice the width; side slopes 6:1 preferred, 3:1 maximum.
+- Online or offline: link [Flow splitters and diversions](../components/flow-splitters.md).
+- Pretreatment: link [Pretreatment](../pretreatment/index.md) (amount open, C-005; credit open, C-060).
+- Media, stone, underdrain and IWS: state once on
+  [Underdrains, aggregates and media](../components/underdrains-media.md) and link here.
+- Outlets and overflow: link [Outlet structures](../components/outlets.md).
+- :material-snowflake: **Winter:** keep the IWS weep hole from 7.06 (frost); set underdrain
+  outlets and overflow inlets so ice does not block them; protect curb openings from plow damage;
+  provide a frozen-condition overflow path.
+- ADD safety: ponding depth and side slopes next to sidewalks and parking (link
+  [Safety and access](../planning/principles/safety.md)).
 
-## Sizing
+### Sizing
 
-*Method, a link to the calculator, and one Iowa worked example. Shared calculations such as the
-[water quality volume](../hydrology/water-quality-volume.md) are linked, not repeated.*
+- KEEP the 7.06 12-step procedure, shortened: Steps 1-2 link to [WQv](../hydrology/water-quality-volume.md)
+  and [curve number methods](../hydrology/curve-number-tr55.md).
+- KEEP the filter area equation \( A_f = \dfrac{WQv \cdot d_f}{k\,(h_f + d_f)\,t_f} \) with
+  \( k \) = {{ v('bio_media_k_ft_day') }} and \( t_f \) = {{ v('bio_filter_time_day') }}.
+- KEEP the underdrain flow \( Q = k A_f / 86{,}400 \) and length rule (coverage of
+  {{ v('underdrain_coverage_pct') }} of the filter area).
+- KEEP the IWS method (volume, hydraulic residence time target {{ v('iws_hrt_target_hr') }},
+  proposed) on the shared media page.
+- UPDATE the worked example to NOAA Atlas 14 rainfall (C-045); the 7.06 example uses 2.91 in for
+  both the 1-year and 2-year storms.
+- ADD a web bioretention designer that replaces the IDALS workbooks: single cell, multiple cells
+  (treatment train) and with detention or diversion, with a printable review report. See
+  [Tools](../tools/index.md).
 
-## Vegetation and materials
+### Vegetation and materials
 
-*Plant zones and materials. Plant lists come from the
-[native landscaping and vegetation](../planning/vegetation.md) database.*
+- UPDATE plant selection: link the [plant database](../planning/vegetation.md) instead of a
+  Rainscaping Iowa PDF.
+- KEEP 3 in shredded hardwood mulch.
+- :material-snowflake: **Winter:** salt-tolerant plants near curb inlets and salted pavement;
+  plants that tolerate being buried by snow; avoid woody plants where snow is pushed.
 
-- :material-snowflake: **Winter:** salt tolerance of plants and media; snow load and plow damage.
+### Construction
 
-## Construction
+- KEEP the 7.06 sequence (build after the drainage area is stabilized; protect from compaction;
+  place media in lifts).
+- ADD acceptance testing: media gradation and organic matter certification before delivery;
+  post-construction infiltration test; as-built ponding depth and elevations. Link
+  [Construction and protection](../planning/principles/construction.md).
 
-*Only the steps specific to this practice. General requirements are on
-[Construction and protection of practices](../planning/principles/construction.md).*
+### Operation and maintenance
 
-## Operation and maintenance
+- KEEP the 7.06 table; remove items not in the design ("pea gravel diaphragm", "observation port").
+- :material-snowflake: **Winter:** keep curb openings and overflows clear of ice and snow; no snow
+  piles on cells unless designed for it; spring removal of sand and debris; replace salt-killed plants
+  with tolerant species; follow a low-salt plan for adjacent pavement.
+- Owner and HOA summary; link [Maintenance and ownership](../planning/principles/maintenance.md).
 
-*Schedule table and a short owner or HOA summary.*
+### Cost, credits and checklist
 
-- :material-snowflake: **Winter:** snow management, deicer limits, and spring clean-out of winter sand.
+- ADD cost ranges. Credits: the IDALS rule that a cell earns credit in proportion to the WQv it
+  treats, with zero credit below {{ v('treatment_min_pct_wqv') }} (open). Checklist from tagged
+  criteria; link [Design checklists](../plans/checklists.md).
 
-## Cost
+## What the current text says
 
-*Construction and life-cycle cost ranges, with year and source.*
+- Drainage area 0.5-2 ac of impervious per cell; footprint 3-7% of impervious area (5-10% elsewhere
+  in the same section) (2020 text).
+- 2 ft to water table or bedrock (2020 text; matches the adopted {{ v('gw_separation_ft') }}).
+- Setbacks: foundation 25 ft, property line 5 ft, private well 50 ft, geothermal field 20 ft,
+  municipal well 100 ft (2020 text). **Replaced:** well setbacks follow the adopted table (C-002).
+- Ponding 6-9 in for the WQv; surface drains in 4-12 hr, never over 24 hr (2020 text).
+- Media 18-30 in: 75-90% washed concrete sand (Iowa DOT 4110 Gradation 1), 0-25% topsoil,
+  0-10% compost; 3 in hardwood mulch; 2-3 in choker; at least 12 in of 1-2 in stone (2020 text).
+- Filter area by the equation above with k = 2 ft/day and tf = 1 day; underdrain at least 8 in;
+  outlets 5 fps or less; entrance 3 fps or less (2020 text; entrance **replaced** by
+  {{ v('bio_entrance_velocity_max_fps') }}, C-020).
+- Pretreatment forebay 0.1 in per impervious acre, credit up to 10% of WQv (2020 text; open, C-005).
+- IWS: hydraulic residence time 6-8 hr; at least 18 in of unsaturated media above the IWS; wood chips
+  as a carbon source; weep hole for frost (2020 text).
+- Alternative mixes: cells with trees and shrubs 50/40/10; nutrient-sensitive waters 85/15/0 (2020 text).
 
-## Credits
+## Updates needed
 
-*What the practice earns toward Rev, WQv and CPv. See [Credits for site design](../hydrology/credits.md).*
+- **Lead priority: "7.06 into the new version."**
+- **Rules in the IDALS workbooks but not in the text:** the 50%-impervious rule for open space
+  without soil quality restoration; the soil quality restoration curve number table; minimum
+  treatment of {{ v('treatment_min_pct_wqv') }} of the WQv for credit; pretreatment of 10% of WQv;
+  release rate = lesser of the natural same-event peak and the existing 5-year peak; storage safety
+  factor 1.15; ponding limits by storm. Bring these into the text or link where they live.
+- Workbook issues (C-092): wrong cell references, text copied from the permeable paver checklist,
+  9 in default stone depth vs 12 in in 7.06 (C-035), an IWS release rate typed in rather than
+  computed, a date that changes every time the file opens.
+- Errors (C-099, superseded): "20 x 185 = 3,700 CF" should be sq ft; the fact sheet checks
+  phosphorus but the table gives TP 5%. The 1-year and 2-year rainfall are both 2.91 in (C-045).
+- Conflicts: media mix and depth (C-018), underdrain diameter (C-019), footprint (C-034), ponding and
+  drain time (C-025), pretreatment (C-005).
+- Stale cross-references ("Chapter 4", "Chapter 6 section 1 F", "Chapter 3 section 11"); pollutant
+  removal from CWP 2007 (update to the International Stormwater BMP Database); personal
+  communications cited as references.
+- Gaps: rain garden design (now [Rain gardens](rain-gardens.md)), winter and salt, safety, cost,
+  acceptance testing.
 
-## Design checklist
+## Related pages
 
-*Generated from the Essential and Target criteria above, so it always matches the text.*
-
-## References
+- [Rain gardens](rain-gardens.md), [Stormwater planters and tree trenches](planters-tree-trenches.md), [Bioswales](../conveyance/bioswales.md)
+- [Underdrains, aggregates and media](../components/underdrains-media.md)
+- [Site evaluation and soil testing](../infiltration/site-evaluation.md)
+- [Design checklists](../plans/checklists.md) and [Specifications and details](../plans/specifications.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

@@ -1,0 +1,712 @@
+# Dry, extended dry and wet detention basins (9.1-9.4). Agent det1. See data/README.md for the schema.
+# Shared detention values (depth limits, dam, outlets, access) are in detention.yml.
+
+- id: db_cpv_peak_reduction_pct
+  name: 'Typical peak-flow reduction from extended detention of the CPv (inflow vs outflow)'
+  group: Detention
+  value: 95
+  units: '%'
+  status: adopted
+  applies_to: ['9.1', '9.3', '9.4']
+  source: '9.01 (2019); 9.10 (2019); 9.11 (2019)'
+  notes: 'Described as an estimate only. The actual release rate comes from the CPv procedure.'
+
+- id: db_inlet_outlet_distance_ratio
+  name: 'Concentrated inflow enters at least this many practice widths from the outlet, where feasible'
+  group: Detention
+  value: 2
+  units: ''
+  status: adopted
+  applies_to: ['9.1', '9.3', '9.4']
+  source: '9.01-3 I (2019)'
+  notes: 'Example: a pipe entering a 30 ft wide basin is at least 60 ft from the outlet.'
+
+- id: db_rec_above_storm_yr
+  name: 'Recreation fields and features inside a basin are set above the high water of this storm'
+  group: Detention
+  value: 5
+  units: 'yr'
+  status: adopted
+  applies_to: ['9.1', '9.3']
+  source: '9.01-2 B (2019); 9.10 Table 9.10-1.2'
+
+- id: db_vsvr_a
+  name: 'Storage estimate equation Vs/Vr = a - b(qo/qi) + c(qo/qi)^2 - d(qo/qi)^3, constant a'
+  group: Detention storage estimate
+  value: 0.683
+  units: ''
+  status: adopted
+  applies_to: ['9.2']
+  source: '9.02 Eq. 9.02-3-1 (2019)'
+  notes: 'TR-55 Type II storage curve.'
+
+- id: db_vsvr_b
+  name: 'Storage estimate equation, coefficient b'
+  group: Detention storage estimate
+  value: 1.43
+  units: ''
+  status: adopted
+  applies_to: ['9.2']
+  source: '9.02 Eq. 9.02-3-1 (2019)'
+
+- id: db_vsvr_c
+  name: 'Storage estimate equation, coefficient c'
+  group: Detention storage estimate
+  value: 1.64
+  units: ''
+  status: adopted
+  applies_to: ['9.2']
+  source: '9.02 Eq. 9.02-3-1 (2019)'
+
+- id: db_vsvr_d
+  name: 'Storage estimate equation, coefficient d'
+  group: Detention storage estimate
+  value: 0.804
+  units: ''
+  status: adopted
+  applies_to: ['9.2']
+  source: '9.02 Eq. 9.02-3-1 (2019)'
+
+- id: db_wintr_step_min
+  name: 'Fixed time step of the original WinTR-20 and WinTR-55 programs'
+  group: Detention storage estimate
+  value: 6
+  units: 'min'
+  status: adopted
+  applies_to: ['9.2']
+  source: '9.02 (2019)'
+
+- id: db_coarse_step_min_area_ac
+  name: 'Do not use a 6-minute time step for watersheds smaller than this'
+  group: Detention storage estimate
+  value: 20
+  units: 'ac'
+  status: conflict
+  conflict: C-032
+  applies_to: ['9.2', '4.13']
+  source: '9.02 (2019)'
+  notes: '3.01 and 9.03 use 1 min under 10 ac and 2 min otherwise; see C-032.'
+
+- id: db_dry_storage_pct_da
+  name: 'Planning-level share of the drainage area needed for dry detention (extreme flood storage)'
+  group: Detention
+  value: '6-12'
+  units: '%'
+  status: adopted
+  applies_to: ['9.3']
+  source: '9.09 (2019); 9.10 (2019)'
+  notes: 'Early estimate only.'
+
+- id: db_setback_building_ft
+  name: 'Setback from building setback envelopes to the 100-year high water or dam toe (surface detention)'
+  group: Detention
+  value: 25
+  units: 'ft'
+  status: conflict
+  conflict: C-017
+  applies_to: ['9.3', '9.4']
+  source: '9.09 p. 6; 9.10; 9.11 (2019)'
+  notes: 'Placeholder from the current detention sections; see C-017.'
+
+- id: db_setback_septic_ft
+  name: 'Setback from a septic tank or leach field to the 100-year high water or dam toe (surface detention)'
+  group: Detention
+  value: 50
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3', '9.4']
+  source: '9.09; 9.10; 9.11 (2019)'
+  notes: 'Infiltration practices use 100 ft (setback_septic_ft).'
+
+- id: db_dam_crown_ft
+  name: 'Rise from the centre to the outer edge of the dam crest'
+  group: Detention
+  value: 0.1
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3', '9.4', '11.9']
+  source: '9.09; 9.10; 9.11 (2019)'
+
+- id: db_dam_crest_width_small_ft
+  name: 'Minimum dam crest width where the whole basin can be reached from adjacent pavement (dry basins)'
+  group: Detention
+  value: 6
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3', '11.9']
+  source: '9.09; 9.10 (2019)'
+
+- id: db_embankment_slope_pref_h
+  name: 'Recommended dam side slope, horizontal per 1 vertical'
+  group: Detention
+  value: 4
+  units: 'H:1V'
+  status: adopted
+  applies_to: ['9.3', '9.4', '11.9']
+  source: '9.09; 9.10; 9.11 (2019)'
+
+- id: db_perimeter_slope_rec_h
+  name: 'Recommended basin perimeter slope above the CPv level, horizontal per 1 vertical'
+  group: Detention
+  value: 4
+  units: 'H:1V'
+  status: adopted
+  applies_to: ['9.3']
+  source: '9.09; 9.10 (2019)'
+
+- id: db_perimeter_slope_max_h
+  name: 'Steepest basin perimeter slope, in select areas only'
+  group: Detention
+  value: 3
+  units: 'H:1V'
+  status: adopted
+  applies_to: ['9.3']
+  source: '9.09; 9.10 (2019)'
+
+- id: db_floor_slope_native_pct
+  name: 'Minimum dry basin floor slope with native vegetation'
+  group: Detention
+  value: 0.5
+  units: '%'
+  status: adopted
+  applies_to: ['9.3']
+  source: '9.09; 9.10 (2019)'
+
+- id: db_pilot_slope_min_pct
+  name: 'Minimum pilot channel slope (infiltration trenches with subdrains may be flatter)'
+  group: Detention
+  value: 0.5
+  units: '%'
+  status: adopted
+  applies_to: ['9.3']
+  source: '9.09; 9.10 (2019)'
+
+- id: db_access_reach_ft
+  name: 'Perimeter path optional if every part of the basin is within this distance of an equipment staging point'
+  group: Maintenance access
+  value: 40
+  units: 'ft'
+  status: conflict
+  conflict: C-022
+  applies_to: ['9.3']
+  source: '9.09 p. 16; 9.10 (2019)'
+  notes: 'See C-022.'
+
+- id: db_access_cross_slope_pref_pct
+  name: 'Preferred cross slope on a maintenance access path'
+  group: Maintenance access
+  value: 5
+  units: '%'
+  status: adopted
+  applies_to: ['9.3', '9.4']
+  source: '9.09; 9.10; 9.11 (2019)'
+
+- id: db_access_paved_cross_slope_pct
+  name: 'Cross slope for paved trails and drives used as maintenance paths'
+  group: Maintenance access
+  value: 1.5
+  units: '%'
+  status: adopted
+  applies_to: ['9.3', '9.4']
+  source: '9.09 Figure 9.09-1-14 (2019)'
+
+- id: db_outfall_rail_height_in
+  name: 'Pipe outfalls taller than this may need a fence or railing'
+  group: Detention
+  value: 48
+  units: 'in'
+  status: adopted
+  applies_to: ['9.3', '9.4', '11.10']
+  source: '9.09; 9.10; 9.11 (2019)'
+
+- id: db_stream_buffer_slope_h
+  name: 'Stream migration buffer: line from the toe of the streambank (current or future) at this slope to finished grade'
+  group: Detention
+  value: 4
+  units: 'H:1V'
+  status: adopted
+  applies_to: ['9.3', '9.4']
+  source: '9.09; 9.10; 9.11 (2019)'
+
+- id: db_rec_depth_cpv_pref_ft
+  name: 'Basins with recreation features: preferred CPv high-water depth'
+  group: Detention
+  value: 3.0
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3']
+  source: '9.10 Table 9.10-1.2 (2019)'
+
+- id: db_rec_depth_cpv_allow_ft
+  name: 'Basins with recreation features: allowable CPv high-water depth'
+  group: Detention
+  value: 3.5
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3']
+  source: '9.10 Table 9.10-1.2 (2019)'
+
+- id: db_rec_depth_5yr_pref_ft
+  name: 'Basins with recreation features: preferred 5-year high-water depth'
+  group: Detention
+  value: 4.0
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3']
+  source: '9.10 Table 9.10-1.2 (2019)'
+
+- id: db_rec_depth_5yr_allow_ft
+  name: 'Basins with recreation features: allowable 5-year high-water depth'
+  group: Detention
+  value: 5.0
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3']
+  source: '9.10 Table 9.10-1.2 (2019)'
+
+- id: db_rec_depth_10yr_pref_ft
+  name: 'Basins with recreation features: preferred 10-year high-water depth'
+  group: Detention
+  value: 5.0
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3']
+  source: '9.10 Table 9.10-1.2 (2019)'
+
+- id: db_rec_depth_10yr_allow_ft
+  name: 'Basins with recreation features: allowable 10-year high-water depth'
+  group: Detention
+  value: 6.0
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3']
+  source: '9.10 Table 9.10-1.2 (2019)'
+
+- id: db_rec_depth_100yr_pref_ft
+  name: 'Basins with recreation features: preferred 100-year high-water depth'
+  group: Detention
+  value: 7.0
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3']
+  source: '9.10 Table 9.10-1.2 (2019)'
+
+- id: db_rec_depth_100yr_allow_ft
+  name: 'Basins with recreation features: allowable 100-year high-water depth'
+  group: Detention
+  value: 8.0
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3']
+  source: '9.10 Table 9.10-1.2 (2019)'
+
+- id: db_retro_depth_cpv_pref_ft
+  name: 'Urban flood storage retrofits: preferred CPv high-water depth'
+  group: Detention
+  value: 3.0
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3', '9.7']
+  source: '9.10 Table 9.10-1.3 (2019)'
+
+- id: db_retro_depth_cpv_allow_ft
+  name: 'Urban flood storage retrofits: allowable CPv high-water depth'
+  group: Detention
+  value: 3.5
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3', '9.7']
+  source: '9.10 Table 9.10-1.3 (2019)'
+
+- id: db_retro_depth_10yr_pref_ft
+  name: 'Urban flood storage retrofits: preferred 10-year high-water depth'
+  group: Detention
+  value: 6.0
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3', '9.7']
+  source: '9.10 Table 9.10-1.3 (2019)'
+
+- id: db_retro_depth_10yr_allow_ft
+  name: 'Urban flood storage retrofits: allowable 10-year high-water depth'
+  group: Detention
+  value: 7.0
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3', '9.7']
+  source: '9.10 Table 9.10-1.3 (2019)'
+
+- id: db_retro_depth_100yr_pref_ft
+  name: 'Urban flood storage retrofits: preferred 100-year high-water depth'
+  group: Detention
+  value: 10.0
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3', '9.7']
+  source: '9.10 Table 9.10-1.3 (2019)'
+
+- id: db_retro_depth_100yr_allow_ft
+  name: 'Urban flood storage retrofits: allowable 100-year high-water depth'
+  group: Detention
+  value: 12.0
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3', '9.7']
+  source: '9.10 Table 9.10-1.3 (2019)'
+
+- id: db_establishment_yr
+  name: 'Establishment and maintenance period for native vegetation (quarterly visits recommended)'
+  group: Vegetation establishment
+  value: 3
+  units: 'yr'
+  status: adopted
+  applies_to: ['9.3', '9.4', '9.5']
+  source: '9.09; 9.10; 9.11 (2019)'
+
+- id: db_native_crew_experience_yr
+  name: 'Preferred experience of crews maintaining native vegetation'
+  group: Vegetation establishment
+  value: 3
+  units: 'yr'
+  status: adopted
+  applies_to: ['9.3', '9.4', '9.5']
+  source: '9.09; 9.10; 9.11 (2019)'
+
+- id: db_mow_height_yr1_in
+  name: 'Lowest cutting height in native seeding areas, year one'
+  group: Vegetation establishment
+  value: 8
+  units: 'in'
+  status: adopted
+  applies_to: ['9.3', '9.4', '9.5']
+  source: '9.09; 9.10; 9.11 (2019)'
+
+- id: db_mow_height_yr23_in
+  name: 'Lowest cutting height in native seeding areas, years two and three'
+  group: Vegetation establishment
+  value: 12
+  units: 'in'
+  status: adopted
+  applies_to: ['9.3', '9.4', '9.5']
+  source: '9.09; 9.10; 9.11 (2019)'
+
+- id: db_weed_share_trigger_pct
+  name: 'Cut native areas in years two and three where weeds make up more than this share of the plants'
+  group: Vegetation establishment
+  value: 25
+  units: '%'
+  status: adopted
+  applies_to: ['9.3', '9.4', '9.5']
+  source: '9.09; 9.10; 9.11 (2019)'
+  notes: 'Stated as one quarter.'
+
+- id: db_rill_depth_in
+  name: 'Repair rills deeper than this (and longer than db_rill_length_ft)'
+  group: Vegetation establishment
+  value: 3
+  units: 'in'
+  status: adopted
+  applies_to: ['9.3', '9.4', '9.5']
+  source: '9.09; 9.10; 9.11 (2019)'
+
+- id: db_rill_length_ft
+  name: 'Repair rills longer than this'
+  group: Vegetation establishment
+  value: 10
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.3', '9.4', '9.5']
+  source: '9.09; 9.10; 9.11 (2019)'
+
+- id: db_repair_area_sf
+  name: 'Spot-treat, re-seed or re-grade areas larger than this'
+  group: Vegetation establishment
+  value: 20
+  units: 'sf'
+  status: adopted
+  applies_to: ['9.3', '9.4', '9.5']
+  source: '9.09; 9.10; 9.11 (2019)'
+
+- id: db_inspect_rain_in
+  name: 'Inspect after rain events of this depth or larger (and at least annually)'
+  group: Detention maintenance
+  value: 1.25
+  units: 'in'
+  status: adopted
+  applies_to: ['9.3', '9.4']
+  source: '9.09; 9.10; 9.11 (2019)'
+
+- id: db_forebay_inspections_per_yr
+  name: 'Forebay and pretreatment inspections per year (minimum)'
+  group: Detention maintenance
+  value: 2
+  units: ''
+  status: adopted
+  applies_to: ['9.3', '9.4']
+  source: '9.09; 9.10; 9.11 (2019)'
+
+- id: db_outlet_cleanings_per_yr
+  name: 'Inlet and outlet debris cleanings per year (minimum)'
+  group: Detention maintenance
+  value: 3
+  units: ''
+  status: adopted
+  applies_to: ['9.3', '9.4']
+  source: '9.09; 9.10; 9.11 (2019)'
+
+- id: db_pond_storage_pct_da
+  name: 'Planning-level share of the drainage area needed for a wet pond'
+  group: Detention
+  value: '5-12'
+  units: '%'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+  notes: 'Early estimate only.'
+
+- id: db_pond_watershed_ratio_pref
+  name: 'Preferred watershed-to-pond surface area ratio'
+  group: Detention
+  value: 20
+  units: ''
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_pond_fishing_area_min_ac
+  name: 'Smallest permanent pool surface area where fishing is desired'
+  group: Detention
+  value: 0.5
+  units: 'ac'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_pond_remaining_depth_ft
+  name: 'Deepest wet pond depth to keep after sediment builds up'
+  group: Detention
+  value: '8-10'
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_pond_deep_ft
+  name: 'Depth that defines the deep (fish refuge) area of a wet pond'
+  group: Detention
+  value: 8
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_pond_deep_north_ft
+  name: 'Deep-area depth in the northern two tiers of Iowa counties'
+  group: Detention
+  value: 10
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_pond_avg_depth_ft
+  name: 'Ideal average wet pond depth'
+  group: Detention
+  value: '8-10'
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_pond_max_depth_ft
+  name: 'Ideal maximum wet pond depth'
+  group: Detention
+  value: '15-30'
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_pond_stocking_depth_min_ft
+  name: 'DNR does not recommend stocking fish in ponds with a maximum depth under this'
+  group: Detention
+  value: 10
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+  notes: 'Confirm with current DNR Fisheries guidance.'
+
+- id: db_pond_inlet_zone_depth_ft
+  name: 'Desirable depth near inlets and forebays (sediment collection)'
+  group: Detention
+  value: '4-6'
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_pond_bottom_slope_max_h
+  name: 'Steepest underwater slope of the pond bottom, horizontal per 1 vertical'
+  group: Detention
+  value: 3
+  units: 'H:1V'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_bench_narrow_width_ft
+  name: 'Narrow (fishing) safety bench width'
+  group: Detention
+  value: '4-6'
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.4', '3.6.6']
+  source: '9.11 (2019)'
+
+- id: db_bench_narrow_depth_ft
+  name: 'Water depth over a narrow safety bench'
+  group: Detention
+  value: '2-3'
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.4', '3.6.6']
+  source: '9.11 (2019)'
+
+- id: db_bench_wide_width_ft
+  name: 'Wide (wetland edge) safety bench width'
+  group: Detention
+  value: '6-10'
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.4', '3.6.6']
+  source: '9.11 (2019)'
+
+- id: db_bench_wide_depth_ft
+  name: 'Water depth over a wide safety bench'
+  group: Detention
+  value: '1-2'
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.4', '3.6.6']
+  source: '9.11 (2019)'
+
+- id: db_shoreline_slope_h
+  name: 'Steepest shoreline slope at the edge of the safety bench, horizontal per 1 vertical'
+  group: Detention
+  value: 3
+  units: 'H:1V'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_shoreline_rise_max_ft
+  name: 'The steep shoreline slope extends no more than this above the normal pool'
+  group: Detention
+  value: 1.5
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+  notes: 'Figures show 1.0-1.5 ft.'
+
+- id: db_soil_log_in
+  name: 'Optional soil log diameter at the water line'
+  group: Detention
+  value: 18
+  units: 'in'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 Figures 9.11-1-7, 9.11-1-8 (2019)'
+
+- id: db_pond_slope_below_10yr_h
+  name: 'Wet pond perimeter slope below the 10-year high water, horizontal per 1 vertical (or flatter)'
+  group: Detention
+  value: 6
+  units: 'H:1V'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 p. 13 (2019)'
+  notes: '9.11 Figures 9.11-1-7 and 9.11-1-8 apply 6:1 below the CPv high water instead.'
+
+- id: db_pond_near_pool_distance_ft
+  name: 'Band around the normal pool where slopes are 8:1 or flatter'
+  group: Detention
+  value: 20
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_pond_flat_share_pct
+  name: 'Share of the band between the 10-year and 100-year high water graded at 6:1 or flatter'
+  group: Detention
+  value: 40
+  units: '%'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_pond_bar_spacing_in
+  name: 'Clear bar spacing on pond outlet grates and trash racks (prevents fish passage)'
+  group: Detention
+  value: 3
+  units: 'in'
+  status: adopted
+  applies_to: ['9.4', '11.3']
+  source: '9.11 (2019)'
+  notes: '9.09 and 9.10 show 3-4 in; 9.04 allows up to 4 in.'
+
+- id: db_path_veg_height_max_in
+  name: 'Mow unpaved maintenance paths to keep vegetation below this height'
+  group: Maintenance access
+  value: 18
+  units: 'in'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_pond_fill_wait_wk
+  name: 'Wait this long after bench vegetation is established before raising the pond to its final pool'
+  group: Detention
+  value: '2-3'
+  units: 'weeks'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_pond_sediment_trigger_pct
+  name: 'Remove pond sediment when about this share of the total pool volume is lost'
+  group: Detention maintenance
+  value: 25
+  units: '%'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_pond_dredge_interval_yr
+  name: 'Estimated interval between pond sediment removals'
+  group: Detention maintenance
+  value: '10-20'
+  units: 'yr'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_pond_cuttings_length_in
+  name: 'Remove cuttings longer than this that fall near the water'
+  group: Vegetation establishment
+  value: 8
+  units: 'in'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'
+
+- id: db_pond_cuttings_distance_ft
+  name: 'Remove long cuttings within this distance of the water edge'
+  group: Vegetation establishment
+  value: 20
+  units: 'ft'
+  status: adopted
+  applies_to: ['9.4']
+  source: '9.11 (2019)'

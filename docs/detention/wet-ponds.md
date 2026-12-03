@@ -1,2423 +1,664 @@
+---
+title: Wet ponds
+description: Detention ponds with a permanent pool that treat the water quality volume, provide extended detention and flood control, and can be an amenity for fishing, wildlife and recreation.
+---
+
 # Wet ponds
 
-Basins with a permanent pool.
+A wet pond (wet detention pond) keeps a permanent pool of water. Runoff settles and is treated in the pool, and the
+space above the pool stores runoff from larger storms and releases it slowly. Wet ponds have long been used as
+landscape features and for flood control. Designed well, they also improve water quality, provide habitat and give
+people a place to fish, watch birds or walk, often without realizing the pond is a stormwater practice. They serve the
+"triple bottom line": social, environmental and financial benefits. Planning, design, construction and upkeep may
+involve several disciplines.
 
-!!! info "This page is an outline"
-    The full text is in the original PDF linked in the box above. The headings below show how this
-    practice will be organized on the web, using the standard practice template. Winter operations and
-    low-salt design are part of each heading, not a separate section.
+To keep its pool, a pond needs a watershed large enough to fill and sustain it.
 
-## At a glance
+This page covers what is specific to wet ponds. Layout items that are the same as for dry basins (setbacks, forebays,
+dam, outfalls, maintenance path, construction sequence and native plant establishment) are on
+[Dry and extended dry detention](dry-detention.md) and linked from here.
 
-*Function, Unified Sizing Criteria elements it can meet, typical uses, site limits, relative cost,
-maintenance effort and winter performance, in one card.*
+<figure markdown>
+  ![Three-dimensional illustration of a wet pond: a large blue permanent pool with a light ring of shallow safety bench around the edge, a path along one side, grassy slopes, and an outlet structure in the dam at the narrow end.](../assets/images/detention/wet-ponds/perspective.png){ loading=lazy }
+  <figcaption>Figure 9.4-1. A wet detention pond.</figcaption>
+</figure>
+
+!!! abstract "At a glance"
+
+    | | |
+    | --- | --- |
+    | **Function** | [Storage](index.md), with water quality treatment in the permanent pool. Amenity, habitat and recreation. |
+    | **Unified Sizing Criteria** | WQv (permanent pool at least {{ v('pond_pool_wqv_multiple', 'value') }} × WQv), CPv (extended detention above the pool), Qp and Qf. Not Rev, unless evaporation is counted with a water balance. |
+    | **Typical uses** | Parks and open space where a permanent pool is wanted; regional or development-scale detention; fishing ponds. |
+    | **Site limits** | Drainage area at least {{ v('pond_min_drainage_area_ac') }}; watershed at least {{ v('pond_watershed_ratio_min', 'value') }} times the pond area ({{ v('db_pond_watershed_ratio_pref', 'value') }} preferred); soils, liner or groundwater that hold the pool. Room: often {{ v('db_pond_storage_pct_da') }} of the drainage area. |
+    | **Relative cost** | Not stated in 9.11. See [Cost](#cost). |
+    | **Maintenance effort** | Moderate. Establishment of edge plantings, inspections, forebay cleanout every few years, and pond dredging about every {{ v('db_pond_dredge_interval_yr') }}. |
+    | **Winter performance** | Deep water keeps an unfrozen refuge for fish. Road salt runoff can build a dense, salty bottom layer that stops spring mixing and harms fish and water quality. Ice and snow on the pond are a safety hazard. *(salt items are a proposed addition)* |
 
 ## When to use it
 
-*Applications, site limits and special cases. Setbacks link to the shared table on
-[Site evaluation and soil testing](../infiltration/site-evaluation.md).*
+### Meeting the Unified Sizing Criteria
 
-- :material-snowflake: **Winter:** where snow will be stored and plowed, and whether the practice will
-  receive salt-laden runoff.
+- **Recharge volume (Rev):** a wet pond does not reduce runoff volume, so pair it with other practices for Rev.
+  <span class="em em-advisory">Advisory</span> If evaporation from the pond is counted toward Rev, use
+  [Water balance](../components/water-balance.md).
+- **Water quality volume (WQv):** wet ponds improve water quality through settling and biological processes. Provide
+  a permanent pool (dead storage) of at least {{ v('pond_pool_wqv_multiple', 'value') }} times the WQv.
+  <span class="em em-essential">Essential</span>
+    - Some local jurisdictions require the WQv to be met with infiltration practices. There a wet pond cannot be used
+      for the WQv. <span class="em em-advisory">Advisory</span>
+- **Channel protection volume (CPv):** a multi-stage outlet releases the CPv slowly. The peak is often cut by
+  {{ v('db_cpv_peak_reduction_pct') }} or more. <span class="em em-essential">Essential</span>
+- **Overbank and extreme flood protection (Qp and Qf):** wet ponds usually have enough surface area to limit outflow to
+  the required rates, which bring peak outflow down to natural rates (before pioneer settlement) unless the local
+  jurisdiction sets a stricter standard. <span class="em em-essential">Essential</span>
+
+### Site feasibility
+
+- **Drainage area:** at least {{ v('pond_min_drainage_area_ac') }}. The watershed-to-pond surface area ratio should be
+  at least {{ v('pond_watershed_ratio_min', 'value') }}:1 (especially for fishing lakes), and
+  {{ v('db_pond_watershed_ratio_pref', 'value') }}:1 is preferable. <span class="em em-target">Target</span>
+- **Space:** storage for the extreme flood storms, at these watershed ratios, often needs
+  {{ v('db_pond_storage_pct_da') }} of the drainage area. This is a rough figure for very early planning only; see
+  [Estimating detention storage](storage-estimating.md).
+- **Soils:** soils in hydrologic soil groups C and D can often form a clay liner that holds the pool. Some sand seams
+  or other leaks may need to be dug out and replaced. Bentonite or synthetic liners can hold the pool where native
+  soils cannot. Use the NRCS Web Soil Survey for screening; consult a geotechnical engineer or soil scientist for final
+  design.
+- **Groundwater:** no limit at most sites. Over a water supply aquifer, or where the pond receives runoff from a
+  hotspot, keep the pond bottom at least {{ v('gw_separation_ft') }} above the seasonal high water table. In karst, line
+  the pond with bentonite, clay or a synthetic liner. See [Groundwater protection](../planning/principles/groundwater.md).
+- **Topography:** very steep or very flat sites cost more to grade. A natural valley or depression may need less
+  earthwork for the pool. Decide whether the pond will be excavated, formed with a dam, or both, and keep excavation
+  away from the dam's core trench.
+- **Existing vegetation and wetlands:** as for dry basins: avoid or limit harm to prairie remnants, native vegetation
+  and savanna woodland <span class="em em-target">Target</span>, and do not disturb existing functional wetlands
+  <span class="em em-essential">Essential</span>. See [Dry and extended dry detention](dry-detention.md#site-feasibility).
+- **Setbacks:** the same as for dry basins, measured from the 100-year high water and the dam.
+  <span class="em em-essential">Essential</span> See [Setbacks](dry-detention.md#setbacks).
+- :material-snowflake: **Winter and salt:** ponds that drain large salted parking lots or busy streets collect
+  chloride. Salty meltwater is denser than fresh water and sinks to the bottom, where it can stop the pond from mixing
+  in spring. The bottom then loses oxygen, fish die, and phosphorus is released from the sediment. Where the drainage
+  area will be heavily salted, plan for low-salt winter maintenance as part of the project, or choose a different
+  practice. See [Winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+
+### Special cases
+
+- **Floodplains:** wet ponds in flood-prone areas are discouraged, with the same exceptions as dry basins (retrofits,
+  online ponds, ponds made only by excavation). See [Special cases](dry-detention.md#special-cases). Ponds in
+  flood-prone areas need more maintenance; **do not build a wet pond where sediment or debris deposits are frequently
+  seen**.
+- **Streams nearby:** provide a stream migration buffer as for dry basins.
 
 ## Design criteria
 
-*Each criterion tagged with its [design emphasis level](../about/emphasis-levels.md). Numbers come from
-the [design values register](../reference/design-values.md), so they match everywhere.*
+Badges show the [design emphasis level](../about/emphasis-levels.md) given in 9.11. Items without a badge are
+guidance that 9.11 does not tag.
 
-- :material-snowflake: **Winter:** freeze-proof inlets and outlets, frost depth, salt-tolerant materials,
-  and layout choices that reduce the need for salt.
+### Ponding depth above the pool
+
+Avoid extreme ponding depths, to reduce risks to vegetation, public safety and erosion.
+<span class="em em-target">Target</span> Depths are measured above the permanent pool (the inlet of the lowest
+outlet stage).
+
+**Table 9.4-1. Maximum temporary storage depths for wet ponds**
+
+| Storm | Preferred | Allowable |
+| --- | --- | --- |
+| CPv (1-year, 24-hour) | {{ v('max_depth_cpv_pref_ft') }} | {{ v('cpv_ponding_max_ft') }} |
+| 10-year, 24-hour | {{ v('max_depth_10yr_pref_ft') }} | {{ v('max_depth_10yr_allow_ft') }} |
+| 100-year, 24-hour | {{ v('max_depth_100yr_pref_ft') }} | {{ v('max_depth_100yr_allow_ft') }} |
+
+The empty space above the permanent pool is the detention storage (live storage), made by excavation or a dam. Water
+below the pool does not count; see [Dead and live storage](storage-estimating.md#dead-and-live-storage).
+
+### Pretreatment
+
+Same as for dry basins: forebays (or equivalent) at points of concentrated inflow, sized for
+{{ v('pretreat_forebay_pct_wqv') }} of the WQv unless treated upstream <span class="em em-essential">Essential</span>;
+physically separated from the pond <span class="em em-essential">Essential</span>; with maintenance access
+<span class="em em-essential">Essential</span>; inflow and outflow velocities checked
+<span class="em em-essential">Essential</span>; a pool no more than {{ v('forebay_max_depth_ft') }} deep, a sediment
+depth marker or armored bottom, and a way to dewater <span class="em em-target">Target</span>. Extra storage is needed
+while construction continues upstream. See [Pretreatment](dry-detention.md#pretreatment) and
+[Sediment forebays](../pretreatment/forebays.md).
+
+- Use **wet forebays** at concentrated inflow points (Figure 9.4-3).
+- Storage in the forebay can be credited toward the WQv; the permanent pool must hold at least
+  {{ v('pond_pool_wqv_multiple', 'value') }} times the remaining WQv.
+
+### Pond shape and size
+
+- Fit the pond to the site topography, limit grading, and use natural-looking shapes and grades.
+- Make the pond longer than it is wide where feasible, at least {{ v('basin_length_width_min', 'value') }}:1, to
+  lengthen the flow path and avoid short-circuiting. <span class="em em-target">Target</span>
+- Where fishing is wanted, make the permanent pool at least {{ v('db_pond_fishing_area_min_ac') }} in surface area.
+
+### Pool depth
+
+Even if a pond will not be stocked, design it as if it could sustain fish. Ponds may be stocked later, or illegally
+by residents, and the Iowa DNR often receives reports of spring fish kills in urban ponds that were never meant to be
+stocked. Stock fish only in coordination with the Iowa DNR.
+
+- Design the pool so its deepest part is still {{ v('db_pond_remaining_depth_ft') }} deep after construction
+  sediment settles: a **design depth of {{ v('pond_design_depth_ft') }} or more**. At least
+  {{ v('pond_deep_area_min_pct') }} of the pond surface area should be deeper than {{ v('db_pond_deep_ft') }}
+  ({{ v('db_pond_deep_north_ft') }} in the northern two tiers of Iowa counties).
+  <span class="em em-essential">Essential</span>
+    - :material-snowflake: **Winter:** these depths keep enough water unfrozen through winter to sustain fish.
+- Deeper is better where feasible; greater depth is also expected to retain more phosphorus over time. Ideally,
+  average {{ v('db_pond_avg_depth_ft') }} deep with a maximum of {{ v('db_pond_max_depth_ft') }}. The Iowa DNR does not
+  recommend stocking a pond whose maximum depth is less than {{ v('db_pond_stocking_depth_min_ft') }}.
+  <span class="em em-target">Target</span>
+- Make most of the pond as deep as the terrain allows. Shallower depths of {{ v('db_pond_inlet_zone_depth_ft') }} are
+  better near the inlets from forebays, so any remaining sediment settles in a smaller area that is easier to reach.
+- Keep the underwater bottom slope no steeper than {{ v('db_pond_bottom_slope_max_h', 'value') }}:1.
+  <span class="em em-essential">Essential</span>
+- :material-snowflake: **Winter and salt:** a deep pool that receives salty meltwater is the most likely to stratify.
+  Where chloride loads will be high, consider aeration or circulation designed to mix the bottom layer, and monitor
+  chloride and dissolved oxygen near the bottom in early spring. *(proposed addition)*
+
+<figure markdown>
+  ![Two cross-sections through a wet pond showing the permanent pool, the 1-year high-water level just above it and the 100-year high-water level near the top of the slopes. Vertical scale exaggerated 10 times.](../assets/images/detention/wet-ponds/cross-section.png){ loading=lazy }
+  <figcaption>Figure 9.4-2. Cross-sections of a wet pond, with the CPv (1-year) and 100-year high-water levels.</figcaption>
+</figure>
+
+<figure markdown>
+  ![Plan of a wet pond with labels: wet forebay at the inflow separated from the pond by an earth berm, rock check dam or overflow spillway; maintenance path around the pond; optional fishing pier and fishing nodes; shallow zones 4 to 6 ft deep near inlets; deep pool at least 8 ft deep covering at least 25% of the pool; safety bench, with the area above the bench not more than 15% of the pool; auxiliary spillway, dam, principal spillway, multi-stage outlet and optional maintenance drawdown.](../assets/images/detention/wet-ponds/typical-features.png){ loading=lazy }
+  <figcaption>Figure 9.4-3. Typical features of a wet pond.</figcaption>
+</figure>
+
+### Safety bench and pond edge
+
+Provide a safety bench along the pond edge. It lowers the chance of someone falling into deep water, grows aquatic
+plants that help water quality, and reduces shoreline erosion. Use one of two types.
+<span class="em em-essential">Essential</span>
+
+- **Narrow bench (fishing option):** {{ v('db_bench_narrow_width_ft') }} wide, measured from the toe of the steeper
+  shoreline slope, with {{ v('db_bench_narrow_depth_ft') }} of water over it. Anglers can cast across it.
+- **Wide bench (wetland edge option):** {{ v('db_bench_wide_width_ft') }} wide, with {{ v('db_bench_wide_depth_ft') }}
+  of water over it, for a wider band of wetland plants.
+
+For either option:
+
+- The shallow water over the bench should be no more than {{ v('pond_shallow_area_max_pct') }} of the permanent pool
+  surface area. <span class="em em-target">Target</span>
+- The shoreline slope at the edge of the bench should be no steeper than {{ v('db_shoreline_slope_h', 'value') }}:1,
+  and should extend no more than {{ v('db_shoreline_rise_max_ft') }} above the normal pool before changing to the
+  flatter perimeter slopes. <span class="em em-essential">Essential</span> Beyond the bench, the bottom slope is no
+  steeper than {{ v('db_pond_bottom_slope_max_h', 'value') }}:1.
+- An optional {{ v('db_soil_log_in') }} soil log at the water line helps plants establish.
+- :material-snowflake: **Winter:** the bench also limits how far someone who breaks through the ice near shore can
+  fall into deep water. Shoreline plants on the bench should tolerate salt where meltwater enters.
+  *(proposed addition)*
+
+<figure markdown>
+  ![Cross-section of the narrow bench: 3:1 shoreline slope extending 1.0 to 1.5 ft above the permanent pool and 2 ft below it, a 4 to 6 ft bench with 2 to 3 ft of water over it, an optional 18-inch soil log at the water line, 3:1 maximum slope beyond the bench, and 6:1 or flatter slopes above up to the CPv high water.](../assets/images/detention/wet-ponds/narrow-bench.png){ loading=lazy }
+  <figcaption>Figure 9.4-4. Narrow safety bench (fishing option).</figcaption>
+</figure>
+
+<figure markdown>
+  ![Cross-section of the wide bench: 3:1 shoreline slope extending 1.0 to 1.5 ft above the pool and 1 ft below it, a 6 to 10 ft bench with 1 to 2 ft of water over it, an optional soil log, and 3:1 maximum slope beyond the bench.](../assets/images/detention/wet-ponds/wide-bench.png){ loading=lazy }
+  <figcaption>Figure 9.4-5. Wide safety bench (wetland edge option).</figcaption>
+</figure>
+
+### Shoreline, fishing and habitat features
+
+- **Shoreline erosion protection.** The safety bench and tall, erosion-resistant native plants usually protect the
+  shoreline. Revetment stone, reinforcement matting or boulders may be needed along the face of the dam or where wind
+  blows across a long stretch of water and raises waves. A soil-filled log can help plants establish where waves would
+  wash out seeding. If matting is used, choose a type that lets native forbs and wildflowers grow.
+  <span class="em em-target">Target</span>
+- **Fishing nodes.** Where fishing is wanted, stone outcrops that reach out across the safety bench (in an arc or
+  other natural shape) draw anglers to chosen access points. The bench may be left out at these points. Provide a mowed
+  path or other access to each. <span class="em em-target">Target</span>
+- **Underwater habitat.** Where fish will be stocked, add habitat: gravel spawning beds, rock piles, woody material,
+  and humps, points and channels shaped in final grading. These can be built during or after construction.
+  <span class="em em-target">Target</span> One design resource is *Nebraska Pond Management* (Nebraska Game and Parks
+  Commission, 2006).
+
+<figure markdown>
+  ![Large rounded boulders piled at the edge of a new pond, extending into the water, with bare graded shoreline and homes in the background.](../assets/images/detention/wet-ponds/habitat-improvements.jpg){ loading=lazy }
+  <figcaption>Figure 9.4-6. Rock habitat and fishing node at a new pond.</figcaption>
+</figure>
+
+### Perimeter slopes and public access
+
+- Grade the perimeter with stable, mowable slopes: {{ v('db_pond_slope_below_10yr_h', 'value') }}:1 or flatter below
+  the 10-year high water, and {{ v('pond_slope_near_pool_h', 'value') }}:1 or flatter within
+  {{ v('db_pond_near_pool_distance_ft') }} (horizontal) of the normal pool edge, except at the shoreline slope above.
+  <span class="em em-target">Target</span>
+- Above the 10-year high water:
+    - {{ v('db_perimeter_slope_rec_h', 'value') }}:1 or flatter is recommended.
+      <span class="em em-target">Target</span>
+    - Slopes may be as steep as {{ v('db_perimeter_slope_max_h', 'value') }}:1 in select areas, and no steeper.
+      <span class="em em-essential">Essential</span>
+    - Flatter slopes may be needed for the site's soils.
+    - Include flatter paths to places the public will use often: fishing piers, trails, walking paths and fishing
+      nodes.
+    - Grade at least {{ v('db_pond_flat_share_pct') }} of the band between the 10-year and 100-year high water at
+      {{ v('db_pond_slope_below_10yr_h', 'value') }}:1 or flatter. <span class="em em-target">Target</span>
+- Make slopes flatter than the maximum at several places so people can walk easily to the water's edge, especially to
+  fishing nodes and other features.
+- Avoid walls and retaining structures in and around the pond as much as possible.
+  <span class="em em-target">Target</span>
+
+!!! info "Which high water sets the 6:1 slope?"
+
+    The text of 9.11 applies the 6:1 limit below the **10-year** high water, but its bench figures (Figures 9.4-4 and
+    9.4-5) say 6:1 below the **CPv** high water, which is the dry basin rule. This page follows the text. The
+    committee should confirm.
+
+### Outlet structure
+
+Outlet design (orifices, weirs, risers, trash racks) is on [Outlet structures](../components/outlets.md). Items
+specific to wet ponds:
+
+- Multi-stage outlets will usually be needed for the release rates, and are preferred over single-stage culverts or
+  weirs.
+- The first stage (usually the CPv extended detention stage) should draw water from {{ v('pond_intake_depth_ft') }}
+  below the permanent pool. A water level control structure with stop logs on this pipe can hold the normal pool
+  level (the preferred option, Figure 9.4-7). An upturned pipe inside the multi-stage structure is an alternative
+  (Figure 9.4-8). <span class="em em-target">Target</span> Drawing water from below the surface:
+    - keeps floating debris from clogging the outlet;
+    - leaves the oxygen-rich surface water in the pond;
+    - avoids sending the warmest surface water downstream.
+- Set higher stages above the CPv high water. These are usually weirs, orifices or openings in a storm intake
+  structure; precast intakes can be adapted for most watersheds, and larger watersheds may need custom structures.
+  <span class="em em-target">Target</span>
+- Fish can be lost through the outlet. Fit smaller orifices (especially underwater ones) with bar guards, perforated
+  risers or trash racks with {{ v('db_pond_bar_spacing_in') }} spacing, which stops adult fish while limiting clogging.
+  On area intakes for higher stages, use horizontal bars at {{ v('db_pond_bar_spacing_in') }} clear spacing.
+  <span class="em em-target">Target</span>
+- Small CPv openings follow the same rules as for dry basins: where the CPv orifice must be smaller than
+  {{ v('drilled_cap_threshold_in') }}, use a threaded cap with a centre-drilled hole, and keep upstream inlet or grate
+  openings smaller than the orifice (C-023). The upturned pipe connects to a tee with a threaded cap at the bottom for
+  maintenance access.
+- Compact soil well around pipe inlets through the embankment; bentonite may be needed to seal off seepage.
+- An optional maintenance drawdown pipe lets the pond be lowered for maintenance. Setting the primary spillway pipe
+  several feet below the pool also allows drawdown.
+- :material-snowflake: **Winter:** a submerged first-stage intake {{ v('pond_intake_depth_ft') }} below the pool stays
+  below the ice, so it keeps working in winter. It also draws from the bottom layer, where salty water collects, which
+  can help flush chloride. Check stop logs and grates for ice damage each spring. *(proposed addition)*
+
+<figure markdown>
+  ![Cutaway of the preferred outlet: a submerged pipe entry with bar grate 3 to 4 ft below the permanent pool leads to a water level control structure with stop logs, then to the multi-stage outlet structure with higher-stage openings and a grate on top, and the primary spillway pipe out the bottom. Notes cover a secondary inlet, shoreline protection, an optional threaded cap and orifice plate, and compacting soil around pipe inlets.](../assets/images/detention/wet-ponds/water-level-control-outlet.png){ loading=lazy }
+  <figcaption>Figure 9.4-7. Preferred outlet: water level control structure. Bar spacing {{ v('db_pond_bar_spacing_in') }}.</figcaption>
+</figure>
+
+<figure markdown>
+  ![Cutaway of the alternative outlet: a submerged pipe entry with bar grate 3 to 4 ft below the pool runs into the multi-stage structure, where an upturned pipe sets the water level; the outlet pipe connects to a tee with a threaded cap at the bottom for maintenance.](../assets/images/detention/wet-ponds/upturned-pipe-outlet.png){ loading=lazy }
+  <figcaption>Figure 9.4-8. Alternative outlet: upturned pipe within the multi-stage structure.</figcaption>
+</figure>
+
+### Dam, spillway and outfalls
+
+The same as for dry basins (see [Dam and auxiliary spillway](dry-detention.md#dam-and-auxiliary-spillway),
+[Outfalls](dry-detention.md#outfalls) and [Embankments, spillways and dam safety](../components/embankments.md)):
+clay embankment; crest at least {{ v('dam_crest_width_ft') }} wide with a {{ v('db_dam_crown_ft') }} crown; side slopes
+no steeper than {{ v('embankment_slope_max_h', 'value') }}:1 ({{ v('db_embankment_slope_pref_h', 'value') }}:1
+recommended); auxiliary spillway at one end of the dam, level, protected and directed away from property, with flowage
+easements where needed <span class="em em-essential">Essential</span>; crest at least {{ v('dam_freeboard_ft') }}
+above the 100-year high water and {{ v('aux_spillway_below_crest_ft') }} above the spillway crest
+<span class="em em-essential">Essential</span>; seepage control on pipe conduits
+<span class="em em-essential">Essential</span>; stable, protected outfalls, away from the outside of stream bends
+<span class="em em-essential">Essential</span>. The reduced {{ v('db_dam_crest_width_small_ft') }} crest for small dry
+basins does not apply to wet ponds.
+
+### Maintenance access
+
+The same path standard as for dry basins applies: a path around the pond with access to forebays, pretreatment,
+spillways, the outlet and outfalls <span class="em em-essential">Essential</span>, at least
+{{ v('access_path_width_ft') }} wide with a cross slope no more than {{ v('access_path_cross_slope_max_pct') }}
+({{ v('db_access_cross_slope_pref_pct') }} preferred), clear of woody plants, built for equipment, connected to a road,
+and on the owner's land or in an easement. See [Maintenance access](dry-detention.md#maintenance-access). For wet
+ponds also:
+
+- Give the path access to the shorelines.
+- Mow unpaved paths to keep vegetation below {{ v('db_path_veg_height_max_in') }}.
+- For ponds with public access, a paved trail along at least one side is recommended.
+- Turnarounds, low-head crossings, culverts or bridges may be needed for equipment to get in and out. Articulated mats
+  can serve as a maintenance crossing of the forebay berm.
+
+### Safety
+
+General guidance is on [Safety and access](../planning/principles/safety.md).
+
+- Design embankments and spillways to State of Iowa dam safety guidelines, as applicable.
+  <span class="em em-essential">Essential</span>
+- Fencing is generally not desirable, but the local review authority may require it.
+  <span class="em em-target">Target</span>
+- The safety bench around the deep pool removes sudden drop-offs into deep water and reduces the risk of drowning.
+  <span class="em em-essential">Essential</span>
+- A grate or trash rack on the larger outlet openings must keep small children out.
+  <span class="em em-essential">Essential</span>
+- Pipe outfalls taller than {{ v('db_outfall_rail_height_in') }} may need a fence or railing.
+  <span class="em em-essential">Essential</span>
+- :material-snowflake: **Winter:** ice over a pond with a submerged inlet, aerator or salty inflow can be thin and
+  unpredictable. Post ice warnings where the public has access, and do not use the pond surface for snow storage.
+  *(proposed addition)*
 
 ## Sizing
 
-*Method, a link to the calculator, and one Iowa worked example. Shared calculations such as the
-[water quality volume](../hydrology/water-quality-volume.md) are linked, not repeated.*
+The procedure is the same as for dry basins (see [Sizing](dry-detention.md#sizing)), with these differences:
+
+- **Step 3a, WQv.** Calculate the WQv with the method on
+  [Water quality volume](../hydrology/water-quality-volume.md). The procedure assumes evaporation from the pond is
+  **not** counted toward Rev; if it is, see [Water balance](../components/water-balance.md).
+- **Step 3b, model.** Model natural, existing and proposed conditions for the CPv to 100-year storms. If the pond
+  provides extended detention of the CPv, no separate WQv control is needed: extended detention of the CPv also
+  controls outflow in the WQv storm. If the pond does **not** provide CPv extended detention, design an outlet to
+  give {{ v('cpv_drawdown_min_hr') }} extended detention of the WQv storm, using the same procedure with the adjusted
+  curve numbers on [Water quality volume](../hydrology/water-quality-volume.md).
+- **Step 6, grading.** Provide a permanent pool of at least {{ v('pond_pool_wqv_multiple', 'value') }} times the WQv
+  (less any WQv stored in forebays) **and** the estimated live storage within the depths in
+  [Table 9.4-1](#ponding-depth-above-the-pool). Develop separate stage-storage tables for the live storage above the
+  pool and the dead storage below it.
+- **Step 7, dam safety.** Use both the temporary and the permanent storage.
+- **Step 8, outlet.** Measure the CPv orifice head from the permanent pool.
+- **Step 10, final checks.** Confirm that:
+    - the pool still holds at least {{ v('pond_pool_wqv_multiple', 'value') }} times the WQv;
+    - the safety bench area is no more than {{ v('pond_shallow_area_max_pct') }} of the normal pool area;
+    - at least {{ v('pond_deep_area_min_pct') }} of the normal pool area meets the deep-water depth
+      ({{ v('db_pond_deep_ft') }}, or {{ v('db_pond_deep_north_ft') }} in the northern two tiers of counties);
+    - release rates and depths still meet the limits.
+
+??? example "Worked example: wet pond on the 80-acre site (Region 8)"
+
+    The site, WQv (207,330 cf), curve numbers, model results, release rates and storage estimates are the same as
+    the [dry detention example](dry-detention.md#sizing). Only what differs is shown here. The local rule limits
+    larger storms to the lesser of the natural rate (HSG B meadow, CN 58) and the existing 5-year rate.
+
+    **Footprint estimate** at the preferred depths: CPv 269,200 / 2 = 134,600 sf; 10-year 534,000 / 3 = 178,000 sf;
+    100-year 911,100 / 5 = 182,220 sf.
+
+    **Pretreatment.** 20,733 cf; two wet forebays of at least 10,367 cf each.
+
+    **Live storage** (above the permanent pool at elevation 100.00). The CPv area is placed at 101.00 (half the target
+    CPv depth), with a 3:1 shoreline slope from 100.00 to 101.00 and gentler slopes above; 6:1 is carried up to at
+    least 103.00 and 4:1 above.
+
+    | Stage above pool (ft) | Elevation | Contour area (sf) | Incremental (cf) | Total live storage (cf) |
+    | ---: | ---: | ---: | ---: | ---: |
+    | 0 | 100 | 130,500 | - | - |
+    | 1 | 101 | 134,600 | 132,550 | 132,550 |
+    | 2 | 102 | 151,200 | 142,900 | 275,450 |
+    | 3 | 103 | 168,000 | 159,600 | 435,050 |
+    | 4 | 104 | 178,400 | 173,200 | 608,250 |
+    | 5 | 105 | 189,200 | 183,800 | 792,050 |
+    | 6 | 106 | 196,500 | 192,850 | 984,900 |
+
+    The CPv (269,200 cf) fits within 2 ft. The 10-year (534,000 cf) does not fit within 3 ft but does within the
+    4 ft allowable. The 100-year (911,100 cf) fits within the 6 ft allowable.
+
+    **Dead storage** (below the permanent pool), selected rows:
+
+    | Depth below pool (ft) | Elevation | Contour area (sf) | Total dead storage (cf) |
+    | ---: | ---: | ---: | ---: |
+    | 0 | 100 | 130,500 | - |
+    | 1 | 99 | 126,100 | 128,300 |
+    | 3 | 97 | 112,000 | 363,150 |
+    | 8 | 92 | 54,300 | 733,642 |
+    | 12 | 88 | 46,200 | 936,692 |
+    | 16 | 84 | 26,900 | 1,097,142 |
+    | 20 | 80 | 8,200 | 1,165,092 |
+
+    - **Pool volume:** 1,165,092 cf, more than {{ v('pond_pool_wqv_multiple', 'value') }} × 207,330 = 414,660 cf.
+      Design depth 20 ft, enough to sustain fish.
+    - **Shallow area:** the contour 3 ft below the pool (97) is 112,000 / 130,500 = 0.859 of the pool area, so the
+      shallow area over the bench is 14.1%, within {{ v('pond_shallow_area_max_pct') }}.
+    - **Deep area:** the contour {{ v('db_pond_deep_ft') }} below the pool (92) covers 54,300 / 130,500 = 41.6% of the
+      pool, more than {{ v('pond_deep_area_min_pct') }} (site not in the northern two tiers of counties).
+
+    **Dam safety.** About 2.17 million cf (49.8 acre-feet) of combined temporary and permanent storage, and a dam
+    less than 5 ft high (the pond is mostly excavated). Not all the conditions for a permit in Iowa DNR Form 542-1014
+    are met, so no dam permit is needed. Note that this example is close to the storage thresholds; confirm with the
+    permitting agency.
+
+    **Outlet** (final configuration)
+
+    | Element | Size | Elevation |
+    | --- | --- | --- |
+    | Primary spillway (Culvert A) | 36 in | 93.00 |
+    | CPv orifice (Culvert B), invert at the pool | 9 in | 100.00 |
+    | Weir A | 3 ft | 102.00 |
+    | Weir B | 3 ft | 104.25 |
+    | Weir C (optional, for storms above the 100-year) | 10 ft | 105.75 |
+    | Auxiliary spillway (Weir D) | 40 ft | 106.00 |
+
+    CPv orifice: h = 102.00 − 100.00 = 2.0 ft; A = 3.2 / [0.6 × (2 × 32.2 × 2.0)<sup>0.5</sup>] = 0.47 sf;
+    d = 0.774 ft; use 9 in. Weir C uses the rest of the 4 ft × 4 ft structure (16 − 3 − 3 = 10 ft) and reduces how
+    often the auxiliary spillway flows.
+
+    | Storm | Allowed (cfs) | Routed outflow (cfs) | High water | Depth above pool (ft) |
+    | --- | ---: | ---: | ---: | ---: |
+    | CPv (1-yr) | 3.2 | 2.9 | 101.83 | 1.83 |
+    | 2-yr | 6.3 | 4.5 | 102.25 | 2.25 |
+    | 5-yr | 15 | 11 | 102.81 | 2.81 |
+    | 10-yr | 26 | 20 | 103.35 | 3.35 |
+    | 25-yr | 48 | 38 | 104.23 | 4.23 |
+    | 50-yr | 70 | 62 | 104.96 | 4.96 |
+    | 100-yr | 95 | 93 | 105.71 | 5.71 |
+
+    | Storm | Target depth (ft) | Design depth (ft) | Allowable (ft) | Vs × {{ v('detention_storage_fs', 'value') }} (cf) | Storage used (cf) |
+    | --- | ---: | ---: | ---: | ---: | ---: |
+    | CPv | 2 | 1.83 | 2.5 | 269,200 | 251,638 |
+    | 10-yr | 3 | 3.35 | 4 | 534,000 | 495,518 |
+    | 100-yr | 5 | 5.71 | 6 | 911,100 | 928,659 |
+
+    All release rates are below the allowable rates and all depths are within the allowable limits.
+
+    **Velocities.** 100-year outfall: 93 cfs / 7.07 sf (36 in pipe) = **13.2 fps**. Acceptable into a storm sewer;
+    above {{ v('outfall_velocity_surface_max_fps') }} if discharged to the ground surface (see
+    [Outfalls](../components/outfalls.md)). Forebay berm overflow: about 3.8 fps (same check as the
+    [dry detention example](dry-detention.md#sizing)). The auxiliary spillway is above the 100-year high water.
+
+!!! warning "Correction"
+
+    Errors in the 9.11 example and text, corrected above (contradictions register C-079 and C-112):
+
+    - The 100-year high water is given as 105.79, 105.71 and 105.35 in different places. 105.79 is the result before
+      Weir C was added; 105.71 is the final routed value (Table 9.11-2.12); 105.35 is a misprint.
+    - The dead storage table labels the first row below the pool "+1.0 / 101.0". Its area (126,100 sf) and volume
+      show it is the contour 1 ft **below** the pool (99.0). The pool volume (1,165,092 cf) is correct.
+    - The primary spillway head is computed from 102.0 ("CPv 2-year event target high-water") instead of the 100-year
+      target. With h = 105.0 − 93.0 − 1.5 = 10.5 ft, A = 6.1 sf; the 36 in pipe chosen (7.07 sf) passes 93 cfs. The CPv
+      is the 1-year storm, not the 2-year.
+    - The forebay description says the forebays "drain dry" through a riser "set equal to the pilot channel". Wet
+      ponds have no pilot channel and 9.11 calls for wet forebays. Use a wet forebay with a dewatering method (see
+      [Pretreatment](#pretreatment)).
+    - Copy-paste from other sections: "Application and Feasibility criteria in Section 9.10-1" (should be this
+      section), "Table 9.09-1.1" (should be Table 9.4-1), "wetland primarily created through excavation" and
+      "constructed wetlands" (should be "pond"), "all of the watershed area enters the wetlands" (pond). Steps are
+      numbered "3a/3b" and later repeat "Step 4".
+    - The siting text says watershed-to-pond ratios "lower than these values are desirable". Since 20:1 is preferred
+      over 12:1, **higher** ratios are desirable; the page reads it that way.
 
 ## Vegetation and materials
 
-*Plant zones and materials. Plant lists come from the
-[native landscaping and vegetation](../planning/vegetation.md) database.*
+Landscaping plan requirements, the rule on woody vegetation near the dam (none within
+{{ v('no_woody_veg_from_toe_ft') }} of the toe or spillways) and the guidance on existing trees and compacted soils are
+the same as for dry basins; see [Vegetation and materials](dry-detention.md#vegetation-and-materials). New trees and
+shrubs should be native to Iowa and suited to the site's climate region. Plant lists are on
+[Native landscaping and vegetation](../planning/vegetation.md).
 
-- :material-snowflake: **Winter:** salt tolerance of plants and media; snow load and plow damage.
+Landscaping zones for wet ponds:
+
+- **Wetland zone:** water 2 ft deep or less, including the safety bench. Divide into high marsh (less than 6 in) and
+  low marsh (6 in to 2 ft).
+- **Wet mesic zone:** areas flooded in the CPv storm.
+- **Turf zone (optional):** limit turf in areas flooded in the CPv storm to corridors to fishing nodes, piers and
+  shoreline access.
+- **Upland prairie zone:** native vegetation in areas not flooded in the CPv storm.
+
+:material-snowflake: **Winter:** use salt-tolerant species in the wetland and wet mesic zones near inlets that carry
+street or parking lot runoff. Turf next to the pond needs a mowed buffer or native strip so fertilizer and grass
+clippings do not wash in (a common cause of algae blooms). *(proposed addition)*
+
+<figure markdown>
+  ![Plan of a wet pond with zones: wetland zone along the water edge (depths 2 ft or less, high under 6 inches and low 6 inches to 2 ft), wet mesic zone in areas flooded during the CPv storm, optional turf zone limited to corridors to fishing nodes, piers and shoreline access, and upland prairie zone above.](../assets/images/detention/wet-ponds/landscaping-zones.png){ loading=lazy }
+  <figcaption>Figure 9.4-9. Landscaping zones around a wet pond.</figcaption>
+</figure>
 
 ## Construction
 
-*Only the steps specific to this practice. General requirements are on
-[Construction and protection of practices](../planning/principles/construction.md).*
+General construction requirements are on [Construction and protection of practices](../planning/principles/construction.md),
+and the sequence for basins is on [Construction](dry-detention.md#construction). Items specific to wet ponds:
+
+**Sequencing**
+
+- **Storm structures and pipes:** installing the maintenance drawdown, outlet structures and pipes early controls the
+  water level, keeps soils drier for finish grading and seeding, and allows staged filling. Stage the pipes that bring
+  runoff to the pond as late as possible.
+- **Verify elevations** before the liner and soil quality restoration, allowing for both.
+- **Liner:** where needed, the contract documents define the liner type and how it is installed. Do not disturb the
+  liner during finish grading, and protect it from erosion until the pond is filled to the normal pool.
+- **Finish grading:** small equipment may be needed for subtle grades around habitat features.
+- **Habitat features:** install underwater fish habitat, anchored logs and other features.
+- **Surface roughening:** usually omitted where the liner has been prepared.
+- **Soil quality restoration:** re-spread topsoil to at least {{ v('sqr_target_depth_in') }} on areas outside the pool.
+- **Staged filling:** use outlet controls that let the water level be adjusted. Plants are hard to establish (by
+  seed or plugs) in standing water, so raise the water in steps as vegetation in the lower zones establishes. Wait
+  {{ v('db_pond_fill_wait_wk') }} after vegetation on the safety bench is established before raising the pool to its
+  final elevation.
+
+<figure markdown>
+  ![Plan of a wet pond under construction with a stabilized construction entrance, concrete blocks or mat, soil stockpile, construction limit fence, silt fences or soil logs, optional shoreline soil log, wattles, revetment protection along the dam or where winds cause waves, turf reinforcement mat and outfall protection.](../assets/images/detention/wet-ponds/construction-stage.png){ loading=lazy }
+  <figcaption>Figure 9.4-10. Construction-stage features and controls for a wet pond.</figcaption>
+</figure>
+
+<figure markdown>
+  ![Cutaway of a water level control structure with stop logs. Adding or removing stop logs holds or adjusts the permanent pool; the level can be raised in steps while bench and shoreline vegetation establish; removing all logs draws the pool down a few feet for maintenance.](../assets/images/detention/wet-ponds/staged-filling.png){ loading=lazy }
+  <figcaption>Figure 9.4-11. Using the water level control structure during establishment.</figcaption>
+</figure>
+
+**Observation**, in addition to the basin items:
+
+- The liner, if required, is built as specified, with test results documented (often by a geotechnical engineer).
+- Finish grading creates the planned features, and habitat features are built as specified with the specified stone
+  or materials.
+- Stop logs, valves or other controls are operated to allow staged filling.
+- The as-built survey confirms the final permanent pool elevation.
+
+**As-built records**, in addition to the basin items: the final permanent pool elevation set by the stop logs or other
+control; the storage volumes compared with the plan; and the footprint, crest width and elevation of any check dams or
+grade control features.
 
 ## Operation and maintenance
 
-*Schedule table and a short owner or HOA summary.*
+The establishment period ({{ v('db_establishment_yr') }} of more intensive care, with the year-by-year tasks) is the
+same as for dry basins; see [Operation and maintenance](dry-detention.md#operation-and-maintenance). For wet ponds,
+also remove cuttings longer than {{ v('db_pond_cuttings_length_in') }} that fall within
+{{ v('db_pond_cuttings_distance_ft') }} of the water's edge, or that cover areas larger than {{ v('db_repair_area_sf') }},
+to an off-site location. General guidance is on [Maintenance and ownership](../planning/principles/maintenance.md).
 
-- :material-snowflake: **Winter:** snow management, deicer limits, and spring clean-out of winter sand.
+**Responsibility:** name the party responsible for routine and long-term maintenance during design. Without it, the
+pond can lose storage, erode, fill with invasive plants or have its outlet fail.
+
+| Activity | Schedule |
+| --- | --- |
+| Inspect inlets and outlets for debris. Look for sediment buildup, channelized flow, erosion and streambank instability. Check the outfall for erosion, seepage or tunneling along the pipe. | At least annually, and after rain of {{ v('db_inspect_rain_in') }} or more |
+| Inspect forebays and other pretreatment. | At least {{ v('db_forebay_inspections_per_yr') }} times a year |
+| Remove sediment from forebays. | When {{ v('forebay_cleanout_pct_full') }} full, or at least every {{ v('forebay_cleanout_years') }} |
+| Clean debris from inlet and outlet structures. | At least {{ v('db_outlet_cleanings_per_yr') }} times a year |
+| Monitor vegetation and replant as needed. | Annually, after the establishment period |
+| Check the stability of the safety bench and shoreline. Inspect for invasive vegetation and remove where possible. Inspect the embankment and structures and repair. Note any hydrocarbon buildup and remove it. | Annual inspection |
+| Repair undercut or eroded areas. | When observed |
+| Replace wetland plants choked out by sediment. | Annually |
+| Remove sediment from the pond when the pool has lost about {{ v('db_pond_sediment_trigger_pct') }} of its volume, when edge plants are choked with sediment, or when the pond becomes eutrophic. | As needed; estimated every {{ v('db_pond_dredge_interval_yr') }} |
+| :material-snowflake: **Late fall:** clear leaves and debris from grates and the water level control structure; mark inlets and outlets so plow crews avoid them. *(proposed addition)* | Before the first snow |
+| :material-snowflake: **Winter:** keep snow from parking lots and streets off the pond surface and the safety bench. *(proposed addition)* | All winter |
+| :material-snowflake: **Spring:** remove winter sand from forebays; check stop logs and grates for ice damage; where chloride loads are high, measure chloride and dissolved oxygen near the bottom before and after ice-out. *(proposed addition)* | After ice-out |
+
+**Sediment disposal.** As for dry basins: sediment from ponds that do not drain designated hotspots can be
+land-applied or taken to a permitted landfill; testing may be required where a hotspot land use drains to the pond;
+construction sediment goes as the SWPPP directs. See [Maintenance and ownership](../planning/principles/maintenance.md).
+
+!!! note "Proposed addition (not in 9.11)"
+
+    Common questions from pond owners and HOA boards are not covered in 9.11: algae and harmful algal blooms,
+    nuisance geese, mosquitoes, aquatic weed control, and whether to install fountains or aerators. The committee may
+    want a short owner's guide that links here, covering what is normal for a stormwater pond, what to report, and
+    what not to do (for example, fertilizing to the water's edge or using copper-based algaecides without a plan).
+
+## Signage
+
+Signs can explain the pond's purpose and stormwater function, tell maintenance staff what to avoid (frequent mowing of
+native areas, broad herbicide spraying), direct the public along access paths, and warn about safety risks or limits on
+public use. See [Safety and access](../planning/principles/safety.md) and the
+[signage example](dry-detention.md#signage).
 
 ## Cost
 
-*Construction and life-cycle cost ranges, with year and source.*
+9.11 has no cost information. Cost data is planned; see [Cost and life-cycle](../planning/principles/cost.md).
 
 ## Credits
 
-*What the practice earns toward Rev, WQv and CPv. See [Credits for site design](../hydrology/credits.md).*
+- **WQv:** full credit when the permanent pool holds at least {{ v('pond_pool_wqv_multiple', 'value') }} times the
+  WQv (less any WQv held in forebays). Some jurisdictions require infiltration for the WQv instead.
+- **Rev:** none, unless evaporation is counted with a [water balance](../components/water-balance.md).
+- **CPv:** when the CPv stage releases at or below the rate from the CPv procedure, over at least
+  {{ v('cpv_drawdown_min_hr') }}.
+- **Qp and Qf:** when routed release rates are at or below the allowable rates.
+
+See also [Credits for site design](../hydrology/credits.md).
 
 ## Design checklist
 
-*Generated from the Essential and Target criteria above, so it always matches the text.*
+Regenerated from the tagged criteria above. Use it with the review checklist on
+[Design review checklists](../plans/checklists.md) (C-116).
+
+**Essential**
+
+- [ ] Permanent pool at least {{ v('pond_pool_wqv_multiple', 'value') }} × WQv (less forebay storage); Rev met elsewhere.
+- [ ] Multi-stage outlet releases the CPv slowly, at or below the CPv procedure rate.
+- [ ] Routed Qp and Qf release rates at or below the allowable rates.
+- [ ] Existing functional wetlands not disturbed; setbacks met.
+- [ ] Forebays sized for {{ v('pretreat_forebay_pct_wqv') }} of the WQv, separated from the pond, with access and velocity checks.
+- [ ] Design depth at least {{ v('pond_design_depth_ft') }}; at least {{ v('pond_deep_area_min_pct') }} of the pool deeper than {{ v('db_pond_deep_ft') }} ({{ v('db_pond_deep_north_ft') }} in the northern two tiers of counties).
+- [ ] Underwater bottom slope no steeper than {{ v('db_pond_bottom_slope_max_h', 'value') }}:1.
+- [ ] Safety bench around the pool (narrow {{ v('db_bench_narrow_width_ft') }} at {{ v('db_bench_narrow_depth_ft') }} deep, or wide {{ v('db_bench_wide_width_ft') }} at {{ v('db_bench_wide_depth_ft') }} deep).
+- [ ] Shoreline slope no steeper than {{ v('db_shoreline_slope_h', 'value') }}:1, extending no more than {{ v('db_shoreline_rise_max_ft') }} above the pool.
+- [ ] Perimeter slopes above the 10-year high water no steeper than {{ v('db_perimeter_slope_max_h', 'value') }}:1 anywhere.
+- [ ] Dam, auxiliary spillway, freeboard, seepage control and outfalls as for dry basins; State of Iowa dam safety guidelines met.
+- [ ] Maintenance path around the pond to forebays, pretreatment, spillways, outlet, outfalls and shorelines.
+- [ ] Grate or trash rack keeps children out of larger outlet openings; railing considered at outfalls over {{ v('db_outfall_rail_height_in') }}.
+
+**Target**
+
+- [ ] Drainage area at least {{ v('pond_min_drainage_area_ac') }}; watershed-to-pond ratio at least {{ v('pond_watershed_ratio_min', 'value') }}:1 ({{ v('db_pond_watershed_ratio_pref', 'value') }}:1 preferred).
+- [ ] Prairie remnants, native vegetation and savanna woodland avoided or impacts limited.
+- [ ] Ponding depths above the pool within Table 9.4-1.
+- [ ] Forebay pool no more than {{ v('forebay_max_depth_ft') }} deep, with a sediment marker and a way to dewater.
+- [ ] Length-to-width ratio at least {{ v('basin_length_width_min', 'value') }}:1.
+- [ ] Average depth {{ v('db_pond_avg_depth_ft') }}, maximum {{ v('db_pond_max_depth_ft') }} where feasible; at least {{ v('db_pond_stocking_depth_min_ft') }} deep if fish will be stocked.
+- [ ] Shallow water over the bench no more than {{ v('pond_shallow_area_max_pct') }} of the pool area.
+- [ ] Shoreline protection where waves or the dam face need it; fishing nodes and habitat where fishing is planned.
+- [ ] Slopes {{ v('db_pond_slope_below_10yr_h', 'value') }}:1 or flatter below the 10-year high water; {{ v('pond_slope_near_pool_h', 'value') }}:1 or flatter within {{ v('db_pond_near_pool_distance_ft') }} of the pool; {{ v('db_perimeter_slope_rec_h', 'value') }}:1 or flatter above; at least {{ v('db_pond_flat_share_pct') }} of the 10- to 100-year band at {{ v('db_pond_slope_below_10yr_h', 'value') }}:1 or flatter; walls avoided.
+- [ ] First outlet stage draws from {{ v('pond_intake_depth_ft') }} below the pool; higher stages above the CPv high water; {{ v('db_pond_bar_spacing_in') }} bar spacing to keep fish in.
+- [ ] Fencing only where the local authority requires it.
+
+**Also check** (untagged in 9.11)
+
+- [ ] Pool at least {{ v('db_pond_fishing_area_min_ac') }} if fishing is wanted.
+- [ ] Liner where soils will not hold the pool; {{ v('gw_separation_ft') }} separation to seasonal high groundwater over aquifers or with hotspots; liner in karst.
+- [ ] Shallower {{ v('db_pond_inlet_zone_depth_ft') }} zones near inlets for sediment.
+- [ ] Several walkable routes to the water's edge.
+- [ ] Not in an area where sediment or debris deposits are often seen; outside the floodplain or an allowed exception.
+- [ ] Staged filling planned with a water level control; party responsible for maintenance named.
+
+**Winter** *(proposed addition)*
+
+- [ ] Chloride risk from the drainage area assessed; low-salt plan or aeration considered where loads are high.
+- [ ] Salt-tolerant species near inlets; no snow storage on the pond or bench.
+- [ ] Ice warning signs where the public has access.
 
 ## References
 
-<!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
-
-## Original text (unedited)
-
-!!! warning "Unedited text from the original manual"
-    This is the text of the original section, pulled in automatically so reviewers can see where
-    the content lands in the new structure. It has **not** been edited, checked or reorganized, and
-    it may contain extraction errors. Tables, equations and figures do not convert well, and some
-    table values and figure labels are left out on purpose (only text confirmed visible on the page
-    is kept). Use the **PDF page** links to see the original page. Numbers here are not linked to the
-    [design values register](../reference/design-values.md), and contradictions in this text are
-    tracked in the [contradictions register](../reference/contradictions.md).
-
-### From 9.11 Wet Ponds (2019)
-
-[Open the original PDF](https://www.iowadnr.gov/media/7376/download?inline)
-
-*[PDF page 1](https://www.iowadnr.gov/media/7376/download?inline#page=1)*
-
-#### iowa storm water
-
-#### management manual
-
-#### 9.11	 Wet Detention Ponds
-
-*[PDF page 2](https://www.iowadnr.gov/media/7376/download?inline#page=2): table of contents, not imported.*
-
-*[PDF page 3](https://www.iowadnr.gov/media/7376/download?inline#page=3)*
-
-#### 9.11-1	 LAYOUT AND DESIGN
-
-Wet detention ponds have been a common practice to manage stormwater runoff. Typically they have been designed as an aesthetic feature or to reduce runoff from larger storm events. These practices can improve water quality, provide valuable habitat and create opportunities for recreation.
-
-These features are intended to maintain a permanent pool of water. For this reason, the practice must receive runoff from a large enough watershed to fill and sustain that pool.
-
-Wet ponds use water as a resource, creating amenities in parks or other spaces open to the public. People might see these areas as a place to fish, birdwatch or go for a walk, without understanding the stormwater management function of the practice. These practices address the “triple bottom line”—features that provide social, environmental and financial benefits to the community. To realize these benefits, a number of skill sets and disciplines may be involved in their planning, design, construction and maintenance.
-
-#### DESIGN PROCESS OVERVIEW
-
-#### KEY MAINTENANCE CONSIDERATIONS
-
-1\.	 Investigate Site Feasibility
-
-Depends on type of perennial vegetation cover Short-term
-
-2\.	 BMP selection early in site design process
-
-3\.	 Review permitting requirements
-
-4\.	 Perform preliminary sizing calculations
-
-- Weed control, re-seeding, replanting
-
-- Surface erosion repair Long-term (ongoing)
-
-5\.	 Estimate required practice footprint
-
-6\.	 Verify sizing through more detailed calculations
-
-7\.	 Develop maintenance and establishment plans
-
-8\.	 Prepare final design, routing calculations and project specifications
-
-Figure 9.11-1-1: Wet Detention
-
-Perspective Illustration
-
-See Section 9.11-4 for more detail on maintenance requirements.
-
-- Keep inlets and outlets clear of debris
-
-- Remove invasive species and less desirable vegetation
-
-- Turf grass areas
-
-- Routine mowing
-
-- Weed control
-
-- Re-sodding, re-seeding and/or repairs
-
-- Native planted areas
-
-- Annual mowing or prescribed burns
-
-- Weed/invasive species control
-
-- Re-planting, re-seeding and/or repairs
-
-- Forebay sediment removal
-
-- Surface erosion repair
-
-- Inspections and maintenance
-
-- Dam embankment
-
-- Inlets and outlets
-
-*[PDF page 4](https://www.iowadnr.gov/media/7376/download?inline#page=4)*
-
-Wet detention ponds must have enough watershed area to maintain a permanent pool and must maintain a proper ratio of watershed area to pond surface area. They can address most aspects of the Unified Sizing Criteria.
-
-ABILITY TO ADDRESS THE UNIFIED SIZING CRITERIA
-
-##### Recharge Volume (Rev)
-
-Wet basins do not include features to reduce overall runoff volume. Therefore, they will need to be paired with other BMPs to meet Recharge Volume requirements.  ADVISORY
-
-##### Water Quality Volume (WQv)
-
-Wet detention ponds have a demonstrated ability to improve water quality through settling and biological processes. WQv requirements are addressed by providing storage of 2 x WQv in the permanent pool (dead storage).  ESSENTIAL
-
-##### Channel Protection Volume (CPv)
-
-These types of basins are designed with multi-stage outfall structures that are intended to slowly release runoff from the CPv event. This often results in a rate reduction of 95% or greater when comparing inflow to outflow rates.  ESSENTIAL
-
-##### Overbank Flood Protection (Qp) and Extreme Flood Protection (Qf)
-
-Wet ponds typically have sufficient surface area to limit outflow release rates to required levels. The goal of this sizing criteria is to reduce peak outflow rates during these types of events to levels resembling natural levels (rates prior to pioneer settlement), unless a more restrictive standard has been established by a local jurisdiction.  ESSENTIAL
-
-To reduce risks for vegetation, public safety and erosion, avoiding extreme ponding depths is recommended. Refer to the table below:  TARGET
-
-#### TABLE 9.11-1.1: Maximum Temporary Storage Depths for Wet Ponds
-
-#### Storm Recurrence Interval
-
-#### Preferred High-Water Depth \*
-
-#### Allowable High-Water Depth \*
-
-CPv event 2.0 feet 2.5 feet
-
-10-year, 24-hour duration 3.0 feet 4.0 feet
-
-100-year, 24-hour duration 5.0 feet 6.0 feet
-
-\* Measured above the surface inlet elevation of lowest stage of outfall structure
-
-*[PDF page 5](https://www.iowadnr.gov/media/7376/download?inline#page=5)*
-
-Figure 9.11-1-2: Multi-Stage Outlet Example
-
-#### C. SITE FEASIBILITY
-
-SOILS
-
-Native soils of hydrologic soil groups C and D can often create a clay liner to maintain the permanent pool. In some cases, selective removals and replacements may be needed to seal off sand seams or other paths for water loss. Bentonite materials and synthetic liners can sustain the permanent pool at sites without sufficient native soil materials to create an adequate liner. County soil map information (NRCS Web Soil Survey) may be used for initial site screening. Consult a geotechnical engineer or a soil scientist on a case-by-case basis for final design.
-
-MINIMUM DEPTH TO WATER TABLE
-
-There are no constraints at most sites. At locations within an underlying water supply aquifer or when receiving runoff from a hotspot site, a separation distance of 2 feet is recommended between the bottom of the pond and the elevation of the seasonally high water table. In areas of Karst topography, a bentonite or clay liner or a synthetic impermeable liner should be provided.
-
-EXISTING VEGETATION
-
-Impacts to prairie remnants, established native vegetation or well-maintained savanna woodland areas should be avoided or limited to the maximum extent possible.  TARGET
-
-EXISTING WETLANDS
-
-Disturbing existing, functional wetlands to create new stormwater management areas is strongly discouraged and may not be permitted by regulatory agencies. Initial screening may be completed by review of National Wetland Inventory maps of the site areas. As part of the preliminary design process, more detailed ecological investigations should be completed to delineate the presence of wetlands and determine if any such identified wetlands are considered jurisdictional.  ESSENTIAL
-
-*[PDF page 6](https://www.iowadnr.gov/media/7376/download?inline#page=6)*
-
-TRIBUTARY DRAINAGE AREA
-
-Wet ponds should have a minimum drainage area of 10 acres. The recommended minimum watershedto-pond surface area ratio is 12:1 (especially for recreational lakes where fishing is desired), with 20:1 being preferable. Ratios lower than these values are desirable.  TARGET
-
-SPACE REQUIRED
-
-Practices will vary in size based on watershed size, shape and land cover. They need to have sufficient space to provide temporary storage to reduce outflow rates to required levels. For management of the Extreme Flood Event and to meet the watershed to pond surface area ratios, 5–12% of the tributary drainage area may be required. This value is only an estimate to be used very early in the design process. Section 9.11-2 details methods to determine the actual space a practice may require.
-
-SITE TOPOGRAPHY
-
-Site grading costs may be elevated at sites with extreme topography (either very steep or very flat). Sites with a natural valley or depression may require less earthwork to achieve required pool storage volumes. Designers should consider if the basin can be constructed by excavation into the existing surface, creation of a dam embankment or some combination of these grading methods.
-
-Final designs should take care  
-not to plan excavation too close  
-to what will be the core trench of  
-the dam.
-
-#### D. SETBACKS
-
-The following setbacks should be provided, measured horizontally from the perimeter of the detention area (defined as the area inundated within the basin during the 100-year storm event within the basin) and the upstream side of any dam and the toe of the embankment on the downstream side of the basin:
-
-Perimeter building setback envelopes 25 feet
-
-Property line (unless common ownership, easement or other right of access granted) 10 feet
-
-Septic system tank or leach field drain 50 feet
-
-Separation from wells 100 feet
-
-*[PDF page 7](https://www.iowadnr.gov/media/7376/download?inline#page=7)*
-
-Figure 9.11-1-3: Illustration of Setback Requirements
-
-Well
-
-(min)
-
-100’ (min)  
-Setbacks measured from:  
-100-Year high water level and  
-toe of dam embankment
-
-*(Figure or table text: Building; (min); Septic; Tank; 50’ from Any Component; (min); Septic; Line from where)*
-
-setback is measured (100-year high-
-
-water or toe
-
-of dam)
-
-*[PDF page 8](https://www.iowadnr.gov/media/7376/download?inline#page=8)*
-
-#### E. DESIGN ELEMENTS AND PARAMETERS
-
-PRE-TREATMENT
-
-Sediment forebays (or other equivalent pre-treatment practices) should be located at points of concentrated inflow, to capture heavier sediment particles from incoming runoff. Without pretreatment, sediment deposition across the basin will reduce storage over time. Desired vegetation may be lost and invasive species may establish in deposition areas. Forebays provide a place where sediment can be captured and more efficiently removed.
-
-Pretreatment practices should be sized to contain 10% of the WQv. Pretreatment at the detention site may be omitted for those portions of its watershed that have passed through an adequately sized pretreatment or water quality practice upstream.  ESSENTIAL
-
-When forebays are used:
-
-To increase sediment capture by slowing water entry into the pond, each forebay should be physically separated from the wet pond in some fashion, such as a berm, reinforced low-head crossing, check dam or pipe. This separation is simply intended to slow flow and increase deposition within the forebay.  ESSENTIAL
-
-Paths for maintenance access should be provided to and from the forebay from adjacent streets or other points of access.  ESSENTIAL
-
-The forebay should create a permanent pool of water that is no more than four feet deep.  TARGET
-
-A fixed vertical sediment depth marker or hard armored bottom is recommended to be placed in the bottom of the forebay to monitor the depth of sediment to be removed.  TARGET
-
-Forebays designed to contain  
-10% of WQv are not sized to  
-intercept sediment-laden runoff  
-from active construction sites.  
-Additional sediment basins or  
-an enlarged forebay should be  
-installed above any detention area  
-where active construction  
-(involving grading or other land  
-disturbing activities) is expected  
-to start or continue after the  
-detention basin is completed.  
-Such temporary sediment controls  
-should provide 3,600 cubic  
-feet of storage per disturbed  
-acre drained.
-
-Inflow and outflow velocities should be checked during the design process to make sure that erosive conditions are not expected.  ESSENTIAL
-
-A method of dewatering the forebay for sediment removal (such as gated or valved maintenance drawdown pipe, wet well for temporary pump system, etc.) should be provided.  TARGET
-
-Other options for pre-treatment include grass swales, vegetative filter strips, mechanical separators, etc. Vegetative filter strips are most effective where stormwater is approaching as sheet flow, so that water spreads evenly through the filter strip. Swales and mechanical separators are often used along paths of concentrated flow.
-
-Refer to Section 5.01 for additional design information related to pretreatment practices.
-
-TEMPORARY STORAGE VOLUME
-
-Pre-treatment may be omitted  
-in cases where a drainage area  
-entering the detention facility is  
-less than 0.50 acres in size and  
-is already fully stabilized with  
-permanent vegetation, and no  
-further land-disturbing activities  
-are expected.
-
-The empty space above the permanent pool is the storage volume for stormwater detention (live storage). This is created through excavation (cut) or creation of a dam embankment (fill) to store water as needed to limit release rates.
-
-POND SHAPE AND SIZE
-
-The pond should be designed to work with site topography, to minimize grading as much as possible and to create shapes and finished grades that appear more natural. As feasible, pond should be longer than it is wide, to promote greater flow length through the pond and reduce flowpath shortcutting. A minimum length to width ratio of 2:1 is desired.  TARGET
-
-Where fishing is desired, the surface area of the permanent pool should not be less than 0.5 acres.
-
-*[PDF page 9](https://www.iowadnr.gov/media/7376/download?inline#page=9)*
-
-POOL DEPTH AND SLOPES
-
-Even if ponds are not planned to  
-be stocked with fish, it is advisable  
-they be designed to sustain fish  
-populations.
-
-The pool depth should be designed to maintain a deepest depth of 8–10 feet after construction. For this reason, the design depth of the pond should be 12 feet or greater to account for the potential for sedimentation caused by construction in the upstream area. At least 25% of the surface area of the pond should have a depth exceeding 8 feet after construction. In the northern two tiers of counties in Iowa, this criteria should be increased to 10 feet. These depth requirements are set to ensure sufficent volume remains unfrozen through the winter months to preserve a fish population.  ESSENTIAL
-
-It may be desired to stock them at a later date.  It is also possible that they may be illegally stocked by local residents or other persons.
-
-Deeper depths are preferable, where feasible. Greater maximum depths are expected to increase the potential for phosphorus retention over the long term. Ideally, the pool would have an average depth of 8–10 feet, with a maximum depth of 15–30 feet. The IDNR does not recommend stocking a pond with fish that has a maximum depth of less than 10 feet.  TARGET
-
-Fish kills have been frequently  
-reported to the IDNR in the spring  
-in urban ponds that were not  
-intended to be stocked.
-
-Most of the pond should be as deep as possible, as feasible working with local terrain. Shallower depths of 4–6 feet are more desirable near the inlet points to the pond from forebays to concentrate any remaining sediment deposition in a smaller, more concentrated area that may be easier to access.
-
-Below the water surface, the slope of the soil materials along bottom of the pond should not exceed 3:1.  ESSENTIAL
-
-For these reasons it is advisable to design wet ponds as if they were planned to be stocked.
-
-Stocking of ponds should only be done in coordination with the IDNR.
-
-FIgure 9.11-1-4: Cross-Section View Graphic of Detention Features
-
-*(Figure or table text: 100-year high-water level; Note: vertical scale; exaggerated 10x; horizontal; 1-year high-water level; 100-year high-water level; Note: vertical scale; exaggerated 10x)*
-
-horizontal 1-year high-water level
-
-*[PDF page 10](https://www.iowadnr.gov/media/7376/download?inline#page=10)*
-
-FIgure 9.11-1-5: Typical Features of a Wet Detention Basin
-
-Inflow Wet forebay at
-
-concentrated
-
-inflow points
-
-Maintenance path (paved trail/drive optional)
-
-##### Physical separation between forbay and pond
-
-Earth berm, rock check dam or overflow spillway.
-
-*(Figure or table text: Articulated mats may be used as a; maintenance crossing.; Fishing pier; (optional))*
-
-##### Shallow Zones
-
-Depths between 4–6 feet below permanent pool are more desireable
-
-*(Figure or table text: closer to inlet points and forebays.; Maintenance path; (Keep mowed); Fishing nodes; (optional); Safety Bench)*
-
-##### Deep Pool
-
-Area with at least 8 feet depth below permanent
-
-pool should cover at
-
-Area above bench should not exceed 15%
-
-*(Figure or table text: least 25% of total surface area of pool; of total surface; area of pool; Auxiliary Spillway)*
-
-Multi-stage outlet Dam embankment
-
-Maintenance drawdown (optional\*) Principal Spillway
-
-FIgure 9.11-1-6: Habitat improvements
-
-*[PDF page 11](https://www.iowadnr.gov/media/7376/download?inline#page=11)*
-
-SAFETY BENCH/POND EDGE
-
-Along the edge of the pond, a safety bench should be provided to reduce the potential of someone falling into deep water, and also to promote growth of aquatic vegetation to aid in water quality improvement. This safety bench also reduces the potential of shoreline erosion. There are two types of safety benches that may be provided:  ESSENTIAL
-
-Narrow bench (fishing option): A smaller bench can be provided to make it easier for fishing, with lines cast across the bench. For this option the bench should be 4–6 feet wide, measured from toe of the steeper slope along the shoreline. Water depth above the bench should be 2–3 feet deep.
-
-*(Figure or table text: Figure 9.11-1-7: Narrow bench cross section; Remaining slopes below cpv high-water; elevation should be 6:1 (h:v) or flatter; 6’ 4–6’)*
-
-Extend 3:1 slope 1.0–1.5 feet above permanent pool
-
-elevation
-
-1.0–1.5’ above perm. pool CPv high-water elevation
-
-18” Soil log to aid in establishing vegetation at
-
-water line (optional)
-
-Extend 3:1 slope to 2 feet below
-
-permanent pool elevation Water depth 2–3 feet within
-
-the safety bench zone Beyond bench: max slope 3:1 (h:v)
-
-Wider bench (wetland edge option): If a wider edge of wetland vegetation is desired, the safety bench can be wider, from 6–10 feet in width, measured from the toe of the steeper shoreline slope. Water depth for this option can be reduced to 1–2 feet above the safety bench.
-
-*(Figure or table text: Figure 9.11-1-8: Wider bench cross section; Remaining slopes below cpv high-water; elevation should be 6:1 (h:v) or flatter; 3’ 6–10’)*
-
-Extend 3:1 slope 1.0–1.5 feet above permanent pool
-
-elevation
-
-1.0–1.5’ above perm. pool CPv high-water elevation
-
-18” Soil log to aid in establishing vegetation at water line (optional)
-
-Extend 3:1 slope to 1 foot below
-
-permanent pool elevation Water depth 1-2 feet within
-
-the safety bench zone Beyond bench: max slope 3:1 (h:v)
-
-*[PDF page 12](https://www.iowadnr.gov/media/7376/download?inline#page=12)*
-
-Using either option, the shallow water portion of the pond should not exceed 15% of the total surface area covered by the permanent pool.  TARGET
-
-For either option, the slope of the shoreline along the perimeter of the safety bench should not be steeper than 3:1. This steeper slope should extend up no more than 1.5 feet above the normal pool elevation (measured vertically), before transitioning to the flatter perimeter slopes.  ESSENTIAL
-
-SHORELINE EROSION PROTECTION
-
-If used, the type of reinforcement matting should be selected that would not inhibit the growth of native forbs and wildflowers.
-
-The safety bench and taller, erosion-resistant native vegetation can be an effective prevention measure against shoreline erosion. However, protection with revetment stone, reinforcement matting or boulders may be needed where the shoreline passes along the face of the dam, or where wind is expected to drive across a longer length of the lake, causing increased wave action. In some areas, a soil-filled log may be considered to promote initial establishment of vegetation along the shoreline, where wave action may impede the ability of seeding to take hold.  TARGET
-
-FISHING NODES
-
-When promoting fishing is desired, stone outcroppings can lure fishers to select access points that extend further out across the safety bench. These features generally project out into the water in an arc or other natural shape. The safety bench may be omitted along the points of these features. A mowed path or other means of access should be provided to these locations.  TARGET
-
-SUBSURFACE HABITAT IMPROVEMENTS
-
-When ponds are intended to be stocked with fish, subsurface habitat improvements are recommended. Gravel spawning beds, rock piles, woody materials and other features can be installed during or after lake construction to enhance habitat for fish. Other features such as humps, points and channels can be created through finished grading techniques.  TARGET
-
-One resource for the selection  
-and design of fish habitat  
-improvements is Nebraska Pond  
-Management, Nebraska Game and  
-Parks Commission, May 2006.
-
-FIgure 9.11-1-9: Habitat improvements
-
-*[PDF page 13](https://www.iowadnr.gov/media/7376/download?inline#page=13)*
-
-PERIMETER SLOPES
-
-Perimeter areas of the basin should be graded with slopes that are stable and mowable. Slopes of 6:1 or flatter are recommended on side slope areas located below the expected high-water elevation caused by the 10% annual recurrence event (10-year, 24-hour storm). To improve access and aesthetics, it is strongly encouraged to make slopes within 20 feet (measured horizontally) of the edge of the normal pool, 8:1 or flatter (except as noted for shoreline edge).  TARGET
-
-Above the high-water elevation of the 10-year storm:
-
-It is recommended that slopes should be 4:1 or flatter.  TARGET
-
-However slopes may be as steep as 3:1 in select areas.  ESSENTIAL
-
-Flatter slopes may be required based on site-specific soil conditions.
-
-Grading designs should include flatter paths for access, especially to areas intended for more frequent public access (such as fishing piers, trails, walking paths and fishing nodes).
-
-To improve aesthetics and access, it is recommended that slopes be 6:1 or flatter for a minimum of 40% of the area between the high-water elevations of the 10% and 1% AR events (100-year, 24-hour event).  TARGET
-
-To improve public access, slopes should be flatter than maximum levels at multiple locations to allow people to walk more easily to the water’s edge, especially to access key features (such as fishing nodes).
-
-Use of walls or earth-retaining structures within and around the perimeter of the detention area should be as limited as possible. Such features restrict access for maintenance, may be negatively impacted by rapidly changing water levels and can be detrimental to the aesthetics around the basin.  TARGET
-
-OUTLET STRUCTURES
-
-Multi-stage outlets will typically be needed to meet release rate reduction targets for various storm events. These types of structures are preferred over single-stage culverts or weirs.
-
-The first stage (typically controlling flow to provide extended detention of the CPv event) should provide a method to draw water out of the pond from 3–4 feet below the permanent pool. A water level control structure can be installed along this pipe, which uses stop logs to maintain the desired normal pool elevation of the pond.  TARGET
-
-Subsurface water withdrawal reduces the potential for floatables to clog the outlet, minimizes discharge of water near the surface which may be warmest (less desirable to discharge) and have higher dissolved oxygen content (desirable to keep in pond).
-
-Higher stages are generally set above the high-water elevation of the CPv event. These are often weirs, orifices or other openings cast or cut into storm intake structures. For most watersheds, precast storm intake structures can be modified for use as a multi-stage structure. More unique outfall structures may be needed in larger watersheds.  TARGET
-
-Fish loss through outfall structures is a concern. Smaller orifices (especially those below the surface) should include bar guards, perforated risers or trash racks. Spacing of 3 inches is preferred to prevent adult fish passage, while reducing the potential for clogging. When area intakes are used for higher inlet stages, horizontal bars are preferable over vertical bars, with a clear bar spacing of 3 inches.  TARGET
-
-*[PDF page 14](https://www.iowadnr.gov/media/7376/download?inline#page=14)*
-
-Figure 9.11-1-10: Grates
-
-Figure 9.11-1-11: Multi-Stage Outfall Structure Example Elements
-
-PREFERRED OPTION -- WATER LEVEL CONTROL STRUCTURE
-
-##### Grate Alternatives
-
-Make sure soils are compacted along exterior of pipe inlets.  Bententonite application may be
-
-##### Higher stage(s)
-
-Larger storm outlet Typical configuration(s):
-
-needed to seal off water flow.
-
-weirs, pipes, orifices
-
-Select one: Above structure Angled within structure
-
-*(Figure or table text: (Bar spacing 3”); Secondary inlet Hickenbottom, perforated; pipe or inlet Pipe entry w/bar grate; Flowline 3-4’ below; permanent pool)*
-
-##### Primary spillway
-
-Largest storm control Typical configuration(s):
-
-Pipe or box conduit
-
-##### Shoreline protection
-
-(as applicable)
-
-##### Water level control structure
-
-Stoplogs used to sustain pool level
-
-##### Wqv, cpv storm outlet
-
-Typical configuration(s):
-
-##### Optional orifice plate
-
-Rate control when larger primary spillway is needed
-
-*(Figure or table text: small diameter pipe; to reduce outfall velocity; Multi-stage outlet structure; pre-cast or cast in-place)*
-
-##### Optional threaded cap
-
-when cpv orifice size needs to be less than 4”. When used, opening should be drilled in center of cap.
-
-Make sure upstream inlet or grate openings are less
-
-(position in slope when possible for aesthetics)
-
-than cpv orifice diameter
-
-*[PDF page 15](https://www.iowadnr.gov/media/7376/download?inline#page=15)*
-
-ALTERNATIVE OPTION -- UPTURNED PIPE WITHIN MULTI-STAGE OUTLET
-
-##### Grate Alternatives
-
-Make sure soils are compacted along exterior of pipe inlets.  Bententonite application may be
-
-##### Higher stage(s)
-
-Larger storm outlet Typical configuration(s):
-
-needed to seal off water flow.
-
-weirs, pipes, orifices
-
-Select one: Above structure Angled within structure
-
-Drawing water from below the surface has two key benefits:
-
-(Bar spacing 3”)
-
-##### Secondary inlet
-
-Hickenbottom, perforated
-
-pipe or inlet
-
-##### Pipe entry w/bar grate
-
-- Leaves the water near the surface that typically has higher oxygen content in the pond.
-
-Flowline 3-4’ below
-
-permanent pool
-
-- Reduces thermal effects downstream, as surface water temperature may be elevated by sunlight.
-
-##### Primary spillway
-
-Largest storm control Typical configuration(s):
-
-*(Figure or table text: Pipe or box conduit; Wqv, cpv storm outlet; Typical configuration(s):; small diameter pipe)*
-
-##### Optional threaded cap
-
-when cpv orifice size needs
-
-##### Optional orifice plate
-
-Rate control when larger primary spillway is needed
-
-to reduce outfall velocity
-
-to be less than 4”. When used, opening should
-
-Upturned pipe to  
-control water level  
-Connect outlet pipe to tee  
-of same size. Use threaded
-
-##### Multi-stage outlet structure
-
-cap at bottom end for
-
-pre-cast or cast in-place
-
-be drilled in center of cap. Make sure upstream inlet or grate openings are less than
-
-maintenance access.
-
-cpv orifice diameter
-
-(position in slope when possible for aesthetics)
-
-DAM CONSTRUCTION AND AUXILIARY SPILLWAY
-
-The dam should be constructed of suitable embankment materials, typically less permeable clay materials. The crest of the dam should be at least 10 feet in width, with a 0.1’ rise in elevation from the center to the exterior of the crest. Side slopes of the dam below the crest should be no steeper than 3:1 (4:1 recommended).
-
-An emergency overflow spillway is best located at one end of the dam (on the downstream side of the basin) and preferably not located in an area of fill.  ESSENTIAL
-
-The crest of the auxiliary spillway should be generally level as it runs along the centerline of the dam to allow it to spread over a longer width.  ESSENTIAL
-
-The spillway should be protected from surface erosion, based on the expected velocities and frequency of overtopping.  ESSENTIAL
-
-The spillway should be directed to a location where downstream properties, buildings or infrastructure will not be negatively impacted.  ESSENTIAL
-
-Surface water flowage easements may be required to prevent construction of buildings, fences and other obstructions that would prevent flows from being safely conveyed across off-site areas downstream.  ESSENTIAL
-
-*[PDF page 16](https://www.iowadnr.gov/media/7376/download?inline#page=16)*
-
-The crest of the dam should be set at an elevation with at least one foot of freeboard between the top of the dam and the expected high-water elevation during the 100-year, 24-hour storm event. The dam crest should also be set at least 1.5 feet above the crest of the auxiliary spillway.  ESSENTIAL
-
-Figure 9.11-1-12: Dam Crest Parameters
-
-Check with local jurisdictions about freeboard requirements, which may be more restrictive.
-
-##### Max slopes:
-
-Dam  
-Crest  
-0.1’ rise from edge to  
-center of crest
-
-3:1 (H:V) 4:1 (Preferred)
-
-Min. 1.0’ Freeboard = Dam crest - (100-year hwl)
-
-Figure 9.11-1-13: Auxiliary Spillway Parameters
-
-*(Figure or table text: Dam Crest; Min. 1.5’; Auxiliary Spillway Crest; OUTFALLS)*
-
-Outfalls from the basin should be placed in stable locations, with adequate protection from erosion. Some options are:
-
-Pipe outfall to the surface, to a swale or to a level spreader
-
-When designing outfalls to waterways, pay careful attention to signs of bank erosion or stream migration. Avoid placement of outfalls on the outside bends of streams, where higher levels of shear stress frequently occur. Outfalls should be placed as close to the normal flow elevation as possible to reduce the potential for surface erosion or downcutting below the outlet. Revetment storm materials or other protection methods can minimize opportunities for soil erosion below or around the pipe.
-
-Connection to a local storm sewer system or to a culvert
-
-An outfall to a waterway, such as a stream or river  TARGET
-
-Figure 9.11-1-14: Unstable outfall photo
-
-*[PDF page 17](https://www.iowadnr.gov/media/7376/download?inline#page=17)*
-
-Level spreader outlet structure at Heritage Park in Minneapolis, MN. (photo courtesy - Mississippi Watershed Management Organization mwmo.org)
-
-Concrete level spread with grass basin on upstream side.  Flow enters from pipe that runs parallel to the spreader and leaves by filling the basin and flowing across the level concrete strip. (photo coutesy - NC State University “Urban Waterways - Level Spreader Update”)
-
-*[PDF page 18](https://www.iowadnr.gov/media/7376/download?inline#page=18)*
-
-Revetment materials or other erosion protection measures should be placed at pipe outlets. Check expected velocities at outfalls during a 100-year storm event. If necessary, consider increasing the diameter of the outfall pipe to lower expected velocities (outlet structure would need to be designed so that allowable release rates are still not exceeded). Alternatively, a stilling basin could be constructed to dissipate energy below the outfall.  ESSENTIAL
-
-Water seepage can easily occur along pipe conduits through dams. In extreme cases, water movement can lead to erosion along the outside of the pipe, potentially breaching the dam itself. Pipe conduits through spillways must include seepage control measures to prevent these issues. In the past, seepage collars were used to address this issue; however, these have proven ineffective in many situations.  ESSENTIAL
-
-Some options listed within the  
-FEMA Technical Manual to control  
-seepage and erosion through dams  
-are:
-
-Refer to the following standards for design of dams and outlet conduit spillways:
-
-FEMA Technical Manual: Conduits Through Embankment Dams (September 2005).
-
-IDNR Technical Bulletin No. 16: Design Criteria and Guidelines for Iowa Dams (December 1990).
-
-- Concrete cradles may be cast below circular pipe spillways to avoid problems with soil compaction along the undersides of the pipe.
-
-#### E. MAINTENANCE, ACCESS AND SAFETY
-
-PLANNING FOR MAINTENACE ACCESS
-
-- Use of waterstop pipe materials at pipe joints.
-
-The maintenance path  
-should extend around the  
-perimeter of the basin  
-and be aligned to provide  
-access to the:
-
-- Forebay(s)
-
-##### A maintenance path shall be provided around the perimeter of the
-
-##### facility, with paths of access to forebays, pre-treatment devices,
-
-spillways, outlet structures and pipe outfalls.  ESSENTIAL
-
-- Construct chimney filters to control internal seepage or erosion within the dam structure
-
-- Shorelines
-
-- Auxiliary spillway
-
-##### The path of access shall be at least 12 feet wide with a
-
-maximum cross-slope of 8% (5% preferred).
-
-- Multi-stage outlet
-
-- Dam embankment
-
-- Outfall
-
-##### The path should be kept clear of trees or other woody
-
-vegetation. (This mowed or paved access may also serve as a fire break, if fire is planned for vegetation maintenance.)
-
-When not paved, the maintenance path
-
-##### It should be constructed to withstand maintenance
-
-vehicles and equipment. (While not required, shared-use paths and multi-use trails can serve a dual purpose for maintenance access.)
-
-should be mowed to keep maximum
-
-vegetation height
-
-below 18”
-
-##### The path should have access to a public or
-
-private road for a point of entry, and should be completely within the property owned by the party responsible for maintenance, or within an easement recorded to grant such access.
-
-A paved trail is recommended along at least one side for ponds
-
-Figure 9.11-1-16:
-
-with public access.
-
-Stilling Basin
-
-In some cases, turn-around areas, lowhead crossings, culverts or bridges may be needed for ingress and egress of equipment.
-
-Figure 9.11-1-15: Maintenance Path Needs
-
-*[PDF page 19](https://www.iowadnr.gov/media/7376/download?inline#page=19)*
-
-Figure 9.11-1-17: Cross-section of maintenance path
-
-Optional paved trail or
-
-12’ Minimum width
-
-access drive
-
-Cross slope:  
-8% maximum  
-5% preferred  
-1.5% for paved trails, drives
-
-SAFETY FEATURES
-
-A. Embankments and spillways shall be designed to State of Iowa guidelines for dam safety, as applicable.  ESSENTIAL
-
-B.	 Fencing of stormwater detention areas is not generally desirable, but may be required by the
-
-local review authority.  TARGET
-
-C.	 The safety bench around the perimeter of deep pool areas eliminates rapid drop-offs into
-
-deep water, reducing the potential for accidental drowning.  ESSENTIAL
-
-D.	 A grate or trash rack on larger openings of the multi-stage outlet structure should deter
-
-access by small children.  ESSENTIAL
-
-E. Pipe outfalls of greater than 48 inches in height may require a fence or railing to reduce fall risks.  ESSENTIAL
-
-#### F. LANDSCAPING
-
-A landscaping plan should be provided that indicates the methods used to establish and maintain desired permanent vegetation. Minimum elements of a plan include: delineation of landscaping zones, selection of corresponding plant species, planting plan, sequence for preparing planting bed (including soil amendments, if needed) and sources of plant material. The designer should consider the frequency and duration of inundation for various zones within the basin when selecting plant materials.
-
-Separate landscaping zones should be considered for areas expected to be inundated more frequently (e.g., below the high water of the CPv event).
-
-Woody vegetation should not be planted on the dam embankment or allowed to grow within 25 feet of the toe of the embankment or the principal and emergency spillway structures, to prevent damage from root growth.
-
-When possible, existing healthy, native tree species should be preserved in the buffer area during construction. Any new tree and shrub plantings should be species that are native to Iowa and appropriate to the climate region at a given site.
-
-Over-compaction of site soils may require excavation of pits, to be backfilled with less compacted topsoil materials in tree and shrub planting areas.
-
-*[PDF page 20](https://www.iowadnr.gov/media/7376/download?inline#page=20)*
-
-Figure 9.11-1-18: Landscaping Zones
-
-##### Wet mesic zone
-
-Generally use for areas inundated
-
-during cpv storm event
-
-##### Wetland zone
-
-Use for water depths of 2 feet or
-
-less; divide into high (&lt;6 inch) and low (6 inch to 2 feet) zones
-
-##### Turf zone (optional)
-
-Limit use on areas inundated
-
-during cpv storm event to corridors to fishing nodes,
-
-*(Figure or table text: piers, shoreline access; Upland prairie zone Generally use for native; vegetation areas not inundated during CPv; storm event; None detailed in this section.)*
-
-Locating wet detention ponds within flood prone areas is discouraged.
-
-FLOOD PLAINS
-
-Exceptions:
-
-- Retrofits of existing BMPs
-
-- On-line BMP—stream routed through basin
-
-It is preferred that wet detention ponds be located outside of the extent of the mapped 1% chance annual recurrence (AR) flood event (100-year flood). Exceptions can be made for retrofits or existing sites that are already located within a flood plain or if the basin is located “on-line” so that the stream with the mapped flood zone will be routed through the basin for the purpose of reducing downstream flowrates. Exceptions are also allowed if the storage for the basin is to be constructed by excavating within the floodplain, without creation of a dam or berm that would effectively remove the basin from the floodplain. However, any earth-moving activities to construct dams or create excavated areas will need to comply with local, state and federal floodplain regulations. Changes in surface elevation that result in increased high-water elevations across the floodplain should be avoided.
-
-- BMP is constructed by excavation—no dam or berm that creates barrier to the floodplain
-
-*[PDF page 21](https://www.iowadnr.gov/media/7376/download?inline#page=21)*
-
-Basins located within flood-prone areas may require more frequent or extensive maintenance. When evaluating site locations within flood-prone areas, evidence of deposition or debris collection should be noted. If a pond is constructed in an area expected to collect sediment or debris, available storage could be reduced over time and additional maintenance to remove trapped materials would be necessary. For this reason, wet ponds should not be constructed in areas where such deposition is frequently observed.
-
-STREAM MORPHOLOGY
-
-Stormwater wet ponds should be located with adequate buffer space from adjacent streams. The designer should review historic photographs or use other information to understand past stream movement adjacent to a proposed basin. During site selection, it should be determined if a nearby stream is demonstrating active bank erosion, has shown lateral migration over a period of time or is actively incising. In such cases, the practice should be located so that such movement will not impact the basin, its related elements or points of access.
-
-A stream migration buffer limit  
-should be set beyond any  
-projected future movement  
-and beyond a line drawn from  
-the toe of the closest adjacent  
-streambank (either current or  
-future location) at a 4:1 slope  
-to the finished surface.
-
-*(Figure or table text: Expected future bend movement; Toe of dam; Setback for; 4:1 slope; Figure 9.11-1-19: Stream Morphology; Considerations; Stream mitigation; Current toe of; setback; bank location; 4:1 slope; Toe of dam)*
-
-*[PDF page 22](https://www.iowadnr.gov/media/7376/download?inline#page=22)*
-
-#### 9.11-2	 SIZING CALCULATIONS
-
-#### A. CALCULATION PROCEDURE
-
-Step 1. Determine if the development site and conditions are appropriate for the use of a stormwater detention basin. Consider the Application and Feasibility criteria in Section 9.10-1.
-
-Step 2. Confirm any state, federal or local jurisdiction design criteria and applicability standards.
-
-A. Review need for state and federal permits (NPDES, Joint Permit application)
-
-B.	 Consider any special site-specific design conditions/criteria listed in this section.
-
-C.	 Check with local officials and other agencies to determine if there are additional restrictions
-
-This procedure assumes that evapotranspiration from the pond is not being counted toward meeting the Recharge Volume (Rev) criteria. If the pond is being used to meet that criteria, refer to Section 9.05 for Water Balance calculations.
-
-and/or surface water or watershed requirements that may apply. (State Dam Safety requirements will be checked in Step 8).
-
-Step 3a. Calculate the Water Quality volume to be treated by the stormwater pond.
-
-Step 3b. Develop a stormwater model (TR-55) for the watershed area for the practice. The model should determine peak flowrates and volumes for the natural, existing and proposed conditions. Refer to Section 9.02-2.A for the events to be studied and Section 9.03 for use of modeling software.
-
-#### TABLE 9.11-2.1: Events to be studied, data output to collect
-
-#### Volume
-
-#### Volume
-
-#### Volume
-
-Existing  
-Post-development  
-CN  
-Tc  
-CN  
-Tc  
-CN  
-Event  
-Rainfall  
-Rate  
-(cfs)
-
-*(Figure or table text: (CF); Rate (cfs); (CF); Rate (cfs); (CF))*
-
-The procedure assumes that the pond is providing extended detention of the CPv event. If that is the case, no separate control structure for the WQv event is needed. (ED of the CPv event is assumed to also effectively control outflow during the WQv event.)
-
-If a pond is not proposed to meet the CPv extended detention criteria, a separate calculation would be needed to design an outlet to limit outflow rates for the WQv event. Outflow rates would be set to provide 24-hour extended detention of that event.
-
-A process similar to the CPv procedure can be used, except that the TR-55 model used to calculate flow rates and volumes for the 1.25” event would need to use adjusted CNs, as per Section 3.02.
-
-Step 4. Estimate required storage volumes to meet the aspects of the Unified Sizing Criteria to be managed by the practice. For wet pond detention practices, this is typically the CPv through 100-year storm events. Designers are strongly encouraged to use the procedure in Section 9.02-3 to estimate required storage very early in the planning process for any new development or stormwater facility. Estimated storage values can project the area that should be set aside for stormwater detention, allowing other development goals to be planned around that reserved open space.
-
-*[PDF page 23](https://www.iowadnr.gov/media/7376/download?inline#page=23)*
-
-Step 5. Determine pre-treatment measures.
-
-The pretreatment volume should be 10% of WQv. Pretreatment is required even for facilities that aren’t managing the WQv. Pretreatment may be omitted in some areas (refer to Section 9.01-1.E).
-
-Determine the preliminary location, size and depth of forebays (where required).
-
-Step 6. Review site topography and develop a preliminary grading plan to identify preliminary stage-storage relationships that provide a pool volume of double the WQv calculated in Step 3 and the estimated temporary detention storage volumes required as calculated in Step 4. Refer to Table 9.11-1.1 for maximum storage depth requirements for key storm events.
-
-Step 7. Investigate potential pond/wetland hazard classification. The design and construction of stormwater management ponds are required to follow the current version of the Iowa Technical Bulletin 16 related to embankment dam safety rules.
-
-Refer also to IDNR Form 542-1014.
-
-The height of the dam and the stage-storage relationships (both above and below the permanent pool elevation) are necessary to complete this step.
-
-Step 8. Enter the preliminary stage-storage relationships and outlet configurations into a TR-55 software program and route inflow hydrographs through the preliminary detention basin design. Identify the projected release rates for each event studied.
-
-Step 9. Review projected release rates from Step 8 for the preliminary design. Verify that the projected rates are less than the allowable rates calculated as part of the estimation procedure referred to in Step 4. Iterate as needed, adjusting staged outlet controls or stage-storage relationships within the software program to meet required release rate restrictions. Maintain compliance with maximum storage depths listed in Table 9.11-1.1.
-
-Use perforated risers or other  
-features with multiple small  
-openings in lieu of single orifice  
-openings that are less than 4  
-inches in diameter. Alternatively,  
-provide guards or screens to  
-protect the smaller opening from  
-being plugged by debris or animal  
-activity.
-
-Step 10. Finalize practice location and refine the grading plan and outlet design. Confirm that the pool retains at least double the required WQv treatment volume. Check that the footprint area of the safety bench does not exceed 15% of the surface area of the normal pool. Verify that 25% of the normal pool area meets the minimum depth criteria (8 feet in most locations, 10 feet in the northern two tiers of counties in Iowa). Alter the model developed and adjusted in Steps 8 and 9 to reflect the stage-storage and outlet conditions included in the final plan. Re-check that peak release rates are less than maximum allowable levels and that maximum storage depths are not exceeded.
-
-Step 11. Check outflow velocities at pipe outfalls and spillways. Adjust sizing or geometry, or add erosion protection features as needed for the 100-year, 24-hour event.
-
-From the continuity equation, determine pipe velocity based on flow rate (Q) and area (A) \[V = Q/A\]
-
-Using the same equation, check for velocity across the crest of the emergency spillway (if any overflow occurs during the 100-year storm event).
-
-Step 12. Complete design checklists at the end of this section to verify that sizing design criteria have been satisfied. Proceed to development of detailed plans and specifications. After completion of final design, make any adjustments as needed so that final plan information matches the finished calculation report.
-
-*[PDF page 24](https://www.iowadnr.gov/media/7376/download?inline#page=24)*
-
-#### B. DESIGN EXAMPLE
-
-#### TABLE 9.11-2.2: Example Project Watershed Data
-
-#### Proposed Land Use
-
-#### Area
-
-Commercial  
-20 acres  
-B  
-73%  
-4”
-
-Multi-family  
-15 acres  
-B  
-65%  
-&lt; 4”
-
-Single Family\*  
-45 acres  
-B  
-43%  
-8”
-
-Total 80 acres
-
-\* Wetland footprint included in this area
-
-Existing conditions: Row crop, contoured with crop residue (C + CR) in good condition, HSG B (CN=74).
-
-#### Step 1. Determine if the development site and conditions are appropriate for the
-
-#### use of a wet detention pond. Consider the Application and Feasibility criteria in this
-
-#### section.
-
-For this example, assume that the site feasibility criteria have been reviewed and the site is suitable for a wet detention pond.
-
-Step 2. Confirm any state, federal or local jurisdiction design criteria and applicability
-
-#### standards.
-
-A. Review need for state and federal permits (NPDES, Joint Permit application)
-
-For this example, assume that no jurisdictional wetlands, habitat for endangered or threatened species, or regulated food risk areas are present.
-
-B.	 Consider any special site-specific design conditions/criteria listed in this section.
-
-Refer to Section 9.11-1H. For this example, the detention basin is assumed to be outside areas of known food risk and away from expected impacts that could be caused by stream movement.
-
-C.	 Check with local officials and other agencies to determine if there are additional restrictions
-
-and/or surface water or watershed requirements that may apply. (State Dam Safety requirements will be checked in Step 8).
-
-For this example, assume that the local jurisdiction has adopted the use of ISWMM and requires the following related to application of Unifed Sizing Criteria
-
-»» The requirements for Recharge Volume (Rev)are being achieved by upstream practices (as part of site development).
-
-»» Peak outfow rates from larger storm events will need to be limited to the lesser of the following:
-
-Natural conditions for the same rainfall event, based on HSG B soils (CN=58).
-
-Existing conditions for the 5-year, 24-hour rainfall event.
-
-*[PDF page 25](https://www.iowadnr.gov/media/7376/download?inline#page=25)*
-
-#### Step 3. Calculate the Water Quality volume to be treated by the stormwater pond.
-
-Calculate the Water Quality Volume using the method recommended in the Unified Sizing Criteria chapter.
-
-#### TABLE 9.11-2.3: Calculation of Effective Impervious Area
-
-#### % Open Space
-
-#### Land use
-
-#### Area
-
-#### (Acres)
-
-#### % Impervious
-
-#### with &lt;4” SQR
-
-#### Adjusted
-
-#### % Impervious
-
-#### Effective
-
-#### Impervious Area
-
-Commercial  
-73%  
-0%  
-73.0%  
-14.600 acres
-
-Multi-Family  
-65%  
-35%  
-82.5%  
-12.375 acres
-
-This example assumes that evapotranspiration from the pond is not being counted toward meeting the Recharge Volume (Rev) criteria. If the pond is being used to meet that criteria, refer to Section 9.05 for Water Balance calculations.
-
-Single-Family  
-43%  
-0%  
-43.0%  
-19.350 acres
-
-Total 46.325 acres
-
-Impervious % to use in Calculating WQv 57.9%
-
-From Chapter 3, Section 6—Calculate Rv (runoff coefficient), Qa (WQv runoff volume in inches), WQv (in cubic feet)
-
-Rv = 0.05 + 0.009 (57.9) = 0.571 \[Eq. C3-S6-1\]
-
-Qa = Rv x 1.25”= 0.571 x 1.25” = 0.714 watershed-inches \[Eq. C3-S6-2\]
-
-WQv = Qa x (1 ft / 12 inches) x A (acres) x (43,560 SF / 1 acre) = 0.714 x (1/12) x 80 x (43,560 / 1) = 207,330 CF
-
-#### Step 4. Develop a stormwater model (TR-55) for the watershed area for the practice.
-
-The model should determine peak flowrates and volumes for the natural, existing and proposed conditions. Refer to Section 9.02-2.A for the events to be studied and Section 9.03 for use of modeling software.
-
-Calculate time of concentration for pre-settlement, existing and developed conditions.
-
-Pre-development conditions: Use NRCS Lag Equation \[Eqs. C3-S3-5 & 6\]
-
-Refer to ISWMM Chapter 3, Section 3 for guidance on calculating time of concentration.
-
-Watershed length (L) = 3,675 feet Average watershed land slope (Y) = 3%, CN = 58 (meadow in good condition, HSG B)
-
-It is recommended that the NRCS Lag equation be used for presettlement conditions.
-
-##### Tc = 94.8 minutes
-
-For existing and developed conditions, use the NRCS TR-55 method.
-
-#### TABLE 9.11-2.4: Example Project Time of Concentration Data
-
-Shallow Concentrated  
-Pipe  
-Length  
-Slope  
-Length  
-Slope  
-5 fps\*  
-3 fps\*  
-Tc
-
-Existing  
-100 ft  
-1%  
-500 ft  
-2%  
-0 ft  
-3,075 ft  
-37.9 min
-
-Developed  
-50 ft  
-4%  
-250 ft  
-2%  
-1,450 ft  
-1,730 ft  
-22.1 min
-
-\* Assumed since exact pipe size, length and slope are not known
-
-*[PDF page 26](https://www.iowadnr.gov/media/7376/download?inline#page=26)*
-
-#### TABLE 9.11-2.5: Example Project “Standard” CN Calculations
-
-Impervious  
-Open Space  
-Poor  
-&lt; 4” SQR
-
-#### Fair
-
-#### &gt;/= 4” SQR
-
-#### &gt;/= 8” SQR
-
-CN  
-Land Use  
-Area  
-% of Land Use Area  
-Weighted CN
-
-Commercial  
-20 acres  
-73%  
-0%  
-27%  
-0%  
-90.17
-
-Multi-Family  
-15 acres  
-65%  
-35%  
-0%  
-0%  
-91.35
-
-Single-Family  
-45 acres  
-43%  
-0%  
-0%  
-57%  
-76.91
-
-Total 80 acres Total Weighted CN
-
-#### TABLE 9.11-2.6: TR-55 Runoff Model to Detention Site
-
-#### Volume
-
-#### Volume
-
-#### Volume
-
-Pre-settlement  
-Existing  
-Post-development  
-CN = 83  
-Event  
-Rainfall\*  
-Rate
-
-*(Figure or table text: (CF); Rate; (CF); Rate; (CF))*
-
-1-year  
-2.77”  
-3.1  
-59,100  
-221,000  
-364,000
-
-2-year  
-3.20”  
-6.2  
-98,900  
-300,000  
-463,000
-
-5-year  
-3.99”  
-191,000  
-459,000  
-655,000
-
-10-year  
-4.74”  
-298,000  
-623,000  
-846,000
-
-25-year  
-5.90”  
-491,000  
-896,000  
-1,150,000
-
-50-year  
-6.90”  
-678,000  
-1,140,000  
-1,420,000
-
-100-year  
-7.98”  
-898,000  
-1,420,000  
-1,710,000
-
-\* Rainfall depths are for Iowa Region 8 (South Central Iowa)
-
-#### Step 4. Estimate required storage volumes to meet the aspects of the Unified Sizing
-
-#### Criteria to be managed by the practice.
-
-The procedure in this example  
-assumes that the pond is providing  
-extended detention of the CPv  
-event.  If that is the case, no  
-separate control structure for the  
-WQv event is needed.
-
-For wet pond detention practices, this is typically the CPv through 100-year storm events. Designers are strongly encouraged to use the procedure in Section 9.02-3  to estimate required storage very early in the planning process for any new development or stormwater facility. Estimated storage values can project the area that should be set aside for stormwater detention, allowing other development plans to be planned around that reserved open space.
-
-The following initial estimates of required detention using the procedure described in Section 9.02-3.
-
-If that would not be the case, a  
-separate calculation would be  
-needed to design an outlet to  
-limit outflow rates for the WQv  
-event.  Outflow rates would be  
-set to provide 24-hour extended  
-detention of that event.
-
-Since we are treating the channel protection volume, follow steps A-F below to determine the storage requirements to provide the extended detention. For the other storm events, (qo / qi ) is determined by the jurisdictional release rate requirements (i.e. qo is the minimum of the pre-settlement conditions and the 5-year existing outflow rates). For events larger than the 1-year, 24-hour, skip steps A-D.
-
-A. For CPv, the total runoff volume (Qa) from Table C8-6.  Convert this value to watershed-inches:
-
-A process similar to the CPv procedure can be used, except that the TR-55 model used to calculate flow rates and volumes for the 1.25” event would need to use adjusted CNs, as per Section 3.02.
-
-Qa = 364,000 CF x (1 acre / 43,560 SF) x (1 watershed / 80 acres) x (12 inches / 1 foot) = 1.25 watershed
-
-- inches
-
-*[PDF page 27](https://www.iowadnr.gov/media/7376/download?inline#page=27)*
-
-B.	 The unit peak discharge is calculated by:
-
-qu = (peak runoff rate in cfs) x \[(640 ac/mi2) / (watershed area in acres)\] x \[1 / (Qa in watershed inches)\]
-
-qu = 106 cfs x \[(640 ac/mi2) / 80 acres\] x \[ 1 / 1.25 watershed-inches \] = 678 cfs / mi2-inch (csm/in)
-
-C.	 Using Figure C3-S6-1, with qu = 678 csm/in…
-
-The ratio of allowable outflow to inflow (qo / qi) = 0.03. (see figure below, from C3-S6-1)
-
-D. Therefore, the maximum allowable outflow from the extended dry detention to achieve the 24-hour extended detention is:
-
-qo = (qo / qi) x qi = 0.03 x 106 = 3.2 cfs
-
-E. The estimated storage required can be calculated using the equation below…
-
-Designers may use other software  
-to calculate PRELIMINARY  
-ESTIMATES of storage volume to be  
-used in initial site design; however,  
-the maximum outflow rate from  
-the final basin design should not  
-exceed the values calculated by  
-Steps 4 and 5 as shown here,  
-in order to ensure that Extended  
-Detention of the CPv event with a  
-24-hour minimum drawdown has  
-been provided.
-
-For the CPv event, Vr = Volume of runoff = 364,000 CF  and (qo / qi) = 0.03.
-
-F. Vs / Vr = 0.683 – 1.43 (0.03) + 1.64 (0.03)2 – 0.804 (0.03)3 = 0.6416 Vs = (Vs / Vr) x Vr = 0.6416 x 364,000 CF = 234,000 CF
-
-*[PDF page 28](https://www.iowadnr.gov/media/7376/download?inline#page=28)*
-
-#### TABLE 9.11-2.7: Initial Estimates of Required Detention
-
-#### Storm Event
-
-#### qo
-
-#### qi
-
-qo/qi  
-Vs/Vr  
-Vr  
-(cf, 000s)
-
-#### Vs
-
-#### (cf, 000s)
-
-#### Vs \*1.15
-
-#### (cf, 000s)
-
-0.642 233,526 268.6
-
-6.3  
-0.05  
-0.620  
-287,195  
-330.3
-
-0.08  
-0.581  
-380,406  
-437.5
-
-0.11  
-0.549  
-464,338  
-534.0
-
-0.14  
-0.510  
-1,150  
-585,970  
-673.9
-
-0.17  
-0.484  
-1,420  
-686,806  
-789.8
-
-0.19  
-0.463  
-1,710  
-792,231  
-911.1
-
-For this calculation example, assume that sufficient space has been reserved to afford the preferred high-water depths from Table 9.11-1.1. The initial storage volume targets are the CPv (1-year) event in 2 feet of depth, the 10-year event in 3 feet of depth, and the 100-year in 5 feet of depth.
-
-#### TABLE 9.11-2.8: Initial Estimates of Required Footprint
-
-#### Storm Event
-
-#### Target Depth
-
-*(Figure or table text: Est. Footprint; (feet); (sF); CPv 134,600; 178,000; 182,220; Step 5. Determine pretreatment measures.)*
-
-The pretreatment volume should be 10% of WQv. Pretreatment is required even for facilities that aren’t managing the WQv. Pretreatment may be omitted in some areas (refer to Section 9.01-1.E).
-
-Determine the preliminary location, size and depth of forebays (where required).
-
-The pre-treatment volume (Ptv) is 10% of the WQv:
-
-Ptv = 10% x WQv = 0.1 x 207,330 = 20,733 CF
-
-#### Pre-Treatment Measure #1—Sediment Forebays
-
-For this design, it is assumed that all of the watershed area enters the wetlands through two outfall pipes.
-
-The forebay should be no more than 4 feet deep. Determine the proposed storage volume at each concentrated inflow point.
-
-For this example, if flow is equally split to each outfall, each forebay will need to have at least 10,367 CF of storage (20,733 CF / 2).
-
-For simplicity of this example we  
-are assuming that flow is equally  
-distributed to each of these pipes.  
-However, in most cases it will be  
-necessary to determine the WQv  
-directed to each pipe separately,  
-then multiply that volume by 10%  
-to determine the size of each  
-forebay.
-
-*[PDF page 29](https://www.iowadnr.gov/media/7376/download?inline#page=29)*
-
-#### Step 6. Review site topography and develop a preliminary grading plan to identify
-
-#### preliminary stage-storage relationships that provide a pool volume of double the
-
-#### WQv calculated in Step 3 and the estimated temporary detention storage volumes
-
-#### required as calculated in Step 4. Refer to Table 9.11-1.1 for maximum storage depth
-
-#### requirements for key storm events.
-
-To start, select a preliminary elevation for the outlet.
-
-For this example, we are using elevation 100.00 as the permanent pool elevation.
-
-Develop a preliminary stage-storage relationship for the temporary (live) storage above the permanent pool.
-
-Elevation 100.00 is used as a reference datum for this design example.
-
-For a real project, the designer would need to consider site topography and other factors when selecting the best permanent pool elevation for a given site.
-
-Next, figure the average area required to provide the estimated CPv calculated in Step 4 at the recommended depth of 2 feet. That area will be used as the initial design contour 1 foot above the permanent pool (1/2 of the target CPv depth), which is elevation 101.00 for this example. As per figure 9.11-1-5, the slope along the pond edge immediately above the water surface should be 3:1, so that slope will be assumed for the area between the 101.00 and 100.00 (normal pool) elevations. Above the 101 contour, a slope of 10:1 is assumed up to the CPv high-water elevation. The storage provided with this configuration at the 2-ft depth is 275,450 CF. The CPv (Vs \* 1.15 = 268,600 CF) fits entirely within the 2-ft depth. Grade so that it will not exceed the maximum allowable depth of 3 feet.
-
-*(Figure or table text: elevation; contour area; incremental storage; total storage)*
-
-#### TABLE 9.11-2.9: Estimated Contour Area/Storage Below CPv-Event Target Elevation
-
-#### Stage
-
-#### (FT)
-
-*(Figure or table text: (ft); (Sq ft); (cubic ft); (cubic ft); 130,500)*
-
-134,600 132,550 132,550
-
-151,200 142,900 275,450
-
-\* Stage 0 is normal pool
-
-The slope should be no steeper than 6:1 up to the high-water elevation of the CPv event, so for this example we will plan on extending 6:1 grade up to at least elevation 103. Above that, we will assume a 4:1 slope is provided to check the storage provided to the 10- and 100-year storm events. The 10-year (Vs \* 1.15 = 534,000 CF) does not fit entirely within the 3-ft depth, but will not exceed the 4-ft maximum allowable depth. The 100-year (911,100 CF) will fit within the 5-ft target depth. Check that it will not exceed the maximum allowable depth of 6 feet.
-
-*(Figure or table text: elevation; contour area; incremental storage; total storage)*
-
-TABLE 9.11-2.10: Estimated Contour Area/Storage Between the CPv-Event and 10-Year Event Target  
-Elevation  
-Stage  
-(FT)
-
-*(Figure or table text: (ft); (Sq ft); (cubic ft); (cubic ft))*
-
-168,000 159,600 435,050
-
-178,400 173,200 608,250
-
-189,200 183,800 792,050
-
-196,500 192,850 984,900
-
-\* Stage 0 is normal pool
-
-The 100-year should fit within the maximum allowable 6 ft depth.
-
-Develop a preliminary relationship for the storage in the permanent pool (dead storage):
-
-*[PDF page 30](https://www.iowadnr.gov/media/7376/download?inline#page=30)*
-
-#### contour area
-
-#### incremental storage
-
-#### total storage
-
-#### TABLE 9.11-2.11: Comparison of Estimated Required / Preliminary Design Storage Volumes
-
-#### Stage \*
-
-#### (FT)
-
-#### (ft)
-
-#### (Sq ft)
-
-0.0 100.0 130,500
-
-1.0  
-101.0  
-126,100  
-128,300  
-128,300
-
-\-2.0  
-98.0  
-115,800  
-120,950  
-249,250
-
-\-3.0  
-97.0  
-112,000  
-113,900  
-363,150
-
-\-4.0  
-96.0  
-82,324  
-97,162  
-460,312
-
-\-5.0  
-95.0  
-76,339  
-79,332  
-539,644
-
-\-6.0  
-94.0  
-68,000  
-72,170  
-611,813
-
-\-7.0  
-93.0  
-60,679  
-64,340  
-676,153
-
-\-8.0  
-92.0  
-54,300  
-57,490  
-733,642
-
-\-9.0  
-91.0  
-52,100  
-53,200  
-786,842
-
-\-10.0  
-90.0  
-51,800  
-51,950  
-838,792
-
-\-11.0  
-89.0  
-48,900  
-50,350  
-889,142
-
-\-12.0  
-88.0  
-46,200  
-47,550  
-936,692
-
-\-13.0  
-87.0  
-43,600  
-44,900  
-981,592
-
-\-14.0  
-86.0  
-41,600  
-42,600  
-1,024,192
-
-\-15.0  
-85.0  
-38,700  
-40,150  
-1,064,342
-
-\-16.0  
-84.0  
-26,900  
-32,800  
-1,097,142
-
-\-17.0  
-83.0  
-21,300  
-24,100  
-1,121,242
-
-\-18.0  
-82.0  
-18,500  
-19,900  
-1,141,142
-
-\-19.0  
-81.0  
-10,600  
-14,550  
-1,155,692
-
-\-20.0  
-80.0  
-8,200  
-9,400  
-1,165,092
-
-\* Stage 0 is normal pool
-
-The preliminary pool design should consider the perimeter bench requirements outlined in 9.11-1-5 with a slope no steeper than 3:1 below the perimeter benches.
-
-The required WQv calculated in Step 3 is 207,330 CF. Any storage provided in the forebay can be credited toward meeting that requirement. The permanent pool must store at least twice the remaining WQv volume.
-
-Using this preliminary design, the permanent pool will hold 1,165,092 (more than twice the WQv). This pond design has sufficient depth to support a fish population, with a permanent pool design depth of 20.0’.
-
-Check that the shallow water depths above the perimeter bench do not exceed 15% of the water surface area. For this example, we will check that the area within the contour 3 feet below the permanent pool (100 – 3 = 97) is at least 85% of the contour area that defines the permanent pool.
-
-- – The 100-ft and 97-ft contour areas are 130,500 SF and 112,000 SF, respectively.
-
-- –
-
-##### 112,000 / 130,500 SF = 0.859 (&gt;0.85 OK)
-
-Since the pond is meant to support a fish population, check that the water depths of at least 8 feet are in excess of 25% of the water surface area (assume site is not in upper two tiers of counties in Iowa).  For this example, we will check that the area within the contour 8 feet below the permanent pool (100 – 8 = 92) is at least 25% of the contour area that defines the permanent pool.
-
-- – The 8-ft depth contour (92-ft contour) area is 54,300 SF.
-
-- –
-
-##### 54,300 / 130,500 = 0.416 (&gt;0.25 OK)
-
-*[PDF page 31](https://www.iowadnr.gov/media/7376/download?inline#page=31)*
-
-#### Step 7. Investigate potential dam hazard classification. The design and construction
-
-#### of stormwater management ponds and wetlands are required to follow the current
-
-#### version of the Iowa Technical Bulletin 16 related to embankment dam safety rules.
-
-The height of the dam and the stage-storage relationships (both above and below the permanent pool elevation) are necessary to complete this step.
-
-From the information given for this example it is understood that:
-
-The site is located outside of any regulated flood plain.
-
-No jurisdictional wetlands have been located within the site area.
-
-No habitat for endangered or threatened species has been observed at this site.
-
-Reviewing criteria within IDNR Form 542-1014:
-
-\* Volumes of forebay storage added to the basin.
-
-The dam has an emergency spillway, and has a sum of 2,170,727 CF of combined temporary and permanent storage (49.8 acre-feet).  For this grading plan, the dam has a height of less than 5 feet (wetland primarily created through excavation).  Neither of these parameters related to item (a) of that form reach the levels that would require a permit (50 acre-feet, 5 feet dam height).
-
-The watershed area is 80 acres, which is much less than 10 square miles as per item (c), so again no permit is required.  (also, item (c) does not apply to urban areas)
-
-Item (d) is related to facilities planned within 1 mile of an incorporated municipality.  Let us assume for this example, that this basin is within an incorporated area.  The total storage is 49.8 acre-feet and is situated so that discharge from the dam will flow through the incorporated area.  Both of these parameters would require a permit (threshold is 10 acre-feet), however in this case the dam height is less than 10 feet, so again not all three parameters are met, so no permit is required.
-
-The facility would not be considered a low-head dam, modification to an existing dam or be related to maintenance of pre-existing dams, so none of these criteria would apply in this situation.
-
-So, it appears that no permit for dam embankment construction would be required from IDNR in this case.  However, it should be noted that for a basin of this size, a taller dam height and/or an increase in overall storage volume could result in all the parameters for items (a) or (d) to be met.
-
-For this example, using all the criteria above, it appears that a Joint Permit application would not be required for this project.  However, it is often worthwhile to review such issue with permit agency staff to validate that a permit is not required under the given site conditions.
-
-*[PDF page 32](https://www.iowadnr.gov/media/7376/download?inline#page=32)*
-
-#### Step 8. Enter the preliminary stage-storage relationships and outlet configurations
-
-#### into a TR-55 software program and route inflow hydrographs through the preliminary
-
-#### detention basin design. Identify the projected release rates for each event studied.
-
-“Work from the bottom up.”
-
-A. Calculate the approximate size of the primary spillway outfall pipe to be used to control the 100year storm event, based on an approximate elevation of the outfall pipe and the recommended high-water surface elevation.
-
-Setting the outfall several feet  
-below the permanent pool allows  
-the primary spillway pipe to be  
-used to draw down the water  
-surface for future maintenance  
-activities.
-
-For this example, the flowline of the outfall pipe as it leaves the main outfall structure will be set at elevation 93.0’ (7 feet below the bottom of the basin).  Using the orifice equation, we will start with an assumption of a 36” outfall pipe.  Our goal is to limit outflow from the 100-year event to 95 cfs (from Step 4).  Re‑arranging the formula for flow through an orifice restriction:
-
-#### REMEMBER
-
-Where:	 Q = flow (cfs) C = orifice coefficient (0.60) g = 32.2 ft/s2 h = head measured from high-water to center of opening (feet)
-
-The 100-year allowable release rate in this example is the lesser of the peak rate from the 100year event under pre-settlement conditions and the 5-year event under existing conditions.
-
-h (feet) = 	 102.0 (CPv target high-water)
-
-- 93.0 (flowline of pipe)
-
-- 1.5 (assumed radius of pipe) = 7.5 feet
-
-A = 95 cfs / \[0.6 x (2 x 32.2 x 7.5)1/2\] = 7.2 SF
-
-#### Area of 36” pipe = πr2 = π(1.5 feet)2 = 7.07 SF (good for initial estimate)
-
-B.	 We will use a multi-stage outfall to address the release rates of the 2-year, 10-year, and 100-year
-
-events. Compute the approximate size of the orifice needed to discharge for the 2-year event.
-
-For a submerged orifice, the head condition is the difference in water surface elevations measured on either side of the orifice.
-
-Where:	 Q = flow (cfs) C = orifice coefficient (0.60) g = 32.2 ft/s2 h = head measured from high-water to center of opening (feet)
-
-h (feet) = 	 102.0 (CPv 2-year event target high-water)
-
-- 100.0 (permanent pool) = 2.0 feet
-
-A = 3.2 cfs / \[0.6 x (2 x 32.2 x 2.0)1/2\] = 0.47 SF
-
-r =
-
-#### (A / π)1/2 = (0.47 SF / π)1/2 = 0.386 feet
-
-d = 2r = 0.774 feet = (use 9” as initial trial)
-
-Use the software program to iterate the design as needed to refine the design to meet the maximum release rate and water surface elevation.
-
-*[PDF page 33](https://www.iowadnr.gov/media/7376/download?inline#page=33)*
-
-#### Culvert/Orifice
-
-#### A
-
-#### B
-
-Rise 36” 9”
-
-Span 36” 9”
-
-No. Barrels
-
-Invert Elevation 93’ 99.63’
-
-Length 100’ 40’
-
-Slope 0.5% 0.0%
-
-For this example, inputting the 36” outfall pipe  
-(Culvert A) and the 9” CPv orifice (Culvert B)  
-into a third-party software program running  
-the TR-55 model (Hydraflow Hydrographs  
-was used) and performing a stage-storage-  
-discharge  
-routing  
-yields  
-an  
-expected  
-outflow rate of 2.9  cfs during the CPv event  
-(&lt; 3.2 cfs, OK)
-
-For culvert “B,” the elevation has been set one pipe radius length below the proposed permanent pool, to force the program to measure head across that orifice as the difference between highwater and permanent pool.
-
-C.	 Set a second stage for larger storms
-
-Orifice Coefficient 0.6 0.6
-
-Multi-Stage NA Yes
-
-above the expected high-water elevation of the CPv 2-year event.
-
-Active Yes Yes
-
-*(Figure or table text: Weir A; Weir Type Rectangular; Crest Elevation 102.00’; Crest Length 3’)*
-
-The high-water elevation for the CPv event with the 9” orifice in place is 101.83’. Set the second stage at 102.00’ and try a 3’-long rectangular weir (could be in the front face of a 4’ x 4’ inlet structure). Since the weir is set above the maximum water surface elevation of the CPv, the CPv expected outflow should still be acceptable.
-
-Weir Coefficient 3.33
-
-Multi-Stage Yes
-
-D.	 Adjust the type or size of the second control stage
-
-Software packages like Hydraflow  
-and HydroCAD use these “Multi-  
-stage” and “Active” designations.  
-They must be selected properly  
-in order for the software to model  
-outflow correctly.
-
-Active Yes
-
-to meet the maximum release rate and water surface elevation for the 10-year storm event.
-
-Entering the 3’ weir (Weir A) into the software program yields a 10-year storm event outflow rate of 20cfs (&lt; 26 cfs, OK). The 10-year water surface elevation is 103.35 (above the target, but less than the maximum 4-ft depth, OK). The CPv remains unchanged , so no further adjustment of the second control stage is necessary..
-
-E. Select a preliminary type, size and elevation of upper stages above the expected high-water elevation of the 10-year event to control larger storms.
-
-#### Weir
-
-#### B
-
-Weir Type Rectangular
-
-Crest Elevation 104.25’
-
-Enter a second 3’ weir (Weir B) at elevation 104.25’—above the 10-year maximum water surface elevation (103.35’). The stage-storage-discharge routing yields an expected outflow rate of 93 cfs for the 100-year storm event (&lt; 95, OK). The maximum water surface elevation is 105.79.
-
-*(Figure or table text: Crest Length 3’; Weir Coefficient 3.33; Multi-Stage Yes; Active Yes)*
-
-F. For this example, provide a third weir for events greater than the 100-year storm event. This is not required, but may reduce the instances of flow over the emergency spillway throughout the life of the basin.
-
-The 10’ weir would be the remainder of the sides of the 4’ x 4’ inlet structure.
-
-(16’ - 3’ - 3’ = 10’)
-
-#### Weir
-
-#### C
-
-Weir Type Rectangular
-
-Set a 10’ weir (Weir C) at 105.75’—right above the 100-year maximum water surface elevation (105.35’). Since the weir is above the maximum water surface elevation, we can move on to adding the emergency overflow.
-
-Crest Elevation 105.75’
-
-Crest Length 10’
-
-G.	 Set the emergency spillway elevation higher than the
-
-*(Figure or table text: last weir.; Weir Coefficient 3.33; Multi-Stage Yes; Active Yes)*
-
-*[PDF page 34](https://www.iowadnr.gov/media/7376/download?inline#page=34)*
-
-For this example, the emergency spillway is set at 106.00’. The outfall design program entires are summarized in Table 9.11-2.11.
-
-#### TABLE 9.11-2.12: Summary of Outfall Design Iterations and Results
-
-#### Iteration
-
-#### Elevation
-
-Culvert A  
-36"  
-36"  
-36"  
-36"  
-93.00'
-
-Culvert B  
-9"  
-9"  
-9"  
-9"  
-99.63' \*
-
-Weir A  
-3'  
-3'  
-3'  
-102.00'
-
-Weir B  
-3'  
-3'  
-104.25'
-
-Weir C 10' 105.75'
-
-*(Figure or table text: Weir D 106.00'; High Water Elevation; Storm Event; (Iteration #4); 1-year (CPv) 101.83')*
-
-2-year 6.3 102.25'
-
-*(Figure or table text: 5-year 102.81'; 10-year 103.35'; 25-year 104.23'; 50-year 104.96'; 100-year 105.71')*
-
-\* Actual invert elevation is intended at 100.00’, and set lower in the software program to evaluate the routing at pipe centerline
-
-If needed, alter the stage-storage relationship to provide additional storage to meet these requirements.
-
-For this preliminary design, it appears that required outflow conditions are met at the high-water stages for the CPv, 10-year and 100-year and are reasonably close to the target depths of 2, 3 and 5 feet, respectively. This design information can be used to advance a more detailed grading plan.
-
-DETAILED DESIGN OF FOREBAY
-
-In the forebays, a perforated standpipe will be installed, allowing the basin to drain dry. The riser will be a 12” PVC pipe with ½” holes spaced along the pipe. The outfall pipe will be a 12” PVC pipe without perforations. The outlet invert of the 12” PVC pipe should be set equal to the pilot channel.
-
-The forebays are sized to capture 10% of WQv before overtopping an earth berm, protected by an articulated concrete mat. Generally, forebays should be longer than they are wide to provide sufficient length for settling sediment. Specific guidance for pretreatment design can be found in Sections 5.01– 5.07.
-
-The earth berm can be approximated as a broad-crested weir. Use the weir equation to check the velocity over the berm during the 100-year peak flow to evaluate the potential for erosion.
-
-Q = C x L x H 3/2
-
-Where:	 Q = inflow (cfs) C = 2.6 (coefficient for broad crested weir) L = length (feet) H = height of flow over weir (feet)
-
-*[PDF page 35](https://www.iowadnr.gov/media/7376/download?inline#page=35)*
-
-Rearranged to solve for H:
-
-H = \[Q / (C x L)\] 2/3 H = \[247 cfs / (2.6 x 30 feet)\] 2/3 H = 2.1 feet
-
-Using the 100-year peak inflow, 494 cfs, and the design weir length of 30 feet, solve for the depth of water over the weir. For this example, it assumed that the flow is split equally between the two sediment basins. In application, the expected inflows should be calculated for the two subcatchments separately. The treatment volume and velocity into the detention basin from each basin should be designed separately.
-
-The flow area is then 30 feet x 2.1 feet = 62 square feet
-
-Using the continuity equation, Q = A x V 247 cfs = 62 square feet x V 247 cfs / 62 square feet = V = 4.0 fps
-
-#### Step 9. Review projected release rates from Step 8 for the preliminary design. Verify
-
-#### that the projected rates are less than the allowable rates calculated as part of the
-
-#### estimation procedure referred to in Step 4. Iterate as needed, adjusting staged outlet
-
-#### controls or stage-storage relationships within the software program to meet required
-
-#### release rate restrictions. Maintain compliance with maximum storage depths listed in
-
-#### Table 9.09-1.1.
-
-The outlet design has sufficient capacity to pass all of the events within the maximum allowable release rates, and to keep the maximum water surface elevations near the target elevations (below the maximum allowable). The routed storage and depth values are summarized in Table 9.11-2.12.
-
-*(Figure or table text: TABLE 9.11-2.13: Designed Storage Summary; Target; Design; Allowable; MAXIMUM; Vs \*1.15; Storm Event; Depth (feet); Depth (feet))*
-
-Depth  
-(feet)  
-Vr (CF)  
-Vs (CF)
-
-#### (CF)
-
-#### STORAGE
-
-#### USED \[CF\]
-
-CPv  
-1.83  
-364,000  
-234,076  
-269,200  
-251,638
-
-10-YEAR  
-3.35  
-846,000  
-464,338  
-534,000  
-495,518
-
-100-YEAR  
-5.71  
-1,710,000  
-792,231  
-911,100  
-928,659
-
-#### Step 10. Finalize practice location and refine the grading plan and outlet design. Alter
-
-#### the model that was developed and adjusted in Steps 8 and 9 to reflect the stage-
-
-#### storage and outlet conditions included in the final plan, re-check that peak release
-
-#### rates are less than allowable levels and maximum storage depths are not exceeded.
-
-Since sufficient space was set aside during initial development, finalizing the practice location and refining the grading plan is possible without changes to the calculated storage. No additional adjustments were necessary, but if there were limits to grading extents or other utility constraints, this step would address those changes.
-
-*[PDF page 36](https://www.iowadnr.gov/media/7376/download?inline#page=36)*
-
-#### Step 11. Check outflow velocities at pipe outfalls and spillways. Adjust sizing or
-
-#### geometry, or add erosion protection features as needed for the 100-year, 24-hour
-
-#### event.
-
-From the continuity equation, check the velocity of the outfall pipe based on the 100-year flow rate of 93 cfs and the design diameter 36 inches.
-
-93 cfs = 7.1 square feet x V 93 cfs / 7.1 square feet = V = 13.1 fps
-
-In this example, flow is connecting to a storm sewer system, so this velocity is acceptable. However, if this pipe were directed to the ground surface, it may need to be enlarged so that the expected flow velocity would not exceed 10 fps. This could be accomplished using an orifice plate or other flow restriction over the enlarged outlet at the outfall structure, or by placing a manhole or other structure downstream where the change in pipe size would occur. If such a change is made, go back and adjust modeling in previous steps to reflect this revised design.
-
-Where the storm system is directed to the surface, requirements for additional erosion protection would need to be checked. Refer to resources such as HEC-14 “Hydraulic Design of Energy Dissipators for Culverts and Channels” or Iowa SUDAS Chapter 7E-10. In the case of some energy dissipators, such as a stilling basin, an expected tailwater elevation (of the stream, for example) is necessary.
-
-Using the same equation, check for velocity across the crest of the emergency spillway (if any overfow occurs during the 100-year storm event). In this example, the emergency spillway has been set above the expected high-water elevation caused by a 100-year, 24-hour storm event. No overfow is expected, so no velocity check is necessary.
-
-#### Step 12. Complete design checklists at the end of this section to verify that sizing
-
-#### design criteria have been satisfied. Proceed to development of detailed plans and
-
-#### specifications. After completion of final design, make any adjustments as needed so
-
-#### that final plan information matches the finished calculation report.
-
-Proceed to development of detailed plans and specifications. After completion of final design, verify information in Steps 9–11 is accurate. Make any adjustments as needed so that final plan information matches finished calculation report.
-
-*[PDF page 37](https://www.iowadnr.gov/media/7376/download?inline#page=37)*
-
-#### A. POLLUTION PREVENTION
-
-STORMWATER POLLUTION PREVENTION PLAN AND NPDES PERMIT REQUIREMENTS
-
-If the site’s total disturbed area exceeds one acre (including all parts of a common plan of development) a stormwater pollution prevention plan (SWPPP) shall be prepared.
-
-Prior to construction, coverage under the State of Iowa’s NPDES General Permit No. 2 shall be obtained (or, if required, coverage through an individual permit).
-
-The SWPPP document will meet state and local regulatory requirements and will detail the structural and non-structural pollution prevention best management practices (BMPs) that are to be employed at the site.
-
-##### Exterior Protection
-
-All perimeter and site exit controls should be installed prior to any land-disturbing activities. Such controls may include (but are not limited to) site construction exits, perimeter sediment controls, construction limit fencing, waste collection, sanitary facilities and concrete washout containment systems.
-
-##### Interior Protection
-
-As construction activities commence, internal controls will be added to prevent erosion and sediment loss from the site area.
-
-Erosion controls (mulches, rolled erosion control products, turf reinforcement mats, etc.) prevent detachment of soil particles from the surface. Sediment controls (wattles, filter socks, silt fences, sediment basins, etc.) capture sediments after they have become suspended in runoff. Installation of controls may need to be staged to be implemented immediately after construction operations have ceased or are paused in a certain area.
-
-After the utility installation construction stage, a skimmer or perforated riser might be connected to the outlet works to reduce the potential for suspended sediments from being washed downstream during grading operations until finished grades are stabilized with permanent vegetation.
-
-Project phasing can also be used as a form of protection. This is accomplished by staging construction operations to limit the amount of surface area that is disturbed or left unprotected by erosion controls at any given time.
-
-*[PDF page 38](https://www.iowadnr.gov/media/7376/download?inline#page=38)*
-
-Figure 9.11-3-1:  
-Construction Stage  
-Features and Controls  
-Stabilized Construction Entrance
-
-Concrete blocks or mat
-
-Soil Stockpile
-
-Construction
-
-limit  
-(fence near  
-critical areas)  
-Silt fences or  
-soil logs (typ.)
-
-*(Figure or table text: Shoreline soil log; (optional); Wattles; (typ.); Revetment)*
-
-protection  
-Generally limit to  
-along dam or where  
-prevailing winds may
-
-cause wave action
-
-TRM (typ.)
-
-Outfall protection
-
-*[PDF page 39](https://www.iowadnr.gov/media/7376/download?inline#page=39)*
-
-#### B. CONSTRUCTION SEQUENCING
-
-Major construction operations to create constructed wetlands will usually be staged in this manner:
-
-1.
-
-##### Demolition and Clearing
-
-In some cases, trees, shrubs, fences, structures, etc. may need to be removed prior to construction. Tree removals may need to be limited to certain periods of time, due to restrictions related to habitat for endangered species. Comply with any permit requirements related to staging of tree removals.
-
-2.
-
-##### Topsoil stripping and stockpiling
-
-One of the initial site-disturbing activities is typically removing topsoil materials from the area to be graded, and stockpiling them for use. In some cases, this step can be skipped, if grading operations are expected to be subtle enough to not extend below existing topsoil depths. In these circumstances, earthwork will involve only the moving and shaping of the topsoil materials.
-
-3.
-
-##### Rough Grading (Major Earthwork Operations)
-
-The primary movement of earth materials adjusts graded surfaces to approximate elevations (within 6 inches) as needed to allow for placement of topsoil materials. As the dam is constructed, a temporary standpipe could be placed to allow the basin to operate as a sediment basin.
-
-Figure 9.11-3-2: Construction phase
-
-##### 4 – Storm Structure and Pipe Installation
-
-Installation of the maintenance drawdown, outlet structures and pipes allows for control of the water level, providing drier soil conditions for finish grading and seeding and allowing staged filling of the pond after installation.
-
-If possible, installation of storm pipes and structures to divert runoff to the basin should be staged as late as possible in the construction process.
-
-##### 5 – Verify Elevations
-
-Complete a site survey to verify  “as-built” elevations of structures and the surface of the basin. Confirm that structures meet the intent of the plan and that it appears the storage provided in the basin will meet project requirements, considering that liner installation and soil quality restoration (SQR) techniques are yet to be completed. Make grading adjustments as needed prior to proceeding with liner construction and/or SQR operations.
-
-*[PDF page 40](https://www.iowadnr.gov/media/7376/download?inline#page=40)*
-
-##### 6 – Liner Installation
-
-Placement of impermeable materials supports storage of a permanent pool of water at the desired elevation and coverage area.
-
-The contract documents need to defne the type of liner (if necessary) to be used and the methods and details of its installation.
-
-##### 7 – Finish Grading
-
-Fine grading, usually accomplished with smaller equipment, may be needed to establish subtle variations of the finished surface near habitat features. Care needs to be taken to not disturb the liner during finish grading operations.
-
-##### 8 - Habitat Features
-
-Subsurface fish habitat structures, anchored logs or other habitat features may be installed at this stage.
-
-##### 9 - Surface Roughening
-
-Equipment creates grooves and loosens the surface of soil materials after placement. These grooves limit the potential for sheet and rill erosion. This would typically be omitted in areas where the liner has been prepared; however, the liner should be protected from surface erosion until the pond is filled to its normal pool elevation.
-
-##### 10 - Soil Quality Restoration
-
-If an adequate supply of topsoil is available, SQR can be accomplished by re-spreading the materials that were stockpiled in earlier phases of construction. Topsoil materials should be free of rocks, debris and rubble and should generally be loosely placed across the finished surfaces for areas outside of the pool zone to a minimum depth of 8 inches. Do not move, grade or place wet topsoil materials.
-
-If topsoil resources are insufficient, compost materials may be used to enhance organic matter to build the required depth of healthy soil.
-
-Refer to ISWMM Section 7.03 for additional information.
-
-##### 11 - Surface Roughening
-
-Surface roughening may be re-completed after placement of topsoil materials to de-compact soils, limit the potential for sheet and rill erosion across slopes and prepare the soil for seedbed preparation.
-
-##### 12 - Landscaping
-
-Completion of seedbed preparation and installation of temporary and permanent seeding, plugs, shrubs and trees as specified within the construction documents.
-
-##### 13 - Staged Filling
-
-To promote better establishment of desired vegetation, it is recommended to use outlet controls that allow the water surface to be adjusted. This will allow the pond area to be filled in stages.
-
-It can be more difficult to establish vegetation (either by seeding or plugs) in areas of ponding water. Staged filling allows vegetation in these zones to get started before they are permanently inundated. As vegetation in the lower marsh zones begins to establish, the water level can be raised in increments.
-
-It is recommended to wait 2–3 weeks after initial establishment of vegetation within the safety bench zone, to raise water levels to the final design permanent pool elevation.
-
-*[PDF page 41](https://www.iowadnr.gov/media/7376/download?inline#page=41)*
-
-Figure 9.11-3-3: Using Water Level Control Structure During Establishment
-
-##### Water level control structure operation
-
-Adding or removing stop logs allows the permanent pool level
-
-to be maintained or adjusted
-
-Water level may be raised
-
-in increments during establishment of bench and
-
-shoreline vegetation
-
-All logs may be removed to allow pool to be drawn down a
-
-few feet for maintenance
-
-##### 14 – Establishment and Maintenance Period
-
-This period follows the end of major construction operations. Weed removal, re-seeding and invasive species control are needed during this period to foster establishment of a diverse system of desired native vegetation.
-
-Where native vegetation is specified, a separate contract for establishment of permanent vegetation and maintenance service for a period of three years following the end of construction operations is recommended.
-
-#### C. CONSTRUCTION OBSERVATION
-
-A designated representative of the owner should observe construction operations on a frequent basis to confirm the following:
-
-Topsoil stripping, stockpiling and re-spread activities have been completed as specified.
-
-Rough grading generally conforms to plan elevations and test results have been provided that demonstrate that compaction requirements have been met. (Compaction tests are often performed by a geotechnical engineer and provided for owner review.)
-
-Storm sewer and pipe structures are installed to the dimension, location and elevations specified on the plans. Verify that proper installation techniques and trench compaction techniques have been followed. (Compaction tests are often performed by a geotechnical engineer and provided for owner review.)
-
-- – Any seepage protection devices or features should be directly observed during construction.
-
-- – Proper compaction around all storm structures should be verified.
-
-- – Storm facilities should be kept free of sediment and debris during construction and inspected again at a final site walk-through.
-
-*[PDF page 42](https://www.iowadnr.gov/media/7376/download?inline#page=42)*
-
-Verification that the liner (if required) has been constructed as per construction documents. Collect any test results needed to document its proper construction. (Such tests are often performed by a geotechnical engineer.)
-
-Observe that finished grading has created the desired features.
-
-Observe that habitat features have been constructed properly. Verify that the gradation of stone or other materials to construct these features is in compliance with the contract documents.
-
-Verify that the required methods of soil quality restoration are completed and that surface roughening and seedbed preparation are completed prior to seeding.
-
-Confirm that seed, plug and other landscape materials (trees, shrubs, etc.) delivered to the site are in accordance with the contract documents.
-
-Observe that the rate of temporary and permanent seed and mulch materials is in compliance with the contract documents.
-
-Inspect outlet control structures to ensure that stop logs, valves or other control structures are operated to allow for staged filling of the permanent pool.
-
-As per Construction Sequencing item #5, review results of an as-built or record survey to verify that the final elevation of the permanent pool matches the proposed design.
-
-Verify that the surface elevation of the basin matches the proposed design.
-
-Complete a walk-through with the designer and contractor to identify any items which are not in compliance with project requirements. Document said issues in a punch list and confirm when all such items are installed.
-
-As needed by the local jurisdiction, author a letter of acceptance noting either conformance with construction documents, or any allowed deviation thereof.
-
-Be present during establishment and maintenance operations to verify that required duties are completed.
-
-If the project is required to be permitted under the State of Iowa’s NPDES General Permit No. 2, qualified personnel shall be employed to complete the following until final establishment:
-
-Maintain and update the SWPPP document and retain records.
-
-Conduct site inspections as required by the general permit.
-
-Throughout construction, work with the erosion and sediment control contractor to coordinate proper installation of all BMPs.
-
-Verify that exterior sediment and erosion BMPs are in place prior to initiation of site disturbing activities.
-
-Observe that interior BMPs are implemented as site work progresses.
-
-Complete site inspection reports, make recommendations for additional BMPs as necessary.
-
-Upon final establishment of permanent vegetation (as defined by the permit), recommend to the owner that the site Notice of Discontinuation be completed and submitted to the IDNR.
-
-POST-CONSTRUCTION DOCUMENTATION
-
-During construction, records should be kept by the contractor (and site observer) that will allow record drawings of constructed improvements to be provided to the owner. To demonstrate that the project has complied with contract documents, these records should include, but not be limited to, the following:
-
-All rim and flow-line elevation of storm structures and pipes, or any other utilities included as part of the project.
-
-The final permanent pool elevation established by the installation of stop logs or other control devices.
-
-*[PDF page 43](https://www.iowadnr.gov/media/7376/download?inline#page=43)*
-
-A topographic survey to verify that required storage volumes have been achieved in a manner similar to plan elevations.
-
-Footprint of check dams or grade control features and their crest width and top-over elevation.
-
-Confirmation that required trees and shrubs have been installed.
-
-Figure 9.11-3-4: Features to Check
-
-Post-Construction Forebay should be cleaned out at
-
-end of construction phase
-
-Post-construction topo survey should verify: Storage volumes Crest elevation of dam (1) Crest elevation of auxiliary spillway (2)
-
-Confirm elevations of multi-stage outlet and pipes:  
-Rim(s)  
-Flowline(s)  
-Weir crest(s)  
-Pipe size(s)  
-Orifice plate(s)
-
-*[PDF page 44](https://www.iowadnr.gov/media/7376/download?inline#page=44)*
-
-#### 9.11-4	 MAINTENANCE
-
-#### A. ESTABLISHMENT PERIOD (SHORT-TERM MAINTENANCE)
-
-Where native vegetation is proposed, a more intense maintenance program is required for a period of at least three years, to support full establishment of desired vegetation and prevent growth of invasive species (especially cattails and volunteer woody growth). It is recommended that these activities should be completed by personnel with experience (three years or more preferred) in performing maintenance of native vegetation.
-
-These short-term activities can be included into a separate contract for “Establishment and Maintenance Activities.” In such a case, the contract would include the initial installation of permanent vegetation (by seeding, plugging or planting) and a set of routine maintenance trips (quarterly trips recommended after initial installation, for a period of three years).
-
-The contract documents should detail the expected maintenance schedule, including the month and year the required activities are to occur.
-
-When applying herbicides on turf areas adjacent to native planting areas, be careful not to overspray or allow applied chemicals to wash into native planting areas.
-
-YEAR ONE—MAINTENANCE ACTIVITIES
-
-Maintenance activities to be performed during each maintenance trip should include:
-
-Maintain erosion and sediment controls until full establishment of perennial vegetation.
-
-Weed suppression by cutting native seeding areas with mowers (if accessible) or string-type trimmers to prevent weeds from developing seeds. No cutting or trimming shall be closer than 8 inches to ground surface.
-
-Do not mow over mulched areas, plugs or other planted native perennials; only trim around these features.
-
-Removal of cuttings longer than 8 inches that fall within 20 feet of the edge of water or cover areas larger than 20 square feet to off-site location.
-
-Systemic herbicide treatment of areas larger than 20 square feet where weeds are the dominant plant material.
-
-Hand-wiping systemic herbicide on invasive weeds and woody species where native plants are the dominant plant material, taking care not to damage nearby native plants.
-
-Removing above-ground portion of previously treated dead or dying weeds and woody species from planting areas.
-
-Adding topsoil and raking to restore grade in areas where poor germination, erosion or weed removal have left rills deeper than 3 inches and longer than 10 feet, or areas in excess of 20 square feet depressed or below finished grade.
-
-Re-seeding areas where poor germination, erosion or weed removal have left areas in excess of 20 square feet bare or sparsely vegetated.
-
-Applying mulch to areas where poor germination, erosion or weed removal have left areas in excess of 20 square feet bare or sparsely vegetated.
-
-Pruning dead or dying material in trees or shrubs.
-
-*[PDF page 45](https://www.iowadnr.gov/media/7376/download?inline#page=45)*
-
-Removal of weeds from the mulched areas around trees and shrubs.
-
-Application of appropriate insecticides and fungicides as necessary to trees and shrubs, only to maintain plants that are free of insects and disease. Follow manufacturer’s instructions on any herbicide application.
-
-YEAR TWO AND THREE—MAINTENANCE ACTIVITIES
-
-Maintenance activities to be performed during each maintenance trip should include:
-
-Remove all temporary erosion and sediment controls upon full establishment of perennial vegetation.
-
-Weed suppression by cutting portions of native planting areas where weeds comprise more than 1/4 of the plants within an area. Use string-type trimmers to prevent weeds from developing seeds. No cutting or trimming shall be closer than 12 inches to ground surface.
-
-Do not mow over-mulched areas, plugs or other planted native perennials; only trim around these features.
-
-As allowed, add controlled burns by qualified personnel in appropriate areas on an annual or every-other-year basis to control weeds, starting in YEAR THREE.
-
-Removal of cuttings longer than 8 inches that fall within 20 feet of the edge of water or cover areas larger than 20 square feet to off-site location.
-
-Systemic herbicide treatment of areas larger than 20 square feet where weeds are the dominant plant material.
-
-Hand-wiping systemic herbicide on invasive weeds and woody species where native plants are the dominant plant material, taking care not to damage nearby native plants.
-
-Removing above-ground portion of previously treated dead or dying weeds and woody species from planting areas.
-
-Adding topsoil and raking to restore grade in areas where poor germination, erosion or weed removal have left rills deeper than 3 inches and longer than 10 feet, or areas in excess of 20 square feet depressed or below finished grade.
-
-Re-seeding areas where poor germination, erosion or weed removal have left areas in excess of 20 square feet bare or sparsely vegetated.
-
-Applying mulch to areas where poor germination, erosion or weed removal have left areas in excess of 20 square feet bare or sparsely vegetated.
-
-Pruning dead or dying material in trees or shrubs.
-
-Removal of weeds from the mulched areas around trees and shrubs.
-
-Application of appropriate insecticides and fungicides as necessary to trees and shrubs, only to maintain plants that are free of insects and disease.
-
-On final trip: remove staking wires from trees but leave stakes in place. Follow manufacturer’s instructions on any herbicide application.
-
-#### B. ROUTINE OR LONGER-TERM MAINTENANCE ACTIVITIES
-
-During the design process, the entity responsible for routine and long-term maintenance should be established. These tasks are necessary to maintain the wet pond’s ability to function and support the desired diverse native vegetation. Invasive growth, storage loss, surface erosion and outlet control failures may occur if these tasks are not completed.
-
-*[PDF page 46](https://www.iowadnr.gov/media/7376/download?inline#page=46)*
-
-At least annually AND after rain events of 1.25” or larger
-
-Inspect storm inlets, outlets for debris. Look for signs of sediment accumulation, flow channelization, erosion damage, local streambank instability. Check the outfall for signs of surface erosion, seepage or tunneling along outfall pipe.
-
-Inspect forebays and other pretreatment areas. At least twice annually
-
-Remove accumulated sediment from forebay. When forebay is 1/2 full OR at least once every 5 years
-
-Clean and remove debris from inlet and outlet structure. At least three times annually
-
-Monitor vegetation and perform replacement planting as necessary. Annually (after short-term establishment period)
-
-Examine stability of the safety bench and shoreline edge.
-
-Annual Inspection
-
-Inspect for invasive vegetation and remove where possible.
-
-Inspect for damage to the embankment and inlet/outlet structures; repair as necessary.
-
-Note any signs of hydrocarbon build-up and remove accordingly.
-
-Repair undercut or eroded areas. When observed
-
-Annually
-
-Harvest wetland plants that have been “choked out” by sediment accumulation.
-
-Remove sediment when total pool volume has become reduced significantly (~25%), when plants along pond edge are “choked” with sediment or the pond becomes eutrophic.
-
-As needed; when  
-approximately 25% of the total  
-pool volume has been lost, or  
-as noted
-
-(Estimated time: every 10–20 years)
-
-Sediments excavated from stormwater detention areas that do not receive runoff from designated hotspots are not considered toxic or hazardous material and can be safely disposed of by either land application or at a permitted landfill.
-
-Sediment testing may be required prior to sediment disposal when a hotspot land use is present.
-
-Sediment removed from stormwater detention during construction should be disposed of according to an approved SWPPP.
-
-*[PDF page 47](https://www.iowadnr.gov/media/7376/download?inline#page=47)*
-
-#### 9.11-5	 SIGNAGE RECOMMENDATIONS
-
-Signage may be provided as an educational tool to explain the area’s purpose and stormwater management function to the general public. Signage may also be used to advise maintenance staff against discouraged practices, such as frequent mowing of native planting areas and broad application of herbicides. It may also be used to direct the public along access paths or provide warnings about any safety risks, or limitations of public use.
-
-Figure 9.11-5-1: Signage example
-
-<!-- ORIGINAL-TEXT:END -->
+- Nebraska Game and Parks Commission. *Nebraska Pond Management.* May 2006.
+- Iowa Department of Natural Resources, Fisheries Bureau. Pond stocking guidance (contact the DNR before stocking).
+- Federal Emergency Management Agency. *Technical Manual: Conduits Through Embankment Dams.* September 2005.
+- Iowa Department of Natural Resources. *Technical Bulletin No. 16: Design Criteria and Guidelines for Iowa Dams.*
+  December 1990 (or the current version). See also Iowa DNR Form 542-1014.
+- Federal Highway Administration. *Hydraulic Design of Energy Dissipators for Culverts and Channels* (HEC-14).
+- Iowa Statewide Urban Design and Specifications (SUDAS). *Design Manual*, Section 7E-10.

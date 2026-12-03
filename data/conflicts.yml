@@ -2340,3 +2340,30 @@
     where: 9.11 example tables (2019)
   recommendation: Recompute the total. Both figures are just under 50 ac-ft, so the no-permit conclusion holds, but the example should say how close it is. Not yet corrected in a Correction box on the web page.
   decision: null
+
+- id: C-151
+  topic: Soil quality restoration curve number methods start from different baselines
+  category: criteria
+  severity: medium
+  sections: ['7.03', '3.01']
+  pages: [site-design/soil-quality-restoration.md, tools/bmp-calculator.md, hydrology/credits.md]
+  values:
+  - value: 'CN credit method (lead''s calculator): textbook lot CN minus 8 or 13 points on the pervious part; 1/4-acre lot, HSG B: 75 / 70 / 67'
+    where: BMP comparison calculator (2026)
+  - value: 'TR-55 condition method (IDALS checklists): lawn treated as poor / fair / good by restoration depth; 1/4-acre lot, HSG B: 86 / 80 / 75'
+    where: IDALS design checklists (2022-2024)
+  recommendation: Pick one method for the manual and the calculator. The condition method assumes graded soil is poor unless restored; the credit method starts from the textbook value.
+  decision: null
+- id: C-152
+  topic: Where planted trees earn credit
+  category: criteria
+  severity: low
+  sections: ['7.04']
+  pages: [site-design/trees.md, tools/bmp-calculator.md]
+  values:
+  - value: Trees credited anywhere on the site (flat volume per tree)
+    where: BMP comparison calculator (2026)
+  - value: Only trees within 20 ft of pavement or roofs, with enough soil volume
+    where: 7.04 appendix (2024)
+  recommendation: Decide whether the manual's tree credit applies site-wide or only near impervious surfaces.
+  decision: null

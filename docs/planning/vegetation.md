@@ -616,9 +616,8 @@ which can shrink downstream storm sewers and detention. See [Curve number and TR
 !!! note "Proposed addition (not in Chapter 11)"
 
     Chapter 11's only credit mechanism is the meadow CN. A credit method for converting turf or cropland to native
-    prairie, combined with soil quality restoration, is being developed with the lead's TR-55 BMP comparison
-    calculator; see [Credits for site design](../hydrology/credits.md). The comparison above could become a small
-    calculator there.
+    prairie is proposed on [Natural area preservation and restoration](../site-design/natural-areas.md), and the
+    [Site design and BMP calculator](../tools/bmp-calculator.md) compares covers like this one.
 
 ## Construction and installation
 
@@ -1087,7 +1086,7 @@ Life-cycle cost data for all practices is planned; see [Cost and life-cycle](pri
 - **Water quality and other criteria:** credited through the practice the planting is part of (see the
   [Stormwater calculations](#stormwater-calculations) table).
 - Chapter 11 has no separate credit for converting turf to prairie, for native plantings combined with soil quality
-  restoration, or for tree planting. These are being developed on [Credits for site design](../hydrology/credits.md).
+  restoration, or for tree planting. Proposed methods are on the [Site design practices](../site-design/index.md) pages, for committee review.
 
 ## Design review checklists
 

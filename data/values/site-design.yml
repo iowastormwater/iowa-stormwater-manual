@@ -1,0 +1,675 @@
+# Site design practices: soil quality restoration, natural areas, trees and disconnection
+# (new pages under docs/site-design/). See data/README.md for the schema.
+# "adopted" only where a current (committee-updated) chapter states the value; everything else is proposed.
+# Reused from other files (not repeated here): sqr_* and tree_* (credits.yml), sqr_min_depth_in and
+# unrestored_open_space_impervious_pct (core-hydrology.yml), cn_meadow_hsg_* (core-hydrology.yml),
+# strip_* and pt_strip_* (pretreatment files), cp_spec_* (components-plans.yml), native_cover_year3_pct.
+- id: sd_sqr_cn_poor_hsg_a
+  name: Curve number, open space with less than 4 in of soil quality restoration (no restoration), HSG A (TR-55 open space, poor condition)
+  group: Site design - soil quality restoration
+  value: 68
+  units: ''
+  status: conflict
+  conflict: C-063
+  applies_to:
+  - '3.3'
+  - '4.5'
+  source: 7.03 Part H (2016); IDALS workbooks 7384 and others; TR-55 Table 2-2a
+  notes: Spreadsheet-only rule (TR-55 condition method). HSG B values are sqr_cn_*_hsg_b. See C-063.
+
+- id: sd_sqr_cn_poor_hsg_c
+  name: Curve number, open space with less than 4 in of soil quality restoration (no restoration), HSG C (TR-55 open space, poor condition)
+  group: Site design - soil quality restoration
+  value: 86
+  units: ''
+  status: conflict
+  conflict: C-063
+  applies_to:
+  - '3.3'
+  - '4.5'
+  source: 7.03 Part H (2016); IDALS workbooks 7384 and others; TR-55 Table 2-2a
+  notes: Spreadsheet-only rule (TR-55 condition method). HSG B values are sqr_cn_*_hsg_b. See C-063.
+
+- id: sd_sqr_cn_poor_hsg_d
+  name: Curve number, open space with less than 4 in of soil quality restoration (no restoration), HSG D (TR-55 open space, poor condition)
+  group: Site design - soil quality restoration
+  value: 89
+  units: ''
+  status: conflict
+  conflict: C-063
+  applies_to:
+  - '3.3'
+  - '4.5'
+  source: 7.03 Part H (2016); IDALS workbooks 7384 and others; TR-55 Table 2-2a
+  notes: Spreadsheet-only rule (TR-55 condition method). HSG B values are sqr_cn_*_hsg_b. See C-063.
+
+- id: sd_sqr_cn_fair_hsg_a
+  name: Curve number, open space with 4 to 8 in of soil quality restoration, HSG A (TR-55 open space, fair condition)
+  group: Site design - soil quality restoration
+  value: 49
+  units: ''
+  status: conflict
+  conflict: C-063
+  applies_to:
+  - '3.3'
+  - '4.5'
+  source: 7.03 Part H (2016); IDALS workbooks 7384 and others; TR-55 Table 2-2a
+  notes: Spreadsheet-only rule (TR-55 condition method). HSG B values are sqr_cn_*_hsg_b. See C-063.
+
+- id: sd_sqr_cn_fair_hsg_c
+  name: Curve number, open space with 4 to 8 in of soil quality restoration, HSG C (TR-55 open space, fair condition)
+  group: Site design - soil quality restoration
+  value: 79
+  units: ''
+  status: conflict
+  conflict: C-063
+  applies_to:
+  - '3.3'
+  - '4.5'
+  source: 7.03 Part H (2016); IDALS workbooks 7384 and others; TR-55 Table 2-2a
+  notes: Spreadsheet-only rule (TR-55 condition method). HSG B values are sqr_cn_*_hsg_b. See C-063.
+
+- id: sd_sqr_cn_fair_hsg_d
+  name: Curve number, open space with 4 to 8 in of soil quality restoration, HSG D (TR-55 open space, fair condition)
+  group: Site design - soil quality restoration
+  value: 84
+  units: ''
+  status: conflict
+  conflict: C-063
+  applies_to:
+  - '3.3'
+  - '4.5'
+  source: 7.03 Part H (2016); IDALS workbooks 7384 and others; TR-55 Table 2-2a
+  notes: Spreadsheet-only rule (TR-55 condition method). HSG B values are sqr_cn_*_hsg_b. See C-063.
+
+- id: sd_sqr_cn_good_hsg_a
+  name: Curve number, open space with 8 in or more of soil quality restoration, HSG A (TR-55 open space, good condition)
+  group: Site design - soil quality restoration
+  value: 39
+  units: ''
+  status: conflict
+  conflict: C-063
+  applies_to:
+  - '3.3'
+  - '4.5'
+  source: 7.03 Part H (2016); IDALS workbooks 7384 and others; TR-55 Table 2-2a
+  notes: Spreadsheet-only rule (TR-55 condition method). HSG B values are sqr_cn_*_hsg_b. See C-063.
+
+- id: sd_sqr_cn_good_hsg_c
+  name: Curve number, open space with 8 in or more of soil quality restoration, HSG C (TR-55 open space, good condition)
+  group: Site design - soil quality restoration
+  value: 74
+  units: ''
+  status: conflict
+  conflict: C-063
+  applies_to:
+  - '3.3'
+  - '4.5'
+  source: 7.03 Part H (2016); IDALS workbooks 7384 and others; TR-55 Table 2-2a
+  notes: Spreadsheet-only rule (TR-55 condition method). HSG B values are sqr_cn_*_hsg_b. See C-063.
+
+- id: sd_sqr_cn_good_hsg_d
+  name: Curve number, open space with 8 in or more of soil quality restoration, HSG D (TR-55 open space, good condition)
+  group: Site design - soil quality restoration
+  value: 80
+  units: ''
+  status: conflict
+  conflict: C-063
+  applies_to:
+  - '3.3'
+  - '4.5'
+  source: 7.03 Part H (2016); IDALS workbooks 7384 and others; TR-55 Table 2-2a
+  notes: Spreadsheet-only rule (TR-55 condition method). HSG B values are sqr_cn_*_hsg_b. See C-063.
+
+- id: sd_cn_credit_fair_pts
+  name: Curve number points removed from the pervious share of a cover for 4 to 8 in of soil quality restoration (CN credit method)
+  group: Site design - soil quality restoration
+  value: 8
+  units: ''
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: Lead's BMP Comparison Calculator (TR55.CONFIG.soilRestoration)
+  notes: Alternative to the TR-55 condition method; the committee has not chosen between them (C-063).
+
+- id: sd_cn_credit_good_pts
+  name: Curve number points removed from the pervious share of a cover for 8 in or more of soil quality restoration (CN credit method)
+  group: Site design - soil quality restoration
+  value: 13
+  units: ''
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: Lead's BMP Comparison Calculator (TR55.CONFIG.soilRestoration)
+  notes: Alternative to the TR-55 condition method; the committee has not chosen between them (C-063).
+
+- id: sd_sqr_awc_2pct_in_per_in
+  name: Available water capacity of restored silt loam at 2% organic matter
+  group: Site design - soil quality restoration
+  value: 0.17
+  units: in/in
+  status: adopted
+  applies_to:
+  - '3.3'
+  - '4.5'
+  - '5.3'
+  source: 7.03 Table C5-S6-6 (2016, Hudson 1994); 5.03 Table 5.03-1-2 (2024)
+  notes: 1% and 8% are sqr_avail_water_1pct_in_per_in and sqr_avail_water_8pct_in_per_in.
+
+- id: sd_sqr_awc_3pct_in_per_in
+  name: Available water capacity of restored silt loam at 3% organic matter
+  group: Site design - soil quality restoration
+  value: 0.2
+  units: in/in
+  status: adopted
+  applies_to:
+  - '3.3'
+  - '4.5'
+  - '5.3'
+  source: 7.03 Table C5-S6-6 (2016, Hudson 1994); 5.03 Table 5.03-1-2 (2024)
+  notes: 1% and 8% are sqr_avail_water_1pct_in_per_in and sqr_avail_water_8pct_in_per_in.
+
+- id: sd_sqr_awc_4pct_in_per_in
+  name: Available water capacity of restored silt loam at 4% organic matter
+  group: Site design - soil quality restoration
+  value: 0.24
+  units: in/in
+  status: adopted
+  applies_to:
+  - '3.3'
+  - '4.5'
+  - '5.3'
+  source: 7.03 Table C5-S6-6 (2016, Hudson 1994); 5.03 Table 5.03-1-2 (2024)
+  notes: 1% and 8% are sqr_avail_water_1pct_in_per_in and sqr_avail_water_8pct_in_per_in.
+
+- id: sd_sqr_awc_5pct_in_per_in
+  name: Available water capacity of restored silt loam at 5% organic matter
+  group: Site design - soil quality restoration
+  value: 0.28
+  units: in/in
+  status: adopted
+  applies_to:
+  - '3.3'
+  - '4.5'
+  - '5.3'
+  source: 7.03 Table C5-S6-6 (2016, Hudson 1994); 5.03 Table 5.03-1-2 (2024)
+  notes: 1% and 8% are sqr_avail_water_1pct_in_per_in and sqr_avail_water_8pct_in_per_in.
+
+- id: sd_sqr_awc_6pct_in_per_in
+  name: Available water capacity of restored silt loam at 6% organic matter
+  group: Site design - soil quality restoration
+  value: 0.31
+  units: in/in
+  status: adopted
+  applies_to:
+  - '3.3'
+  - '4.5'
+  - '5.3'
+  source: 7.03 Table C5-S6-6 (2016, Hudson 1994); 5.03 Table 5.03-1-2 (2024)
+  notes: 1% and 8% are sqr_avail_water_1pct_in_per_in and sqr_avail_water_8pct_in_per_in.
+
+- id: sd_sqr_awc_7pct_in_per_in
+  name: Available water capacity of restored silt loam at 7% organic matter
+  group: Site design - soil quality restoration
+  value: 0.35
+  units: in/in
+  status: adopted
+  applies_to:
+  - '3.3'
+  - '4.5'
+  - '5.3'
+  source: 7.03 Table C5-S6-6 (2016, Hudson 1994); 5.03 Table 5.03-1-2 (2024)
+  notes: 1% and 8% are sqr_avail_water_1pct_in_per_in and sqr_avail_water_8pct_in_per_in.
+
+- id: sd_sqr_om_preferred_pct
+  name: Preferred organic matter content of restored topsoil
+  group: Site design - soil quality restoration
+  value: 3-5
+  units: '%'
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: 7.03 Part A (2016)
+  notes: Minimum is sqr_om_min_pct.
+
+- id: sd_sqr_clay_max_pct
+  name: Highest clay content of the A-horizon in a healthy soil profile
+  group: Site design - soil quality restoration
+  value: 25
+  units: '%'
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: 7.03 Part F (2016)
+
+- id: sd_sqr_water_table_sep_ft
+  name: Separation from the normal high water table for a healthy soil profile
+  group: Site design - soil quality restoration
+  value: 2
+  units: ft
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: 7.03 Part F (2016)
+
+- id: sd_sqr_perc_alt_in_hr
+  name: Percolation rate that lets a thinner undisturbed topsoil count as a healthy soil profile (Method 2)
+  group: Site design - soil quality restoration
+  value: 1
+  units: in/hr
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: 7.03 Part F, Method 2 (2016)
+
+- id: sd_sqr_stone_max_in
+  name: Largest stones, clods and debris left in restored soil
+  group: Site design - soil quality restoration
+  value: 1
+  units: in
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: 7.03 Methods 4-7 (2016)
+  notes: Half that (sd_sqr_stone_max_lawn_in) in residential lawns and turf.
+
+- id: sd_sqr_stone_max_lawn_in
+  name: Largest stones, clods and debris left in restored soil for residential lawns and turf
+  group: Site design - soil quality restoration
+  value: 0.5
+  units: in
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: 7.03 Methods 4-7 (2016)
+
+- id: sd_sqr_m5_scarify_in
+  name: Scarify existing soil this deep before respreading 4 to 7 in of topsoil (Method 5)
+  group: Site design - soil quality restoration
+  value: 1-4
+  units: in
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: 7.03 Method 5; Table C5-S6-4 (2016)
+
+- id: sd_sqr_m6_till_in
+  name: Till subsoil this deep before spreading the topsoil and compost blend (Method 6)
+  group: Site design - soil quality restoration
+  value: 6
+  units: in
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: 7.03 Method 6 (2016)
+
+- id: sd_sqr_m7_compost_in
+  name: Compost spread before tilling to build a profile where topsoil is absent (Method 7)
+  group: Site design - soil quality restoration
+  value: 2
+  units: in
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: 7.03 Method 7; Table C5-S6-4 (2016)
+
+- id: sd_sqr_m8_aerate_in
+  name: Minimum core aeration depth for existing lawns (Method 8); 6 to 8 in preferred
+  group: Site design - soil quality restoration
+  value: 4
+  units: in
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: 7.03 Method 8 (2016)
+
+- id: sd_sqr_sand_rate_clay
+  name: Largest sand amendment rate in 7.03 (clay soil), cubic yards of sand per cubic yard of soil
+  group: Site design - soil quality restoration
+  value: 3.5
+  units: CY/CY
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: 7.03 Table C5-S6-5 (2016)
+  notes: Silt loam 0.35; clay loam and silty clay loam 0.50; sandy clay loam 0.80; sandy clay and silty clay 1.75. Test site soils; actual rates
+    should be lower.
+
+- id: sd_sqr_monitor_rain_in
+  name: Rain depth that triggers an inspection until vegetation on restored soil is established
+  group: Site design - soil quality restoration
+  value: 0.5
+  units: in
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: 7.03 Part J (2016)
+
+- id: sd_sqr_shovel_hole_area_sf
+  name: Minimum area of each shovel test hole
+  group: Site design - soil quality restoration
+  value: 1
+  units: sf
+  status: proposed
+  applies_to:
+  - '3.3'
+  - '12.4'
+  source: 7.03 Part I (2016)
+
+- id: sd_cn_woods_poor_hsg_a
+  name: Curve number, woods in poor hydrologic condition, HSG A
+  group: Site design - natural areas
+  value: 45
+  units: ''
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: NRCS TR-55 Table 2-2c (1986); 2.05 and 2.07 (legacy) list woods curve numbers
+  notes: 'Use as a credit for preserved or restored woods is proposed. Poor: litter, small trees and brush destroyed by heavy grazing or regular
+    burning; fair: grazed but not burned, some litter; good: protected from grazing, litter and brush cover the soil.'
+
+- id: sd_cn_woods_poor_hsg_b
+  name: Curve number, woods in poor hydrologic condition, HSG B
+  group: Site design - natural areas
+  value: 66
+  units: ''
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: NRCS TR-55 Table 2-2c (1986); 2.05 and 2.07 (legacy) list woods curve numbers
+  notes: 'Use as a credit for preserved or restored woods is proposed. Poor: litter, small trees and brush destroyed by heavy grazing or regular
+    burning; fair: grazed but not burned, some litter; good: protected from grazing, litter and brush cover the soil.'
+
+- id: sd_cn_woods_poor_hsg_c
+  name: Curve number, woods in poor hydrologic condition, HSG C
+  group: Site design - natural areas
+  value: 77
+  units: ''
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: NRCS TR-55 Table 2-2c (1986); 2.05 and 2.07 (legacy) list woods curve numbers
+  notes: 'Use as a credit for preserved or restored woods is proposed. Poor: litter, small trees and brush destroyed by heavy grazing or regular
+    burning; fair: grazed but not burned, some litter; good: protected from grazing, litter and brush cover the soil.'
+
+- id: sd_cn_woods_poor_hsg_d
+  name: Curve number, woods in poor hydrologic condition, HSG D
+  group: Site design - natural areas
+  value: 83
+  units: ''
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: NRCS TR-55 Table 2-2c (1986); 2.05 and 2.07 (legacy) list woods curve numbers
+  notes: 'Use as a credit for preserved or restored woods is proposed. Poor: litter, small trees and brush destroyed by heavy grazing or regular
+    burning; fair: grazed but not burned, some litter; good: protected from grazing, litter and brush cover the soil.'
+
+- id: sd_cn_woods_fair_hsg_a
+  name: Curve number, woods in fair hydrologic condition, HSG A
+  group: Site design - natural areas
+  value: 36
+  units: ''
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: NRCS TR-55 Table 2-2c (1986); 2.05 and 2.07 (legacy) list woods curve numbers
+  notes: 'Use as a credit for preserved or restored woods is proposed. Poor: litter, small trees and brush destroyed by heavy grazing or regular
+    burning; fair: grazed but not burned, some litter; good: protected from grazing, litter and brush cover the soil.'
+
+- id: sd_cn_woods_fair_hsg_b
+  name: Curve number, woods in fair hydrologic condition, HSG B
+  group: Site design - natural areas
+  value: 60
+  units: ''
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: NRCS TR-55 Table 2-2c (1986); 2.05 and 2.07 (legacy) list woods curve numbers
+  notes: 'Use as a credit for preserved or restored woods is proposed. Poor: litter, small trees and brush destroyed by heavy grazing or regular
+    burning; fair: grazed but not burned, some litter; good: protected from grazing, litter and brush cover the soil.'
+
+- id: sd_cn_woods_fair_hsg_c
+  name: Curve number, woods in fair hydrologic condition, HSG C
+  group: Site design - natural areas
+  value: 73
+  units: ''
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: NRCS TR-55 Table 2-2c (1986); 2.05 and 2.07 (legacy) list woods curve numbers
+  notes: 'Use as a credit for preserved or restored woods is proposed. Poor: litter, small trees and brush destroyed by heavy grazing or regular
+    burning; fair: grazed but not burned, some litter; good: protected from grazing, litter and brush cover the soil.'
+
+- id: sd_cn_woods_fair_hsg_d
+  name: Curve number, woods in fair hydrologic condition, HSG D
+  group: Site design - natural areas
+  value: 79
+  units: ''
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: NRCS TR-55 Table 2-2c (1986); 2.05 and 2.07 (legacy) list woods curve numbers
+  notes: 'Use as a credit for preserved or restored woods is proposed. Poor: litter, small trees and brush destroyed by heavy grazing or regular
+    burning; fair: grazed but not burned, some litter; good: protected from grazing, litter and brush cover the soil.'
+
+- id: sd_cn_woods_good_hsg_a
+  name: Curve number, woods in good hydrologic condition, HSG A
+  group: Site design - natural areas
+  value: 30
+  units: ''
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: NRCS TR-55 Table 2-2c (1986); 2.05 and 2.07 (legacy) list woods curve numbers
+  notes: 'Use as a credit for preserved or restored woods is proposed. Poor: litter, small trees and brush destroyed by heavy grazing or regular
+    burning; fair: grazed but not burned, some litter; good: protected from grazing, litter and brush cover the soil.'
+
+- id: sd_cn_woods_good_hsg_b
+  name: Curve number, woods in good hydrologic condition, HSG B
+  group: Site design - natural areas
+  value: 55
+  units: ''
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: NRCS TR-55 Table 2-2c (1986); 2.05 and 2.07 (legacy) list woods curve numbers
+  notes: 'Use as a credit for preserved or restored woods is proposed. Poor: litter, small trees and brush destroyed by heavy grazing or regular
+    burning; fair: grazed but not burned, some litter; good: protected from grazing, litter and brush cover the soil.'
+
+- id: sd_cn_woods_good_hsg_c
+  name: Curve number, woods in good hydrologic condition, HSG C
+  group: Site design - natural areas
+  value: 70
+  units: ''
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: NRCS TR-55 Table 2-2c (1986); 2.05 and 2.07 (legacy) list woods curve numbers
+  notes: 'Use as a credit for preserved or restored woods is proposed. Poor: litter, small trees and brush destroyed by heavy grazing or regular
+    burning; fair: grazed but not burned, some litter; good: protected from grazing, litter and brush cover the soil.'
+
+- id: sd_cn_woods_good_hsg_d
+  name: Curve number, woods in good hydrologic condition, HSG D
+  group: Site design - natural areas
+  value: 77
+  units: ''
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: NRCS TR-55 Table 2-2c (1986); 2.05 and 2.07 (legacy) list woods curve numbers
+  notes: 'Use as a credit for preserved or restored woods is proposed. Poor: litter, small trees and brush destroyed by heavy grazing or regular
+    burning; fair: grazed but not burned, some litter; good: protected from grazing, litter and brush cover the soil.'
+
+- id: sd_cn_brush_good_hsg_b
+  name: Curve number, brush (weeds and brush, brush the major element) in good condition, HSG B
+  group: Site design - natural areas
+  value: 48
+  units: ''
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: NRCS TR-55 Table 2-2c (1986)
+  notes: 'HSG A-D: 30/48/65/73 (good).'
+
+- id: sd_na_min_area_ac
+  name: Smallest preserved or restored natural area that can earn the natural area credit
+  group: Site design - natural areas
+  value: 0.25
+  units: ac
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: Proposed for committee review (no ISWMM source)
+  notes: Smaller areas still count as pervious if they meet the open-space soil rule.
+
+- id: sd_na_min_width_ft
+  name: Narrowest preserved or restored natural area that can earn the natural area credit
+  group: Site design - natural areas
+  value: 35
+  units: ft
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: Proposed for committee review (no ISWMM source)
+  notes: Narrow strips are easily damaged and invaded; buffers along streams follow the stream buffer rule.
+
+- id: sd_tsi_invasive_max_pct
+  name: Highest cover of invasive woody plants (e.g., bush honeysuckle, buckthorn) in woods credited as good condition after timber stand improvement
+  group: Site design - natural areas
+  value: 10
+  units: '%'
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: Proposed for committee review (no ISWMM source)
+
+- id: sd_tsi_ground_cover_min_pct
+  name: Lowest ground cover (living plants plus leaf litter) in woods credited as good condition
+  group: Site design - natural areas
+  value: 75
+  units: '%'
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: Proposed for committee review (no ISWMM source); matches the TR-55 good-condition description
+
+- id: sd_tree_protect_radius_ft_per_in
+  name: Tree protection zone radius per inch of trunk diameter at breast height (or the drip line, whichever is larger)
+  group: Site design - natural areas
+  value: 1
+  units: ft
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: Proposed for committee review; common arboriculture practice. 7.03 (2016) says only to avoid compacting, filling or deep tilling under
+    the drip line.
+
+- id: sd_tree_flat_deciduous_cf
+  name: Flat WQv credit per newly planted deciduous tree (flat method)
+  group: Site design - trees
+  value: 10
+  units: cf
+  status: proposed
+  applies_to:
+  - '4.5'
+  - '8.4'
+  source: Lead's BMP Comparison Calculator (TR55.CONFIG.treePlanting)
+  notes: 7.04 canopy method gives 4 to 8 cf per deciduous tree.
+
+- id: sd_tree_flat_evergreen_cf
+  name: Flat WQv credit per newly planted evergreen tree (flat method)
+  group: Site design - trees
+  value: 20
+  units: cf
+  status: proposed
+  applies_to:
+  - '4.5'
+  - '8.4'
+  source: Lead's BMP Comparison Calculator (TR55.CONFIG.treePlanting)
+  notes: 7.04 canopy method gives 11 to 24 cf per conifer.
+
+- id: sd_tree_flat_preserved_cf
+  name: Flat WQv credit per preserved existing tree (flat method)
+  group: Site design - trees
+  value: 20
+  units: cf
+  status: proposed
+  applies_to:
+  - '4.5'
+  - '8.4'
+  source: Lead's BMP Comparison Calculator (TR55.Canopy.volumeCredit)
+
+- id: sd_tree_min_caliper_in
+  name: Smallest planted tree that can earn a tree credit (trunk caliper)
+  group: Site design - trees
+  value: 1.5
+  units: in
+  status: proposed
+  applies_to:
+  - '4.5'
+  - '8.4'
+  source: Proposed for committee review (no ISWMM source)
+
+- id: sd_tree_preserved_min_dbh_in
+  name: Smallest preserved tree that can earn a tree credit (trunk diameter at breast height)
+  group: Site design - trees
+  value: 6
+  units: in
+  status: proposed
+  applies_to:
+  - '4.5'
+  - '8.4'
+  source: Proposed for committee review (no ISWMM source)
+
+- id: sd_tree_replace_period_yr
+  name: Period during which a credited tree that dies must be replaced
+  group: Site design - trees
+  value: 3
+  units: yr
+  status: proposed
+  applies_to:
+  - '4.5'
+  - '8.4'
+  source: Proposed for committee review; longer than the common 1-year planting warranty (veg_woody_warranty_yr)
+
+- id: sd_disc_roof_max_sf_per_downspout
+  name: Largest roof area draining to one disconnected downspout
+  group: Site design - disconnection
+  value: 1000
+  units: sf
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: Proposed for committee review (no ISWMM source); similar limits are used in other state manuals
+
+- id: sd_disc_min_flow_length_ft
+  name: Shortest pervious flow path below a disconnected downspout or pavement edge
+  group: Site design - disconnection
+  value: 25
+  units: ft
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: Proposed for committee review (no ISWMM source)
+  notes: The soil storage area check usually governs. Some state manuals use longer paths (Maryland 75 ft).
+
+- id: sd_disc_foundation_offset_ft
+  name: Release roof runoff at least this far from a building foundation
+  group: Site design - disconnection
+  value: 5
+  units: ft
+  status: proposed
+  applies_to:
+  - '4.5'
+  source: Proposed for committee review (no ISWMM source)
+
+- id: sd_disc_cn_imp_max_pct
+  name: Total impervious share below which the TR-55 disconnected-impervious curve number adjustment may be used
+  group: Site design - disconnection
+  value: 30
+  units: '%'
+  status: proposed
+  applies_to:
+  - '4.5'
+  - '4.8'
+  source: TR-55 Figure 2-4 (1986); 2.05 Figure C3-S5-4 and 2.07 Eq C3-S8-1 (legacy)

@@ -140,7 +140,8 @@ more rain than lawns on graded soil. They also give habitat, shade and space for
 - Protect preserved areas during construction with fencing and keep equipment, stockpiles and traffic out. See
   [Construction and protection](principles/construction.md).
 - Keep preserved areas in easements, outlots or common areas so they stay natural after the site is sold.
-- Credit methods for preserved natural areas, timber stand improvement and tree planting are being developed on
+- Credit methods for preserved natural areas, timber stand improvement and tree planting are proposed on the
+  [Site design practices](../site-design/index.md) pages, for committee review. All credit rules are summarized on
   [Credits for site design](../hydrology/credits.md).
 
 !!! note "Proposed addition (not in 1.04)"

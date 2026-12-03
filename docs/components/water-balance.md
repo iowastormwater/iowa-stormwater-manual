@@ -1,75 +1,68 @@
 # Water balance
 
-A water balance checks whether a wet pond, a stormwater wetland or a cistern will hold enough water
-through dry months. It adds up what comes in (rain, runoff, baseflow) and what goes out (infiltration,
-evaporation, plant use, overflow, and for cisterns, water use) month by month. This page is for
-designers of permanent-pool practices and harvesting systems.
+A water balance checks month by month whether a wet pond, stormwater wetland or cistern keeps
+enough water, by adding what comes in and subtracting what goes out. This page is for designers of
+permanent-pool practices and harvesting systems.
 
 !!! warning "Not yet updated"
     This section still relies on the 2009-era text (9.05, old Chapter 3 Section 13, re-issued 2023).
-    The outline below lists what the updated section should cover. Until it is written, use the
-    original text below or the original PDF with care. Where it conflicts with a current chapter, the
-    current chapter governs. Rainwater harvesting has its own current daily simulation in
-    [Rainwater harvesting](../reuse/rainwater-harvesting.md) (6.03, 2025).
+    The proposed outline below shows what the updated section will cover. Where the old text
+    conflicts with a current chapter, the current chapter governs. Rainwater harvesting has its own
+    current daily simulation in [Rainwater harvesting](../reuse/rainwater-harvesting.md) (6.03, 2025).
 
-## What the updated section should cover
+## Proposed outline
 
-### When a water balance is needed
+1. **When a water balance is needed**: wet ponds and wetlands (to keep the pool and planting zones
+   wet), cisterns, and any practice with a liner question.
+2. **The method**: the balance equation and each term in plain words, with runoff from the WQv page
+   and infiltration by Darcy's law.
+3. **Design condition**: a dry year or drought to design for, and an acceptable drawdown tied to
+   wetland planting zones.
+4. **One method for all**: shared with harvesting, where water use replaces evapotranspiration.
+5. **Winter**: ice stops evaporation, frozen soil stops infiltration, snowmelt is a large spring
+   inflow, and a pool lowered in fall should still protect plants.
+6. **Data**: Iowa monthly rainfall and evaporation from current sources.
+7. **Example and calculator**: an Iowa monthly example (average and dry year) and a calculator.
 
-- [Wet ponds](../detention/wet-ponds.md) and [stormwater wetlands](../detention/wetlands.md) (to keep
-  the permanent pool and planting zones wet); cisterns ([Rainwater harvesting](../reuse/rainwater-harvesting.md));
-  any practice with a liner question.
+## Key points from the current text
 
-### The method
+- Change in pool volume: \( \Delta V = (P + R + B_f) - (I + E + E_t + O) \) (old text).
+- Runoff Q = 0.9 x P x Rv; the 0.9 accounts for storms under 0.1 in that make no runoff; WinTR-55
+  can be used instead (old text). Use Rv = {{ v('rv_intercept', 'value') }} +
+  {{ v('rv_slope', 'value') }} x I from the [WQv](../hydrology/water-quality-volume.md) page.
+- Infiltration I = A x Kh x Gh, with Gh = 1.0 for bottoms and 0.5 for sides steeper than about 4:1;
+  rates from [Site evaluation](../infiltration/site-evaluation.md) (old text).
+- Iowa pan evaporation data cover May-September only; wetland evapotranspiration is poorly
+  documented; overflow is ignored for average conditions (old text).
 
-- KEEP the basic equation \( \Delta V = (P + R + B_f) - (I + E + E_t + O) \) and each term, in plain words.
-- UPDATE runoff: use Rv from the [WQv](../hydrology/water-quality-volume.md) page
-  (Rv = {{ v('rv_intercept', 'value') }} + {{ v('rv_slope', 'value') }} x I) and fix the reversed
-  definition ("ratio of rainfall to runoff").
-- KEEP infiltration by Darcy's law with a gradient of 1.0 for bottoms and 0.5 for sides steeper than
-  4:1; link [Site evaluation](../infiltration/site-evaluation.md) for rates.
-- ADD: a design condition (for example a dry year or a 1-in-10 drought) and an acceptable drawdown
-  tied to wetland planting zones. *(proposed addition; committee to set)*
-- ADD: one method shared with harvesting, where demand replaces evapotranspiration.
-- :material-snowflake: **Winter:** ice cover stops evaporation; frozen soils stop infiltration;
-  snowmelt is a large spring inflow; a pool lowered in fall for ice should still protect plants.
-  *(proposed addition)*
+## Main updates needed
 
-### Data
+- Add a design condition, a drawdown target, an example and winter guidance (none in the source).
+- Fix the reversed Rv definition and other wording errors.
+- Update data links to current sources.
+- Build the monthly water balance calculator.
 
-- Iowa monthly precipitation and lake evaporation from current sources (Iowa Environmental Mesonet;
-  NOAA NCEI), with working links. Note that Iowa pan evaporation data cover May to September only.
-
-### Example and tool
-
-- An Iowa worked example (monthly, average and dry year) and a monthly water balance calculator
-  (drainage area, Rv or curve number, pool stage-storage, soil or liner, station). See [Tools](../tools/index.md).
-
-## What the current text says
-
-- A water balance should be done for wet ponds and constructed wetlands; a rigorous balance is
-  beyond the scope of the manual (old text).
-- Change in pool volume = inflows (rain, runoff, baseflow) minus outflows (infiltration,
-  evaporation, evapotranspiration, overflow) (old text).
-- Runoff Q = 0.9 x P x Rv; the 0.9 accounts for the 8-9% of storms under 0.1 in that make no runoff;
-  WinTR-55 can be used instead (old text).
-- Infiltration I = A x Kh x Gh, with Gh = 1.0 for bottoms and 0.5 for sides steeper than about 4:1 (old text).
-- Monthly evaporation for Iowa from pan data (May-September); wetland evapotranspiration is poorly
-  documented; overflow ignored for average conditions (old text).
-
-## Updates needed
-
-- Fix the reversed Rv definition; define Q/P; "two other methods have been proposed" but one is given.
-- Update links (Mesonet climodat path changed; "National Climatic Data Center" is now NCEI; a likely
-  dead Iowa agriculture climatology link) and the old "Chapter 5" reference (now
-  [Site evaluation](../infiltration/site-evaluation.md)).
-- Gaps: no example, no design condition, no drawdown target, no winter, no climate variability.
+??? info "Detailed notes for the writers"
+    - Practices: [Wet ponds](../detention/wet-ponds.md), [stormwater wetlands](../detention/wetlands.md),
+      [Rainwater harvesting](../reuse/rainwater-harvesting.md).
+    - Design condition, for example a 1-in-10 drought. *(proposed addition; committee to set)*
+    - :material-snowflake: **Winter** items in the outline are *(proposed addition)*.
+    - Data: Iowa Environmental Mesonet and NOAA NCEI, with working links. The Mesonet climodat path
+      changed; "National Climatic Data Center" is now NCEI; an Iowa agriculture climatology link is
+      likely dead.
+    - Calculator inputs: drainage area, Rv or curve number, pool stage-storage, soil or liner,
+      station. See [Tools](../tools/index.md).
+    - Corrections: Rv is defined backwards ("ratio of rainfall to runoff"); define Q/P; "two other
+      methods have been proposed" but one is given; old "Chapter 5" reference is now
+      [Site evaluation](../infiltration/site-evaluation.md). The old text also calls a rigorous
+      balance "beyond the scope of the manual"; drop that and add climate variability.
 
 ## Related pages
 
 - [Wet ponds](../detention/wet-ponds.md) and [Stormwater wetlands](../detention/wetlands.md)
 - [Rainwater harvesting](../reuse/rainwater-harvesting.md)
 - [Rainfall](../hydrology/rainfall.md)
+- [Water quality volume](../hydrology/water-quality-volume.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

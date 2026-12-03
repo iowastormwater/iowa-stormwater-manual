@@ -1,134 +1,124 @@
 # Sand and media filters
 
-Sand filters treat runoff by settling it in a chamber and then passing it through a bed of sand
-before it leaves through an underdrain. They suit small, highly paved sites (parking lots, fueling
-areas, dense downtown blocks) where there is no room or no suitable soil for vegetated practices. This
-page covers the surface, perimeter and underground variants, for designers, reviewers and the
-facility owners who maintain them.
+Sand filters settle runoff in a chamber, then pass it through a sand bed to an underdrain. They suit
+small, highly paved sites (parking lots, fueling areas, downtown blocks) with no room or soil for
+vegetated practices. This page covers surface, perimeter and underground filters for designers,
+reviewers and owners.
 
 !!! warning "Not yet updated"
-    This section still relies on the 2009 text (old Chapter 6, numbered 10.01-10.03). The outline
-    below lists what the updated section should cover. Until it is written, use the original text
-    below or the original PDF with care, and do **not** copy the 2009 worked example: it has
-    calculation errors that undersize pipes (see Updates needed). Where it conflicts with a current
-    chapter, the current chapter governs.
+    This section still relies on the 2009 text (old Chapter 6, numbered 10.01-10.03). The proposed
+    outline below shows what the updated section will cover. Where the old text conflicts with a
+    current chapter, the current chapter governs. Do **not** copy the 2009 worked example: its
+    errors undersize pipes (C-073).
 
-## What the updated section should cover
+## Proposed outline
 
-### At a glance
+1. **At a glance**: filtration for WQv (no Rev unless it exfiltrates); uses, head needed, cost,
+   maintenance effort and winter performance; a table comparing surface, perimeter and underground
+   filters.
+2. **When to use it**: highly paved sites and small drainage areas; lined filters at hotspots; when
+   bioretention or a proprietary filter fits better; snow storage kept away from the filter.
+3. **Design criteria**: offline with a bypass, storage and sedimentation chamber, sand depth and
+   drain time, liners, safety, and frost protection with a bypass that works when frozen.
+4. **Sizing**: filter area by Darcy's law, sedimentation area with corrected coefficients, a new
+   checked example and a sand filter calculator.
+5. **Vegetation and materials**: one sand specification, underdrain stone and pipe, and
+   salt-tolerant turf on surface filters.
+6. **Construction**: build after the site is stable, protect the sand, test vaults for
+   watertightness.
+7. **Operation and maintenance**: the 2009 table without duplicates, plus spring removal of
+   traction sand and a low-salt plan for the drainage area.
+8. **Cost**: real cost ranges (the 2009 text says only "relatively costly").
+9. **Credits**: WQv treatment credit.
+10. **Design checklist**: generated from the tagged criteria.
 
-- Function (filtration; WQv; no Rev unless it exfiltrates), typical uses (ultra-urban sites,
-  hotspots with a liner, retrofits), site limits (head needed, drainage area), cost, maintenance
-  effort and winter performance. A table comparing surface, perimeter and underground filters.
+## Key points from the current text
 
-### When to use it
+- Not for residential use. Surface filter up to 10 ac, perimeter up to 2 ac, underground about 1 ac
+  (open, C-040); site slope 6% or less; head 5 ft (surface) or 2-3 ft (perimeter) (2009 text).
+- Exfiltration only on HSG A soils, with separation of {{ v('gw_separation_ft') }}; no exfiltration
+  from hotspots.
+- Offline, with a bypass for the 10-year storm (25-year in one step; open, C-040); storage at least
+  0.75 WQv; sedimentation chamber 25% of WQv (surface) or 50% (perimeter, underground) (2009 text).
+- Filter area by Darcy's law with sand k = 3.5 ft/day; filter drains within 40 hr; sand 18 in
+  (24 in or less); average head half the maximum (6 ft or less) (2009 text).
+- Maintenance: remove sediment when the chamber is 50% full or holds 6 in; replace the top 2-3 in of
+  sand when ponding lasts over 48 hr, typically every 3-5 years (2009 text).
+- Sand filters do not remove chloride, and winter traction sand clogs the surface.
 
-- KEEP: highly impervious sites; small drainage areas by variant (open, C-040: surface 2-10 ac,
-  perimeter 2 ac, underground about 1 ac); enough head; build only after the site is stabilized;
-  hotspots must not exfiltrate (lined filter).
-- UPDATE: exfiltration screening links to [Site evaluation](../infiltration/site-evaluation.md)
-  (separation {{ v('gw_separation_ft') }}, adopted).
-- ADD: when [bioretention](bioretention.md) or a [proprietary filter](proprietary-filters.md) is the
-  better choice. ADD enhanced media (for example iron-enhanced sand for dissolved phosphorus) as an
-  option to research.
-- ADD :material-snowflake: **Winter:** sand filters do not remove chloride; winter traction sand and
-  plowed snow clog the sand surface. Keep snow storage away from the filter and its drainage area, or
-  provide pretreatment sized for winter sand. *(proposed addition)*
+## Main updates needed
 
-### Design criteria
-
-Tag each criterion with an [emphasis level](../about/emphasis-levels.md).
-
-- KEEP: offline design with a bypass for larger storms (link
-  [Flow splitters and diversions](../components/flow-splitters.md)); total storage at least 0.75 WQv;
-  sedimentation chamber at least 25% of WQv (surface) or 50% (perimeter and underground); sand depth
-  18 in; filter drains within 40 hr.
-- UPDATE: one bypass design storm (10-year vs 25-year, C-040); one sand specification, from
-  [Underdrains, aggregates and media](../components/underdrains-media.md) (Iowa DOT 4110 Gradation 1
-  vs "Fine Aggregate No. 10", C-040).
-- KEEP site-specific items: liners in karst and for aquifer protection; 24 hr drain time for
-  coldwater streams.
-- KEEP and update safety: fencing, locked grates; ADD confined-space entry for vaults (link
-  [Safety and access](../planning/principles/safety.md)).
-- ADD :material-snowflake: **Winter:** set the filter bed or vault below the frost line or insulate
-  it; keep the underdrain outlet free-draining and protected from ice; plan for a frozen-condition
-  bypass.
-
-### Sizing
-
-- KEEP the filter area by Darcy's law, \( A_f = \dfrac{WQv \cdot d_f}{k\,(h_f + d_f)\,t_f} \) with
-  the 2009 sand \( k \) of 3.5 ft/day (field values 0.5-2.7 ft/day; compare the bioretention media
-  {{ v('bio_media_k_ft_day') }}). Check whether one \( k \) should apply to all sand media.
-- KEEP the sedimentation area (Camp-Hazen) with the **corrected** coefficients (see Updates needed);
-  link [Forebays](../pretreatment/forebays.md), which use the same settling method.
-- Link the WQv peak to [WQv](../hydrology/water-quality-volume.md), and orifices and weirs to
-  [Outlet structures](../components/outlets.md).
-- A new, checked worked example and a sand filter calculator (WQv, diversion, filter area,
-  sedimentation area, volume split, head check). See [Tools](../tools/index.md).
-
-### Vegetation and materials
-
-- Sand, underdrain stone and pipe from the shared [media and aggregates](../components/underdrains-media.md) page.
-- Grass cover on surface filters: link the [plant database](../planning/vegetation.md).
-  :material-snowflake: **Winter:** salt-tolerant turf on surface filters next to salted pavement.
-
-### Construction
-
-- KEEP: build after the site is stabilized; watertightness test for vaults. ADD: protect the sand
-  from sediment until the site is stable; as-built elevations.
-
-### Operation and maintenance
-
-- KEEP the 2009 table (remove sediment when the chamber is 50% full or holds 6 in; replace the top
-  2-3 in of sand when ponding lasts over 48 hr, typically every 3-5 years; maintenance agreement;
-  underground: check the water level quarterly, remove oil about every 6 months). Remove duplicate rows.
-- :material-snowflake: **Winter:** spring removal of traction sand from the sedimentation chamber
-  and filter surface; keep grates and the bypass clear of ice; follow a low-salt plan for the
-  drainage area. Link [Winter operations and low-salt design](../planning/principles/winter.md).
-
-### Cost, credits and checklist
-
-- ADD cost ranges (the 2009 text says only "relatively costly"); credits; checklist.
-
-## What the current text says
-
-- Removal rates used for design: TSS 80%, TP 50%, TN 25%, fecal coliform 40%, metals 50% (2009 text).
-- Not for residential use; surface filter up to 10 ac, perimeter up to 2 ac, underground about 1 ac
-  (5 ac maximum); site slope 6% or less; head 5 ft (surface) or 2-3 ft (perimeter) (2009 text).
-- 2 ft to seasonal high water table when exfiltrating; HSG A soils for exfiltration; no exfiltration
-  from hotspots (2009 text).
-- Offline; bypass storm 10-year (25-year in one step); storage at least 0.75 WQv; sedimentation
-  chamber 25% of WQv (surface) or 50% (perimeter, underground) (2009 text).
-- Filter area by Darcy's law with k = 3.5 ft/day, filter time 40 hr or less, sand 18 in (24 in or
-  less), average head half the maximum (6 ft or less) (2009 text).
-- Sand: washed medium sand with 3 in topsoil; underdrain 6 in (surface) or 4 in (perimeter)
-  perforated pipe at 1% or more in Iowa DOT No. 3 stone (2009 text).
-- Underground filter: baffle, flow spreader, 6 in Schedule 40 underdrain, ventilation grate, vault
-  watertightness test (2009 text).
-
-## Updates needed
-
-!!! warning "Correction: errors in the 2009 worked example (C-073)"
-    - The orifice calculations use g = 62.2 ft/s^2; it should be 32.2 ft/s^2. With the correct value
-      the low-flow pipe needs about 9-10 in (not 8 in) and the outlet pipe about 18 in (not 15 in).
-    - Equation C6-S2-4 should read \( A_s = 0.0081 \cdot WQv \), not 0.081, and the settling
-      velocities are swapped (0.0004 fps gives 0.066 for under 75% impervious; 0.0033 fps gives
-      0.0081 for 75% or more).
-    - The head \( h_s \) is computed with 40 sq ft instead of about 402-416 sq ft; \( V_f \) uses
-      \( d_f \) = 2 ft for a 1.5 ft design; "(1/2 ft/in)" should be 1/12; "0.004" should be 0.04.
-
-    These corrections come from the review notes and the register; recheck them when the example is
-    rebuilt.
-
-- Other errors: Step 5b cites the sand gradation table for diversion; "Table 2F-3-1" numbering from
-  another manual; AASHTO M252 is polyethylene, not PVC; Iowa DOT No. 3 stone given two sizes (C-040).
-- Old Rv tables and old CPv and overbank definitions: replace with links to the
-  [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md).
-- "SUDAS 9040 for filter media" likely wrong (9040 is erosion and sediment control): verify.
-- Removal rates from 1996-2000: update to the International Stormwater BMP Database.
-- Merge S1 and S3 (near-duplicate descriptions); move diversion text to
+- Rebuild the worked example; the 2009 one has errors that undersize pipes (C-073).
+- Settle one bypass storm and one sand specification (C-040).
+- Replace old Rv tables and CPv definitions with links to the sizing criteria.
+- Update 1996-2000 removal rates to the International Stormwater BMP Database.
+- Merge the near-duplicate surface and underground descriptions; move diversion text to
   [Flow splitters](../components/flow-splitters.md).
-- Gaps: winter (none in the source), cost, confined-space safety. Redraw the 1996 CWP schematics.
+- Add winter guidance (none in the source), cost and confined-space safety; redraw the 1996
+  schematics.
+
+??? info "Detailed notes for the writers"
+    Tag each criterion with an [emphasis level](../about/emphasis-levels.md).
+
+    !!! warning "Correction: errors in the 2009 worked example (C-073)"
+        - The orifice calculations use g = 62.2 ft/s^2; it should be 32.2 ft/s^2. With the correct
+          value the low-flow pipe needs about 9-10 in (not 8 in) and the outlet pipe about 18 in
+          (not 15 in).
+        - Equation C6-S2-4 should read \( A_s = 0.0081 \cdot WQv \), not 0.081, and the settling
+          velocities are swapped (0.0004 fps gives 0.066 for under 75% impervious; 0.0033 fps gives
+          0.0081 for 75% or more).
+        - The head \( h_s \) is computed with 40 sq ft instead of about 402-416 sq ft; \( V_f \)
+          uses \( d_f \) = 2 ft for a 1.5 ft design; "(1/2 ft/in)" should be 1/12; "0.004" should
+          be 0.04.
+
+        These corrections come from the review notes and the register; recheck them when the
+        example is rebuilt.
+
+    **When to use it.** Exfiltration screening: [Site evaluation](../infiltration/site-evaluation.md).
+    Compare with [bioretention](bioretention.md) and [proprietary filters](proprietary-filters.md).
+    Research enhanced media (for example iron-enhanced sand for dissolved phosphorus).
+    :material-snowflake: Keep snow storage away from the filter and its drainage area, or size
+    pretreatment for winter sand. *(proposed addition)*
+
+    **Design criteria.**
+
+    - Bypass: [Flow splitters and diversions](../components/flow-splitters.md).
+    - Sand: one specification on [Underdrains, aggregates and media](../components/underdrains-media.md)
+      (Iowa DOT 4110 Gradation 1 vs "Fine Aggregate No. 10", C-040). 2009 text: washed medium sand
+      with 3 in topsoil; underdrain 6 in (surface) or 4 in (perimeter) perforated pipe at 1% or more
+      in Iowa DOT No. 3 stone.
+    - Keep: liners in karst and for aquifer protection; 24 hr drain time for coldwater streams.
+    - Safety: fencing, locked grates, confined-space entry for vaults
+      ([Safety and access](../planning/principles/safety.md)).
+    - :material-snowflake: **Winter:** set the bed or vault below the frost line or insulate it;
+      keep the underdrain outlet free-draining.
+    - Underground filter (2009): baffle, flow spreader, 6 in Schedule 40 underdrain, ventilation
+      grate, vault watertightness test.
+
+    **Sizing.**
+
+    - Filter area \( A_f = \dfrac{WQv \cdot d_f}{k\,(h_f + d_f)\,t_f} \). The 2009 sand \( k \) is
+      3.5 ft/day (field values 0.5-2.7 ft/day; bioretention media uses {{ v('bio_media_k_ft_day') }}).
+      Check whether one \( k \) should apply to all sand media.
+    - Sedimentation area (Camp-Hazen) with the corrected coefficients; link
+      [Forebays](../pretreatment/forebays.md), which use the same method.
+    - Link [WQv](../hydrology/water-quality-volume.md), [Outlet structures](../components/outlets.md)
+      and the [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md).
+    - Calculator: WQv, diversion, filter area, sedimentation area, volume split, head check. See
+      [Tools](../tools/index.md).
+
+    **Vegetation.** Grass cover from the [plant database](../planning/vegetation.md).
+
+    **Maintenance.** Maintenance agreement; underground filters: check the water level quarterly,
+    remove oil about every 6 months. Link
+    [Winter operations and low-salt design](../planning/principles/winter.md).
+
+    **Old removal rates (2009):** TSS 80%, TP 50%, TN 25%, fecal coliform 40%, metals 50%.
+
+    **Other errors:** Step 5b cites the sand gradation table for diversion; "Table 2F-3-1" numbering
+    from another manual; AASHTO M252 is polyethylene, not PVC; Iowa DOT No. 3 stone given two sizes
+    (C-040). "SUDAS 9040 for filter media" is likely wrong (9040 is erosion and sediment control):
+    verify.
 
 ## Related pages
 

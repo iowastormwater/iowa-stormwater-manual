@@ -1,67 +1,61 @@
 # Channel routing
 
-Channel routing tracks how a flood hydrograph changes as it moves down a channel: the peak gets lower
-and later as water is stored along the reach. Designers need it when modeling flows downstream of a
-site, for example in a [downstream assessment](../hydrology/downstream-assessment.md). This page is a
-reference for designers and reviewers who check those models.
+Channel routing tracks how a flood peak gets lower and later as it moves down a channel. Designers
+need it when modeling flows downstream of a site, for example in a
+[downstream assessment](../hydrology/downstream-assessment.md); this page is a reference for them and
+the reviewers who check their models.
 
 !!! warning "Not yet updated"
-    This section still relies on the old text (old Chapter 3 Section 10, re-issued 2023 but
-    unchanged in content). No current section covers channel routing. The outline below lists what
-    the updated section should cover. Until it is written, use the original text below or the
-    original PDF with care: several equations in it are printed wrong (see Updates needed). Where it
-    conflicts with a current chapter, the current chapter governs. Storage (reservoir) routing is on
-    [Storage routing](storage-routing.md).
+    This section still relies on the old text (old Chapter 3 Section 10, re-issued 2023 with no
+    content changes). The proposed outline below shows what the updated section will cover. Where
+    the old text conflicts with a current chapter, the current chapter governs. Several equations in
+    the old text are printed wrong (C-074). Storage routing is on [Storage routing](storage-routing.md).
 
-## What the updated section should cover
+## Proposed outline
 
-### When channel routing is needed
+1. **When channel routing is needed**: downstream assessments, large sites with long channels
+   between subareas, and regional detention.
+2. **Software**: which programs do it (TR-20, HEC-HMS and others), kept software-neutral.
+3. **Methods**: Muskingum and Muskingum-Cunge with correctly typed equations; when simple lag
+   routing is enough; when a hydraulic model (HEC-RAS) is needed.
+4. **Inputs and checks**: reach length, slope, Manning's n, representative cross-section, and
+   checks for numerical problems.
+5. **Spring flows**: snowmelt on frozen ground can drive the largest spring flows; when a
+   rain-on-snow check is useful.
+6. **Worked example and calculator**: a corrected Muskingum-Cunge example and a small calculator.
 
-- Downstream assessments to the point where the site is {{ v('downstream_ten_pct') }} of the
-  drainage area (link [Downstream assessment](../hydrology/downstream-assessment.md)); large sites
-  with long channels between subareas; regional detention.
-- Which software does it (TR-20, HEC-HMS and others): link [Modeling software](../hydrology/modeling-software.md);
-  keep the page software-neutral.
+## Key points from the current text
 
-### Methods
+- Muskingum coefficients C0, C1 and C2 sum to 1; x from 0 to 0.5; time step no more than the time
+  to peak divided by 5 (old text).
+- Muskingum-Cunge parameters: K = L / (m V0) and x = 0.5 [1 - Q0 / (T0 S0 m V0 L)] (old text).
+- Route downstream to the point where the site is {{ v('downstream_ten_pct') }} of the drainage area
+  ([Downstream assessment](../hydrology/downstream-assessment.md)).
+- The old detention design procedure in the same section (2- and 10-year predevelopment peaks,
+  "usually the Q5") is replaced by the current Unified Sizing Criteria (C-007).
 
-- KEEP: Muskingum and Muskingum-Cunge, with correctly typed equations, the rule that the routing
-  coefficients sum to 1, x between 0 and 0.5, and a time step no more than the time to peak divided
-  by 5.
-- ADD: when simple lag routing is enough, and when a hydraulic model (HEC-RAS) is needed.
-- ADD: a corrected Muskingum-Cunge worked example and a small calculator. See [Tools](../tools/index.md).
+## Main updates needed
 
-### Inputs and checks
-
-- Reach length, slope, Manning's n and cross-section; how to pick a representative section; checks
-  for numerical problems.
-- :material-snowflake: **Winter:** snowmelt on frozen ground can drive the largest spring flows in
-  Iowa channels; note when a rain-on-snow check is useful. *(proposed addition)*
-
-## What the current text says
-
-- Muskingum routing with coefficients C0, C1 and C2 that sum to 1; x from 0 to 0.5; time step no
-  more than the time to peak divided by 5 (old text).
-- Muskingum-Cunge parameters from channel properties: K = L / (m V0) and
-  x = 0.5 [1 - Q0 / (T0 S0 m V0 L)] (old text).
-- Worked example: reach length 2,420 ft, slope 0.001, n = 0.05 (old text; contains errors).
-- Storage routing, stage-storage, stage-discharge and a detention design procedure are in the same old
-  section; these now live on [Storage routing](storage-routing.md), [Outlet structures](outlets.md)
-  and the current detention pages.
-- The old detention design procedure (2- and 10-year predevelopment peaks, "usually the Q5") is
-  **replaced** by the current Unified Sizing Criteria (C-007).
-
-## Updates needed
-
-- Equation errors (C-074, superseded): (I2 + I2) should be (I1 + I2); garbled Muskingum coefficient
-  formulas; the storage-indication equation has a sign error; the frustum formula is garbled;
-  "10.2" should be 1.02; two equations share one number; the design example is empty.
-- The example calls a triangular (V-shaped) channel "rectangular with a side slope of 5:1" and uses
-  242 ft instead of 2,420 ft in the x computation.
-- Remove the superseded detention design procedure; move the 10% check to
+- Fix the equation errors and rebuild the worked example (C-074).
+- Remove the superseded detention procedure; move the 10% check to
   [Downstream assessment](../hydrology/downstream-assessment.md).
-- No current section exists (the old 9.06 had no new document); decide whether this page stays
-  under shared components or moves to conveyance.
+- Decide whether this page stays under shared components or moves to conveyance (the old 9.06 has
+  no current document).
+- Add the calculator.
+
+??? info "Detailed notes for the writers"
+    - Software: link [Modeling software](../hydrology/modeling-software.md). Calculator: see
+      [Tools](../tools/index.md).
+    - Storage routing, stage-storage, stage-discharge and the detention procedure from the same old
+      section now live on [Storage routing](storage-routing.md), [Outlet structures](outlets.md) and
+      the current detention pages.
+    - :material-snowflake: **Winter:** rain-on-snow note. *(proposed addition)*
+    - **Corrections (C-074, superseded):** (I2 + I2) should be (I1 + I2); garbled Muskingum
+      coefficient formulas; the storage-indication equation has a sign error; the frustum formula
+      is garbled; "10.2" should be 1.02; two equations share one number; the design example is
+      empty. The worked example (reach 2,420 ft, slope 0.001, n = 0.05) calls a triangular channel
+      "rectangular with a side slope of 5:1" and uses 242 ft instead of 2,420 ft in the x
+      computation.
 
 ## Related pages
 

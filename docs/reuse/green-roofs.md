@@ -1,109 +1,98 @@
 # Green roofs
 
-A green roof is a roof covered with a waterproof membrane, a drainage layer, a lightweight growing
-media and plants. It holds rain in the media and returns much of it to the air through the plants,
-so less runoff leaves the roof. This page is for architects, structural and civil engineers, building
-owners and the city staff who review green roof credits.
+A green roof covers a roof with a waterproof membrane, drainage layer, lightweight growing media and
+plants that hold rain and return much of it to the air. This page is for architects, structural and
+civil engineers, building owners and the city staff who review green roof credits.
 
 !!! warning "Not yet updated"
-    This section still relies on the 2015 text (6.02, old Chapter 17). The outline below lists what
-    the updated section should cover. Until it is written, use the original text below or the
-    original PDF with care. Where it conflicts with a current chapter, the current chapter governs.
+    This section still relies on the 2015 text (6.02, old Chapter 17). The proposed outline below
+    shows what the updated section will cover. Where the old text conflicts with a current chapter,
+    the current chapter governs.
 
-## What the updated section should cover
+## Proposed outline
 
-### At a glance
+1. **At a glance**: extensive, semi-intensive and intensive types; retention and evapotranspiration
+   for Rev, part of the WQv and lower curve numbers; cost, maintenance effort and winter performance.
+2. **When to use it**: structural capacity including snow load and drifting, roof slope, wind uplift,
+   blue-green roofs and pairing with rainwater harvesting.
+3. **Design criteria**: components, drainage aggregate, current standards, fire code, roof access
+   and fall protection, and roof drains that do not ice-dam.
+4. **Sizing**: the simple storage rule, the detailed storage equation, curve numbers by storage
+   depth, and a green roof calculator.
+5. **Vegetation and materials**: sedums and prairie forbs proven through Iowa winters and dry
+   summers; media and drainage specifications.
+6. **Construction**: media compaction, membrane flood test and protection, crane and staging safety.
+7. **Operation and maintenance**: the 2015 table, plant cover target, late-winter drain checks and
+   no deicer on rooftop decks that drain to the roof.
+8. **Cost**: installed and life-cycle cost, including membrane life and energy savings.
+9. **Credits**: Rev, WQv and larger-storm curve numbers.
+10. **Design checklist**: generated from the tagged criteria.
 
-- Types: extensive (2-6 in media), semi-intensive (6-12 in) and intensive (over 12 in). Function
-  (retention and evapotranspiration; Rev and part of the WQv; lower curve number for larger storms),
-  typical uses, structural limits, cost, maintenance effort and winter performance.
+## Key points from the current text
 
-### When to use it
+- Types: extensive (2-6 in media), semi-intensive (6-12 in) and intensive (over 12 in).
+- Loads: about 7 lb/sq ft per inch of saturated media (4 in = 28 psf; 12 in = 84 psf). Slopes over
+  2:12 need media restraint; over 3:12 need high-strength fastened mesh; check wind uplift above
+  three stories (ANSI/SPRI RP-14) (2015 text).
+- Storage: {{ v('green_roof_storage_in_per_in') }} of water per inch of media (proposed; Hunt 2007);
+  about 6 in of media holds the 1.25 in water quality storm (2015 text).
+- Detailed storage: area x media depth x 0.20 plus area x drainage layer depth x 0.25 (the drainage
+  layer counts only if it holds water); Tc = media depth / 4 in/hr (2015 text).
+- Drainage aggregate 3/8-3/4 in; abrasion 25% or less; soundness 5% or less. Compact media to
+  50-60% (ASTM D1557); flood test the membrane (2015 text).
+- At least 12 sedum species; avoid invasive *Sedum sarmentosum* and *S. hispanicum*. Water about
+  1 in per week for 2 years; inspect monthly in years 1-2, then 1-2 times a year (2015 text).
 
-- KEEP: structural capacity (saturated weight about 7 lb/sq ft per inch of media), roof slope limits
-  (restraint above 2:12, mechanically fastened mesh above 3:12), wind uplift above three stories
-  (ANSI/SPRI RP-14).
-- ADD: blue-green roofs (added storage with a controlled outlet); pairing with
-  [rainwater harvesting](rainwater-harvesting.md).
-- ADD :material-snowflake: **Winter:** snow load and drifting (parapets, adjacent taller roofs) in
-  the structural check; keep roof drains and scuppers free of ice; no salt or deicer on rooftop decks
-  and walks that drain to the roof (it kills sedums and enters runoff); use non-chloride or
-  mechanical ice control there. *(proposed addition)*
+## Main updates needed
 
-### Design criteria
+- Medium priority; not on the lead's list.
+- Fix the backwards sizing check and the curve number typo (C-088).
+- Settle the plant cover target and fertilizer advice (C-038).
+- Update standards to current editions and move long standards tables to
+  [References](../reference/references.md).
+- Add winter and snow loading, roof drain freezing, salt from rooftop decks, cost, blue-green roofs,
+  and a specification.
+- Redraw the layer schematic.
 
-- KEEP the component list (membrane, root barrier, drainage layer, filter fabric, media, plants) and
-  the drainage aggregate criteria.
-- UPDATE standards to current editions (ANSI/SPRI VR-1 and RP-14, ASTM E2777 and the E2396-E2400
-  series, FLL); move the long standards tables to [References](../reference/references.md) or a linked list.
-- ADD fire code and roof access and fall protection (link [Safety and access](../planning/principles/safety.md)).
-- :material-snowflake: **Winter:** roof drains and overflow scuppers sized and located so ice dams
-  do not back water onto the membrane; insulated or heat-traced drains where needed.
+??? info "Detailed notes for the writers"
+    **When to use it.** Blue-green roofs add storage with a controlled outlet. Pair with
+    [rainwater harvesting](rainwater-harvesting.md) (tannins and color affect reuse, 6.03).
+    :material-snowflake: **Winter:** include snow load and drifting (parapets, adjacent taller
+    roofs) in the structural check; no salt on rooftop decks and walks that drain to the roof (it
+    kills sedums and enters runoff); use non-chloride or mechanical ice control. *(proposed addition)*
 
-### Sizing
+    **Design criteria.** Keep the component list (membrane, root barrier, drainage layer, filter
+    fabric, media, plants). Current standards: ANSI/SPRI VR-1 and RP-14, ASTM E2777 and the
+    E2396-E2400 series, FLL. Fire code and fall protection:
+    [Safety and access](../planning/principles/safety.md). :material-snowflake: Size and locate roof
+    drains and scuppers so ice dams do not back water onto the membrane; heat-trace where needed.
 
-- KEEP the simple rule: {{ v('green_roof_storage_in_per_in') }} of storage per inch of media
-  (proposed; Hunt 2007). About 6 in of media holds the 1.25 in water quality storm on the roof itself.
-- KEEP the detailed storage equation (media and drainage layer volumes times their porosities) and
-  the curve number table by storage depth and return period, with the time of concentration rule
-  (media depth divided by 4 in/hr).
-- FIX the backwards sizing check and the curve number typo (Updates needed).
-- Link [WQv](../hydrology/water-quality-volume.md) and [Credits](../hydrology/credits.md) (green roof
-  as a "unique area" curve number in the credit calculator). A green roof calculator: area, media and
-  drainage depths and porosities, roof area draining to it; outputs storage, share of WQv, curve
-  number and time of concentration. See [Tools](../tools/index.md).
+    **Sizing.** 2 in of media holds 0.4 in, up to 12 in holding 2.4 in. Keep the curve number table
+    by storage depth and return period. Link [WQv](../hydrology/water-quality-volume.md) and
+    [Credits](../hydrology/credits.md) (green roof as a "unique area" curve number in the credit
+    calculator). Calculator inputs: area, media and drainage depths and porosities, roof area
+    draining to it; outputs: storage, share of WQv, curve number, time of concentration. See
+    [Tools](../tools/index.md).
 
-### Vegetation and materials
+    **Vegetation and materials.** Add prairie forbs for deeper media; move the plant list to the
+    [plant database](../planning/vegetation.md). Add a specification in
+    [Specifications and details](../plans/specifications.md) (none exists).
 
-- KEEP: at least 12 sedum species plus prairie forbs for deeper media; avoid invasive *Sedum
-  sarmentosum* and *S. hispanicum*. Move the plant list to the [plant database](../planning/vegetation.md).
-- KEEP media and drainage aggregate specifications; ADD a specification in
-  [Specifications and details](../plans/specifications.md) (none exists).
-- :material-snowflake: **Winter:** species proven through Iowa winters with no snow cover; drought
-  tolerance for July and August.
+    **Maintenance.** :material-snowflake: Spring inspection for wind scour and frost heave of
+    edging; no deicer on the vegetated area.
 
-### Construction
+    **Corrections (C-088, superseded):**
 
-- KEEP: compact media to 50-60% (ASTM D1557) with a light roller; flood test the membrane; protect
-  the membrane during installation. ADD crane and staging safety.
-
-### Operation and maintenance
-
-- KEEP the table; settle the plant cover target (95% or 90%, C-038) and fertilizer advice (C-038).
-- :material-snowflake: **Winter:** check drains, scuppers and gutters for ice in late winter; spring
-  inspection for wind scour and frost heave of edging; no deicer on the vegetated area.
-
-### Cost, credits and checklist
-
-- ADD installed and life-cycle cost ranges (membrane life, energy savings) with year and source.
-- Credits for Rev, WQv and larger-storm curve numbers.
-
-## What the current text says
-
-- Loads: about 7 lb/sq ft per inch of saturated media (4 in = 28 psf; 12 in = 84 psf) (2015 text).
-- Slopes over 2:12 need media restraint; over 3:12 need high-strength fastened mesh (2015 text).
-- Drainage aggregate 3/8-3/4 in; abrasion 25% or less; soundness 5% or less (2015 text).
-- Storage 0.2 in per inch of media (2 in media holds 0.4 in, up to 12 in holding 2.4 in); about 6 in
-  of media for the 1.25 in WQv (2015 text).
-- Detailed storage: area x media depth x 0.20 plus area x drainage layer depth x 0.25 (drainage layer
-  counts only if it holds water) (2015 text).
-- Curve numbers by storage depth and return period; Tc = media depth / 4 in/hr (2015 text).
-- Compact media to 50-60%; water about 1 in per week for the first 2 years; inspect monthly in
-  years 1-2, then 1-2 times a year; 95% (text) or 90% (table) plant cover (2015 text).
-
-## Updates needed
-
-- Errors (C-088, superseded): "WQv volume should equal or exceed the green roof storage volume
-  provided" is backwards (storage should meet or exceed the WQv it is credited for); Table C17-S1-7
-  gives a 50-year curve number of 91 for 2.0 in storage, between 80 and 82 (likely 81).
-- "Porosity (ASTM C29): 25% loss or less" is not a meaningful criterion.
-- Internal conflicts: plant cover 95% vs 90%; "fertilization is not necessary" vs slow-release
-  fertilizer may be needed (C-038).
-- ASTM references from 2005-2006; broken reference numbering; Hunt 2007 cited but not listed; old
-  cross-references ("Chapter 2, section 1", "Equation C3-S5-5"); "relatively new in North America".
-- Gaps: winter and snow loading, roof drain freezing, salt from rooftop decks, cost, current
-  standards, blue-green roofs, a link to harvesting green roof runoff (tannins and color, 6.03).
-- Redraw the layer schematic. Medium priority; not on the lead's list.
+    - "WQv volume should equal or exceed the green roof storage volume provided" is backwards:
+      storage should meet or exceed the WQv it is credited for.
+    - Table C17-S1-7 gives a 50-year curve number of 91 for 2.0 in storage, between 80 and 82
+      (likely 81).
+    - "Porosity (ASTM C29): 25% loss or less" is not a meaningful criterion.
+    - Internal conflicts (C-038): plant cover 95% (text) vs 90% (table); "fertilization is not
+      necessary" vs slow-release fertilizer may be needed.
+    - ASTM references from 2005-2006; broken reference numbering; Hunt 2007 cited but not listed;
+      old cross-references ("Chapter 2, section 1", "Equation C3-S5-5"); "relatively new in North
+      America".
 
 ## Related pages
 

@@ -1,125 +1,107 @@
 # Infiltration trenches
 
-An infiltration trench is a stone-filled excavation that holds runoff until it soaks into the
-surrounding soil. Dry wells are the small, roof-drain version. This page is for designers sizing
-trenches, and for reviewers and owners who inspect and maintain them.
+An infiltration trench is a stone-filled excavation that holds runoff until it soaks into the soil;
+a dry well is the small, roof-drain version. This page is for designers sizing trenches and for
+reviewers and owners who inspect and maintain them.
 
 !!! warning "Not yet updated"
-    This section still relies on the 2009 text (7.05). The outline below lists what the updated
-    section should cover. Until it is written, use the original text below or the original PDF with
-    care. Where it conflicts with a current chapter, the current chapter governs: siting values come
-    from [Site evaluation and soil testing](site-evaluation.md).
+    This section still relies on the 2009 text (7.05). The proposed outline below shows what the
+    updated section will cover. Where the old text conflicts with a current chapter, the current
+    chapter governs; siting values come from [Site evaluation and soil testing](site-evaluation.md).
 
-## What the updated section should cover
+## Proposed outline
 
-### At a glance
+1. **At a glance**: infiltration for WQv and Rev (limited CPv); uses such as parking lot edges,
+   medians, roof drains and retrofits; cost, maintenance effort and winter performance.
+2. **When to use it**: small drainage areas on HSG A-B soils, under pavement allowed; variants
+   (dry wells, chambers, trench along a swale); not where snow is piled or salted runoff drains
+   toward shallow groundwater or wells.
+3. **Design criteria**: geometry, drawdown, design rate, pretreatment, observation well, overflow,
+   buffer, frost depth and plow protection, and safety for deep excavations.
+4. **Sizing**: one storage method shared with infiltration basins, a new Iowa example and a trench
+   calculator.
+5. **Vegetation and materials**: washed stone to Iowa DOT and SUDAS gradations, sand layer,
+   geotextile, and salt-tolerant buffer grass.
+6. **Construction**: build after the drainage area is stable, keep traffic off, and test
+   infiltration after construction.
+7. **Operation and maintenance**: inspection table, spring removal of traction sand, no snow piles,
+   limited deicer use, and an owner and HOA summary.
+8. **Cost**: construction and life-cycle cost ranges with year and source.
+9. **Credits**: Rev, WQv and CPv.
+10. **Design checklist**: generated from the tagged criteria.
 
-- Function (infiltration; WQv and Rev; limited CPv), typical uses (parking lot edges, medians, roof
-  drains, retrofits), site limits, relative cost, maintenance effort and winter performance.
+## Key points from the current text
 
-### When to use it
+- Drainage area {{ v('trench_max_drainage_area_ac') }} or less (open, C-012); HSG A or B (limited
+  C); no fill; site slope 6% or less across the footprint (2009 text).
+- Separation {{ v('gw_separation_ft') }} and setbacks from [Site evaluation](site-evaluation.md)
+  replace the 2009 values. Trenches under pavement are now allowed (C-044).
+- Design rate: measured rate divided by {{ v('infil_safety_factor') }}. Drawdown
+  {{ v('infil_drawdown_max_hr') }} (open, C-014).
+- Depth 3-8 ft; stone 1-3 in, porosity {{ v('stone_porosity') }} (open, C-015); 4-6 in sand bottom;
+  geotextile on sides; 4-6 in observation well; 20-25 ft grass buffer (2009 text).
+- Pretreatment amount is open (C-005); the 2009 text required 25% of WQv.
+- Cold weather: sand clogs trenches, salt reaches groundwater; keep the surface free of compacted
+  snow and build partly below the frost line (2009 text).
 
-- KEEP: small drainage areas (largest area open, C-012: {{ v('trench_max_drainage_area_ac') }});
-  HSG A and B soils (limited C); not in fill; needs pretreatment.
-- UPDATE: link all screening, separation ({{ v('gw_separation_ft') }}) and setbacks to
-  [Site evaluation and soil testing](site-evaluation.md) instead of restating them.
-- UPDATE: allow trenches under pavement (C-044, resolved by rule: current chapters allow storage and
-  infiltration under paved surfaces).
-- ADD variants: dry wells for roof drains, underground chambers (link
-  [Underground detention](../detention/underground.md)), trench along a swale.
-- ADD :material-snowflake: **Winter:** do not site trenches where snow will be piled or where
-  heavily salted runoff drains toward shallow groundwater or a well; chloride passes straight
-  through. Keep snow storage areas downslope or on vegetated ground. *(proposed addition)*
-
-### Design criteria
-
-Tag each criterion with an [emphasis level](../about/emphasis-levels.md).
-
-- KEEP: geometry (depth 3-8 ft, width usually under 25 ft), observation well, overflow path for
-  larger storms, grass buffer.
-- UPDATE drawdown: one maximum drawdown time (open, C-014: {{ v('infil_drawdown_max_hr') }}).
-- UPDATE design rate: field-measured rate divided by {{ v('infil_safety_factor') }}, or the adopted
-  HSG table on [Site evaluation](site-evaluation.md). The 2009 example used the raw rate.
-- UPDATE pretreatment: link [Pretreatment](../pretreatment/index.md); drop the 2009 rule of 25% of
-  WQv (50% over 2 in/hr) and the "three techniques" rule. The amount is open (C-005).
-- ADD :material-snowflake: **Winter:** keep the top of the stone and the inlet below the frost line
-  where practical, or design a bypass for frozen conditions; protect the surface from compacted snow
-  and plow damage; avoid sand-based traction material in the drainage area or capture it upstream.
-  KEEP the 2009 cold weather paragraph as a starting point.
-- ADD safety: deep excavations and confined-space entry for dry wells and chambers (link
-  [Safety and access](../planning/principles/safety.md)).
-
-### Sizing
-
-- One storage method shared with [infiltration basins](basins.md): storage volume, maximum depth
-  from design rate and drawdown time, footprint, and sloped-wall geometry. Fix Equation C5-S2-1 (T
-  was dropped) and define T once (fill time, not drain time).
-- Stone porosity from the register: {{ v('stone_porosity') }} (open, C-015).
-- Link the [WQv](../hydrology/water-quality-volume.md) and [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
-  pages instead of re-deriving them. A new Iowa worked example with NOAA Atlas 14 rainfall
-  ([Rainfall](../hydrology/rainfall.md)) and a trench calculator.
-
-### Vegetation and materials
-
-- UPDATE stone: clean, washed crushed stone to Iowa DOT and SUDAS gradations (link
-  [Underdrains, aggregates and media](../components/underdrains-media.md)); drop "non-crushed
-  limestone" and "septic rock".
-- KEEP: sand bottom layer, geotextile on the sides and below the top layer, optional pea gravel top.
-- :material-snowflake: **Winter:** salt-tolerant grass for buffers next to salted pavement (link
-  [Native landscaping and vegetation](../planning/vegetation.md)).
-
-### Construction
-
-- ADD a practice-specific sequence: build after the drainage area is stabilized; keep construction
-  traffic off the trench footprint; excavate with light equipment; no sediment-laden flow into the
-  trench; post-construction infiltration test. General text: link
-  [Construction and protection](../planning/principles/construction.md).
-
-### Operation and maintenance
-
-- KEEP the 2009 inspection table (observation well readings after storms, clean pretreatment,
-  replace the top layer when ponding persists, rebuild on failure).
-- :material-snowflake: **Winter:** check for ice blocking inlets; no snow piles on the trench;
-  remove spring sediment and traction sand from pretreatment; limit deicer use in the drainage area
-  (link [Winter operations and low-salt design](../planning/principles/winter.md)).
-- Owner and HOA summary; link [Maintenance and ownership](../planning/principles/maintenance.md).
-
-### Cost, credits and checklist
-
-- ADD construction and life-cycle cost ranges with year and source (see [Cost](../planning/principles/cost.md)).
-- Credits toward Rev, WQv and CPv; link [Credits](../hydrology/credits.md).
-- Design checklist generated from the tagged criteria.
-
-## What the current text says
-
-- Drainage area 5 ac or less; HSG A or B (limited C); measured infiltration rate at least 0.5 in/hr;
-  no fill (2009 text).
-- Site slope 6% or less across the footprint; up-gradient under 5%; down-gradient 15% or less (2009 text).
-- 4 ft to water table and bedrock (2009 text). **Replaced:** {{ v('gw_separation_ft') }} now governs.
-- Setbacks: property line 10 ft, foundation 25 ft, private well 100 ft, public well 1,000 ft,
-  septic 100 ft, surface water 100 ft (2009 text). Foundation and property-line setbacks are open
-  (C-017).
-- One test hole per 5,000 sq ft, minimum 2 (2009 text). Not under pavement (**replaced**, C-044).
-- Drains within 6-72 hr (48 hr typical); depth 3-8 ft; stone 1-3 in with porosity 0.32-0.35;
-  4-6 in sand bottom; geotextile on sides; observation well 4-6 in; grass buffer 20-25 ft (2009 text).
-- Pretreatment 25% of WQv (2009 text; open, C-005).
-- Cold weather: sanding clogs; salting risks chloride in groundwater; keep the surface free of
-  compacted snow; build partly below the frost line (2009 text).
-
-## Updates needed
+## Main updates needed
 
 - **Lead priority (7.05).** Convert to the new format with emphasis tags.
-- Equation and example errors (C-085, superseded): Equation C5-S2-1 drops T; T is defined as fill
-  time and as drain time; "I = 2.2/4 = 57.5%" should be 2.3/4; three different CPv volumes; the
-  orifice equation is substituted wrongly; "Marshould County". The example uses the measured rate
-  (0.8 in/hr) with no safety factor.
-- Old cross-references and terms (Cpv, "Chapter 5"); pollutant removal data from 1987-1992 and a
-  "California" table: replace with International Stormwater BMP Database summaries.
-- Conflicts with current chapters: separation (C-001), setbacks (C-002, C-017), pretreatment (C-005),
-  drawdown (C-014), porosity (C-015), pavement (C-044).
-- Gaps: construction sequence and acceptance testing, cost, safety, dry wells and chambers, winter
-  and chloride guidance.
-- All 12 figures are 1987-era drawings: redraw.
+- Fix the equation and example errors (C-085) and add the safety factor to the example.
+- Link screening, pretreatment and stone specs instead of restating them; resolve C-001, C-002,
+  C-005, C-014, C-015 and C-017.
+- Add a construction sequence and acceptance testing, cost, safety, dry wells and chambers, and
+  winter and chloride guidance.
+- Replace 1987-1992 pollutant data with International Stormwater BMP Database summaries.
+- Redraw all 12 figures (1987-era drawings).
+
+??? info "Detailed notes for the writers"
+    Tag each criterion with an [emphasis level](../about/emphasis-levels.md).
+
+    **When to use it.** Link screening and setbacks to
+    [Site evaluation and soil testing](site-evaluation.md) instead of restating them. Chambers link
+    to [Underground detention](../detention/underground.md). :material-snowflake: Keep snow
+    storage downslope or on vegetated ground; chloride passes straight through. *(proposed addition)*
+
+    **Design criteria.**
+
+    - Pretreatment: link [Pretreatment](../pretreatment/index.md); drop the 2009 rule of 25% of WQv
+      (50% over 2 in/hr) and the "three techniques" rule.
+    - :material-snowflake: **Winter:** keep the stone top and inlet below the frost line where
+      practical, or design a bypass for frozen conditions; protect from plow damage; avoid sand
+      traction material or capture it upstream. Use the 2009 cold weather paragraph as a start.
+    - Safety: confined-space entry for dry wells and chambers
+      ([Safety and access](../planning/principles/safety.md)).
+
+    **Sizing.** Storage volume, maximum depth from design rate and drawdown time, footprint, and
+    sloped-wall geometry. Define T once (fill time, not drain time). Link
+    [WQv](../hydrology/water-quality-volume.md), [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
+    and [Rainfall](../hydrology/rainfall.md) (NOAA Atlas 14) instead of re-deriving them.
+
+    **Materials.** Link [Underdrains, aggregates and media](../components/underdrains-media.md);
+    drop "non-crushed limestone" and "septic rock". Keep the optional pea gravel top. Buffer plants
+    from [Native landscaping and vegetation](../planning/vegetation.md).
+
+    **Construction.** Excavate with light equipment; no sediment-laden flow into the trench. General
+    text: [Construction and protection](../planning/principles/construction.md).
+
+    **Maintenance.** Keep the 2009 table (observation well readings after storms, clean
+    pretreatment, replace the top layer when ponding persists, rebuild on failure). Check for ice
+    blocking inlets. Link [Winter operations and low-salt design](../planning/principles/winter.md)
+    and [Maintenance and ownership](../planning/principles/maintenance.md).
+
+    **Cost and credits.** See [Cost](../planning/principles/cost.md) and [Credits](../hydrology/credits.md).
+
+    **Replaced 2009 rules:** 4 ft separation; setbacks of property line 10 ft, foundation 25 ft,
+    private well 100 ft, public well 1,000 ft, septic 100 ft, surface water 100 ft; one test hole
+    per 5,000 sq ft (minimum 2); not under pavement; drawdown 6-72 hr (48 hr typical); porosity
+    0.32-0.35; slopes up-gradient under 5% and down-gradient 15% or less.
+
+    **Corrections (C-085, superseded):** Equation C5-S2-1 drops T; T is defined as both fill time
+    and drain time; "I = 2.2/4 = 57.5%" should be 2.3/4; three different CPv volumes; the orifice
+    equation is substituted wrongly; "Marshould County". The example uses the measured rate
+    (0.8 in/hr) with no safety factor. Also replace old terms (Cpv, "Chapter 5") and the
+    "California" pollutant table.
 
 ## Related pages
 

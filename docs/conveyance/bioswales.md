@@ -1,121 +1,115 @@
 # Bioswales
 
-A bioswale is a vegetated channel built over an engineered soil mix, a stone layer and usually an
-underdrain, with check dams that slow the flow. It carries runoff like a ditch while filtering and
-infiltrating it. This page is for designers of roadside and site drainage, and for the cities and
-road agencies that mow and maintain them.
+A bioswale is a vegetated channel over engineered soil, stone and usually an underdrain, with check
+dams that slow the flow, so it carries runoff like a ditch while filtering and infiltrating it. It is
+for designers of roadside and site drainage and the agencies that mow and maintain them.
 
 !!! warning "Not yet updated"
-    This section still relies on the 2016 text (7.07). The outline below lists what the updated
-    section should cover. Until it is written, use the original text below or the original PDF with
-    care. Where it conflicts with a current chapter, the current chapter governs.
+    This section still relies on the 2016 text (7.07). The proposed outline below shows what the
+    updated section will cover. Where the old text conflicts with a current chapter, the current
+    chapter governs.
 
-## What the updated section should cover
+## Proposed outline
 
-### At a glance
+1. **At a glance**: conveyance with filtration and infiltration; WQv credit by velocity and
+   residence time; typical uses, limits, cost, maintenance effort and winter performance.
+2. **When to use it**: linear sites with gentle slopes; how it differs from grass swales,
+   bioretention and step pools; planned snow storage so plows do not bury the swale.
+3. **Design criteria**: velocity and residence time, geometry, check dams that pass flow when
+   iced, conveyance checks, media and underdrain, pretreatment and safety.
+4. **Sizing**: the velocity and residence time method, partial credit table, check-dam percolation,
+   and a new bioswale design tool.
+5. **Vegetation and materials**: native plants, with salt-tolerant species along salted roads.
+6. **Construction**: check-dam keying, media placement, underdrain grade and erosion control.
+7. **Operation and maintenance**: the 7.07 table, plus spring sand removal, open culverts and
+   coordination with the road agency on snow placement and deicer rates.
+8. **Cost**: compared with curb and pipe.
+9. **Credits**: the partial credit table.
+10. **Design checklist**: generated from the tagged criteria.
 
-- Function (conveyance with filtration and infiltration; WQv by the velocity and residence time
-  method; partial credit), typical uses (roadsides, parking lot edges, residential streets without
-  curbs), site limits, cost, maintenance effort and winter performance.
+## Key points from the current text
 
-### When to use it
-
-- KEEP: linear sites with gentle slopes; minimum length {{ v('bioswale_min_length_ft') }} (proposed).
-- UPDATE: link screening and setbacks to [Site evaluation](../infiltration/site-evaluation.md); the
-  7.07 well setbacks (50 ft private, 100 ft municipal) are replaced (C-002).
-- ADD: how a bioswale differs from a [grass swale](../pretreatment/grass-swales.md) (pretreatment
-  only), [bioretention](../filtration/bioretention.md) and [regenerative conveyance](regenerative-conveyance.md);
-  dry and wet swales have no current section (C-118).
-- ADD :material-snowflake: **Winter:** roadside bioswales are where plows push snow. Plan snow
-  storage on purpose: widen the shoulder or set a snow shelf so the swale is not buried; expect sand
-  and salt loads; use a liner or underdrain where salted runoff drains toward shallow groundwater or
-  a well. Cover road right-of-way (DOT and city) practice. *(proposed addition)*
-
-### Design criteria
-
-Tag each criterion with an [emphasis level](../about/emphasis-levels.md).
-
-- KEEP full credit: the WQv peak passes at {{ v('bioswale_velocity_full_credit_fps') }} or less with
-  an average residence time of {{ v('bioswale_residence_full_credit_min') }} or more (both proposed).
-- KEEP geometry: bottom width 4-8 ft (parabolic if wider); longitudinal slope 0.5-2%; side slopes
-  (open, C-036: 2:1 maximum, 4:1 preferred in 7.07; 4:1 in 5.02).
-- KEEP check dams (rock and earth), with clear heights. UPDATE: reconcile the 18 in dam height, 9 in
-  earth-dam ponding and 12 in average depth.
-- KEEP conveyance checks: 25-year 5 fps or less; 100-year conveyed with 6 in freeboard. Entrance
-  velocity {{ v('bio_entrance_velocity_max_fps') }} at the 10-year storm (adopted, C-020).
-- Media, stone and underdrain: link [Underdrains, aggregates and media](../components/underdrains-media.md)
-  (diameter open, C-019).
-- Pretreatment: link [Pretreatment](../pretreatment/index.md) (open, C-005).
-- :material-snowflake: **Winter:** check dams and culverts that still pass flow when iced; rock
-  check dams resist plow damage better than earth dams; driveway culverts sized for ice and snow.
-- ADD safety: depth and side slopes next to sidewalks and driveways.
-
-### Sizing
-
-- KEEP the velocity and residence time method and the partial credit table (velocity factor times
-  residence factor). Confirm the up-to-{{ v('bioswale_residence_factor_max_pct') }} residence credit
-  with the committee (open, C-069).
-- KEEP the rock check-dam percolation equation (Penn State) with the 20% clogging factor, and
-  Manning's n that varies with depth (shared with [Grass swales](../pretreatment/grass-swales.md)).
-- Link Manning and weir equations to [Hydraulics basics](../components/hydraulics.md); link WQv peak
-  to [WQv](../hydrology/water-quality-volume.md).
-- **Lead priority: a bioswale design tool.** Inputs: WQv peak, cross-section, slope, depth-varying n,
-  check-dam layout, media and stone depths, infiltration rate. Outputs: depth and velocity for the
-  WQv, 25-year and 100-year storms; required length; partial credit; check-dam percolation;
-  drawdown; underdrain flow; freeboard; cross-section and profile drawing. See [Tools](../tools/index.md).
-
-### Vegetation and materials
-
-- UPDATE: link the [plant database](../planning/vegetation.md); replace the dead rainscapingiowa.org link.
-- :material-snowflake: **Winter:** salt-tolerant grasses and forbs along salted roads; species that
-  recover from snow burial and spring sand.
-
-### Construction
-
-- Practice-specific steps only (check-dam keying, media placement, underdrain grade, erosion control
-  until vegetation is established). Link [Construction and protection](../planning/principles/construction.md)
-  instead of the text copied from 7.06.
-
-### Operation and maintenance
-
-- KEEP the 7.07 table without the 7.06 duplicate text.
-- :material-snowflake: **Winter:** keep culverts and check-dam notches open; spring removal of plow
-  sand and debris; reseed salt-damaged areas; coordinate with the road agency on snow placement and
-  deicer rates.
-
-### Cost, credits and checklist
-
-- ADD cost compared with curb and pipe; credits (partial credit table); checklist.
-
-## What the current text says
-
-- Full WQv credit when the WQv peak passes at 1.0 fps or less with an average residence time of
-  10 min or more; length = residence time x velocity x 60 (2016 text).
+- Full WQv credit when the WQv peak passes at {{ v('bioswale_velocity_full_credit_fps') }} or less
+  with an average residence time of {{ v('bioswale_residence_full_credit_min') }} or more; length =
+  residence time x velocity x 60 (2016 text).
 - Bottom width 4-8 ft; side slopes 2:1 or flatter (4:1 preferred); longitudinal slope 0.5-2%
-  (site 4% or less); minimum length 100 ft (2016 text).
+  (site 4% or less); minimum length {{ v('bioswale_min_length_ft') }} (2016 text).
 - Check dams 18 in high or less: rock dams with a 12 in choker, keyed 2 ft down and 4 ft in; earth
   dams with a riser limiting ponding to 9 in (2016 text).
 - Media 6-12 in (75-90% sand); choker 2-3 in; stone 12 in or more; underdrain 6 in minimum (8 in
   recommended); stone drains in 24 hr; surface ponding drains in 12 hr (2016 text).
-- 25-year storm 5 fps or less; 100-year conveyed with 6 in freeboard; entrance 5 fps (2016 text).
+- 25-year storm 5 fps or less; 100-year conveyed with 6 in freeboard; entrance velocity
+  {{ v('bio_entrance_velocity_max_fps') }} at the 10-year storm (adopted, C-020).
 - Partial credit: velocity factor 100% at 1.0 fps down to 50% at 1.5 fps and 0 above; residence
-  factor 50% at 5 min, 100% at 10 min, up to 200% at 20 min (2016 text).
-- Pretreatment 0.1 in per impervious acre, credit up to 10% of WQv (2016 text; open, C-005).
-- Example: 3 ac at 60% impervious; WQv peak 3.1 cfs; 6 ft trapezoid at 1%; 0.72 fps; length 432 ft (2016 text).
+  factor 50% at 5 min, 100% at 10 min, up to {{ v('bioswale_residence_factor_max_pct') }} at 20 min
+  (2016 text; open, C-069). The 7.07 well setbacks are replaced (C-002).
 
-## Updates needed
+## Main updates needed
 
-- **Lead priority: the bioswale design tool** (above). Medium priority for the text conversion.
+- **Lead priority: a bioswale design tool.** Medium priority for the text conversion.
 - About 40% of the text is copied from 7.06 (hydrology steps, online/offline table, pretreatment,
   construction, maintenance): replace with links.
-- The example media (80% sand, 20% compost) breaks its own 0-10% compost rule (C-018).
-- "Uniform Sizing Criteria" should be Unified (C-105); "Claytor and Schuler" should be Schueler;
-  Step 11 cites Step 9 for the infiltration rate (should be Step 10); "minimum head 3-5 feet" unexplained.
-- Fact sheet "steep slopes (over 6%)" vs site slope 4% or less vs longitudinal 2% or less.
-- Conflicts: underdrain diameter (C-019), side slopes (C-036), 200% residence credit (C-069),
-  well setbacks (C-002), pretreatment (C-005).
-- Pollutant removal from CWP 2007; dead link; scanned CAD figures to redraw.
-- Gaps: winter and road right-of-way guidance, safety, cost.
+- Resolve conflicts: underdrain diameter (C-019), side slopes (C-036), 200% residence credit
+  (C-069), pretreatment (C-005).
+- Fix errors: example media breaks its own compost rule (C-018); naming and step-reference errors.
+- Add winter and road right-of-way guidance, safety and cost.
+- Update pollutant removal (CWP 2007), the dead link and the scanned CAD figures.
+
+??? info "Detailed notes for the writers"
+    Tag each criterion with an [emphasis level](../about/emphasis-levels.md).
+
+    **When to use it**
+
+    - Link screening and setbacks to [Site evaluation](../infiltration/site-evaluation.md); the 7.07
+      well setbacks (50 ft private, 100 ft municipal) are replaced (C-002).
+    - Compare with [grass swale](../pretreatment/grass-swales.md) (pretreatment only),
+      [bioretention](../filtration/bioretention.md) and
+      [regenerative conveyance](regenerative-conveyance.md). Dry and wet swales have no current
+      section (C-118).
+    - :material-snowflake: **Winter:** widen the shoulder or set a snow shelf; expect sand and salt
+      loads; use a liner or underdrain where salted runoff drains toward shallow groundwater or a
+      well. Cover DOT and city right-of-way practice. *(proposed addition)*
+
+    **Design criteria**
+
+    - Side slopes: open, C-036 (2:1 maximum, 4:1 preferred in 7.07; 4:1 in 5.02).
+    - Reconcile the 18 in dam height, 9 in earth-dam ponding and 12 in average depth.
+    - Media, stone and underdrain: [Underdrains, aggregates and media](../components/underdrains-media.md)
+      (diameter open, C-019). Pretreatment: [Pretreatment](../pretreatment/index.md) (open, C-005;
+      2016 text uses 0.1 in per impervious acre, credit up to 10% of WQv).
+    - :material-snowflake: **Winter:** rock check dams resist plow damage better than earth dams;
+      size driveway culverts for ice and snow.
+    - Safety: depth and side slopes next to sidewalks and driveways.
+
+    **Sizing**
+
+    - Keep the rock check-dam percolation equation (Penn State) with the 20% clogging factor, and
+      Manning's n that varies with depth (shared with [Grass swales](../pretreatment/grass-swales.md)).
+    - Link Manning and weir equations to [Hydraulics basics](../components/hydraulics.md) and WQv
+      peak to [WQv](../hydrology/water-quality-volume.md).
+    - 2016 example: 3 ac at 60% impervious; WQv peak 3.1 cfs; 6 ft trapezoid at 1%; 0.72 fps;
+      length 432 ft.
+    - **Design tool.** Inputs: WQv peak, cross-section, slope, depth-varying n, check-dam layout,
+      media and stone depths, infiltration rate. Outputs: depth and velocity for the WQv, 25-year
+      and 100-year storms; required length; partial credit; check-dam percolation; drawdown;
+      underdrain flow; freeboard; cross-section and profile drawing. See [Tools](../tools/index.md).
+
+    **Vegetation, construction and maintenance**
+
+    - Link the [plant database](../planning/vegetation.md); replace the dead rainscapingiowa.org
+      link. :material-snowflake: Choose species that recover from snow burial and spring sand.
+    - Link [Construction and protection](../planning/principles/construction.md) instead of the
+      text copied from 7.06.
+    - Keep the 7.07 maintenance table without the 7.06 duplicate text; reseed salt-damaged areas.
+
+    **Corrections**
+
+    - The example media (80% sand, 20% compost) breaks the 0-10% compost rule (C-018).
+    - "Uniform Sizing Criteria" should be Unified (C-105); "Claytor and Schuler" should be
+      Schueler; Step 11 cites Step 9 for the infiltration rate (should be Step 10); "minimum head
+      3-5 feet" is unexplained.
+    - Fact sheet "steep slopes (over 6%)" conflicts with site slope 4% or less and longitudinal 2%
+      or less.
 
 ## Related pages
 

@@ -54,6 +54,7 @@ these permits are separate requirements.
 - Fix dead links.
 
 ??? info "Detailed notes for the writers"
+    - ADD: Iowa Code 161A.64 (soil loss limits), which 1.04 cites but nothing explains.
     **Permit decision table rows** *(proposed addition)*
 
     - NPDES General Permit No. 2 (construction disturbing 1 acre or more, including smaller sites

@@ -1,89 +1,81 @@
 # Open channels
 
-Open channels are ditches and constructed channels that carry storm runoff on the surface. This page
-covers conventional channel types, linings and drop structures for grade control. It is for designers
-and city engineers; where the SUDAS Design Manual covers a channel, SUDAS governs and this page adds
-only stormwater-specific guidance.
+Open channels are ditches and constructed channels that carry runoff on the surface. This page
+covers channel types, linings and drop structures for designers and city engineers; where the SUDAS
+Design Manual covers a channel, SUDAS governs.
 
 !!! warning "Not yet updated"
-    This section still relies on the 2009 text (old Chapter 15 Section 1, with the lining tables from
-    Section 2). The outline below lists what the updated section should cover. Until it is written,
-    use the original text below or the original PDF with care. Where it conflicts with a current
-    chapter, the current chapter governs. Hydraulic theory from old Chapter 15 Section 2 moves to
+    This section still relies on the 2009 text (old Chapter 15 Section 1, with lining tables from
+    Section 2). The proposed outline below shows what the updated section will cover. Where the old
+    text conflicts with a current chapter, the current chapter governs. Hydraulic theory moves to
     [Hydraulics basics](../components/hydraulics.md).
 
-## What the updated section should cover
+## Proposed outline
 
-### When to use a conventional channel
+1. **When to use it**: when a bioswale, grass swale or step pools cannot carry the flow; where
+   SUDAS governs; stream and floodplain permits.
+2. **Design criteria**: typical channel types, freeboard and overflow, outlets, safety, and snow
+   storage beside the channel with culverts and drops that pass flow when partly iced.
+3. **Sizing**: linings by permissible shear stress (replacing velocity tables) and avoiding normal
+   depth near critical depth.
+4. **Grade control and drop structures**: vertical and sloped drops, with step pools and riffles
+   as alternatives and stone sizing methods.
+5. **Vegetation and materials**: plants from the plant database, salt-tolerant along salted roads;
+   turf reinforcement mats.
+6. **Construction**: erosion control until vegetation is established.
+7. **Operation and maintenance**: inspection after large storms, sediment and debris removal, and a
+   spring check of linings and drops for ice damage.
+8. **Cost**: compared with vegetated and step-pool alternatives.
+9. **Design checklist**: generated from the tagged criteria.
 
-- When a [bioswale](bioswales.md), [grass swale](../pretreatment/grass-swales.md) or
-  [regenerative conveyance](regenerative-conveyance.md) cannot carry the flow, and how to compare
-  them (treatment, volume credit, stability, cost).
-- Where SUDAS governs: check the current SUDAS Design Manual (Chapter 2, storm drainage) for channel
-  and ditch criteria and link to it rather than repeating it.
-- Permits: work in streams and floodplains (Section 404/401, floodplain permits). Link
-  [Regulations and permits](../stormwater-in-iowa/regulations.md).
-
-### Design criteria
-
-- KEEP, reduced: the three channel types (top width, centerline radius, side slopes, bottom width,
-  cunette for Type III) as typical values, if the committee and SUDAS agree.
-- UPDATE linings: replace the permissible velocity tables (ASCE 1926 and SCS 1947-1954) with the
-  permissible shear stress method (FHWA HEC-15 for flexible linings; NRCS NEH 654 Technical
-  Supplement 14) and current turf reinforcement mat practice.
-- KEEP: avoid normal depth near critical depth (within about 10%).
-- Freeboard and overflow for storms larger than the design storm: link
-  [Larger storms and changing rainfall](../planning/principles/larger-storms.md).
-- Outlets: link [Outfalls and energy dissipation](../components/outfalls.md) (FHWA HEC-14).
-- :material-snowflake: **Winter:** ice and snow reduce capacity in roadside channels and at
-  culverts; plan snow storage beside the channel, not in the low-flow path; check that culverts and
-  drops pass flow when partly iced. *(proposed addition)*
-- ADD safety: depth and velocity where the public has access; side slopes for mowing.
-
-### Grade control and drop structures
-
-- KEEP: drops are required where a channel would otherwise be too steep; protect bed and banks
-  upstream and downstream; vertical drops of concrete or gabions; sloped drops of concrete, gabions
-  or riprap on a 6 in gravel base.
-- ADD: step-pool and riffle grade control as alternatives (link [Regenerative conveyance](regenerative-conveyance.md));
-  stone sizing methods.
-
-### Vegetation and materials
-
-- UPDATE: grass and plant choices from the [plant database](../planning/vegetation.md); remove
-  kudzu, Bermudagrass, sericea lespedeza, weeping lovegrass and Sudangrass (C-041).
-- :material-snowflake: **Winter:** salt-tolerant species along salted roads.
-
-### Construction and maintenance
-
-- Erosion control until vegetation is established; inspection after large storms; sediment and
-  debris removal; spring check of linings and drops for ice damage. Link
-  [Construction and protection](../planning/principles/construction.md) and
-  [Maintenance and ownership](../planning/principles/maintenance.md).
-
-## What the current text says
+## Key points from the current text
 
 - Channel types need approval of the jurisdictional engineer (2009 text).
 - Type I: top width 15 ft or less; centerline radius 400 ft (slope over 3 ft/mile), 300 ft (under
   3 ft/mile) or 75 ft with riprap; side slopes 1V:3H or flatter; bottom 4 ft or more (2009 text).
-- Type II: top width 15-35 ft; radius 600, 500 or 100 ft; side slopes 1V:4H; bottom 6 ft or more (2009 text).
+- Type II: top width 15-35 ft; radius 600, 500 or 100 ft; side slopes 1V:4H; bottom 6 ft or more
+  (2009 text).
 - Type III: top width 35 ft or more; radius 700, 600 or 200 ft; paved cunette at least 6 ft wide;
   paved or riprap side slopes 1:1 up to the 2-year depth; geogrid side areas 4% or flatter and at
   least 2 ft wide (2009 text).
-- Maximum velocity from the permissible velocity tables for erodible and grass linings (2009 text;
-  tables from 1926-1954).
-- Drop structures as described above (2009 text).
+- Drops are required where a channel would otherwise be too steep: vertical drops of concrete or
+  gabions, or sloped drops of concrete, gabions or riprap on a 6 in gravel base, with bed and banks
+  protected upstream and downstream (2009 text).
+- Maximum velocity comes from permissible velocity tables dated 1926-1954 (2009 text; to be replaced).
 
-## Updates needed
+## Main updates needed
 
-- Permissible velocity tables are outdated (ASCE 1926; SCS 1947-1954) and list invasive or non-Iowa
-  plants, including kudzu (C-041). Replace with the shear stress method.
-- Remove irrelevant items ("volcanic ash") and leftovers from adapted highway sources.
-- Table numbering "C15-C2-x" should be C15-S2; broken equation references.
+- Replace the permissible velocity tables (ASCE 1926; SCS 1947-1954) with the shear stress method;
+  the tables also list invasive or non-Iowa plants, including kudzu (C-041).
 - Check overlap with the current SUDAS Design Manual and defer where it covers the topic.
-- Gaps: natural channel stability, outfall erosion, bioengineering, floodplain and Section 404
-  permitting, culvert outlets (HEC-14), modeling (HEC-RAS), winter.
+- Add natural channel stability, outfall erosion, bioengineering, floodplain and Section 404
+  permitting, culvert outlets (HEC-14), modeling (HEC-RAS) and winter guidance.
+- Remove irrelevant items ("volcanic ash") and leftovers from adapted highway sources.
+- Fix table numbering and broken equation references.
 - Redraw the cross-section and drop structure figures.
+
+??? info "Detailed notes for the writers"
+    - Compare with [bioswale](bioswales.md), [grass swale](../pretreatment/grass-swales.md) and
+      [regenerative conveyance](regenerative-conveyance.md) on treatment, volume credit, stability
+      and cost.
+    - SUDAS: check the current SUDAS Design Manual (Chapter 2, storm drainage) for channel and
+      ditch criteria and link to it rather than repeating it. Permits (Section 404/401, floodplain):
+      link [Regulations and permits](../stormwater-in-iowa/regulations.md).
+    - Keep the three channel types (top width, centerline radius, side slopes, bottom width,
+      cunette for Type III) only as typical values, if the committee and SUDAS agree.
+    - Linings: FHWA HEC-15 for flexible linings; NRCS NEH 654 Technical Supplement 14; current turf
+      reinforcement mat practice. Keep "avoid normal depth within about 10% of critical depth".
+    - Freeboard and overflow: [Larger storms and changing rainfall](../planning/principles/larger-storms.md).
+      Outlets: [Outfalls and energy dissipation](../components/outfalls.md) (FHWA HEC-14).
+    - :material-snowflake: **Winter:** ice and snow reduce capacity in roadside channels and at
+      culverts; keep snow storage out of the low-flow path. *(proposed addition)*
+    - Safety: depth and velocity where the public has access; side slopes for mowing.
+    - Vegetation: use the [plant database](../planning/vegetation.md); remove kudzu, Bermudagrass,
+      sericea lespedeza, weeping lovegrass and Sudangrass (C-041).
+    - Construction and maintenance: link
+      [Construction and protection](../planning/principles/construction.md) and
+      [Maintenance and ownership](../planning/principles/maintenance.md).
+    - Correction: table numbering "C15-C2-x" should be C15-S2.
 
 ## Related pages
 

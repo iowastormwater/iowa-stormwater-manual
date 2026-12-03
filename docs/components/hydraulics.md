@@ -1,83 +1,65 @@
 # Hydraulics basics
 
-This page collects the basic hydraulics used across the manual: Manning's equation, continuity,
-specific energy, critical depth, the Froude number and hydraulic jumps. Practice pages for swales,
-bioswales, step pools, channels and outlets link here instead of restating the equations. It is a
-reference for designers and plan reviewers.
+This page collects the basic hydraulics used across the manual, so swale, bioswale, step-pool,
+channel and outlet pages can link here instead of restating equations. It is a reference for
+designers and plan reviewers.
 
 !!! warning "Not yet updated"
     This section still relies on the 2009 text (old Chapter 15 Section 2, Open Channel Flow). The
-    outline below lists what the updated section should cover. Until it is written, use the original
-    text below or the original PDF with care. Where it conflicts with a current chapter, the current
-    chapter governs. Orifices, weirs and risers are covered by the current
-    [Outlet structures](outlets.md) page (9.04, 2021).
+    proposed outline below shows what the updated section will cover. Where the old text conflicts
+    with a current chapter, the current chapter governs. Orifices, weirs and risers are on the
+    current [Outlet structures](outlets.md) page (9.04, 2021).
 
-## What the updated section should cover
+## Proposed outline
 
-### Uniform flow
+1. **Uniform flow**: Manning's equation and continuity, one Manning's n table (including grass
+   linings whose n varies with depth), and a normal-depth calculator.
+2. **Energy and critical flow**: specific energy, critical depth, Froude number, critical slope, and
+   keeping normal depth away from critical depth.
+3. **Gradually varied flow**: backwater and drawdown profiles in plain words, and when to use a
+   model (HEC-RAS).
+4. **Hydraulic jumps**: sequent depth, jump length and sloping-channel correction for drop
+   structures and step pools, with a calculator.
+5. **Lining stability**: the permissible shear stress method, and how ice cuts flow area and raises
+   Manning's n in small channels and culverts.
+6. **Orifices and weirs**: a link to Outlet structures (not restated).
 
-- KEEP: Manning's equation and continuity, in US units, typed as equations (not images).
-- UPDATE: one Manning's n table (or link to one): open channels, grass linings that vary with flow
-  depth (shared with [Grass swales](../pretreatment/grass-swales.md) and [Bioswales](../conveyance/bioswales.md)),
-  pipes. The 2009 text points to an old time-of-concentration table (C3-S3-2).
-- ADD a normal-depth calculator for trapezoidal, triangular, rectangular, parabolic and circular
-  sections, replacing the 2009 nomographs. See [Tools](../tools/index.md).
+## Key points from the current text
 
-### Energy and critical flow
+- Manning's equation and continuity for uniform flow; energy (Bernoulli) equation, critical depth
+  \( Q^2/g = A^3/T \) and critical slope (2009 text).
+- Keep normal depth more than about 10% away from critical depth (2009 text).
+- Rectangular jump: \( d_2/d_1 = \tfrac{1}{2}\left(\sqrt{1 + 8F_1^2} - 1\right) \); jump length
+  about 6.9 (d2 - d1); trapezoidal tables (King and Brater); USBR sloping-channel correction
+  (2009 text).
+- Orifice \( C_d \) {{ v('orifice_cd') }}, rectangular weir {{ v('weir_c_rectangular') }},
+  broad-crested weir {{ v('weir_c_broad_crested') }} (adopted, from [Outlet structures](outlets.md)).
+- The 2009 permissible velocity tables (1926-1954) are outdated and list invasive plants (C-041).
 
-- KEEP: specific energy, critical depth (\( Q^2/g = A^3/T \)), the Froude number, critical slope,
-  subcritical and supercritical flow; the rule to keep normal depth away from critical depth (within
-  about 10%).
-- FIX: the truncated definition of the kinetic energy coefficient.
+## Main updates needed
 
-### Gradually varied flow
-
-- KEEP: backwater and drawdown profiles in plain words and figures; when to use a model (HEC-RAS)
-  instead of hand methods.
-
-### Hydraulic jumps
-
-- KEEP: sequent depth for rectangular channels, the trapezoidal channel method, jump length and the
-  sloping channel correction; these are needed for drop structures and step pools
-  ([Regenerative conveyance](../conveyance/regenerative-conveyance.md)).
-- UPDATE: replace the multi-page sequent depth tables with a calculator.
-- KEEP the trapezoidal example (b = 10 ft, side slope 1.5:1, Q = 200 cfs, d1 = 1 ft, d2 = 3.65 ft)
-  after re-checking it.
-
-### Lining stability
-
-- ADD: the permissible shear stress (tractive force) method (FHWA HEC-15; NRCS NEH 654 TS14) to
-  replace the 1926-1954 permissible velocity tables, which list invasive plants (C-041).
-- :material-snowflake: **Winter:** ice reduces flow area and raises Manning's n in small channels
-  and culverts; check critical structures for partial ice blockage. *(proposed addition)*
-
-### Orifices and weirs
-
-- Link [Outlet structures](outlets.md) (orifice \( C_d \) {{ v('orifice_cd') }}, rectangular weir
-  {{ v('weir_c_rectangular') }}, broad-crested weir {{ v('weir_c_broad_crested') }}; adopted). Do not
-  restate them here.
-
-## What the current text says
-
-- Definitions: critical flow, Froude number, hydraulic jump, normal depth, specific energy,
-  subcritical and supercritical flow (2009 text).
-- Manning's equation and continuity for uniform flow (2009 text).
-- Energy (Bernoulli) equation, critical depth, critical slope (2009 text).
-- Non-uniform flow profiles: backwater, drawdown and jump (2009 text).
-- Hydraulic jump: rectangular sequent depth \( d_2/d_1 = \tfrac{1}{2}\left(\sqrt{1 + 8F_1^2} - 1\right) \);
-  trapezoidal tables (King and Brater); USBR sloping-channel correction; jump length about
-  6.9 (d2 - d1) for rectangular channels (2009 text).
-- Manning nomographs and permissible velocity tables for erodible and grass linings (2009 text).
-
-## Updates needed
-
-- Re-typeset every equation; the 2009 equations render poorly and the rectangular jump equation shows
-  a stray minus sign.
-- Fix numbering ("C15-C2-x" should be C15-S2) and broken references ("Equation 7", "9", "10",
-  "2O-2-1"); "King & Barter" should be Brater; remove highway-source leftovers.
-- Replace permissible velocity tables (outdated; kudzu and other invasive species, C-041).
-- Replace nomographs and long tables with calculators.
+- Re-typeset every equation; the 2009 equations render poorly and the jump equation shows a stray
+  minus sign.
+- Replace the permissible velocity tables with the shear stress method (C-041).
+- Replace nomographs and long sequent-depth tables with calculators.
+- Fix numbering and broken references; remove highway-source leftovers.
 - Redraw the figures.
+
+??? info "Detailed notes for the writers"
+    - Manning's n table: open channels, grass linings that vary with flow depth (shared with
+      [Grass swales](../pretreatment/grass-swales.md) and [Bioswales](../conveyance/bioswales.md)),
+      pipes. The 2009 text points to an old time-of-concentration table (C3-S3-2).
+    - Normal-depth calculator: trapezoidal, triangular, rectangular, parabolic and circular sections.
+      See [Tools](../tools/index.md).
+    - Fix the truncated definition of the kinetic energy coefficient.
+    - Jumps are needed for drop structures and step pools
+      ([Regenerative conveyance](../conveyance/regenerative-conveyance.md)). Keep the trapezoidal
+      example (b = 10 ft, side slope 1.5:1, Q = 200 cfs, d1 = 1 ft, d2 = 3.65 ft) after re-checking it.
+    - Shear stress method: FHWA HEC-15; NRCS NEH 654 TS14.
+    - :material-snowflake: **Winter:** check critical structures for partial ice blockage.
+      *(proposed addition)*
+    - Corrections: "C15-C2-x" should be C15-S2; broken references ("Equation 7", "9", "10",
+      "2O-2-1"); "King & Barter" should be Brater.
 
 ## Related pages
 

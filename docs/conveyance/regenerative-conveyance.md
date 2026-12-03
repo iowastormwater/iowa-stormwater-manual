@@ -1,119 +1,90 @@
 # Regenerative conveyance (step pools)
 
-Step-pool stormwater conveyance carries runoff down a slope through a series of shallow pools and
-stone riffles over a sand and woodchip bed. It conveys large storms without erosion while storing,
-filtering and infiltrating small ones. It is well suited to eroded outfalls, gullies and steep
-drainageways. This page is for designers, city and county engineers, and the agencies that fund and
-permit outfall and gully repairs.
+Step-pool conveyance carries runoff down a slope through shallow pools and stone riffles over a sand
+and woodchip bed, conveying large storms without erosion while storing and infiltrating small ones.
+It is for designers, city and county engineers, and agencies that fund and permit outfall and gully
+repairs.
 
-!!! warning "Not yet written: new content needed"
-    The original manual has no step-pool content. Old Chapter 15 (2009) covers only conventional
-    channel hydraulics, and that material moves to [Hydraulics basics](../components/hydraulics.md).
-    The outline below lists what this new section should cover. Candidate sources to adapt for Iowa
-    (to be verified): Anne Arundel County, Maryland, step pool storm conveyance design guidelines;
-    Chesapeake Bay Program expert panel crediting; Virginia DEQ regenerative stormwater conveyance
-    specification. Where any source conflicts with a current chapter, the current chapter governs.
+!!! warning "Not yet updated"
+    This is a new section. The proposed outline below shows what it will cover. Where any source
+    conflicts with a current chapter, the current chapter governs.
 
-## What the updated section should cover
+## Proposed outline
 
-### At a glance
+1. **At a glance**: conveyance with storage, filtration and infiltration for eroded outfalls,
+   gullies and steep drainageways; stable when frozen, with reduced storage credit in winter.
+2. **When to use it**: slope and drainage-area limits; not on perennial or jurisdictional streams,
+   karst, shallow bedrock or high water table; no sandy snowmelt without pretreatment.
+3. **Design criteria**: riffle-weir and pool sequences, step height and spacing, sand and woodchip
+   bed, tie-ins, hydraulics and stone sizing, design storms, soils checks, ice heave, chloride and
+   groundwater, and safety.
+4. **Sizing**: a planned step-pool calculator and an Iowa worked example.
+5. **Vegetation and materials**: zone-based native planting and live stakes, with salt-tolerant
+   species where roads drain in.
+6. **Construction**: sequencing, dewatering, stone placement, as-built survey and inspections.
+7. **Operation and maintenance**: post-storm checks, pool sediment, invasives, displaced stones,
+   spring removal of traction sand and ice-heaved stones.
+8. **Cost**: construction and life-cycle cost compared with conventional fixes.
+9. **Credits**: pool storage, media voids and infiltration toward WQv and CPv.
+10. **Design checklist**: checklist from the tagged criteria, plus alternatives and Iowa examples.
 
-- Function: conveyance with storage, filtration and infiltration. Typical uses: eroded outfalls,
-  gullies, steep conveyances.
-- :material-snowflake: **Winter performance:** functions when frozen as a stable conveyance; storage
-  and infiltration credit reduced.
+## Key points from the current text
 
-### When to use it
-
-- Eroded outfalls, gullies, ephemeral and intermittent drainageways, steep conveyances.
-- Slope and drainage-area limits.
-- When not to use it: perennial or jurisdictional streams (Section 404/401 and floodplain permits),
-  karst, shallow bedrock, high water table. Screening and separation ({{ v('gw_separation_ft') }})
-  from [Site evaluation and soil testing](../infiltration/site-evaluation.md).
-- :material-snowflake: **Winter:** do not route snow storage meltwater with heavy traction sand into
-  the system without pretreatment.
-
-### Design criteria
-
-- Riffle-weir or cascade and pool sequences; boulder or cobble weirs and footer stones.
-- Pool depth and length; step height and spacing relative to valley slope.
-- Sand and woodchip infiltration bed below the pools: blend ratio, depth, permeability.
-- Planform, floodplain connection, and tie-ins at the outfall and receiving channel.
-- Hydraulics: weir flow over steps; hydraulic jump contained in pools; stone sizing (Isbash, shear
-  stress, USACE/NRCS methods); shear and velocity checks per reach; freeboard; culvert backwater.
-  Equations on [Hydraulics basics](../components/hydraulics.md).
-- Design storms: water quality storm stored and infiltrated; 10-, 25- and 100-year conveyed
-  without erosion.
-- Soils and geotechnical checks: infiltration testing ([Site evaluation](../infiltration/site-evaluation.md)),
-  loess erodibility, seepage and piping, liners where needed.
-- :material-snowflake: **Winter:** ice heave of stones (footer stones, embedment); chloride-laden
-  runoff infiltrating through the sand bed toward groundwater (link to
-  [groundwater protection](../planning/principles/groundwater.md)).
-- Safety: pool depths in public areas; steep banks (link [Safety and access](../planning/principles/safety.md)).
-
-### Sizing
-
-- A step-pool design calculator is planned: step geometry, pool storage, weir capacity, stone size
-  and shear. See [Tools](../tools/index.md).
-- An Iowa worked example.
-
-### Vegetation and materials
-
-- Zone-based native planting from the [plant database](../planning/vegetation.md): wet mixes at pool
-  edges, mesic on banks, dry in buffers; live stakes and woody plants.
-- :material-snowflake: **Winter:** salt-tolerant species where the drainage area includes roads or
-  parking.
-
-### Construction
-
-- Top-down vs. bottom-up sequencing, dewatering, stone placement, as-built survey, inspection
-  checkpoints. Specifications for boulders, cobble and sand/woodchip media go in
-  [Specifications and details](../plans/specifications.md).
-
-### Operation and maintenance
-
-- Post-storm inspection, sediment removal from pools, invasive species control, displaced stones.
-- :material-snowflake: **Winter:** spring removal of traction sand from pools; check for ice-heaved
-  stones.
-
-### Cost
-
-- Construction and life-cycle cost, compared with conventional alternatives.
-
-### Credits
-
-- Pool storage, media void volume and infiltration counted toward WQv and CPv. An Iowa credit table
-  is needed; see [Credits for site design](../hydrology/credits.md).
-
-### Comparison with conventional alternatives
-
-- Riprap channel, drop structures, turf-reinforcement-mat-lined swale, pipe: when each is the better
-  choice. See [Open channels](open-channels.md).
-
-### Iowa examples
-
-- Case studies and photos from Iowa projects.
-
-### Design checklist and references
-
-- Checklist generated from the tagged criteria, in the style of the current chapters; cited sources.
-
-## What the current text says
-
-- Nothing. No original section covers step pools or regenerative conveyance; the mapping to old
-  Chapter 15 brings only conventional channel types and open-channel hydraulics (2009 text), now on
-  [Open channels](open-channels.md) and [Hydraulics basics](../components/hydraulics.md).
-- Useful seeds in the 2009 text: drop structures for grade control; hydraulic jump and energy
+- No original section covers step pools or regenerative conveyance.
+- The 2009 Chapter 15 text covers only conventional channel types and open-channel hydraulics, now
+  on [Open channels](open-channels.md) and [Hydraulics basics](../components/hydraulics.md).
+- Useful seeds in that old text: drop structures for grade control, and hydraulic jump and energy
   equations for sizing pools.
 
-## Updates needed
+## Main updates needed
 
 - **Lead priority.** Write the whole section (new content), adapted to Iowa soils (loess), rainfall
   (NOAA Atlas 14) and permits.
 - Verify the candidate sources and their current editions before citing them.
 - Develop an Iowa credit method with the committee and link it to the lead's TR-55 BMP comparison
   calculator.
-- Add a specification and standard details.
+- Build the step-pool calculator and add a specification and standard details.
+
+??? info "Detailed notes for the writers"
+    **Candidate sources (to verify):** Anne Arundel County, Maryland, step pool storm conveyance
+    design guidelines; Chesapeake Bay Program expert panel crediting; Virginia DEQ regenerative
+    stormwater conveyance specification.
+
+    **When to use it:** eroded outfalls, gullies, ephemeral and intermittent drainageways. Perennial
+    or jurisdictional streams need Section 404/401 and floodplain permits. Screening and
+    groundwater separation ({{ v('gw_separation_ft') }}) come from
+    [Site evaluation and soil testing](../infiltration/site-evaluation.md).
+
+    **Design criteria:**
+
+    - Boulder or cobble weirs and footer stones; pool depth and length; step height and spacing
+      relative to valley slope.
+    - Sand and woodchip bed: blend ratio, depth, permeability.
+    - Planform, floodplain connection, and tie-ins at the outfall and receiving channel.
+    - Hydraulics: weir flow over steps; hydraulic jump contained in pools; stone sizing (Isbash,
+      shear stress, USACE/NRCS methods); shear and velocity checks per reach; freeboard; culvert
+      backwater. Equations on [Hydraulics basics](../components/hydraulics.md).
+    - Design storms: water quality storm stored and infiltrated; 10-, 25- and 100-year conveyed
+      without erosion.
+    - Soils: infiltration testing, loess erodibility, seepage and piping, liners where needed.
+    - :material-snowflake: **Winter:** footer stones and embedment against ice heave;
+      chloride-laden runoff infiltrating toward groundwater (see
+      [groundwater protection](../planning/principles/groundwater.md)).
+    - Pool depths and steep banks in public areas: [Safety and access](../planning/principles/safety.md).
+
+    **Sizing:** calculator for step geometry, pool storage, weir capacity, stone size and shear. See
+    [Tools](../tools/index.md).
+
+    **Vegetation:** wet mixes at pool edges, mesic on banks, dry in buffers, from the
+    [plant database](../planning/vegetation.md).
+
+    **Construction:** top-down vs. bottom-up sequencing. Specifications for boulders, cobble and
+    sand/woodchip media go in [Specifications and details](../plans/specifications.md).
+
+    **Credits:** an Iowa credit table is needed; see [Credits for site design](../hydrology/credits.md).
+
+    **Alternatives:** riprap channel, drop structures, turf-reinforcement-mat-lined swale, pipe: when
+    each is the better choice (see [Open channels](open-channels.md)). Add Iowa case studies and photos.
 
 ## Related pages
 

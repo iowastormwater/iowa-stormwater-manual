@@ -68,18 +68,6 @@ The full checklist for writing local ordinances and policies is on
 this manual, it should state that the standards will be enforced **to the extent allowed under state and federal
 law**. Then a change in state or federal law does not force the jurisdiction to rewrite its own rules each time.
 
-## 2024 Iowa legislation
-
-In 2024 the Iowa Legislature passed a law that **limited how cities and counties can enforce post-construction
-stormwater requirements**. Section 1.04 mentions this but does not name the law or explain its effect.
-
-!!! info "To be completed by the committee"
-
-    The committee will add the name of the law, the Iowa Code section(s) it changed, and what it means for local
-    adoption and enforcement of this manual. Parts of the manual written before 2024 (the local ordinance guidance
-    in 3.01-7, the downstream analysis options in old 9.07, and the Engineering Technical Documents template) will be
-    checked against it. This is tracked as an open issue below.
-
 ## Grant programs
 
 Some grant programs require projects to follow the manual to be eligible for funding. Some also require the
@@ -116,7 +104,7 @@ For reviewers, the text on this page replaces these original passages:
 | Topic | Original location |
 | --- | --- |
 | DNR ownership, guideline not standard, grant programs, other permits, update process | About the manual (front matter, 2022) |
-| No state review of post-construction practices; local adoption; MS4 duties; 2024 legislation; "state and federal law" clause | 1.04 Introduction and State or Federal Limitations (2024) |
+| No state review of post-construction practices; local adoption; MS4 duties; "state and federal law" clause | 1.04 Introduction and State or Federal Limitations (2024) |
 | DNR does not enforce; guideline wording; emphasis levels | 3.01-7 Local Ordinance and Policy Guidance (2019); repeated in the appendix of 5.02-5.06 and 9.13 |
 | Plan does not satisfy other permits | 1.05-1 (2020) |
 | Local technical documents and design preferences | Engineering Technical Documents (Word template), Introduction |

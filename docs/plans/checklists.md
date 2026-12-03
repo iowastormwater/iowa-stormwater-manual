@@ -86,6 +86,32 @@ The workbooks size the storage layer and subdrain and check the surface against 
 
 See the detention practice pages and [Estimating detention storage](../detention/storage-estimating.md).
 
+## Other design forms and templates
+
+Iowa DNR also posts two forms with the manual that are not IDALS checklists. Both support the
+[stormwater management plan](stormwater-management-plan.md).
+
+- **Stormwater Management Plan Template** (Word, Iowa DNR, 2020; file 7418). The report outline from 1.05 with grey
+  boxes to fill in, sample answers and the summary tables. See [Stormwater management plan: Template](stormwater-management-plan.md#template).
+  [Download (Word)](https://www.iowadnr.gov/media/7418/download?inline)
+- **Storm Sewer Design Tables** (Excel, Iowa DNR, forms dated 06/24/2020; file 7417). Blank report forms for the storm
+  sewer, intake and culvert calculations in Appendix D of the plan. They have no built-in calculations; the designer
+  types in results from other software or hand calculations. Five sheets:
+    - *Storm Sewer Capacity Check* (Storm Sewer Design Report Form): one row per pipe run, with upstream and downstream
+      structures, diameter, slope, length, inverts, material, Manning's n, Tc, runoff coefficient, rainfall intensity,
+      drainage area, design flow, pipe-full capacity, velocity and travel time. The rational method columns can be left
+      out if flows come from another method. References SUDAS Chapters 2B and 2D.
+    - *Energy Grade Line Computation Sheets, Tables A and B*: energy and hydraulic grade lines at each pipe end and
+      structure, with pipe losses (exit, friction, bend, contraction, expansion, junction) and structure losses.
+      Adapted from FHWA HEC-22 (third edition), Figures 7-10 and 7-11; HEC-22 Chapter 7 has the instructions. Use them
+      where the system will not carry the design storm without surcharge (see SUDAS Chapter 2D-2).
+    - *Storm Inlet Capacity Check*, expanded and condensed versions: for each inlet, street classification, on-grade or
+      low point, cross and longitudinal slopes, flow to the inlet and from upstream, gutter spread, depth and velocity,
+      grate and open-throat interception, and bypass flow. References SUDAS Chapters 2B and 2C.
+
+    Storm sewer and inlet design itself is outside the scope of this manual; follow the Iowa SUDAS Design Manual.
+    [Download (Excel)](https://www.iowadnr.gov/media/7417/download?inline)
+
 ## Rules found only in the workbooks
 
 Some rules the workbooks apply are not stated, or are stated differently, in the chapter text (C-056). Until the

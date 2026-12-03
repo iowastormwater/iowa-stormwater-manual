@@ -33,14 +33,6 @@ manual itself is a guideline; the permits below are separate legal requirements.
 - KEEP: the 2009 point that a local erosion control permit does not replace the state NPDES
   construction permit.
 
-**Iowa legal status of post-construction requirements**
-
-- ADD: one dated box on the 2024 Iowa legislation that limits how cities and counties can set and
-  enforce post-construction stormwater requirements. Name the bill and Iowa Code section and say
-  plainly what local governments may and may not require. 1.04 (2024) mentions the law but does
-  not name it. Link from [legal status](../about/legal-status.md),
-  [local jurisdictions](jurisdictions.md) and [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md).
-
 **MS4 permits**
 
 - UPDATE: replace the 2009 list of 47 cities and universities with a link to DNR's current list
@@ -96,15 +88,11 @@ manual itself is a guideline; the permits below are separate legal requirements.
   wetland delineation. Mitigation follows avoid, minimize, then compensate.
 - (2009 text) A regulated MS4 must run a stormwater program with six minimum control measures,
   reduce pollutants to the "maximum extent practicable", and report on it.
-- Not in the 2009 text: the 2024 Iowa legislation limiting local post-construction requirements
-  (mentioned without a citation in 1.04, 2024).
 
 ## Updates needed
 
 - **High priority.** This is legally stale and is the section legislators and regulators will read
   first. It is short, so it is quick to rewrite.
-- 2024 Iowa legislation: not named anywhere in the manual. The committee needs to supply the bill,
-  Code section, effective date and what it changes (see the open issue on the legal status page).
 - *Sackett v. EPA* (2023) and later WOTUS rules; current nationwide permits.
 - Current MS4 list; current dam safety threshold; current USACE district boundaries and contacts.
 - Dead or redirected links (old EPA Region 9, search.usa.gov, the USACE nationwide permit page, the

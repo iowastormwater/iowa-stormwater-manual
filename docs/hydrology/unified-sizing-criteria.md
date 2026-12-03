@@ -27,8 +27,15 @@ Local adoption choices are on [For local jurisdictions](../stormwater-in-iowa/ju
     | **Overbank flood protection (Qp)** | {{ v('qp_storms_yr') }} storms | Avoid surcharging storm sewers and small-stream flooding. | Peak release rate at or below the allowable rate |
     | **Extreme flood protection (Qf)** | {{ v('qf_storms_yr') }} storms | Avoid flood damage downstream. | Peak release rate at or below the allowable rate, plus safe overflow paths |
 
-    The allowable rate for Qp and Qf is the peak rate from the site in its **natural condition** for the same storm,
-    unless the local jurisdiction sets another basis. See [Allowable release rates](#allowable-release-rates).
+    The recommended allowable rate for Qp and Qf is the peak rate from the site in its **natural condition** for the
+    same storm, unless the local jurisdiction sets another basis. For the 5-year through 100-year storms this is
+    strongly recommended rather than required. See [Allowable release rates](#allowable-release-rates).
+
+
+!!! tip "Other ways to comply"
+    Some cities and counties may offer alternatives to site-by-site compliance, such as a local design storm
+    of record, a city- or watershed-wide model that developers plug into, or regional facilities funded by a
+    fee in lieu. See [Alternative compliance approaches](alternative-approaches.md).
 
 ## Why the criteria matter
 
@@ -315,10 +322,12 @@ The Qp criterion is meant to:
 - **Reduce overbank flooding in small urban watersheds** in these moderate storms.
 
 It needs practices with enough temporary storage to hold peak release rates to the allowable rates below. To show
-compliance, the final routing must show that the release rate from the site does not exceed the natural-condition rate
-for the same storm (or the local requirement).
+compliance, the final routing shows the release rate from the site for each storm, compared with the natural-condition
+rate for the same storm (or the local requirement). For the 2-year storm the release rate should not exceed the
+natural-condition rate. For the 5- and 10-year storms, holding the release to the natural-condition rate is strongly
+recommended.
 
-| Storm | Release rate not to exceed |
+| Storm | Recommended release rate not to exceed |
 | --- | --- |
 | 2-year | 2-year peak rate, natural conditions |
 | 5-year | 5-year peak rate, natural conditions |
@@ -331,9 +340,9 @@ for the same storm (or the local requirement).
 
 The Qf criterion covers the largest storms, up to and beyond the 100-year storm. The goal is to prevent higher peak
 rates from development, so that downstream property and infrastructure are not damaged and the area flooded in the
-100-year storm does not grow.
+100-year storm does not grow. The natural-condition rates below are strongly recommended.
 
-| Storm | Release rate not to exceed |
+| Storm | Recommended release rate not to exceed |
 | --- | --- |
 | 25-year | 25-year peak rate, natural conditions |
 | 50-year | 50-year peak rate, natural conditions |
@@ -358,7 +367,8 @@ methods in this manual, and few controlled the small, frequent storms that make 
 The same-storm natural-condition rule is usually stricter than the 5-year existing rule for storms smaller than the
 50-year; the 5-year existing rule may be stricter for the 50- and 100-year storms.
 
-Jurisdictions may set stricter release rates where downstream storm sewers, channels or basins are short of capacity.
+Jurisdictions may strongly recommend stricter release rates where downstream storm sewers, channels or basins are
+short of capacity.
 
 ## Allowable release rates
 
@@ -377,7 +387,7 @@ proposed development.
 2. Weight the meadow curve numbers by those shares.
 3. If the weighted value is above the maximum, use the maximum. Whatever the soils, the natural condition should use
    no more than CN {{ v('natural_cn_max') }}, which limits release rates to about what HSG C soils would produce.
-4. A jurisdiction may adopt a stricter cap. A cap of CN {{ v('natural_cn_local_cap') }} sets release rates similar to
+4. A jurisdiction may strongly recommend a stricter cap. A cap of CN {{ v('natural_cn_local_cap') }} sets release rates similar to
    HSG B soils. It is recommended where the need to reduce downstream flooding is greatest: areas with frequent
    flooding, or homes close to the floodplain. It can apply to a watershed or the whole jurisdiction.
 

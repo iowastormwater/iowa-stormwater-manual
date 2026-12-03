@@ -142,7 +142,7 @@
   conflict: C-006
   applies_to: ['4.3', '9.2', '12.2']
   source: 3.01 (2019); 9.02 (2019); 9.08 (2021); 9.13 (2024); IDALS workbooks
-  notes: Placeholder from the newest current section; see C-006. 3.01 makes the 5-yr existing check optional.
+  notes: Placeholder from the newest current section; see C-006. 3.01 makes the 5-yr existing check optional. For the 5- to 100-yr storms, natural-condition rates are strongly recommended, not required.
 
 - id: natural_cn_max
   name: Highest curve number allowed for the natural (meadow) condition

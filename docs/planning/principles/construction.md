@@ -151,8 +151,8 @@ stages (9.09-9.11):
 
 1. **Demolition and clearing.** Remove trees, shrubs, fences and structures as needed. Tree removal may be limited
     to certain times of year to protect habitat for endangered species. Follow any permit requirements on timing.
-2. **Topsoil stripping and stockpiling.** Strip topsoil from the area to be graded and stockpile it for reuse. Skip
-    this step only if grading is so shallow that it stays within the existing topsoil.
+2. **Topsoil stripping and stockpiling.** Stripping topsoil from the area to be graded and stockpiling it for reuse
+    is strongly recommended. It can be skipped where grading is so shallow that it stays within the existing topsoil.
 3. **Rough grading.** Shape the earth to within {{ v('sh_rough_grade_tolerance_in') }} of the elevations needed to
     place topsoil. As the dam is built, a temporary standpipe can let the basin work as a sediment basin.
 4. **Surface roughening.** Groove and loosen the soil surface to limit sheet and rill erosion on slopes and prepare
@@ -163,7 +163,7 @@ stages (9.09-9.11):
     will meet project requirements, allowing for the soil quality restoration still to come. Adjust grading before
     moving on.
 7. **Soil quality restoration (SQR).** Re-spread the stockpiled topsoil, free of rocks, debris and rubble, loosely
-    placed to at least {{ v('sqr_target_depth_in') }}. If there is not enough topsoil, compost can be used to build
+    placed. A depth of at least {{ v('sqr_target_depth_in') }} is strongly recommended. If there is not enough topsoil, compost can be used to build
     the needed depth of healthy soil. See [Soil health](../soil-health.md).
 8. **Surface roughening (again).** Repeat after topsoil placement to loosen compacted soil and limit erosion.
 9. **Landscaping.** Prepare the seedbed and install temporary and permanent seed, plugs, shrubs and trees as specified.
@@ -204,7 +204,7 @@ A designated representative of the owner should observe construction **frequentl
 - each layer (excavation, aggregate, soil or media, mulch) is observed and photographed or recorded on video before
   the next layer covers it (7.04);
 - storm facilities are kept free of sediment and debris during construction;
-- the required soil quality restoration, surface roughening and seedbed preparation are done before seeding;
+- the specified soil quality restoration, surface roughening and seedbed preparation are done before seeding;
 - seed, plugs, trees and shrubs delivered to the site match the contract documents, and seed and mulch rates and
   seeding dates comply with them;
 - the representative is present during establishment and maintenance work to confirm the required duties are done

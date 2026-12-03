@@ -66,7 +66,7 @@ that 5.03 does not tag.
 - Place the strip "on contour": level along any line across the strip, perpendicular to the direction of flow.
   <span class="em em-essential">Essential</span>
 - Use enough topsoil or soil quality restoration to sustain the vegetation.
-  <span class="em em-essential">Essential</span>
+  <span class="em em-target">Target</span> *(strongly recommended)*
 
 !!! warning "Correction"
 

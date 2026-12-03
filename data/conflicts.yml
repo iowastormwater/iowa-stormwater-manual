@@ -945,18 +945,19 @@
   decision: null
 
 - id: C-058
-  topic: 2024 Iowa legislation limiting local post-construction requirements is not named or applied
+  topic: State law limits on local post-construction requirements are not stated or applied
   category: policy
   severity: high
   sections: ['1.04', 3.01-7, '3.01', '9.07']
   pages: [about/legal-status.md, stormwater-in-iowa/jurisdictions.md]
   values:
-  - value: '"In 2024 the Iowa Legislature passed new regulations that limited how cities and counties could enforce..." (no bill or Code section)'
+  - value: 1.04 says state law now limits how cities and counties can enforce post-construction requirements (no citation or details)
     where: 1.04 p. 2 (2024)
-  - value: Ordinance guidance written before the law (local options, fee-in-lieu, waivers)
+  - value: Ordinance guidance written before those limits (local options, fee-in-lieu, waivers)
     where: 3.01-7 (2019); 9.07 options (2009 text); Engineering Technical Documents
-  recommendation: Have the committee name the statute and its effect once on the legal status page, then review 3.01-7, 9.07 and the technical documents template against it. Under the lead's rule (2026-12-02) the 9.07 options drop out.
-  decision: null
+  recommendation: Write items affected by state law limits on local requirements as strongly recommended rather than required, and review 3.01-7, 9.07 and the technical documents template accordingly. Under the lead's rule (2026-12-02) the 9.07 options drop out.
+  decision: 'Lead (2026-12-03): the manual will not name the law. Items it affects (topsoil depth and compaction, release rates for the 5- to 100-year storms, off-site pass-through) are written as strongly recommended, not required.'
+  resolved_by: rule
 
 - id: C-059
   topic: WQv must be infiltrated (template) vs treated (manual)

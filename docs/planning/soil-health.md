@@ -35,7 +35,8 @@ inspectors and landscape crews all use it, and it feeds the [site design credits
 
 **Design criteria: what counts as healthy soil**
 
-- KEEP all criteria from the 2016 text and tag them: topsoil (A horizon) at least
+- KEEP all criteria from the 2016 text and tag them (topsoil depth, bulk density and penetrometer
+  criteria as Target, strongly recommended, not Essential): topsoil (A horizon) at least
   {{ v('sqr_target_depth_in') }} deep over intact subsoil; clay under 25%; organic matter at least
   {{ v('sqr_om_min_pct') }} (3-5% preferred); bulk density at most {{ v('sqr_bulk_density_max_g_cm3') }};
   penetrometer resistance at most {{ v('sqr_penetrometer_max_psi') }} to 8 in; not hydric; at least 2 ft

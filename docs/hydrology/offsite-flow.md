@@ -20,7 +20,7 @@ reviewers of sites with run-on from upstream. The criteria themselves are on
     | Upstream area | Rev and WQv | CPv allowable release | Qp and Qf allowable release |
     | --- | --- | --- | --- |
     | **A.** Developed, already managed to the USC | Size for the site only | Adjusted volume: upstream **natural** + site **proposed** | **Natural** rate for the whole watershed at the practice |
-    | **B.** Developed, not managed | Size for site **and** upstream, or treat site runoff before it mixes | Whole watershed (site + upstream), at least {{ v('cpv_drawdown_min_hr') }} drawdown | Upstream **existing** + site **natural** |
+    | **B.** Developed, not managed | Size for site **and** upstream (strongly recommended), or treat site runoff before it mixes | Whole watershed (site + upstream), at least {{ v('cpv_drawdown_min_hr') }} drawdown (strongly recommended) | Upstream **existing** + site **natural** |
     | **C.** Undeveloped (often cropland) | Do not route upstream runoff through WQ practices <span class="em em-advisory">Advisory</span> | Check two cases. **Future:** as Scenario A. **Current:** upstream **existing** + site **natural** | **Future:** natural rate, whole watershed. **Current:** upstream **existing** + site **natural** |
 
 ## First choice: route off-site runoff around the practices
@@ -34,7 +34,10 @@ site, keep it in a swale with a buffer and place the site's practices outside th
   <figcaption>Figure 4.11-1. Practices placed off-line from the main drainageway, which carries upstream flow through the site.</figcaption>
 </figure>
 
-If that is not practical, size the site's practices for the off-site runoff using the scenario that fits.
+If that is not practical, size the site's practices for the off-site runoff using the scenario that fits. In every
+scenario, runoff from upstream properties should be able to pass through the site's practices at the rate it enters
+the site. Reducing upstream flow below that rate (for example, the whole-watershed rates and sizing below) is strongly
+recommended, not required.
 
 ## Scenario A: upstream area developed and already managed
 
@@ -55,11 +58,11 @@ The upstream area drains through practices that fully meet the Unified Sizing Cr
 
 The upstream area does not drain through practices that fully meet the Unified Sizing Criteria.
 
-- **Rev and WQv:** size site practices for the site **and** the unmanaged upstream area. If they are not enlarged,
+- **Rev and WQv:** sizing site practices for the site **and** the unmanaged upstream area is strongly recommended. If they are not enlarged,
   they will fill and overflow in storms smaller than the WQv storm, and untreated water will leave the site.
   Alternatively, design practices that treat the site's runoff before it mixes with upstream flow.
-- **CPv:** compute the allowable outflow for the **entire watershed** (site plus upstream), based on a drawdown of at
-  least {{ v('cpv_drawdown_min_hr') }}. This needs more storage than a practice sized for the site alone; without it,
+- **CPv:** computing the allowable outflow for the **entire watershed** (site plus upstream), based on a drawdown of
+  at least {{ v('cpv_drawdown_min_hr') }}, is strongly recommended. This needs more storage than a practice sized for the site alone; without it,
   outflow would be too high.
 - **Qp and Qf:** base the release rate on the locally adopted criteria for the site area the practice serves. Add the
   site's **natural** hydrographs to the upstream area's **existing** hydrographs to get the allowable rates.
@@ -121,7 +124,7 @@ hydrologic summary tables).
 ??? example "Worked example: Scenario C, central Iowa (3.01)"
 
     **Setting.** Central Iowa (NOAA Atlas 14, Region 5). The local jurisdiction requires extended detention of the CPv
-    storm, and release rates for larger storms no greater than the natural rate for the same storm **or** the existing
+    storm, and recommends release rates for larger storms no greater than the natural rate for the same storm **or** the existing
     5-year rate. An 80-acre site receives runoff from 80 acres of cropland upstream. All soils are HSG B.
 
     | Area | Land use | Area | Impervious | Soil quality restoration | CN | Tc |

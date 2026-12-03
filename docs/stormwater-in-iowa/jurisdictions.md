@@ -1,13 +1,13 @@
 ---
 title: For local jurisdictions
-description: How cities and counties adopt the manual, set thresholds and choose local options, and the limits state law places on them.
+description: How cities and counties adopt the manual, set thresholds and choose local options.
 ---
 
 # For local jurisdictions
 
 This page is for city and county staff, councils and boards that adopt or update a post-construction stormwater
 ordinance or policy based on this manual. It covers who enforces the criteria, when they apply, the choices a
-jurisdiction must make, and the limits state law now places on local rules.
+jurisdiction must make.
 
 !!! abstract "At a glance"
 
@@ -15,7 +15,7 @@ jurisdiction must make, and the limits state law now places on local rules.
     | --- | --- |
     | **Who enforces** | Local jurisdictions. The DNR maintains the manual but does not enforce its sizing and design criteria. |
     | **Who it applies to** | New development and redevelopment above a local threshold, often {{ v('usc_applicability_thresholds') }}. |
-    | **State law** | 2024 Iowa legislation limits how cities and counties enforce post-construction requirements. Include an "enforced to the extent allowed by state and federal law" clause. |
+    | **State and federal law** | Include an "enforced to the extent allowed under state and federal law" clause. |
     | **Key local choices** | Which [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md) to enforce, the release rate basis and curve number cap, thresholds, exemptions, required plans, maintenance agreements and inspections. |
 
 ## Who regulates post-construction stormwater
@@ -40,18 +40,16 @@ requirements. See [Legal status](../about/legal-status.md) and [Design emphasis 
 
 ## State and federal limits
 
-!!! warning "2024 Iowa legislation"
+When adopting or amending an ordinance or policy based on this manual, include a clause that the standards
+**will be enforced to the extent allowed under state and federal law**. Then a change in state or federal law does
+not force repeated rewrites of the local rule. Check local options with your attorney before adopting them.
 
-    1.04 (2024) says: "In 2024, the Iowa Legislature passed new regulations that limited how cities and counties
-    could enforce stormwater post-construction requirements." **1.04 does not name the law, cite the Iowa Code
-    section, or say what the limits are.** This page cannot say either; the committee needs to supply it (open
-    issue). Until then:
+A few items in this manual are best written in a local rule as **strongly recommended** rather than required:
 
-    - When adopting or amending an ordinance or policy based on this manual, include a clause that the standards
-      **will be enforced to the extent allowed under state and federal law**. Then a change in state or federal law
-      does not force repeated rewrites of the local rule.
-    - Check every local option below against the 2024 law with your attorney before adopting it.
-    - The local ordinance guidance below comes from 3.01 (2019), which was written before the 2024 law.
+- topsoil preservation, placement, depth and compaction criteria, beyond what NPDES General Permit No. 2 requires;
+- release rates for the 5-year through 100-year storms that are lower than the site's **existing** 5-year peak rate
+  (based on the site as it is when construction starts);
+- control of runoff from upstream properties beyond letting it pass through the site at the rate it enters.
 
 ## When the requirements apply
 
@@ -123,21 +121,61 @@ manual's default is noted where there is one.
   edges, may leave without passing through a practice. See
   [Direct discharge](../hydrology/unified-sizing-criteria.md#direct-discharge).
 
-The DNR offers an editable template, *Post-Construction Stormwater Engineering Technical Standards* ("Engineering
-Technical Documents"), adapted from documents a consultant prepared for several Iowa communities.
+The DNR offers an editable template for these documents; see
+[Engineering Technical Documents (local template)](#engineering-technical-documents-local-template) below.
+
+## Engineering Technical Documents (local template)
+
+*Post-Construction Stormwater Engineering Technical Standards*, posted as "Engineering Technical Documents" (Word, Iowa
+DNR, about 32 pages), is an editable template of **local technical standards** that a city or county can adopt
+alongside an ordinance based on this manual. It was adapted from documents a consultant prepared for several Iowa
+communities. Highlighted placeholders ("City of ####") mark where each jurisdiction fills in its own name, thresholds
+and choices. It is a starting point, not part of the manual.
+
+[:material-file-word: Download the Engineering Technical Documents template (Word)](https://www.iowadnr.gov/media/7414/download?inline){ .md-button }
+
+**What it contains**
+
+- **Applicability:** projects that disturb more than 1 acre or add more than a set impervious area (5,000 sf in the
+  template), with exemptions for agriculture and logging under approved plans, single-family additions, small sites
+  not part of a common plan, and repairs to existing practices.
+- **Site planning:** better site design principles, a natural resource inventory and an 8-step soil management plan
+  (see [Better site design](../planning/better-site-design.md)).
+- **Sizing criteria** in three levels: Green (WQv), Yellow (CPv) and Red (Qp and Qf), with Central Iowa rainfall.
+- **Preferred design assumptions:** time of concentration (lag method for natural conditions, velocity method for
+  developed), rainfall intensities and depths, the rational method, TR-55 curve number tables, small-storm hydrology,
+  hydrograph and routing submittal rules (2-minute time step, 1-ft stage-storage steps), forebays, outlet structures,
+  storm sewers (SUDAS, 5-year storm without surcharge), curve numbers for practice surfaces, riprap aprons and the
+  stormwater management plan.
 
 !!! info "Where the template differs from the manual"
 
-    The template is a starting point, not part of the manual. Where it differs from the current sections, the
-    differences are local choices (or open issues), not manual defaults:
+    Where the template differs from the current sections, the differences are local choices (or open issues), not
+    manual defaults:
 
-    - It requires the WQv to be **infiltrated**. The manual requires it to be captured and **treated**; infiltration-only
-      is a local option (item 6).
-    - It leaves out the **Rev** (runoff reduction) criterion.
-    - It sets the allowable release rate as the lesser of the natural rate (CN 58) and the existing 5-year rate.
-      3.01 treats the 5-year check and the CN 58 cap as local options.
+    - **WQv:** it requires the WQv to be captured and **infiltrated**. The manual requires it to be captured and
+      **treated**; infiltration-only is a local option (item 6 above).
+    - **Rev:** it leaves out the Rev (runoff reduction) criterion.
+    - **Release rates:** it sets the allowable rate for larger storms as the lesser of the natural rate (CN 58) and the
+      existing 5-year rate, and says "2- to 100-year" in one place and "5- to 100-year" in another. 3.01 treats the
+      5-year check and the CN 58 cap as local options.
+    - **Rational method:** limited to {{ v('rational_max_area_ac') }} and not used for detention.
+    - **Curve numbers by soil quality restoration:** separate tables for open space with no restoration ("poor"),
+      4 in of topsoil ("fair") and 8 in of restoration ("good"). The manual states this rule only in the workbooks
+      (see [Curve number and TR-55](../hydrology/curve-number-tr55.md)). Open space without restoration on graded
+      sites counts as 50% impervious for the WQv, as in 3.01.
+    - **CPv ponding:** recommends no more than 2.5 ft of CPv ponding depth, for maintenance and safety. The manual has
+      no such limit.
 
     See the contradictions register for these items.
+
+A jurisdiction adopting the template should present these template items as **strongly recommended** rather than
+required (see [State and federal limits](#state-and-federal-limits)):
+
+- the soil management plan's topsoil stripping, stockpiling and soil quality restoration depths;
+- release rates for the 5-year through 100-year storms below the site's existing 5-year rate (the natural-condition,
+  CN 58 part of the Red level);
+- any control of off-site runoff beyond letting it pass through at the rate it enters the site.
 
 ## Local options in the criteria
 
@@ -147,9 +185,10 @@ Technical Documents"), adapted from documents a consultant prepared for several 
   {{ v('rev_depth_in') }}.
 - **CPv:** do not enforce it for sites that discharge directly into a lake, where lower small-storm peaks cannot affect
   a stream channel.
-- **Qp and Qf:** check against the existing 5-year rate as well as the natural rate; cap the natural-condition curve
-  number at {{ v('natural_cn_local_cap') }} where flooding is a concern (on a watershed or jurisdiction-wide basis); set
-  stricter rates where downstream capacity is limited; or relax them where all downstream conveyances and receiving
+- **Qp and Qf:** check against the existing 5-year rate as well as the natural rate; recommend a natural-condition
+  curve number cap of {{ v('natural_cn_local_cap') }} where flooding is a concern (on a watershed or jurisdiction-wide
+  basis); recommend stricter rates where downstream capacity is limited (rates below the existing 5-year rate are
+  strongly recommended, not required; see [State and federal limits](#state-and-federal-limits)); or relax them where all downstream conveyances and receiving
   waters can handle the peak without damage (for example, just upstream of a large pond or lake), backed by a
   downstream analysis.
 - **Larger storms:** some communities set standards for the 500-year storm (safe overflow path, or buildings a set

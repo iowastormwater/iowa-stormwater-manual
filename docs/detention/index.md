@@ -110,7 +110,8 @@ page shows how that practice applies them. In short:
 - **Overbank and extreme flood protection (Qp and Qf):** limit peak rates for the {{ v('qp_storms_yr') }} and
   {{ v('qf_storms_yr') }} storms to natural rates (or the local standard). This lowers the risk of storm sewer
   surcharge, flooding and damage downstream. Detention practices do this with temporary storage behind an outlet that
-  limits the release rate. <span class="em em-essential">Essential</span>
+  limits the release rate. 2-year storm: <span class="em em-essential">Essential</span> 5-year through 100-year storms:
+  <span class="em em-target">Target</span> *(strongly recommended)*
 
 <figure markdown>
   ![Collapsed, undercut streambank below a detention outlet: large broken limestone riprap sits loose on bare soil and a torn fabric liner hangs into the eroded hole.](../assets/images/detention/index/bank-erosion-overtopping.jpg){ loading=lazy }

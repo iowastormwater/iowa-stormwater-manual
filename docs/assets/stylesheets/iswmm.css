@@ -152,3 +152,4 @@
 [data-md-color-scheme="slate"] .md-typeset a.iswmm-chip { color: #c9d4ff; }
 .iswmm-home-footer { border-top: 1px solid var(--iswmm-pale); margin-top: 2em; padding-top: 1em; font-size: 0.78rem; }
 .md-typeset .iswmm-home-footer img.iswmm-logo { width: 240px; max-width: 240px; margin: 0 0 0.5em; }
+.md-content:has(.iswmm-hero) .md-content__button { display: none; }

@@ -60,9 +60,8 @@ councils use it to decide on detention, regional facilities and waivers.
 
 **If downstream peaks increase**
 
-- Options from the old text, each to be **reviewed against current Iowa law** (the 2024 legislation
-  limiting local post-construction requirements may affect fees and waivers; open issue):
-  redesign the detention (often release faster, not slower); add volume reduction; downstream
+- Options from the old text, each to be **reviewed against current state law** with the local
+  attorney: redesign the detention (often release faster, not slower); add volume reduction; downstream
   conveyance improvements with the local government; flow easements to the 10% point; regional
   detention or a fee in lieu.
 - KEEP: even if overbank control is waived, WQv, CPv and Qf still apply.
@@ -108,8 +107,7 @@ councils use it to decide on detention, regional facilities and waivers.
 - The example stops at the 80-acre junction, before the 100-acre 10% point, although Step 3 says to
   go beyond it (superseded on conversion).
 - Waiver rule differs between 1.04 and 1.05 (open issue).
-- Waiver, fee-in-lieu and easement options need review against the 2024 Iowa legislation (open
-  issue).
+- Waiver, fee-in-lieu and easement options need review against current state law.
 - Superseded software (HEC-1, TR-20); no mention of time step, Atlas 14 or routing method.
 - No Iowa example; borrowed Georgia figures need redrawing and permission.
 - The ten-percent step is also in the old routing section (C3-S10 §G); keep it only here.

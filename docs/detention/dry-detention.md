@@ -51,14 +51,15 @@ Where the variants differ, this page says so with a **Traditional** or **Extende
     - **Extended:** a multi-stage outlet releases the CPv slowly. The peak is often cut by
       {{ v('db_cpv_peak_reduction_pct') }} or more. <span class="em em-essential">Essential</span>
 - **Overbank and extreme flood protection (Qp and Qf):** both variants can be sized to hold runoff and limit outflow
-  to the required rates. The goal is to bring peak outflow down to natural rates (before pioneer settlement), unless
-  the local jurisdiction sets a stricter standard. <span class="em em-essential">Essential</span>
+  to the allowable rates. The goal is to bring peak outflow down to natural rates (before pioneer settlement), unless
+  the local jurisdiction sets another standard. 2-year storm: <span class="em em-essential">Essential</span> 5-year through 100-year storms:
+  <span class="em em-target">Target</span> *(strongly recommended)*
 
 ### Site feasibility
 
 - **Drainage area:** any size; no minimum or maximum. Larger watersheds are more likely to have steady base flow, and
   it is harder to meet the depth limits and minimum floor slopes.
-- **Space:** basins must hold enough water to cut outflow to the required rates. For the extreme flood storms, plan on
+- **Space:** basins must hold enough water to cut outflow to the allowable rates. For the extreme flood storms, plan on
   {{ v('db_dry_storage_pct_da') }} of the drainage area at first. This is a rough figure for very early planning only;
   [Estimating detention storage](storage-estimating.md) gives a better number.
 - **Soils:** no restrictions by soil type or hydrologic soil group. A dry floor is hard to keep where there is steady
@@ -760,8 +761,8 @@ to dry basins:
     possible.
 6. **Verify elevations.** Survey structures and the basin surface. Confirm the storage will meet the plan,
     allowing for the soil quality restoration still to come, and adjust grading before that work.
-7. **Soil quality restoration.** Re-spread stockpiled topsoil, free of rocks, debris and rubble, loosely to at least
-    {{ v('sqr_target_depth_in') }}. Do not move, grade or place wet topsoil. If topsoil is short, compost can build
+7. **Soil quality restoration.** Re-spread stockpiled topsoil, free of rocks, debris and rubble, loosely; a depth of at
+    least {{ v('sqr_target_depth_in') }} is strongly recommended. Do not move, grade or place wet topsoil. If topsoil is short, compost can build
     organic matter. See [Soil health and soil quality restoration](../planning/soil-health.md).
 8. **Surface roughening** again after topsoil placement.
 9. **Landscaping.** Seedbed preparation, temporary and permanent seeding, plugs, shrubs and trees.

@@ -50,8 +50,9 @@ dam, outfalls, maintenance path, construction sequence and native plant establis
 - **Channel protection volume (CPv):** a multi-stage outlet releases the CPv slowly. The peak is often cut by
   {{ v('db_cpv_peak_reduction_pct') }} or more. <span class="em em-essential">Essential</span>
 - **Overbank and extreme flood protection (Qp and Qf):** wet ponds usually have enough surface area to limit outflow to
-  the required rates, which bring peak outflow down to natural rates (before pioneer settlement) unless the local
-  jurisdiction sets a stricter standard. <span class="em em-essential">Essential</span>
+  the allowable rates, which bring peak outflow down to natural rates (before pioneer settlement) unless the local
+  jurisdiction sets another standard. 2-year storm: <span class="em em-essential">Essential</span> 5-year through 100-year storms:
+  <span class="em em-target">Target</span> *(strongly recommended)*
 
 ### Site feasibility
 
@@ -516,7 +517,8 @@ and the sequence for basins is on [Construction](dry-detention.md#construction).
 - **Finish grading:** small equipment may be needed for subtle grades around habitat features.
 - **Habitat features:** install underwater fish habitat, anchored logs and other features.
 - **Surface roughening:** usually omitted where the liner has been prepared.
-- **Soil quality restoration:** re-spread topsoil to at least {{ v('sqr_target_depth_in') }} on areas outside the pool.
+- **Soil quality restoration:** re-spread topsoil on areas outside the pool; a depth of at least
+  {{ v('sqr_target_depth_in') }} is strongly recommended.
 - **Staged filling:** use outlet controls that let the water level be adjusted. Plants are hard to establish (by
   seed or plugs) in standing water, so raise the water in steps as vegetation in the lower zones establishes. Wait
   {{ v('db_pond_fill_wait_wk') }} after vegetation on the safety bench is established before raising the pool to its

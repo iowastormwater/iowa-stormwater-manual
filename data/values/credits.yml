@@ -60,7 +60,7 @@
   status: adopted
   applies_to: ['3.3', '4.5']
   source: '9.09; 9.10; 9.11 (2019) state 8 in of restored topsoil; 7.03 (2016); 3.01 examples; Specifications (2023)'
-  notes: 'Adopted: the current detention sections (9.09-9.11) state 8 in. Also in legacy 7.03 and the 3.01 examples.'
+  notes: 'Adopted: the current detention sections (9.09-9.11) state 8 in. Also in legacy 7.03 and the 3.01 examples. Strongly recommended as a placement depth, not required; it is also the depth that earns full credit.'
 
 - id: sqr_storage_8in_5pct_in
   name: Water storage in 8 in of restored soil at 5% organic matter

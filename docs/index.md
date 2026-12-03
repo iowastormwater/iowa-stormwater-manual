@@ -12,7 +12,7 @@ hide:
 Guidance for planning, designing, building and maintaining stormwater practices in Iowa.
 
 <div class="iswmm-hero__actions">
-<label class="md-button md-button--primary iswmm-hero__search" for="__search">:material-magnify: Search the manual</label>
+<label class="md-button md-button--primary iswmm-hero__search" for="__search">Search the manual</label>
 <a class="md-button iswmm-hero__btn" href="practices/">Browse practices</a>
 <a class="md-button iswmm-hero__btn" href="hydrology/unified-sizing-criteria/">Sizing criteria</a>
 </div>

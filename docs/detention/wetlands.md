@@ -649,8 +649,8 @@ erosion and sediment controls, observation, walk-through, acceptance and the Not
 5. **Liner** (if needed). The contract documents define the liner type and installation.
 6. **Finish grading (microtopography)**, usually with smaller equipment. Do not disturb the liner.
 7. **Check dams and habitat features** (fish habitat structures, anchored logs).
-8. **Soil quality restoration.** Loosely place topsoil at least {{ v('sqr_target_depth_in') }} deep outside the
-   deep pool, free of rocks and debris. Use compost if topsoil is short. Do not move or place wet topsoil.
+8. **Soil quality restoration.** Loosely place topsoil outside the deep pool, free of rocks and debris; a depth of at
+   least {{ v('sqr_target_depth_in') }} is strongly recommended. Use compost if topsoil is short. Do not move or place wet topsoil.
 9. **Surface roughening** on the contour.
 10. **Landscaping:** seedbed preparation, temporary and permanent seeding, plugs, shrubs and trees.
 11. **Staged filling.** Raise the water in steps as the lower marsh plants establish. Wait at least

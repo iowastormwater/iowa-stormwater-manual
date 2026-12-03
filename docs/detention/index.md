@@ -95,7 +95,7 @@ changes. **Every project should review these effects and plan for the detention 
 ## How detention practices meet the Unified Sizing Criteria
 
 The criteria are defined once on [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md). Each practice
-page shows how that practice applies them. In short:
+page shows how that practice applies them. For detention:
 
 - **Recharge volume (Rev):** reduce the volume of runoff from the {{ v('rev_depth_in') }} storm with practices that
   infiltrate, capture and reuse, or evaporate water. <span class="em em-target">Target</span>

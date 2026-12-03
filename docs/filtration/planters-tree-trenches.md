@@ -588,7 +588,7 @@ cells; {{ v('stone_porosity') }} for storage stone). Count this storage only if 
 
 ### Tree soil volume
 
-Enough rootable soil is vital to grow and keep healthy trees, whether or not they are part of a stormwater practice.
+Trees need enough rootable soil to grow and stay healthy, whether or not they are part of a stormwater practice.
 
 - Provide the soil volume in Table 8.4-3, typically to a depth of {{ v('rp_tree_soil_depth_ft') }} below finished
   grade. <span class="em em-ideal">Ideal</span>

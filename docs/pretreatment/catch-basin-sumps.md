@@ -9,8 +9,8 @@ A catch basin sump is a storm inlet or manhole built with its floor set below th
 bottom, and heavier sediment and debris settle out there. Hoods, screens and grate inserts can be added to catch oil,
 floating trash and other pollutants.
 
-The goal is to hold coarse sediment, debris and oil in one place where a crew can remove them. This cuts the load
-on downstream practices and helps them work better and last longer.
+A sump holds coarse sediment, debris and oil where a crew can remove them. This cuts the load on downstream
+practices so they work better and last longer.
 
 <figure markdown>
   ![Curb inlet with a rusty grate in the foreground. A steel grate covers a concrete flume that carries water from the inlet into raised concrete planter boxes with grasses and flowers.](../assets/images/pretreatment/catch-basin-sumps/sump-inlet-planters-la-crosse.jpg){ loading=lazy }

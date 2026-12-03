@@ -251,7 +251,7 @@ pollutants such as nitrate; use other practices instead of, or with, the isolato
 
 ## Sizing
 
-Underground storage is costly per cubic foot, so size it for what is left after [site design credits](../site-design/index.md); the [calculator](../tools/bmp-calculator.md) shows the volumes with and without them.
+Size underground storage, which is costly per cubic foot, for the volume left after [site design credits](../site-design/index.md); the [calculator](../tools/bmp-calculator.md) shows both.
 
 **Procedure**
 

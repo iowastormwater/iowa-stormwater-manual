@@ -10,7 +10,7 @@ between water depth (stage) and flow (discharge). Combine those relationships an
 that a routing model needs to show the practice meets the release limits of the
 [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md).
 
-This page is the shared reference for outlet hydraulics. Detention basins, wet ponds, wetlands, underground storage,
+This is the shared reference for outlet hydraulics. Detention basins, wet ponds, wetlands, underground storage,
 bioretention with detention and permeable pavement underdrains all link here instead of repeating it.
 
 <figure markdown>

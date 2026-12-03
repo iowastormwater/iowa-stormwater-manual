@@ -9,7 +9,7 @@ A rainwater harvesting system collects rain from a roof or other surface, filter
 called a cistern), and pumps it to where it is used. Most systems in Iowa supply irrigation: landscapes, small farms
 and greenhouses. Harvested water can also flush toilets, wash vehicles or supply cooling towers.
 
-Every gallon used on site is a gallon that does not run off and does not have to be bought. Because the tank fills
+Water used on site does not run off and does not have to be bought. Because the tank fills
 during storms and empties between them, a well-used system can earn credit toward the
 [water quality volume](../hydrology/water-quality-volume.md) and the recharge volume.
 

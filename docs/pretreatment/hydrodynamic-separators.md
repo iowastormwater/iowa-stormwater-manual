@@ -64,8 +64,8 @@ they are sized and tested the same way. Other manufactured treatment devices, su
 
 !!! info "Local choice"
 
-    This page gives ISWMM's recommendations for using HDS units as pretreatment or as a water quality practice. Each
-    local jurisdiction may choose to change when these units can be used for these purposes.
+    These are ISWMM's recommendations for using HDS units as pretreatment or as a water quality practice. Each
+    local jurisdiction may change when these units can be used for these purposes.
 
 ## Design criteria
 
@@ -325,8 +325,8 @@ these limits, to make sure the unit fits the depths of the connected storm sewer
         work by hydrodynamic separation. The example is kept because it shows the 80% selection step correctly, and
         because the same certification rules apply to any manufactured treatment device. Design guidance for
         manufactured filters belongs on [Proprietary filters](../filtration/proprietary-filters.md)
-        ([C-108](../reference/contradictions.md#c-108)). Also note that the Step 4D problem in Example 1 applies here
-        too: any diversion must keep the design-storm flow at or below 3.82 cfs.
+        ([C-108](../reference/contradictions.md#c-108)). The Step 4D problem in Example 1 also applies here: any
+        diversion must keep the design-storm flow at or below 3.82 cfs.
 
 ??? example "Design Example 3: practices in series"
 
@@ -353,8 +353,8 @@ these limits, to make sure the unit fits the depths of the connected storm sewer
         2. **Keep the 6 ft unit and redesign the diversion** so the head over the weir is small compared with the head
            on the opening. For example: a 9 in opening (0.442 sf) with the weir crest 3.1 ft above its center passes
            3.75 cfs at the crest; a 7 ft weir carries the bypass at about 0.55 ft of head; the flow through the unit at
-           10-year high water is then 4.07 cfs, equal to the MTFR. This leaves no margin, so option 1 is the more
-           robust fix. In general, keep (head at high water ÷ head at the weir crest) at or below
+           10-year high water is then 4.07 cfs, equal to the MTFR. This leaves no margin, so option 1 is the safer
+           fix. In general, keep (head at high water ÷ head at the weir crest) at or below
            (MTFR ÷ WQv peak)².
     - **Orifice arithmetic.** With A = 0.545 sf and h = 2.0 ft the opening passes 3.7 cfs; 5.05 prints 3.8 cfs.
     - **Units.** Step 2A says the WQv is "in cubic feet", but the equation gives acre-feet. This page reports the WQv in
@@ -411,7 +411,7 @@ HDS units:
 
 ## Operation and maintenance
 
-HDS units are below ground, so there is a real risk of "out of sight, out of mind". Unlike a forebay, a crew cannot see
+HDS units are below ground, so there is a risk of "out of sight, out of mind". Unlike a forebay, a crew cannot see
 how full the unit is without opening it. When the collection areas are full, the unit stops trapping pollutants.
 
 **Maintenance plan**

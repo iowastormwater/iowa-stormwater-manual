@@ -6,7 +6,7 @@ description: Why every stormwater practice needs pretreatment, how to size it, t
 # Pretreatment overview
 
 Pretreatment practices sit upstream of a water quality or detention practice. They catch trash, oil and grease,
-coarse sediment and other heavy pollutants in one place where a crew can remove them. That protects the practice
+coarse sediment and other heavy pollutants where a crew can remove them. That protects the practice
 downstream, cuts its maintenance, extends its life and keeps it looking good.
 
 Provide some level of pretreatment ahead of **every** stormwater quality and quantity practice. It matters most ahead

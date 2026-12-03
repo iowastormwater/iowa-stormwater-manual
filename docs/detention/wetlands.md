@@ -404,7 +404,7 @@ See [Safety and access](../planning/principles/safety.md).
 
 ## Sizing
 
-Size the wetland for the volumes left after [site design credits](../site-design/index.md); the [calculator](../tools/bmp-calculator.md) compares the site with and without them.
+Size the wetland for the volumes left after [site design credits](../site-design/index.md); the [calculator](../tools/bmp-calculator.md) shows both.
 
 The procedure assumes the wetland provides extended detention of the CPv, which also controls the WQv event, so no
 separate WQv outlet is needed. It also assumes evapotranspiration is **not** counted toward the Rev; if it is, see

@@ -5,9 +5,8 @@ description: A quick, early estimate of how much detention storage a site needs,
 
 # Estimating detention storage
 
-This page gives a quick way to estimate how much storage a detention practice will need to cut outflow to the
-allowable rates. Use it to find the land area to set aside for storage, at a reasonable depth, before the site plan
-is fixed.
+Use this quick method before the site plan is fixed. It estimates how much storage a detention practice needs to
+cut outflow to the allowable rates, and how much land to set aside for it at a reasonable depth.
 
 **Do this early.** Many practices have been proposed that could not meet the
 [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md) because too little space was set aside. Others

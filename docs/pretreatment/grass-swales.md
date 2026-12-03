@@ -164,7 +164,7 @@ area** at that point, so heavier sediment collects before it enters the swale.
 
 ## Sizing
 
-Restored soil and preserved natural areas upstream lower the WQv and its peak flow (see [Site design practices](../site-design/index.md)), so count them before sizing the swale.
+Restored soil and preserved natural areas upstream lower the WQv and its peak flow; count them first (see [Site design practices](../site-design/index.md)).
 
 **Procedure**
 

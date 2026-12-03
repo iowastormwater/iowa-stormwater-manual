@@ -415,7 +415,7 @@ The procedure is the same as for dry basins (see [Sizing](dry-detention.md#sizin
 
     **Dam safety.** About 2.17 million cf (49.8 acre-feet) of combined temporary and permanent storage, and a dam
     less than 5 ft high (the pond is mostly excavated). Not all the conditions for a permit in Iowa DNR Form 542-1014
-    are met, so no dam permit is needed. Note that this example is close to the storage thresholds; confirm with the
+    are met, so no dam permit is needed. This example is close to the storage thresholds; confirm with the
     permitting agency.
 
     **Outlet** (final configuration)

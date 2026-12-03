@@ -467,7 +467,7 @@ table is on [Site evaluation and soil testing](site-evaluation.md).
 
 ## Sizing
 
-The hydraulic design volume is what remains after [site design credits](../site-design/index.md), including roofs disconnected onto restored lawn instead of onto the pavement; the [calculator](../tools/bmp-calculator.md) shows both.
+The hydraulic design volume is what remains after [site design credits](../site-design/index.md), such as roofs disconnected onto restored lawn instead of the pavement; the [calculator](../tools/bmp-calculator.md) shows both.
 
 !!! tip "Calculator planned"
 
@@ -923,7 +923,7 @@ apply in perpetuity. See [Maintenance and ownership](../planning/principles/main
     area", which implies snow is piled on the pavers. 8.3.3 says plowed snow should go on adjacent grass. This page
     follows 8.3.3: store snow off the pavement.
 
-**Inspection.** A simple test: pour a bucket or large bottle of water on the pavement and time how long it takes to
+**Inspection.** To test, pour a bucket or large bottle of water on the pavement and time how long it takes to
 soak in and how big a wet mark remains. If water takes several seconds to minutes to stop flowing, the surface is
 partly clogged. Also look for weeds, trash and a blocked underdrain outlet. Review observation wells, the surface and
 percolation as part of the schedule.

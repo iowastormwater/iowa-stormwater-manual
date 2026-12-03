@@ -1,0 +1,63 @@
+# Questions for the project lead
+
+These are choices waiting on a decision. Until each is answered, the site uses the default shown. Grouped by topic; the most consequential first in each group.
+Section numbers in brackets are the original ISWMM sections.
+
+### Big-picture and process
+1. **Old text on not-yet-updated pages:** keep it below the outline, collapsed? *Default: keep, collapsed.*
+2. **Merging sections:** 9.09 + 9.10 into one dry detention page; 7.01 + 7.02 into one site evaluation page? *Default: yes.*
+3. **Borderline sections:** 7.02 and 3.02 treated as not updated; 11 Native Landscaping converted in full? *Default: yes.*
+4. **Review point:** all current sections converted, then review? *Default: yes (done).*
+5. **Section numbers:** new numbers (9.3) are easy to confuse with old (9.03). Keep, change, or drop? *Default: keep for now.*
+6. ~~**State law limits on local requirements**~~ *Answered 2026-12-03: don't name the law; items it affects (topsoil depth and compaction, release rates for the 5- to 100-year storms, off-site pass-through) are written as strongly recommended.* **Follow-up:** crediting rules that reward restored topsoil (for example, unrestored lawn counted as 50% impervious for WQv) are incentives, not requirements, so they are unchanged. OK?
+7. **Emphasis labels:** should "Advisory" mean "avoid" everywhere (as in 3.01, 5.0x, 9.13), not "advice" (9.08-9.11)? *Default: yes.* For Ch 8, which has no tags: "must" = Essential, "should" = Target (or Advisory)? *Default: Target.*
+8. **New content written from scratch:** winter/ice safety text, low-salt guidance and other "proposed additions" are clearly marked. OK to keep them as proposals for committee review? *Default: yes.*
+9. **Vendor names and third-party photos** (6.03, 7.04, 9.13, 5.05, components): keep with credits and a "not an endorsement" note? *Default: keep.*
+10. **Which web calculator should be built first?** *Default: WQv/USC suite, then bioretention.*
+
+### Credits and calculators
+11. **Credits calculator:** your BMP Comparison Calculator credits 10/20 cf per tree vs 7.04's ~4-24 cf; lowers CN by 8 or 13 points for SQR vs the checklists' TR-55 poor/fair/good. Which approach? What exactly did the reviewer ask for on water quality?
+12. **Spreadsheet-only rules** (50% rule for unrestored open space, 30% minimum treatment, 10% pretreatment, 1.15/1.2 storage factor, SQR curve numbers): write them into the manual text? *Default: shown as proposed values.*
+13. **Rain barrels:** add guidance and any credit? *Default: proposed-addition note only.*
+14. **Swale and filter strip WQv credit (C-060):** *Default: pretreatment only; no volume credit except SQR in strips.*
+
+### Hydrology and sizing
+15. **Rainfall:** which distribution goes with Atlas 14 depths; may designers use NOAA point values instead of regional averages? How and when to adopt Atlas 15?
+16. **500-year check:** all projects or detention only?
+17. **Stream buffer slope:** 3:1 (1.04) or 4:1 (3.01)? *Default: 3:1.*
+18. **Retire old methods** (TR-55 tabular method, PGC LID charts, 3.02 WQCV method) to an archive? *Default: yes (summarized as legacy).*
+19. **Note the Ia = 0.05S research?** *Default: keep 0.2S with a note.*
+20. **Old 3.01 20-acre example:** keep (collapsed; rainfall unlabeled, C-047)? *Default: keep collapsed.*
+21. **Small projects:** simplified stormwater management plan without a PE seal (e.g., HOA rain gardens)?
+22. **Routing example** on Storage routing uses an illustrative inflow (labeled): OK, or build one from an Iowa TR-55 hydrograph?
+
+### Practices
+23. **Pretreatment share:** 10% vs 5% (C-005, C-021). *Default: left open.*
+24. **Smallest orifice (C-023):** 3 in or 4 in? *Default: page shows both.*
+25. **Wet ponds:** 6:1 slopes below the 10-yr or the CPv high water? *Default: 10-yr.*
+26. **Extended detention as the default for new dry basins?** *Default: proposed.* Keep traditional dry detention as a full variant or a short call-out? *Default: full variant.*
+27. **Wetlands:** marsh volume basis % of pool or % of WQv (C-027)? marsh balance by pool area or marsh area? how does the 5 ft deeper area relate to the 36 in deep pool? *Defaults: % of pool; pool area.*
+28. **9.12 Table 9.12-3.2:** interpolate or step up? *Default: step up.* **9.04 "major structure"** is undefined: define it?
+29. **Permeable pavement:** observation wells required (Detail 7B "shall") or recommended (text)? *Default: required.* Conveyance threshold 5-yr or 10-yr? *Default: 10-yr.*
+30. **Salt policy:** firm "no salt" in wellhead areas for infiltration practices and permeable pavement, or "use as little as possible"? Should the manual set a salt-spray zone width for plantings?
+31. **5.05 bypass example fix:** move up to the larger unit? *Default: yes.* Meaning of the 5.04 Option E crest?
+32. **SUDAS permissible-velocity tables:** keep (collapsed, "SUDAS governs") or move to Open channels? *Default: keep.*
+33. **Red and Freeman maple** on the 7.04 tree list? *Default: shown with a caution.*
+34. **Rain gardens:** residential rules of thumb; is a homeowner percolation test enough?
+35. **Proprietary filters:** acceptance protocol NJDEP/NJCAT, TAPE, or both?
+36. **Open channels:** keep the Type I-III criteria or defer fully to SUDAS? **Channel routing:** under shared components or conveyance?
+37. **Shared pages:** move the recreation/retrofit depth tables and native establishment tasks from Dry detention to shared pages?
+38. **Maintenance:** keep the 2009 maintenance agreement and O&M plan text (incl. 5-year record retention) as "legacy guidance"?
+
+### Native landscaping (11)
+39. Native-planting soil restoration: no compost or certified weed-free compost (C-030)? Nurse-crop rate and seeding windows (C-042)?
+40. Table 11-8-3 lists the woodland mix (#14) as best for saturated and emergent wetlands: intended? Are seed rates pure live seed? "Early spring planting... expect a reduction": late spring?
+41. Mixes #5 and #6 don't add up to their printed totals: check against the source spreadsheets?
+
+### Other
+42. **References:** one bibliography with automatic citations? *Default: yes (proposed).*
+43. **Cost data:** source (member cities' bid tabs?), design life and discount rate for life-cycle comparisons?
+44. **Specifications:** move into SUDAS over time? **Dam permit thresholds:** quote or just link to the DNR rule?
+
+### Added 2026-12-03
+45. **Alternative compliance approaches** (new page: design storm of record, city- or watershed-wide model, regional facilities and fee in lieu): which of these should the manual describe in detail first, and are there Iowa examples to feature? *Default: outline of all three, proposed for committee review.*

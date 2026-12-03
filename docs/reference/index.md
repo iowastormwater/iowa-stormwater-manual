@@ -1,9 +1,7 @@
 # Reference
 
-- [Design values register](design-values.md): every design number, stored once.
-- [Contradictions register](contradictions.md): where the original chapters disagree, and the decisions needed.
-- [Glossary](glossary.md): one glossary for the whole manual.
+- [Glossary](glossary.md): one glossary for the whole manual. Terms show their definition when you hover over them anywhere on the site.
+- [Design values](design-values.md): every design number the criteria depend on, stored once.
 - [References](references.md): works cited.
-- [Old-to-new section numbers](section-numbers.md): find where an old section now lives.
-- [Original PDFs](original-pdfs.md): every source file.
-- [Project status dashboard](status-dashboard.md): the status of every page.
+- [Old-to-new section numbers](section-numbers.md): find where a section of the PDF manual now lives.
+- [Original PDFs](original-pdfs.md): every original file, with its date and format.

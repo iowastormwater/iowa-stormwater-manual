@@ -206,11 +206,11 @@ def define_env(env):
         found = conflicts_for_meta(meta)
         if not found:
             return ""
-        out = ["", "## Open issues for this page", "",
-               "These contradictions or errors in the original chapters affect this page. "
-               "Each is tracked in the [contradictions register](" + md("reference/contradictions.md") + ").", ""]
+        out = ["", f'??? note "Draft review: {len(found)} open item{"s" if len(found) != 1 else ""} for this page"', "",
+               "    The original chapters disagree on these points, and each needs a committee decision. "
+               "They are tracked in the [contradictions register](" + md("reference/contradictions.md") + ").", ""]
         for c in found:
-            out.append(f"- **[{c['id']}]({md('reference/contradictions.md')}#{c['id'].lower()})**: {c['topic']}. "
+            out.append(f"    - **[{c['id']}]({md('reference/contradictions.md')}#{c['id'].lower()})**: {c['topic']}. "
                        + "; ".join(f"{a.get('value')} ({a.get('where')})" for a in c.get("values", [])))
         return "\n".join(out) + "\n"
 

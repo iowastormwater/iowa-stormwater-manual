@@ -50,6 +50,12 @@ prefer to give instructions first and react to a concrete prototype.
 - **Branding:** use the look of the updated (2024) chapters: DNR blue #2A3E92, cyan #00ADEF, pale
   blue #D8F1F9, condensed all-caps headings, Iowa DNR logo. Approved by the lead.
 - **Visibility:** the site may be public; the content is not sensitive.
+- **State law (2026-12-03):** never name the 2024 law. Items it affects (topsoil preservation, compaction,
+  placement and depth; release rates for the 5- to 100-year storms stricter than the existing 5-year rate;
+  requiring more than pass-through of off-site flow) are written as "strongly recommended", never required.
+  Everything else stays as written.
+- **Site layout (2026-12-03):** the site should work like the finished product; draft-only material
+  (contradictions register, questions, status dashboard) lives in the Draft Review tab.
 
 ## How the site works
 
@@ -94,7 +100,7 @@ prefer to give instructions first and react to a concrete prototype.
 
 ## Questions for the lead
 
-Keep a running list in PROJECT_LOG.md ("Questions for the lead"). When a choice is the lead's to
+Keep a running list in `docs/review/questions.md` (shown in the Draft Review tab). When a choice is the lead's to
 make, use a sensible default, note it there, and keep working.
 
 ## Writing style

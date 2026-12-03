@@ -129,3 +129,26 @@
 .md-nav__link.iswmm-nav-notupdated { background: #fff6c7; border-left: 3px solid #f2c200; padding-left: 0.4em; border-radius: 2px; }
 [data-md-color-scheme="slate"] .md-nav__link.iswmm-nav-notupdated { background: #3d3410; }
 .iswmm-legend-yellow { background: #fff6c7; border-left: 3px solid #f2c200; padding: 0 0.4em; }
+
+/* ---------- Home page (finished-product look) ---------- */
+.iswmm-hero { padding: 2.2em 1.6em 1.6em; border-radius: 3px; }
+.iswmm-hero h1 { font-size: 2.1rem; margin-bottom: 0.3em; }
+.iswmm-hero > p { font-size: 1.05rem; max-width: 40em; }
+.iswmm-hero__actions { margin-top: 1.2em; display: flex; flex-wrap: wrap; gap: 0.6em; }
+.md-typeset .iswmm-hero .md-button { margin: 0; cursor: pointer; }
+.md-typeset .iswmm-hero .md-button--primary { background: var(--iswmm-cyan); border-color: var(--iswmm-cyan); color: #fff; }
+.md-typeset .iswmm-hero .iswmm-hero__btn { color: #fff; border-color: rgba(255,255,255,0.7); }
+.md-typeset .iswmm-hero .iswmm-hero__btn:hover { background: rgba(255,255,255,0.12); }
+.md-typeset .grid.cards .lg { font-size: 1.6em; color: var(--iswmm-blue); vertical-align: middle; }
+[data-md-color-scheme="slate"] .md-typeset .grid.cards .lg { color: #9fb3ff; }
+.md-typeset .iswmm-functions > ul > li > p:first-child { font-size: 0.95rem; }
+.md-typeset .iswmm-functions > ul > li > p:first-child .twemoji { color: var(--iswmm-blue); }
+.iswmm-principles { display: flex; flex-wrap: wrap; gap: 0.5em; margin: 0.6em 0 1.2em; }
+.md-typeset a.iswmm-chip {
+  display: inline-block; padding: 0.35em 0.8em; border-radius: 2em; background: var(--iswmm-pale);
+  color: var(--iswmm-blue); font-weight: 600; font-size: 0.78rem; text-decoration: none;
+}
+.md-typeset a.iswmm-chip:hover { background: var(--iswmm-blue); color: #fff; }
+[data-md-color-scheme="slate"] .md-typeset a.iswmm-chip { color: #c9d4ff; }
+.iswmm-home-footer { border-top: 1px solid var(--iswmm-pale); margin-top: 2em; padding-top: 1em; font-size: 0.78rem; }
+.md-typeset .iswmm-home-footer img.iswmm-logo { width: 240px; max-width: 240px; margin: 0 0 0.5em; }

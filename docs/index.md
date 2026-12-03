@@ -1,4 +1,5 @@
 ---
+title: Home
 hide:
   - navigation
   - toc
@@ -8,73 +9,149 @@ hide:
 
 # Iowa Stormwater Management Manual
 
-**Web edition: an early prototype for review.**
+Guidance for planning, designing, building and maintaining stormwater practices in Iowa.
+
+<div class="iswmm-hero__actions">
+<label class="md-button md-button--primary iswmm-hero__search" for="__search">:material-magnify: Search the manual</label>
+<a class="md-button iswmm-hero__btn" href="practices/">Browse practices</a>
+<a class="md-button iswmm-hero__btn" href="hydrology/unified-sizing-criteria/">Sizing criteria</a>
+</div>
 
 </div>
 
-This is a working prototype of the Iowa Stormwater Management Manual (ISWMM) as a website instead of
-a set of PDFs. It is not an official Iowa DNR publication, and nothing here changes the current
-manual. The goal is a manual that is easier to use and easier to keep up to date.
+## Start with what you need to do
 
-## What to look at
+<div class="grid cards" markdown>
 
-1. **The organization.** Use the menus at the top. The manual is reorganized from background, to
-   planning and design principles, to practices grouped by what they do (pretreatment, conveyance,
-   infiltration, filtration, detention, and capture and reuse). Most pages are outlines for now.
-   Each one links to the original PDF section it comes from.
-2. **One finished sample page:** [Catch basin sumps and inserts](pretreatment/catch-basin-sumps.md).
-   This is what every practice page would look like once converted. Winter operations and low-salt
-   design are built into the design criteria and maintenance, not added at the end.
-3. **The contradictions**, explained below.
+-   :material-map-search-outline:{ .lg } **Plan a site**
 
-Every page has a colored label at the top showing whether its content is **Current** (updated by
-the committee in 2019-2025), **Legacy** (carried over from 2009 and due for an update), **Draft**
-or **Planned** (still to be written).
+    ---
 
-## Why some numbers are flagged in orange
+    Inventory the site, protect soils and natural areas, and lay out practices before grading.
 
-The manual's chapters were written at different times, from 2009 to 2025, by different groups. As
-a result, they don't always agree. For example:
+    [:octicons-arrow-right-24: Design process](planning/index.md) · [Better site design](planning/better-site-design.md)
 
-- The required separation between the bottom of an infiltration practice and groundwater is
-  **4 ft** in the 2009 chapters and **2 ft** in the newer ones.
-- The setback from a private well is **50, 100 or 250 ft**, depending on which chapter you read.
-- Some chapters use current NOAA Atlas 14 rainfall; others still use rainfall data from the 1960s and 1990s.
+-   :material-scale-balance:{ .lg } **Size practices**
 
-In a stack of separate PDFs, these differences are easy to miss. In a website they can't stay
-hidden, because each design number is stored in **one place** and shown everywhere it is used.
-That way, a decision made once updates the whole manual.
+    ---
 
-The review found **{{ counts().conflicts }} contradictions and errors**.
+    The Unified Sizing Criteria: recharge, water quality, channel protection and flood control.
 
-- **{{ counts().resolved }} are resolved by a simple rule:** where an older (2009-era) chapter
-  disagrees with a newer, committee-updated chapter, the newer chapter governs. The groundwater
-  separation above is now {{ v('gw_separation_ft') }} everywhere. Errors that exist only in the older
-  chapters will go away as those chapters are rewritten.
-- **{{ counts().fixes }} are errors in the newer material** (calculation mistakes, broken references,
-  spreadsheet bugs). They don't need a decision; they will be corrected as each page is converted.
-- **{{ counts().unresolved }} still need a decision.** These are places where two newer chapters
-  disagree with each other, where a chapter disagrees with the design spreadsheets and templates, or
-  where only the older chapters cover a topic.
-  Until each one is decided, the number shown is a placeholder, **highlighted in orange** wherever it
-  appears. Hover over it to see the other values in use, or click it to see where each one comes from.
+    [:octicons-arrow-right-24: Unified Sizing Criteria](hydrology/unified-sizing-criteria.md) · [Water quality volume](hydrology/water-quality-volume.md)
 
-Each page lists its own open issues at the bottom. All of them are in the
-[contradictions register](reference/contradictions.md), with where each value appears and a
-recommendation.
+-   :material-format-list-checks:{ .lg } **Choose practices**
 
-## What needs to be decided
+    ---
 
-For each open item, someone needs to pick one value (or one method) for the whole manual. The
-[contradictions register](reference/contradictions.md) lists them by topic, starting with the design
-criteria that affect the most projects. Once a decision is made, it is entered once and every page
-updates.
+    Match practices to soils, space, slope, pollutants and the sizing criteria you need to meet.
 
-## Coming from the PDF manual?
+    [:octicons-arrow-right-24: Choosing practices](planning/choosing-practices.md)
 
-Search for an old section number (for example "7.06") or use the
-[old-to-new section number lookup](reference/section-numbers.md).
+-   :material-pencil-ruler:{ .lg } **Design a practice**
+
+    ---
+
+    Siting, design criteria, sizing, construction and maintenance for each practice.
+
+    [:octicons-arrow-right-24: Practices by function](practices/index.md)
+
+-   :material-file-document-check-outline:{ .lg } **Prepare or review a plan**
+
+    ---
+
+    Stormwater management plan contents, design review checklists, specifications and details.
+
+    [:octicons-arrow-right-24: Plans and review](plans/index.md)
+
+-   :material-calculator-variant-outline:{ .lg } **Run the numbers**
+
+    ---
+
+    Calculators built on the same design values as the text.
+
+    [:octicons-arrow-right-24: Tools](tools/index.md)
+
+</div>
+
+## Practices by function
+
+<div class="grid cards iswmm-functions" markdown>
+
+-   :material-filter-outline: **[Pretreatment](pretreatment/index.md)**
+
+    [Grass swales](pretreatment/grass-swales.md) · [Filter strips](pretreatment/filter-strips.md) ·
+    [Forebays](pretreatment/forebays.md) · [Hydrodynamic separators](pretreatment/hydrodynamic-separators.md) ·
+    [Catch basin sumps](pretreatment/catch-basin-sumps.md)
+
+-   :material-waves-arrow-right: **[Conveyance](conveyance/index.md)**
+
+    [Regenerative conveyance](conveyance/regenerative-conveyance.md) · [Bioswales](conveyance/bioswales.md) ·
+    [Open channels](conveyance/open-channels.md)
+
+-   :material-arrow-collapse-down: **[Infiltration](infiltration/index.md)**
+
+    [Site evaluation](infiltration/site-evaluation.md) · [Trenches](infiltration/trenches.md) ·
+    [Basins](infiltration/basins.md) · [Permeable pavement](infiltration/permeable-pavement.md)
+
+-   :material-sprout-outline: **[Biofiltration and filtration](filtration/index.md)**
+
+    [Rain gardens](filtration/rain-gardens.md) · [Bioretention](filtration/bioretention.md) ·
+    [Planters and tree trenches](filtration/planters-tree-trenches.md) · [Sand filters](filtration/sand-filters.md)
+
+-   :material-water-outline: **[Storage and detention](detention/index.md)**
+
+    [Dry detention](detention/dry-detention.md) · [Wet ponds](detention/wet-ponds.md) ·
+    [Wetlands](detention/wetlands.md) · [Underground](detention/underground.md) · [Retrofits](detention/retrofits.md)
+
+-   :material-barrel-outline: **[Capture and reuse](reuse/index.md)**
+
+    [Rainwater harvesting](reuse/rainwater-harvesting.md) · [Green roofs](reuse/green-roofs.md)
+
+</div>
+
+## Built into every design
+
+<div class="iswmm-principles" markdown>
+
+[:material-snowflake: Winter and low-salt design](planning/principles/winter.md){ .iswmm-chip }
+[:material-shovel: Soil health](planning/soil-health.md){ .iswmm-chip }
+[:material-flower-tulip-outline: Native vegetation](planning/vegetation.md){ .iswmm-chip }
+[:material-wrench-outline: Maintenance and ownership](planning/principles/maintenance.md){ .iswmm-chip }
+[:material-excavator: Construction](planning/principles/construction.md){ .iswmm-chip }
+[:material-shield-check-outline: Safety and access](planning/principles/safety.md){ .iswmm-chip }
+[:material-water-well-outline: Groundwater protection](planning/principles/groundwater.md){ .iswmm-chip }
+
+</div>
+
+## Quick reference
+
+<div class="grid" markdown>
+
+<div markdown>
+
+- [Glossary](reference/glossary.md): every term, also shown when you hover over it in the text
+- [Design values](reference/design-values.md): every design number in one place
+- [Design review checklists](plans/checklists.md)
+- [Specifications and details](plans/specifications.md)
+
+</div>
+
+<div markdown>
+
+- [Old-to-new section numbers](reference/section-numbers.md): coming from the PDF manual?
+- [Original PDFs](reference/original-pdfs.md)
+- [Legal status](about/legal-status.md): how the manual is used
+- [What's new](about/whats-new.md)
+
+</div>
+
+</div>
+
+<div class="iswmm-home-footer" markdown>
 
 <img class="iswmm-logo" src="assets/images/iowa-dnr-logo.png" alt="Iowa Department of Natural Resources">
 
-*Adapted from the Iowa Stormwater Management Manual, Iowa Department of Natural Resources. Working draft.*
+The Iowa Stormwater Management Manual is guidance maintained by the Iowa Department of Natural Resources.
+Cities and counties decide whether and how to adopt it. [About this manual](about/index.md)
+
+</div>

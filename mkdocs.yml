@@ -96,16 +96,12 @@ extra:
   pdf_base: https://www.iowadnr.gov/media/
   generator: false
 
-not_in_nav: |
-  /tools/_template.md
-
 nav:
   - Home: index.md
   - About:
       - about/index.md
       - Legal status: about/legal-status.md
       - Design emphasis levels: about/emphasis-levels.md
-      - Page status labels: about/page-status.md
       - What's new: about/whats-new.md
   - Stormwater in Iowa:
       - stormwater-in-iowa/index.md
@@ -130,6 +126,7 @@ nav:
       - hydrology/index.md
       - Iowa design rainfall: hydrology/rainfall.md
       - Unified Sizing Criteria: hydrology/unified-sizing-criteria.md
+      - Alternative compliance approaches: hydrology/alternative-approaches.md
       - Water quality volume and small storms: hydrology/water-quality-volume.md
       - Credits for site design: hydrology/credits.md
       - Methods:
@@ -201,10 +198,14 @@ nav:
       - WQv calculator (demo): tools/wqv-calculator.md
   - Reference:
       - reference/index.md
-      - Design values register: reference/design-values.md
-      - Contradictions register: reference/contradictions.md
       - Glossary: reference/glossary.md
+      - Design values: reference/design-values.md
       - References: reference/references.md
       - Old-to-new section numbers: reference/section-numbers.md
       - Original PDFs: reference/original-pdfs.md
+  - Draft Review:
+      - review/index.md
+      - Questions for the project lead: review/questions.md
+      - Contradictions register: reference/contradictions.md
       - Project status dashboard: reference/status-dashboard.md
+      - Page status labels: about/page-status.md

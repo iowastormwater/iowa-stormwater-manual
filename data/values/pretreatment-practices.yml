@@ -1,0 +1,537 @@
+# Pretreatment practices: grass swales, filter strips, forebays and hydrodynamic separators
+# (new 5.1-5.5; original 5.01-5.05, issued 2024). See data/README.md for the schema.
+# Shared pretreatment values (sizing shares, credit cap, main swale/strip/forebay/HDS criteria) are in
+# pretreatment.yml; catch basin sumps are in catch-basin-sumps.yml. Worked-example inputs stay on the pages.
+
+# ---------- Grass swales (5.02) ----------
+- id: pt_swale_rear_yard_imp_max_pct
+  name: Typical largest impervious cover in the area draining to a rear-yard grass swale
+  group: Pretreatment - grass swales
+  value: 50
+  units: "%"
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-1 B (TARGET)"
+
+- id: pt_swale_collection_depth_ft
+  name: Storage depth over a grass swale sediment collection area used to size it (5% of WQv at this depth)
+  group: Pretreatment - grass swales
+  value: 1
+  units: ft
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-1 C (TARGET)"
+
+- id: pt_swale_collection_slope_pct
+  name: Slope of a grass swale sediment collection area toward the swale
+  group: Pretreatment - grass swales
+  value: "0.5-1.0"
+  units: "%"
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-1 C (TARGET)"
+
+- id: pt_swale_collection_stone_in
+  name: Size of durable landscape stone allowed as a sediment collection area surface
+  group: Pretreatment - grass swales
+  value: "3-6"
+  units: in
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-1 C (TARGET)"
+
+- id: pt_swale_collection_recess_in
+  name: Depth a sediment collection area is recessed below the adjacent paving edge
+  group: Pretreatment - grass swales
+  value: "2-3"
+  units: in
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-1 C (TARGET)"
+
+- id: pt_swale_collection_lining_up_slope_ft
+  name: Distance the collection area surface protection extends up the side slope
+  group: Pretreatment - grass swales
+  value: 1
+  units: ft
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-1 C, figure legend (untagged)"
+
+- id: pt_swale_bottom_width_ft
+  name: Grass swale bottom width
+  group: Pretreatment - grass swales
+  value: "4-8"
+  units: ft
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-1 C (ESSENTIAL with side slopes; TARGET in checklist)"
+
+- id: pt_swale_side_slope_pref_h
+  name: Preferred grass swale side slope, horizontal per 1 vertical, or flatter
+  group: Pretreatment - grass swales
+  value: 6
+  units: H:1V
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-1 C (TARGET)"
+
+- id: pt_swale_underdrain_slope_pct
+  name: Grass swale longitudinal slope below which an underdrain is provided
+  group: Pretreatment - grass swales
+  value: 2
+  units: "%"
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-1 C (TARGET in body; ESSENTIAL in checklist, see C-102)"
+
+- id: pt_swale_scour_check_storm_yr
+  name: Largest storm for which a grass swale is checked for scour and conveyed without surface erosion
+  group: Pretreatment - grass swales
+  value: 10
+  units: yr
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-1 C (ESSENTIAL scour check; TARGET no-erosion)"
+
+- id: pt_swale_overbank_storm_yr
+  name: Storm a grass swale and its overbank area convey without impacting property or infrastructure
+  group: Pretreatment - grass swales
+  value: 100
+  units: yr
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-1 C (ESSENTIAL)"
+
+- id: pt_swale_check_dam_rise_in
+  name: Smallest rise of a swale check dam where it meets the side slopes
+  group: Pretreatment - grass swales
+  value: 6
+  units: in
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-1 C (part of a TARGET item)"
+
+- id: pt_swale_check_dam_crest_min_in
+  name: Lowest check dam crest, measured above the swale bottom
+  group: Pretreatment - grass swales
+  value: 12
+  units: in
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-1 C (part of a TARGET item)"
+
+- id: pt_swale_check_dam_scour_above_in
+  name: Height scour protection extends above the top of a swale check dam
+  group: Pretreatment - grass swales
+  value: 6
+  units: in
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-1 C, check dam figure legend (untagged)"
+
+- id: pt_swale_weed_inspections_per_yr
+  name: Grass swale inspections for weeds, brush and check dam condition, per year (seasonal)
+  group: Pretreatment - grass swales
+  value: 3
+  units: per year
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-4 maintenance table"
+
+- id: pt_swale_collection_inspections_per_yr
+  name: Sediment collection area inspections per year after the first year (grass swales and filter strip maintenance edges)
+  group: Pretreatment - grass swales
+  value: 3
+  units: per year
+  status: adopted
+  applies_to: ["5.2", "5.3"]
+  source: "5.02-4; 5.03-4 maintenance tables"
+  notes: "First year: after every storm of 1.25 in or more."
+
+- id: pt_swale_cleanout_pct_full
+  name: Remove sediment from a grass swale collection area when it is this full
+  group: Pretreatment - grass swales
+  value: 50
+  units: "%"
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-4 maintenance table"
+
+- id: pt_mannings_n_shallow
+  name: Manning's n for a grass channel at flow depths of 4 in or less (variable-n chart used in 5.02)
+  group: Pretreatment - grass swales
+  value: 0.15
+  units: ""
+  status: adopted
+  applies_to: ["5.2"]
+  source: "5.02-2 chart (Claytor and Schueler)"
+  notes: "Chart falls in a straight line from 0.15 at 4 in to about 0.03 at 12 in (n = 0.135 at 5 in, 0.12 at 6 in, 0.09 at 8 in)."
+
+# ---------- Vegetated filter strips (5.03) ----------
+- id: pt_strip_length_ratio
+  name: Filter strip flow length per foot of paved flow length upstream (with a 10 ft minimum)
+  group: Pretreatment - filter strips
+  value: 0.5
+  units: ft/ft
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03-1 C (ESSENTIAL)"
+
+- id: pt_strip_slope_range_pct
+  name: Slope within a vegetated filter strip
+  group: Pretreatment - filter strips
+  value: "1-4"
+  units: "%"
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03-1 C (TARGET)"
+
+- id: pt_strip_travel_time_min
+  name: Approximate WQv travel time through a filter strip that the length table is based on
+  group: Pretreatment - filter strips
+  value: 5
+  units: min
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03 Table 5.03-1-1 note"
+
+- id: pt_strip_maint_width_ft
+  name: Width of the maintenance strip along a paved edge
+  group: Pretreatment - filter strips
+  value: "3-5"
+  units: ft
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03-1 C (TARGET)"
+
+- id: pt_strip_maint_stone_in
+  name: Size of clean aggregate (free of fines) used to surface a maintenance strip
+  group: Pretreatment - filter strips
+  value: "1-4"
+  units: in
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03-1 C (TARGET)"
+
+- id: pt_strip_maint_drop_in
+  name: Drop from the paved edge to the maintenance strip
+  group: Pretreatment - filter strips
+  value: "2-4"
+  units: in
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03-1 C (TARGET)"
+
+- id: pt_strip_maint_slope_pct
+  name: Slope across the maintenance strip
+  group: Pretreatment - filter strips
+  value: "1-2"
+  units: "%"
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03-1 C (TARGET)"
+
+- id: pt_level_spreader_stilling_in
+  name: Depth of the stilling area behind a level-edge spreader
+  group: Pretreatment - filter strips
+  value: "3-6"
+  units: in
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03-1 C, Level spreader option 1 figure (untagged)"
+
+- id: pt_buffer_min_flow_length_ft
+  name: Minimum flow length through a lawn buffer around a pond or wetland
+  group: Pretreatment - filter strips
+  value: 30
+  units: ft
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03-1 C (ESSENTIAL)"
+
+- id: pt_strip_underdrain_min_diameter_in
+  name: Minimum filter strip underdrain diameter (perforated PVC or HDPE)
+  group: Pretreatment - filter strips
+  value: 4
+  units: in
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03-1 C (TARGET)"
+
+- id: pt_underdrain_band_ft
+  name: Distance from an underdrain centerline counted toward filter strip underdrain coverage
+  group: Pretreatment - filter strips
+  value: 1
+  units: ft
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03-1 C (TARGET)"
+
+- id: pt_strip_second_underdrain_ft
+  name: Filter strip length above which a second underdrain is added in the upper half
+  group: Pretreatment - filter strips
+  value: 20
+  units: ft
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03-1 C (TARGET); follows from the 10% coverage rule"
+
+- id: pt_perf_pipe_clogging_factor
+  name: Clogging factor B (share of perforations assumed open) in the perforated pipe length equation
+  group: Pretreatment - filter strips
+  value: 0.5
+  units: ""
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03-2, Equation 5.03-2-1"
+
+- id: pt_perf_pipe_head_ratio
+  name: Head on a perforated pipe level spreader, as a share of pipe diameter
+  group: Pretreatment - filter strips
+  value: 0.75
+  units: ""
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03-2, Equation 5.03-2-1"
+
+- id: pt_strip_weed_inspections_per_yr
+  name: Filter strip inspections for weeds, undesirable plants and brush, per year
+  group: Pretreatment - filter strips
+  value: 2
+  units: per year
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03-4 maintenance table"
+
+- id: pt_strip_sediment_removals_per_yr
+  name: Minimum sediment removals from a filter strip maintenance strip, per year
+  group: Pretreatment - filter strips
+  value: 1
+  units: per year
+  status: adopted
+  applies_to: ["5.3"]
+  source: "5.03-4 maintenance table"
+
+# ---------- Sediment forebays (5.04) ----------
+- id: pt_access_path_cross_slope_pref_pct
+  name: Preferred largest cross slope on a forebay maintenance access path
+  group: Pretreatment - forebays
+  value: 5
+  units: "%"
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-4 (TARGET item)"
+
+- id: pt_forebay_flume_slope_min_pct
+  name: Minimum slope of a forebay flume toward the outlet
+  group: Pretreatment - forebays
+  value: 0.5
+  units: "%"
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-1 C (IDEAL)"
+
+- id: pt_forebay_short_flume_slope_min_pct
+  name: Minimum slope of a forebay flume shorter than the short-flume length
+  group: Pretreatment - forebays
+  value: 1
+  units: "%"
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-1 C (IDEAL)"
+
+- id: pt_forebay_short_flume_ft
+  name: Flume length below which the steeper flume slope applies
+  group: Pretreatment - forebays
+  value: 50
+  units: ft
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-1 C (IDEAL)"
+
+- id: pt_forebay_veg_slope_min_pct
+  name: Minimum slope of the vegetated area of a dry forebay toward the flume or outlet
+  group: Pretreatment - forebays
+  value: 1.5
+  units: "%"
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-1 C (IDEAL)"
+
+- id: pt_forebay_dry_bottom_slope_min_pct
+  name: Minimum bottom slope of a dry forebay toward the outlet when there is no flume
+  group: Pretreatment - forebays
+  value: 1
+  units: "%"
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-1 C (TARGET)"
+
+- id: pt_riser_opening_max_in
+  name: Largest individual opening in a perforated forebay riser
+  group: Pretreatment - forebays
+  value: 0.5
+  units: in
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-1 C, Option A (IDEAL)"
+
+- id: pt_clean_stone_size_in
+  name: Clean aggregate around a forebay riser or on the face of a stone weeper (IDOT Gradation 3)
+  group: Pretreatment - forebays
+  value: 1
+  units: in
+  status: adopted
+  applies_to: ["5.3", "5.4"]
+  source: "5.04-1 C, Options A and C (TARGET); 5.03 level spreader option 2"
+
+- id: pt_forebay_spillway_storm_yr
+  name: Storm a forebay auxiliary or overflow spillway passes within the spillway
+  group: Pretreatment - forebays
+  value: 10
+  units: yr
+  status: conflict
+  conflict: C-039
+  applies_to: ["5.4"]
+  source: "5.04-1 C, Options A and E (TARGET); elevated forebays (ESSENTIAL)"
+  notes: "Basin auxiliary spillways in 9.04 and 9.12 use the 100- to 500-year storm. See C-039."
+
+- id: pt_forebay_spillway_drop_in
+  name: Depth of the forebay auxiliary spillway crest below the rest of the embankment crest
+  group: Pretreatment - forebays
+  value: 12
+  units: in
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-1 C, Options A and E (TARGET)"
+  notes: "Or more, as needed to contain the 10-year storm within the spillway. Basin spillways use 1.5 ft (aux_spillway_below_crest_ft)."
+
+- id: pt_spillway_protection_crest_ft
+  name: Distance scour protection covers the embankment crest on each side of a forebay spillway
+  group: Pretreatment - forebays
+  value: 5
+  units: ft
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-1 C, Option A (IDEAL)"
+
+- id: pt_spillway_protection_upstream_ft
+  name: Distance below the spillway crest, on the forebay side, where scour protection begins
+  group: Pretreatment - forebays
+  value: 1
+  units: ft
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-1 C, Option A (IDEAL)"
+
+- id: pt_spillway_protection_toe_ft
+  name: Distance scour protection extends past the downhill toe of a forebay embankment
+  group: Pretreatment - forebays
+  value: 5
+  units: ft
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-1 C, Option A (IDEAL)"
+
+- id: pt_weeper_fines_max_pct
+  name: Largest share of fine particles in stone weeper (open-graded) stone
+  group: Pretreatment - forebays
+  value: 5
+  units: "%"
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-1 C, Option C (untagged)"
+
+- id: pt_weeper_key_in
+  name: Depth stone weeper materials are keyed into the soil below and at the sides
+  group: Pretreatment - forebays
+  value: 6
+  units: in
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-1 C, Option C (IDEAL)"
+
+- id: pt_forebay_overflow_crest_in
+  name: Option E wet forebay overflow spillway crest, set this far below the forebay's permanent pool (as printed; see the correction on the page)
+  group: Pretreatment - forebays
+  value: "0-6"
+  units: in
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-1 C, Option E (IDEAL)"
+  notes: "Wording needs committee review: a spillway crest sets the pool, so it cannot sit below it. See C-100."
+
+- id: pt_elevated_spillway_pref_storm_yr
+  name: Preferred storm an elevated forebay spillway passes without overtopping the rest of the embankment
+  group: Pretreatment - forebays
+  value: 100
+  units: yr
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-1 D (IDEAL)"
+
+- id: pt_forebay_inspections_first_year
+  name: Minimum forebay sediment collection area inspections in the first year
+  group: Pretreatment - forebays
+  value: 3
+  units: per year
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-4, Table 5.04-4-1"
+
+- id: pt_forebay_inspections_per_year
+  name: Minimum forebay sediment collection area inspections per year after the first year
+  group: Pretreatment - forebays
+  value: 1
+  units: per year
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-4, Table 5.04-4-1"
+
+- id: pt_forebay_cleanout_interval_yr
+  name: Typical forebay sediment removal interval (expected, not a requirement)
+  group: Pretreatment - forebays
+  value: "3 to 10"
+  units: yr
+  status: adopted
+  applies_to: ["5.4"]
+  source: "5.04-4, Table 5.04-4-1"
+  notes: "9.08 uses about 5 years for wetland forebays (forebay_cleanout_years)."
+
+# ---------- Hydrodynamic separators (5.05) ----------
+- id: pt_hds_traffic_loading
+  name: Minimum design traffic loading for a hydrodynamic separator subject to vehicle loads (AASHTO)
+  group: Pretreatment - hydrodynamic separators
+  value: HS-20
+  units: ""
+  status: adopted
+  applies_to: ["5.5"]
+  source: "5.05-1 C (ESSENTIAL)"
+
+- id: pt_hds_structure_inspections_per_yr
+  name: Minimum inspections of hydrodynamic separator structural components per year
+  group: Pretreatment - hydrodynamic separators
+  value: 1
+  units: per year
+  status: adopted
+  applies_to: ["5.5"]
+  source: "5.05-4, Table 5.05-4-1"
+
+- id: pt_hds_collection_inspections_per_yr
+  name: Minimum inspections of hydrodynamic separator collection areas per year (plus after each storm over 1.25 in)
+  group: Pretreatment - hydrodynamic separators
+  value: 2
+  units: per year
+  status: adopted
+  applies_to: ["5.5"]
+  source: "5.05-4, Table 5.05-4-1"
+
+- id: pt_trash_full_capture_mm
+  name: Particle size trapped by California trash full-capture systems (reference only; no Iowa requirement)
+  group: Pretreatment - hydrodynamic separators
+  value: 5
+  units: mm
+  status: adopted
+  applies_to: ["5.5"]
+  source: "5.05-1 D (untagged)"

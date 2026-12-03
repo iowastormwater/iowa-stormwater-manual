@@ -1,1218 +1,515 @@
+---
+title: Hydrodynamic separators
+description: Manufactured underground flow-through units that settle sediment and trap trash, oil and grease. Used as pretreatment, or as a water quality practice when certified for 80% TSS removal.
+---
+
 # Hydrodynamic separators
 
-Manufactured devices that remove sediment, oil and trash.
+A hydrodynamic separator (HDS) is a manufactured, flow-through structure, usually installed underground, that removes
+sediment and other pollutants from runoff. Swirling flow, baffles or plates make settleable solids drop out. Many units
+also trap trash, other floating debris, oil and grease. HDS units are often used as pretreatment to protect a
+downstream practice, and they fit tight sites, including redevelopment sites. Keeping floating material out also keeps
+the downstream practice looking better.
 
-!!! info "This page is an outline"
-    The full text is in the original PDF linked in the box above. The headings below show how this
-    practice will be organized on the web, using the standard practice template. Winter operations and
-    low-salt design are part of each heading, not a separate section.
+Crews remove the collected material through an access hatch or manhole lid, usually with a vacuum truck. An HDS only
+works if it is inspected and cleaned on schedule.
 
-## At a glance
+This page covers both hydrodynamic and gravity (oil-grit) separators. The old manual had separate chapters for them;
+they are sized and tested the same way. Other manufactured treatment devices, such as media filters, are covered on
+[Proprietary filters](../filtration/proprietary-filters.md).
 
-*Function, Unified Sizing Criteria elements it can meet, typical uses, site limits, relative cost,
-maintenance effort and winter performance, in one card.*
+<figure markdown>
+  ![A large tan precast cylinder with internal components hanging from an excavator over a round concrete base set in an excavation, with buildings beyond.](../assets/images/pretreatment/hydrodynamic-separators/hds-installation.jpg){ loading=lazy }
+  <figcaption>Figure 5.5-1. A hydrodynamic separator being installed.</figcaption>
+</figure>
+
+!!! abstract "At a glance"
+
+    | | |
+    | --- | --- |
+    | **Function** | [Pretreatment](index.md); can be a water quality practice when certified for {{ v('hds_tss_wq_pct') }} TSS removal. Removes debris, TSS and total phosphorus. |
+    | **Unified Sizing Criteria** | Pretreatment; WQv when certified for {{ v('hds_tss_wq_pct') }} TSS removal. No meaningful help with the larger-storm criteria. |
+    | **Typical uses** | Tight urban sites, redevelopment, parking lots, ahead of underground storage and infiltration, storm sewer outfall retrofits, hotspots (with oil capture). |
+    | **Selection rule** | Certified by NJDEP, after NJCAT verification. WQv peak flow no more than the unit's maximum treatment flow rate (MTFR). |
+    | **Relative cost** | Not stated in 5.05. See [Cost](#cost). |
+    | **Maintenance effort** | Frequent and out of sight. Inspect structure at least {{ v('pt_hds_structure_inspections_per_yr') }}; collection areas at least {{ v('pt_hds_collection_inspections_per_yr') }} and after large storms. Vacuum truck cleanout. |
+    | **Winter performance** | Winter sand fills the sump faster. Dissolved salt (chloride) passes through untreated. *(proposed addition)* |
 
 ## When to use it
 
-*Applications, site limits and special cases. Setbacks link to the shared table on
-[Site evaluation and soil testing](../infiltration/site-evaluation.md).*
+**Best fits**
 
-- :material-snowflake: **Winter:** where snow will be stored and plowed, and whether the practice will
-  receive salt-laden runoff.
+- **Pretreatment** ahead of practices that need protection from sediment and trash, especially where there is no room
+  for a surface practice.
+- **Water quality practice** for the WQv, when the unit is certified for at least {{ v('hds_tss_wq_pct') }} TSS removal
+  and the conditions on this page are met.
+- **Outfall retrofits** on existing storm sewers.
+- **Hotspots** where oil and gasoline capture is needed (with inserts or sorbent pads).
+
+**Less suited**
+
+- Sites where the main pollutants of concern are bacteria, nitrogen or metals. HDS units are less effective for these.
+  Consider downstream water quality impairments and add other practices in series if needed (see
+  [Special cases](#special-cases)).
+- Large drainage areas. Certified treatment flow rates are often low, which limits the area one unit can serve.
+- Any use as a construction sediment trap (see [Construction](#construction)).
+
+**Key pollutants**
+
+- Debris, total suspended solids (TSS) and total phosphorus (TP). Less effective for bacteria, nitrogen and metals
+  (International Stormwater BMP Database, 2020).
+- Floating trash, oil and grease, depending on the unit.
+- :material-snowflake: **Winter:** An HDS does not remove dissolved chloride. Reduce salt at the source; see
+  [Winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+
+!!! info "Local choice"
+
+    This page gives ISWMM's recommendations for using HDS units as pretreatment or as a water quality practice. Each
+    local jurisdiction may choose to change when these units can be used for these purposes.
 
 ## Design criteria
 
-*Each criterion tagged with its [design emphasis level](../about/emphasis-levels.md). Numbers come from
-the [design values register](../reference/design-values.md), so they match everywhere.*
+Badges show the [design emphasis level](../about/emphasis-levels.md) given in 5.05. Items without a badge are guidance
+that 5.05 does not tag.
 
-- :material-snowflake: **Winter:** freeze-proof inlets and outlets, frost depth, salt-tolerant materials,
-  and layout choices that reduce the need for salt.
+### Certification
+
+ISWMM uses the testing and certification of the New Jersey Department of Environmental Protection (NJDEP), with
+verification by the New Jersey Corporation for Advanced Technology (NJCAT). Manufactured devices are often proprietary
+and once lacked standard testing and reporting; certification gives a common basis. Design with the treatment flow
+rates NJDEP publishes.
+
+- To use an HDS unit as **pretreatment**, it should be verified by NJCAT and certified for at least
+  {{ v('hds_tss_pretreatment_pct') }} TSS removal. <span class="em em-essential">Essential</span>
+- To use an HDS unit as a **water quality practice**, it should be verified by NJCAT and certified for at least
+  {{ v('hds_tss_wq_pct') }} TSS removal. <span class="em em-essential">Essential</span>
+    - The unit does not have to be on NJDEP's "GI" (green infrastructure) list; NJDEP lists units as GI and non-GI. A
+      certified TSS removal rate of {{ v('hds_tss_wq_pct') }} on the NJDEP list is enough.
+
+NJDEP verification means the unit was tested with standard methods for its hydraulics and TSS removal. NJDEP testing
+sets rules for test set-up, measurement accuracy and data collection, and mimics field installation as closely as
+possible. Verification also requires an inspection and maintenance plan for the unit, found in the certification
+report. The methods are now ASTM standards:
+
+- **ASTM C1745** tests hydraulic characteristics (flow, water elevation or pressure head, temperature). The results
+  describe flow patterns and turbulence that can be applied to a wider range of conditions.
+- **ASTM C1746** measures TSS removal efficiency, including discharge, particle-size distribution, particle density and
+  water temperature.
+- **ASTM C1893** sets the laboratory verification method for removal of suspended solids by HDS units: laboratory
+  qualification, test operation, scaling results to other unit sizes, and reporting.
+
+NJDEP keeps the current list of certified manufactured treatment devices (MTDs):
+<https://dep.nj.gov/stormwater/stormwater-manufactured-treatment-devices/>. Full test reports are in the NJCAT
+Technology Verification Database (<https://www.njcat.org/>).
+
+!!! warning "Correction"
+
+    5.05 says the ASTM standards are "currently under development" and "in draft form", but cites the published
+    standards ASTM C1745-18, C1746-19 and C1893-23. They are published; this page treats them that way. 5.05 also
+    spells NJCAT as "New Jersey Corporation for Advances Technology"; the name is Advanced Technology.
+
+### Flow rate
+
+- Choose a unit so the peak flow through it during the WQv storm does not exceed the unit's certified **maximum
+  treatment flow rate (MTFR)**. Compute the WQv peak flow for the whole area draining to the unit, including off-site
+  areas. <span class="em em-essential">Essential</span> See [Off-site flow](../hydrology/offsite-flow.md).
+- Read the certification letter for any other limits on the unit, and design the connected pipes to suit them.
+- Design the unit **offline** where possible: a diversion structure limits the flow into the unit, and higher flows
+  bypass it. This reduces the risk of washing out (resuspending) collected material. Most test set-ups cannot pass
+  large flows, so units are not always tested for resuspension. <span class="em em-target">Target</span> See
+  [Flow splitters and diversions](../components/flow-splitters.md).
+- Do not allow future connections to the system if they would push the flow above the unit's MTFR or hydraulic
+  capacity. <span class="em em-essential">Essential</span>
+    - :material-snowflake: **Winter:** Snowmelt from large plowed piles upstream can add flow and a heavy sand load in
+      a short time. Keep snow storage away from inlets that drain to the unit. *(proposed addition)*
+
+### Depth
+
+HDS units are manufactured, which may limit how deep the inlet and outlet pipes can be set. Ask the manufacturer about
+these limits, to make sure the unit fits the depths of the connected storm sewer.
+
+### Configuration
+
+- Design and install the unit in the configuration it was tested in. If a unit was tested only with inlet and outlet
+  in a straight line (180 degrees), install it that way. Unless other angles were specifically tested, only 180-degree
+  inlet and outlet pipes are acceptable. Some units have been tested in other configurations; check the basis of
+  approval for the unit. <span class="em em-essential">Essential</span>
+- To use the unit as an inlet, or to change pipe direction, it should have been tested and certified in that
+  configuration.
+- Do not use grate inlets that drop surface runoff directly into the unit unless the unit was tested and certified with
+  that type of inlet. <span class="em em-essential">Essential</span>
+
+<figure markdown>
+  ![Two plan views of a round unit. Top: inflow and outflow pipes in a straight line, labeled 180 degree configuration. Bottom: outflow at a right angle to inflow, labeled 90 or 270 degree configuration.](../assets/images/pretreatment/hydrodynamic-separators/inlet-outlet-configuration.png){ loading=lazy }
+  <figcaption>Figure 5.5-2. Inlet and outlet configurations. Use 90- or 270-degree configurations only if the unit was tested and certified that way.</figcaption>
+</figure>
+
+### Structure
+
+- Design any unit subject to vehicle loads for at least {{ v('pt_hds_traffic_loading') }} traffic loading at the
+  surface (AASHTO; based on an 8-ton wheel load or 16-ton axle load). Higher loads from traffic or maintenance vehicles
+  may need a higher standard. <span class="em em-essential">Essential</span>
+- Make all joints and connections watertight.
+- The needed separation from the seasonal high water table depends on the unit. See the certification letter and the
+  manufacturer's guidance, and [Groundwater protection](../planning/principles/groundwater.md).
+
+### Outflow and tailwater
+
+- Provide access to the downstream pipe network, such as a manhole, storm inlet or outfall, so it can be inspected and
+  maintained. A direct underground connection to an enclosed pipe or culvert is not recommended.
+  <span class="em em-target">Target</span>
+- Follow any tailwater limits in the manufacturer's recommendations. <span class="em em-target">Target</span>
+
+### Access
+
+- Collected trash, sediment and other pollutants are usually removed by vacuum truck. Place the unit on or close enough
+  to a drivable access path to reach the depth in the unit where material is removed. Keep the path clear and wide
+  enough for the expected maintenance vehicle. Ask the owner or maintenance party what equipment they will use, and set
+  the path's location, width and grades to suit. <span class="em em-essential">Essential</span>
+- State and federal training and safety rules apply if anyone must enter the unit (a confined space). See
+  [Safety and access](../planning/principles/safety.md).
+- :material-snowflake: **Winter:** Do not plan snow storage over the access lid or on the truck access path.
+  *(proposed addition)*
+
+<figure markdown>
+  ![A municipal vacuum truck with a large hose reel parked on grass beside a structure, with two workers in safety vests guiding the hose.](../assets/images/pretreatment/hydrodynamic-separators/vacuum-truck.jpg){ loading=lazy }
+  <figcaption>Figure 5.5-3. A hydrodynamic separator being cleaned with a vacuum truck.</figcaption>
+</figure>
+
+### Special cases
+
+**Trash collection**
+
+- Some HDS units are designed to catch more floating material and trash; results vary. If trash capture is a priority,
+  follow the manufacturer's guidance.
+- California has strict "full capture" standards that trap all particles larger than
+  {{ v('pt_trash_full_capture_mm') }}. The screens needed to meet them often cut a unit's capacity to very low levels,
+  and very few units meet both the NJDEP certification and the California standard. If that level of trash capture is
+  wanted, expect a limited choice of units, or use separate units for TSS and trash. No Iowa jurisdiction had such a
+  requirement when 5.05 was issued (2024). California standards:
+  <https://www.waterboards.ca.gov/water_issues/programs/stormwater/trash_implementation.html>
+
+**Hotspots and oil capture**
+
+- Some units include or accept inserts or sorbent pads that catch more oil, gasoline and other floating pollutants.
+  Follow the manufacturer's guidance when selecting a unit for this purpose.
+- For hotspots, also consider valves or stop logs to shut off flow during a spill (see [Maintenance](index.md#maintenance)
+  on the overview page).
+
+**Outfall retrofits**
+
+- Size a unit for an outfall retrofit on the WQv peak flow from the **entire** drainage area routed through it.
+  <span class="em em-essential">Essential</span>
+
+**Practices in series**
+
+- HDS units work best on TSS and phosphorus. Where bacteria, nitrogen or metals are also a concern, add other practices
+  to form a treatment train. See [Design Example 3](#sizing) for how upstream practices change the flow to the unit.
 
 ## Sizing
 
-*Method, a link to the calculator, and one Iowa worked example. Shared calculations such as the
-[water quality volume](../hydrology/water-quality-volume.md) are linked, not repeated.*
+**Procedure**
 
-## Vegetation and materials
+1. **Define the drainage area** the unit serves: total area, impervious cover, soil type and the level of soil quality
+   restoration (or existing soil quality), including off-site areas.
+2. **Find the WQv and the WQv peak flow** through the unit. See [Water quality volume](../hydrology/water-quality-volume.md).
+3. **Choose a unit** from the NJDEP list: certified TSS removal of at least {{ v('hds_tss_pretreatment_pct') }}
+   (pretreatment) or {{ v('hds_tss_wq_pct') }} (water quality), and an MTFR at least equal to the WQv peak flow. Check
+   the certification letter and the manufacturer's guidance for all other criteria.
+4. **Design the diversion structure**, if the unit is offline. Then **recheck the flow through the unit** at the
+   design storm's high water level, and make sure it stays at or below the MTFR.
 
-*Plant zones and materials. Plant lists come from the
-[native landscaping and vegetation](../planning/vegetation.md) database.*
+<figure markdown>
+  ![Plan and two sections of a diversion structure. Inflow from the site enters a round structure with a diagonal diversion weir. Low flows pass through a 10-inch pipe or orifice to the HDS unit; high flows spill over the 4-foot weir wall to the bypass outflow. The sections show the 10-year high water line 0.83 feet above the top of the weir wall.](../assets/images/pretreatment/hydrodynamic-separators/diversion-structure.png){ loading=lazy }
+  <figcaption>Figure 5.5-4. Diversion structure from Design Example 1, as printed in 5.05. The 10-inch opening sends flow to the HDS unit; flow above the weir bypasses it. See the correction below the example.</figcaption>
+</figure>
 
-- :material-snowflake: **Winter:** salt tolerance of plants and media; snow load and plow damage.
+??? example "Design Example 1: HDS unit as pretreatment (3-acre commercial site)"
+
+    **Step 1. Drainage area**
+
+    | Input | Value |
+    | --- | --- |
+    | Area | 3 ac commercial site |
+    | Impervious cover | 65% |
+    | Hydrologic soil group | B (NRCS Web Soil Survey) |
+    | Soil quality restoration | 8 in of topsoil stripped and respread on all open space (good condition) |
+    | Time of concentration | 10 min (given; calculate it in practice) |
+
+    **Step 2. WQv and WQv peak flow** (method: [Water quality volume](../hydrology/water-quality-volume.md))
+
+    | Result | Value |
+    | --- | --- |
+    | Rv | 0.05 + 0.009 × 65 = 0.635 |
+    | Runoff depth Qa | 0.635 × {{ v('wq_rainfall_in') }} = 0.794 watershed-in |
+    | Adjusted curve number | 95 |
+    | WQv | 0.794 in × 3 ac ÷ 12 = 0.1985 ac-ft × 43,560 = **8,647 cf** |
+    | WQv peak flow (TR-55, Hydraflow Hydrographs, shape factor 484, 1-minute time step) | **3.7 cfs** |
+    | Runoff volume from the same run | 8,540 cf (about 1% from 8,647 cf, which confirms the adjusted CN) |
+
+    **Step 3. Choose a unit.** For pretreatment, the certified TSS removal must be at least
+    {{ v('hds_tss_pretreatment_pct') }}. One unit listed as meeting this when 5.05 was issued is the First Defense
+    Optimum (Hydro International), certified for 50% TSS removal. Its certification letter lists:
+
+    | Manhole diameter | 3 ft | 4 ft | 5 ft | **6 ft** | 7 ft | 8 ft | 10 ft |
+    | --- | --- | --- | --- | --- | --- | --- | --- |
+    | MTFR (cfs) | 1.02 | 1.81 | 2.83 | **4.07** | 5.53 | 7.23 | 11.33 |
+
+    To treat 3.7 cfs, 5.05 selects the **6 ft unit (MTFR 4.07 cfs)**. Product names are examples from 5.05 only, not
+    endorsements; check the current NJDEP list and letter.
+
+    **Step 4A. Design storm for the storm sewer.** The local jurisdiction requires the storm sewer to carry the
+    10-year storm.
+
+    | Method | Inputs | 10-year peak |
+    | --- | --- | --- |
+    | TR-55 | CNw = 65% × 98 + 35% × 61 = 85; rainfall {{ v('rainfall_24hr_10yr_central_in') }} (central Iowa; 5.05 says "Region 5") | **13.6 cfs** (runoff volume 31,300 cf) |
+    | Rational method | Cw = 65% × 0.95 + 35% × 0.20 = 0.69 (SUDAS Table 2B-4.01, HSG B, good condition); i = 5.08 in/hr (SUDAS Section 2B-2, central Iowa, Tc 10 min) | Q = 0.69 × 5.08 × 3 = 10.5 cfs |
+
+    The rational method gives a peak 23% lower. The designer uses the more conservative TR-55 value, 13.6 cfs. (The
+    rational method C could instead be raised to 0.89 so it matches TR-55.) See [Rational method](../hydrology/rational-method.md)
+    and [Curve number and TR-55](../hydrology/curve-number-tr55.md).
+
+    **Step 4B. Opening to the unit** (orifice equation)
+
+    \[Q = C A \sqrt{2 g h}\]
+
+    C = orifice coefficient ({{ v('orifice_cd', 'value') }}); A = opening area (sf); g = 32.2 ft/s²; h = head from the
+    center of the opening to the water surface (ft).
+
+    Try a 10 in opening: A = π × (10/12)² ÷ 4 = 0.545 sf. With h = 2.0 ft:
+
+    \[Q = 0.60 \times 0.545 \times \sqrt{2 \times 32.2 \times 2.0} = 3.7 \text{ cfs}\]
+
+    That just passes the 3.7 cfs WQv peak. For construction tolerance, set the weir crest 2.25 ft above the center of
+    the opening (Q = 3.9 cfs at the crest).
+
+    **Step 4C. Bypass weir**
+
+    \[Q = C L H^{3/2}\]
+
+    C = 3.3 (sharp-crested weir), L = weir length (ft), H = head over the weir (ft). Bypass flow =
+    13.6 − 3.7 = 9.9 cfs. A 4 ft weir with 0.83 ft of head:
+
+    \[Q = 3.3 \times 4 \times 0.83^{3/2} = 10.0 \text{ cfs}\]
+
+    That carries the bypass flow. Check that this high water level does not back water into the upstream storm sewer.
+
+    **Step 4D. Recheck the flow through the unit at the 10-year high water level**
+
+    h = 2.25 ft + 0.83 ft = 3.08 ft:
+
+    \[Q = 0.60 \times 0.545 \times \sqrt{2 \times 32.2 \times 3.08} = 4.6 \text{ cfs}\]
+
+    **4.6 cfs is more than the 6 ft unit's MTFR (4.07 cfs).** 5.05 stops here and only says to check the manufacturer's
+    information. The design must be changed; see the correction below.
+
+??? example "Design Example 2: manufactured device as a water quality practice"
+
+    Same site, Steps 1 and 2 as Example 1 (WQv peak 3.7 cfs). For a water quality practice, the certified TSS removal
+    must be at least {{ v('hds_tss_wq_pct') }}.
+
+    5.05 selects the Aqua-Filter Stormwater Filtration System with Perlite Media (AquaShield), certified for 80% TSS
+    removal, model AF-11.18 (MTFR 3.82 cfs). Nearby models in the letter:
+
+    | Model | AF-11.17 | **AF-11.18** | AF-11.19 |
+    | --- | --- | --- | --- |
+    | MTFR (cfs) | 3.61 | **3.82** | 4.04 |
+    | Largest allowed drainage area (ac) | 3.57 | **3.78** | 3.99 |
+
+    MTFRs in this letter are based on 0.0177 cfs per sf of effective filtration area.
+
+    !!! warning "This example is a media filter, not a hydrodynamic separator"
+
+        The Aqua-Filter unit in this example is a filter-bag and perlite **media filtration** device. It does not
+        work by hydrodynamic separation. The example is kept because it shows the 80% selection step correctly, and
+        because the same certification rules apply to any manufactured treatment device. Design guidance for
+        manufactured filters belongs on [Proprietary filters](../filtration/proprietary-filters.md)
+        ([C-108](../reference/contradictions.md#c-108)). Also note that the Step 4D problem in Example 1 applies here
+        too: any diversion must keep the design-storm flow at or below 3.82 cfs.
+
+??? example "Design Example 3: practices in series"
+
+    If water quality practices upstream treat part of the WQv, the WQv peak flow to the HDS unit can be reduced in
+    proportion to the share of the WQv treated upstream.
+
+    - Upstream practices manage 60% of the WQv from the area draining to the unit.
+    - WQv peak flow to the unit: 3.7 cfs × (100% − 60%) = **1.48 cfs**. Do Steps 3 and 4 with this flow.
+    - Each practice takes credit only for the WQv that flows through it. Oversized practices get no "extra credit" for
+      untreated flow that bypasses them, or for WQv already treated upstream.
+    - Do **not** reduce peak flows for the 1-year storm and larger because of upstream practices, unless those practices
+      provide detention. In that case, route the detention to find the reduced peaks.
+
+    *(proposed addition)* Reducing the peak flow in proportion to volume is a simplification. Where the upstream
+    practices treat the first part of the storm, the peak may arrive with little reduction. Use routing where the
+    upstream practices are large.
+
+!!! warning "Correction: Design Example 1"
+
+    - **Flow through the unit exceeds its rating.** After the bypass check, 4.6 cfs passes through a unit rated for
+      4.07 cfs at the 10-year storm. Fix it in one of two ways:
+        1. **Use the next larger unit.** The 7 ft model (MTFR 5.53 cfs) can take 4.6 cfs, with no change to the
+           diversion.
+        2. **Keep the 6 ft unit and redesign the diversion** so the head over the weir is small compared with the head
+           on the opening. For example: a 9 in opening (0.442 sf) with the weir crest 3.1 ft above its center passes
+           3.75 cfs at the crest; a 7 ft weir carries the bypass at about 0.55 ft of head; the flow through the unit at
+           10-year high water is then 4.07 cfs, equal to the MTFR. This leaves no margin, so option 1 is the more
+           robust fix. In general, keep (head at high water ÷ head at the weir crest) at or below
+           (MTFR ÷ WQv peak)².
+    - **Orifice arithmetic.** With A = 0.545 sf and h = 2.0 ft the opening passes 3.7 cfs; 5.05 prints 3.8 cfs.
+    - **Units.** Step 2A says the WQv is "in cubic feet", but the equation gives acre-feet. This page reports the WQv in
+      cubic feet ([C-109](../reference/contradictions.md#c-109)).
+    - **Equation numbers.** 5.05 uses "Equation 5.05-2-4" twice (WQv and rational method).
+    - See [C-075](../reference/contradictions.md#c-075).
+
+!!! note "Proposed addition (not in 5.05)"
+
+    An HDS selector could compute the WQv peak flow, filter a linked (not copied) NJDEP list by TSS rating and MTFR,
+    and design the diversion with an automatic check that the design-storm flow stays at or below the MTFR. See
+    [Tools and calculators](../tools/index.md).
 
 ## Construction
 
-*Only the steps specific to this practice. General requirements are on
-[Construction and protection of practices](../planning/principles/construction.md).*
+General construction requirements (SWPPP and NPDES General Permit No. 2 coverage when the project disturbs one acre or
+more, the permit holder's inspection and record duties, erosion and sediment controls, walk-through, punch list and
+letter of acceptance) are on [Construction and protection](../planning/principles/construction.md). Items specific to
+HDS units:
+
+**Erosion and sediment control**
+
+- HDS units are meant for post-construction runoff. They are **not** sediment control devices for active construction
+  sites or other heavily disturbed land (such as farm fields). Protect the unit with upstream erosion and sediment
+  controls until all disturbed areas are stabilized.
+
+**Sequencing**
+
+- Install the unit late in construction, or block flow into it until the area upstream is stabilized. With a diversion
+  structure, plug the opening to the unit; until the plug is removed, all flow passes over the weir and bypasses the
+  unit.
+
+**Observation** (by the owner's representative, frequently)
+
+- The unit delivered matches the product type, size and elevations on the plans, and the inlet and outlet face the
+  right way.
+- The unit has no cracks or other defects, before or after installation.
+- Pipes and structures are installed to the planned dimensions, locations and elevations, with proper installation and
+  trench compaction. Compaction around all structures is verified (tests are often by a geotechnical engineer).
+- The diversion structure's pipes, openings and weirs match the plans.
+- Installation is delayed, or flow into the unit is blocked, during major construction. The blockage is removed once the
+  upstream area is stabilized.
+- Storm facilities are kept free of sediment during construction. Inspect the unit when the blockage is removed and
+  before final acceptance, and remove any sediment or debris.
+
+**Post-construction records**
+
+- Horizontal and vertical position of the unit and the adjacent pipes, manholes, inlets and diversion structures.
+
+<figure markdown>
+  ![A round precast concrete structure with pipe openings set in an excavation shored with steel plates, with an excavator and workers in safety vests nearby.](../assets/images/pretreatment/hydrodynamic-separators/hds-installation-2.jpg){ loading=lazy }
+  <figcaption>Figure 5.5-5. A hydrodynamic separator being installed.</figcaption>
+</figure>
 
 ## Operation and maintenance
 
-*Schedule table and a short owner or HOA summary.*
+HDS units are below ground, so there is a real risk of "out of sight, out of mind". Unlike a forebay, a crew cannot see
+how full the unit is without opening it. When the collection areas are full, the unit stops trapping pollutants.
 
-- :material-snowflake: **Winter:** snow management, deicer limits, and spring clean-out of winter sand.
+**Maintenance plan**
+
+- Develop a detailed maintenance plan for each unit, based on the manufacturer's plan, the NJDEP certification letter
+  and the manufacturer's guidance. Methods and frequency vary by unit.
+- The plan should state the expected maintenance frequency and the allowable levels of oil, sediment and debris.
+- Give the plan to the owner **before the unit is selected**, so the owner understands the work, its frequency and the
+  equipment needed. Turn the final plan into a checklist the owner can use to schedule and record maintenance.
+- Keep records as needed for any local reporting requirements. Some jurisdictions require maintenance records for water
+  quality and pretreatment practices.
+
+In addition to the manufacturer's recommendations:
+
+| Activity | Schedule |
+| --- | --- |
+| Inspect structural components for cracking, settling, erosion and deterioration. | At least {{ v('pt_hds_structure_inspections_per_yr') }}. |
+| Inspect collection areas that receive or trap debris and sediment for clogging. | At least {{ v('pt_hds_collection_inspections_per_yr') }}, and after every storm over {{ v('wq_rainfall_in') }}. |
+| Check for standing water. If it is not part of the design, take corrective action and revise the maintenance plan. | At every inspection. |
+| Units used to reduce nutrients: do maintenance after fall leaf drop and before spring snowmelt. | As noted, as applicable. |
+| Remove sediment when all runoff has drained from the unit. | Per the manufacturer's guidelines or the certification letter. |
+| Dispose of debris, trash, sediment and other waste under all local, state and federal waste rules. | Whenever material is removed. |
+| Repair plants, landscaping or pavement damaged during maintenance access. | When observed. |
+| :material-snowflake: **Spring:** inspect and clean out winter sand. *(proposed addition)* | Right after snowmelt. |
+| :material-snowflake: **Winter:** keep the access lid and truck path clear of snow and ice. *(proposed addition)* | As needed. |
+
+Table adapted in 5.05 from the New Jersey Stormwater BMP Manual, Chapter 11.3 (2023). For disposal, hotspot testing and
+PFAS guidance, see [Maintenance and ownership](../planning/principles/maintenance.md).
+
+<figure markdown>
+  ![Looking down into an open HDS unit: the water surface is covered with floating plastic bottles, cans, foam and other trash.](../assets/images/pretreatment/hydrodynamic-separators/trash-in-unit.jpg){ loading=lazy }
+  <figcaption>Figure 5.5-6. Trash collected inside a hydrodynamic separator.</figcaption>
+</figure>
+
+## Signage
+
+Signs can explain the unit to the public, and tell maintenance staff where the unit is and what it needs. 5.05 shows an
+educational sign installed at an HDS unit. See the shared guidance on [design principles](../planning/principles/index.md).
 
 ## Cost
 
-*Construction and life-cycle cost ranges, with year and source.*
+5.05 has no cost information. *(proposed addition)* Owners should budget for vacuum truck cleanouts for the life of
+the unit, or a maintenance contract. See [Cost and life-cycle](../planning/principles/cost.md).
 
 ## Credits
 
-*What the practice earns toward Rev, WQv and CPv. See [Credits for site design](../hydrology/credits.md).*
+- **Pretreatment:** a unit certified for at least {{ v('hds_tss_pretreatment_pct') }} TSS removal, with the WQv peak
+  flow at or below its MTFR, counts as pretreatment. See [Sizing and credit](index.md#sizing-and-credit).
+- **WQv:** a unit certified for at least {{ v('hds_tss_wq_pct') }} TSS removal, with the WQv peak flow at or below its
+  MTFR, can be used as the water quality practice for the WQv routed through it. This is the one exception to
+  volume-based crediting ([C-057](../reference/contradictions.md#c-057)).
+- **Larger storms:** none. HDS units do not reduce runoff rates significantly.
 
 ## Design checklist
 
-*Generated from the Essential and Target criteria above, so it always matches the text.*
+Regenerated from the tagged criteria above. Use it to review plans.
+
+**Essential**
+
+- [ ] Pretreatment: unit verified by NJCAT and certified by NJDEP for at least {{ v('hds_tss_pretreatment_pct') }} TSS removal.
+- [ ] Water quality practice: unit verified by NJCAT and certified by NJDEP for at least {{ v('hds_tss_wq_pct') }} TSS removal.
+- [ ] WQv peak flow from the whole drainage area, including off-site, no more than the MTFR.
+- [ ] No future connections that would exceed the MTFR or hydraulic capacity.
+- [ ] Installed in the tested configuration (180 degrees unless another angle was tested).
+- [ ] No grate inlet into the unit unless tested and certified that way.
+- [ ] At least {{ v('pt_hds_traffic_loading') }} loading where subject to vehicles.
+- [ ] Drivable, clear access path for the maintenance vehicle, located with the owner.
+- [ ] Outfall retrofits: sized on the WQv peak flow of the entire drainage area routed through the unit.
+
+**Target**
+
+- [ ] Offline configuration with a diversion structure; flow through the unit rechecked at the design-storm high water level.
+- [ ] Access structure (manhole, inlet or outfall) on the downstream connection.
+- [ ] Manufacturer's tailwater limits observed.
+
+**Also check** (untagged in 5.05)
+
+- [ ] Pipe depths within the manufacturer's limits; joints watertight; separation from seasonal high groundwater per the certification letter.
+- [ ] Maintenance plan, based on the manufacturer's plan and certification letter, given to the owner before selection.
+
+**Winter** *(proposed addition)*
+
+- [ ] No snow storage over the lid, on the access path, or at inlets draining to the unit.
+- [ ] Maintenance plan includes a spring cleanout after snowmelt.
+
+??? info "How this checklist differs from the 5.05 appendix"
+
+    - The appendix lists nine Essential and three Target items, matching the tags in the body.
+    - The appendix does not include the Step 4D recheck. It is added to the offline Target item because of the
+      Example 1 problem.
 
 ## References
 
-<!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
-
-## Original text (unedited)
-
-!!! warning "Unedited text from the original manual"
-    This is the text of the original section, pulled in automatically so reviewers can see where
-    the content lands in the new structure. It has **not** been edited, checked or reorganized, and
-    it may contain extraction errors. Tables, equations and figures do not convert well, and some
-    table values and figure labels are left out on purpose (only text confirmed visible on the page
-    is kept). Use the **PDF page** links to see the original page. Numbers here are not linked to the
-    [design values register](../reference/design-values.md), and contradictions in this text are
-    tracked in the [contradictions register](../reference/contradictions.md).
-
-### From 5.05 Hydrodynamic Devices (2024)
-
-[Open the original PDF](https://www.iowadnr.gov/media/7659/download?inline)
-
-*[PDF page 1](https://www.iowadnr.gov/media/7659/download?inline#page=1)*
-
-#### IOWA STORMWATER
-
-#### MANAGEMENT MANUAL
-
-#### 5.05	HYDRODYNAMIC
-
-#### SEPARATORS
-
-*[PDF page 2](https://www.iowadnr.gov/media/7659/download?inline#page=2): table of contents, not imported.*
-
-*[PDF page 3](https://www.iowadnr.gov/media/7659/download?inline#page=3)*
-
-#### 5.05-1  LAYOUT AND DESIGN
-
-#### A. SUMMARY
-
-Hydrodynamic separators (HDS) are flow-through structures that are designed to remove sediments and pollutants from stormwater runoff. They are often used as pretreatment to protect downstream stormwater best management practices (BMPs). HDS devices are typically installed underground and therefore work well in sites with limited space, including redevelopment sites. Pollutants are removed from stormwater in HDS devices either by swirl action, baffles or plates to promote settling (1). HDS devices remove settleable solids and can also include features to remove trash, other floating debris, grease and oils. Different configurations exist to address most urban site constraints and devices can be customized to meet specific pollutant concerns. HDS devices can greatly improve the appearance of the downstream BMPs by keeping out floating material.
-
-ISWMM recognizes testing protocols developed by the State of New Jersey Department of Environmental Protection (NJDEP) and the related American Society for Testing and Materials (ASTM) standards that are currently under development . Devices should be verified by New Jersey Corporation for Advanced Technology (NJCAT). Performance should be certified through the NJDEP, as manufactured HDS devices are often proprietary and previously lacked standardized requirements for testing and reporting. HDS systems should be designed using the NJDEP published treatment flow rates.
-
-An access hatch or manhole lid provides access for a vacuum device, or other method of material removal to be used to remove collected materials. To keep the device functional, an inspection and maintenance schedule and procedure should be followed.
-
-Previously, ISWMM had separate chapters for hydrodynamic and gravity separator devices. As the sizing and testing of these systems is the same, this revised section covers both types of devices.
-
-#### DESIGN PROCESS OVERVIEW
-
-1\.	 Complete Site Evaluation and Planning
-
-2\.	 Determine Watershed Subareas and Identify Locations for BMPs
-
-*(Figure or table text: 3\.	 Locate Pretreatment Practices; 4\.	 Develop Maintenance Plan; 5\.	 Integrate into Stormwater Plan; MAINTENANCE REQUIREMENTS)*
-
-1\.	 Designate Responsible Parties for Maintenance
-
-2\.	 Complete Construction Sequencing
-
-3\.	 Routinely Remove Accumulated Sediment and Debris from HDS
-
-4\.	 Perform Regularly Occurring Maintenance
-
-Sources: (1) New Jersey Stormwater BMP Manual, Chapter 11.3, July 2023.
-
-*[PDF page 4](https://www.iowadnr.gov/media/7659/download?inline#page=4)*
-
-#### NOTE
-
-#### B. APPLICATIONS
-
-See ISWMM Section 3.01 for more information about the USC.
-
-HDS devices are often used as pretreatment devices but may be used to address Water Quality volume  (WQv) requirements if certain conditions are met. HDS systems will not reduce runoff rates significantly, so they do not address the larger storm event elements within the Iowa Stormwater Management Manual’s (ISWMM) Unified Sizing Criteria (USC).
-
-#### NOTE
-
-HDS systems are most effective at removing debris, total suspended solids (TSS) and total phosphorus (TP). They are expected to be less effective at removal of bacteria, nitrogen and metals (2). Designers should consider downstream water quality impairments when considering stormwater management approaches. BMPs other than HDS systems may be needed depending on which pollutants are of greatest concern at a given site.
-
-Refer to Part 5.05-1.C for information on using HDS devices to meet WQv requirements.
-
-#### NOTE
-
-This section outlines ISWMM's  
-recommendations for use of HDS  
-systems for pretreatment or as  
-a water quality BMP. Each local  
-jurisdiction may choose to amend  
-when these systems are used for  
-these purposes.
-
-#### NOTE
-
-HDS system being installed.
-
-The list on the NJDEP lists HDS units in either GI (green infrastructure) and Non-GI categories.
-
-#### C. DESIGN ELEMENTS AND CRITERIA
-
-GENERAL BACKGROUND
-
-To use a specific HDS device as a pretreatment BMP, the device should be verified by the New Jersey Corporation for Advances Technology (NJCAT) and certified for at least 50% TSS removal.  ESSENTIAL
-
-ISWMM recommendations don't  
-require HDS units to be on the GI  
-approved list to be considered a WQ  
-practice, as long as it has a certified  
-TSS removal rate of 80% on the  
-NJDEP list.
-
-To use a specific HDS device as a water quality BMP, the device should be verified by the New Jersey Corporation for Advances Technology (NJCAT) and certified for at least 80% TSS removal. ESSENTIAL
-
-Sources:
-
-Verification by NJDEP means that the device has been tested using standardized methods to verify the device’s hydraulic characteristics and TSS removal efficiency. An additional requirement within the verification process is that a device have an individualized inspection and maintenance plan, which can be found in the certification report.
-
-(2) International Stormwater BMP database – 2020 Summary Statistics, 2020.
-
-*[PDF page 5](https://www.iowadnr.gov/media/7659/download?inline#page=5)*
-
-The NJDEP device testing methods include standards for test set up, measurement accuracy and data collection, and tests the device using a set up to reflect actual field installation parameters to the greatest degree possible. These testing methods are currently being developed into ASTM standards, which are in draft form at the time this publication was prepared.
-
-ASTM C1745 describes the method to test the device’s hydraulic characteristics by measuring parameters including flow, water elevation (or pressure head) and water temperature. Testing results from ASTM C1745 are then used to create a function describing the flow patterns and turbulence characteristics within the unit that can be applied to a wider range of conditions.
-
-ASTM C1746 describes the method for measuring TSS removal efficiency of devices such as HDS devices. Parameters measured within ASTM C1746 standard help describe the device’s range of removal efficiency and include discharge, particle-size distribution, particle density and flow viscosity (water temperature).
-
-ASTM C1893 defines the method for laboratory verification of HDS devices for the removal of suspended solids. This standard sets requirements on laboratory qualification, the specifics of test operation, scaling results to additional devices and reporting, among others.
-
-The State of New Jersey maintains a list of currently certified manufactured HDS devices, or manufactured treatment devices (MTD), which can be found at the below link:
-
-https://dep.nj.gov/stormwater/stormwater-manufactured-treatment-devices/
-
-FLOW RATE
-
-All HDS systems on New Jersey’s certified list will include a Maximum Treatment Flow Rate (MTFR) within their certification letter. To achieve the certified level of TSS removal, HDS devices should be selected so that the peak flow rate directed through the system during the Water Quality event (WQv) is not expected to exceed the certified MTFR for the selected unit. When calculating the WQv peak flow rate, the entire contributory drainage area to the HDS should be considered, including “off-site” areas. ESSENTIAL
-
-The certification letter may also list specific limitations related to the HDS certification, which should be understood when selecting the HDS unit and the connected stormwater conveyance systems.
-
-Figure 5.05-2-1: Example of MTFR listing from a New Jersey certification letter for 50% TSS removal
-
-##### Table A-1 Cascade Separator™ Models and Associated MTFRs
-
-*(Figure or table text: MTFR; 50% Maximum Sediment Storage; Model; Manhole Diameter; (cfs); Area Volume; (ft); (3) ASTM C1745/C1745-M)*
-
-(ft3)  
-CS-3  
-1.02  
-5.3  
-CS-4  
-1.80  
-9.4  
-CS-5  
-2.81  
-14.7  
-CS-6  
-4.05  
-21.2  
-CS-8  
-7.20  
-37.7  
-CS-10  
-11.3  
-58.9  
-CS-12  
-16.2  
-84.8
-
-(4) ASTM C1746/C1746M - 19
-
-(5) ASTM C1893 - 23
-
-(6) New Jersey Stormwater BMP Manual, Chapter 11.3, July 2023.
-
-*[PDF page 6](https://www.iowadnr.gov/media/7659/download?inline#page=6)*
-
-Figure 5.05-2-2: Example of MTFR listing from a New Jersey certification letter for 80% removal
-
-##### Table 1.  Aqua-FilterTM Stormwater Filtration System Model MTFRs and
-
-*(Figure or table text: Maximum Allowable Drainage Area; Aqua-FilterTM; MTFR; Maximum; Model; Number of Filter Bags; (cfs)1)*
-
-##### Effective
-
-##### Filtration
-
-##### Treatment Area
-
-##### Allowable
-
-##### Drainage Area
-
-##### (ft2)
-
-(acres)  
-AF-2.1  
-0.21  
-0.21  
-AF-3.2  
-0.42  
-0.42  
-AF-4.3  
-0.64  
-0.63  
-AF-5.4  
-0.85  
-0.84  
-AF-6.5  
-1.06  
-1.05  
-AF-7.6  
-1.27  
-1.26  
-AF-7.7  
-1.49  
-1.47  
-AF-8.8  
-1.70  
-1.68  
-AF-8.9  
-1.91  
-1.89  
-AF-8.10  
-2.12  
-2.10  
-AF-8.11  
-2.34  
-2.31  
-AF-9.12  
-2.55  
-2.52  
-AF-9.13  
-2.76  
-2.73  
-AF-10.14  
-2.97  
-2.94  
-AF-10.15  
-3.19  
-3.15  
-AF-10.16  
-3.40  
-3.36  
-AF-11.17  
-3.61  
-3.57  
-AF-11.18  
-3.82  
-3.78  
-AF-11.19  
-4.04  
-3.99  
-AF-12.10 Twin  
-4.25  
-4.20  
-AF-12.11 Twin  
-4.67  
-4.62  
-AF-13.12 Twin  
-5.10  
-5.04  
-AF-13.13 Twin  
-5.52  
-5.46
-
-1  Calculated based on 7.93 gpm/ft2 (0.0177 cfs/ft2) of effective filtration treatment area.
-
-*[PDF page 7](https://www.iowadnr.gov/media/7659/download?inline#page=7)*
-
-#### NOTE
-
-It is recommended that the HDS unit be designed in an “offline” configuration, where a diversion structure is used to limit the rate of flow allowed to enter the HDS. In this configuration, higher flow rates would bypass the HDS to reduce the potential for resuspension. HDS systems are not always tested for resuspension potential, as most testing systems are limited in the amount of flow that can be passed through the device (7). TARGET
-
-See Part 5.05-2 of this Section for additional information on calculation of the peak flow rate.
-
-Future connections to a system that includes an HDS device should not be allowed if those additional connections would cause the MTFR or the hydraulic capacity of the device to be exceeded. ESSENTIAL
-
-DEPTH
-
-HDS devices are manufactured systems, which may limit the range of depths that inflow and outflow pipes can be set at. The designer should consult with the manufacturer to understand these limitations to ensure that the selected device can be installed with the desired depths of the connected storm sewer system.
-
-CONFIGURATION
-
-The HDS should be designed and installed with the same configuration utilized during the testing for verification. For example, if the device was only tested with inlets and outlets in a 180-degree configuration (inlet and outlet pipes would be along a straight line passing through the system), then the designed HDS unit should match that configuration.  Unless other angles are specifically tested during the verification, only inlet and outlet pipes of 180 degrees (straight line) are acceptable. Some units have been tested in different configurations, so the designer needs to understand the basis of approval for the HDS device they intend for use.  ESSENTIAL
-
-The full reports of each test, including details of the testing process and configurations can be downloaded from New Jersey Technology Verification Database.
-
-NJCAT.org - Technology Verification Database
-
-HDS devices may not include grate inlets that convey surface runoff directly into the unit unless the device was specifically tested and certified with a matching type of inlet.  ESSENTIAL
-
-*(Figure or table text: INFLOW OUTFLOW; 180 degree configuration; INFLOW; Sources:)*
-
-To use the HDS system as an  
-inlet or a structure to change  
-pipe alignment, the HDS system  
-should have been tested and  
-certified using the configuration  
-being proposed by the designer.
-
-(7) New Jersey Stormwater BMP Manual, Chapter 11.3, July 2023.
-
-OUTFLOW
-
-90 or 270 degree configuration
-
-*[PDF page 8](https://www.iowadnr.gov/media/7659/download?inline#page=8)*
-
-STRUCTURAL CONSIDERATIONS
-
-#### NOTE
-
-The recommended separation from the seasonal high-water table is dependent upon the HDS that is chosen. Refer to the certification letter and manufacturer’s design guidance as applicable. All joints and connections should be watertight.
-
-All HDS devices which are subject to vehicular loading should be designed for at least HS-20 traffic loading at the surface (8). Higher design standards may be needed in cases where higher loadings from traffic or maintenance vehicles are expected. ESSENTIAL
-
-H-20 traffic loading is as defined by the American Association of State Highway Transportation Officials (AASHTO). It is based on a wheel loading of 8 tons or a axle loading of 16 tons.
-
-OUTFLOW
-
-Any connection from the HDS device to downstream storm sewers or stormwater management systems should include provisions for access to the pipe network such as a manhole, storm inlet, or outfall to allow for inspection and maintenance. A direct subsurface connection to an enclosed pipe or culvert is not recommended. TARGET
-
-TAILWATER
-
-Any effects of tailwater conditions listed within the manufacturer’s recommendations for the HDS device should be observed. TARGET
-
-ACCESS REQUIREMENTS
-
-#### NOTE
-
-There are state and federal training  
-and safety requirements that  
-need to be observed if personnel  
-have to enter confined spaces for  
-maintenance.
-
-Collected trash, sediments and other pollutants are typically removed by a vacuum truck or other maintenance vehicle. The HDS unit should be placed within or close enough to a drivable access path to reach the depth within HDS unit where collected materials are to be removed. The access path should be clear of obstructions and be wide enough to accommodate the anticipated maintenance vehicle. The designer should consult with the owner or party responsible for maintenance to understand the type of maintenance equipment that is expected to be used and to locate the access path with the proper location, width and grades (9).  ESSENTIAL
-
-#### D. SPECIAL CASE ADAPTATIONS
-
-TRASH COLLECTION
-
-Some HDS devices are designed to increase the interception of floatable materials and trash, but the effectiveness of these systems will vary. If trash collection is a priority, the designer should refer to the manufacturer’s design guidance.
-
-If a higher standard is desired for trash collection, the State of California has developed very stringent standards related to the interception of trash.  These standards are focused on trapping all particles that are greater than five (5) millimeters in size (10). The screening devices used to meet these standards often reduce the capacity of the trash capture unit to very low levels.  There are very few HDS units that are capable of meeting both the NJDEP certifications and the California trash capture certifications. So, if that level of trash capture is desired, there may be a limited selection of units to choose from, or separate units for TSS and trash removal would be needed.
-
-At the time of this publication, there are no jurisdictions in Iowa with requirements like the California standard. However, this information is provided for reference in the case that such high levels of trash capture are desired for a specific project.  The California standards can currently be viewed at the link below:
-
-https://www.waterboards.ca.gov/water\_issues/programs/stormwater/trash\_implementation.html Sources:
-
-(8 and 9) New Jersey Stormwater BMP Manual, Chapter 11.3, July 2023.
-
-(10) Certified Trash Full Capture Systems, November 2023.
-
-*[PDF page 9](https://www.iowadnr.gov/media/7659/download?inline#page=9)*
-
-HOTSPOTS OR OIL CAPTURE
-
-Some HDS units include or allow for inserts and/or sorbent pads that increase the capture of floatable pollutants such as oils and gasoline. Refer to manufacturer’s guidance when selecting HDS systems for the purpose of capturing these types of pollutants.
-
-OUTFALL RETROFITS
-
-If an HDS device is being considered for an outfall retrofit, it should be sized based on the peak flow rate for the WQv event for the entire drainage area that is being routed through the device.  ESSENTIAL
-
-PRACTICES IN SERIES
-
-As mentioned previously, HDS systems are most effective at reducing levels of TSS and phosphorus. If it is a project goal to target other pollutants such as bacteria, nitrogen and/or metals, other BMPs could be employed to act in series to develop a train of treatment practices. Passing stormwater through multiple BMPs can better address a wider array of pollutant types.
-
-*[PDF page 10](https://www.iowadnr.gov/media/7659/download?inline#page=10)*
-
-#### 5.05-2 SIZING CALCULATIONS
-
-#### A. 	CALCULATION PROCEDURE
-
-1\. Determine the watershed area for which the HDS is expected to provide pretreatment or water quality management. Assess the parameters of that area, including total area, impervious cover, soil type and level of soil quality restoration (or existing soil quality).
-
-2\. Determine the required WQv volume and peak flow rate expected to pass through the HDS device during the WQv storm event.
-
-3\. Review the NJDEP certification letters and the manufacturer’s guidance materials for the proposed HDS device, and ensure that all criteria are met, including the peak flow rate for the WQv event is less than the HDS device maximum treatment flow rate (MTFR) (11).
-
-4\. Design the diversion structure, if applicable.
-
-#### B. DESIGN EXAMPLE
-
-DESIGN EXAMPLE #1 – USING HDS AS A PRETREATMENT PRACTICE
-
-Step 1: Determine the watershed area for which the HDS is expected to provide pretreatment.  Assess the parameters of that area, including total area, impervious cover, soil type and level of soil quality restoration (or existing soil quality).
-
-- A HDS device is being considered to meet the pretreatment requirements for a 3-acre commercial site, with 65% impervious cover.
-
-- The site has Hydrologic Soil Group B type soils, based on county soil map data obtained through the NRCS Web Soil Survey website.
-
-- Topsoil is to be stripped and respread to a depth of 8” across all open space areas so that open spaces can be considered in good condition for determining Curve Numbers, as per ISWMM’s Soil Quality Management and Restoration Section.
-
-- The time of concentration has been computed to be 10-minutes (this would typically be calculated, but is given for this example).
-
-Site Flow
-
-3 acre site 65% impervious cover
-
-Sources:
-
-(11) New Jersey Stormwater BMP Manual, Chapter 11.3, July 2023.
-
-Location of HDS device
-
-*[PDF page 11](https://www.iowadnr.gov/media/7659/download?inline#page=11)*
-
-Step 1A: 	 Calculate the Runoff Coefficient used for Water Quality volume calculations. The formula to be used is from the ISWMM Small Storm Hydrology Section.
-
-*(Figure or table text: Rv = 0.05 + 0.009 (I) Equation 5.05-2-1; Where:; Rv = runoff coefficient for WQv event; I = impervious cover (%); Rv = 0.05 + 0.009 (65) = 0.635)*
-
-Step 1B: Calculate the runoff volume expected to be generated by the WQv (1.25”) event.
-
-Qa = Rv x P
-
-##### Equation 5.05-2-2
-
-Where:
-
-Qa = runoff volume generated by the WQv event
-
-Rv = runoff coefficient from Step 1a
-
-P = rainfall from WQv event (1.25 inches)
-
-Qa = 0.635 x 1.25 inches = 0.794 watershed-inches
-
-Step 1C: Calculate the adjusted Curve Number (CN) to use to determine peak flows from the Water Quality event. This formula is taken from the ISWMM Small Storm Hydrology Section.
-
-*(Figure or table text: Equation 5.05-2-3; Where:; CN = Adjusted CN for the WQv event; P = rainfall from WQv event (1.25 inches))*
-
-Qa = runoff volume generated by the WQv event from Step 1b
-
-𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶=
-
-\[10 + 5(1.25) + 10 (0.794)\] −10 ∗ \[(0.794)2 + 1.25(0.794)(1.25)\]
-
-𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶= 1000
-
-10.511
-
-CN = 95
-
-*[PDF page 12](https://www.iowadnr.gov/media/7659/download?inline#page=12)*
-
-Step 2: Determine the required WQv volume to be routed through the HDS device and the peak flow rate expected to pass through the HDS device during the WQv storm event.
-
-Step 2A: 	 Calculate the Water Quality volume to be treated by the WQv (1.25”) event (in cubic feet).
-
-WQv = Qa x A /12
-
-##### Equation 5.05-2-4
-
-Where:
-
-WQv = water quality volume (in acre-feet)
-
-Qa = runoff volume generated by the WQv event (in watershed inches, from Step 1b)
-
-A = watershed area (in acres)
-
-Qa = 0.794 watershed-inches x 3 acres / (12 inches/foot) = 0.1985 acre-feet
-
-Converting acre-feet to cubic feet (CF):
-
-0.1985 acre-feet x 43,560 (CF / acre-feet) = 8,647 CF
-
-Step 2B: 	 Calculate the peak flow rate in cubic feet per second (cfs) generated by the WQv event.
-
-The NRCS TR-55 method will be used to calculate the peak flow rate.  For this example, Hydraflow Hydrographs Extension from AutoDesk was used to perform the TR-55 calculations.  For the WQv event, the input parameters were:
-
-Area = 3 acres Adjusted Curve Number = 95 (from Step 1C)
-
-Time of Concentration = 10 minutes Simulation Time Step Interval = 1 minute
-
-Shape Factor = 484 WQv event Rainfall = 1.25”
-
-Results:   WQv peak flow rate = 3.7 cfs WQv runoff volume = 8,540 CF
-
-Note that the runoff volume calculated in this step is similar to the value solved in Step 2A (only about 1% difference).  This is a good way to double check that the adjusted CN value used is correct.
-
-*[PDF page 13](https://www.iowadnr.gov/media/7659/download?inline#page=13)*
-
-Step 3: Review the NJDEP certification letters and the manufacturer’s guidance materials for the proposed HDS device, and ensure that all criteria are met, including that the peak flow rate for the WQv event is less than the HDS device maximum treatment flow rate (MTFR). To be used as a pretreatment practice, the certified removal rate for the selected HDS system must be at least 50%.
-
-The designer can review the systems certified at the link previously noted.
-
-https://dep.nj.gov/stormwater/stormwater-manufactured-treatment-devices/
-
-One example that is listed as meeting the criteria (as of the date of the publication of this section) would be the First Defense® Optimum Vortex Separator by Hydro International.  It is certified to have a TSS Removal Rate of 50%.  The certified MTFR is as noted in Figure 5.05-2-1.  To treat the WQv peak rate of 3.7 cfs (from Step 2B), the model with a 6-foot manhole diameter would be required (MTFR = 4.07 cfs ).
-
-##### Figure 5.05-2-1: Certification Letter Table Example
-
-##### Table 1. FD Optimum Model and MTFRs
-
-##### FD Optimum
-
-*(Figure or table text: MTFR; Model; Manhole Diameter; (cfs); (ft); Device selected for this example)*
-
-3-ft  
-1.02  
-4-ft  
-1.81  
-5-ft  
-2.83  
-6-ft  
-4.07  
-7-ft  
-5.53  
-8-ft  
-7.23  
-10-ft  
-11.33
-
-*[PDF page 14](https://www.iowadnr.gov/media/7659/download?inline#page=14)*
-
-Step 4: Design the diversion structure, if applicable.
-
-To reduce the potential for resuspension and to make sure the HDS device does not impede the storm sewer capacity to convey larger storm events, a bypass structure will be used in this example.
-
-The diversion structure is designed to direct the entire WQv flow through the HDS device, but allow higher flow raters caused by larger storm events to bypass the unit.
-
-Note: If the system was being designed with an online configuration, the entire design flow would have to pass through the HDS device. The designer would skip the step of sizing the diversion structure but would need to check that the unit has the hydraulic capacity to pass that level of flow.
-
-*(Figure or table text: INFLOW; BYPASS; DIVERSION; WEIR; FLOW TO HDS; SYSTEM)*
-
-Step 4A: Find the peak flow rate expected for the rain event used to size the storm sewer system that is connected to the HDS device.
-
-For this example, it will be assumed that the local jurisdiction requires the storm sewer network to be designed to convey the 10-year storm event.
-
-Either TR-55 or the rational method could be used to calculate the peak flow for the 10-year storm event.
-
-For TR-55, the typical Curve Number used for storms at the 1-year event level or larger needs to be calculated. These are found by using the CNs listed in the TR-55 reference manual information, which are included in the related ISWMM Section.
-
-For this example, with HSG B soils, 65% impervious cover and 8” topsoil applied to open spaces, the weighted CN (CNw) would be:
-
-CN = 98 (impervious surfaces), 61 (open spaces in GOOD condition, since 8” topsoil is provided)
-
-CNw  = 65% x 98 + 35% x 61 = 85
-
-*[PDF page 15](https://www.iowadnr.gov/media/7659/download?inline#page=15)*
-
-The runoff rate and volume expected to be caused by a 10-year storm event is calculated using the same TR-55 method as used in Step 2B, except that the standard CNw (85) is used and the rainfall volume of 4.46"(for a site located in Region 5, Central Iowa).
-
-Results: 10-year peak flow rate = 13.6 cfs 10-year runoff volume = 31,300 CF
-
-If the rational method were used, refer to the methods and runoff coefficient values listed in the SUDAS Section 2.
-
-Table 2B-4.01 of Section 2B-4 (Runoff and Peak Flow) lists the following runoff coefficients to use for the 10-year event for HSG B soils:
-
-C = 0.95 (impervious surfaces), 0.20 (open spaces in GOOD condition, since 8” topsoil is provided)
-
-The weighted value for runoff coefficient (Cw) would be calculated as:
-
-Cw  = 65% x 0.95 + 35% x 0.20 = 0.69
-
-In Section 2B-2 (Rainfall and Runoff Periods), the design rainfall intensity (I) use in the rational method equation for Central Iowa with a time of concentration of 10 minutes is 5.08 inches per hour.
-
-Using the rational method equation:
-
-#### NOTE
-
-Q = C x I x A
-
-##### Equation 5.05-2-4
-
-Rational method calculations are listed here, as it is a method commonly used for storm sewer system design for small watersheds.
-
-Where:  
-Q =  
-peak flow rate (cfs)  
-C =  
-rational method runoff coefficient  
-I =  
-rainfall intensity (inches per hour)  
-A =  
-watershed area (acres)
-
-Q = 0.69 x 5.08 inches/hour x 3 acres = 10.5 cfs
-
-Note that in this example, the value calculated using the rational method is 23% less than the value solved using the TR-55 method.
-
-For this example, we will assume that the designer is choosing to use the more conservative, or higher, design flow solved using the TR-55 method (13.6 cfs).
-
-In this example, the designer could also choose to adjust the rational method runoff coefficient (C) so that the calculated peak flow matches the value found using TR-55. In this way, the storm system upstream would be sized to match the flow rates calculated using TR-55.
-
-In this case, if C were adjusted to 0.89, then Q = 13.6 cfs.
-
-Step 4B: Size the opening to the HDS device, using the orifice equation.
-
-##### Equation 5.05-2-5
-
-Where:
-
-𝑄𝑄𝑄𝑄= 𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶 (2𝑔𝑔𝑔𝑔ℎ)1/2
-
-Q = WQv flow rate to route to the HDS device (cfs), from Step 2B
-
-C = orifice coefficient (0.60)
-
-A = cross-sectional area of the orifice or pipe opening (square feet)
-
-g = gravitational acceleration constant (32.2 ft/s2)
-
-h = head, which is the elevation difference between the expected elevation of the diversion wall and the center of the orifice or pipe opening to the HDS device (feet)
-
-This may require some iteration or trial and error to find the right balance between the desired orifice or pipe opening size and the elevation of the diversion weir.
-
-*[PDF page 16](https://www.iowadnr.gov/media/7659/download?inline#page=16)*
-
-If the designer were to try a 10-inch orifice or pipe opening, with a desired head (h) of 2 feet:
-
-The cross-sectional area of a circular opening would be found from the formula:
-
-*(Figure or table text: Equation 5.05-2-6; 𝜋𝜋𝜋𝜋𝑑𝑑𝑑𝑑2; 𝐶𝐶𝐶𝐶=; Where:)*
-
-A =	cross-sectional area of the orifice or pipe opening (square feet)
-
-*(Figure or table text: d = 	opening diameter (feet); 𝜋𝜋𝜋𝜋 ( 10; 12 𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓 )2; 𝐶𝐶𝐶𝐶=)*
-
-𝐶𝐶𝐶𝐶= 0.55 𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠 𝑓𝑓𝑓𝑓𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑠𝑓𝑓𝑓𝑓
-
-Use that value of A to solve for the capacity of the opening, with “h” chosen to be 2.0 feet as noted above:
-
-𝑄𝑄𝑄𝑄= 𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶 (2𝑔𝑔𝑔𝑔ℎ)1/2
-
-𝑄𝑄𝑄𝑄= (0.60)(0.55) (2 ∗32.2 ∗2.0)1/2
-
-𝑄𝑄𝑄𝑄= 3.8 𝑐𝑐𝑐𝑐𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓
-
-Since the capacity of the opening (3.8 cfs) is greater than the WQv peak flow event (3.7 cfs), this design will work.
-
-For a factor of safety, it might be wise to raise the top of the weir wall a few inches to account for construction tolerances.  So, moving forward, the head difference (h) between the center of the opening and the crest of the diversion weir will be set at 2.25 feet.
-
-Step 4C: Size the length of the weir needed to convey the bypass flow.  The weir should be wide enough that the design flow for the storm sewer that exceeds the flow being directed to the HDS device can physically pass over the weir within the structure and not cause significant backflow in the upstream storm system.
-
-Flow over a weir can be solved by the following equation:
-
-*(Figure or table text: Equation 5.05-2-7; Where:; 𝑄𝑄𝑄𝑄= 𝐶𝐶𝐶𝐶 𝐿𝐿𝐿𝐿 𝐻𝐻𝐻𝐻3/2; Q = Flow to pass over the weir (cfs))*
-
-C = weir coefficient (3.3 for a sharp-crested weir)
-
-L = length of the weir, measured perpendicular to flow over the wall (feet)
-
-H = head, which is the elevation difference between the expected high-water elevation of water immediately upstream of the weir and the top elevation of the weir (feet)
-
-So, if the 10-year storm event design flow is 13.6 cfs (from Step 4A) and the flow we are diverting through the HDS device is 3.7 cfs, then the bypass flow is found to be:
-
-Q = 13.6 cfs – 3.7 cfs = 9.9 cfs
-
-*[PDF page 17](https://www.iowadnr.gov/media/7659/download?inline#page=17)*
-
-Again, this step may require some iteration or trial and error to find the right balance between the desired weir length and the high-water depth above the weir.
-
-If the designer were to try a 4-foot long weir, with a head of 0.83 feet:
-
-𝑄𝑄𝑄𝑄= (3.3) (4 𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓)(0.83 𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓)3/2
-
-𝑄𝑄𝑄𝑄= 10.0 𝑐𝑐𝑐𝑐𝑓𝑓𝑓𝑓𝑓𝑓𝑓𝑓
-
-Since the capacity of over the weir (10.0 cfs) is greater than the expected bypass flow for the design event (9.9 cfs), this design will work. The designer should also recheck that this design high-water level will not create a tailwater condition for the upstream storm network that would prevent it from being able to convey the design storm event.
-
-*(Figure or table text: A; INFLOW; FROM; B)*
-
-BYPASS OUTFLOW
-
-#### B
-
-*(Figure or table text: DIVERSION; WEIR; A; FLOW TO HDS; SYSTEM; 10-YEAR STORM HIGH WATER LINE; 10-YEAR STORM HIGH WATER LINE; TOP OF 4' LONG; 0.83'; 0.83'; WEIR WALL; TOP OF 4' LONG; WEIR WALL 10" PIPE; SECTION A-A; 10" PIPE (OR ORIFICE) SECTION B-B)*
-
-*[PDF page 18](https://www.iowadnr.gov/media/7659/download?inline#page=18)*
-
-#### NOTE
-
-Step 4D: Recheck the expected flow through the HDS device during the design event, to make sure the HDS system will not exceed its capacity or experience resuspension. In this case, the values from Step 4B can be used, except that the head (h) will be the elevation difference from the center of the orifice height to the high-water elevation above the weir during the design event.
-
-In Step 4B, the final distance (h) from the center of the orifice to the top of the weir wall was set at 2.25 feet.
-
-h = (elevation from center of opening to top of weir) + (elevation from top of weir to high-water elevation above weir)
-
-h = 2.25 feet (from Step 4B) + 0.83 feet (from Step 4C)
-
-In Step 4C, the expected high water elevation flowing over the bypass weir was found to be 0.83 feet.
-
-h = 3.08 feet
-
-𝑄𝑄𝑄𝑄= 𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶 (2𝑔𝑔𝑔𝑔𝑔)1/2
-
-𝑄𝑄𝑄𝑄= (0.60)(0.55) (2 ∗32.2 ∗3.08)1/2
-
-The designer should double check the manufacturer’s specifications and product information to verify that this increased flow will not cause resuspension or that the unit itself has the capacity to convey that flow.
-
-DESIGN EXAMPLE #2 – USING HDS AS A WATER QUALITY TREATMENT PRACTICE
-
-Step 1: Determine the watershed area for which the HDS is expected to be used as a water quality practice. Assess the parameters of that area, including total area, impervious cover, soil type and level of soil quality restoration (or existing soil quality).
-
-This example will use the same site parameters as design example #1.
-
-- A HDS device is being considered to meet the Water Quality volume requirements for a 3-acre commercial site, with 65% impervious cover.
-
-- The site has Hydrologic Soil Group B type soils, based on county soil map data obtained through the NRCS Web Soil Survey website.
-
-- Topsoil is to be stripped and respread to a depth of 8” across all open space areas so that open spaces can be considered in good condition for determining Curve Numbers, as per ISWMM’s Soil Quality Management and Restoration Section.
-
-- The time of concentration has been computed to be 10-minutes (this would typically be calculated, but is given for this example).
-
-The calculations for Steps 1 and 2 would be the same as shown for Design Example #1.
-
-#### NOTE
-
-Step 3: Review the NJDEP certification letters and the manufacturer’s guidance materials for the proposed HDS device, and ensure that all criteria are met, including that the peak flow rate for the WQv event is less than the HDS device maximum treatment flow rate (MTFR). To be used as a water quality BMP, the certified removal rate for the selected HDS system must be at least 80%.
-
-The designer can review the systems certified at the link previously noted.
-
-https://dep.nj.gov/stormwater/stormwater-manufactured-treatment-devices/
-
-The list on the NJDEP lists HDS units in either GI (green infrastructure) and Non-GI categories.
-
-One example listed as meeting that criteria (as of the date of publication of this section) would be the Aqua-Filter™ Stormwater Filtration System with Perlite Media by AquaShield, Inc. It is certified to have a TSS Removal Rate of 80%. The certified MTFR is as noted in Figure 5.05-2-2. To treat the WQv peak rate of 3.7 cfs (calculated in Step 2B, from Design Example #1), Model AF-11.18 would be needed (MTFR = 3.82 cfs ).
-
-ISWMM recommendations don't  
-raequire HDS units to be on the GI  
-approved list to be considered a WQ  
-practice, as long as it has a certified  
-TSS removal rate of 80% on the  
-NJDEP list.
-
-*[PDF page 19](https://www.iowadnr.gov/media/7659/download?inline#page=19)*
-
-##### Figure 5.05-2-2: Certification Letter Table Example
-
-##### Table 1.  Aqua-FilterTM Stormwater Filtration System Model MTFRs and
-
-*(Figure or table text: Maximum Allowable Drainage Area; Aqua-FilterTM; MTFR; Maximum; Model; Number of Filter Bags; (cfs)1)*
-
-##### Effective
-
-##### Filtration
-
-##### Treatment Area
-
-##### Allowable
-
-##### Drainage Area
-
-##### (ft2)
-
-Device selected
-
-example
-
-(acres)  
-AF-2.1  
-0.21  
-0.21  
-AF-3.2  
-0.42  
-0.42  
-AF-4.3  
-0.64  
-0.63  
-AF-5.4  
-0.85  
-0.84  
-AF-6.5  
-1.06  
-1.05  
-AF-7.6  
-1.27  
-1.26  
-AF-7.7  
-1.49  
-1.47  
-AF-8.8  
-1.70  
-1.68  
-AF-8.9  
-1.91  
-1.89  
-AF-8.10  
-2.12  
-2.10  
-AF-8.11  
-2.34  
-2.31  
-AF-9.12  
-2.55  
-2.52  
-AF-9.13  
-2.76  
-2.73  
-AF-10.14  
-2.97  
-2.94  
-AF-10.15  
-3.19  
-3.15  
-AF-10.16  
-3.40  
-3.36  
-AF-11.17  
-3.61  
-3.57  
-AF-11.18  
-3.82  
-3.78  
-AF-11.19  
-4.04  
-3.99  
-AF-12.10 Twin  
-4.25  
-4.20  
-AF-12.11 Twin  
-4.67  
-4.62  
-AF-13.12 Twin  
-5.10  
-5.04  
-AF-13.13 Twin  
-5.52  
-5.46
-
-1  Calculated based on 7.93 gpm/ft2 (0.0177 cfs/ft2) of effective filtration treatment area.
-
-*[PDF page 20](https://www.iowadnr.gov/media/7659/download?inline#page=20)*
-
-DESIGN EXAMPLE #3 – PRACTICES IN SERIES
-
-If other water quality BMPs are employed upstream of a HDS system to manage part of the Water Quality volume requirements, the WQv peak flow rate may be reduced by the proportion of the WQv volume treated by those practices.
-
-- For example, if water quality BMPs are proposed that are sized to manage 60% of the WQv requirements from the area draining to the HDS unit, the WQv peak flow rate to be routed through the HDS unit can be reduced by 60%.
-
-- If this were the case for Design Examples #1 and #2, the peak rate expected to be routed through the HDS system
-
-##### during the WQv storm event would be:
-
-3.7 cfs (from Step 2B) x (100% - 60%) = 3.7 cfs x 40% = 1.48 cfs
-
-- In such a case, Steps 3 and 4 would be performed based on this adjusted WQv flow rate.
-
-- Keep in mind, when using multiple water quality BMPs, individual BMPs should only take credit for up to the WQv volume expected to flow through that practice. Oversized practices should not be given “extra credit” to offset for untreated flows that don’t pass through that practice, or to take credit for WQv volumes that have already been treated by another BMP upstream.
-
-- The peak flow rates calculated for larger storm events (1-year storm and larger) should not be adjusted based on upstream BMPs, unless such practices serve a stormwater detention function. In that case, stormwater detention routing could be modeled to determine the reduced peak flow rates.
-
-*[PDF page 21](https://www.iowadnr.gov/media/7659/download?inline#page=21)*
-
-#### 5.05-3 CONSTRUCTION
-
-#### A.	 EROSION AND SEDIMENT CONTROL
-
-If the HDS is part of a project whose total disturbed area exceeds one acre (including all parts of a common plan of development) a stormwater pollution prevention plan (SWPPP) is required by state and federal law to be prepared.
-
-Prior to construction, coverage under the State of Iowa’s NPDES General Permit No. 2 shall be obtained (or, if required, coverage through an individual permit).
-
-The SWPPP document will meet state and local regulatory requirements and will detail the structural and non-structural pollution prevention best management practices (BMPs) that are to be employed at the site.
-
-HDS devices are intended to capture sediments and pollutants from post-construction stormwater conditions. They are not intended to act as a sediment control device for active construction sites or other land used where large, disturbed areas are present (such as agricultural fields). Upstream erosion and sediment control measures should be put into place to protect the HDS device until all disturbed areas are fully stabilized in a post-construction condition.
-
-#### B.	 CONSTRUCTION SEQUENCING
-
-HDS systems are typically installed late in project construction, or constructed in a fashion where flow can be restricted from entering the device until the upstream area is stabilized. If a diversion structure is being used, this could be accomplished by plugging the smaller opening that directs flow into the HDS device.  Until the plug is removed, all flow will pass over the diversion weir, bypassing the HDS unit.
-
-HDS system being installed.
-
-*[PDF page 22](https://www.iowadnr.gov/media/7659/download?inline#page=22)*
-
-#### C.	 CONSTRUCTION OBSERVATION
-
-A designated representative of the owner should observe construction operations on a frequent basis to confirm the following:
-
-- The HDS device delivered to the site matches the product type, size and elevations as included on design plans and that the inflow and outflow points are placed in the correct orientation.
-
-- Evaluate the condition of the HDS to make sure there are not any cracks, other defects present that might occur prior to or after installation.
-
-- Storm sewer and pipe structures are installed to the dimension, location and elevations specified on the plans. Verify that proper installation techniques and trench compaction techniques have been followed. (Compaction tests are often performed by a geotechnical engineer and provided for owner review.)
-
-- The dimensions and elevations of the diversion structure, including pipes, openings and weirs matches the plans.
-
-- As applicable, delay installation of the HDS device or block flow entry to the HDS while major construction activities are ongoing. Once the upstream areas are fully stabilized, remove the flow blockage.
-
-- Proper compaction around all storm structures should be verified.
-
-- Storm facilities should be kept free of sediment and debris during construction and inspected again at a final site walkthrough. Inspect the HDS device when the flow blockage is removed (if applicable) and prior to final acceptance to make sure sediment or debris has not accumulated in the device.  Remove any such materials prior to final acceptance.
-
-- Complete a walk-through with the designer and contractor to identify any items which are not in compliance with project requirements. Document said issues in a punch list and confirm when all such items are installed.
-
-- As needed by the local jurisdiction, author a letter of acceptance noting either conformance with construction documents, or any allowed deviation thereof.
-
-*[PDF page 23](https://www.iowadnr.gov/media/7659/download?inline#page=23)*
-
-If the project is required to be permitted under the State of Iowa’s NPDES General Permit No. 2, qualified personnel shall be employed to complete the following until final establishment:
-
-- Maintain and update the SWPPP document and retain records.
-
-- Conduct site inspections as required by the general permit.
-
-- Throughout construction, work with the erosion and sediment control contractor to coordinate proper installation of all BMPs.
-
-- Verify that exterior sediment and erosion BMPs are in place prior to initiation of site disturbing activities.
-
-- Observe that interior BMPs are implemented as site work progresses.
-
-- Complete site inspection reports, make recommendations for additional BMPs as necessary.
-
-- Upon final establishment of permanent vegetation (as defined by the permit), recommend to the owner that the site Notice of Discontinuation be completed and submitted to the Iowa Department of Natural Resources (DNR).
-
-#### D.	 POST-CONSTRUCTION  DOCUMENTATION
-
-During construction, records should be kept by the contractor (and site observer) that will allow record drawings of constructed improvements to be provided to the owner. To demonstrate that the project has complied with contract documents, these records should include, but not be limited to, the following:
-
-- The horizontal and vertical position of the HDS device and adjacent storm sewer pipes, manholes, inlets and diversion structures.
-
-*[PDF page 24](https://www.iowadnr.gov/media/7659/download?inline#page=24)*
-
-#### 5.05-4 MAINTENANCE
-
-ROUTINE OR LONG-TERM MAINTENANCE ACTIVITIES
-
-Regular and effective maintenance is needed to ensure that the HDS device can perform as intended. These units are installed below grade, so there is a danger of the “out of sight, out of mind” mentality. Debris and sedimentation in a forebay or other pretreatment practice that is installed on the surface of the land may be more easily seen. With HDS devices, the device needs to be opened and inspected to see what has been collected and how full the unit is.
-
-If the collection areas within the devices are full, the device’s ability to intercept and trap additional pollutants will be severely limited. A detailed maintenance plan should be developed for each HDS device installed, based on the maintenance plan provided by the manufacturer. Designers should refer to any information within the New Jersey certification letter and the manufacturer’s guidance materials.  The methods of maintenance and frequency will vary depending on the type of structure selected. The maintenance plan should clearly define the expected frequency of maintenance and indicate the allowable levels of oil, sediment and debris accumulation.
-
-The developed maintenance plan should be provided for the owner’s review before final selection of the HDS unit. The owner needs to understand what maintenance activities are required, how frequently they should be performed and what equipment will be necessary. The final maintenance plan should be developed into a checklist that the owner can use to schedule and verify that required maintenance has been completed. Some jurisdictions require that maintenance records be kept for water quality and/ or pretreatment practices. Records should be kept by the owner as necessary to meet any reporting requirements that a local jurisdiction may have.
-
-Trash collection inside an HDS unit.
-
-*[PDF page 25](https://www.iowadnr.gov/media/7659/download?inline#page=25)*
-
-In addition to the manufacturer’s recommendations, the following maintenance activities should be performed:
-
-##### Table 5.05-4-1 – Maintenance Activity Schedule Template
-
-##### Activity
-
-##### Schedule
-
-At least once annually.
-
-Inspect structural components for cracking, settling, erosion and deterioration.
-
-Inspect collection areas expected to receive and/or trap debris and sediment for clogging.
-
-At least twice annually, as well as after every storm exceeding 1.25 inch of rainfall.
-
-Whenever device is inspected.
-
-During inspections, examine the HDS device for standing water. If standing water is present in the device, and standing water is not expected as part of its design, take corrective action and revise the maintenance plan to prevent standing water in the future.
-
-As noted, as applicable.
-
-If the device is being used to reduce nutrient pollution, maintenance should be performed after fall leaf drop and before spring snowmelt.
-
-Sediment removal activities should be performed when all runoff has drained from the HDS.
-
-As per manufacturer’s guidelines or as otherwise specified in certification letters.
-
-Whenever collected sediments, debris or pollutants are removed.
-
-Dispose of debris, trash, sediment and other waste material in compliance with all applicable local, state and federal waste regulations.
-
-When observed.
-
-Repair any surrounding plants, landscape areas or paved surfaces damaged during access for maintenance activities.
-
-(12) Adapted from the New Jersey Stormwater BMP Manual, Chapter 11.3, July 2023.
-
-Sources:
-
-(12) New Jersey Stormwater BMP Manual, Chapter 11.3, July 2023.
-
-*[PDF page 26](https://www.iowadnr.gov/media/7659/download?inline#page=26)*
-
-#### 5.05-5 SIGNAGE
-
-#### RECOMMENDATIONS
-
-Signage could be provided as an educational tool to detail the purpose and function of the HDS to the general public. Signage can also be used to advise maintenance staff on the location of the HDS device and of its maintenance requirements.
-
-Educational sign installed at a HDS unit.
-
-*[PDF page 27](https://www.iowadnr.gov/media/7659/download?inline#page=27)*
-
-#### 5.05-6 GLOSSARY
-
-A feature designed to meet stormwater water quality or quantity management goals.
-
-##### Best Management Practice
-
-##### (BMP)
-
-##### Certification letter
-
-An official letter written by the State of New Jersey Department of Environmental Protection (NJDEP) that outlines the approval parameters for various HDS systems.
-
-##### Curve Number
-
-A parameter used in NRCS Technical Release 20 or 55 (TR-20 or TR-55) that is used to estimate the rate and volume of stormwater runoff that will be created from rainfall, based on the soil types and land uses at a given location. Values range from around 30 to 100, with higher values resulting in more runoff being predicted from the equations used by TR-20 and TR-55 methods. See the NRCS TR-55 Methodology section of ISWMM for more information.
-
-##### Floating material
-
-Debris and materials that are buoyant or typically float in stormwater runoff.
-
-##### Hotspot
-
-Land uses or activities that have the potential to generate higher pollutant loads than typical urban land uses. Gas stations and some industrial sites are examples of hotspots.
-
-##### Hydrologic Soil Group (HSG)
-
-Categories shown on County Soils Maps that describe the runoff potential of common soil groups. HSG categories range from A to D, with HSG A soils generating the least amount of runoff from rainfall events and HSG D soils generating the most.
-
-##### Impervious cover
-
-Surfaces on the landscape that do not allow water to pass through, such as roofs and paved surfaces.
-
-The maximum flow rate (often listed in cubic feet per second) listed in certification letters where the desired level of TSS removal is expected to be achieved.
-
-##### Maximum Treatment Flow
-
-##### Rate (MTFR)
-
-##### Pretreatment
-
-Use of practices or features to capture the heaviest sediment particles, trash or debris out of stormwater flows before it can enter a downstream BMP.
-
-##### Redevelopment
-
-Construction of site improvements on a parcel of land where buildings, roads, parking areas or other site improvements already exist or previously existed.
-
-##### Resuspension
-
-When collected sediments or debris that were previously captured by a pretreatment or other water quality BMP are picked up and carried by moving water.
-
-##### Time of concentration
-
-The length of time it takes stormwater runoff to pass from the farthest upstream point in a drainage area to the outlet after runoff from rainfall has started.
-
-##### Seasonal high-water table
-
-The highest level of groundwater indicated by soil tests or geotechnical investigations.
-
-##### Settleable solids
-
-Particles that are large enough to fall out of still or slowly moving water, due to gravitational effects.
-
-##### Soil Quality Restoration (SQR)
-
-Creating a healthy soil profile through methods of respreading topsoil materials, or using blends of compost and sand to improve soil properties. (See the Soil Quality Management and Restoration Section of ISWMM.)
-
-##### Tailwater
-
-Elevated water levels at the downstream end of a pipe network or stream which can impede the ability of water to pass through a system.
-
-##### Unified Sizing Criteria (USC)
-
-The set of stormwater management quality and quantity goals recommended by ISWMM.
-
-##### Water quality impairments
-
-When the essential functions of rivers, streams or lakes are not supported because of pollutant levels which are measured to be above an accepted allowable standard.
-
-##### Water Quality Volume (WQv)
-
-One of ISWMM’s USC, defined as the runoff generated by a 1.25 inch rainfall event. Over 90% of all rainfall events in Iowa are at or less than this amount of rain.
-
-##### Weighted Curve Number (CNw)
-
-When multiple land surface covers exist in a drainage area, this value represents the average value of all curve numbers which are weighted by the percentage that each surface cover exists in that specific area.
-
-*[PDF page 28](https://www.iowadnr.gov/media/7659/download?inline#page=28)*
-
-#### 5.05-7 RESOURCES
-
-ASTM C1745/C1745M - 18.  ASTM International. West Conshohocken, PA.
-
-ASTM C1746/C1746M - 19.  ASTM International. West Conshohocken PA.
-
-ASTM C1893 - 23.  ASTM International. West Conshohocken PA.
-
-Certified Trash Full Capture Systems Available to the Public. State Water Resources Control Board, California Water Boards. (2023)
-
-Clary, Jane et al. International Stormwater BMP Database: 2020 Summary Statistics. (2020) The Water Research Foundation.
-
-Manufactured Treatment Devices Manufactured Treatment Devices, BMPs Requiring a Waiver or Variance (Chapter 11.3). (2023) New Jersey Stormwater Best , BMPs Requiring a Waiver or Variance (Chapter 11.3). (2023) New Jersey Stormwater Best Management Practices Manual.
-
-*[PDF page 29](https://www.iowadnr.gov/media/7659/download?inline#page=29)*
-
-#### 5.05-8 APPENDIX
-
-KEY DESIGN PARAMETER CHECKLIST
-
-There are important aspects of this manual to consider when jurisdictions seek to create stormwater ordinances or policies that reference or adopt this manual. The Iowa Department of Natural Resources (IDNR) is responsible for the creation and maintenance of this manual, working with a technical committee of local volunteers. However, regulation and enforcement of post-construction stormwater management is primarily left to local jurisdictions.
-
-Therefore, the IDNR does not enforce as requirements, the sizing and design criteria set for this document. For this reason, the language used within this manual has purposefully been written as a guideline, rather than a standard. This means certain language that conveys something is required (i.e. shall, must, etc.) is generally avoided. This has the potential to leave “gray areas” as to what may be interpreted to be required and what is recommended or optional, if this manual is adopted and referenced by local jurisdictions as a standard.
-
-Throughout this section, different design parameters or considerations have been grouped into key categories:
-
-ESSENTIAL
-
-An element of the design of a BMP seen as critical to its proper performance, operation or aesthetics.
-
-##### These aspects should be most important for
-
-##### inclusion and compliance and should rarely be
-
-deviated from.
-
-An element of the design of a BMP seen as the recommended approach for its proper performance, operation or aesthetics. Designers are encouraged to include these in designs as best practice. However, these items are seen as less critical as those noted as essentials or targets.
-
-TARGET
-
-CAUTION
-
-These are notes or design guidance to highlight items for the designers’ careful consideration.
-
-These are practices, techniques or potential deviations from the design ethic that should be avoided in most circumstances.
-
-An element of the design of a BMP seen as important to its proper performance, operation or aesthetics.
-
-##### These aspects should be included in designs, if
-
-at all possible. However, there is more flexibility to allow deviations if it can be demonstrated that it is infeasible to meet the requirement at a given location, or if a certain requirement is in conflict with other requirements. Designers should explain any reason
-
-##### for deviation from targets, for the consideration of
-
-the jurisdiction as part of their review.
-
-*[PDF page 30](https://www.iowadnr.gov/media/7659/download?inline#page=30)*
-
-Within this section, the following items have been listed under the categories described above:
-
-1\. To use a specific HDS device as a pretreatment BMP, the device should be verified by the New Jersey Corporation for Advances Technology (NJCAT) and certified for at least 50% TSS removal. (page 2)
-
-2\. To use a specific HDS device as a water quality BMP, the device should be verified by the New Jersey Corporation for Advances Technology (NJCAT) and certified for at least 80% TSS removal. (page 2)
-
-3\. To achieve the certified level of TSS removal, HDS devices should be selected so that the peak flow rate directed through the system during the Water Quality event (WQv) is not expected to exceed the certified MTFR for the selected unit.  When calculating the WQv peak flow rate, the entire contributory drainage area to the HDS should be considered, including “offsite” areas. (page 3)
-
-Future connections to a system that includes an HDS device should not be allowed if those additional connections would cause the MTFR or the hydraulic capacity of the device to be exceeded. (page 5)
-
-5\. The HDS should be designed and installed with the same configuration utilized during the testing for verification. (page 5)
-
-6\. HDS devices may not include grate inlets that convey surface runoff directly into the unit unless the device was specifically tested and certified with a matching type of inlet. (page 5)
-
-7\. All HDS devices which are subject to vehicular loading should be designed for at least HS-20 traffic loading at the surface. Higher design standards may be needed in cases where higher loadings from traffic or maintenance vehicles are expected. (page 6)
-
-The HDS unit should be placed within or close enough to a drivable access path to reach the depth within HDS unit where collected materials are to be removed. The access path should be clear of obstructions and be wide enough to accommodate the anticipated maintenance vehicle. The designer should consult with the owner or party responsible for maintenance to understand the type of maintenance equipment that is expected to be used and to locate the access path with the proper location, width and grades. (page 6)
-
-9\. If an HDS device is being considered for an outfall retrofit, it should be sized based on the peak flow rate for the WQv event for the entire drainage area that is being routed through the device. (page 7)
-
-1\. It is recommended that the HDS unit be designed in an “offline” configuration, where a diversion structure is used to limit the rate of flow allowed to enter the HDS. (page 5)
-
-2\. Any connection from the HDS device to downstream storm sewers or stormwater management systems should include provisions for access to the pipe network such as a manhole, storm inlet, or outfall to allow for inspection and maintenance. A direct subsurface connection to an enclosed pipe or culvert is not recommended. (page 6)
-
-3\. Any effects of tailwater conditions listed within the manufacturer’s recommendations for the HDS device should be observed. (page 6)
-
-<!-- ORIGINAL-TEXT:END -->
+- ASTM International. ASTM C1745/C1745M-18; ASTM C1746/C1746M-19; ASTM C1893-23. West Conshohocken, PA.
+- California State Water Resources Control Board. *Certified Trash Full Capture Systems Available to the Public.* 2023.
+- Clary, Jane, et al. *International Stormwater BMP Database: 2020 Summary Statistics.* The Water Research Foundation,
+  2020.
+- New Jersey Department of Environmental Protection. "Manufactured Treatment Devices" and "BMPs Requiring a Waiver or
+  Variance" (Chapter 11.3). *New Jersey Stormwater Best Management Practices Manual.* July 2023.
+- New Jersey Department of Environmental Protection. Stormwater manufactured treatment devices (certified device list).
+  <https://dep.nj.gov/stormwater/stormwater-manufactured-treatment-devices/>

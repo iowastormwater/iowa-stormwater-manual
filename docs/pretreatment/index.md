@@ -1,286 +1,263 @@
+---
+title: Pretreatment overview
+description: Why every stormwater practice needs pretreatment, how to size it, the credit it earns, and how to choose among swales, filter strips, forebays, hydrodynamic separators and catch basin sumps.
+---
+
 # Pretreatment overview
 
-Why pretreatment matters, how to size it, and the credit it earns.
+Pretreatment practices sit upstream of a water quality or detention practice. They catch trash, oil and grease,
+coarse sediment and other heavy pollutants in one place where a crew can remove them. That protects the practice
+downstream, cuts its maintenance, extends its life and keeps it looking good.
 
-## Pages in this part
+Provide some level of pretreatment ahead of **every** stormwater quality and quantity practice. It matters most ahead
+of infiltration practices, because sediment clogs the soil surface that infiltration depends on.
 
-- [Grass swales](grass-swales.md): Vegetated channels that slow and pretreat runoff.
-- [Vegetative filter strips](filter-strips.md): Sheet flow across dense vegetation.
-- [Sediment forebays](forebays.md): Small basins that trap coarse sediment ahead of a practice.
-- [Hydrodynamic separators](hydrodynamic-separators.md): Manufactured devices that remove sediment, oil and trash.
-- [Catch basin sumps and inserts](catch-basin-sumps.md): Deepened catch basins and inserts that capture sediment and trash at the inlet.
+<figure markdown>
+  ![Grass swale running from a concrete curb cut beside a street, with a sidewalk and a yellow-and-black curb marker. Sediment is deposited where the concrete entry meets the grass.](../assets/images/pretreatment/index/grass-swale-curb-cut.jpg){ loading=lazy }
+  <figcaption>Figure 5.1-1. A grass swale between a curb cut and a storm sewer inlet. Sediment settles at the concrete entry point.</figcaption>
+</figure>
 
-<!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
+!!! abstract "At a glance"
 
-## Original text (unedited)
+    | | |
+    | --- | --- |
+    | **Purpose** | Protect downstream practices by capturing trash, oil, grease and coarse sediment where they are easy to remove. |
+    | **Where** | Ahead of every water quality and detention practice. Most important ahead of infiltration practices. |
+    | **Sizing** | Per subwatershed, by the rule for each practice. See [Sizing and credit](#sizing-and-credit). |
+    | **WQv credit** | Up to {{ v('pretreat_credit_cap_pct_wqv') }} of the WQv passing through the practice. Certified manufactured devices are the exception. |
+    | **Larger storms** | No meaningful help with channel protection or flood control. |
+    | **Winter** | Pretreatment is where winter sand and grit end up. No pretreatment practice removes dissolved salt (chloride). *(proposed addition)* |
 
-!!! warning "Unedited text from the original manual"
-    This is the text of the original section, pulled in automatically so reviewers can see where
-    the content lands in the new structure. It has **not** been edited, checked or reorganized, and
-    it may contain extraction errors. Tables, equations and figures do not convert well, and some
-    table values and figure labels are left out on purpose (only text confirmed visible on the page
-    is kept). Use the **PDF page** links to see the original page. Numbers here are not linked to the
-    [design values register](../reference/design-values.md), and contradictions in this text are
-    tracked in the [contradictions register](../reference/contradictions.md).
+## The practices
 
-### From 5.01 Pretreatment Practices (2024)
+<div class="grid cards" markdown>
 
-[Open the original PDF](https://www.iowadnr.gov/media/7368/download?inline)
+-   **[Grass swales](grass-swales.md)** (5.2)
 
-*[PDF page 1](https://www.iowadnr.gov/media/7368/download?inline#page=1)*
+    ---
 
-#### IOWA STORMWATER
+    Shallow grassed channels that slow runoff so coarse sediment settles. Best for rear yards and other low-density
+    areas.
 
-#### MANAGEMENT MANUAL
+-   **[Vegetated filter strips](filter-strips.md)** (5.3)
 
-#### 5.01  	 PRETREATMENT
+    ---
 
-*[PDF page 2](https://www.iowadnr.gov/media/7368/download?inline#page=2): table of contents, not imported.*
+    Gently sloped, densely vegetated strips that take sheet flow from pavement, roofs (through a level spreader) or
+    lawns around ponds.
 
-*[PDF page 3](https://www.iowadnr.gov/media/7368/download?inline#page=3)*
+-   **[Sediment forebays](forebays.md)** (5.4)
 
-#### 5.01-1  GENERAL INFORMATION
+    ---
 
-#### A. INTRODUCTION
+    Small dry or wet basins at the inflow to a pond, wetland, basin or bioretention cell. Includes micro-forebays at
+    curb cuts.
 
-Pretreatment practices are used to reduce maintenance and extend the lifespan of downstream water quality and quantity stormwater best management practices (BMPs) by removing trash, oil, grease, coarse sediments and other pollutants from stormwater inflows. Collecting pollutants in a concentrated area simplifies maintenance, improves downstream water quality, and preserves the aesthetic appearance of downstream practices. Pretreatment practices are essential to the sustainable performance of BMPs. While highly recommended upstream of all stormwater practices, they are especially important to be located upstream of infiltration-based practices.
+-   **[Hydrodynamic separators](hydrodynamic-separators.md)** (5.5)
 
-#### B. OVERVIEW
+    ---
 
-PLANNING FOR PRETREATMENT
+    Manufactured underground units that settle sediment and trap trash, oil and grease. Certified units can also meet
+    the WQv.
 
-Pretreatment practices typically target the first flush of rainfall events. The sizing of pretreatment practices is different for various practices. Ideally, each stormwater BMP would be paired with an adequately sized and designed pretreatment practice and that practice would be maintained along a schedule which would sustain its ability to protect the downstream practice.
+-   **[Catch basin sumps and inserts](catch-basin-sumps.md)** (5.6)
 
-There should always be some level of pretreatment before stormwater water quality and quantity BMPs (especially important for infiltration based BMPs). If there is insufficient space to locate a properly sized pretreatment practice, it should be expected that the downstream BMP will need additional maintenance to remove debris and pollutants and more significant repairs and/or reconstruction are more likely to be needed.
+    ---
 
-With every project, the designer should plan out what types of pretreatment practices will be employed and where they will be located. It is best to reserve the proper amount of space for the pretreatment practice and provide access routes for maintenance before other surrounding land uses are planned.
+    Inlets and manholes built with a sump below the outlet, with optional hoods, screens and inserts.
 
-A few notes when planning and designing pretreatment measures:
+</div>
 
-1\. The study area should be divided into subareas expected to drain to expected outflow points, and eventually the areas expected to drain to each stormwater BMP. 2. Pretreatment practices should be sized based on the subwatershed area draining to it.
+<figure markdown>
+  ![A small pool of water in a grassy area with a pipe outlet at its edge, separated from a larger wetland beyond.](../assets/images/pretreatment/index/forebay-example.jpg){ loading=lazy }
+  <figcaption>Figure 5.1-2. A sediment forebay ahead of a constructed wetland.</figcaption>
+</figure>
 
-a. Multiple pretreatment practices can be used in series to meet the pretreatment goal. Pretreatment requirements met by an initial practice can be carried over to the next practice downstream.
+## Planning for pretreatment
 
-b. Pretreatment practices can't be oversized to compensate for areas that won't have pretreatment.
+Pretreatment practices mainly target the "first flush" of runoff at the start of a storm. Ideally each practice is
+paired with its own properly sized pretreatment, and the pretreatment is maintained on a schedule that keeps it
+protecting the practice downstream.
 
-c. Areas that have already passed through a property sized pretreatment practice or water quality practice don't need to be pretreated again. 3. Properly designed pretreatment practices can be credited against Water Quality volume (WQv) requirements; however, the credit for any pretreatment practice should not exceed 10% of the WQv volume passing through that practice.
+If there is not enough room for properly sized pretreatment, expect the downstream practice to need more cleaning, and
+more major repairs or rebuilding, over its life.
 
-*[PDF page 4](https://www.iowadnr.gov/media/7368/download?inline#page=4)*
+Plan pretreatment early, before the rest of the site layout is fixed:
 
-DOCUMENTATION
+1. **Divide the site into subareas** that drain to each outflow point, and then to each stormwater practice.
+2. **Size pretreatment for the subwatershed that drains to it.**
+    - Several pretreatment practices can work **in series** to meet the goal. Pretreatment provided by the first
+      practice carries over to the next one downstream.
+    - A pretreatment practice **cannot be oversized** to make up for areas that get no pretreatment.
+    - Areas that already pass through a properly sized pretreatment or water quality practice do **not** need
+      pretreatment again.
+3. **Reserve the space and the maintenance access** for each pretreatment practice before other land uses are laid
+   out.
+4. **Claim credit only as allowed.** See [How credit works](#how-credit-works).
 
-For each project, the pretreatment measures employed and the pretreatment volume they target should be quantified. This could be illustrated in a table, such as the example below:
+!!! tip "Winter and pretreatment *(proposed addition)*"
 
-Project example:
+    In Iowa, winter sand and grit from plowing are often the largest sediment load reaching pretreatment, and much of
+    it arrives in one spring melt.
 
-- Single-family residential subdivision
+    - :material-snowflake: **Winter:** Keep snow storage out of swales, filter strips, forebays and inlets. Plan where
+      plowed snow will go when you plan pretreatment.
+    - :material-snowflake: **Winter:** Size and schedule maintenance for the sanding the drainage area gets, and plan a
+      cleanout right after snowmelt.
+    - :material-snowflake: **Winter:** No pretreatment practice removes dissolved chloride from road salt. Reduce
+      salt at the source. See [Winter operations and low-salt design](../planning/principles/winter.md).
+
+## Sizing and credit
+
+This is the one place the sizing and credit rules for all pretreatment practices are listed. Each practice page
+explains how to apply its rule.
+
+| Practice | Use ahead of | Sizing rule | WQv credit |
+| --- | --- | --- | --- |
+| [Grass swale](grass-swales.md) | Bioretention, basins, ponds, storm sewers (small, low-density areas) | Sediment collection area at each concentrated entry holds {{ v('swale_collection_pct_wqv') }} of the WQv at {{ v('pt_swale_collection_depth_ft') }} deep. Swale long enough for {{ v('swale_min_travel_time_s') }} of travel at {{ v('swale_wqv_velocity_max_fps') }} or less. | None stated in 5.02 (pretreatment only). See note 1. |
+| [Vegetated filter strip](filter-strips.md) | Any practice; lawn buffers around ponds and wetlands | Geometric: at least {{ v('strip_min_length_ft') }} long and {{ v('pt_strip_length_ratio') }} of paved flow length; no more than {{ v('strip_max_paved_flow_ft') }} of pavement draining to it. Level spreaders {{ v('level_spreader_cfs_per_ft') }} at the WQv peak; pond buffers {{ v('buffer_2yr_cfs_per_ft') }} at the 2-year peak. | No pretreatment volume. Soil quality restoration in the strip can count toward the WQv. See note 1. |
+| [Sediment forebay](forebays.md) | Dry and wet basins, stormwater wetlands, infiltration basins | Storage for at least {{ v('pretreat_forebay_pct_wqv') }} of the WQv not treated upstream. | Up to the general cap. |
+| [Micro-forebay](forebays.md#micro-forebays-for-small-infiltration-practices) | Bioretention, planters, small retrofits | At least {{ v('pretreat_micro_forebay_pct_wqv') }} of the WQv the practice treats. More is better. | Up to the general cap. |
+| [Hydrodynamic separator](hydrodynamic-separators.md) | Any practice; storm sewer outfalls | WQv peak flow no more than the unit's certified maximum treatment flow rate (MTFR). Certified for at least {{ v('hds_tss_pretreatment_pct') }} TSS removal. | Units certified for at least {{ v('hds_tss_wq_pct') }} TSS removal can be used as a water quality practice for the WQv routed through them. |
+| [Catch basin sump](catch-basin-sumps.md) | Basins and wetlands; small infiltration practices | At least {{ v('cbs_volume_pct_ponds') }} of the untreated WQv ahead of basins and wetlands; {{ v('cbs_volume_pct_small_infiltration') }} ahead of bioretention, tree trenches and planters. Sump at least {{ v('cbs_min_sump_depth_in') }} deep. | Sump volume, up to {{ v('cbs_wqv_credit_max_pct') }} of the unmanaged WQv through it. |
+
+1. **Swale and strip credit is not settled.** 5.01 lets any properly designed pretreatment practice earn credit, and
+   its own example credits swales and filter strips with a volume. But 5.02 says grass swales are not expected to count
+   toward the WQv, and neither 5.02 nor 5.03 gives a way to compute a pretreatment volume for a swale or strip. Until
+   the committee decides ([C-060](../reference/contradictions.md#c-060)), treat swales and strips as pretreatment
+   without a volume credit, except for soil quality restoration credit in a filter strip.
+2. **Sizing shares differ across the manual.** Other current sections ask for {{ v('pretreat_small_practice_pct_wqv') }}
+   of the WQv ahead of planters and tree trenches (7.04, 2024). The 2009 infiltration sections asked for
+   {{ v('pretreat_infiltration_pct_wqv') }}. Under the lead's rule for contradictions, the 2009 value gives way to the
+   current sections; the choice between 10% and 5% is open ([C-005](../reference/contradictions.md#c-005),
+   [C-021](../reference/contradictions.md#c-021)).
+
+!!! info "Micro-forebays and sumps ahead of the same practices"
 
-- 60-acre development area
-
-» 40 acres draining to “rear-yard” areas (35% impervious)
-
-» 16 acres draining to “front-yard” and street ROW area (60% impervious)
-
-» 4-acre “rear-yard” areas draining to stormwater wet pond (20% impervious)
-
-##### Required Pretreatment:
-
-AREA  
-Rv  
-WQv  
-10% WQv
-
-Rear Yards  
-40 acres  
-0.365  
-66,248 CF  
-6,625 CF
-
-Front Yards  
-16 acres  
-0.590  
-42,834 CF  
-4,284 CF
-
-Pond  
-4 acres  
-0.230  
-4,175 CF  
-418 CF
-
-*(Figure or table text: Pretreatment Summary:; PRETREATMENT; PRETREATMENT; PRE-TREATMENT; % OF SUBAREA PRETREATMENT; PRACTICE; REQUIRED; PROVIDED; PROVIDED)*
-
-Rear Yards  
-Vegetative Filter Strip  
-6,625 CF  
-1,700 CF  
-25%
-
-Rear Yards  
-Grass Swales  
-6,625 CF  
-4,925 CF  
-75%
-
-Front Yards  
-Forebay  
-4,284 CF  
-4,284 CF  
-100%
-
-Pond  
-Vegetative Filter Strip  
-418 CF  
-418 CF  
-100%
-
-In the project Stormwater Management Report, detailed calculations for each individual practice should be included in the appendix containing WQv calculaations.
-
-*[PDF page 5](https://www.iowadnr.gov/media/7368/download?inline#page=5)*
-
-*(Figure or table text: C. APPLICATIONS FOR STORMWATER MANAGEMENT; USC Category; Volume; Volume; Volume; Recharge; Protection; Protection; Protection; Pretreatment; Water Quality; Extreme Flood; Overbank Flood; Practice; PY; PY \*; PY; PY PO\*; PY)*
-
-PY = Primary Application, PO = Possible Application, Blank = Not Typically Applicable
-
-\* – Refer to the specific ISWMM section for more information about how these practices can be used towards meeting WQv treatment goals.
-
-*(Figure or table text: Pollutant Target; Metals; Hydrocarbons; Total Suspended; Practice)*
-
-PY PO
-
-#### \*\*
-
-PY PO
-
-#### \*\*
-
-PY PO
-
-PY  
-PO  
-\*\*  
-PO
-
-PY PO
-
-\*\* – some reductions noted in 2020 International Stormwater BMP for certain metals, but not all types studied.
-
-Source: The Water Research Foundation (2020), " International Stormwater BMP Database, 2020 Summary Statistics".
-
-*[PDF page 6](https://www.iowadnr.gov/media/7368/download?inline#page=6)*
-
-#### D. MAINTENANCE
-
-The type and frequency of maintenance required should be considered by both the designer and the party responsible for maintenance when selecting a pretreatment practice. The required maintenance varies with the type and size of a practice, the anticipated pollutant load received by the practice, and the capability and availability of maintenance crews responsible for the practice.
-
-Pre-treatment practices on the surface can be monitored by visual inspection. Forebays and filter strips may have more capacity to contain captured pollutants, which may mean they can be cleaned out less frequently. Subsurface practices have less storage capacity and will need more frequent maintenance. Since they are underground, they need to be opened and inspected to determine how quickly their storage capacity is filled.
-
-When selecting proprietary products for pretreatment practices, manufacturers often provide maintenance guidelines; but these should always be applied in conjunction with relevant jurisdictional requirements and adjusted as needed after installation.
-
-Debris removed from pretreatment practices with “typical” loading rates and pollutants can be disposed at a permitted landfill. However, conditions for disposal of debris and water in pretreatment practices may be subject to local authority and should be reviewed prior to the establishment of a routine maintenance plan.
-
-For hot spot locations (fueling stations, industrial sites or other locations where chemical spills may be possible), the designer should think about including valves, stop logs or other systems which could be used to shut off flow or to prevent spills from entering a water quality or quantity BMP, storm sewer system or waterway.
-
-*[PDF page 7](https://www.iowadnr.gov/media/7368/download?inline#page=7)*
-
-#### 5.01-2 PRETREATMENT OPTIONS
-
-#### A. GRASS SWALES (SECTION 5.02)
-
-Grass swales are open channels that convey stormwater and provide pretreatment. When these channels are designed to pass flow at low velocities, they can remove courser sediments and some pollutants through settling and biological uptake. Grass swales typically have gentle longitudinal slopes to promote slower flow velocities, with side slopes that are structurally stable and maintainable. This practice is most common in settings where open space is abundant. Runoff to be treated must pass along a minimum travel distance to be credited as a pretreatment practice.
-
-*(Figure or table text: inlet; grass swale; sediment deposition at; concrete entry point)*
-
-Grass swale between curb cut and storm sewer inlet.
-
-*[PDF page 8](https://www.iowadnr.gov/media/7368/download?inline#page=8)*
-
-#### B. VEGETATIVE FILTER STRIP (SECTION 5.03)
-
-Vegetative filter strips use sheet flow to reduce flow velocity, allowing heavier pollutants to settle out within the filter strip while increasing the potential for infiltration. These are best applied along smaller impervious areas where runoff can be spread uniformly across  gentle slopes. They can also be applied along the shoreline of stormwater pond and constructed wetlands when concentrated flows are not expected.
-
-Filter strip around a constructed stormwater wetland.
-
-#### C. SEDIMENT FOREBAY (SECTION 5.04)
-
-forebay
-
-A sediment forebay is a smaller, shallow pool of water that precedes other larger surface stormwater practices like dry detention ponds, constructed wetlands, wet ponds, or bioretention. The purpose of a sediment forebay is to collect and settle heavier sediments in an easily maintained location; thereby improving water quality and reducing maintenance requirements in downstream practices. Inflows and outflows to the practice are typically concentrated through stormwater pipes or over reinforced spillways.
-
-wetland
-
-Example of a forebay.
-
-*[PDF page 9](https://www.iowadnr.gov/media/7368/download?inline#page=9)*
-
-#### D. HYDRODYNAMIC DEVICES (SECTION 5.05)
-
-Hydrodynamic devices are typically proprietary products that are manufactured and transported to the site for installation. They vary in size depending on the rate of flow to be treated. These devices can remove coarse sediments (coarse silts, fine sands, and larger particles), debris, oils and greases from stormwater by passing flow through different chambers. Some chambers skim off floatable debris, oils and grease; while others promote circular flows to cause heavier sediments to settle out in the lower velocity zones within the chamber.
-
-#### NOTE
-
-See Section 5.05 for more  
-information on how hydrodynamic  
-devices can be used to meet WQv  
-requirements.
-
-The internal components of these devices typically fit within circular storm structures. Many options may be used to provide pretreatment. These structures typically have limited storage capacity, so they will need to be monitored and cleaned frequently after installation. The results of initial maintenance can be used to determine how frequently they will need to be maintained over the long term. Without routine maintenance, the collection spaces within these structures will fill up, severely limiting their effectiveness in capturing additional pollutant material.
-
-Some of these devices have been tested and shown to be able to remove at least 80% TSS at certain flow rates. Systems that meet certain testing standards can be used to meet WQv requirements, provided that the flowrate through the system during the WQv event is not expected to exceed the tested rate.
-
-Typically, the flow rates these systems are able to treat are low, so that may prove to be a limitation on the size of the area they can effectively be used to treat. In some cases, the storm sewer network into these systems will need to include methods to allow higher flow rates from larger storm events to bypass these structures due to capacity limitations and to prevent resuspension of collected materials.
-
-Installation of a hydrodynamic separator.
-
-*[PDF page 10](https://www.iowadnr.gov/media/7368/download?inline#page=10)*
-
-#### E. CATCH BASIN SUMPS AND INSERTS (SECTION 5.06)
-
-Catch basin sumps and inserts are settling and filtering practices typically placed at the inlet of a storm sewer system to collect pollutants such as trash, oil/grease, and coarse sediments. Sumps are created when the bottom of a storm structure is constructed lower than the outlet pipe elevation. The sump volume below the outflow pipe will remain full of water between storm events, allowing heavier sediment materials to settle out of stormwater flows. Stormwater inserts are typically proprietary products which can be installed inside structures to restrict flows and promote additional settlement or debris capture.
-
-Some can be inserted  
-into existing storm sewer  
-structures. Different  
-variations of products  
-are available depending  
-on primary pollutants of  
-concern. Like hydrodynamic  
-devices, these practices  
-are suitable where surface  
-area is limited, and their  
-performance is contingent  
-upon frequent maintenance  
-and cleaning.
-
-A storm inlet designed as a catch basin sump in LaCrosse, WI.
-
-Runoff inflow through grate (if structure is an inlet)
-
-Optional hood, tee section or downturned pipe section (to capture oils or floatables)
-
-Inflow pipe (if needed)
-
-Outflow pipe
-
-Sump storage below  
-outflow pipes used to  
-collect sediments and  
-other settleable solids
-
-An illustration of a catch basin sump structure.
-
-*[PDF page 11](https://www.iowadnr.gov/media/7368/download?inline#page=11)*
-
-#### 5.01-3  GLOSSARY
-
-Pretreatment: Employing features or practices used to capture the heaviest sediment or pollutant loads in an area upstream of a water quality BMP, preferably in a location where pollutants can be collected and removed easily.
-
-Outflow points: The location where stormwater runoff will leave the boundary of a specific project site or study area.
-
-Stop logs: Removable panels or gates within a storm structure, typically used to block flow and/or to adjust the water level maintained upstream of the stop logs (when installed).
-
-#### 5.01-4  REFERENCES
-
-Clay, Jane et al. (2020) "International Stormwater BMP Database: 2020 Summary Statistics". The Water Research Foundation.
-
-<!-- ORIGINAL-TEXT:END -->
+    A micro-forebay asks for {{ v('pretreat_micro_forebay_pct_wqv') }} of the WQv; a catch basin sump ahead of the same
+    bioretention cell or planter asks for {{ v('cbs_volume_pct_small_infiltration') }}. 5.04 says micro-forebays are
+    smaller because space is limited, and that they must be cleaned more often to make up for it. The committee may
+    want one share for both ([C-021](../reference/contradictions.md#c-021)).
+
+### How credit works
+
+- Properly designed pretreatment can be credited against the [water quality volume](../hydrology/water-quality-volume.md)
+  (WQv). The credit for any pretreatment practice should not exceed {{ v('pretreat_credit_cap_pct_wqv') }} of the WQv
+  passing through that practice.
+- Credit is based on **volume**, not on percent removal. Certified manufactured devices are the one exception: a
+  [hydrodynamic separator](hydrodynamic-separators.md) certified for {{ v('hds_tss_wq_pct') }} TSS removal can serve as
+  the water quality practice for the flow routed through it.
+- A practice can only take credit for the WQv that flows through it. No extra credit for oversizing, and no credit for
+  WQv already treated upstream.
+- Pretreatment does not reduce peak flows enough to count toward the channel protection, overbank flood or extreme
+  flood elements of the [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md).
+
+See also [Credits for site design](../hydrology/credits.md).
+
+## Documenting pretreatment
+
+For each project, list the pretreatment practices used and the pretreatment volume each one targets. Put the summary
+table in the [stormwater management plan](../plans/stormwater-management-plan.md), with detailed calculations for each
+practice in the appendix with the WQv calculations.
+
+??? example "Worked example: 60-acre residential subdivision"
+
+    | Subarea | Area | Impervious | Rv | WQv | Required pretreatment ({{ v('pretreat_forebay_pct_wqv', 'value') }}% of WQv) |
+    | --- | --- | --- | --- | --- | --- |
+    | Rear yards | 40 ac | 35% | 0.365 | 66,248 cf | 6,625 cf |
+    | Front yards and street right-of-way | 16 ac | 60% | 0.590 | 42,834 cf | 4,284 cf |
+    | Rear yards draining to the wet pond | 4 ac | 20% | 0.230 | 4,175 cf | 418 cf |
+
+    Rv = {{ v('rv_intercept', 'value') }} + {{ v('rv_slope', 'value') }} × (% impervious); P = {{ v('wq_rainfall_in') }}.
+    Method: [Water quality volume](../hydrology/water-quality-volume.md). All values check.
+
+    **Pretreatment summary**
+
+    | Subarea | Practice | Required | Provided | Share of subarea |
+    | --- | --- | --- | --- | --- |
+    | Rear yards | Vegetated filter strip | 6,625 cf | 1,700 cf | 25% |
+    | Rear yards | Grass swales | 6,625 cf | 4,925 cf | 75% |
+    | Front yards | Forebay | 4,284 cf | 4,284 cf | 100% |
+    | Pond | Vegetated filter strip | 418 cf | 418 cf | 100% |
+
+    !!! caution "Check before you copy this example"
+
+        The swale and filter strip volumes (4,925 cf and 1,700 cf) have no method behind them in 5.02 or 5.03, and
+        5.02 says swales are not expected to count toward the WQv. Use the table format, but document how each
+        "provided" value was found. See note 1 under [Sizing and credit](#sizing-and-credit).
+
+!!! note "Proposed addition (not in 5.01)"
+
+    A pretreatment plan worksheet would make this table easy to produce: enter subareas (area, percent impervious),
+    get Rv, WQv and the required pretreatment, assign practices and volumes, and export the summary to the stormwater
+    management plan. See [Tools and calculators](../tools/index.md).
+
+## Choosing a practice
+
+The matrices below are from 5.01. Use them with [Choosing practices](../planning/choosing-practices.md), which covers
+all practice types.
+
+**Unified Sizing Criteria**
+
+| Practice | Pretreatment | Recharge | Water quality | Channel protection | Overbank flood | Extreme flood |
+| --- | --- | --- | --- | --- | --- | --- |
+| Grass swales | Primary | | | | | |
+| Vegetated filter strips | Primary | | Note 1 | | | |
+| Sediment forebays | Primary | | | | | |
+| Hydrodynamic separators | Primary | | Possible (note 1) | | | |
+| Catch basin sumps and inserts | Primary | | | | | |
+
+Primary = primary application; Possible = possible application; blank = not typically applicable.
+Note 1: see the practice page for how it can count toward the WQv.
+
+**Pollutant targets**
+
+| Practice | TSS | Nitrogen | Phosphorus | Bacteria | Metals | Hydrocarbons |
+| --- | --- | --- | --- | --- | --- | --- |
+| Grass swales | Primary | Possible | | | Note 2 | |
+| Vegetated filter strips | Primary | Possible | | | Note 2 | |
+| Sediment forebays | Primary | | Possible | | | |
+| Hydrodynamic separators | Primary | | Possible | | Note 2 | Possible |
+| Catch basin sumps and inserts | Primary | | Possible | | | |
+
+Note 2: some reductions reported for certain metals, but not all types studied. Source: The Water Research Foundation,
+*International Stormwater BMP Database: 2020 Summary Statistics*.
+
+- :material-snowflake: **Winter:** No practice in either table removes chloride. *(proposed addition)*
+
+<figure markdown>
+  ![A pond with grassy, unmowed banks. A wide band of taller grasses and flowers surrounds the water.](../assets/images/pretreatment/index/filter-strip-wetland.jpg){ loading=lazy }
+  <figcaption>Figure 5.1-3. A vegetated filter strip around a constructed stormwater wetland.</figcaption>
+</figure>
+
+## Maintenance
+
+Consider the type and frequency of maintenance when choosing a pretreatment practice. The designer and the party
+responsible for maintenance should both weigh in. Maintenance needs depend on the practice type and size, the expected
+pollutant load, and the capability and availability of the maintenance crew.
+
+- **Surface practices** (swales, filter strips, forebays) can be checked by looking at them. Forebays and filter strips
+  may hold more material, so they may need cleaning less often.
+- **Underground practices** (hydrodynamic separators, sumps) hold less and need more frequent maintenance. They must be
+  opened to see how fast they fill.
+- **Manufactured products:** follow the manufacturer's maintenance guidance together with local requirements, and adjust
+  the schedule based on what you find after installation.
+- **Disposal:** debris from pretreatment practices with typical loads and pollutants can go to a permitted landfill.
+  Local rules may apply to disposal of debris and water; review them before setting up the routine maintenance plan.
+- **Hotspots** (fueling stations, industrial sites, other places where chemical spills could happen): consider valves,
+  stop logs or other ways to shut off flow so a spill cannot reach a practice, the storm sewer or a waterway.
+- :material-snowflake: **Winter:** Plan an inspection and cleanout of every pretreatment practice right after spring
+  snowmelt. *(proposed addition)*
+
+General maintenance, ownership, disposal and PFAS guidance is on
+[Maintenance and ownership](../planning/principles/maintenance.md).
+
+<figure markdown>
+  ![A precast concrete hydrodynamic separator with internal walls being lowered by crane into an excavation in winter, with workers guiding it.](../assets/images/pretreatment/index/hds-installation.jpg){ loading=lazy }
+  <figcaption>Figure 5.1-4. Installing a hydrodynamic separator.</figcaption>
+</figure>
+
+## References
+
+- Clary, Jane, et al. *International Stormwater BMP Database: 2020 Summary Statistics.* The Water Research Foundation,
+  2020. (5.01 prints the author as "Clay".)

@@ -87,3 +87,6 @@ Section numbers in brackets are the original ISWMM sections.
 63. **Wetlands and stream buffers in the guided mode** are modeled with the meadow curve number, and the "conventional" comparison grades them to lawn. Acceptable for screening? *Default: yes.*
 64. **Pre-development cover** defaults to row crop. Should it default to meadow (stricter) instead? *Default: row crop, user can change.*
 65. **Rainwater reuse** is counted as a practice that keeps water, pending the credit rule in C-065. OK? *Default: yes.*
+
+### Calculator: future features (added 2026-12-03)
+66. **GIS (map) features:** later, the calculator could let a user draw or pick the site on a map and fill in soil groups (NRCS Web Soil Survey), land cover, slopes and rainfall automatically. Which matter most: soils, land cover, drawing the site boundary, or exporting a shapefile? Any city or county GIS data to connect to? *Default: soils and site boundary first; planned for after the committee review of the calculator.*

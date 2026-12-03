@@ -5,6 +5,7 @@ Decisions made by the project lead so far, newest first. Open choices are on
 
 | Date | Decision | Where it shows on the site |
 | --- | --- | --- |
+| 2026-12-03 | Calculator: follow ISWMM 3.01 for the recharge volume (Rev = 0.95 × impervious area × 1 in; full Rev retained meets the WQv), with the calculator's original method as an option. Offer both soil restoration methods (curve number credit, or TR-55 poor/fair/good) and both tree methods (flat per tree, or the 7.04 canopy method), clearly explained. Add a practices table so the tool accounts for the WQv practice by practice. | [Site design and BMP calculator](../tools/bmp-calculator.md) |
 | 2026-12-03 | Add a rainfall lookup tool using NOAA Atlas 14 depths (Atlas 15 when published). | [Tools](../tools/index.md) |
 | 2026-12-03 | The lead's BMP comparison calculator will be adapted for the site. It must account explicitly for the water quality volume (runoff from the water quality storm) and how BMPs treat it. | [Credits for site design](../hydrology/credits.md) |
 | 2026-12-03 | Make room in the Unified Sizing Criteria for alternative approaches a city may offer: design storm of record, city- or watershed-wide model, regional facilities and fee in lieu. | [Alternative compliance approaches](../hydrology/alternative-approaches.md) |

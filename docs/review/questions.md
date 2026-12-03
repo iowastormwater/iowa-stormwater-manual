@@ -64,3 +64,8 @@ Section numbers in brackets are the original ISWMM sections.
 46. **Soil quality restoration as a practice:** add a new practice group, **Site design practices** (soil quality restoration, natural area preservation, tree planting and timber stand improvement, impervious disconnection), each with design guidance and the credit it earns? *Default: not yet; SQR stays a planning topic until you decide.*
 47. **Rainfall lookup:** county values (one representative point per county) plus a link to NOAA's exact point value. Is county-level detail enough, or should the tool look up any point? *Default: county values plus NOAA link.*
 48. **Your calculator:** when you send the package, should it replace the demo WQv calculator, and should it use the manual's design values register (so a committee decision updates it automatically)? *Default: yes to both.*
+
+### Calculator (added 2026-12-03)
+49. **Recharge volume in the calculator:** the calculator uses Rev = 0.5 in and RRv = 1.0 in (Rv-based); 3.01 defines Rev = 0.95 × impervious area × 1 in and says retaining the full Rev meets the WQv. Follow 3.01, or keep the calculator's definitions as an option? *Default: follow 3.01, keep the calculator's version as an option.*
+50. **Practices table:** add per-practice WQv accounting (practice type, drainage area, volume treated, infiltrating or not, in series) so the calculator shows the WQv is met? *Default: yes.*
+51. **Calculator defaults** for soil restoration (8/13-point CN credit vs poor/fair/good) and trees (10/20 cf vs 7.04's 4-24 cf): see #11. *Default: keep the calculator's current settings.*

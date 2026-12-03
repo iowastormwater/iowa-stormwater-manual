@@ -41,7 +41,7 @@ Winter sand is often the largest sediment load reaching pretreatment practices.*
 
 ## Materials, media and plants
 
-- *Salt-tolerant plant lists by practice zone, from the [plant database](../vegetation.md).*
+- *Salt-tolerant plant lists by practice zone. Start with [Tolerance for salt and ice melt](../vegetation.md#tolerance-for-salt-and-ice-melt) on the native landscaping page.*
 - *Media and aggregates that resist freeze-thaw damage.*
 - *Freeze-proof inlets, outlets, orifices and underdrains, including minimum orifice sizes and
   submerged or reverse-slope intakes.*

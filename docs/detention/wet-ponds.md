@@ -341,6 +341,8 @@ General guidance is on [Safety and access](../planning/principles/safety.md).
 
 ## Sizing
 
+The permanent pool is a multiple of the WQv, so size it after taking [site design credits](../site-design/index.md); the [calculator](../tools/bmp-calculator.md) shows both.
+
 The procedure is the same as for dry basins (see [Sizing](dry-detention.md#sizing)), with these differences:
 
 - **Step 3a, WQv.** Calculate the WQv with the method on

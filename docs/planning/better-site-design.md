@@ -24,7 +24,7 @@ This page is for designers, developers and city staff who review concept plans.
     | **Key steps** | Natural resource inventory; soil management plan; limit disturbance; work with the land; reduce paving; pick and size practices early; treat runoff near the source; use treatment trains |
     | **Criteria it helps meet** | All five Unified Sizing Criteria, especially [runoff reduction (Rev)](../hydrology/unified-sizing-criteria.md#recharge-volume-rev-runoff-reduction) and the [WQv](../hydrology/water-quality-volume.md) |
     | **Typical savings** | Less earthwork and topsoil, less erosion control, less paving, smaller stormwater practices |
-    | **Credits** | See [Credits for site design](../hydrology/credits.md) |
+    | **Credits** | See [Site design practices](../site-design/index.md) for how each practice earns credit, and [Credits for site design](../hydrology/credits.md) for the full list |
 
 ## Why it matters
 

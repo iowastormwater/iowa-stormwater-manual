@@ -32,6 +32,13 @@ Local adoption choices are on [For local jurisdictions](../stormwater-in-iowa/ju
     strongly recommended rather than required. See [Allowable release rates](#allowable-release-rates).
 
 
+!!! tip "Start with the site"
+
+    Restoring soil, keeping existing woods and disconnecting roofs shrink these volumes before any practice is built:
+    on a 10-acre residential example they cut the WQv left for downstream practices by 62% and the Rev by 66%. See
+    [Site design practices](../site-design/index.md#what-it-adds-up-to) and try your own site in the
+    [Site design and BMP calculator](../tools/bmp-calculator.md).
+
 !!! tip "Other ways to comply"
     Some cities and counties may offer alternatives to site-by-site compliance, such as a local design storm
     of record, a city- or watershed-wide model that developers plug into, or regional facilities funded by a

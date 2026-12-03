@@ -467,6 +467,8 @@ table is on [Site evaluation and soil testing](site-evaluation.md).
 
 ## Sizing
 
+The hydraulic design volume is what remains after [site design credits](../site-design/index.md), including roofs disconnected onto restored lawn instead of onto the pavement; the [calculator](../tools/bmp-calculator.md) shows both.
+
 !!! tip "Calculator planned"
 
     A [permeable pavement designer](../tools/index.md) is planned. It will follow the steps below and replace the IDALS

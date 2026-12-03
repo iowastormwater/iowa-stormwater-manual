@@ -15,7 +15,8 @@ reviewers and city staff use it to check what should be done, and when.
    prairie, karst, wells, high groundwater and receiving waters, with a data-source table.
 2. **Soil management plan**: started before layout, per [soil health](soil-health.md).
 3. **Layout with [better site design](better-site-design.md)**: preserve natural areas and good
-   soils, limit disturbance and impervious cover, and plan snow storage and low-salt surfaces now.
+   soils, limit disturbance and impervious cover, and plan snow storage and low-salt surfaces now. The [site design
+   practices](../site-design/index.md) set out the credit this earns.
 4. **Off-site flow and existing conditions**: [off-site flow](../hydrology/offsite-flow.md) and the
    natural (meadow) condition in the [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md).
 5. **[Choose practices](choosing-practices.md)** and treatment trains, with cost and life-cycle in mind.

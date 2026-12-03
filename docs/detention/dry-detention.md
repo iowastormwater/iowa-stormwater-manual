@@ -437,6 +437,8 @@ General guidance is on [Safety and access](../planning/principles/safety.md).
 
 ## Sizing
 
+Site design credits lower the curve numbers you model, and with them the storage a basin needs; count them first (see [Site design practices](../site-design/index.md) and the [calculator](../tools/bmp-calculator.md)).
+
 Shared methods are linked, not repeated: [Estimating detention storage](storage-estimating.md),
 [Storage routing](../components/storage-routing.md), [Outlet structures](../components/outlets.md) and
 [Water quality volume and small storms](../hydrology/water-quality-volume.md).

@@ -524,6 +524,8 @@ light on plants. Include or consult a lighting designer or electrical engineer t
 
 ## Sizing
 
+Size for the water quality volume left after [site design credits](../site-design/index.md); the [calculator](../tools/bmp-calculator.md) shows both.
+
 Check two things: (1) the design flow can **enter** the practice, and (2) the practice can **store** the volume to be
 treated. A future [planter and tree trench calculator](../tools/index.md) would chain these steps.
 

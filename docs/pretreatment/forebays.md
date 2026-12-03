@@ -356,6 +356,8 @@ bioretention cells and stormwater planters, and in small retrofits.
 
 ## Sizing
 
+A forebay is a share of the WQv, so it shrinks with every [site design credit](../site-design/index.md) taken upstream; the [calculator](../tools/bmp-calculator.md) shows both.
+
 **Procedure**
 
 1. **Define the drainage area** the forebay pretreats: total area, impervious cover, soil type and the level of soil

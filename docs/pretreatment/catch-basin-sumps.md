@@ -182,6 +182,8 @@ it. They are meant to capture more sediment and debris.
 
 ## Sizing
 
+The sump volume follows the WQv, so take [site design credits](../site-design/index.md) first; the [calculator](../tools/bmp-calculator.md) shows the WQv with and without them.
+
 <figure markdown>
   ![Cross-section of a catch basin. Runoff enters through a grate at the top and through an optional inflow pipe on the left, flows down through a pool of water and out an outflow pipe on the right under an optional hood. Sediment collects in a brown layer at the bottom, below the pipes.](../assets/images/pretreatment/catch-basin-sumps/sump-schematic-section.png){ loading=lazy }
   <figcaption>Figure 5.6-5. How a catch basin sump works. Sump storage below the outflow pipe collects sediment and other settleable solids.</figcaption>

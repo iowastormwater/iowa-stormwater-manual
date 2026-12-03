@@ -31,6 +31,13 @@ Try the [WQv calculator](../tools/wqv-calculator.md).
     | **Units** | Report WQv in cubic feet |
     | **Rev credit** | If a site retains its full [recharge volume (Rev)](unified-sizing-criteria.md#recharge-volume-rev-runoff-reduction), its WQv is met |
 
+!!! tip "Start with the site"
+
+    Restoring soil, keeping existing woods and disconnecting roofs shrink these volumes before any practice is built:
+    on a 10-acre residential example they cut the WQv left for downstream practices by 62% and the Rev by 66%. See
+    [Site design practices](../site-design/index.md#what-it-adds-up-to) and try your own site in the
+    [Site design and BMP calculator](../tools/bmp-calculator.md).
+
 ## The water quality storm
 
 Most rain in Iowa falls in small storms, and those storms produce most of the year's runoff and pollution. The WQv

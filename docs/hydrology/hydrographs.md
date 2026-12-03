@@ -1,10 +1,73 @@
 # Runoff hydrographs
 
-Unit hydrograph concepts and hydrograph development.
+A hydrograph shows how runoff rises and falls over the course of a storm. Detention, channel
+protection and downstream checks all need hydrographs, not just a peak flow. This page explains the
+unit hydrograph idea behind the NRCS method and what modeling software does with it, so designers
+can set up models correctly and reviewers can check them.
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+!!! warning "Not yet updated"
+    This section still relies on old text (Chapter 3 Section 7, re-issued 2023 without content
+    changes). The outline below lists what the updated section should cover. Until it is written,
+    use the original text below or the original PDF with care. Where it conflicts with a current
+    chapter, the current chapter governs. Use NOAA Atlas 14 depths, not the Bulletin 71 values the
+    old text names.
+
+## What the updated section should cover
+
+**Concepts** (2-3 pages, plain language)
+
+- KEEP: the unit hydrograph principle: runoff from one inch of excess rain over the watershed, scaled
+  and added up for each time step (convolution).
+- KEEP: the NRCS dimensionless unit hydrograph and the triangular approximation:
+  \( q_p = \dfrac{484\,A\,Q}{t_p} \) with \( t_p = 0.6\,T_c + D/2 \). Peak rate factor
+  {{ v('peak_rate_factor') }} for Iowa (proposed; the old text gives a range of 300-600).
+- KEEP: the duration of the unit excess rainfall, about 0.133 Tc, and why the time step matters;
+  link the required time steps ({{ v('time_step_small_min') }} for subareas under 10 acres,
+  {{ v('time_step_large_min') }} otherwise) on [modeling software](modeling-software.md).
+- ADD: an interactive hyetograph-to-hydrograph animation for teaching. *(proposed addition)*
+
+**What to do in practice**
+
+- UPDATE: use software (WinTR-20, HEC-HMS, SWMM or equivalent) for hydrographs. **Delete** the TR-55
+  tabular method as design guidance (NRCS itself retired the manual tables) and archive the
+  worksheets and the Hickory Hills example.
+- MOVE: watershed and channel routing to [channel routing](../components/channel-routing.md) and
+  reservoir routing to [storage routing](../components/storage-routing.md).
+
+**Winter** :material-snowflake:
+
+- ADD: snowmelt and rain-on-snow hydrographs are longer and larger in volume than rain-only
+  hydrographs; note when a continuous or snowmelt model is warranted. *(proposed addition)*
+
+## What the current text says
+
+- (old text) Unit hydrograph peak \( q_p = 484\,A\,Q / t_p \) (A in square miles); \( t_p = 0.6\,T_c + D/2 \),
+  about 2/3 Tc; D = 0.133 Tc; so \( q_p = 726\,A\,Q / T_c \).
+- (old text) Peak rate factor 484 for Iowa, with a possible range of 300-600.
+- (old text) The ratio of unit duration to time to peak should be 0.2-0.25.
+- (old text) The TR-55 tabular method is recommended for manual multi-subarea work, limited to travel
+  time of 3 hr or less, Tc of 2 hr or less, and subarea ratios under 5.
+- (old text) Example: "Hickory Hills", Dallas County, peak 965 cfs at hour 13.
+- Replaced by a current chapter: the old text takes design depths from Bulletin 71; NOAA Atlas 14 is
+  the adopted source.
+
+## Updates needed
+
+- Low-medium priority: mostly obsolete hand methods, so shrinking it is quick.
+- Equation and text errors: triangular unit hydrograph time base "3/8" of time to peak (should be
+  8/3); a missing "+" in the runoff equation; "=" for "+" in the lagged hydrograph; wrong column
+  header, table and figure numbers; "Type 11" for Type II. Superseded on conversion.
+- The running header wrongly reads "C3-S6 Small Storm Hydrology" on every page after the first.
+- About 2,100 image fragments: the figures must be redrawn.
+- Cross-references to old routing and detention sections.
+
+## Related pages
+
+- [Curve number and TR-55](curve-number-tr55.md)
+- [Modeling software](modeling-software.md)
+- [Storage routing](../components/storage-routing.md)
+- [Channel routing](../components/channel-routing.md)
+- [Time of concentration](time-of-concentration.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

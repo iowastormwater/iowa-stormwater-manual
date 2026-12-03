@@ -1,10 +1,87 @@
 # Rational method
 
-Peak flow for small drainage areas.
+The Rational method estimates the peak flow from a small drainage area from three numbers: a runoff
+coefficient, a rainfall intensity and the area. It is mainly a conveyance tool, for sizing inlets,
+pipes and small culverts. Designers use it for those jobs only; it is not used to size storage.
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+!!! warning "Not yet updated"
+    This section still relies on old text (Chapter 3 Section 4, re-issued 2023 without content
+    changes). The outline below lists what the updated section should cover. Until it is written,
+    use the original text below or the original PDF with care. Where it conflicts with a current
+    chapter, the current chapter governs. Use NOAA Atlas 14 intensities from
+    [Iowa design rainfall](rainfall.md), not the Bulletin 71 values in the old text.
+
+## What the updated section should cover
+
+**When to use it**
+
+- KEEP: peak flow for small areas with fairly uniform cover. State one area limit:
+  {{ v('rational_max_area_ac') }} (open contradiction; the old chapters say 20, 60 and 160 acres).
+- KEEP and strengthen: **never** use the Rational or Modified Rational method for storage design
+  (3.01, 2019).
+- UPDATE: defer storm sewer, inlet and culvert design to SUDAS Chapter 2; this page becomes a short
+  summary plus a calculator. 3.01 already says the manual does not cover storm sewer design.
+
+**Method**
+
+- KEEP: \( Q = C_f\,C\,i\,A \), with the assumptions and limits listed plainly.
+- UPDATE: the runoff coefficient table. The current table comes from a New York planning board and
+  has 5-, 10- and 100-year columns **and** a frequency factor Cf, which risks double counting. Align
+  with the SUDAS Iowa C table and say exactly when Cf applies.
+- KEEP: composite C by area weighting; intensity for a duration equal to Tc from
+  [time of concentration](time-of-concentration.md), with a minimum Tc of {{ v('tc_min_min') }} (open
+  issue).
+- MOVE: hydrologic soil group definitions to one shared place (with [site evaluation](../infiltration/site-evaluation.md)
+  or the glossary).
+
+**Tools**
+
+- ADD: a Rational method calculator linked to the Tc and rainfall tools, with a composite C builder.
+  *(proposed addition)*
+
+**Worked example**
+
+- REDO the example with Atlas 14 intensities and matching site data (see Updates needed).
+
+**Winter** :material-snowflake:
+
+- ADD: frozen ground acts almost like pavement. For snowmelt or early spring design checks, use a
+  higher C for pervious areas. *(proposed addition; value for the committee)*
+
+## What the current text says
+
+- (old text) \( Q = C_f\,C\,i\,A \) (Q in cfs, i in in/hr, A in acres).
+- (old text) C values by land use, soil group and return period (5-, 10- and 100-year columns); for
+  example single-family residential on HSG C, 5-year, 0.40; paved 0.85-0.95.
+- (old text) Frequency factor Cf: 1.1 for 25-year, 1.2 for 50-year, 1.25 for 100-year.
+- (old text) Area limit 160 acres (disagrees with other chapters; open issue).
+- (old text) Overland flow paths longer than 100 ft (urban) or 300 ft (rural) only "after careful
+  consideration".
+- (old text) Example: 20 acres, C 0.37, Tc 6 min, Q25 = 50.5 cfs, Q50 = 62.2 cfs.
+
+!!! warning "Correction"
+    The old worked example uses 5-minute depths of 0.62 and 0.70 in, which appear to be Bulletin 71
+    values. NOAA Atlas 14 central Iowa 5-minute depths are 0.81 in (25-year) and 0.92 in (50-year),
+    so the example peaks are roughly 35-40% too low. The site data in the text also do not match the
+    flow-path figure. Do not reuse the example numbers.
+
+## Updates needed
+
+- Medium priority. Not on the lead's priority list, but the broken references and wrong example must
+  be fixed before publication.
+- "Error! Reference source not found." six times; climate section figure cited as C3-S3-1 (it is
+  C3-S2-1); broken soil group list lettering; "silt loam soil sandy soil".
+- The text says the rainfall tables come from Bulletin 71; Atlas 14 is the adopted source.
+- Rational area limit (open contradiction).
+- C table source is old and not from Iowa; Cf double counting.
+
+## Related pages
+
+- [Time of concentration](time-of-concentration.md)
+- [Iowa design rainfall](rainfall.md)
+- [Hydrology overview and method selection](index.md)
+- [Open channels](../conveyance/open-channels.md)
+- [Hydraulics](../components/hydraulics.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

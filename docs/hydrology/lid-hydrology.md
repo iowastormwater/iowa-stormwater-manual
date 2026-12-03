@@ -1,10 +1,87 @@
 # Low impact development hydrology
 
-How site design changes runoff, and connected vs. disconnected impervious area.
+Low impact development (LID) means designing a site so it behaves more like the land did before it
+was built on: soaking up, slowing and spreading runoff close to where rain falls. This page explains
+how site design changes runoff, and how connected and disconnected impervious areas are modeled.
+Designers and planners use it at the layout stage; councils use it to understand why site design
+matters.
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+!!! warning "Not yet updated"
+    This section still relies on old text (Chapter 3 Section 8, based on 1999-2000 Maryland and EPA
+    guidance; re-issued 2023 without content changes). The outline below lists what the updated
+    section should cover. Until it is written, use the original text below or the original PDF with
+    care. Where it conflicts with a current chapter, the current chapter governs. The
+    [Unified Sizing Criteria](unified-sizing-criteria.md) now do most of what this procedure set out
+    to do.
+
+## What the updated section should cover
+
+**Concepts** (short page in the background section)
+
+- KEEP: conventional vs distributed (LID) control; the "hydrologically functional landscape".
+- KEEP: predevelopment condition = **meadow in good condition**, not row crop. This is the natural
+  condition in 3.01 (2019) (curve numbers {{ v('cn_meadow_hsg_a') }}/{{ v('cn_meadow_hsg_b') }}/{{ v('cn_meadow_hsg_c') }}/{{ v('cn_meadow_hsg_d') }}
+  for HSG A/B/C/D).
+- KEEP: soil quality restoration, native plants and keeping practice areas "off-limits for grading"
+  as LID tools. Link [soil health](../planning/soil-health.md) and
+  [better site design](../planning/better-site-design.md).
+
+**Methods**
+
+- MOVE: custom and composite CN and the disconnection equation to
+  [curve number and TR-55](curve-number-tr55.md).
+- MOVE: volume-reduction and site design credits (SQR, preserved natural areas, trees, disconnection,
+  conservation design) to [credits](credits.md). Trees and woods today get credit only through the
+  woods CN; the lead wants tree planting, timber stand improvement and natural area credits.
+- RETIRE: the Prince George's County chart procedure (only two of the charts are reproduced, and the
+  full set is not in the manual). Replace chart lookups with direct calculation in the
+  [credits](credits.md) calculator.
+- RETIRE: the "LID design storm" (1.5 times the depth at which meadow begins to run off) unless the
+  committee wants it; the [Unified Sizing Criteria](unified-sizing-criteria.md) set the design storms.
+
+**Winter** :material-snowflake:
+
+- ADD: disconnected impervious areas and small infiltrating practices freeze; credits assume
+  unfrozen soil. Plan snow storage on pervious areas that can take meltwater without salt damage
+  (link [winter](../planning/principles/winter.md)). *(proposed addition)*
+
+## What the current text says
+
+- (old text) LID aims to mimic predevelopment hydrology with distributed small practices;
+  predevelopment is meadow in good condition.
+- (old text) A "custom CN" is built from discrete land covers (woods, meadow, lawn, impervious).
+- (old text) Unconnected impervious area: \( CN_c = CN_p + \frac{P_{imp}}{100}(98 - CN_p)(1 - 0.5R) \),
+  when impervious cover is under 30%.
+- (old text) LID design storm: the larger of 1.5 times the rainfall at which meadow runoff begins
+  and the 1-year, 24-hour storm (example: CN 62 gives 1.22 in times 1.5 = 1.83 in).
+- (old text) Practice storage from Prince George's County charts; practice area = storage depth times
+  site area divided by a 6-in practice depth.
+- Replaced by a current chapter: the old recharge method (HSG-based depth times Rv) is replaced by
+  the 3.01 recharge volume (open contradiction on Rev).
+- Replaced by a current chapter: overbank control "typically Q5 predevelopment" is replaced by the
+  {{ v('qp_storms_yr') }} natural-condition rates (3.01, 2019).
+- Replaced by a current chapter: rainfall "from Bulletin 71" (central Iowa 2-year 2.91 in) is
+  replaced by NOAA Atlas 14 ({{ v('rainfall_24hr_2yr_central_in') }}).
+- Replaced by a current chapter: "6 in is the recommended maximum depth for bioretention"; ponding
+  depths are set on the [bioretention](../filtration/bioretention.md) page (open contradiction).
+
+## Updates needed
+
+- Medium-high priority: it conflicts with 3.01 on recharge, overbank control and rainfall, and it is
+  the natural source for the credit methods the lead wants.
+- Example errors: "Site BMP area = 1.1 acres" should be 0.51 ac; "(0.30)(17 in)" should be 0.17;
+  "(0,70)" and "1,22"; Example 3 says volume where it means peak. Superseded on conversion.
+- "Error! Reference source not found." twice; dead EPA and LID Center links; untranslated references
+  to EPA example numbers; old chapter numbers.
+- Gaps: tree, timber stand improvement and natural area credits; winter.
+
+## Related pages
+
+- [Credits for site design](credits.md)
+- [Curve number and TR-55](curve-number-tr55.md)
+- [Better site design and natural areas](../planning/better-site-design.md)
+- [Soil health and soil quality restoration](../planning/soil-health.md)
+- [Unified Sizing Criteria](unified-sizing-criteria.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

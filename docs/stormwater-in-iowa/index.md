@@ -1,10 +1,107 @@
 # Stormwater basics
 
-Why development changes runoff, the pollutants that matter in Iowa, and why small storms and volume matter.
+This page explains, in plain terms, why stormwater needs managing in Iowa: how building on land
+changes where rain goes, which pollutants runoff carries, and why the many small storms matter as
+much as the rare big ones. It is written for everyone who uses the manual, including council
+members, HOA boards and the public, and it is the starting point for the rest of the book.
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+!!! warning "Not yet updated"
+    This section still relies on the 2009 text. The outline below lists what the updated section
+    should cover. Until it is written, use the original text below or the original PDF with care.
+    Where it conflicts with a current chapter, the current chapter governs.
+
+## What the updated section should cover
+
+**The water cycle before and after development**
+
+- KEEP: the core idea of the old Figure C1-S1-1: as impervious cover grows, runoff goes up and
+  infiltration and evapotranspiration go down. Redraw it (the 1996 graphic is borrowed) with
+  Iowa-relevant numbers.
+- UPDATE: use the Iowa example from 1.04 (guidelines #2 and #4, 2024) as the centerpiece instead of
+  the national data. Show runoff from the same site as native prairie/meadow, as row crop and as
+  developed land, for a small storm ({{ v('wq_rainfall_in') }}) and for the
+  {{ v('rainfall_24hr_100yr_central_in') }} 100-year storm (central Iowa, NOAA Atlas 14).
+- ADD: Iowa's pre-settlement prairie soils and why compacted urban soils behave almost like pavement
+  (link [soil health](../planning/soil-health.md)).
+- ADD: the 1.04 photo gallery of Iowa stream erosion case studies, to show what "channel
+  protection" protects.
+
+**Pollutants that matter in Iowa**
+
+- UPDATE: replace the 1983 NURP and 1994 loading tables with a short plain-language table: sediment,
+  phosphorus, nitrogen, bacteria, **chloride (road salt)**, temperature, trash, oil and metals,
+  and emerging contaminants (PFAS are already flagged in 5.04 and 5.06). For each: where it comes
+  from, why it matters in Iowa, and which practices help.
+- ADD: chloride as a first-class pollutant. No practice removes dissolved salt, so the answer is
+  using less of it. :material-snowflake: **Winter:** link
+  [winter operations and low-salt design](../planning/principles/winter.md).
+- ADD: link to Iowa's current impaired waters list (303(d)/Integrated Report) so readers can see
+  what is impaired near them.
+- MOVE: keep the detailed event mean concentration and loading tables only as a reference table
+  (newer sources: National Stormwater Quality Database, International Stormwater BMP Database).
+
+**Why volume and small storms matter**
+
+- KEEP: the 2009 point that traditional detention controls big-storm peaks but does little for
+  runoff volume or water quality.
+- ADD: most rain falls in small storms. About {{ v('wq_storm_exceedance_pct') }} of runoff-producing
+  storms are {{ v('wq_rainfall_in') }} or less, which is why the manual sizes water quality practices
+  on that storm. Link [water quality volume](../hydrology/water-quality-volume.md).
+- ADD: a one-paragraph tour of the five [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
+  (recharge, water quality, channel protection, overbank flood, extreme flood) in plain words.
+
+**How the manual responds**
+
+- ADD: the order of preference: reduce runoff at the source ([better site design](../planning/better-site-design.md)),
+  control pollutant sources, then treat what is left with practices.
+- ADD: a short "who does what" box linking [regulations and permits](regulations.md) and
+  [local jurisdictions](jurisdictions.md). The detailed permit text moves there (the 2009 Part E
+  permit overview is a duplicate).
+- ADD: larger storms and changing rainfall in one paragraph, linking
+  [larger storms](../planning/principles/larger-storms.md).
+
+## What the current text says
+
+- (2009 text) Development replaces vegetation and soil with impervious surfaces, which increases
+  runoff volume and peak flow and reduces infiltration and groundwater recharge.
+- (2009 text) Urban runoff carries sediment, nutrients, bacteria, metals, oil and grease, and
+  litter. Table C1-S1-1 gives median event mean concentrations from the 1983 national NURP study
+  (for example, residential total suspended solids about 101 mg/L).
+- (2009 text) Table C1-S1-3 gives typical annual pollutant loads by land use (from 1994). Active
+  construction is by far the highest sediment source.
+- (2009 text) Traditional detention controls peak flows from larger storms but does little to reduce
+  runoff volume or improve water quality. The manual combines quality and quantity control.
+- (2009 text) Part E summarizes the NPDES stormwater permit program. This is out of date; use
+  [regulations and permits](regulations.md).
+- Replaced by a current chapter: the design storm values and sizing criteria are now set by 1.04
+  (2024) and 3.01 (2019); see [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md).
+
+## Updates needed
+
+- Data sources are 1983-2000 (NURP, Horner 1994, Bastian 1997, EPA 2000). Replace with current
+  national and Iowa data.
+- No mention of chloride or road salt, though snowmelt is mentioned three times. Add chloride as a
+  key Iowa pollutant.
+- The fecal coliform cell in Table C1-S1-1 is garbled ("106 - 108" means 10^6 to 10^8).
+- "Phase II since early 2003" and the permit overview figure are historical; move to the
+  regulations page and update.
+- The figures are borrowed and need redrawing or permission.
+- The "development increases runoff" story is told in at least five places (old 1.01, 1.04, 3.01,
+  3.02, 2.01). Tell it once here, with one Iowa example, and link to it.
+- Plain-language rewrite for the mixed audience (HOA boards, legislators, city staff). Medium
+  priority: low technical risk, but it is the entry point for non-engineers.
+- Interactive idea: a "development impact" slider (land cover, soil, storm) built on the
+  [site credits](../hydrology/credits.md) and TR-55 engine.
+
+## Related pages
+
+- [Regulations and permits](regulations.md)
+- [For local jurisdictions](jurisdictions.md)
+- [The design process](../planning/index.md)
+- [Better site design and natural areas](../planning/better-site-design.md)
+- [Water quality volume and small storms](../hydrology/water-quality-volume.md)
+- [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
+- [Winter operations and low-salt design](../planning/principles/winter.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

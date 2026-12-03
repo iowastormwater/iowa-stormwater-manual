@@ -1,10 +1,142 @@
 # Soil health and soil quality restoration
 
-Soil quality restoration methods, specifications and verification. Feeds the site design credits.
+Healthy, uncompacted soil soaks up and holds rain, so less runoff forms in the first place. This
+page covers protecting good soil during construction and restoring compacted soil afterward (soil
+quality restoration, SQR), how to verify the work, and how it earns credit. Designers, contractors,
+inspectors and landscape crews all use it, and it feeds the [site design credits](../hydrology/credits.md).
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+!!! warning "Not yet updated"
+    This section still relies on the 2016 text. The outline below lists what the updated section
+    should cover. Until it is written, use the original text below or the original PDF with care.
+    Where it conflicts with a current chapter, the current chapter governs.
+
+## What the updated section should cover
+
+**Why soil matters** (short)
+
+- KEEP: Iowa prairie soils vs farmed and urban soils; the ISU Ankeny study showing higher bulk
+  density and lower organic carbon in new subdivisions (redraw the chart).
+- ADD: plain statement for developers and HOA boards: healthy soil means fewer dead lawns, less
+  irrigation, and smaller downstream practices.
+
+**When to use it**
+
+- Every site with lawn or landscaped open space. It is a site design practice, not an infiltration
+  practice, and it belongs early in [the design process](index.md).
+- Limits to KEEP: not on hydric soils, wet soils, or slopes where tillage would cause erosion.
+
+**Soil management plan**
+
+- KEEP: the 8-step process (Table C5-S6-1): investigate site soils before design, mark soils to
+  protect, plan stockpiles, plan restoration methods by area, set testing and verification,
+  coordinate with the SWPPP and the grading plan.
+- ADD: a fill-in template and a map legend. Spell out "soil management plan" (not "SMP", which the
+  2009 text used for the stormwater plan).
+
+**Design criteria: what counts as healthy soil**
+
+- KEEP all criteria from the 2016 text and tag them: topsoil (A horizon) at least
+  {{ v('sqr_target_depth_in') }} deep over intact subsoil; clay under 25%; organic matter at least
+  {{ v('sqr_om_min_pct') }} (3-5% preferred); bulk density at most {{ v('sqr_bulk_density_max_g_cm3') }};
+  penetrometer resistance at most {{ v('sqr_penetrometer_max_psi') }} to 8 in; not hydric; at least 2 ft
+  to the normal high water table.
+- UPDATE: confirm the {{ v('sqr_penetrometer_max_psi') }} penetrometer limit (Minnesota uses 300 psi).
+
+**Restoration methods**
+
+- KEEP all eight methods as a comparison table with when to use each: 1 preserve a healthy profile;
+  2 preserve HSG A/B soils that percolate at least 1 in/hr; 3 till compacted topsoil to
+  {{ v('sqr_target_depth_in') }}; 4 strip, stockpile and respread; 5 respread 4-7 in plus tillage;
+  6 topsoil/compost blend over tilled subsoil; 7 engineered profile with compost (and sand on clay
+  soils); 8 aerate and topdress existing lawns (inferior; no credit for adjacent impervious area).
+- UPDATE: compost use under native plantings conflicts with chapter 11 (see open issues). Give a
+  native-planting variant (low-weed-seed compost or none).
+- ADD: an interactive decision tree to replace the decision chart.
+
+**Credits** (state here, compute on the [credits page](../hydrology/credits.md))
+
+- KEEP: storage credit from available water by organic matter (Table C5-S6-6:
+  {{ v('sqr_avail_water_1pct_in_per_in') }} at 1% organic matter up to {{ v('sqr_avail_water_8pct_in_per_in') }}
+  at 8%), adjacent impervious area credit (excess storage divided by {{ v('sqr_adjacent_divisor_in') }}),
+  partial credit, sheet flow only, slope at most {{ v('sqr_adjacent_max_slope_pct') }}.
+- KEEP: open space without verified SQR of at least {{ v('sqr_min_depth_in') }} counts as
+  {{ v('unrestored_open_space_impervious_pct') }} impervious for WQv.
+- UPDATE: state the curve-number rule once (no SQR = TR-55 open space "poor"; 4 in = "fair"; 8 in =
+  "good"). Today it is only in 7.03 and the IDALS checklists (open issue on SQR curve numbers).
+- ADD: a parallel natural area preservation credit (protected woods and prairie keep natural cover
+  curve numbers). This is the lead's requested credit work.
+
+**Construction, verification and winter**
+
+- KEEP: verification at {{ v('sqr_shovel_tests_per_ac') }} shovel test hole per acre and
+  {{ v('sqr_penetrometer_tests_per_ac') }} penetrometer tests per acre (minimums apply on small sites),
+  organic matter lab tests, delivery tickets.
+- ADD: the Field Verification Form (referenced in 2016 but never published) as a download.
+- :material-snowflake: **Winter:** do not till or place soil when frozen or wet; schedule restoration
+  for spring or fall; salt spray and plowed snow damage restored turf along streets and walks, so
+  use salt-tolerant seed mixes there and keep snow storage off restored areas (link
+  [winter](principles/winter.md)). *(proposed addition)*
+
+**Operation and maintenance**
+
+- KEEP: annual compost topdressing optional; leave grass clippings; avoid driving on restored areas.
+- ADD: owner summary for HOAs and homeowners (do not regrade, avoid heavy equipment, aerate if
+  compacted).
+
+**Cost**
+
+- ADD: cost per acre for each method, and the savings from smaller downstream practices (the 2016
+  text only says SQR "may increase development costs").
+
+**Design checklist**
+
+- ADD: checklist generated from the tagged criteria (healthy-soil tests, method, verification).
+
+## What the current text says
+
+- (2016 text) Create a soil management plan for each new development before site layout, and
+  update it through design and construction, including for individual lots.
+- (2016 text) A healthy soil profile has at least 8 in of topsoil over intact subsoil, clay under 25%,
+  organic matter of at least 2%, bulk density of at most 1.3 g/cm³ and penetrometer resistance of at
+  most 200 psi to 8 in.
+- (2016 text) Eight methods, from preserving healthy soil to aerating existing lawns. Methods 1-7 can
+  earn WQv credit for adjacent impervious area; Method 8 cannot.
+- (2016 text) Water storage of restored soil comes from Table C5-S6-6 (Hudson 1994); for example 8 in
+  at 5% organic matter holds about {{ v('sqr_storage_8in_5pct_in') }}.
+- (2016 text) Storage beyond the first 1.25 in can treat runoff from adjacent impervious area (sheet
+  flow, slope up to 6%, with pretreatment and verified depth and organic matter). Partial credit is
+  allowed.
+- (2016 text) Open space without healthy soil or SQR of at least 4 in counts as 50% impervious for
+  WQv. 3.01 (2019) uses the same rule.
+- (2016 text) For TR-55 modeling: no SQR = open space "poor"; 4 in or more verified = "fair";
+  8 in or more = "good".
+- (2016 text) Verify with one shovel test hole per acre, 10 rod penetrometer readings per acre, lab
+  organic matter tests and delivery tickets.
+
+## Updates needed
+
+- **High priority** for the credit calculator the lead asked for, even though 7.03 is not on the
+  section priority list.
+- Unit errors: bulk density "80 lb/ft" should be lb/ft³; Table C5-S6-7 assumes 2 g/cm³ (about
+  125 lb/ft³, too dense for subsoil). Superseded on conversion.
+- Verification test depth disagrees between the shovel test (4 in below tillage) and the penetrometer
+  test (2 in below the treated depth); see open issues.
+- Compost use conflicts with native landscaping guidance; see open issues.
+- Text errors: Figure 1/2 swapped; Method 6 "1 in + 1 in" then "spread 2 in"; scrambled sand-rate
+  table headers; deep tillage "described later" but never described.
+- Broken links: the SUDAS link points to soilsforsalmon.org; old Web Soil Survey URL; old cross
+  references (C3-S5, C3-S6, C5-S1).
+- Gaps: winter timing; cost; tree preservation and natural area credits; the Field Verification
+  Form.
+
+## Related pages
+
+- [Credits for site design](../hydrology/credits.md)
+- [Better site design and natural areas](better-site-design.md)
+- [Native landscaping and vegetation](vegetation.md)
+- [Construction and protection of practices](principles/construction.md)
+- [Water quality volume and small storms](../hydrology/water-quality-volume.md)
+- [Curve number and TR-55](../hydrology/curve-number-tr55.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

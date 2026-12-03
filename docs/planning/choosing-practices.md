@@ -1,10 +1,137 @@
 # Choosing practices
 
-Selecting practices for a site, treatment trains, online vs. offline practices, and a BMP selection tool.
+This page helps designers, reviewers and owners pick the right practices for a site and put them
+together into a treatment train. It explains how practices remove pollutants, how they are grouped
+by function in this manual, and which site conditions rule a practice in or out. It will hold the
+interactive BMP selection tool.
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+!!! warning "Not yet updated"
+    This section still relies on the 2009 text. The outline below lists what the updated section
+    should cover. Until it is written, use the original text below or the original PDF with care.
+    Where it conflicts with a current chapter, the current chapter governs.
+
+## What the updated section should cover
+
+**How practices work** (short, plain language)
+
+- KEEP: the eight removal processes (settling, flotation, filtration, infiltration, adsorption,
+  biological uptake, biological conversion, breakdown), as a short table linked from each
+  practice's pollutant list.
+- UPDATE: fix the chemistry: phosphate is an anion, not a cation held by cation exchange.
+- UPDATE: state clearly that the manual credits **volume** (WQv), not percent removal. Certified
+  manufactured devices are the exception (see [hydrodynamic separators](../pretreatment/hydrodynamic-separators.md)).
+
+**Practices by function**
+
+- REPLACE the 2001 Georgia roster with the current practice list grouped as this manual is:
+  [pretreatment](../pretreatment/index.md), [conveyance](../conveyance/index.md),
+  [infiltration](../infiltration/index.md), [filtration](../filtration/index.md),
+  [storage and detention](../detention/index.md), [reuse](../reuse/index.md), plus site design
+  practices ([soil health](soil-health.md), [better site design](better-site-design.md),
+  [native vegetation](vegetation.md)).
+- ADD a matrix of practice × Unified Sizing Criteria element (Rev, WQv, CPv, Qp, Qf), drawn from the
+  current practice chapters (9.01 Table 9.01-1-3 and 5.01 already have parts of it).
+
+**BMP selection tool** *(proposed addition; highest-value tool from old Ch 4)*
+
+- REBUILD Tables C4-S3-7 to -10 and Figure C4-S3-1 as a filterable selector. Inputs: drainage area,
+  hydrologic soil group or measured infiltration rate, depth to groundwater or bedrock, slope,
+  available space, available head, land use (residential, ultra-urban, hotspot), pollutant or TMDL
+  of concern, USC elements needed, maintenance capacity of the owner, relative cost.
+- Use current screening values from the practice pages, not the 2009 tables. For example:
+  separation to seasonal high groundwater or bedrock {{ v('gw_separation_ft') }} (the 2009 flowchart
+  asks about 4 ft), well setbacks {{ v('setback_private_well_ft') }} (private) and
+  {{ v('setback_public_well_ft') }} (public), and karst exclusions from
+  [groundwater protection](principles/groundwater.md).
+- Outputs: candidate practices, required pretreatment, links to design pages, and flags for the
+  design principles.
+- :material-snowflake: **Winter:** add screening questions for snow storage needs, salt use on the
+  contributing area, and frozen-season performance (for example, keep infiltration practices away
+  from heavily salted areas near wells; prefer permeable pavement where it reduces salt use). Link
+  [winter](principles/winter.md).
+
+**Treatment trains and practices in series**
+
+- KEEP: the 2009 idea that practices in series work better than one practice alone; quantity-only
+  detention goes downstream of water quality practices.
+- UPDATE: define the WQv credit rules for practices in series once here (pretreatment credit limits,
+  the minimum-treatment rule that today exists only in the IDALS spreadsheets, routing untreated
+  volume downstream). Link [water quality volume](../hydrology/water-quality-volume.md).
+
+**Online vs offline, onsite vs regional**
+
+- MOVE: flow splitters and the online/offline definitions to [flow splitters](../components/flow-splitters.md).
+- KEEP (short): onsite vs regional pros and cons; regional facilities should not be built in
+  streams.
+
+**Non-structural practices and source control**
+
+- GROW the one-page 2009 Sec 2 into source control and pollution prevention: education, good
+  housekeeping, street sweeping, catch basin cleaning, spill response.
+- :material-snowflake: **Winter:** smart salting, application rates, and snow storage planning
+  (the 2009 text has one bullet, "limited road salting and sanding"). Link [winter](principles/winter.md).
+- Credited site practices (SQR, natural areas, trees, disconnection) live on
+  [credits](../hydrology/credits.md).
+
+**Cost and maintenance burden**
+
+- KEEP: relative capital cost and maintenance burden as selection factors (old Table C4-S3-7 has
+  the only cost information in the group). UPDATE them from [cost and life-cycle](principles/cost.md).
+
+## What the current text says
+
+- (2009 text) Practices aim to reduce peak flow, reduce volume and remove pollutants, through eight
+  removal processes.
+- (2009 text) Structural practices are grouped as "general application" (presumed to remove 80% of
+  annual TSS), "limited application" (cannot meet 80% alone, or need site-specific conditions or
+  heavy maintenance) and conventional detention (quantity only).
+- Replaced by a current chapter: credit is volume-based (WQv); percent-removal tables (EPA 1993,
+  Georgia 2001) no longer apply. Certified manufactured devices may still count as WQ practices
+  (5.05, 2024).
+- Replaced by a current chapter: the 2009 summary of the sizing criteria ("Qp5", 25-year overbank)
+  is superseded by the 2-, 5- and 10-year natural-condition rates in 3.01 (2019) and 1.04 (2024). See
+  [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md).
+- (2009 text) Selection considers watershed factors, site area, soils (Table C4-S3-10 gives minimum
+  infiltration rates by soil texture), depth to water table and bedrock, slope, head, land use,
+  space, cost and maintenance.
+- (2009 text) The ASCE 1998 flowchart asks: is the soil well drained? Is the area over 10 acres? Is
+  bedrock or water table more than 4 ft down? Is there a nutrient goal? Replaced by a current
+  chapter: the separation is now {{ v('gw_separation_ft') }}.
+- (2009 text) Offline practices take only the water quality flow, with a flow splitter; online
+  practices take all flow. Controls in series (treatment trains) are encouraged.
+- (2009 text) Regional facilities can be efficient, but EPA and USACE oppose in-stream regional
+  facilities.
+
+## Updates needed
+
+- **High priority.** It is the entry point for choosing practices, it is 15+ years old, and its
+  practice list, removal data and terminology conflict with the current chapters.
+- Practice list from Georgia 2001: includes practices not in this manual (organic filters,
+  submerged gravel wetlands, alum treatment) and omits current ones (pretreatment, bioswales,
+  permeable pavement, green roofs, rainwater harvesting, planters and tree trenches, SQR, native
+  landscaping, regenerative conveyance, underground detention).
+- Enhanced dry and wet swales are listed as 80% TSS practices but have no current design section
+  (see open issues).
+- The status of the 80% TSS target differs between chapters (open issue).
+- Internal conflict: overbank control is "Qp5" in the text and the 25-year storm in Table C4-S3-7
+  notes (both superseded).
+- Check-mark symbols in Tables 7 and 8 are lost in the text layer; rebuild those tables from the
+  rendered PDF pages.
+- Replace removal data with International Stormwater BMP Database summaries (as 5.01 and 5.05
+  already cite) if removal data are shown at all.
+- Dead links (CWP database, EPA national menu, bmpdatabase.org); old cross-references; typos
+  ("coil erosion").
+- Gaps: winter and salt, cost data, safety, climate.
+
+## Related pages
+
+- [Practices by function](../practices/index.md)
+- [Pretreatment overview](../pretreatment/index.md)
+- [Credits for site design](../hydrology/credits.md)
+- [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
+- [Flow splitters](../components/flow-splitters.md)
+- [Groundwater protection](principles/groundwater.md)
+- [Cost and life-cycle](principles/cost.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

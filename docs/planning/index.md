@@ -1,10 +1,117 @@
 # The design process
 
-Natural resource inventory, soil management plan, layout, practice selection, sizing, plan, construction and maintenance, in order.
+This page sets out the order of work for a project's stormwater design, from the first site visit
+to long-term maintenance, and links to the page that covers each step. Designers use it to plan
+their work; reviewers and city staff use it to see what should be done, and when.
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+!!! warning "Not yet updated"
+    This section still relies on the 2009 text. The outline below lists what the updated section
+    should cover. Until it is written, use the original text below or the original PDF with care.
+    Where it conflicts with a current chapter, the current chapter governs.
+
+## What the updated section should cover
+
+**The design sequence** (one numbered list, each step linking to its page)
+
+1. **Natural resource inventory (NRI).** Soils and hydrologic soil groups, topography, drainage
+   ways, wetlands, floodplains, woods and prairie remnants, karst, wells, high groundwater,
+   receiving waters and impairments. KEEP the 2009 Part D.1.a site-documentation items; ADD the 1.04
+   NRI list and replace the image-only NRI example maps with a data-source table (Web Soil Survey,
+   National Wetlands Inventory, FEMA flood maps, Iowa geospatial data, historic aerials).
+2. **Soil management plan.** Started before layout, per [soil health](soil-health.md). Spell it out;
+   do not abbreviate it "SMP" (see the plan-names open issue).
+3. **Layout with [better site design](better-site-design.md).** Preserve natural areas and good
+   soils, minimize disturbance and impervious cover, disconnect impervious surfaces. The 2009 Part C
+   (reduce runoff, control sources, treat runoff) moves there and is said once.
+4. **Off-site and existing conditions.** Use the current rules on [off-site flow](../hydrology/offsite-flow.md)
+   and the natural (meadow) condition in the [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md).
+5. **[Choose practices](choosing-practices.md)** and treatment trains.
+6. **Size them** with the [hydrology methods](../hydrology/index.md) and [credits](../hydrology/credits.md).
+7. **Prepare the [stormwater management plan (SWMP)](../plans/stormwater-management-plan.md)**,
+   plans, specifications and checklists.
+8. **Build and protect** the practices ([construction](principles/construction.md)).
+9. **Own and maintain** them ([maintenance and ownership](principles/maintenance.md)).
+
+**Design principles in every step**
+
+- ADD: a short table showing where each [design principle](principles/index.md) enters the sequence:
+  :material-snowflake: **Winter:** snow storage areas and low-salt surfaces are planned at layout
+  (step 3), not after; groundwater and karst at NRI (step 1); safety and maintenance access at layout;
+  larger storms and overflow paths at sizing; cost and life-cycle at practice choice.
+- KEEP: the 2009 rule that critical locations need protection beyond the design storm (overland
+  relief between houses and in backyards, enclosed sewers where one plugged inlet floods property,
+  lot-scale detention). Move the detail to [larger storms](principles/larger-storms.md).
+
+**Planning rules worth keeping** (check each against current chapters and SUDAS)
+
+- Lot drainage grades and spot elevations at rear lot corners and drainage easements (2009 D.1.f-g).
+- Easements and covenants to protect drainage swales and detention areas (2009 D.11, D.18-19).
+- Problems must not be moved downstream; outfalls must not create downstream hazards (2009 D.17);
+  link [downstream assessment](../hydrology/downstream-assessment.md).
+- Underdrain discharge must not flow over sidewalks or streets (2009 D.13).
+- Floodplain management as part of the plan (2009 Part E), linking
+  [regulations and permits](../stormwater-in-iowa/regulations.md).
+
+**Ownership, maintenance and funding**
+
+- MOVE: the 2009 material on maintenance mechanisms (covenants, maintenance agreements, deed
+  restrictions, bonds, delayed transfer to HOAs, keeping O&M records) and funding options (escrow,
+  stormwater utility, developer-built and city-maintained) to
+  [maintenance and ownership](principles/maintenance.md). It is good material and should be said
+  once.
+
+**Figures**
+
+- Redraw the project life-cycle and planning-pyramid figures (the 2009 figures are borrowed from the
+  California Stormwater BMP Handbook).
+
+## What the current text says
+
+- (2009 text) A stormwater management plan follows three phases: collect and analyze site data,
+  evaluate and choose options, then build and evaluate. It should assess the site, the hydrologic
+  conditions of concern and pollutants of concern (303(d) waters), identify candidate practices,
+  and plan ownership and maintenance.
+- (2009 text) Strategies, in order: reduce runoff, control sources, treat runoff. Techniques include
+  minimizing directly connected impervious area, "reduced discharge areas", self-treating areas and
+  permeable paving (Table C1-S2-1 compares paving runoff coefficients).
+- (2009 text) Lot drainage slopes of at least 1.5%; spot elevations at rear lot corners, mid side
+  yards and along drainage ways.
+- (2009 text) Predevelopment land use for undeveloped land is meadow/pasture in good condition. This
+  agrees with the natural condition in 3.01 (2019).
+- Replaced by a current chapter: the 2009 text treats undeveloped land upstream as fully developed
+  per the comprehensive plan. The current [off-site flow](../hydrology/offsite-flow.md) scenarios
+  (3.01, 2019) govern.
+- (2009 text) Construction sites over 1 acre need an NPDES permit; erosion control follows SUDAS
+  Chapter 7.
+- (2009 text) Keep O&M records at least 5 years. Maintenance can be private (owner or HOA, with
+  bonds or delayed transfer) or public, funded by escrow, stormwater utility fees, or developer-built
+  facilities the city takes over.
+
+## Updates needed
+
+- **High priority** (the lead's structure depends on it): this page becomes the hub that bakes the
+  cross-cutting principles into the design sequence.
+- "SMP" means Stormwater Management Plan in the 2009 text but Soil Management Plan in 1.04 (2024).
+  Use SWMP for the stormwater plan and spell out "soil management plan".
+- The 2009 volume-reduction reasoning uses rational method C factors; the current approach uses
+  curve numbers and Rv ([water quality volume](../hydrology/water-quality-volume.md)).
+- Old cross-references ("Chapter 2", "Chapter 4", "Chapter 13", "Chapter 16") and the 2006 erosion
+  control manual URL.
+- Time-relative text ("over the last 12-15 years"), "Iowa has implemented individual Phase II
+  permits".
+- Header misspells "Principals".
+- Gaps: winter and salt, climate and larger storms, accessibility, cost.
+- Overlap to remove: better site design (also in 1.04 #1, the Engineering Technical Documents, old
+  Ch 4 Sec 2 and 2.07); plan contents (1.05); maintenance mechanisms (3.01 and every practice).
+
+## Related pages
+
+- [Better site design and natural areas](better-site-design.md)
+- [Soil health and soil quality restoration](soil-health.md)
+- [Choosing practices](choosing-practices.md)
+- [Design principles in every practice](principles/index.md)
+- [Stormwater management plan](../plans/stormwater-management-plan.md)
+- [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

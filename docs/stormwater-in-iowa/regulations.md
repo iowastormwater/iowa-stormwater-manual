@@ -1,10 +1,128 @@
 # Regulations and permits
 
-Which permits apply to which activities, including NPDES construction and MS4 permits, Sections 401/404, floodplains, dam safety and the 2024 Iowa legislation.
+This page tells designers, developers, city staff and regulators which permits and rules may apply
+to a project that changes land or drainage in Iowa, and who issues them. It is also where
+legislators and the public can see how state law shapes what local governments may require. The
+manual itself is a guideline; the permits below are separate legal requirements.
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+!!! warning "Not yet updated"
+    This section still relies on the 2009 text. The outline below lists what the updated section
+    should cover. Until it is written, use the original text below or the original PDF with care.
+    Where it conflicts with a current chapter, the current chapter governs. Regulations change
+    often: always check the issuing agency's current rules.
+
+## What the updated section should cover
+
+**Permit decision table** *(proposed addition)*
+
+- ADD: one table: activity → permit or approval → agency → when it applies → link → "last checked"
+  date. Rows at minimum:
+    - NPDES General Permit No. 2 (construction disturbing 1 acre or more, including smaller sites
+      that are part of a larger common plan) and the SWPPP. Link
+      [construction and protection](../planning/principles/construction.md).
+    - MS4 permits (cities and universities that must hold one).
+    - General Permits No. 1 (industrial) and No. 3 (asphalt, concrete, rock crushing, sand and
+      gravel).
+    - Clean Water Act Section 404 (USACE) and Section 401 water quality certification (DNR).
+    - DNR floodplain construction permits and local floodplain ordinances (NFIP).
+    - DNR dam safety permits for detention embankments (verify the current storage and height
+      thresholds; the 2009 text used 18 acre-feet).
+    - Sovereign lands construction permits.
+    - Grant and loan programs that require the manual or its checklists (State Revolving Fund
+      sponsored projects, IDALS and DNR grant programs).
+- KEEP: the 2009 point that a local erosion control permit does not replace the state NPDES
+  construction permit.
+
+**Iowa legal status of post-construction requirements**
+
+- ADD: one dated box on the 2024 Iowa legislation that limits how cities and counties can set and
+  enforce post-construction stormwater requirements. Name the bill and Iowa Code section and say
+  plainly what local governments may and may not require. 1.04 (2024) mentions the law but does
+  not name it. Link from [legal status](../about/legal-status.md),
+  [local jurisdictions](jurisdictions.md) and [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md).
+
+**MS4 permits**
+
+- UPDATE: replace the 2009 list of 47 cities and universities with a link to DNR's current list
+  (and the date checked).
+- KEEP (short): what an MS4 permit requires: a stormwater management program with six minimum
+  control measures, including post-construction runoff control, to the "maximum extent
+  practicable".
+- MOVE: the EPA "measurable goals" examples are program-management guidance, not design guidance.
+  Move them to the [local jurisdictions](jurisdictions.md) page or drop them.
+
+**Wetlands, streams and Section 404**
+
+- UPDATE: rewrite the "waters of the United States" text after *Sackett v. EPA* (2023) and any later
+  rule changes. The 2009 list of waters (prairie potholes, wet meadows, "could affect interstate
+  commerce") is legally out of date. Keep it short and link to USACE.
+- UPDATE: check nationwide permit numbers and names against the current cycle (2009 listed NWP 14,
+  39, 40, 42 and 43).
+- KEEP: the three-part wetland definition, the avoid-minimize-compensate sequence, and "contact NRCS
+  for wetlands on agricultural land".
+- UPDATE: which USACE districts cover which parts of Iowa; replace street addresses with links.
+
+**Water quality context**
+
+- UPDATE: replace the 1998 National Water Quality Inventory with Iowa's current Integrated Report
+  (305(b)/303(d)) and TMDLs. Explain how an impaired or TMDL water downstream can change what a
+  project should target.
+- ADD: Iowa Code 161A.64 (soil loss limits), which 1.04 cites but nothing explains.
+- ADD: the roles of IDALS (soil and water conservation districts, urban conservation programs) and
+  local soil and water conservation districts.
+
+**Winter and salt** :material-snowflake:
+
+- ADD: note any chloride water quality standards or impairments that apply to Iowa waters, and link
+  [winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+
+## What the current text says
+
+- (2009 text) The NPDES program comes from Clean Water Act Section 402. EPA delegates it to DNR,
+  which issues permits, inspects and enforces. Phase I (in effect since 1992) covered large cities
+  (in Iowa, Des Moines and Cedar Rapids); the Phase II rule (1999) added small MS4s in urbanized
+  areas and construction sites of 1 acre or more.
+- (2009 text) DNR has three stormwater general permits: No. 1 industrial, No. 2 construction
+  disturbing 1 acre or more, and No. 3 asphalt, concrete batch, rock crushing and sand and gravel
+  plants. Individual permits rarely apply to construction.
+- (2009 text) Table C1-S3-2 lists 47 cities and universities required to hold MS4 permits. This list
+  is from 2009 and is out of date.
+- (2009 text) A local erosion and sediment control permit does not replace the state NPDES permit for
+  sites of 1 acre or more.
+- (2009 text) DNR also issues floodplain construction permits (some local governments have taken on
+  this role), sovereign lands permits, and Section 401 water quality certifications.
+- (2009 text) USACE issues Section 404 individual and nationwide permits for fill in waters of the
+  U.S., including wetlands. Some nationwide permits need a pre-construction notification and a
+  wetland delineation. Mitigation follows avoid, minimize, then compensate.
+- (2009 text) A regulated MS4 must run a stormwater program with six minimum control measures,
+  reduce pollutants to the "maximum extent practicable", and report on it.
+- Not in the 2009 text: the 2024 Iowa legislation limiting local post-construction requirements
+  (mentioned without a citation in 1.04, 2024).
+
+## Updates needed
+
+- **High priority.** This is legally stale and is the section legislators and regulators will read
+  first. It is short, so it is quick to rewrite.
+- 2024 Iowa legislation: not named anywhere in the manual. The committee needs to supply the bill,
+  Code section, effective date and what it changes (see the open issue on the legal status page).
+- *Sackett v. EPA* (2023) and later WOTUS rules; current nationwide permits.
+- Current MS4 list; current dam safety threshold; current USACE district boundaries and contacts.
+- Dead or redirected links (old EPA Region 9, search.usa.gov, the USACE nationwide permit page, the
+  EPA measurable goals PDF, the Iowa nationwide permit fact sheet "being developed").
+- The 1998 national impairment table (Table C1-S3-1) is long superseded.
+- Missing audiences: IDALS, grant programs that require the manual, and State Revolving Fund
+  sponsored projects.
+- Show a "last checked" date beside every regulatory statement, and link to the agency rather than
+  restating rules that change.
+
+## Related pages
+
+- [Legal status of this manual](../about/legal-status.md)
+- [For local jurisdictions](jurisdictions.md)
+- [Stormwater basics](index.md)
+- [Stormwater management plan](../plans/stormwater-management-plan.md)
+- [Construction and protection of practices](../planning/principles/construction.md)
+- [Constructed wetlands](../detention/wetlands.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

@@ -1,10 +1,133 @@
 # Curve number and TR-55
 
-NRCS curve number runoff method and TR-55 peak flow.
+The NRCS curve number (CN) method estimates how much of a storm's rain becomes runoff, based on soil
+and land cover. With TR-55 and other NRCS tools it also gives peak flows and hydrographs. It is the
+main method for runoff volume and detention design in this manual, and the engine behind the site
+design credits and the BMP comparison calculator. Designers use it on almost every project.
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+!!! warning "Not yet updated"
+    This section still relies on old text (Chapter 3 Section 5, re-issued 2023 without content
+    changes). The outline below lists what the updated section should cover. Until it is written,
+    use the original text below or the original PDF with care. Where it conflicts with a current
+    chapter, the current chapter governs. NOAA Atlas 14 depths replace the TP-40 defaults described
+    in the old text.
+
+!!! info "Lead's priority section"
+    2.05 TR-55 is on the project lead's update priority list.
+
+## What the updated section should cover
+
+**Runoff equation** (one place for the whole manual)
+
+- KEEP, corrected: \( Q = \dfrac{(P - I_a)^2}{P - I_a + S} \), with \( S = \dfrac{1000}{CN} - 10 \)
+  and \( I_a = 0.2\,S \) (constant {{ v('cn_s_constant', 'value') }}, ratio {{ v('ia_ratio', 'value') }}).
+  The old text prints S = 100/CN - 10.
+- ADD a note on the Ia = 0.05S research (Hawkins, Woodward): it changes small-storm results a lot,
+  but the manual keeps 0.2S until the committee decides. *(proposed addition)*
+- KEEP: the CN method is unreliable for small storms (under about 2-3 in). For the
+  {{ v('wq_rainfall_in') }} water quality storm use the adjusted CN on
+  [water quality volume](water-quality-volume.md); do not repeat it here.
+- Replace the runoff depth table and chart with a calculator.
+
+**Choosing curve numbers**
+
+- KEEP: the TR-55 tables for urban, cultivated and other agricultural land, stored once as data.
+  DELETE the western desert rows. Fix the table errors (see Updates needed).
+- KEEP: the natural (meadow, good condition) curve numbers used for allowable release rates:
+  HSG A {{ v('cn_meadow_hsg_a') }}, B {{ v('cn_meadow_hsg_b') }}, C {{ v('cn_meadow_hsg_c') }},
+  D {{ v('cn_meadow_hsg_d') }}; impervious {{ v('cn_impervious') }}. Link the natural-condition cap
+  in [Unified Sizing Criteria](unified-sizing-criteria.md) ({{ v('natural_cn_max') }}; local option
+  {{ v('natural_cn_local_cap') }}).
+- KEEP: composite CN by area weighting; antecedent moisture condition II as standard.
+- ADD the **CN adjustment table for credits**, computed by the [credits page](credits.md) and
+  calculator:
+    - open space by soil quality restoration depth: none = TR-55 "poor", {{ v('sqr_min_depth_in') }}
+      or more = "fair", {{ v('sqr_target_depth_in') }} or more = "good" (for HSG B:
+      {{ v('sqr_cn_poor_hsg_b') }}, {{ v('sqr_cn_fair_hsg_b') }}, {{ v('sqr_cn_good_hsg_b') }}; open
+      issue on SQR curve numbers);
+    - compacted, graded soil: no credit (use "poor" or the next soil group down);
+    - preserved woods and prairie vs disturbed land (natural-cover CN, with protection conditions);
+    - tree canopy over turf or pavement (link the tree credit);
+    - disconnected impervious area: \( CN_c = CN_p + \frac{P_{imp}}{100}(98 - CN_p)(1 - 0.5R) \)
+      when impervious cover is under 30% (from 2.07).
+- KEEP: the 2.07 "custom CN" idea for mixed land cover, folded in here.
+
+**Peak flow and hydrographs**
+
+- KEEP (short): the TR-55 graphical peak method as a check for simple sites.
+- MOVE: the unit hydrograph and routing to [runoff hydrographs](hydrographs.md) and
+  [modeling software](modeling-software.md).
+
+**Software settings** (software-neutral; detail on [modeling software](modeling-software.md))
+
+- UPDATE: WinTR-55 version 1.0.08 (2004) and TP-40 defaults are obsolete. Require NOAA Atlas 14
+  depths from [Iowa design rainfall](rainfall.md), the NRCS distribution the committee selects (open
+  issue), a time step of {{ v('time_step_small_min') }} for subareas under 10 acres and
+  {{ v('time_step_large_min') }} otherwise, and the minimum Tc from
+  [time of concentration](time-of-concentration.md).
+- KEEP: WinTR-55 limits (25 square miles, Tc 0.1-10 hr, 10 subareas and 10 reaches, 24-hour storm
+  only); use WinTR-20, HEC-HMS or SWMM beyond them.
+
+**Worked examples**
+
+- ADD: two Iowa examples: a developed lot vs its natural condition (volume and peak for the
+  2- to 100-year storms), and the same lot with soil quality restoration and preserved trees, to
+  show the credits. Use central Iowa depths ({{ v('rainfall_24hr_2yr_central_in') }} 2-year,
+  {{ v('rainfall_24hr_100yr_central_in') }} 100-year).
+
+**Tools**
+
+- ADD: a CN and runoff calculator: composite CN builder with land-cover lists, connected and
+  disconnected impervious, credits, runoff depth and volume for any storm, optional TR-55 peak. This
+  is the base of the lead's TR-55 BMP Comparison Calculator. *(proposed addition)*
+
+**Winter** :material-snowflake:
+
+- ADD: frozen ground and snowmelt are not modeled by the CN method. Say when to use antecedent
+  moisture condition III or an impervious-like CN for frozen-ground checks (committee choice).
+  *(proposed addition)*
+
+## What the current text says
+
+- (old text) Runoff \( Q = (P - 0.2S)^2 / (P + 0.8S) \); the CN method is unreliable for storms under
+  about 2-3 in, so use the adjusted CN for the water quality storm.
+- (old text) Use NRCS Type II rainfall in Iowa (one step also says "Type II or Type III").
+- (old text) Curve numbers from the TR-55 tables. Woods in good condition 30/55/70/77 and meadow
+  30/58/71/78 for HSG A/B/C/D.
+- (old text) Antecedent moisture condition II, except III for Category I dams or high water tables.
+- (old text) Compaction: "appropriate changes should be made in the soil group selected" (no numbers).
+- (old text) Connected vs unconnected impervious area adjustments (TR-55 figures).
+- (old text) WinTR-55: up to 25 square miles, Tc 0.1-10 hr, up to 10 subareas and 10 reaches, 24-hour
+  storm only, peak rate factor {{ v('peak_rate_factor', 'value') }}.
+- Replaced by a current chapter: the old text says WinTR-55 uses TP-40 (1961) rainfall by default;
+  NOAA Atlas 14 is the adopted source.
+
+!!! warning "Correction"
+    Equation C3-S5-4 in the old text prints \( S = 100/CN - 10 \). The correct equation is
+    \( S = 1000/CN - 10 \). A calculator built from the printed equation would be off by a factor of
+    about ten.
+
+## Updates needed
+
+- **High priority** (lead's list): equation error, obsolete rainfall and software references, and it
+  is the foundation of the credit methods.
+- Table errors: "1/8 acre" listed twice (the second should be 1/3 acre, 30% impervious); the "newly
+  graded areas" row is shifted; footnote numbers merged into values ("304" is 30 with footnote 4);
+  composite CN example written as decimals ("0.82"); wrong table cross-reference.
+- "Error! Reference source not found." in a table footnote; dead NRCS links.
+- Rainfall distribution to use with Atlas 14 (open issue).
+- SQR curve-number rule is not stated in any current section (open issue).
+- No mention of HEC-HMS, SWMM or commercial software, or of the 1-minute time step in 3.01.
+- Gaps: CN adjustments for compaction, restoration, trees and natural areas; frozen ground.
+
+## Related pages
+
+- [Credits for site design](credits.md)
+- [Water quality volume and small storms](water-quality-volume.md)
+- [Unified Sizing Criteria](unified-sizing-criteria.md)
+- [Modeling software](modeling-software.md)
+- [Runoff hydrographs](hydrographs.md)
+- [Soil health and soil quality restoration](../planning/soil-health.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

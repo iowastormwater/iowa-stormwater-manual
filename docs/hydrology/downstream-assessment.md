@@ -1,10 +1,128 @@
 # Downstream hydrologic assessment
 
-The ten-percent rule and checking for downstream peak flow increases.
+Holding a site's peak flow to its natural rate does not always protect the land downstream.
+Delayed releases can line up with peaks from other streams, and extra runoff volume keeps flows high
+for longer. This page explains when to check downstream, how far to look (the ten-percent rule), and
+what to do if the check shows a problem. Designers run the check; reviewers, city engineers and
+councils use it to decide on detention, regional facilities and waivers.
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+!!! warning "Not yet updated"
+    This section still relies on old text (Chapter 3 Section 14, adapted from the 2001 Georgia
+    manual; re-issued 2023 without content changes). The outline below lists what the updated section
+    should cover. Until it is written, use the original text below or the original PDF with care.
+    Where it conflicts with a current chapter, the current chapter governs: the design storms are the
+    ones in the [Unified Sizing Criteria](unified-sizing-criteria.md), not the 5- or 25-year storms
+    named in the old text.
+
+!!! info "Lead's priority section"
+    9.07 Downstream assessment is on the project lead's update priority list.
+
+## What the updated section should cover
+
+**Why downstream problems happen** (plain language, for councils and developers too)
+
+- KEEP: the two causes: **timing** (a delayed detention peak can coincide with the main stream peak)
+  and **volume** (more runoff keeps flows high longer). Detention in the lower part of a watershed can
+  raise main-stem peaks; mid-watershed storage often helps most.
+- ADD: an interactive timing demonstration: two hydrographs, slide the detention release time and
+  watch the combined peak rise or fall. *(proposed addition)*
+- ADD: volume reduction (recharge and infiltration practices, soil quality restoration) as the most
+  direct fix for the volume problem. Link [Unified Sizing Criteria](unified-sizing-criteria.md) and
+  [credits](credits.md).
+
+**When an assessment is required**
+
+- KEEP the policy in 1.04 #7 (2024) and 3.01 (2019): the policy lives there, the method lives here.
+- RESOLVE the waiver rule (open issue): 1.04 (2024) waives the analysis if all storms through the
+  100-year are held below natural-condition rates; 1.05 (2020) says it "may not be required" if CPv is
+  met and Qp and Qf are below CN {{ v('natural_cn_local_cap', 'value') }} natural rates. Write one rule.
+- ADD: screening triggers, for example a site that drains to a stream with a large upstream area,
+  known downstream flooding, or a local master plan. *(proposed addition; committee choice)*
+
+**Procedure** (Iowa version of the ten-percent rule)
+
+1. Find the site's allowable release rates for the {{ v('qp_storms_yr') }} and {{ v('qf_storms_yr') }}
+   storms (natural condition; [Unified Sizing Criteria](unified-sizing-criteria.md)).
+2. Find the **10% point**: the point downstream where the site is {{ v('downstream_ten_pct') }} of the
+   total drainage area. Use StreamStats or a topographic map.
+3. Model existing conditions to the first tributary junction **at or beyond** the 10% point (fixes
+   the old example, which stops short of it). Include key existing detention elsewhere in the
+   watershed.
+4. Model post-development conditions with the proposed practices.
+5. Compare peaks (and timing) at the site outlet and at each tributary junction for each design storm.
+6. If peaks increase anywhere, redesign, or use one of the options below.
+
+- UPDATE: modeling with HEC-HMS, WinTR-20, SWMM or equivalent (not HEC-1 or old TR-20), NOAA Atlas 14
+  depths, a time step of {{ v('time_step_small_min') }} for small subareas, and channel routing per
+  [channel routing](../components/channel-routing.md). Tc accuracy matters more than CN for timing.
+- ADD: a "10% point finder" and a junction comparison worksheet (pre vs post peaks, pass/fail).
+  *(proposed addition)*
+
+**If downstream peaks increase**
+
+- Options from the old text, each to be **reviewed against current Iowa law** (the 2024 legislation
+  limiting local post-construction requirements may affect fees and waivers; open issue):
+  redesign the detention (often release faster, not slower); add volume reduction; downstream
+  conveyance improvements with the local government; flow easements to the 10% point; regional
+  detention or a fee in lieu.
+- KEEP: even if overbank control is waived, WQv, CPv and Qf still apply.
+
+**Worked example**
+
+- ADD: an Iowa example with real drainage areas (replacing the Georgia sites A and B), showing a case
+  where detention helps and one where it raises the downstream peak.
+
+**Cross-cutting**
+
+- :material-snowflake: **Winter:** spring snowmelt on frozen ground is a real Iowa downstream flood
+  driver and is not captured by single-event design storms; note it as a limitation.
+  *(proposed addition)*
+- Larger storms: link [larger storms and changing rainfall](../planning/principles/larger-storms.md).
+- Cumulative effects of many small basins and downstream channel erosion (CPv) checks: add a short
+  discussion. *(proposed addition)*
+- Submittal checklist: what to include in the [stormwater management plan](../plans/stormwater-management-plan.md).
+
+## What the current text says
+
+- (old text) Controlling the site peak does not always protect downstream; it can make things worse
+  because of timing and added volume.
+- (old text) Ten-percent rule: a detention facility's zone of influence ends where the site is 10%
+  of the total drainage area.
+- (old text) Six steps: set the site target peak; find the 10% point; model existing peaks and
+  timing at each tributary junction from the pond outlet to the first junction beyond the 10% point;
+  model post-development; design so the peak does not increase at the outlet or any junction; if it
+  does, redesign or use an option.
+- (old text) Options: the local authority may waive overbank control (possibly with a fee in lieu
+  toward regional detention or conveyance); downstream conveyance improvements; flow easements to
+  the 10% point.
+- (old text) WQv, CPv and Qf must still be met if overbank control is waived.
+- Replaced by a current chapter: the old text names the 5-year storm ("Qp5") and in Step 5 the
+  25-year storm as the overbank storm; the current criterion is the {{ v('qp_storms_yr') }} storms
+  held to natural-condition rates (resolved contradiction on the overbank design storm).
+- (old text) The example (from Georgia) models with HEC-1 and TR-20, which are superseded.
+
+## Updates needed
+
+- **High priority** (lead's list): short, borrowed, internally inconsistent, and in conflict with
+  the current design storms.
+- The example stops at the 80-acre junction, before the 100-acre 10% point, although Step 3 says to
+  go beyond it (superseded on conversion).
+- Waiver rule differs between 1.04 and 1.05 (open issue).
+- Waiver, fee-in-lieu and easement options need review against the 2024 Iowa legislation (open
+  issue).
+- Superseded software (HEC-1, TR-20); no mention of time step, Atlas 14 or routing method.
+- No Iowa example; borrowed Georgia figures need redrawing and permission.
+- The ten-percent step is also in the old routing section (C3-S10 §G); keep it only here.
+- Gaps: volume reduction as the fix, cumulative effects, channel erosion, snowmelt.
+
+## Related pages
+
+- [Unified Sizing Criteria](unified-sizing-criteria.md)
+- [Modeling software](modeling-software.md)
+- [Channel routing](../components/channel-routing.md)
+- [Storage and detention overview](../detention/index.md)
+- [Regulations and permits](../stormwater-in-iowa/regulations.md)
+- [For local jurisdictions](../stormwater-in-iowa/jurisdictions.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

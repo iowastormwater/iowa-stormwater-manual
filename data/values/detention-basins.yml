@@ -113,10 +113,11 @@
   group: Detention
   value: 50
   units: 'ft'
-  status: adopted
+  status: conflict
+  conflict: C-132
   applies_to: ['9.3', '9.4']
   source: '9.09; 9.10; 9.11 (2019)'
-  notes: 'Infiltration practices use 100 ft (setback_septic_ft).'
+  notes: 'Permeable pavement (8) and older infiltration sections use 100 ft (setback_septic_ft). See C-132.'
 
 - id: db_dam_crown_ft
   name: 'Rise from the centre to the outer edge of the dam crest'
@@ -377,9 +378,11 @@
   group: Vegetation establishment
   value: 8
   units: 'in'
-  status: adopted
+  status: conflict
+  conflict: C-136
   applies_to: ['9.3', '9.4', '9.5']
   source: '9.09; 9.10; 9.11 (2019)'
+  notes: 'Chapter 11 mows at 3-6 in first, then 6-12 in (veg_y1_first_mow_height_in). See C-136.'
 
 - id: db_mow_height_yr23_in
   name: 'Lowest cutting height in native seeding areas, years two and three'
@@ -624,10 +627,11 @@
   group: Detention
   value: 6
   units: 'H:1V'
-  status: adopted
+  status: conflict
+  conflict: C-133
   applies_to: ['9.4']
   source: '9.11 p. 13 (2019)'
-  notes: '9.11 Figures 9.11-1-7 and 9.11-1-8 apply 6:1 below the CPv high water instead.'
+  notes: '9.11 Figures 9.11-1-7 and 9.11-1-8 apply 6:1 below the CPv high water instead. See C-133.'
 
 - id: db_pond_near_pool_distance_ft
   name: 'Band around the normal pool where slopes are 8:1 or flatter'
@@ -652,10 +656,11 @@
   group: Detention
   value: 3
   units: 'in'
-  status: adopted
+  status: conflict
+  conflict: C-134
   applies_to: ['9.4', '11.3']
   source: '9.11 (2019)'
-  notes: '9.09 and 9.10 show 3-4 in; 9.04 allows up to 4 in.'
+  notes: '9.09 and 9.10 show 3-4 in; 9.04 allows up to 4 in. See C-134.'
 
 - id: db_path_veg_height_max_in
   name: 'Mow unpaved maintenance paths to keep vegetation below this height'

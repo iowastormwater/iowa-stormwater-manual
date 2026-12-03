@@ -37,10 +37,11 @@
   group: Overland flow and buffers
   value: 3
   units: H:1V
-  status: proposed
+  status: conflict
+  conflict: C-130
   applies_to: ['4.3', '2.3']
   source: '1.04 #4 (2024) 3:1; 3.01 Table 3.01-3.3 and Figure 3.01-3.4 (2019) 4:1 maximum'
-  notes: New contradiction between two current sections (reported for the register). Shown value is the newer 1.04 text; 3.01 says 4:1.
+  notes: 'Shown value is the newer 1.04 text (3:1); 3.01 says 4:1. See C-130.'
 
 - id: usc_buffer_extra_setback_ft
   name: Extra setback inside the buffer easement beyond all other buffer elements

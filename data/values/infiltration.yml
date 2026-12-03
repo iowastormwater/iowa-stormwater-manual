@@ -66,10 +66,11 @@
   group: Infiltration
   value: 100
   units: ft
-  status: adopted
+  status: conflict
+  conflict: C-132
   applies_to: ['7.2', '7.5']
   source: 8 (2019); 7.05 (2009)
-  notes: Detention sections use 50 ft for basins that do not infiltrate.
+  notes: 'Detention basins and wetlands use 50 ft (db_setback_septic_ft, dx_setback_septic_ft). See C-132.'
 
 - id: setback_surface_water_ft
   name: Setback from surface water for infiltrating practices
@@ -126,7 +127,7 @@
   units: in/hr
   status: conflict
   conflict: C-033
-  applies_to: ['7.2', '7.3', '7.4']
+  applies_to: ['7.2', '7.3', '7.4', '7.5']
   source: 7.01, 7.05, 7.08 (2009)
   notes: No current section states it; 7.01 also uses 0.52. Permeable pavement needs an underdrain below 1 in/hr. See C-033.
 

@@ -308,6 +308,8 @@
     where: 7.06 p. 10 (2020)
   - value: Planters with trees 45-55% sand, 35-45% topsoil, 0-10% compost, 36-60 in deep
     where: 7.04 p. 22 (2024)
+  - value: 7.04 cites 7.06 Table C5-S4-7 as the source of its tree mix, but that table gives 50/40/10, not the 45-55/35-45/0-10 ranges
+    where: 7.04 (2024); 7.06 Table C5-S4-7 (2020)
   - value: Bioswale media 6-12 in; example mix 80% sand / 20% compost (outside its own 0-10% compost range)
     where: 7.07 (2016) (unverified)
   - value: Bioretention 75-90% sand; dry swale 60-80% sand plus compost
@@ -379,20 +381,24 @@
     where: 5.04 (2024); 9.08 p. 22 (2021); 9.09-9.11 (2019)
   - value: Path optional if every point is within 40 ft of a staging point
     where: 9.09 p. 16 (2019)
-  recommendation: Adopt one access-path standard on the maintenance page and link every practice to it.
+  recommendation: "Adopt one access-path standard on the maintenance page and link every practice to it. Note (2026-12-03): the 1.04 15 ft width applies to paths along streams and drainageways (stream buffers), while 12 ft applies to paths to practices (forebays, basins, wetlands), so this may not be a true conflict. If the committee agrees, state both widths, each with its use, and close this item."
   decision: null
 
 - id: C-023
   topic: Smallest orifice allowed (and when to use a perforated riser or drilled cap)
   category: criteria
   severity: medium
-  sections: ['3.02', '9.08', '9.09', '9.10', '9.13', '9.04']
-  pages: [stormwater-in-iowa/jurisdictions.md]
+  sections: ['3.02', '9.08', '9.09', '9.10', '9.13', '9.04', '7.04']
+  pages: [stormwater-in-iowa/jurisdictions.md, filtration/planters-tree-trenches.md]
   values:
   - value: 3 in minimum; exceeding the CPv rate is acceptable
     where: 3.02 p. 4 (2023); 9.13 p. 40 (2024); 9.08 (2021)
   - value: Avoid orifices under 4 in (use a drilled cap or perforated riser)
     where: 9.09 p. 22; 9.10 p. 30 (2019); 9.04 p. 15 (2021); Engineering Technical Documents
+  - value: Typical minimum 3 in; as small as 1 in on underdrains with no direct surface flow; Example 11 sizes a 0.74 in orifice (below both)
+    where: 7.04 p. 33 and Example 11 (2024)
+  - value: Put an orifice cap on any underdrain larger than 4 in (a pipe-size trigger, unlike the 4 in orifice-size trigger for drilled caps)
+    where: 7.04 p. 33 (2024)
   recommendation: Adopt one minimum orifice size and one rule for smaller openings on the outlet page (11.3).
   decision: null
 
@@ -478,6 +484,8 @@
     where: 8 Tables C8-S1-1, -8, -9 (2019)
   - value: 6 in collectors and 4 in laterals; no porous asphalt bedding; no pervious concrete storage layer; paver bedding 1.5-2 in
     where: Specifications (2023)
+  - value: Porous asphalt bedding labeled "2 in max" in Detail 3, vs 2 in in the tables
+    where: 8 Detail 3 (2019)
   recommendation: Make the specifications and Chapter 8 use one shared materials table and correct whichever is wrong.
   decision: null
 
@@ -495,6 +503,10 @@
     where: 8 p. 16, 27
   - value: Observation wells recommended for large sites vs at least one required for all
     where: 8 p. 8, 32-33
+  - value: '"Typical target retention time" of 12-48 hr in the design example, beside the drawdown times above'
+    where: 8 design example (2019)
+  - value: Snow storage on adjacent grass (8.3.3) vs the spring maintenance schedule and no-stockpile rules
+    where: 8 (2019) section 8.3.3 and maintenance schedule
   recommendation: Put the permeable pavement criteria in one tagged design-criteria table and remove the conflicting repeats.
   decision: null
 
@@ -1075,11 +1087,13 @@
   topic: Dam safety permit thresholds
   category: policy
   severity: low
-  sections: ['1.04', '9.08', '9.04']
+  sections: ['1.04', '9.08', '9.04', '1.03']
   pages: [components/embankments.md]
   values:
   - value: DNR approval for 18 ac-ft or more
     where: Superseded old 1.04 in 7380 (2009)
+  - value: Dam permit needed at 18 ac-ft (needs checking against current DNR rules)
+    where: 1.03 (2009)
   - value: 'Form 542-1014 thresholds: 50 ac-ft/5 ft; 18 ac-ft permanent/5 ft; 10 sq mi; 10 ac-ft and 10 ft near a city'
     where: 9.08 (2021)
   - value: 567 IAC 71.3 and Tech Bulletin 16 quoted from the DNR web
@@ -1424,7 +1438,7 @@
   pages: [stormwater-in-iowa/jurisdictions.md, components/outfalls.md]
   values:
   - value: Riprap D50 equation uses W where Q is meant
-    where: Engineering Technical Documents (unverified)
+    where: Engineering Technical Documents (confirmed 2026-12-03; corrected in a Correction box on components/outfalls.md)
   - value: Red level written as "2- to 100-year" and "5-year to 100-year"
     where: Engineering Technical Documents
   recommendation: Correct the template when its defaults are moved into the manual.
@@ -1587,7 +1601,7 @@
   topic: Design emphasis levels defined and used inconsistently
   category: terminology
   severity: medium
-  sections: [3.01-7, '5.02', '5.03', '5.04', '9.13', '9.08']
+  sections: [3.01-7, '5.02', '5.03', '5.04', '9.13', '9.08', '9.09', '9.10', '9.11']
   pages: [about/emphasis-levels.md]
   values:
   - value: Essential / Target / Advisory
@@ -1598,6 +1612,10 @@
     where: 9.13 (2024)
   - value: Checklist category differs from body (e.g. underdrain rule TARGET in body, ESSENTIAL in checklist)
     where: 5.02-5.04 appendices (2024)
+  - value: Grass swale bottom width ESSENTIAL in the body, TARGET in the appendix; filter strip groundwater/underdrain ESSENTIAL rule missing from the appendix
+    where: 5.02; 5.03 (2024)
+  - value: Stable outfalls ESSENTIAL in 9.09 but TARGET in 9.10
+    where: 9.09; 9.10 (2019)
   recommendation: Define the levels once (1.3) and generate checklists from the tagged text so they cannot drift.
   decision: null
 
@@ -1745,6 +1763,8 @@
     where: 8 p. 13-26 (2019)
   - value: '"Chapter 3, Section 6", "8.1.D", "Chapter 5, Section 8" for SQR, "Table C8-x"'
     where: 9.08-9.11 (2019-2021)
+  - value: '"see Chapter 7" for dam safety (old numbering; now on the embankments page)'
+    where: 9.08 (2021)
   - value: '"Equation C3-S6-3", "Table C5-S6-6", "currently Chater 5, Section 6"'
     where: 5.02; 5.03 (2024)
   - value: '"Equation 7.02-8-1", "Table 7.08-2"'
@@ -1874,7 +1894,448 @@
     where: 1.05 (2020)
   - value: Template tables numbered 1-18 vs 1.05-3.1 to 3.19
     where: SWMP template (2020)
+  - value: Tables 1.05-3.1 and 1.05-3.4 both titled "Existing Site Conditions" (3.1 is a site area summary)
+    where: 1.05 (2020)
   recommendation: Generate table numbers from one source for the web form and the template.
   decision: "Fix during conversion (2026-12-02): correct it on the web page and show the correction in a Correction box. No committee decision needed."
   resolved_by: fix
 
+
+# Added 2026-12-03 from the page conversions (integration notes). Numbered in the order found, after C-120.
+
+- id: C-121
+  topic: Rational method runoff coefficient may be adjusted for storm frequency twice
+  category: calculation error
+  severity: medium
+  sections: ['2.04']
+  pages: [hydrology/rational-method.md]
+  values:
+  - value: C table has separate 5-, 10- and 100-year columns
+    where: 2.04 (2009 text)
+  - value: Frequency factor Cf of 1.1 (25-yr), 1.2 (50-yr) and 1.25 (100-yr) applied to C as well
+    where: 2.04 (2009 text)
+  recommendation: Use one C table (for example the SUDAS Iowa table) and say exactly when Cf applies, so the frequency adjustment is made once.
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
+
+- id: C-122
+  topic: Phosphate described as a cation held by cation exchange
+  category: terminology
+  severity: low
+  sections: ['4.01']
+  pages: [planning/choosing-practices.md]
+  values:
+  - value: Phosphate held in soil by cation exchange
+    where: Old Chapter 4, 4.01 (2009)
+  - value: Phosphate is an anion; soils hold it mainly by sorption to iron, aluminum and calcium minerals
+    where: Standard soil chemistry
+  recommendation: Correct the chemistry if the pollutant-removal text is carried forward.
+  decision: 'Superseded (lead, 2026-12-02): old chapter will be replaced by current guidance when converted; fix only if the old text is carried forward.'
+  resolved_by: rule
+
+- id: C-123
+  topic: Standpipe transition-head equation missing the square root of 2g
+  category: calculation error
+  severity: medium
+  sections: ['9.04']
+  pages: [components/outlets.md]
+  values:
+  - value: h_T = C_o A_o / (C_w L), printed without sqrt(2g); understates the transition head about 8 times
+    where: 9.04 Equation 9.04-4.8 (2021)
+  - value: Setting the 9.04 orifice and weir equations equal gives h_T = [C_o A_o sqrt(2g) / (C_w L)]^2
+    where: Derived from 9.04 Equations 9.04-2.2 and 9.04-3.5
+  recommendation: Use the corrected equation on the outlets page (11.3).
+  decision: "Fix during conversion (2026-12-03): corrected on the web page in a Correction box. No committee decision needed."
+  resolved_by: fix
+
+- id: C-124
+  topic: Table errors in the outlet controls section
+  category: calculation error
+  severity: low
+  sections: ['9.04']
+  pages: [components/outlets.md]
+  values:
+  - value: Cells printed as "±" where the hole size does not fit the riser
+    where: 9.04 Table 9.04-2.1 (2021)
+  - value: Weir coefficient 2.27 breaks the pattern of its row and column; likely 2.72
+    where: 9.04 Table 9.04-3.1 (2021)
+  recommendation: Show "–" for cells that do not apply; check the 2.27 cell against the source table (Brater and King).
+  decision: "Fix during conversion (2026-12-03): corrected on the web page in a Correction box. No committee decision needed."
+  resolved_by: fix
+
+- id: C-125
+  topic: Wrong equation and figure numbers in the outlet controls section
+  category: cross-reference
+  severity: low
+  sections: ['9.04']
+  pages: [components/outlets.md]
+  values:
+  - value: '"Equation C3-S12-2" and "Equation 9.04-3-1" for the weir equation (9.04-3.5); proportional-weir equation also numbered 9.04-3.5'
+    where: 9.04 (2021)
+  - value: '"Figure 9.01-2-3" for Figure 9.04-2.3; "Equation 9.04-2.1" (perforated riser) for the orifice equation 9.04-2.2; "Figure 9.04-2-2" for the McEnroe variables in Figure 9.04-2-1'
+    where: 9.04 (2021)
+  recommendation: Replace the numbers with links on the outlets page.
+  decision: "Fix during conversion (2026-12-03): corrected on the web page in a Correction box. No committee decision needed."
+  resolved_by: fix
+
+- id: C-126
+  topic: Editing placeholder and undefined symbols in the storage routing section
+  category: calculation error
+  severity: low
+  sections: ['9.03']
+  pages: [components/storage-routing.md]
+  values:
+  - value: '"{design} events" left in item 6.4 of the documentation list'
+    where: 9.03 (2019)
+  - value: Watershed-inch equation printed without defining its symbols
+    where: 9.03 (2019)
+  recommendation: Remove the placeholder and define the symbols on the storage routing page (11.5).
+  decision: "Fix during conversion (2026-12-03): corrected on the web page in a Correction box. No committee decision needed."
+  resolved_by: fix
+
+- id: C-127
+  topic: Paver joint and void filler gradation misnamed in the specifications
+  category: criteria
+  severity: low
+  sections: ['8']
+  pages: [plans/specifications.md]
+  values:
+  - value: Iowa DOT 4125 "Gradation No. 21 (AASHTO M 43/ASTM D 448, Size 1)"; ASTM Size 1 is a 2.5-3.5 in stone
+    where: Specifications, PICP section (2023)
+  - value: ASTM No. 8 (Gradation No. 21)
+    where: Specifications elsewhere (2023); 8 (2019)
+  recommendation: Read "ASTM No. 8" in the PICP specification.
+  decision: "Fix during conversion (2026-12-03): corrected on the web page in a Correction box. No committee decision needed."
+  resolved_by: fix
+
+- id: C-128
+  topic: Constructed wetland design example errors
+  category: calculation error
+  severity: medium
+  sections: ['9.08']
+  pages: [detention/wetlands.md]
+  values:
+  - value: '"108.19 cfs during the 10-year event (> 94.8 cfs, NOT OK)"; 94.8 cfs is the 100-year allowable rate'
+    where: 9.08 example Step 6E-F (2021)
+  - value: Total WQv 207,330 cf (Step 3) vs 207,346 cf (Step 4)
+    where: 9.08 example (2021)
+  - value: High-water depth table captioned "Example project time of concentration data"
+    where: 9.08 Table 9.08-1-1 (2021)
+  recommendation: Read "100-year event" in Step 6E-F and use one WQv figure; retitle the table.
+  decision: "Fix during conversion (2026-12-03): corrected on the web page in a Correction box. No committee decision needed."
+  resolved_by: fix
+
+- id: C-129
+  topic: Underground detention example errors
+  category: calculation error
+  severity: low
+  sections: ['9.13']
+  pages: [detention/underground.md]
+  values:
+  - value: 9,046 cf / 19.6 cf/lf = 461.5 lf, printed 461 lf (other lengths are rounded up; 462 lf holds the full volume)
+    where: 9.13 Example 1, Table 9.13-2-5 (2024)
+  - value: CPv runoff "volume ... is 8.2 cubic feet per second" (8.2 cfs is the peak rate; the volume is about 17,300 cf)
+    where: 9.13 Example 1, Step 4b (2024)
+  recommendation: Round up to 462 lf and separate rate from volume in Step 4b.
+  decision: "Fix during conversion (2026-12-03): corrected on the web page in a Correction box. No committee decision needed."
+  resolved_by: fix
+
+- id: C-130
+  topic: Stable slope projected from the stream bank toe to set stream buffer width
+  category: criteria
+  severity: medium
+  sections: ['3.01', '1.04']
+  pages: [hydrology/unified-sizing-criteria.md, stormwater-in-iowa/jurisdictions.md]
+  values:
+  - value: 4:1 maximum from the lowest creek elevation
+    where: 3.01 Table 3.01-3.3 and Figure 3.01-3.4 (2019)
+  - value: 3:1
+    where: 1.04 guideline #4 (2024)
+  recommendation: Adopt one projection slope on the Unified Sizing Criteria page (4.3) and have 1.04 and 3.01 point to it. The web page currently shows 3:1 (the newer 1.04).
+  decision: null
+
+- id: C-131
+  topic: How to offset direct discharge areas
+  category: policy
+  severity: low
+  sections: ['1.05', '3.01']
+  pages: [plans/stormwater-management-plan.md, hydrology/unified-sizing-criteria.md]
+  values:
+  - value: Reduce the allowable release from on-site practices to offset areas that leave untreated
+    where: 1.05 Part IV.B (2020)
+  - value: Offsetting by lowering a basin's release "does not work" for water quality or CPv; keep direct discharge small and let each jurisdiction set a policy
+    where: 3.01-5.A (2019)
+  recommendation: State on the Unified Sizing Criteria page which storms may be offset by a lower release (flood storms only) and which may not (WQv, CPv), and have the plan template follow it.
+  decision: null
+
+- id: C-132
+  topic: Setback from septic tanks and drain fields
+  category: criteria
+  severity: medium
+  sections: ['8', '9.08', '9.09', '9.10', '9.11']
+  pages: [planning/principles/groundwater.md, infiltration/site-evaluation.md]
+  values:
+  - value: 100 ft
+    where: 8 (2019) (permeable pavement); 7.05 (2009)
+  - value: 50 ft from the 100-year high water or dam toe
+    where: 9.08 p. 11 (2021); 9.09-9.11 (2019)
+  recommendation: Put one setback table on the groundwater page with separate rows for infiltrating and non-infiltrating practices, if two values are intended, and check them against Iowa onsite wastewater rules.
+  decision: null
+
+- id: C-133
+  topic: Which high water sets the wet pond 6:1 perimeter slope
+  category: criteria
+  severity: medium
+  sections: ['9.11']
+  pages: [detention/wet-ponds.md]
+  values:
+  - value: 6:1 or flatter below the 10-year high water
+    where: 9.11 p. 13 text (2019)
+  - value: 6:1 below the CPv high water
+    where: 9.11 Figures 9.11-1-7 and 9.11-1-8 (2019)
+  recommendation: Decide the reference level and fix the text or the figures. The web page follows the text (10-year).
+  decision: null
+
+- id: C-134
+  topic: Trash rack and grate bar spacing
+  category: criteria
+  severity: low
+  sections: ['9.04', '9.08', '9.09', '9.10', '9.11']
+  pages: [components/outlets.md, detention/wet-ponds.md, detention/wetlands.md]
+  values:
+  - value: 3 in bars on pond intakes
+    where: 9.11 (2019)
+  - value: 3-4 in
+    where: 9.09; 9.10 figures (2019)
+  - value: Up to 4 in where public entrapment is a concern; up to 6 in for larger pipes; under 3 in tends to clog
+    where: 9.04-7.A (2021)
+  - value: Grate openings at least 3 in
+    where: 9.08 p. 19 (2021)
+  recommendation: Put one bar-spacing rule on the outlets page (11.3), with the purpose of each limit (fish, clogging, entrapment), and link the practices to it.
+  decision: null
+
+- id: C-135
+  topic: Wet pond rating for recharge volume (Rev)
+  category: policy
+  severity: low
+  sections: ['9.01', '9.11']
+  pages: [detention/index.md, detention/wet-ponds.md]
+  values:
+  - value: '"PO" (possible application) for Rev'
+    where: 9.01 practice table (2019)
+  - value: Wet ponds do not reduce runoff volume; pair with other practices for Rev (Advisory)
+    where: 9.11 (2019)
+  recommendation: Align the 9.01 table with the 9.11 text (for example "AD" or "NA" for Rev unless evaporation is counted with a water balance).
+  decision: null
+
+- id: C-136
+  topic: Mowing height for native seedings in year 1
+  category: criteria
+  severity: medium
+  sections: ['11', '9.08', '9.09', '9.10', '9.11']
+  pages: [planning/vegetation.md, planning/principles/maintenance.md]
+  values:
+  - value: First management mowing at 3-6 in, later mowings 6-12 in
+    where: 11-4.B Year 1, p. 36 (2024 draft)
+  - value: Lowest cutting height 8 in in year 1
+    where: 9.08 (2021); 9.09-9.11 (2019)
+  recommendation: Adopt one year-1 mowing schedule on the vegetation page (3.4) and link the detention practices to it.
+  decision: null
+
+- id: C-137
+  topic: Prescribed burn window overlaps the no-burn nesting season
+  category: criteria
+  severity: medium
+  sections: ['11']
+  pages: [planning/vegetation.md]
+  values:
+  - value: Burn window July 15 - August 31
+    where: 11 Exhibit 11-4-1 (2024 draft)
+  - value: Primary nesting season, do not burn, May 15 - August 1
+    where: 11-4.A, p. 35 (2024 draft)
+  recommendation: Start the late-summer window on August 1 (or state the exception) so the exhibit and text agree. The web page says not to start late-summer burns before August 1 until decided.
+  decision: null
+
+- id: C-138
+  topic: Seed mix totals that do not match the species listed
+  category: calculation error
+  severity: low
+  sections: ['11']
+  pages: [planning/vegetation.md]
+  values:
+  - value: 'Mix #5 forbs add up to 18.59 oz/ac and 21.76 seeds/sf; printed 29.22 oz/ac and 23.26 seeds/sf'
+    where: 11 seed mix tables (2024 draft)
+  - value: 'Mix #6 forbs add up to 21.55 oz/ac and 23.12 seeds/sf; printed 28.22 oz/ac and 23.57 seeds/sf'
+    where: 11 seed mix tables (2024 draft)
+  recommendation: Check the source spreadsheets to see whether species were dropped or the totals are wrong, then correct the tables.
+  decision: null
+
+- id: C-139
+  topic: Establishment period in the planting checklists
+  category: criteria
+  severity: low
+  sections: ['11']
+  pages: [planning/vegetation.md]
+  values:
+  - value: Live plant checklist asks who maintains the planting in the first year only
+    where: 11 checklist (2024 draft)
+  - value: Seeding checklist asks about the first two years
+    where: 11 checklist (2024 draft)
+  - value: Text recommends 3 years of establishment care
+    where: 11 (2024 draft); 9.08-9.11
+  recommendation: Use one establishment period in the text and both checklists.
+  decision: null
+
+- id: C-140
+  topic: Experience required of native vegetation contractors
+  category: criteria
+  severity: low
+  sections: ['11', '9.08', '9.09', '9.10', '9.11']
+  pages: [planning/vegetation.md, planning/principles/maintenance.md]
+  values:
+  - value: Field supervisor with 5 years of Iowa restoration and vegetation management experience
+    where: 11-3.A sample bid language, p. 23 (2024 draft)
+  - value: Crews with 3 years or more preferred
+    where: 9.08 (2021); 9.09-9.11 (2019)
+  recommendation: Different roles (supervisor vs crew), but state both in one place on the vegetation page so they read as one rule.
+  decision: null
+
+- id: C-141
+  topic: Native planting maintenance stated in some detention sections but not others
+  category: criteria
+  severity: low
+  sections: ['9.08', '9.09', '9.10', '9.11']
+  pages: [planning/principles/maintenance.md]
+  values:
+  - value: Mow native seeding areas at least 3 times a year during establishment
+    where: 9.08 only (2021)
+  - value: Remove long cuttings that fall near the water
+    where: 9.08 (2021); 9.11 (2019); not in 9.09 or 9.10
+  recommendation: Put one establishment and mowing schedule on the maintenance page and apply it to every basin type (with a note where a rule only matters near permanent water).
+  decision: null
+
+- id: C-142
+  topic: Depth of the deeper-water areas in a constructed wetland
+  category: criteria
+  severity: medium
+  sections: ['9.08']
+  pages: [detention/wetlands.md]
+  values:
+  - value: Deeper-water areas at least 5 ft deep (Target)
+    where: 9.08 p. 9, major design elements item 3 (2021)
+  - value: Deep pool zone 36 in or deeper
+    where: 9.08 p. 15 depth-zone table (2021)
+  recommendation: State one minimum depth for deep pools (or explain that 5 ft applies to a specific part, such as the micropool) on the wetlands page.
+  decision: null
+
+- id: C-143
+  topic: Basis for the wetland low marsh / high marsh balance
+  category: criteria
+  severity: medium
+  sections: ['9.08']
+  pages: [detention/wetlands.md]
+  values:
+  - value: Low and high marsh areas within 20% of each other, as a share of the permanent pool area
+    where: 9.08 p. 15 and design example (2021)
+  - value: Within 20% as a share of the marsh area
+    where: 9.08 Step 7, p. 28 (2021)
+  recommendation: Pick one basis and use it in the text, the example and the checklist. The web page uses the pool area.
+  decision: null
+
+- id: C-144
+  topic: Auxiliary spillway side slopes
+  category: criteria
+  severity: low
+  sections: ['9.04', '9.08']
+  pages: [components/outlets.md, components/embankments.md]
+  values:
+  - value: 3:1 maximum
+    where: 9.04-8 (2021)
+  - value: 4:1 preferred
+    where: 9.08 figure (2021)
+  recommendation: State 3:1 as the limit and 4:1 as preferred in one place (11.9), if both are intended.
+  decision: null
+
+- id: C-145
+  topic: Depth of an auxiliary spillway crest below the embankment crest
+  category: criteria
+  severity: low
+  sections: ['5.04', '9.04', '9.08', '9.09']
+  pages: [pretreatment/forebays.md, components/embankments.md]
+  values:
+  - value: 12 in or more (enough to contain the 10-year storm in the spillway)
+    where: 5.04-1 C, Options A and E (2024)
+  - value: 1.5 ft
+    where: 9.04 (2021); 9.08 (2021); 9.09 (2019)
+  recommendation: Confirm that forebay berms (internal) may use a smaller drop than basin embankments, and say so on the embankments page.
+  decision: null
+
+- id: C-146
+  topic: Sharp-crested weir coefficient
+  category: criteria
+  severity: low
+  sections: ['5.05', '9.04']
+  pages: [pretreatment/hydrodynamic-separators.md, components/outlets.md]
+  values:
+  - value: '3.3'
+    where: 5.05 bypass weir example (2024)
+  - value: '3.33'
+    where: 9.04 (2021)
+  recommendation: Use the 9.04 value from the design values register in all examples (the difference is rounding).
+  decision: null
+
+- id: C-147
+  topic: Which practices the forebay sizing rule covers
+  category: criteria
+  severity: low
+  sections: ['5.04']
+  pages: [pretreatment/forebays.md]
+  values:
+  - value: Forebay storage of at least 10% of the WQv not treated upstream, stated for dry and wet basins and stormwater wetlands
+    where: 5.04 sizing (2024)
+  - value: Typical uses include infiltration basins
+    where: 5.04 applications (2024)
+  recommendation: Say whether the 10% rule also applies ahead of infiltration basins (see also C-005 on pretreatment volumes).
+  decision: null
+
+- id: C-148
+  topic: Subgrade and fill compaction under permeable pavement
+  category: criteria
+  severity: low
+  sections: ['8']
+  pages: [plans/specifications.md, infiltration/permeable-pavement.md]
+  values:
+  - value: Fill compacted to 92% of standard Proctor; "do not over-compact"
+    where: Specifications pp. 30, 37, 41 (2023)
+  - value: Low-CBR subgrade that must be compacted, at least 95% standard Proctor
+    where: 8 p. 8 margin note (2019)
+  recommendation: Put one compaction rule in the shared materials table (see C-028), separating fill from native subgrade.
+  decision: null
+
+- id: C-149
+  topic: Salt deicer wording in the permeable pavement chapter
+  category: policy
+  severity: medium
+  sections: ['8']
+  pages: [infiltration/permeable-pavement.md, planning/principles/winter.md]
+  values:
+  - value: '"Environmentally sensitive salt deicers" and "alternative de-icing products" presented as acceptable'
+    where: 8 (2019)
+  - value: Avoid salt if at all possible; salts infiltrate to the subgrade and can pollute groundwater
+    where: 8.3.3 (2019)
+  recommendation: Adopt the low-salt wording of the winter principles page; all chloride deicers are salt. Decide whether salt is prohibited in wellhead protection areas, shallow aquifers and karst.
+  decision: null
+
+- id: C-150
+  topic: Combined storage in the wet pond example, near the dam permit threshold
+  category: calculation error
+  severity: low
+  sections: ['9.11']
+  pages: [detention/wet-ponds.md]
+  values:
+  - value: 2,170,727 cf combined temporary and permanent storage (printed)
+    where: 9.11 example (2019)
+  - value: About 2,150,000 cf from the example's own stage-storage tables
+    where: 9.11 example tables (2019)
+  recommendation: Recompute the total. Both figures are just under 50 ac-ft, so the no-permit conclusion holds, but the example should say how close it is. Not yet corrected in a Correction box on the web page.
+  decision: null

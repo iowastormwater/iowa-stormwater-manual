@@ -9,8 +9,8 @@ Updated at the end of every session.
 | --- | --- |
 | Organization recommendations | Done (Claude Doc, 2026-12-02); lead's first comments received |
 | Site skeleton (all pages, status labels, links to PDFs) | Done (prototype) |
-| Design values register and contradictions register | First version: 232 design values; 120 contradictions: 29 resolved by the lead's rule (newer chapters govern), 23 errors to fix during conversion, 68 need a committee decision |
-| Glossary with hover definitions | First version: 249 terms (25 with hover off) |
+| Design values register and contradictions register | First version: 701 design values; 150 contradictions: 31 resolved by the lead's rule (newer chapters govern), 30 errors fixed or to fix during conversion, 89 need a committee decision |
+| Glossary with hover definitions | 344 terms |
 | Sample converted page | 5.06 Catch basin sumps and inserts (5.6) |
 | Demo calculator | WQv calculator |
 | Publishing (GitHub Pages) | Live at https://iowastormwater.github.io/iowa-stormwater-manual/ (repository public; Pages source = GitHub Actions) |
@@ -129,4 +129,5 @@ legacy and new pages.
 - Registers built from the review notes and checked against the source text; unverified items are marked "(unverified)" in data/conflicts.yml.
 - Lead asked to simplify the front page for sharing and explain contradictions; done. Drafted a share email in the lead's voice (in chat; not sent).
 - Imported the unedited original text into 49 pages (scripts in `scripts/original-text/`). Only text confirmed visible by OCR is kept, so hidden PDF text is excluded; this also drops some table values and figure labels (about 1,300 lines of 71,000), noted on each page. Not imported: superseded old 1.04/1.05 in the old Ch 1 PDF, the SWMP Word template, glossary 9.14 (replaced by the site glossary), spreadsheets, and image-only NRI maps. After any re-import, search docs for hidden strings before committing.
+- 2026-12-03: Built out all chapters (11 parallel helpers): 34 current pages converted, 40 yellow outlines, shared construction/maintenance/safety/embankments/outfalls pages, 30 new contradictions, 95 glossary terms. Cleanup later: duplicate design-rate ids (ppx_design_rate_* vs o2_infil_design_rate_*, primary o2_); outlets.md could link 9.04-8 auxiliary spillway text to embankments.md.
 - Note: Material for MkDocs reaches end of life May 2027; its maintained successor is Zensical (reads mkdocs.yml). Plan a migration in 2027.

@@ -177,7 +177,7 @@
   value: 10
   units: '%'
   status: adopted
-  applies_to: ['8.3', '5.3', '11.8']
+  applies_to: ['8.3', '5.3', '11.8', '7.5']
   source: 7.06 Step 10 (2020); 5.03 (2024); checklists
 
 - id: iws_hrt_target_hr

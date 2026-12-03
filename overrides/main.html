@@ -8,6 +8,7 @@
     window.ISWMM_NOT_UPDATED = {{ config.extra.not_updated_pages | tojson }};
     function iswmmMarkNav() {
       document.querySelectorAll("a.md-nav__link[href]").forEach(function (a) {
+        if ((a.getAttribute("href") || "").charAt(0) === "#" || a.closest(".md-nav--secondary")) return;
         var path = new URL(a.href, location.href).pathname;
         var hit = window.ISWMM_NOT_UPDATED.some(function (p) { return p !== "/" && path.endsWith(p); });
         if (hit) { a.classList.add("iswmm-nav-notupdated"); a.title = "Not yet updated: outline of what this section should cover"; }

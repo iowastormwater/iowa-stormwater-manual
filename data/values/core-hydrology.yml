@@ -99,10 +99,10 @@
   group: Unified Sizing Criteria
   value: 72
   units: hr
-  status: proposed
+  status: adopted
   applies_to: ['4.3', '11.5']
-  source: Engineering Technical Documents; 9.03-3 (24-72 hr drawdown check)
-  notes: Not stated in 3.01; recommended in the technical documents template.
+  source: '9.03-3 (2019; 72 hr maximum drawdown); Engineering Technical Documents'
+  notes: 'Adopted: 9.03-3 states a 72 hr maximum. Not stated in 3.01.'
 
 - id: cpv_ponding_max_ft
   name: Maximum CPv ponding depth above the lowest outlet (allowable)

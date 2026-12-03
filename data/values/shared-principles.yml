@@ -55,9 +55,11 @@
   group: Vegetation establishment
   value: 8
   units: in
-  status: adopted
+  status: conflict
+  conflict: C-136
   applies_to: [3.6.2]
   source: 9.08 (2021); 9.09-9.11 (2019)
+  notes: 'Chapter 11 mows at 3-6 in first, then 6-12 in (veg_y1_first_mow_height_in). See C-136.'
 
 - id: sh_cut_height_years2_3_in
   name: Lowest cutting or trimming height in native planting areas, years 2 and 3
@@ -73,10 +75,11 @@
   group: Vegetation establishment
   value: 3
   units: per year
-  status: adopted
+  status: conflict
+  conflict: C-141
   applies_to: [3.6.2]
   source: 9.08 (2021)
-  notes: Stated in 9.08 only; 9.09-9.11 do not give a number.
+  notes: 'Stated in 9.08 only; 9.09-9.11 do not give a number. See C-141.'
 
 - id: sh_weed_cut_trigger_pct
   name: Weed share of plants in an area that triggers cutting, years 2 and 3

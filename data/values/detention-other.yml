@@ -64,10 +64,11 @@
   group: Detention
   value: 50
   units: ft
-  status: adopted
+  status: conflict
+  conflict: C-132
   applies_to: ['9.5', '9.3', '9.4']
   source: 9.08 p. 11 (2021); 9.09 p. 6 (2019)
-  notes: Infiltrating practices use 100 ft (setback_septic_ft).
+  notes: 'Permeable pavement (8) and older infiltration sections use 100 ft (setback_septic_ft). See C-132.'
 
 - id: dx_wetland_wqv_ed_max_pct
   name: Largest share of the WQv a retrofit wetland may handle as extended detention
@@ -92,19 +93,22 @@
   group: Detention
   value: 5
   units: ft
-  status: adopted
+  status: conflict
+  conflict: C-142
   applies_to: ['9.5']
   source: 9.08 p. 9 (2021)
-  notes: The depth-zone table defines the deep pool as 36 in or deeper. The two statements are not reconciled in 9.08.
+  notes: 'The depth-zone table defines the deep pool as 36 in or deeper (dx_wetland_deep_pool_depth_in). See C-142.'
 
 - id: dx_wetland_deep_pool_depth_in
   name: Wetland deep pool zone, depth below the permanent pool (this depth or more)
   group: Detention
   value: 36
   units: in
-  status: adopted
+  status: conflict
+  conflict: C-142
   applies_to: ['9.5']
   source: 9.08 p. 15 (2021)
+  notes: '9.08 p. 9 asks for deeper-water areas at least 5 ft deep (dx_wetland_deeper_water_ft). See C-142.'
 
 - id: dx_wetland_shallow_pool_depth_in
   name: Wetland shallow pool zone, depth below the permanent pool
@@ -147,10 +151,11 @@
   group: Detention
   value: 20
   units: '%'
-  status: adopted
+  status: conflict
+  conflict: C-143
   applies_to: ['9.5']
   source: 9.08 p. 15, 43 (2021)
-  notes: 9.08 p. 15 and the example measure it as a share of the permanent pool area; Step 7 (p. 28) says a share of the marsh area.
+  notes: '9.08 p. 15 and the example measure it as a share of the permanent pool area; Step 7 (p. 28) says a share of the marsh area. See C-143.'
 
 - id: dx_wetland_ed_zone_inundation_hr
   name: Typical inundation of the semi-wet (extended detention) zone after a storm
@@ -220,9 +225,11 @@
   group: Detention
   value: 3
   units: in
-  status: adopted
+  status: conflict
+  conflict: C-134
   applies_to: ['9.5']
   source: 9.08 p. 19 (2021)
+  notes: '9.04 sets trash rack spacing by purpose (3 in clogging, 4 in entrapment, 6 in larger pipes). See C-134.'
 
 - id: dx_spillway_velocity_max_fps
   name: Largest overflow and outlet velocity up to the 100-year storm (wetland spillways and outlets)

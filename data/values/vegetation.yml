@@ -495,10 +495,11 @@
   group: Native landscaping - maintenance
   value: 3-6
   units: in
-  status: adopted
+  status: conflict
+  conflict: C-136
   applies_to: ['3.4']
   source: 11-4.B Year 1 (p. 36)
-  notes: 9.08-9.11 set the lowest cutting height in year 1 at 8 in (sh_cut_height_year1_in). Not yet in the contradictions register.
+  notes: '9.08-9.11 set the lowest cutting height in year 1 at 8 in (sh_cut_height_year1_in). See C-136.'
 
 - id: veg_y1_later_mow_height_in
   name: Height of later management mowings in the first growing season
@@ -589,7 +590,8 @@
   group: Native landscaping - prescribed burning
   value: May 15 - Aug 1
   units: ''
-  status: adopted
+  status: conflict
+  conflict: C-137
   applies_to: ['3.4']
   source: 11-4.A Prescribed burning (p. 35)
-  notes: Exhibit 11-4-1 shows a 7/15-8/31 burn window that overlaps this.
+  notes: 'Exhibit 11-4-1 shows a July 15 - August 31 burn window that overlaps this. See C-137.'

@@ -62,10 +62,11 @@
   group: Detention
   value: 4
   units: in
-  status: adopted
+  status: conflict
+  conflict: C-134
   applies_to: ['11.3', 3.6.6]
   source: 9.04 (2021)
-  notes: 9.11 uses 3 in bars on pond intakes.
+  notes: '9.11 uses 3 in bars on pond intakes; 9.08 asks for grate openings of at least 3 in. See C-134.'
 
 - id: max_depth_cpv_pref_ft
   name: Maximum rise above the outlet or pool for CPv, preferred
@@ -128,9 +129,11 @@
   group: Detention
   value: 1.5
   units: ft
-  status: adopted
+  status: conflict
+  conflict: C-145
   applies_to: ['11.9', '9.3', '9.4', '9.5']
   source: 9.08 (2021); 9.09 (2019); workbooks
+  notes: 'Forebay spillways in 5.04 use 12 in (pt_forebay_spillway_drop_in). See C-145.'
 
 - id: aux_spillway_design_storm_yr
   name: Auxiliary spillway passes this storm without overtopping (small basins and retrofits)
@@ -441,10 +444,10 @@
   source: 9.12 (2019)
 
 - id: forebay_cleanout_years
-  name: Typical wetland forebay cleanout interval (or at half full)
+  name: Typical forebay cleanout interval (or at half full)
   group: Detention
   value: 5
   units: yr
   status: adopted
-  applies_to: ['9.5', 3.6.2]
+  applies_to: ['9.5', '9.3', '9.4', 3.6.2]
   source: 9.08 (2021)

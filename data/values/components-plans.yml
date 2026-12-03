@@ -177,9 +177,11 @@
   group: Outlets and routing
   value: 3
   units: H:1V
-  status: adopted
+  status: conflict
+  conflict: C-144
   applies_to: ['11.3', '11.9']
   source: 9.04-8 (2021)
+  notes: '9.08 figure shows 4:1 preferred. See C-144.'
 
 - id: cp_aux_spillway_bottom_width_min_ft
   name: Minimum bottom width of an earthen auxiliary spillway

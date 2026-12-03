@@ -402,10 +402,11 @@
   group: Pretreatment - forebays
   value: 12
   units: in
-  status: adopted
+  status: conflict
+  conflict: C-145
   applies_to: ["5.4"]
   source: "5.04-1 C, Options A and E (TARGET)"
-  notes: "Or more, as needed to contain the 10-year storm within the spillway. Basin spillways use 1.5 ft (aux_spillway_below_crest_ft)."
+  notes: 'Or more, as needed to contain the 10-year storm within the spillway. Basin spillways use 1.5 ft (aux_spillway_below_crest_ft). See C-145.'
 
 - id: pt_spillway_protection_crest_ft
   name: Distance scour protection covers the embankment crest on each side of a forebay spillway

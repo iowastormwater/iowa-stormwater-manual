@@ -80,6 +80,23 @@ prefer to give instructions first and react to a concrete prototype.
 6. Link shared material (WQv, construction, maintenance, setbacks) instead of repeating it.
 7. Update `data/pages.yml` (web: converted), PROJECT_LOG.md and `docs/about/whats-new.md`.
 
+## Two page formats (lead, 2026-12-03)
+
+- **Current sections** (committee-updated content exists): full conversion in the format of
+  `docs/pretreatment/catch-basin-sumps.md`. Remove the ORIGINAL-TEXT block once converted.
+- **Not-yet-updated sections** (legacy, partly updated, planned): an outline of what the updated
+  section should cover, highlighted yellow (banner and menu, automatic from `data/pages.yml`
+  status). Structure: H1; one-paragraph purpose; `!!! warning "Not yet updated"` box;
+  `## What the updated section should cover` (template headings with specific bullets: keep /
+  update / add, winter and low-salt woven in); `## What the current text says` (short summary of
+  the main rules so the page is usable now, labeled legacy); `## Updates needed` (outdated sources,
+  errors, gaps, research); `## Related pages`. The unedited original text stays below, collapsed.
+
+## Questions for the lead
+
+Keep a running list in PROJECT_LOG.md ("Questions for the lead"). When a choice is the lead's to
+make, use a sensible default, note it there, and keep working.
+
 ## Writing style
 
 Plain and direct. Short sentences. Numbers with units. No academic phrasing. Write for a city

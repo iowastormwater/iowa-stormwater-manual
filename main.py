@@ -106,6 +106,11 @@ def define_env(env):
     glossary = sorted(glossary, key=lambda t: t["term"].lower())
     _write_abbreviations([t for t in glossary if t.get("hover_enabled", True)])
 
+    # pages whose content has not been updated: highlighted yellow in the menu (see overrides/main.html)
+    env.conf["extra"]["not_updated_pages"] = [
+        "/" + p.replace("index.md", "").replace(".md", "/") for p, m in pages.items()
+        if m.get("status") in ("legacy", "planned", "partly-updated")]
+
     conflicts_by_id = {c["id"]: c for c in conflicts}
 
     # ---------- helpers ----------

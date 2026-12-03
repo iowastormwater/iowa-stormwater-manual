@@ -17,7 +17,18 @@ Updated at the end of every session.
 | Original text import | Done 2026-12-02: unedited visible text of 49 pages' source sections (1,328 PDF pages) pulled in under each outline (web status "imported") |
 | Phase 1 (foundations) onward | Not started |
 
-## Open items and questions for the lead
+## Questions for the lead (running list)
+
+Defaults in use until answered. Newest at the bottom.
+
+1. **Old text on not-yet-updated pages:** keep the unedited original text below the outline (collapsed), or remove it and link to the PDF? *Default: keep, collapsed.*
+2. **Merging sections:** combine 9.09 + 9.10 into one dry detention page, and 7.01 + 7.02 into one site evaluation and testing page? *Default: yes.*
+3. **Borderline sections:** treat 7.02 (revised 2025, old format) and 3.02 (partly updated 2023) as not updated (yellow outline), and convert 11 Native Landscaping (2024 draft 3) in full? *Default: yes.*
+4. **Review point:** convert all current sections, then review (vs. one chapter first)? *Default: all, then review.*
+5. **Section numbers:** new numbers (e.g., 9.3 Dry detention) are easy to confuse with old ones (e.g., 9.03 Storage routing). Keep, change, or drop numbers from titles? *Default: keep for now.*
+6. **Credits calculator:** your BMP Comparison Calculator credits 10/20 cf per tree; 7.04 gives about 4-24 cf per tree. It lowers CN by 8 or 13 points for soil restoration; the IDALS checklists use TR-55 poor/fair/good. Which approach should the manual use? Also: what exactly did the reviewer ask for on water quality?
+
+## Open items
 
 - [x] Make the repository public and turn on GitHub Pages (done 2026-12-02).
 - [ ] Committee reaction to the prototype structure and the sample page.

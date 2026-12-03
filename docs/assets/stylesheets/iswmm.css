@@ -60,10 +60,9 @@
 .iswmm-status__num { font-weight: 600; margin-left: 0.5em; opacity: 0.8; }
 .iswmm-status--current { border-color: #2e7d32; background: #edf7ee; }
 .iswmm-status--current .iswmm-status__label { background: #2e7d32; }
-.iswmm-status--partly-updated { border-color: #9e7c00; background: #fff8e1; }
-.iswmm-status--partly-updated .iswmm-status__label { background: #9e7c00; }
-.iswmm-status--legacy { border-color: #c75000; background: #fff1e6; }
-.iswmm-status--legacy .iswmm-status__label { background: #c75000; }
+.iswmm-status--partly-updated, .iswmm-status--legacy, .iswmm-status--planned { border-color: #e0b400 !important; background: #fff6c7 !important; }
+.iswmm-status--partly-updated .iswmm-status__label, .iswmm-status--legacy .iswmm-status__label,
+.iswmm-status--planned .iswmm-status__label { background: #f2c200 !important; color: #3a2f00 !important; }
 .iswmm-status--draft { border-color: var(--iswmm-cyan); background: var(--iswmm-pale); }
 .iswmm-status--draft .iswmm-status__label { background: #007bb0; }
 .iswmm-status--planned { border-color: #777; background: #f2f2f2; }
@@ -125,3 +124,8 @@
 
 /* Winter markers woven into design text */
 .md-typeset .winter { color: #0b6fa4; }
+
+/* Not-yet-updated pages: yellow in the navigation menu */
+.md-nav__link.iswmm-nav-notupdated { background: #fff6c7; border-left: 3px solid #f2c200; padding-left: 0.4em; border-radius: 2px; }
+[data-md-color-scheme="slate"] .md-nav__link.iswmm-nav-notupdated { background: #3d3410; }
+.iswmm-legend-yellow { background: #fff6c7; border-left: 3px solid #f2c200; padding: 0 0.4em; }

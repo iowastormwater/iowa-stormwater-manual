@@ -2,3 +2,17 @@
 {% block announce %}
   Working draft for committee review. Not an official Iowa DNR publication. Content, numbering and design values may change.
 {% endblock %}
+{% block scripts %}
+  {{ super() }}
+  <script>
+    window.ISWMM_NOT_UPDATED = {{ config.extra.not_updated_pages | tojson }};
+    function iswmmMarkNav() {
+      document.querySelectorAll("a.md-nav__link[href]").forEach(function (a) {
+        var path = new URL(a.href, location.href).pathname;
+        var hit = window.ISWMM_NOT_UPDATED.some(function (p) { return p !== "/" && path.endsWith(p); });
+        if (hit) { a.classList.add("iswmm-nav-notupdated"); a.title = "Not yet updated: outline of what this section should cover"; }
+      });
+    }
+    if (window.document$) { document$.subscribe(iswmmMarkNav); } else { document.addEventListener("DOMContentLoaded", iswmmMarkNav); }
+  </script>
+{% endblock %}

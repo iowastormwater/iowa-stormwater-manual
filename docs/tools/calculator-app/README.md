@@ -18,15 +18,25 @@ It is a planning and comparison tool, not a permit-grade routed model.
 shows the water quality volume still to treat and the recharge volume still to keep, against conventional
 development, and updates as each input changes.
 
-1. **Site:** name, total area, county (fills the 24-hour rainfall), soil group, land cover today, roofs and pavement
-   (ac), times of concentration.
-2. **Protect what's there** (proposed): woods (with condition and timber stand improvement), prairie, wetland and
-   stream buffer kept out of grading. Woods with timber stand improvement use the good-condition curve number;
-   prairie, wetland and buffer are modeled as meadow.
-3. **Restore:** lawn restored and its depth, organic matter (shared with the Assumptions tab), turf or cropland
-   converted to prairie, new and preserved trees.
-4. **Reduce:** roofs and pavement disconnected onto restored lawn (proposed; credited only when the limits box is
-   ticked, and only what the lawn's surplus storage holds), rainwater reuse (counted as a reuse practice).
+1. **Site:** name, county (fills the 24-hour rainfall), times of concentration (site-wide: one outlet), and a
+   **site areas** table (one row by default; "Add an area" for more, up to 8). Each site area has a name, area, soil
+   group, land cover today, **development type** and roofs and pavement (ac). Development types are "Enter roofs and
+   pavement myself", the eight NRCS TR-55 types (residential 1/8, 1/4, 1/3, 1/2, 1 and 2 ac lots, commercial,
+   industrial) and "Not developed (kept as is)". A TR-55 type fills roofs and pavement = its impervious % (Assumptions
+   tab, `CONFIG.jurisdiction.imperviousPct`, read with `TR55.imperviousFor`) × the area's developed part (area minus
+   natural areas kept in it); typing in the box switches the row to "Enter myself". The rest of the developed part is
+   modeled as lawn (separate sub-areas, so soil restoration is credited); TR-55's lot curve numbers assume lawns in
+   good condition, while unrestored lawn here is compacted, so the curve number is a bit higher than the TR-55 lot
+   table. A "Not developed" area is the same in all three scenarios (prairie conversion is allowed in this design).
+2. **Protect what's there** (proposed): woods, prairie, wetland and stream buffer kept out of grading, per site area
+   (one compact row per area when there is more than one). Woods condition and timber stand improvement are
+   site-wide. Woods with timber stand improvement use the good-condition curve number; prairie, wetland and buffer
+   are modeled as meadow.
+3. **Restore:** lawn restored and turf or cropland converted to prairie, per site area; restoration depth, organic
+   matter (shared with the Assumptions tab) and new and preserved trees are site-wide.
+4. **Reduce:** roofs and pavement disconnected onto restored lawn in a chosen site area (proposed; credited only when
+   the limits box is ticked, and only what the lawn's surplus storage holds), rainwater reuse (counted as a reuse
+   practice).
 5. **Treat what's left:** the remaining WQv and Rev, rough practice sizes, and the same Practices table as the
    scenario cards.
 6. **Summary:** existing, conventional and this design side by side (WQv, Rev, practice volume, curve number, 1- and
@@ -37,7 +47,9 @@ development, and updates as each input changes.
 The guided mode has no math of its own. `js/guided.js` turns the answers into three ordinary scenarios and runs them
 through `TR55.Engine.calculateScenario`, `TR55.UI.applyRainfallFactors`, `TR55.UI.computeWQ` (which calls
 `TR55.WQ.scenarioAccounting`) and `TR55.UI.detentionCf`, the same functions as Calculate & Compare. It follows the
-Methods card. "Conventional" is the same development with natural areas graded to lawn, no soil restoration, trees,
+Methods card. Each site area adds its own sub-areas with its own soil group (`G.landUse` splits each area,
+`G.build` assembles the scenarios; `G.normalize` also accepts the older single-area input). "Conventional" is the same
+development with each area's natural areas graded to lawn, the same roofs and pavement, no soil restoration, trees,
 disconnection or reuse. Lawn that is not restored is treated as compacted: one soil group worse under the curve number
 credit method, "poor" under the TR-55 condition method.
 
@@ -141,3 +153,15 @@ Following the project lead's decisions of 2026-12-03:
   and 106,500 cf vs 50,200 and 107,700 cf). At CN 86 the engine reproduces the page exactly. The parking-lot example
   on the disconnection page gives 495 cf held instead of 485 cf because the calculator uses 0.28 in/in × 8 in = 2.24 in
   where the page uses the 7.03 table's 2.22 in.
+
+## Site areas and development types (2026-12-03)
+
+- **Development types:** `CONFIG.jurisdiction.imperviousPct` now holds all eight NRCS TR-55 types (1/8, 1/4, 1/3, 1/2,
+  1 and 2 ac residential, commercial 85%, industrial 72%), editable on the Assumptions tab ("Impervious area by
+  development type"). `TR55.UI.DEV_TYPES` and `TR55.UI.devTypeLabel` give the list and labels.
+- **Site areas** in the guided mode (above). "Open in advanced view" combines sub-areas with the same cover, soil group
+  and treatment into one row and may load more than the 8 rows a card allows by hand.
+- **Validation: 104 tests.** New: 1/4-acre lots on 10 ac = 3.8 ac of roofs and pavement (3.04 ac with 2 ac of woods
+  kept; 5.0 ac with the Assumptions tab at 50%), lots = the same roofs and pavement entered by hand, a two-area site
+  (6 ac HSG B + 4 ac HSG C lots) = the Advanced tab with the same sub-areas typed in by hand (each scenario) and = Open
+  in advanced view, and two areas with the same soil group = one area (each scenario).

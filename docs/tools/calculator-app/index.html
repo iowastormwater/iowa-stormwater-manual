@@ -102,22 +102,46 @@
     <div class="gd-grid">
       <div class="form-group"><label for="gd-name">Project name</label>
         <input type="text" id="gd-name" placeholder="e.g. Prairie Ridge, phase 1"><div class="hint">Optional. Shows on the printout.</div></div>
-      <div class="form-group"><label for="gd-area">Total site area (ac)</label>
-        <input type="number" id="gd-area" min="0" step="0.1" value="10"><div class="hint">Everything inside the property line, including areas you keep natural.</div></div>
       <div class="form-group"><label for="gd-county">County</label>
         <select id="gd-county"><option value="__builtin">Central Iowa (calculator&rsquo;s built-in depths)</option></select>
         <div class="hint" id="gd-rain-text"></div></div>
-      <div class="form-group"><label for="gd-hsg">Main soil group (HSG)</label>
-        <select id="gd-hsg"></select><div class="hint">From the NRCS Web Soil Survey. Used for the whole site.</div></div>
-      <div class="form-group"><label for="gd-existing">Land cover today</label>
-        <select id="gd-existing"></select><div class="hint">The site before development, for the existing-condition reference that detention is sized to. Natural areas you keep (step 2) are counted separately. Some programs require meadow or good pasture here; check local rules.</div></div>
-      <div class="form-group"><label for="gd-imp">Roofs and pavement after development (ac)</label>
-        <input type="number" id="gd-imp" min="0" step="0.1" value="3.5"><div class="hint">Buildings, streets, drives, walks and parking. <span id="gd-imp-pct"></span></div></div>
+    </div>
+    <h4 style="margin-top:10px">Site areas</h4>
+    <p class="gd-lede">Everything inside the property line, including areas you keep natural. Most sites need one area.
+      Add an area where the soil group, the land cover today or the kind of development changes.</p>
+    <div class="gd-table-wrap">
+      <table class="gd-areas single" id="gd-areas">
+        <thead><tr>
+          <th scope="col" class="gda-c-name">Area name</th>
+          <th scope="col" class="gda-c-num">Area (ac)</th>
+          <th scope="col" class="gda-c-hsg">Soil group (HSG)</th>
+          <th scope="col">Land cover today</th>
+          <th scope="col">Development type</th>
+          <th scope="col" class="gda-c-imp">Roofs and pavement (ac)</th>
+          <th scope="col" class="gda-c-rm"><span class="sr-only">Remove</span></th>
+        </tr></thead>
+        <tbody id="gd-areas-body"></tbody>
+      </table>
+    </div>
+    <div class="gd-area-tools"><button type="button" class="btn btn-sm btn-outline" id="gd-add-area">+ Add an area</button>
+      <span class="hint" id="gd-area-total"></span></div>
+    <ul class="gd-hints">
+      <li><strong>Soil group:</strong> from the NRCS Web Soil Survey.</li>
+      <li><strong>Land cover today:</strong> the site before development, for the existing-condition reference that detention is
+        sized to. Natural areas you keep (step 2) are counted separately. Some programs require meadow or good pasture here; check local rules.</li>
+      <li><strong>Development type:</strong> fills in roofs and pavement (buildings, streets, drives, walks and parking) from the NRCS
+        TR-55 percentage for that type, applied to the part of the area you develop. Or enter roofs and pavement yourself; typing a number
+        switches the row to &ldquo;Enter myself&rdquo;. The rest of the developed part is modeled as lawn, so soil restoration can be credited.
+        TR-55&rsquo;s lot curve numbers assume lawns in good condition; the calculator treats lawn that is not restored as compacted, so its
+        curve number is a bit higher than the TR-55 lot table.</li>
+    </ul>
+    <div class="gd-grid">
       <div class="form-group"><label for="gd-tc-pre">Time of concentration today (min)</label>
         <input type="number" id="gd-tc-pre" min="6" step="1" value="30"><div class="hint">Travel time for runoff from the farthest point. The Advanced tab has a helper.</div></div>
       <div class="form-group"><label for="gd-tc-post">Time of concentration after development (min)</label>
         <input type="number" id="gd-tc-post" min="6" step="1" value="15"><div class="hint">Used for both conventional and this design.</div></div>
     </div>
+    <p class="hint">Times of concentration are for the whole site: the calculator treats it as one drainage area with one outlet.</p>
     <div id="gd-s1-note"></div>
   </section>
 
@@ -127,21 +151,14 @@
     <p class="gd-lede">Areas kept out of grading keep their healthy soil. They count as 0% impervious and use natural-cover
       curve numbers. In the conventional comparison they are graded to lawn.
       <a href="../../site-design/natural-areas/#what-it-earns" target="_top">Natural area credit</a></p>
+    <div id="gd-na-areas"></div>
     <div class="gd-grid">
-      <div class="form-group"><label for="gd-woods">Woods kept (ac)</label>
-        <input type="number" id="gd-woods" min="0" step="0.1" value="0"></div>
       <div class="form-group"><label for="gd-woods-cond">Woods condition today</label>
         <select id="gd-woods-cond"><option value="Poor">Poor (grazed, burned, invasive shrubs)</option>
           <option value="Fair" selected>Fair</option><option value="Good">Good (litter and brush cover the soil)</option></select>
         <div class="hint">TR-55 hydrologic condition. Used for today and, unless improved, after development.</div></div>
       <div class="form-group gd-check"><label class="check-label" for="gd-tsi"><input type="checkbox" id="gd-tsi">
         Timber stand improvement will be done</label><div class="hint" id="gd-tsi-hint"></div></div>
-      <div class="form-group"><label for="gd-prairie">Prairie or meadow kept (ac)</label>
-        <input type="number" id="gd-prairie" min="0" step="0.1" value="0"><div class="hint">Modeled as meadow.</div></div>
-      <div class="form-group"><label for="gd-wetland">Wetland kept (ac)</label>
-        <input type="number" id="gd-wetland" min="0" step="0.1" value="0"><div class="hint">Modeled as meadow (screening assumption). Do not route runoff into natural wetlands for credit.</div></div>
-      <div class="form-group"><label for="gd-buffer">Stream buffer kept (ac)</label>
-        <input type="number" id="gd-buffer" min="0" step="0.1" value="0"><div class="hint">Modeled as meadow.</div></div>
     </div>
     <p class="gd-conditions" id="gd-na-conditions"></p>
     <div id="gd-s2-live"></div>
@@ -153,20 +170,16 @@
     <h4>Soil quality restoration</h4>
     <p class="gd-lede">Loosen compacted soil and put back topsoil with organic matter.
       <a href="../../site-design/soil-quality-restoration/#what-it-earns" target="_top">What it earns</a></p>
+    <div class="gd-merge" id="gd-sqr-merge">
+    <div id="gd-sqr-areas"></div>
     <div class="gd-grid">
-      <div class="form-group"><label for="gd-sqr-ac">Lawn and open space restored (ac)</label>
-        <div class="gd-inline"><input type="number" id="gd-sqr-ac" min="0" step="0.1" value="0">
-          <button type="button" class="btn btn-sm btn-outline" id="gd-sqr-all">All of it</button></div>
-        <div class="hint">The rest of the lawn is left as graded. <span id="gd-lawn-avail"></span></div></div>
       <div class="form-group"><label for="gd-sqr-depth">Restored topsoil depth</label>
         <select id="gd-sqr-depth"><option value="None">None</option><option value="4-8 in">4 to 8 in</option>
           <option value="8+ in" selected>8 in or more (strongly recommended)</option></select>
         <div class="hint">At least 4 in counts as pervious; 8 in also stores runoff from roofs.</div></div>
       <div class="form-group"><label for="gd-om">Organic matter of restored topsoil</label>
         <select id="gd-om"></select><div class="hint">Sets the soil storage (7.03 Table C5-S6-6). Shared with the Assumptions tab.</div></div>
-      <div class="form-group"><label for="gd-prairie-conv">Turf or cropland converted to native prairie (ac)</label>
-        <input type="number" id="gd-prairie-conv" min="0" step="0.1" value="0">
-        <div class="hint">Part of the developed area planted to natives instead of lawn. Counts as meadow once established. <span class="proposed-tag">proposed</span></div></div>
+    </div>
     </div>
     <div id="gd-s3-live"></div>
     <h4 style="margin-top:14px">Trees</h4>
@@ -192,10 +205,12 @@
     <p class="gd-lede">Send downspouts and pavement edges across restored lawn instead of into pipes. The lawn&rsquo;s spare
       soil storage holds the runoff. <a href="../../site-design/disconnection/#what-it-earns" target="_top">Disconnection method</a></p>
     <div class="gd-grid">
+      <div class="form-group" id="gd-disc-area-wrap" hidden><label for="gd-disc-area">Site area</label>
+        <select id="gd-disc-area"></select><div class="hint">The area whose restored lawn takes the runoff.</div></div>
       <div class="form-group"><label for="gd-disc-sf">Roofs and pavement draining onto restored lawn (sf)</label>
         <input type="number" id="gd-disc-sf" min="0" step="100" value="0"><div class="hint" id="gd-disc-ac"></div></div>
       <div class="form-group"><label for="gd-disc-recv">Restored lawn that runoff crosses (ac)</label>
-        <input type="number" id="gd-disc-recv" min="0" step="0.1" value="0"><div class="hint">Only the area sheet flow actually crosses. Part of the restored lawn in step 3.</div></div>
+        <input type="number" id="gd-disc-recv" min="0" step="0.1" value="0"><div class="hint">Only the area sheet flow actually crosses. Part of the restored lawn in step 3. <span id="gd-disc-avail"></span></div></div>
     </div>
     <div class="gd-limits"><strong>Credited only within these limits</strong> (proposed):
       <ul id="gd-disc-limits"></ul>

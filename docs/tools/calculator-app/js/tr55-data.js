@@ -362,9 +362,14 @@ TR55.CONFIG = {
     // water-quality / recharge volumes). Defaults match the NRCS values in the
     // cover names; some manuals use higher values (e.g. 1/4-acre = 50%).
     imperviousPct: {
+      'Residential 1/8 acre (65% imp)': 65,
       'Residential 1/4 acre (38% imp)': 38,
       'Residential 1/3 acre (30% imp)': 30,
-      'Residential 1/2 acre (25% imp)': 25
+      'Residential 1/2 acre (25% imp)': 25,
+      'Residential 1 acre (20% imp)': 20,
+      'Residential 2 acre (12% imp)': 12,
+      'Commercial (85% imp)': 85,
+      'Industrial (72% imp)': 72
     },
     // Soil-restoration curve-number model:
     //   'credit'    = textbook cover CN minus a pervious CN credit (default)

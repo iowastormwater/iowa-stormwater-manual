@@ -4,6 +4,15 @@
 window.TR55 = window.TR55 || {};
 TR55.UI = {};
 
+// Development types with an NRCS TR-55 impervious percentage (editable on the Assumptions tab).
+TR55.UI.DEV_TYPES = ['Residential 1/8 acre (65% imp)', 'Residential 1/4 acre (38% imp)',
+  'Residential 1/3 acre (30% imp)', 'Residential 1/2 acre (25% imp)', 'Residential 1 acre (20% imp)',
+  'Residential 2 acre (12% imp)', 'Commercial (85% imp)', 'Industrial (72% imp)'];
+TR55.UI.devTypeLabel = function (k) {
+  return k.replace(/ \(\d+% imp\)$/, '').replace(/^Residential (.*) acre$/, 'Residential, $1-acre lots')
+    .replace(/^Commercial$/, 'Commercial and business').replace(/^Industrial$/, 'Industrial');
+};
+
 // Scenario model: one Pre-Development reference + two configurable alternatives.
 // `cls` reuses the existing color classes (p/a/b) for styling.
 TR55.UI.SCENARIOS = [
@@ -499,11 +508,12 @@ TR55.UI.defaultHSG = function () {
   return el ? el.value : 'B';
 };
 
-// Add a land-cover sub-area row to a scenario card.
-TR55.UI.addSubarea = function (scenario) {
+// Add a land-cover sub-area row to a scenario card (up to 8 by hand; `noLimit`
+// lets the guided mode load a site with several site areas).
+TR55.UI.addSubarea = function (scenario, noLimit) {
   var container = document.getElementById('subareas-' + scenario);
   var count = TR55.UI.subareaCount[scenario];
-  if (count >= 8) return;
+  if (count >= 8 && !noLimit) return;
   TR55.UI.subareaCount[scenario]++;
 
   // Soil restoration and decompaction are post-development treatments; the
@@ -2083,12 +2093,13 @@ TR55.UI.buildAssumptionsPanel = function () {
   html += '<div class="card"><h3>Jurisdiction Options</h3>' +
     '<p class="hint" style="margin-bottom:10px">Defaults reproduce the standard NRCS / credit behavior. ' +
     'Adjust to match a local manual.</p>' +
-    '<h4>Residential impervious area (%)</h4>' +
-    '<p class="hint" style="margin-bottom:6px">Used in the Rv-based water-quality &amp; recharge volumes. ' +
-    'Some manuals use higher values than the NRCS defaults shown.</p><div class="form-row">' +
-    '<div class="form-group"><label>1/4-acre lot</label>' + num('cfg-imp-q', j.imperviousPct['Residential 1/4 acre (38% imp)'], '1') + '</div>' +
-    '<div class="form-group"><label>1/3-acre lot</label>' + num('cfg-imp-t', j.imperviousPct['Residential 1/3 acre (30% imp)'], '1') + '</div>' +
-    '<div class="form-group"><label>1/2-acre lot</label>' + num('cfg-imp-h', j.imperviousPct['Residential 1/2 acre (25% imp)'], '1') + '</div>' +
+    '<h4>Impervious area by development type (%)</h4>' +
+    '<p class="hint" style="margin-bottom:6px">NRCS TR-55 values by default. Used in the water quality and recharge ' +
+    'volumes, and by the Guided design tab to fill in roofs and pavement. Change them to match local data.</p><div class="form-row">' +
+    TR55.UI.DEV_TYPES.map(function (k, i) {
+      return '<div class="form-group"><label for="cfg-imp-' + i + '">' + TR55.UI.devTypeLabel(k) + '</label>' +
+        num('cfg-imp-' + i, j.imperviousPct[k], '1') + '</div>';
+    }).join('') +
     '</div>' +
     '<p class="hint" style="margin-top:8px">The soil-restoration curve-number method (curve number credit or TR-55 ' +
     'condition) is chosen on the Site &amp; Scenarios tab.</p>' +
@@ -2312,9 +2323,7 @@ TR55.UI.applyAssumptions = function () {
   c.topsoil.somPercent = g('cfg-top-som');
   c.topsoil.directRainfallInches = g('cfg-top-dir');
 
-  c.jurisdiction.imperviousPct['Residential 1/4 acre (38% imp)'] = g('cfg-imp-q');
-  c.jurisdiction.imperviousPct['Residential 1/3 acre (30% imp)'] = g('cfg-imp-t');
-  c.jurisdiction.imperviousPct['Residential 1/2 acre (25% imp)'] = g('cfg-imp-h');
+  TR55.UI.DEV_TYPES.forEach(function (k, i) { c.jurisdiction.imperviousPct[k] = g('cfg-imp-' + i); });
 
   c.rainfall.climateFactor = g('cfg-rf-climate');
   c.rainfall.proposedFactor = g('cfg-rf-proposed');
@@ -2725,23 +2734,26 @@ TR55.UI.guidedValidation = function (check, results, C) {
       { row: 2, type: 'bioretention', area: 3, impPct: null, volume: 5000, retains: false, drainsTo: -1 }],
     rainfall: rain, stormType: 'MSE3' };
   var snap0 = G.readAdvanced();
-  var g = G.compute(rich);
-  var adv = null, err = null;
-  try {
-    G.writeAdvanced(G.toSnapshot(rich));
-    adv = TR55.UI.SCENARIOS.map(function (s) {
-      return { meta: s, params: TR55.UI.readScenarioParams(s.key), name: s.name, res: null };
-    });
-    TR55.UI.applyRainfallFactors(adv);
-    adv.forEach(function (e) { e.res = TR55.Engine.calculateScenario(e.params); });
-    TR55.UI.computeWQ(adv);
-  } catch (ex) { err = ex; }
-  G.writeAdvanced(snap0);
-  var names = ['Existing (pre-development)', 'Conventional (Scenario 1)', 'This design (Scenario 2)'];
-  [0, 1, 2].forEach(function (i) {
-    var a = g.entries[i], b = adv && adv[i];
-    var keys = [], worst = err ? Infinity : 0;
-    if (b) {
+  // Load a snapshot into the scenario cards and run them the way Calculate & Compare does.
+  var runAdvanced = function (snap) {
+    var out = null, e = null;
+    try {
+      G.writeAdvanced(snap);
+      out = TR55.UI.SCENARIOS.map(function (s) {
+        return { meta: s, params: TR55.UI.readScenarioParams(s.key), name: s.name, res: null };
+      });
+      TR55.UI.applyRainfallFactors(out);
+      out.forEach(function (x) { x.res = TR55.Engine.calculateScenario(x.params); });
+      TR55.UI.computeWQ(out);
+    } catch (ex) { e = ex; out = null; }
+    G.writeAdvanced(snap0);
+    return { entries: out, err: e };
+  };
+  // Largest relative difference between two runs, scenario i; names what differs.
+  var compareRuns = function (A, B, i) {
+    var a = A.entries[i], b = B.entries && B.entries[i];
+    var keys = [], worst = (A.err || B.err) ? Infinity : 0;
+    if (a && b) {
       var pairs = [
         ['CN', a.res.CN, b.res.CN], ['1-yr runoff', a.res.periods['1-yr'].vol.cubicFeet, b.res.periods['1-yr'].vol.cubicFeet],
         ['10-yr peak', a.res.periods['10-yr'].qp, b.res.periods['10-yr'].qp], ['100-yr peak', a.res.periods['100-yr'].qp, b.res.periods['100-yr'].qp],
@@ -2749,17 +2761,93 @@ TR55.UI.guidedValidation = function (check, results, C) {
         ['WQv still needed', a.acct.stillNeeded, b.acct.stillNeeded], ['kept', a.acct.retainedCf, b.acct.retainedCf],
         ['tree credit', a.treeCreditCf, b.treeCreditCf], ['practice need after site design', a.savings ? a.savings.practiceNeedWith : 0,
           b.savings ? b.savings.practiceNeedWith : 0]];
-      if (i > 0) pairs.push(['10-yr detention', TR55.UI.detentionCf(a, g.entries[0].res.periods['10-yr'], '10-yr'),
-        TR55.UI.detentionCf(b, adv[0].res.periods['10-yr'], '10-yr')]);
+      if (i > 0) pairs.push(['10-yr detention', TR55.UI.detentionCf(a, A.entries[0].res.periods['10-yr'], '10-yr'),
+        TR55.UI.detentionCf(b, B.entries[0].res.periods['10-yr'], '10-yr')]);
       pairs.forEach(function (p) {
         var dlt = Math.abs(p[1] - p[2]) / Math.max(1, Math.abs(p[1]));
         if (dlt > 1e-9) keys.push(p[0]);
         worst = Math.max(worst, dlt);
       });
-    }
+    } else worst = Infinity;
+    var err = A.err || B.err;
+    return { worst: worst, note: (keys.length ? ' differs in ' + keys.join(', ') : '') + (err ? ' error: ' + err.message : '') };
+  };
+  var g = G.compute(rich);
+  var adv = runAdvanced(G.toSnapshot(rich));
+  var names = ['Existing (pre-development)', 'Conventional (Scenario 1)', 'This design (Scenario 2)'];
+  [0, 1, 2].forEach(function (i) {
+    var c = compareRuns(g, adv, i);
     results.push({ name: 'Guided = advanced, same inputs: ' + names[i] + ' (curve number, runoff, peaks, WQv, Rev, credits' +
-      (i ? ', detention' : '') + ')' + (keys.length ? ' differs in ' + keys.join(', ') : '') + (err ? ' error: ' + err.message : ''),
-      pass: !err && worst <= 1e-9, actual: worst, expected: 0 });
+      (i ? ', detention' : '') + ')' + c.note, pass: c.worst <= 1e-9, actual: c.worst, expected: 0 });
+  });
+
+  // Site areas and development types.
+  var LOT = 'Residential 1/4 acre (38% imp)';
+  var site = function (areas, extra) {
+    var o = { name: '', areas: areas, tcPre: 30, tcPost: 15, woodsCond: 'Fair', tsi: false, sqrDepth: '8+ in',
+      newDecid: 0, newEver: 0, sizeDecid: 'medium', sizeEver: 'medium', preservedTrees: 0, discArea: 0, discSf: 0, discRecvAc: 0,
+      discOk: true, rwhCf: 0, rwhRoofSf: 0, practices: [], rainfall: rain, stormType: 'II' };
+    for (var k in (extra || {})) o[k] = extra[k];
+    return o;
+  };
+  var lotSite = site([G.newArea({ area: 10, hsg: 'B', dev: LOT })]);
+  check('Development type: 10 ac of residential 1/4-acre lots (NRCS 38%) = 3.8 ac of roofs and pavement',
+    G.landUse(lotSite).imp, 3.8, 1e-9);
+  check('Development type: same with 2 ac of woods kept = 38% of the 8 ac developed = 3.04 ac',
+    G.landUse(site([G.newArea({ area: 10, hsg: 'B', dev: LOT, woodsAc: 2 })])).imp, 3.04, 1e-9);
+  var pct0 = C.jurisdiction.imperviousPct[LOT];
+  C.jurisdiction.imperviousPct[LOT] = 50;
+  check('Development type: Assumptions tab set to 50% for 1/4-acre lots gives 5.0 ac', G.landUse(lotSite).imp, 5.0, 1e-9);
+  C.jurisdiction.imperviousPct[LOT] = pct0;
+  var lotMan = G.compute(site([G.newArea({ area: 10, hsg: 'B', dev: 'manual', impAc: 3.8 })]));
+  var lotDev = G.compute(lotSite);
+  results.push({ name: 'Development type: 1/4-acre lots give the same results as entering 3.8 ac by hand',
+    pass: compareRuns(lotMan, lotDev, 2).worst <= 1e-9 && compareRuns(lotMan, lotDev, 1).worst <= 1e-9,
+    actual: compareRuns(lotMan, lotDev, 2).worst, expected: 0 });
+
+  // Two site areas (6 ac HSG B entered by hand + 4 ac HSG C of 1/4-acre lots) = the Advanced tab
+  // with the same sub-areas typed in by hand.
+  var two = site([
+    G.newArea({ name: 'North', area: 6, hsg: 'B', dev: 'manual', impAc: 2.4, woodsAc: 1, sqrAc: 2 }),
+    G.newArea({ name: 'South', area: 4, hsg: 'C', dev: LOT, prairieConvAc: 0.5 })], { discSf: 20000, discRecvAc: 1 });
+  var cultiv = 'Cultivated — Straight row, good', lawnC = G.LAWN;
+  var R = function (cover, hsg, area, decomp, restore) { return { cover: cover, hsg: hsg, area: area, decomp: decomp || null, restore: restore || null, cn: '' }; };
+  var hand = G.toSnapshot(two);   // storm and rainfall only; the scenario rows are replaced below
+  var blank = function (name, tc, rows, disc) {
+    return { name: name, tc: tc, rows: rows, practices: [], decid: 0, ever: 0, sizeD: 'medium', sizeE: 'medium', pretree: 0,
+      discImp: disc ? 20000 : 0, discRecv: disc ? 1 : 0, discDepth: '8+ in', discOk: true };
+  };
+  hand.scen = {
+    pre: blank('Existing', 30, [R('Woods — Fair', 'B', 1), R(cultiv, 'B', 5), R(cultiv, 'C', 4)]),
+    s1: blank('Conventional', 15, [R(G.PAVED, 'B', 2.4, 'yes', 'None'), R(lawnC, 'B', 3.6, 'no', 'None'),
+      R(G.PAVED, 'C', 1.52, 'yes', 'None'), R(lawnC, 'C', 2.48, 'no', 'None')]),
+    s2: blank('This design', 15, [R(G.PAVED, 'B', 2.4, 'yes', 'None'), R(lawnC, 'B', 2, 'yes', '8+ in'), R(lawnC, 'B', 0.6, 'no', 'None'),
+      R('Woods — Fair', 'B', 1, 'yes', 'None'), R(G.PAVED, 'C', 1.52, 'yes', 'None'), R(lawnC, 'C', 1.98, 'no', 'None'),
+      R(G.MEADOW, 'C', 0.5, 'yes', 'None')], true)
+  };
+  var gTwo = G.compute(two), aTwo = runAdvanced(hand);
+  [0, 1, 2].forEach(function (i) {
+    var c = compareRuns(gTwo, aTwo, i);
+    results.push({ name: 'Two site areas (6 ac HSG B + 4 ac HSG C lots) = Advanced tab with the same sub-areas: ' + names[i] + c.note,
+      pass: c.worst <= 1e-9, actual: c.worst, expected: 0 });
+  });
+  var gTwoAdv = runAdvanced(G.toSnapshot(two));
+  results.push({ name: 'Two site areas: Open in advanced view gives the same results (all three scenarios)',
+    pass: [0, 1, 2].every(function (i) { return compareRuns(gTwo, gTwoAdv, i).worst <= 1e-9; }),
+    actual: Math.max.apply(null, [0, 1, 2].map(function (i) { return compareRuns(gTwo, gTwoAdv, i).worst; })), expected: 0 });
+
+  // Two site areas with the same soil group = one area with the totals.
+  var sameTwo = site([
+    G.newArea({ area: 6, hsg: 'B', dev: 'manual', impAc: 2.1, woodsAc: 0.5, sqrAc: 2 }),
+    G.newArea({ area: 4, hsg: 'B', dev: 'manual', impAc: 1.4, woodsAc: 0.5, prairieAc: 0.3, sqrAc: 1.5, prairieConvAc: 0.2 })],
+    { discSf: 15000, discRecvAc: 1, newDecid: 6, preservedTrees: 2 });
+  var sameOne = site([G.newArea({ area: 10, hsg: 'B', dev: 'manual', impAc: 3.5, woodsAc: 1, prairieAc: 0.3, sqrAc: 3.5, prairieConvAc: 0.2 })],
+    { discSf: 15000, discRecvAc: 1, newDecid: 6, preservedTrees: 2 });
+  var r2 = G.compute(sameTwo), r1 = G.compute(sameOne);
+  [0, 1, 2].forEach(function (i) {
+    var c = compareRuns(r1, r2, i);
+    results.push({ name: 'Two site areas with the same soil group = one area: ' + names[i] + c.note,
+      pass: c.worst <= 1e-9, actual: c.worst, expected: 0 });
   });
 };
 

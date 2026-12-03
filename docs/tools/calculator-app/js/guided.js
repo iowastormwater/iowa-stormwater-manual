@@ -39,14 +39,8 @@ TR55.Guided = {
     var root = $('tab-guided');
     if (!root) return;
 
-    // Select lists from the shared tables.
-    $('gd-hsg').innerHTML = TR55.HSG_LIST.map(function (g) {
-      return '<option value="' + g + '"' + (g === 'B' ? ' selected' : '') + '>' + TR55.HSG_LABEL[g] + '</option>';
-    }).join('');
-    var natural = TR55.COVER_GROUPS['Agricultural / Natural'];
-    $('gd-existing').innerHTML = natural.map(function (c) {
-      return '<option value="' + c + '"' + (c === 'Cultivated — Straight row, good' ? ' selected' : '') + '>' + c + '</option>';
-    }).join('');
+    // Site areas (one by default: 10 ac, HSG B, cultivated, 3.5 ac of roofs and pavement entered).
+    G.renderAreas([G.newArea({ area: 10, impAc: 3.5 })], 0);
     var sizes = TR55.TREE_SIZES.map(function (z) {
       return '<option value="' + z.key + '"' + (z.key === 'medium' ? ' selected' : '') + '>' + z.label + '</option>';
     }).join('');
@@ -92,10 +86,45 @@ TR55.Guided = {
     $('gd-back').addEventListener('click', function () { G.go(G.step - 1, true); });
     $('gd-next').addEventListener('click', function () { G.go(G.step + 1, true); });
 
-    $('gd-sqr-all').addEventListener('click', function () {
-      var L = G.landUse(G.read());
-      $('gd-sqr-ac').value = +(L.lawn).toFixed(2);
+    // Site areas: add, remove, "all of it", and typing roofs and pavement switches the row to "Enter myself".
+    $('gd-add-area').addEventListener('click', function () {
+      var areas = G.readAreas();
+      if (areas.length >= G.MAX_AREAS) return;
+      areas.push(G.newArea({ hsg: areas[0].hsg, existing: areas[0].existing }));
+      G.renderAreas(areas, $('gd-disc-area').value);
       G.update();
+      var el = document.querySelector('#gd-areas-body [data-a="' + (areas.length - 1) + '"][data-k="area"]');
+      if (el) el.focus();
+    });
+    $('gd-areas-body').addEventListener('input', function (ev) {
+      var k = ev.target.dataset ? ev.target.dataset.k : null;
+      if (k === 'impAc') {
+        var sel = document.querySelector('#gd-areas-body [data-a="' + ev.target.dataset.a + '"][data-k="dev"]');
+        if (sel) sel.value = 'manual';
+      }
+    });
+    root.addEventListener('click', function (ev) {
+      var rm = ev.target.closest('.gd-rm-area');
+      if (rm) {
+        var i = parseInt(rm.dataset.a, 10);
+        var areas = G.readAreas();
+        if (areas.length < 2) return;
+        areas.splice(i, 1);
+        var d = parseInt($('gd-disc-area').value, 10) || 0;
+        G.renderAreas(areas, d === i ? 0 : (d > i ? d - 1 : d));
+        G.update();
+        var nxt = document.querySelector('#gd-areas-body [data-a="' + Math.min(i, areas.length - 1) + '"][data-k="area"]');
+        if (nxt) nxt.focus();
+        return;
+      }
+      var all = ev.target.closest('.gd-sqr-all');
+      if (all) {
+        var a = parseInt(all.dataset.a, 10);
+        var L = G.landUse(G.read());
+        var box = document.querySelector('#tab-guided [data-a="' + a + '"][data-k="sqrAc"]');
+        if (box && L.areas[a]) box.value = +(L.areas[a].lawn).toFixed(2);
+        G.update();
+      }
     });
     $('gd-add-practice').addEventListener('click', function () { TR55.UI.addPractice('gd'); G.update(); });
     $('gd-add-suggested').addEventListener('click', G.addSuggested);
@@ -151,31 +180,161 @@ TR55.Guided = {
   G.refresh = function () { if (G._ready) G.update(); };
 
   // -------------------------------------------------------------------------
+  // Site areas
+  // -------------------------------------------------------------------------
+  // Each site area has its own size, soil group, land cover today, development
+  // type and roofs and pavement, and its own natural areas, restored lawn and
+  // prairie conversion (steps 2 and 3). Times of concentration, woods condition,
+  // restoration depth, trees, reuse and practices stay site-wide.
+  G.MAX_AREAS = 8;
+  G.AREA_KEYS = ['area', 'impAc', 'woodsAc', 'prairieAc', 'wetlandAc', 'bufferAc', 'sqrAc', 'prairieConvAc'];
+
+  G.newArea = function (o) {
+    var a = { name: '', area: 0, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 0,
+              woodsAc: 0, prairieAc: 0, wetlandAc: 0, bufferAc: 0, sqrAc: 0, prairieConvAc: 0 };
+    for (var k in (o || {})) if (o[k] !== undefined) a[k] = o[k];
+    return a;
+  };
+
+  G.areaLabel = function (a, i) { return a && a.name ? a.name : 'Area ' + (i + 1); };
+
+  /** Development type key -> impervious % (null for "Enter myself" and "Not developed"). */
+  G.devPct = function (dev) {
+    return TR55.UI.DEV_TYPES.indexOf(dev) >= 0 ? TR55.imperviousFor(dev) : null;
+  };
+
+  var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); };
+  var aEl = function (i, k) { return document.querySelector('#tab-guided [data-a="' + i + '"][data-k="' + k + '"]'); };
+
+  function devOptions(sel) {
+    var o = '<option value="manual"' + (sel === 'manual' ? ' selected' : '') + '>Enter roofs and pavement myself</option>';
+    TR55.UI.DEV_TYPES.forEach(function (k) {
+      o += '<option value="' + esc(k) + '"' + (sel === k ? ' selected' : '') + '>' + TR55.UI.devTypeLabel(k) + ' (' + G.devPct(k) + '%)</option>';
+    });
+    return o + '<option value="none"' + (sel === 'none' ? ' selected' : '') + '>Not developed (kept as is)</option>';
+  }
+
+  /** Read the site areas from the page. */
+  G.readAreas = function () {
+    var n = document.querySelectorAll('#gd-areas-body tr.gda-row').length;
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      var a = G.newArea({ name: (aEl(i, 'name').value || '').trim(), hsg: aEl(i, 'hsg').value,
+                          existing: aEl(i, 'existing').value, dev: aEl(i, 'dev').value });
+      G.AREA_KEYS.forEach(function (k) {
+        var el = aEl(i, k);
+        var v = el ? parseFloat(el.value) : NaN;
+        a[k] = v > 0 ? v : 0;
+      });
+      out.push(a);
+    }
+    return out;
+  };
+
+  /** Build the per-area inputs in steps 1 to 4 (on start-up and when an area is added or removed). */
+  G.renderAreas = function (areas, discArea) {
+    var n = areas.length, multi = n > 1;
+    var numIn = function (i, k, v, label, step) {
+      return '<input type="number" min="0" step="' + (step || '0.1') + '" data-a="' + i + '" data-k="' + k + '" value="' +
+        (k === 'area' && !(v > 0) ? '' : v) + '"' + (label ? ' aria-label="' + esc(label) + '"' : ' id="gda-' + k + '-' + i + '"') + '>';
+    };
+    var natural = TR55.COVER_GROUPS['Agricultural / Natural'];
+
+    // Step 1: the site areas table.
+    $('gd-areas').classList.toggle('single', !multi);
+    $('gd-areas-body').innerHTML = areas.map(function (a, i) {
+      var nm = 'Area ' + (i + 1);
+      return '<tr class="gda-row" data-row="' + i + '">' +
+        '<td class="gda-c-name"><input type="text" data-a="' + i + '" data-k="name" value="' + esc(a.name) + '" placeholder="' + nm +
+          '" aria-label="' + nm + ' name (optional)"></td>' +
+        '<td class="gda-c-num">' + numIn(i, 'area', a.area, nm + ': area (ac)') + '</td>' +
+        '<td><select data-a="' + i + '" data-k="hsg" aria-label="' + nm + ': soil group">' + TR55.HSG_LIST.map(function (g) {
+          return '<option value="' + g + '"' + (g === a.hsg ? ' selected' : '') + '>' + TR55.HSG_LABEL[g] + '</option>'; }).join('') + '</select></td>' +
+        '<td><select data-a="' + i + '" data-k="existing" aria-label="' + nm + ': land cover today">' + natural.map(function (c) {
+          return '<option value="' + c + '"' + (c === a.existing ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></td>' +
+        '<td><select data-a="' + i + '" data-k="dev" aria-label="' + nm + ': development type">' + devOptions(a.dev) + '</select></td>' +
+        '<td class="gda-c-imp">' + numIn(i, 'impAc', a.impAc, nm + ': roofs and pavement (ac)') + '</td>' +
+        '<td class="gda-c-rm"><button type="button" class="btn btn-sm btn-outline gd-rm-area" data-a="' + i + '" aria-label="Remove ' + nm +
+          '">Remove</button></td></tr>' +
+        '<tr class="gda-hint-row"><td colspan="7" class="hint"><span class="gda-imp-hint" data-a="' + i + '"></span></td></tr>';
+    }).join('');
+    $('gd-add-area').disabled = n >= G.MAX_AREAS;
+
+    // Step 2: natural areas kept, per site area.
+    var NA = [['woodsAc', 'Woods kept (ac)', ''], ['prairieAc', 'Prairie or meadow kept (ac)', 'Modeled as meadow.'],
+      ['wetlandAc', 'Wetland kept (ac)', 'Modeled as meadow (screening assumption). Do not route runoff into natural wetlands for credit.'],
+      ['bufferAc', 'Stream buffer kept (ac)', 'Modeled as meadow.']];
+    var field = function (i, k, label, hint, extra) {
+      return '<div class="form-group"><label for="gda-' + k + '-' + i + '">' + label + '</label>' +
+        (extra ? '<div class="gd-inline">' + numIn(i, k, areas[i][k]) + extra + '</div>' : numIn(i, k, areas[i][k])) +
+        (hint ? '<div class="hint">' + hint + '</div>' : '') + '</div>';
+    };
+    var tbl = function (heads, rowFn) {
+      return '<div class="gd-table-wrap"><table class="gd-atable"><thead><tr><th scope="col" class="td-left">Site area</th>' +
+        heads.map(function (h) { return '<th scope="col">' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        areas.map(function (a, i) {
+          return '<tr><th scope="row" class="td-left"><span class="gda-label" data-a="' + i + '">' + esc(G.areaLabel(a, i)) + '</span></th>' + rowFn(a, i) + '</tr>';
+        }).join('') + '</tbody></table></div>';
+    };
+    var lbl = function (i, t) { return G.areaLabel(areas[i], i) + ': ' + t; };
+    if (!multi) {
+      $('gd-na-areas').innerHTML = '<div class="gd-grid">' + NA.map(function (x) { return field(0, x[0], x[1], x[2]); }).join('') + '</div>';
+    } else {
+      $('gd-na-areas').innerHTML = tbl(['Woods kept (ac)', 'Prairie or meadow kept (ac)', 'Wetland kept (ac)', 'Stream buffer kept (ac)', 'Left to develop (ac)'],
+        function (a, i) {
+          return NA.map(function (x) { return '<td>' + numIn(i, x[0], a[x[0]], lbl(i, x[1])) + '</td>'; }).join('') +
+            '<td class="gda-out" data-a="' + i + '" data-out="D"></td>';
+        }) +
+        '<p class="hint">Prairie, wetland and buffer are modeled as meadow. Do not route runoff into natural wetlands for credit.</p>';
+    }
+
+    // Step 3: lawn restored and prairie conversion, per site area.
+    var allBtn = function (i) {
+      return '<button type="button" class="btn btn-sm btn-outline gd-sqr-all" data-a="' + i + '"' +
+        (multi ? ' aria-label="Restore all of ' + esc(G.areaLabel(areas[i], i)) + '"' : '') + '>All of it</button>';
+    };
+    var pcHint = 'Part of the developed area planted to natives instead of lawn' +
+      (multi || areas[0].dev === 'none' ? ' (or cropland in an area that is not developed)' : '') + '. Counts as meadow once established. ' + PROPOSED;
+    $('gd-sqr-merge').classList.toggle('single', !multi);
+    if (!multi) {
+      $('gd-sqr-areas').innerHTML = '<div class="gd-grid">' +
+        field(0, 'sqrAc', 'Lawn and open space restored (ac)', 'The rest of the lawn is left as graded. <span class="gda-lawn-avail" data-a="0"></span>', allBtn(0)) +
+        field(0, 'prairieConvAc', 'Turf or cropland converted to native prairie (ac)', pcHint) + '</div>';
+    } else {
+      $('gd-sqr-areas').innerHTML = tbl(['Lawn and open space (ac)', 'Restored (ac)', 'Converted to native prairie (ac)'], function (a, i) {
+        return '<td class="gda-out" data-a="' + i + '" data-out="lawn"></td>' +
+          '<td><div class="gd-inline">' + numIn(i, 'sqrAc', a.sqrAc, lbl(i, 'lawn and open space restored (ac)')) + allBtn(i) + '</div></td>' +
+          '<td>' + numIn(i, 'prairieConvAc', a.prairieConvAc, lbl(i, 'converted to native prairie (ac)')) + '</td>';
+      }) + '<p class="hint">Lawn and open space = the developed part minus roofs and pavement. The rest of the lawn is left as graded. ' +
+        'Prairie conversion: p' + pcHint.slice(1) + '</p>';
+    }
+
+    // Step 4: which area the disconnected roofs drain onto.
+    var d = Math.max(0, Math.min(n - 1, parseInt(discArea, 10) || 0));
+    $('gd-disc-area').innerHTML = areas.map(function (a, i) {
+      return '<option value="' + i + '"' + (i === d ? ' selected' : '') + '>' + esc(G.areaLabel(a, i)) + '</option>';
+    }).join('');
+    $('gd-disc-area-wrap').hidden = !multi;
+  };
+
+  // -------------------------------------------------------------------------
   // Inputs
   // -------------------------------------------------------------------------
   G.read = function () {
-    return {
+    return G.normalize({
       name: ($('gd-name').value || '').trim(),
-      area: num('gd-area'),
-      hsg: $('gd-hsg').value,
-      existing: $('gd-existing').value,
-      impAc: num('gd-imp'),
+      areas: G.readAreas(),
       tcPre: num('gd-tc-pre'),
       tcPost: num('gd-tc-post'),
-      woodsAc: num('gd-woods'),
       woodsCond: $('gd-woods-cond').value,
       tsi: $('gd-tsi').checked,
-      prairieAc: num('gd-prairie'),
-      wetlandAc: num('gd-wetland'),
-      bufferAc: num('gd-buffer'),
-      sqrAc: num('gd-sqr-ac'),
       sqrDepth: $('gd-sqr-depth').value,
-      prairieConvAc: num('gd-prairie-conv'),
       newDecid: int('gd-tree-decid'),
       newEver: int('gd-tree-ever'),
       sizeDecid: $('gd-tree-decid-size').value,
       sizeEver: $('gd-tree-ever-size').value,
       preservedTrees: int('gd-tree-pres'),
+      discArea: parseInt($('gd-disc-area').value, 10) || 0,
       discSf: num('gd-disc-sf'),
       discRecvAc: num('gd-disc-recv'),
       discOk: $('gd-disc-ok').checked,
@@ -184,33 +343,85 @@ TR55.Guided = {
       practices: TR55.UI.readPractices('gd'),
       rainfall: TR55.UI.readRainfall(),
       stormType: $('storm-type') ? $('storm-type').value : 'II'
-    };
+    });
   };
 
-  /** Split the site into the areas each scenario needs; flags over-allocation. */
+  /**
+   * Accept either the site-areas form ({ areas: [...] }) or the single-area form
+   * used before site areas existed ({ area, hsg, existing, impAc, woodsAc, ... }),
+   * and add site totals (area, woodsAc, prairieAc, wetlandAc, bufferAc, sqrAc,
+   * prairieConvAc; hsg and existing of the first area).
+   */
+  G.normalize = function (inp) {
+    var o = {};
+    for (var k in inp) o[k] = inp[k];
+    if (!inp.areas || !inp.areas.length) {
+      o.areas = [G.newArea({ area: inp.area || 0, hsg: inp.hsg, existing: inp.existing, dev: inp.dev || 'manual',
+        impAc: inp.impAc || 0, woodsAc: inp.woodsAc || 0, prairieAc: inp.prairieAc || 0, wetlandAc: inp.wetlandAc || 0,
+        bufferAc: inp.bufferAc || 0, sqrAc: inp.sqrAc || 0, prairieConvAc: inp.prairieConvAc || 0 })];
+    } else {
+      o.areas = inp.areas.map(function (a) { return G.newArea(a); });
+    }
+    G.AREA_KEYS.forEach(function (key) {
+      if (key === 'impAc') return;
+      o[key] = o.areas.reduce(function (s, a) { return s + (a[key] || 0); }, 0);
+    });
+    o.hsg = o.areas[0].hsg;
+    o.existing = o.areas[0].existing;
+    o.discArea = Math.max(0, Math.min(o.areas.length - 1, parseInt(inp.discArea, 10) || 0));
+    return o;
+  };
+
+  /**
+   * Split each site area into the parts each scenario needs; flags over-allocation.
+   * Returns site totals plus `areas`, one entry per site area.
+   */
   G.landUse = function (inp) {
-    var A = inp.area;
-    var protectedAc = inp.woodsAc + inp.prairieAc + inp.wetlandAc + inp.bufferAc;
+    inp = G.normalize(inp);
+    var multi = inp.areas.length > 1;
     var warn = [];
-    if (protectedAc > A + 1e-9) warn.push('The natural areas kept (' + f(protectedAc, 2) + ' ac) are larger than the site.');
-    var D = Math.max(0, A - protectedAc);
-    var imp = Math.min(inp.impAc, D);
-    if (inp.impAc > D + 1e-9) warn.push('Roofs and pavement (' + f(inp.impAc, 2) + ' ac) do not fit in the developed area (' +
-      f(D, 2) + ' ac); only ' + f(imp, 2) + ' ac is used.');
-    var openDev = D - imp;
-    var pc = Math.min(inp.prairieConvAc, openDev);
-    if (inp.prairieConvAc > openDev + 1e-9) warn.push('Prairie conversion is larger than the lawn and open space left (' + f(openDev, 2) + ' ac).');
-    var lawn = openDev - pc;
-    var sqr = inp.sqrDepth === 'None' ? 0 : Math.min(inp.sqrAc, lawn);
-    if (inp.sqrDepth !== 'None' && inp.sqrAc > lawn + 1e-9) warn.push('Restored area is larger than the lawn and open space (' + f(lawn, 2) + ' ac); ' + f(sqr, 2) + ' ac is used.');
-    var recv = Math.min(inp.discRecvAc, sqr);
-    if (inp.discSf > 0 && inp.discRecvAc > sqr + 1e-9) warn.push('The receiving lawn (' + f(inp.discRecvAc, 2) + ' ac) is larger than the restored lawn (' + f(sqr, 2) + ' ac); ' + f(recv, 2) + ' ac is used.');
-    var discImpSf = Math.min(inp.discSf, imp * 43560);
-    if (inp.discSf > imp * 43560 + 1) warn.push('Disconnected roofs and pavement are more than the total roofs and pavement.');
+    var T = { A: 0, protectedAc: 0, D: 0, imp: 0, openDev: 0, pc: 0, lawn: 0, sqr: 0, areas: [], warn: warn };
+    inp.areas.forEach(function (a, i) {
+      var pre = multi ? G.areaLabel(a, i) + ': ' : '';
+      var A = a.area;
+      var prot = a.woodsAc + a.prairieAc + a.wetlandAc + a.bufferAc;
+      if (prot > A + 1e-9) warn.push(pre + 'The natural areas kept (' + f(prot, 2) + ' ac) are larger than the ' + (multi ? 'area.' : 'site.'));
+      var rest = Math.max(0, A - prot);            // land outside the natural areas kept
+      var developed = a.dev !== 'none';
+      var D = developed ? rest : 0;                // developed part
+      var pct = G.devPct(a.dev);
+      var impIn = !developed ? 0 : (pct !== null ? pct / 100 * D : a.impAc);
+      var imp = Math.min(impIn, D);
+      if (impIn > D + 1e-9) warn.push(pre + 'Roofs and pavement (' + f(impIn, 2) + ' ac) do not fit in the developed area (' +
+        f(D, 2) + ' ac); only ' + f(imp, 2) + ' ac is used.');
+      var openDev = D - imp;
+      var room = developed ? openDev : rest;
+      var pc = Math.min(a.prairieConvAc, room);
+      if (a.prairieConvAc > room + 1e-9) warn.push(pre + 'Prairie conversion is larger than the ' +
+        (developed ? 'lawn and open space left' : 'land left as is') + ' (' + f(room, 2) + ' ac).');
+      var lawn = developed ? openDev - pc : 0;
+      var sqr = inp.sqrDepth === 'None' ? 0 : Math.min(a.sqrAc, lawn);
+      if (inp.sqrDepth !== 'None' && a.sqrAc > lawn + 1e-9) warn.push(pre + 'Restored area is larger than the lawn and open space (' +
+        f(lawn, 2) + ' ac); ' + f(sqr, 2) + ' ac is used.');
+      var la = { A: A, protectedAc: prot, rest: rest, developed: developed, D: D, pct: pct, impIn: impIn, imp: imp,
+                 openDev: openDev, pc: pc, lawn: lawn, sqr: sqr, asIs: developed ? 0 : rest - pc };
+      T.areas.push(la);
+      ['A', 'protectedAc', 'D', 'imp', 'openDev', 'pc', 'lawn', 'sqr'].forEach(function (k) { T[k] += la[k]; });
+    });
+    // Disconnection goes onto one area's restored lawn.
+    var dA = T.areas[inp.discArea], dPre = multi ? G.areaLabel(inp.areas[inp.discArea], inp.discArea) + ': ' : '';
+    var recv = Math.min(inp.discRecvAc, dA.sqr);
+    if (inp.discSf > 0 && inp.discRecvAc > dA.sqr + 1e-9) warn.push(dPre + 'The receiving lawn (' + f(inp.discRecvAc, 2) +
+      ' ac) is larger than the restored lawn (' + f(dA.sqr, 2) + ' ac); ' + f(recv, 2) + ' ac is used.');
+    var discImpSf = Math.min(inp.discSf, dA.imp * 43560);
+    if (inp.discSf > dA.imp * 43560 + 1) warn.push(multi
+      ? dPre + 'Disconnected roofs and pavement are more than the roofs and pavement in this area.'
+      : 'Disconnected roofs and pavement are more than the total roofs and pavement.');
     if (inp.rwhCf > 0 && !(inp.rwhRoofSf > 0)) warn.push('Enter the roof area that drains to the rainwater tank, or the reuse volume is not counted.');
-    if (inp.rwhRoofSf + discImpSf > imp * 43560 + 1) warn.push('Roof draining to the tank plus disconnected area is more than the total roofs and pavement; do not count the same roof twice.');
-    return { A: A, protectedAc: protectedAc, D: D, imp: imp, openDev: openDev, pc: pc, lawn: lawn, sqr: sqr,
-             recv: recv, discImpSf: discImpSf, warn: warn };
+    if (inp.rwhRoofSf + discImpSf > T.imp * 43560 + 1) warn.push('Roof draining to the tank plus disconnected area is more than the total roofs and pavement; do not count the same roof twice.');
+    T.recv = recv;
+    T.discImpSf = discImpSf;
+    return T;
   };
 
   // One sub-area, with its curve number filled exactly as the advanced tab fills it.
@@ -222,10 +433,11 @@ TR55.Guided = {
   /**
    * Build the three scenarios (pre-development, conventional, this design) as
    * ordinary scenario params, the same shape TR55.UI.readScenarioParams returns.
+   * Each site area adds its own sub-areas, with its own soil group.
    */
   G.build = function (inp) {
+    inp = G.normalize(inp);
     var L = G.landUse(inp);
-    var h = inp.hsg;
     var basis = (TR55.CONFIG.jurisdiction && TR55.CONFIG.jurisdiction.openSpaceConditionBasis) || 'credit';
     // Lawn that is not restored is compacted: one soil group worse under the curve
     // number credit method (the calculator's way); the TR-55 condition method
@@ -243,18 +455,32 @@ TR55.Guided = {
                  preservedTrees: 0, disconnect: null, practices: [] };
     var extend = function (a, b) { for (var k in b) a[k] = b[k]; return a; };
 
-    var pre = withArea(extend(extend(common(inp.tcPre), none), { subareas: keep([
-      sub(woodsNow, inp.woodsAc, h, 'None', true),
-      sub(G.MEADOW, inp.prairieAc, h, 'None', true),
-      sub(G.MEADOW, inp.wetlandAc, h, 'None', true),
-      sub(G.MEADOW, inp.bufferAc, h, 'None', true),
-      sub(inp.existing, L.D, h, 'None', true)
-    ]) }));
+    var preS = [], convS = [], desS = [];
+    inp.areas.forEach(function (a, i) {
+      var la = L.areas[i], h = a.hsg;
+      var kept = function (woods) {
+        return [sub(woods, a.woodsAc, h, 'None', true), sub(G.MEADOW, a.prairieAc, h, 'None', true),
+                sub(G.MEADOW, a.wetlandAc, h, 'None', true), sub(G.MEADOW, a.bufferAc, h, 'None', true)];
+      };
+      preS = preS.concat(kept(woodsNow), [sub(a.existing, la.rest, h, 'None', true)]);
+      if (la.developed) {
+        // Conventional: natural areas graded to lawn, same roofs and pavement.
+        convS.push(sub(G.PAVED, la.imp, h, 'None', true), sub(G.LAWN, la.A - la.imp, h, 'None', compactedOk));
+        desS = desS.concat([
+          sub(G.PAVED, la.imp, h, 'None', true),
+          sub(G.LAWN, la.sqr, h, inp.sqrDepth, true),
+          sub(G.LAWN, la.lawn - la.sqr, h, 'None', compactedOk),
+          sub(G.MEADOW, la.pc, h, 'None', true)
+        ], kept(woodsAfter));
+      } else {
+        // Not developed: kept as it is today (prairie conversion only in this design).
+        convS = convS.concat(kept(woodsNow), [sub(a.existing, la.rest, h, 'None', true)]);
+        desS = desS.concat([sub(a.existing, la.asIs, h, 'None', true), sub(G.MEADOW, la.pc, h, 'None', true)], kept(woodsAfter));
+      }
+    });
 
-    var conv = withArea(extend(extend(common(inp.tcPost), none), { subareas: keep([
-      sub(G.PAVED, L.imp, h, 'None', true),
-      sub(G.LAWN, L.A - L.imp, h, 'None', compactedOk)
-    ]) }));
+    var pre = withArea(extend(extend(common(inp.tcPre), none), { subareas: keep(preS) }));
+    var conv = withArea(extend(extend(common(inp.tcPost), none), { subareas: keep(convS) }));
 
     var practices = [];
     if (inp.rwhCf > 0 && inp.rwhRoofSf > 0) {
@@ -270,16 +496,7 @@ TR55.Guided = {
     });
 
     var design = withArea(extend(common(inp.tcPost), {
-      subareas: keep([
-        sub(G.PAVED, L.imp, h, 'None', true),
-        sub(G.LAWN, L.sqr, h, inp.sqrDepth, true),
-        sub(G.LAWN, L.lawn - L.sqr, h, 'None', compactedOk),
-        sub(G.MEADOW, L.pc, h, 'None', true),
-        sub(woodsAfter, inp.woodsAc, h, 'None', true),
-        sub(G.MEADOW, inp.prairieAc, h, 'None', true),
-        sub(G.MEADOW, inp.wetlandAc, h, 'None', true),
-        sub(G.MEADOW, inp.bufferAc, h, 'None', true)
-      ]),
+      subareas: keep(desS),
       newDeciduous: inp.newDecid, newEvergreen: inp.newEver,
       sizeDeciduous: inp.sizeDecid || 'medium', sizeEvergreen: inp.sizeEver || 'medium',
       preservedTrees: inp.preservedTrees,
@@ -288,7 +505,7 @@ TR55.Guided = {
       practices: practices
     }));
 
-    return { land: L, pre: pre, conv: conv, design: design };
+    return { land: L, inp: inp, pre: pre, conv: conv, design: design };
   };
 
   /** Fast accounting for the tally bar (no hydrology). */
@@ -388,16 +605,51 @@ TR55.Guided = {
   function renderStep1(inp, a) {
     var L = a.built.land;
     var r = inp.rainfall;
+    var multi = inp.areas.length > 1;
     $('gd-rain-text').innerHTML = '24-hour rainfall: 1-yr ' + f(r['1-yr'], 2) + ' in, 10-yr ' + f(r['10-yr'], 2) +
       ' in, 100-yr ' + f(r['100-yr'], 2) + ' in. Edit depths or the storm shape on the Advanced tab.';
-    $('gd-imp-pct').textContent = inp.area > 0
-      ? '= ' + f(inp.impAc / inp.area * 100, 0) + '% of the site' + (L.D > 0 && L.D < inp.area ? ', ' + f(L.imp / L.D * 100, 0) + '% of the developed area' : '') +
-        ' (' + f(inp.impAc * 43560) + ' sf)'
+    inp.areas.forEach(function (ar, i) {
+      var la = L.areas[i];
+      var sel = aEl(i, 'dev'), box = aEl(i, 'impAc'), hint = document.querySelector('#gd-areas-body .gda-imp-hint[data-a="' + i + '"]');
+      if (!sel || !box || !hint) return;
+      // Keep the option labels in step with the Assumptions tab percentages.
+      Array.prototype.forEach.call(sel.options, function (o) {
+        var p = G.devPct(o.value);
+        if (p !== null) {
+          var t = TR55.UI.devTypeLabel(o.value) + ' (' + p + '%)';
+          if (o.textContent !== t) o.textContent = t;
+        }
+      });
+      box.disabled = ar.dev === 'none';
+      if (ar.dev !== 'manual' && document.activeElement !== box) box.value = +(la.impIn).toFixed(2);
+      var nm = multi ? '<strong>' + esc(G.areaLabel(ar, i)) + ':</strong> ' : '';
+      var t = '';
+      if (ar.dev === 'none') {
+        t = 'Not developed: left as it is today in all three scenarios (no roofs, pavement or grading).';
+      } else if (la.pct !== null) {
+        var nrcs = TR55.IMPERVIOUS_FRACTION[ar.dev];
+        t = (la.pct === nrcs ? 'NRCS TR-55: ' + la.pct + '% impervious' : la.pct + '% impervious (Assumptions tab; NRCS TR-55: ' + nrcs + '%)') +
+          ' &times; ' + f(la.D, 2) + ' ac developed' + (la.protectedAc > 0 ? ' (area minus ' + f(la.protectedAc, 2) + ' ac of natural areas kept)' : '') +
+          ' = ' + f(la.impIn, 2) + ' ac. Change the percentage on the Assumptions tab.';
+      } else if (ar.area > 0) {
+        t = '= ' + f(ar.impAc / ar.area * 100, 0) + '% of the area' +
+          (la.D > 0 && la.D < ar.area ? ', ' + f(la.imp / la.D * 100, 0) + '% of the developed part' : '') + ' (' + f(ar.impAc * 43560) + ' sf).';
+      }
+      hint.innerHTML = t ? nm + t : '';
+      // Area names appear in steps 2 and 3.
+      document.querySelectorAll('#tab-guided .gda-label[data-a="' + i + '"]').forEach(function (s) { s.textContent = G.areaLabel(ar, i); });
+    });
+    $('gd-area-total').textContent = multi
+      ? 'Site total: ' + f(L.A, 2) + ' ac; roofs and pavement ' + f(L.imp, 2) + ' ac' + (L.A > 0 ? ' (' + f(L.imp / L.A * 100) + '%)' : '') + '.'
       : '';
+    Array.prototype.forEach.call($('gd-disc-area').options, function (o, i) {
+      if (inp.areas[i]) o.textContent = G.areaLabel(inp.areas[i], i);
+    });
     var miss = [];
-    if (!(inp.area > 0)) miss.push('total site area');
+    if (!(inp.area > 0)) miss.push(multi ? 'area of each site area' : 'site area');
     if (!(inp.tcPre > 0) || !(inp.tcPost > 0)) miss.push('times of concentration');
-    $('gd-s1-note').innerHTML = miss.length ? '<div class="practice-warn">Still needed: ' + miss.join(', ') + '.</div>' : '';
+    $('gd-s1-note').innerHTML = (miss.length ? '<div class="practice-warn">Still needed: ' + miss.join(', ') + '.</div>' : '') +
+      warnHtml(L.warn.filter(function (w) { return /fit in the developed/.test(w); }));
   }
 
   function renderStep2(inp, a) {
@@ -415,7 +667,8 @@ TR55.Guided = {
       if (kept > 0) {
         // What keeping them is worth: the same plan with these acres graded to unrestored lawn.
         var g = {}; for (var k in inp) g[k] = inp[k];
-        g.woodsAc = g.prairieAc = g.wetlandAc = g.bufferAc = 0;
+        g.areas = inp.areas.map(function (ar) { return G.newArea(ar); });
+        g.areas.forEach(function (ar) { ar.woodsAc = ar.prairieAc = ar.wetlandAc = ar.bufferAc = 0; });
         var graded = TR55.WQ.siteAccounting(G.build(g).design, 0, []);
         var asIs = TR55.WQ.siteAccounting(a.built.design, 0, []);
         html += ' Keeping them out of grading lowers the water quality volume by about <strong>' +
@@ -424,6 +677,10 @@ TR55.Guided = {
       }
       html += '</p>';
     }
+    L.areas.forEach(function (la, i) {
+      var c = document.querySelector('#gd-na-areas .gda-out[data-a="' + i + '"]');
+      if (c) c.textContent = inp.areas[i].dev === 'none' ? 'not developed' : f(la.D, 2);
+    });
     $('gd-s2-live').innerHTML = html + warnHtml(L.warn.filter(function (w) { return /natural areas|fit in the developed/.test(w); }));
     $('gd-tsi-hint').innerHTML = 'Credited as good condition once a forester confirms the criteria (invasive woody cover at most ' +
       TR55.Manual.valueText('sd_tsi_invasive_max_pct', 10, '%') + ', ground cover at least ' +
@@ -434,7 +691,12 @@ TR55.Guided = {
   function renderStep3(inp, a) {
     var L = a.built.land;
     var c = TR55.CONFIG;
-    $('gd-lawn-avail').textContent = inp.area > 0 ? 'Lawn and open space available: ' + f(L.lawn, 2) + ' ac.' : '';
+    L.areas.forEach(function (la, i) {
+      var sp = document.querySelector('#gd-sqr-areas .gda-lawn-avail[data-a="' + i + '"]');
+      if (sp) sp.textContent = inp.area > 0 ? 'Lawn and open space available: ' + f(la.lawn, 2) + ' ac.' : '';
+      var c = document.querySelector('#gd-sqr-areas .gda-out[data-a="' + i + '"]');
+      if (c) c.textContent = inp.areas[i].dev === 'none' ? 'not developed' : f(la.lawn, 2);
+    });
     var t = c.topsoil;
     var per = TR55.WQ.topsoilCapacityPerInch();
     var depth = t.sqrDepthInches[inp.sqrDepth] || 0;
@@ -472,9 +734,12 @@ TR55.Guided = {
         TR55.Manual.valueText('strip_min_length_ft', 10, 'ft') + ' long and half the paved flow length.</li>' +
       '<li>Never across walks, drives, steps or parking stalls (winter ice). No snow storage on the receiving area.</li>';
     var d = a.design.soil.disc;
+    var dA = L.areas[inp.discArea];
+    $('gd-disc-avail').textContent = inp.areas.length > 1 ? 'Restored lawn in ' + G.areaLabel(inp.areas[inp.discArea], inp.discArea) +
+      ': ' + f(dA.sqr, 2) + ' ac.' : '';
     var html = '';
     if (inp.discSf > 0) {
-      if (!(L.sqr > 0) || inp.sqrDepth === 'None') {
+      if (!(dA.sqr > 0) || inp.sqrDepth === 'None') {
         html += '<div class="practice-warn">Restore the lawn first (step 3): disconnection is credited only onto restored soil.</div>';
       } else if (!(inp.discRecvAc > 0)) {
         html += '<div class="practice-warn">Enter the restored lawn area the runoff crosses.</div>';
@@ -625,15 +890,42 @@ TR55.Guided = {
     var L = out.built.land;
     var items = [];
     var add = function (t) { items.push('<li>' + t + '</li>'); };
-    add('Site: ' + f(inp.area, 2) + ' ac, soil group ' + inp.hsg + '; land cover today: ' + inp.existing + '; roofs and pavement ' + f(L.imp, 2) + ' ac (' + f(L.imp / inp.area * 100) + '%).');
-    if (L.protectedAc > 0) add('Kept out of grading ' + PROPOSED + ': ' + [inp.woodsAc ? f(inp.woodsAc, 2) + ' ac woods (' + inp.woodsCond.toLowerCase() + (inp.tsi ? ', good after timber stand improvement' : '') + ')' : '',
-      inp.prairieAc ? f(inp.prairieAc, 2) + ' ac prairie or meadow' : '', inp.wetlandAc ? f(inp.wetlandAc, 2) + ' ac wetland' : '',
-      inp.bufferAc ? f(inp.bufferAc, 2) + ' ac stream buffer' : ''].filter(Boolean).join(', ') + '.');
-    if (L.sqr > 0) add('Soil quality restoration: ' + f(L.sqr, 2) + ' ac at ' + TR55.UI.RESTORE_LABEL[inp.sqrDepth] + ', ' + TR55.CONFIG.topsoil.somPercent + '% organic matter.');
-    if (L.pc > 0) add('Converted to native prairie: ' + f(L.pc, 2) + ' ac.');
+    var multi = inp.areas.length > 1;
+    var devText = function (ar, la) {
+      if (ar.dev === 'none') return 'not developed (kept as is)';
+      return (la.pct !== null ? TR55.UI.devTypeLabel(ar.dev).replace(/^Residential, /, 'residential, ') + ' (' + la.pct + '% impervious), ' : '') +
+        'roofs and pavement ' + f(la.imp, 2) + ' ac';
+    };
+    var keptText = function (o) {
+      return [o.woodsAc ? f(o.woodsAc, 2) + ' ac woods' + (multi ? '' : ' (' + inp.woodsCond.toLowerCase() + (inp.tsi ? ', good after timber stand improvement' : '') + ')') : '',
+        o.prairieAc ? f(o.prairieAc, 2) + ' ac prairie or meadow' : '', o.wetlandAc ? f(o.wetlandAc, 2) + ' ac wetland' : '',
+        o.bufferAc ? f(o.bufferAc, 2) + ' ac stream buffer' : ''].filter(Boolean).join(', ');
+    };
+    if (!multi) {
+      var a0 = inp.areas[0], l0 = L.areas[0];
+      add('Site: ' + f(inp.area, 2) + ' ac, soil group ' + inp.hsg + '; land cover today: ' + inp.existing + '; ' +
+        (a0.dev === 'manual' ? 'roofs and pavement ' + f(L.imp, 2) + ' ac (' + f(L.imp / inp.area * 100) + '%)' : devText(a0, l0) + ' (' + f(L.imp / inp.area * 100) + '% of the site)') + '.');
+      if (L.protectedAc > 0) add('Kept out of grading ' + PROPOSED + ': ' + keptText(inp) + '.');
+      if (L.sqr > 0) add('Soil quality restoration: ' + f(L.sqr, 2) + ' ac at ' + TR55.UI.RESTORE_LABEL[inp.sqrDepth] + ', ' + TR55.CONFIG.topsoil.somPercent + '% organic matter.');
+      if (L.pc > 0) add('Converted to native prairie: ' + f(L.pc, 2) + ' ac.');
+    } else {
+      add('Site: ' + f(inp.area, 2) + ' ac in ' + inp.areas.length + ' areas; roofs and pavement ' + f(L.imp, 2) + ' ac (' + f(L.imp / inp.area * 100) + '%).');
+      inp.areas.forEach(function (ar, i) {
+        var la = L.areas[i];
+        var parts = [f(ar.area, 2) + ' ac, soil group ' + ar.hsg + ', today ' + ar.existing.toLowerCase(), devText(ar, la)];
+        if (la.protectedAc > 0) parts.push('kept out of grading: ' + keptText(ar));
+        if (la.sqr > 0) parts.push(f(la.sqr, 2) + ' ac restored');
+        if (la.pc > 0) parts.push(f(la.pc, 2) + ' ac converted to prairie');
+        add('<strong>' + esc(G.areaLabel(ar, i)) + ':</strong> ' + parts.join('; ') + '.');
+      });
+      if (L.protectedAc > 0) add('Natural areas kept ' + PROPOSED + ': ' + f(L.protectedAc, 2) + ' ac' + (inp.woodsAc > 0 ? '; woods ' + inp.woodsCond.toLowerCase() +
+        (inp.tsi ? ', good after timber stand improvement' : '') : '') + '.');
+      if (L.sqr > 0) add('Soil quality restoration: ' + f(L.sqr, 2) + ' ac in all at ' + TR55.UI.RESTORE_LABEL[inp.sqrDepth] + ', ' + TR55.CONFIG.topsoil.somPercent + '% organic matter.');
+    }
     if (inp.newDecid || inp.newEver || inp.preservedTrees) add('Trees: ' + inp.newDecid + ' new deciduous, ' + inp.newEver + ' new evergreen, ' + inp.preservedTrees + ' preserved (' + f(des.treeCreditCf) + ' cf).');
     var dsc = des.soilCredit && des.soilCredit.disc;
     if (dsc) add('Disconnection ' + PROPOSED + ': ' + f(dsc.impSf) + ' sf onto ' + f(dsc.receivingAc, 2) + ' ac of restored lawn' +
+      (multi ? ' in ' + esc(G.areaLabel(inp.areas[inp.discArea], inp.discArea)) : '') +
       (dsc.meetsLimits ? '; ' + f(dsc.heldWqvCf) + ' cf held in the soil.' : '; not credited (limits not confirmed).'));
     if (inp.rwhCf > 0) add('Rainwater reuse: ' + f(inp.rwhCf) + ' cf from ' + f(inp.rwhRoofSf) + ' sf of roof.');
     dA.practices.forEach(function (r) { if (!r.guidedReuse) add('Practice: ' + r.label + ', ' + f(r.area, 2) + ' ac, ' + f(r.volume) + ' cf provided, ' + f(r.treated) + ' cf credited.'); });
@@ -645,7 +937,8 @@ TR55.Guided = {
         (p10c && p10d ? bar('10-year runoff volume', p10c.vol.cubicFeet, p10d.vol.cubicFeet, ' cf') : '') + '</div>' +
       '<div><h4>' + (inp.name ? inp.name.replace(/</g, '&lt;') + ': ' : '') + 'what this design includes</h4><ul class="gd-inputs">' + items.join('') + '</ul>' +
       '<p class="hint">Conventional = the same development with no site design: natural areas graded to lawn, no soil restoration, no trees, ' +
-      'no disconnection, no reuse. Existing = the site today, for the detention estimate.</p></div></div>' +
+      'no disconnection, no reuse' + (inp.areas.some(function (ar) { return ar.dev === 'none'; }) ? '; areas not developed are the same in all three' : '') +
+      '. Existing = the site today, for the detention estimate.</p></div></div>' +
       '<div style="overflow-x:auto"><table class="results-table gd-sum-table"><thead><tr><th scope="col" class="td-left">Result</th>' +
       '<th scope="col">Existing</th><th scope="col">Conventional</th><th scope="col">This design</th><th scope="col">Change</th></tr></thead><tbody>' +
       rows.join('') + '</tbody></table></div>' +
@@ -707,7 +1000,7 @@ TR55.Guided = {
       $('subareas-' + k).innerHTML = '';
       TR55.UI.subareaCount[k] = 0;
       d.rows.forEach(function (r) {
-        TR55.UI.addSubarea(k);
+        TR55.UI.addSubarea(k, true);
         var rowsEl = document.querySelectorAll('#subareas-' + k + ' .subarea-row');
         var row = rowsEl[rowsEl.length - 1];
         if (!row) return;
@@ -749,10 +1042,14 @@ TR55.Guided = {
       var dsc = p.disconnect;
       return {
         name: name, tc: p.tcOverride ? +(p.tcOverride * 60).toFixed(4) : '',
-        rows: p.subareas.map(function (s) {
-          return { cover: s.coverType, hsg: s.baseHSG, decomp: isRef ? null : (s.decompacted === false ? 'no' : 'yes'),
-                   restore: isRef ? null : s.restoration, area: s.area, cn: s.cn };
-        }),
+        // Sub-areas with the same cover, soil group and treatment are combined into one row.
+        rows: p.subareas.reduce(function (out, s) {
+          var r = { cover: s.coverType, hsg: s.baseHSG, decomp: isRef ? null : (s.decompacted === false ? 'no' : 'yes'),
+                    restore: isRef ? null : s.restoration, area: s.area, cn: s.cn };
+          var same = out.filter(function (o) { return o.cover === r.cover && o.hsg === r.hsg && o.decomp === r.decomp && o.restore === r.restore; })[0];
+          if (same) same.area += r.area; else out.push(r);
+          return out;
+        }, []),
         practices: (p.practices || []).map(function (q) {
           return { type: q.type, area: q.area, impPct: q.impPct === null || q.impPct === undefined ? '' : q.impPct,
                    volume: q.volume, retains: q.retains, drainsTo: q.drainsTo };

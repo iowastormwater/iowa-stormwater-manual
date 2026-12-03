@@ -18,12 +18,15 @@ The calculator opens on **Guided design**, six short steps that show what site d
 any practice is sized. A bar at the top shows the **water quality volume still to treat** and the **recharge volume
 still to keep**, compared with conventional development, and changes as you type.
 
-1. **Site:** area, county (fills the rainfall), soil group, land cover today, roofs and pavement, times of
-   concentration.
-2. **Protect what's there:** woods, prairie, wetland and stream buffer kept out of grading, and timber stand
-   improvement ([natural areas](../site-design/natural-areas.md), *proposed*).
-3. **Restore:** [soil quality restoration](../site-design/soil-quality-restoration.md) area and depth, prairie
-   conversion, new and preserved [trees](../site-design/trees.md).
+1. **Site:** county (fills the rainfall), times of concentration, and one or more **site areas**. Each site area has
+   its own size, soil group, land cover today, **development type** and roofs and pavement. Add an area where the soil
+   group, land cover or kind of development changes; most sites need one. The development type (residential lots from
+   1/8 to 2 acres, commercial, industrial) fills in roofs and pavement from the NRCS TR-55 impervious percentage
+   (editable on the Assumptions tab), or you enter roofs and pavement yourself. An area can also be left as it is.
+2. **Protect what's there:** woods, prairie, wetland and stream buffer kept out of grading in each site area, and
+   timber stand improvement ([natural areas](../site-design/natural-areas.md), *proposed*).
+3. **Restore:** [soil quality restoration](../site-design/soil-quality-restoration.md) area (per site area) and depth,
+   prairie conversion, new and preserved [trees](../site-design/trees.md).
 4. **Reduce:** roofs and pavement [disconnected](../site-design/disconnection.md) onto restored lawn (*proposed*;
    credited only within the limits shown, and only what the soil can hold), and rainwater reuse.
 5. **Treat what's left:** the water quality and recharge volumes left for practices, rough practice sizes, and the
@@ -34,7 +37,7 @@ still to keep**, compared with conventional development, and changes as you type
    view.
 
 "Conventional" is the same development with no site design: natural areas graded to lawn, no soil restoration, no
-trees, no disconnection and no reuse. The guided mode uses the same calculations and method choices as the advanced
+trees, no disconnection and no reuse. Each site area keeps its own soil group in all three scenarios. The guided mode uses the same calculations and method choices as the advanced
 view; **Open in advanced view** loads existing, conventional and this design into the three scenario cards. With the
 10-acre example on [Site design practices](../site-design/index.md#what-it-adds-up-to) it reproduces the page: WQv
 29,834 cf conventional and 16,562 cf with site design, 11,389 cf left for practices.

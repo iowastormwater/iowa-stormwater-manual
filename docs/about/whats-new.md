@@ -2,6 +2,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-03 | Calculator: the guided mode now takes several site areas, each with its own soil group, land cover and development type. NRCS lot sizes (1/8 to 2 acres, commercial, industrial) fill in roofs and pavement, or you can enter your own. |
 | 2026-12-03 | New Site design practices group (soil quality restoration, natural areas and timber stand improvement, trees, disconnection) with proposed credit methods. The calculator now opens on a Guided design mode: protect, restore and reduce first, then size practices for what is left, with a running tally and a side-by-side comparison with conventional development. Practice sizing sections point to site design credits. |
 | 2026-12-03 | All committee-updated sections converted to the web format (pretreatment, detention, sizing criteria, permeable pavement, rainwater harvesting, planters and tree trenches, native landscaping, outlets, plans and more). Not-yet-updated sections now show a yellow outline of what they should cover. New shared pages for construction, maintenance, safety, embankments and outfalls. |
 | 2026-12-02 | Original manual text imported, unedited, into 49 pages so reviewers can see where content lands. Simpler front page explaining the contradictions. |

@@ -108,6 +108,15 @@ make, use a sensible default, note it there, and keep working.
 Plain and direct. Short sentences. Numbers with units. No academic phrasing. Write for a city
 engineer and an HOA board member at the same time.
 
+Avoid AI-style phrasing (lead, 2026-12-03), across the whole site, the calculators and emails:
+- No counting or framing phrases ("six short steps", "in one place", "here's how", "the short version").
+- No selling or narrating ("what it's worth", "the payoff", "see how much", "powerful", "simply",
+  "easily", "key", "real", "not just X but Y", "whether you're X or Y").
+- No rhetorical structures: rhythm triads, colon reveals ("The result: ..."), sentences that restate
+  the previous one, signposting ("Note that", "It's worth noting"), closing summary sentences.
+- Sparing bold. UI hints are one short sentence, or none if the label is clear.
+- Say what the thing is or does, then stop.
+
 ## Sources
 
 - Original files: https://www.iowadnr.gov/environmental-protection/water-quality/stormwater-program/iswmm-manual

@@ -1,71 +1,60 @@
 # Site design and BMP calculator
 
-Compare a site before and after development, see what soil restoration, trees, natural areas and
-stormwater practices (BMPs) do for runoff, and check the recharge and water quality volumes the
-[Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md) ask for.
+Compares a site before and after development. Reports runoff, peak flow, detention storage, and the
+recharge and water quality volumes required by the [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md),
+with credit for soil restoration, natural areas, trees and stormwater practices (BMPs).
 
 [Open the calculator :material-open-in-new:](calculator-app/index.html){ .md-button .md-button--primary target="_blank" }
 
 !!! warning "Screening tool, not a routed design"
 
-    The calculator is for planning and for comparing site designs. It is not a routed model and is not
-    for permits or construction. Size each practice with its own section of the manual. It is a draft
-    for committee review: methods and values may change.
+    Use the calculator for planning and for comparing site designs, not for permits or construction.
+    Size each practice with its own section of the manual. Methods and values are drafts for
+    committee review.
 
-## Guided design: design the site first
+## Guided design
 
-The calculator opens on **Guided design**, six short steps that show what site design is worth in cubic feet before
-any practice is sized. A bar at the top shows the **water quality volume still to treat** and the **recharge volume
-still to keep**, compared with conventional development, and changes as you type.
+The calculator opens on the Guided design tab. A bar at the top shows the water quality volume (WQv)
+and recharge volume (Rev) left to treat, compared with conventional development.
 
-1. **Site:** county (fills the rainfall), times of concentration, and one or more **site areas**. Each site area has
-   its own size, soil group, land cover today, **development type** and roofs and pavement. Add an area where the soil
-   group, land cover or kind of development changes; most sites need one. The development type (residential lots from
-   1/8 to 2 acres, commercial, industrial) fills in roofs and pavement from the NRCS TR-55 impervious percentage
-   (editable on the Assumptions tab), or you enter roofs and pavement yourself. An area can also be left as it is.
-2. **Protect what's there:** woods, prairie, wetland and stream buffer kept out of grading in each site area, and
-   timber stand improvement ([natural areas](../site-design/natural-areas.md), *proposed*).
-3. **Restore:** [soil quality restoration](../site-design/soil-quality-restoration.md) area (per site area) and depth,
-   prairie conversion, new and preserved [trees](../site-design/trees.md).
-4. **Reduce:** roofs and pavement [disconnected](../site-design/disconnection.md) onto restored lawn (*proposed*;
-   credited only within the limits shown, and only what the soil can hold), and rainwater reuse.
-5. **Treat what's left:** the water quality and recharge volumes left for practices, rough practice sizes, and the
-   Practices table.
-6. **Summary:** existing condition, conventional and this design side by side: WQv, Rev, practice volume, curve
-   number, 1- and 10-year runoff and peak flow, and detention storage, with a one-line result such as "Site design
-   measures reduced the volume your practices must treat by 62% (18,445 cf)." Print it, or open it in the advanced
-   view.
+1. **Site:** county (sets rainfall), times of concentration, and the site areas. Each area has its
+   own size, soil group, existing land cover, development type, and roofs and pavement. Add an area
+   where the soil group, land cover or type of development changes. A development type (residential
+   lots from 1/8 to 2 acres, commercial, industrial) fills in roofs and pavement from the NRCS TR-55
+   impervious percentage, which can be changed on the Assumptions tab. You can also enter roofs and
+   pavement directly, or leave an area undeveloped.
+2. **Protect:** woods, prairie, wetland and stream buffer kept out of grading, and timber stand
+   improvement ([natural areas](../site-design/natural-areas.md), *proposed*).
+3. **Restore:** [soil quality restoration](../site-design/soil-quality-restoration.md) area and depth,
+   prairie conversion, and new and preserved [trees](../site-design/trees.md).
+4. **Reduce:** roofs and pavement [disconnected](../site-design/disconnection.md) onto restored lawn
+   (*proposed*; credited only within the limits shown), and rainwater reuse.
+5. **Treat what's left:** remaining WQv and Rev, approximate practice sizes, and the practices table.
+6. **Summary:** existing, conventional and proposed design compared for WQv, Rev, practice volume,
+   curve number, 1- and 10-year runoff and peak flow, and detention storage. Print it or open it in
+   the advanced view.
 
-"Conventional" is the same development with no site design: natural areas graded to lawn, no soil restoration, no
-trees, no disconnection and no reuse. Each site area keeps its own soil group in all three scenarios. The guided mode uses the same calculations and method choices as the advanced
-view; **Open in advanced view** loads existing, conventional and this design into the three scenario cards. With the
-10-acre example on [Site design practices](../site-design/index.md#what-it-adds-up-to) it reproduces the page: WQv
-29,834 cf conventional and 16,562 cf with site design, 11,389 cf left for practices.
+"Conventional" is the same development with natural areas graded to lawn and no soil restoration,
+trees, disconnection or reuse. Each site area keeps its soil group in all three scenarios. The guided
+and advanced views use the same calculations and method settings. For the 10-acre example on
+[Site design practices](../site-design/index.md#what-it-adds-up-to), the WQv is 29,834 cf
+conventional and 16,562 cf with site design, leaving 11,389 cf for practices.
 
-## Who it is for
+## Advanced view
 
-Engineers and city staff checking a concept plan, developers and builders comparing layouts, and
-reviewers, board members or residents who want to see how much a better site design reduces runoff.
-
-## What it does
-
-- **Guided design** (above), then an **advanced view** for full control.
-- **Three scenarios.** A pre-development target and two post-development alternatives, for example
-  conventional development and a design with soil restoration, trees and preserved woods.
-- **Runoff and peak flow** for the 1- to 500-year 24-hour storms, from NRCS TR-55 curve numbers and
-  the SCS unit hydrograph. An optional storm of record can be added.
-- **Detention storage** needed to bring each alternative back to the pre-development peak (TR-55
-  Chapter 6 screening estimate).
-- **Recharge volume (Rev) and water quality volume (WQv)** for each alternative, and how they are met
-  by soil restoration, trees and practices.
-- **What site design saved:** how much smaller the WQv, Rev and practice volumes are because of soil
-  restoration and trees, compared with the same layout without them.
-- **Annual pollutant loads** (total suspended solids, phosphorus, nitrogen) to compare scenarios.
+- **Three scenarios:** a pre-development target and two post-development alternatives.
+- **Runoff and peak flow** for the 1- to 500-year 24-hour storms (NRCS TR-55 curve numbers and the
+  SCS unit hydrograph), plus an optional storm of record.
+- **Detention storage** to return each alternative to the pre-development peak (TR-55 Chapter 6
+  estimate).
+- **Rev and WQv** for each alternative, and how much is met by soil restoration, trees and practices.
+- **Site design savings:** reduction in WQv, Rev and practice volume compared with the same layout
+  without soil restoration and trees.
+- **Annual pollutant loads** (total suspended solids, phosphorus, nitrogen) for comparing scenarios.
 
 ## Method choices and defaults
 
-The defaults follow the manual. Each choice is on the calculator's Advanced tab, with a short
-explanation, so results can be compared with earlier runs or a local rule. The guided mode uses the same choices.
+Defaults follow the manual. Each setting is on the Advanced tab and applies to both views.
 
 | Choice | Default | Alternative |
 | --- | --- | --- |
@@ -95,22 +84,20 @@ trains. For each practice the calculator:
 Each post-development scenario also has **Site design credits** (*proposed*): preserved trees
 ({{ v('sd_tree_flat_preserved_cf') }} each) and roofs and pavement disconnected onto restored soil.
 
-For the whole site it then reports the WQv required, the share handled by soil restoration and trees,
-the share treated by practices, and what is still needed; and the Rev required, kept and whether it
-is met (if it is, the WQv is met).
+For the whole site it reports the WQv required, the amount met by soil restoration, trees and
+practices, and the amount still needed; and the Rev required and kept. If the Rev is met, the WQv is met.
 
 ## Where the numbers come from
 
 - **Design values** (water quality storm, runoff coefficient, Rev factor and depths, open-space rule,
   pretreatment cap, tree values, detention safety factor and more) load from the
   [design values register](../reference/design-values.md) each time the calculator opens. The
-  Assumptions tab lists them and flags those still under committee review. Change a value in the
-  register and the calculator changes with the text.
+  Assumptions tab lists them and flags those under committee review. A change to the register
+  updates both the text and the calculator.
 - **Rainfall:** pick a county to fill the 24-hour depths from NOAA Atlas 14, the same data as the
   [Iowa design rainfall lookup](rainfall.md). Depths can still be typed in by hand.
-- Every assumption can be changed on the Assumptions tab, which also has a worked example and the
-  open issues in the manual's water quality volume guidance. The Validation tab checks the math
-  against published examples and hand calculations.
+- Assumptions can be changed on the Assumptions tab, which also has a worked example. The Validation
+  tab checks the calculations against published examples and hand calculations.
 
 ## Limits
 

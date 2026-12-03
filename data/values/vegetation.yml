@@ -1,0 +1,595 @@
+# Native landscaping and vegetation (new 3.4; original Chapter 11 Native Landscaping, issued 6.7.2024 as DRAFT 3).
+# See data/README.md for the schema. Every value here is stated in Chapter 11 unless marked proposed.
+# Chapter 11 is still a draft, so "adopted" here means "stated in the current (draft) chapter".
+# Reused from other files (not repeated here): cn_meadow_hsg_a..d (core-hydrology), native_cover_year3_pct
+# (credits), sh_swppp_disturbed_area_ac and sh_establishment_years (shared-principles).
+# Seed-mix species rates live in data/plants.yml, not here.
+
+# ---------- Plant materials and provenance ----------
+- id: veg_provenance_radius_mi
+  name: Largest distance from the project site to the genetic origin (provenance) of native seed and plants
+  group: Native landscaping - plant materials
+  value: 200
+  units: mi
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-1.D Seed (p. 14); 11-3.D Submittals (p. 30)
+  notes: Species must also be native to Iowa.
+
+- id: veg_remnant_provenance_mi
+  name: Example distance for genetic origin of seed and plants used near a prairie remnant
+  group: Native landscaping - plant materials
+  value: 25
+  units: mi
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-1.C Prairie remnants (p. 13)
+  notes: Given as an example ("e.g., within 25 miles").
+
+- id: veg_plug_pot_min_in
+  name: Minimum plug container size, pot width (or the alternative below)
+  group: Native landscaping - plant materials
+  value: 4
+  units: in
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Submittals (p. 30)
+
+- id: veg_plug_alt_width_in
+  name: Alternative minimum plug container width (with the minimum volume below)
+  group: Native landscaping - plant materials
+  value: 2
+  units: in
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Submittals (p. 30)
+
+- id: veg_plug_alt_volume_cuin
+  name: Alternative minimum plug container volume (with the minimum width above)
+  group: Native landscaping - plant materials
+  value: 11
+  units: cu in
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Submittals (p. 30)
+
+- id: veg_short_mix_height_ft
+  name: Height that most of the vegetation in a "short" seed mix stays under
+  group: Native landscaping - plant materials
+  value: 4
+  units: ft
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-8 Example seed mixes (p. 42)
+
+- id: veg_mix_species_range
+  name: Number of species in the example seed mixes (woodland/forest mix excepted)
+  group: Native landscaping - plant materials
+  value: 31-65
+  units: species
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-8 Example seed mixes (p. 42)
+  notes: "The woodland/forest mix (#14) has 19 species. Counted from the printed tables (data/plants.yml): 31 to 64 species, so the stated upper end of 65 is one high."
+
+- id: veg_mix_seeds_sf_range
+  name: Seeding density of the example seed mixes (woodland/forest mix excepted)
+  group: Native landscaping - plant materials
+  value: 50-90
+  units: seeds/sf
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-8 Example seed mixes (p. 42)
+  notes: "Mix #14 (woodland) is about 40 seeds/sf as stated. Mix #15 (urban small area) is 40.7 seeds/sf, outside the stated range."
+
+- id: veg_mix_cost_range_usd_ac
+  name: Approximate seed cost of the example seed mixes (woodland/forest mix excepted), 2024
+  group: Native landscaping - cost
+  value: 700-850
+  units: $/ac
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-8 Example seed mixes (p. 42)
+  notes: "Woodland/forest mix about $900/ac. Prices date from the 2024 draft and will go stale."
+
+- id: veg_mix_cost_woodland_usd_ac
+  name: Approximate seed cost of the woodland/forest seed mix (#14), 2024
+  group: Native landscaping - cost
+  value: 900
+  units: $/ac
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-8 Example seed mixes (p. 42)
+
+- id: veg_payback_years
+  name: Time after which the lower maintenance cost of prairie typically repays its higher installation cost compared with turf
+  group: Native landscaping - cost
+  value: 3-5
+  units: yr
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-1.B Prairie outlots (p. 5)
+
+# ---------- Site evaluation ----------
+- id: veg_steep_slope_pct
+  name: Slope above which areas are a key concern for erosion while native plants establish
+  group: Native landscaping - site evaluation
+  value: 10
+  units: '%'
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-1.C Erosive forces (p. 9)
+  notes: Gentler slopes can also erode, especially along concentrated flow paths, stream banks and floodplains.
+
+- id: veg_lawn_to_prairie_co2e_kg_ac_yr
+  name: Estimated net greenhouse gas benefit of converting one acre of moderately managed lawn to established prairie
+  group: Native landscaping - site evaluation
+  value: 360.3
+  units: kg CO2e/ac/yr
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-1.C Climate change influences (p. 10), citing Climate Positive Design 2020 and Yang et al. 2019
+  notes: 162 kg CO2/ac/yr sequestered by prairie (0.04 kg/m2/yr) plus 198.3 kg CO2e/ac/yr avoided lawn emissions (0.049 kg/m2/yr). Arithmetic checks.
+
+# ---------- Seedbed preparation and seeding ----------
+- id: veg_seedbed_max_debris_in
+  name: Largest clods, lumps, stones or debris left on the prepared topsoil surface
+  group: Native landscaping - installation
+  value: 1
+  units: in
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.C Prior to seedbed preparation (p. 24)
+
+- id: veg_screwdriver_depth_in
+  name: Screwdriver compaction test - soil is too compacted if a flathead screwdriver cannot be pushed by hand this deep in at least half the spots tested
+  group: Native landscaping - installation
+  value: 2
+  units: in
+  status: conflict
+  conflict: C-043
+  applies_to: ['3.4', '3.3']
+  source: 11-3.C Seedbed preparation (p. 25)
+
+- id: veg_till_depth_in
+  name: Depth to rototill compacted soil before seeding (when the screwdriver test fails)
+  group: Native landscaping - installation
+  value: 4
+  units: in
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.C Seedbed preparation (p. 25)
+
+- id: veg_temp_seed_rate_lb_ac
+  name: Temporary seeding rate (oats through Aug 14, winter wheat after) when native seeding will follow
+  group: Native landscaping - installation
+  value: 100
+  units: lb/ac
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.C Temporary seeding (p. 27)
+  notes: Stated as "approximately 100+ lbs per acre" for oats and "approximately 100 lbs per acre" for winter wheat. Adjust for soils and slopes.
+
+- id: veg_temp_seed_switch_date
+  name: Last date to use oats for temporary seeding; use winter wheat after this date
+  group: Native landscaping - installation
+  value: Aug 14
+  units: ''
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.C Temporary seeding (p. 27)
+
+- id: veg_nurse_crop_lb_ac
+  name: Nurse (cover) crop seeding rate with native seed (oats in spring, winter wheat with dormant seeding)
+  group: Native landscaping - installation
+  value: 20
+  units: lb/ac
+  status: conflict
+  conflict: C-042
+  applies_to: ['3.4']
+  source: 11-3.C Permanent seeding (p. 28)
+  notes: The 2018 seeding checklist (11-8) gives oats 32 lb/ac (spring) and winter wheat 30 lb/ac (fall).
+
+- id: veg_checklist_oats_lb_ac
+  name: Oats nurse crop rate printed on the native seeding design review checklist (spring)
+  group: Native landscaping - installation
+  value: 32
+  units: lb/ac
+  status: conflict
+  conflict: C-042
+  applies_to: ['3.4']
+  source: 11-8 Native Seeding Design Review Check List (December 2018), item 15
+
+- id: veg_checklist_wheat_lb_ac
+  name: Winter wheat nurse crop rate printed on the native seeding design review checklist (fall)
+  group: Native landscaping - installation
+  value: 30
+  units: lb/ac
+  status: conflict
+  conflict: C-042
+  applies_to: ['3.4']
+  source: 11-8 Native Seeding Design Review Check List (December 2018), item 15
+
+- id: veg_spring_seeding_end
+  name: Typical end of the spring window for permanent native seeding
+  group: Native landscaping - installation
+  value: June 30
+  units: ''
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.C Permanent seeding (p. 28); 11-8 seeding checklist (Apr 1 - June 30)
+
+- id: veg_dormant_seeding_window
+  name: Dormant seeding window for permanent native seeding
+  group: Native landscaping - installation
+  value: late November or later, before 2 in of snow
+  units: ''
+  status: conflict
+  conflict: C-042
+  applies_to: ['3.4']
+  source: 11-3.C Permanent seeding (p. 28)
+  notes: The 2018 checklist lists dormant seeding Nov 15 - Mar 31 and frost seeding Feb 1 - Mar 31.
+
+- id: veg_dormant_snow_limit_in
+  name: Snow depth at which dormant seeding should stop ("significant snowfall")
+  group: Native landscaping - installation
+  value: 2
+  units: in
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.C Permanent seeding (p. 28)
+
+- id: veg_seed_depth_in
+  name: Typical native seed installation depth
+  group: Native landscaping - installation
+  value: 0.25
+  units: in
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.C Permanent seeding (p. 28)
+
+- id: veg_mulch_min_t_ac
+  name: Weed-free straw or hay mulch rate, low end
+  group: Native landscaping - installation
+  value: 1
+  units: t/ac
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.C Permanent seeding (p. 28) and Mulch (p. 29)
+
+- id: veg_mulch_max_t_ac
+  name: Weed-free straw or hay mulch rate, high end
+  group: Native landscaping - installation
+  value: 1.5
+  units: t/ac
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.C Permanent seeding (p. 28) and Mulch (p. 29)
+
+# ---------- Contracts, warranty and acceptance ----------
+- id: veg_contractor_projects
+  name: Sample qualification - native landscaping or restoration projects of similar scale completed in the past five years
+  group: Native landscaping - contracts
+  value: 5
+  units: projects
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.A Contractor qualifications (p. 23), sample bid language
+
+- id: veg_supervisor_experience_yr
+  name: Sample qualification - field supervisor experience in ecological restoration and vegetation management in Iowa
+  group: Native landscaping - contracts
+  value: 5
+  units: yr
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.A Contractor qualifications (p. 23), sample bid language
+  notes: 9.08-9.11 prefer 3 years of crew experience (sh_establishment_crew_experience_yr). Different context (crew vs supervisor), but worth aligning.
+
+- id: veg_woody_warranty_yr
+  name: Common warranty period for trees and shrubs
+  group: Native landscaping - contracts
+  value: 1
+  units: yr
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Warranty period (p. 30)
+
+- id: veg_acceptance_min_days
+  name: Earliest acceptance after permanent seeding is complete, when no warranty is specified
+  group: Native landscaping - contracts
+  value: 60
+  units: days
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Final acceptance (p. 32-33)
+
+# ---------- Monitoring and performance standards ----------
+- id: veg_monitor_visits_y1
+  name: Typical monitoring visits in year 1 after seeding
+  group: Native landscaping - performance
+  value: 3-4
+  units: visits
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Monitoring (p. 31)
+
+- id: veg_monitor_visits_y2_3
+  name: Typical monitoring visits in each of years 2 and 3 after seeding
+  group: Native landscaping - performance
+  value: 2-3
+  units: visits
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Monitoring (p. 31)
+
+- id: veg_bare_spot_max_ft
+  name: Largest bare spot allowed in seeded areas (side of a square), years 1-3
+  group: Native landscaping - performance
+  value: 1
+  units: ft
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+  notes: Stated as "bare spots not exceeding 1 ft by 1 ft".
+
+- id: veg_weed_plot_ft
+  name: Side of the square plot used to check weed cover
+  group: Native landscaping - performance
+  value: 10
+  units: ft
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+
+- id: veg_y1_total_cover_pct
+  name: Example performance standard - total plant cover (including nurse crop), one growing season after acceptance
+  group: Native landscaping - performance
+  value: 70
+  units: '%'
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+
+- id: veg_y1_grass_species
+  name: Example performance standard - planted grass/sedge species present, year 1
+  group: Native landscaping - performance
+  value: 2
+  units: species
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+
+- id: veg_y1_forb_species
+  name: Example performance standard - planted forb species present, year 1
+  group: Native landscaping - performance
+  value: 4
+  units: species
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+
+- id: veg_y1_weed_max_pct
+  name: Example performance standard - most invasive and weedy cover in any plot, year 1
+  group: Native landscaping - performance
+  value: 10
+  units: '%'
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+
+- id: veg_y2_total_cover_pct
+  name: Example performance standard - total plant cover, two growing seasons after acceptance
+  group: Native landscaping - performance
+  value: 90
+  units: '%'
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+
+- id: veg_y2_native_cover_pct
+  name: Example performance standard - cover by planted native species, year 2
+  group: Native landscaping - performance
+  value: 70
+  units: '%'
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+
+- id: veg_y2_grass_species
+  name: Example performance standard - planted grass/sedge species present, year 2
+  group: Native landscaping - performance
+  value: 4
+  units: species
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+
+- id: veg_y2_forb_species
+  name: Example performance standard - planted forb species present, year 2
+  group: Native landscaping - performance
+  value: 8
+  units: species
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+
+- id: veg_y2_3_weed_max_pct
+  name: Example performance standard - most invasive and weedy cover in any plot, years 2 and 3
+  group: Native landscaping - performance
+  value: 5
+  units: '%'
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+
+- id: veg_y3_native_cover_pct
+  name: Example performance standard - cover by planted native species, three growing seasons after acceptance
+  group: Native landscaping - performance
+  value: 90
+  units: '%'
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+  notes: Total cover in year 3 is native_cover_year3_pct (95%).
+
+- id: veg_y3_grass_species
+  name: Example performance standard - planted grass/sedge species present, year 3
+  group: Native landscaping - performance
+  value: 6
+  units: species
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+
+- id: veg_y3_forb_species
+  name: Example performance standard - planted forb species present, year 3
+  group: Native landscaping - performance
+  value: 12
+  units: species
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+
+- id: veg_woody_survival_pct
+  name: Example performance standard - tree and shrub survival one growing season after acceptance
+  group: Native landscaping - performance
+  value: 100
+  units: '%'
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+
+- id: veg_herb_survival_pct
+  name: Example performance standard - live herbaceous plant survival one growing season after acceptance
+  group: Native landscaping - performance
+  value: 80
+  units: '%'
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-3.D Evaluation of establishment (p. 32)
+  notes: May be lowered for large projects or raised to 100% for small sites.
+
+- id: veg_established_density_per_sf
+  name: Average plant density at which a prairie stand may be considered established
+  group: Native landscaping - performance
+  value: 1
+  units: plant/sf
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-4.B Year 2 (p. 37)
+
+# ---------- Establishment maintenance ----------
+- id: veg_y1_mowings_min
+  name: Minimum management mowings of native seeding areas in the first growing season
+  group: Native landscaping - maintenance
+  value: 2
+  units: per season
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-4.B Year 1 (p. 36)
+  notes: Also "mow weeds at least twice between June and July".
+
+- id: veg_y1_first_mow_height_in
+  name: Height of the first management mowing after seeding
+  group: Native landscaping - maintenance
+  value: 3-6
+  units: in
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-4.B Year 1 (p. 36)
+  notes: 9.08-9.11 set the lowest cutting height in year 1 at 8 in (sh_cut_height_year1_in). Not yet in the contradictions register.
+
+- id: veg_y1_later_mow_height_in
+  name: Height of later management mowings in the first growing season
+  group: Native landscaping - maintenance
+  value: 6-12
+  units: in
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-4.B Year 1 (p. 36)
+
+- id: veg_no_mow_weed_height_ft
+  name: Weed height above which to cut and harvest (or flail mow) instead of mowing
+  group: Native landscaping - maintenance
+  value: 4
+  units: ft
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-4.B Year 1 (p. 36)
+
+- id: veg_y2_mow_height_in
+  name: Height of the single management mowing in year 2
+  group: Native landscaping - maintenance
+  value: 8-12
+  units: in
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-4.B Year 2 (p. 36)
+
+- id: veg_edge_mowings_per_yr
+  name: Mowings per year of a mowed prairie edge
+  group: Native landscaping - maintenance
+  value: 2
+  units: per year
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-1.D Edges and boundaries (p. 15)
+  notes: Typically June and August, or early July and early September.
+
+- id: veg_edge_mow_height_in
+  name: Mowing height of a mowed prairie edge
+  group: Native landscaping - maintenance
+  value: 6-8
+  units: in
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-1.D Edges and boundaries (p. 15)
+
+- id: veg_hay_window
+  name: Window for mowing and haying established prairie when burning is not feasible
+  group: Native landscaping - maintenance
+  value: July 15 - Aug 31
+  units: ''
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-4.B Year 3 (p. 37)
+
+# ---------- Prescribed burning ----------
+- id: veg_firebreak_multiplier
+  name: Fire break width as a multiple of the height of the tallest plant in the adjacent area
+  group: Native landscaping - prescribed burning
+  value: 4
+  units: x tallest plant
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-4.A Prescribed burning (p. 35)
+  notes: Example in the source - big bluestem up to 8 ft tall needs a fire break at least 32 ft wide.
+
+- id: veg_first_burn_after_season
+  name: Growing season after which a first prescribed burn is often appropriate
+  group: Native landscaping - prescribed burning
+  value: 3
+  units: seasons
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-4.A Prescribed burning (p. 35); 11-4.B Year 3 (p. 37)
+
+- id: veg_burn_interval_yr
+  name: Interval between prescribed burns of established prairie (at least this often)
+  group: Native landscaping - prescribed burning
+  value: 3-5
+  units: yr
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-4.A Prescribed burning (p. 35)
+
+- id: veg_no_burn_window
+  name: Primary nesting season - do not burn
+  group: Native landscaping - prescribed burning
+  value: May 15 - Aug 1
+  units: ''
+  status: adopted
+  applies_to: ['3.4']
+  source: 11-4.A Prescribed burning (p. 35)
+  notes: Exhibit 11-4-1 shows a 7/15-8/31 burn window that overlaps this.

@@ -1,0 +1,2142 @@
+# Native seed mixes and plant data (page 3.4, Native landscaping and vegetation).
+# Source: ISWMM Chapter 11 Native Landscaping, 11-8 Appendix (issued 6.7.2024, DRAFT 3), PDF pages 45-47 (zone
+# tables 11-8-1 to 11-8-3) and 50-73 (Seed Mixes #1-#15). Values were read from the rendered pages (two OCR passes
+# plus visual checks) and every mix was checked against its printed totals.
+#
+# Structure
+#   zone_tables: one row per practice/zone in Tables 11-8-1 to 11-8-3. best = mixes marked B ("best practice"),
+#                potential = mixes marked P ("potential option"). page = the practice page in this manual.
+#   mixes:       one entry per seed mix. zones are derived from zone_tables. printed_totals are as printed in
+#                the source (sums of the listed rates can differ slightly because the source rounds each row).
+#                species: scientific and common name as printed (obvious typos fixed), group (graminoid or forb),
+#                oz_ac and lb_ac (seeding rate per acre; the source does not say whether rates are pure live seed),
+#                seeds_sf (seeds per square foot).
+#   species:     one entry per species across all mixes. salt_tolerance_11_1E: "listed" if the species is on the
+#                salt-tolerant list in 11-1.E, "genus listed" if 11-1.E lists only "some" species of its genus,
+#                null if not listed (not tested, not necessarily intolerant).
+# light is inferred from the mix name (savanna mixes = sun to partial shade); the source groups mixes by shade but
+# does not label each one.
+# Planned: bloom period, colour, height, shade, inundation and salt tolerance per species for the plant database.
+# docs/planning/vegetation.md renders these tables (scratch script; a macro in main.py could render them later).
+zone_tables:
+- table: 11-8-1
+  practice: Grass swales
+  zone: Wet prairie zone
+  best: [9, 10, 11, 12]
+  potential: []
+  page: pretreatment/grass-swales.md
+- table: 11-8-1
+  practice: Grass swales
+  zone: Mesic prairie zone
+  best: [5, 6, 7, 8]
+  potential: []
+  page: pretreatment/grass-swales.md
+- table: 11-8-1
+  practice: Grass swales
+  zone: Dry prairie zone
+  best: [1, 2, 3, 4]
+  potential: []
+  page: pretreatment/grass-swales.md
+- table: 11-8-1
+  practice: Vegetative filter strip
+  zone: null
+  best: [5, 6, 7, 8]
+  potential: [1, 2, 3, 4]
+  page: pretreatment/filter-strips.md
+- table: 11-8-1
+  practice: Bioretention
+  zone: Level ponding area (often planted, not seeded)
+  best: [5, 6, 7, 8]
+  potential: [1, 2, 3, 4]
+  page: filtration/bioretention.md
+- table: 11-8-1
+  practice: Bioretention
+  zone: Outside level ponding area and below 1-year high water level
+  best: [5, 6, 7, 8]
+  potential: []
+  page: filtration/bioretention.md
+- table: 11-8-1
+  practice: Bioretention
+  zone: Above 1-year high water level
+  best: [5, 6, 7, 8]
+  potential: [1, 2, 3, 4]
+  page: filtration/bioretention.md
+- table: 11-8-1
+  practice: Bioswales
+  zone: Above modified soil mix
+  best: [5, 6, 7, 8]
+  potential: [1, 2, 3, 4]
+  page: conveyance/bioswales.md
+- table: 11-8-1
+  practice: Bioswales
+  zone: Below 1-year high water
+  best: [5, 6, 7, 8]
+  potential: [1, 2, 3, 4]
+  page: conveyance/bioswales.md
+- table: 11-8-1
+  practice: Bioswales
+  zone: Above 1-year high water level
+  best: [5, 6, 7, 8]
+  potential: [1, 2, 3, 4]
+  page: conveyance/bioswales.md
+- table: 11-8-1
+  practice: Infiltration basin
+  zone: Wet prairie
+  best: [9, 10, 11, 12]
+  potential: []
+  page: infiltration/basins.md
+- table: 11-8-1
+  practice: Infiltration basin
+  zone: Mesic prairie
+  best: [5, 6, 7, 8]
+  potential: []
+  page: infiltration/basins.md
+- table: 11-8-1
+  practice: Infiltration basin
+  zone: Dry prairie
+  best: [1, 2, 3, 4]
+  potential: []
+  page: infiltration/basins.md
+- table: 11-8-1
+  practice: Generic small urban sites
+  zone: null
+  best: [15]
+  potential: []
+  page: null
+- table: 11-8-2
+  practice: Stormwater wetland
+  zone: Low marsh
+  best: [13]
+  potential: []
+  page: detention/wetlands.md
+- table: 11-8-2
+  practice: Stormwater wetland
+  zone: High marsh
+  best: [13]
+  potential: []
+  page: detention/wetlands.md
+- table: 11-8-2
+  practice: Stormwater wetland
+  zone: Semi-wet (ED) zone
+  best: [9, 10, 11, 12]
+  potential: [13]
+  page: detention/wetlands.md
+- table: 11-8-2
+  practice: Stormwater wetland
+  zone: Detention zone
+  best: [5, 6, 7, 8]
+  potential: [9, 10, 11, 12]
+  page: detention/wetlands.md
+- table: 11-8-2
+  practice: Stormwater wetland
+  zone: Perimeter areas
+  best: [5, 6, 7, 8]
+  potential: [1, 2, 3, 4]
+  page: detention/wetlands.md
+- table: 11-8-2
+  practice: Dry detention
+  zone: Wet mesic zone
+  best: [9, 10, 11, 12]
+  potential: [5, 6, 7, 8]
+  page: detention/dry-detention.md
+- table: 11-8-2
+  practice: Dry detention
+  zone: Mesic prairie zone
+  best: [5, 6, 7, 8]
+  potential: []
+  page: detention/dry-detention.md
+- table: 11-8-2
+  practice: Dry detention
+  zone: Upland prairie zone
+  best: [5, 6, 7, 8]
+  potential: [1, 2, 3, 4]
+  page: detention/dry-detention.md
+- table: 11-8-2
+  practice: Extended dry detention
+  zone: Wet mesic zone
+  best: [9, 10, 11, 12]
+  potential: [5, 6, 7, 8]
+  page: detention/dry-detention.md
+- table: 11-8-2
+  practice: Extended dry detention
+  zone: Upland prairie zone
+  best: [5, 6, 7, 8]
+  potential: [1, 2, 3, 4]
+  page: detention/dry-detention.md
+- table: 11-8-2
+  practice: Wet ponds
+  zone: Wetland zone
+  best: [13]
+  potential: [9, 10, 11, 12]
+  page: detention/wet-ponds.md
+- table: 11-8-2
+  practice: Wet ponds
+  zone: Wet mesic zone
+  best: [9, 10, 11, 12]
+  potential: [5, 6, 7, 8]
+  page: detention/wet-ponds.md
+- table: 11-8-2
+  practice: Wet ponds
+  zone: Upland prairie zone
+  best: [5, 6, 7, 8]
+  potential: [1, 2, 3, 4]
+  page: detention/wet-ponds.md
+- table: 11-8-3
+  practice: Prairie
+  zone: null
+  best: [5, 7, 9, 11]
+  potential: [1, 3]
+  page: null
+- table: 11-8-3
+  practice: Prairie/savanna
+  zone: null
+  best: [6, 8, 10, 12]
+  potential: [2, 4]
+  page: null
+- table: 11-8-3
+  practice: Woodlands
+  zone: null
+  best: [14]
+  potential: []
+  page: null
+- table: 11-8-3
+  practice: Saturated wetlands
+  zone: null
+  best: [9, 10, 11, 12, 14]
+  potential: []
+  page: null
+- table: 11-8-3
+  practice: Emergent wetlands
+  zone: null
+  best: [13, 14]
+  potential: []
+  page: null
+- table: 11-8-3
+  practice: Prairie outlots
+  zone: null
+  best: [5, 6, 7, 8, 9, 10, 11, 12]
+  potential: [1, 2, 3, 4, 14]
+  page: null
+- table: 11-8-3
+  practice: Conservation buffers
+  zone: null
+  best: [5, 6, 7, 8, 9, 10, 11, 12, 14]
+  potential: [1, 2, 3, 4]
+  page: null
+- table: 11-8-3
+  practice: Perimeter edges
+  zone: null
+  best: [5, 6, 9, 10, 14]
+  potential: [1, 2]
+  page: null
+- table: 11-8-3
+  practice: Septic fields
+  zone: null
+  best: [1, 3]
+  potential: []
+  page: null
+- table: 11-8-3
+  practice: Generic small urban sites
+  zone: null
+  best: [15]
+  potential: []
+  page: null
+mixes:
+- number: 1
+  name: Dry Prairie (Short)
+  moisture: dry
+  community: prairie
+  height: short
+  light: sun
+  source_pages: [50]
+  zones:
+  - {zone: 'Grass swales: Dry prairie zone', fit: best, table: 11-8-1}
+  - {zone: Vegetative filter strip, fit: potential, table: 11-8-1}
+  - {zone: 'Bioretention: Level ponding area (often planted, not seeded)', fit: potential, table: 11-8-1}
+  - {zone: 'Bioretention: Above 1-year high water level', fit: potential, table: 11-8-1}
+  - {zone: 'Bioswales: Above modified soil mix', fit: potential, table: 11-8-1}
+  - {zone: 'Bioswales: Below 1-year high water', fit: potential, table: 11-8-1}
+  - {zone: 'Bioswales: Above 1-year high water level', fit: potential, table: 11-8-1}
+  - {zone: 'Infiltration basin: Dry prairie', fit: best, table: 11-8-1}
+  - {zone: 'Stormwater wetland: Perimeter areas', fit: potential, table: 11-8-2}
+  - {zone: 'Dry detention: Upland prairie zone', fit: potential, table: 11-8-2}
+  - {zone: 'Extended dry detention: Upland prairie zone', fit: potential, table: 11-8-2}
+  - {zone: 'Wet ponds: Upland prairie zone', fit: potential, table: 11-8-2}
+  - {zone: Prairie, fit: potential, table: 11-8-3}
+  - {zone: Prairie outlots, fit: potential, table: 11-8-3}
+  - {zone: Conservation buffers, fit: potential, table: 11-8-3}
+  - {zone: Perimeter edges, fit: potential, table: 11-8-3}
+  - {zone: Septic fields, fit: best, table: 11-8-3}
+  printed_totals:
+    graminoids: {oz_ac: 113.37, lb_ac: 7.09, seeds_sf: 44.1}
+    forbs: {oz_ac: 31.63, lb_ac: 1.98, seeds_sf: 24.54}
+    mix: {oz_ac: 145.0, lb_ac: 9.06, seeds_sf: 68.64}
+  species_count: {graminoids: 9, forbs: 22}
+  species:
+  - {scientific: Bouteloua curtipendula, common: Sideoats Grama, group: graminoid, oz_ac: 58.08, lb_ac: 3.63, seeds_sf: 8.0}
+  - {scientific: Carex brevior, common: Shortbeak Sedge, group: graminoid, oz_ac: 3.0, lb_ac: 0.19, seeds_sf: 2.0}
+  - {scientific: Carex gravida, common: Heavy Sedge, group: graminoid, oz_ac: 0.36, lb_ac: 0.02, seeds_sf: 0.1}
+  - {scientific: Eragrostis spectabilis, common: Purple Lovegrass, group: graminoid, oz_ac: 0.62, lb_ac: 0.04, seeds_sf: 4.0}
+  - {scientific: Koeleria macrantha, common: Prairie Junegrass, group: graminoid, oz_ac: 1.74, lb_ac: 0.11, seeds_sf: 8.0}
+  - {scientific: Muhlenbergia racemosa, common: Marsh Muhly, group: graminoid, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 2.0}
+  - {scientific: Pascopyrum smithii, common: Western Wheatgrass, group: graminoid, oz_ac: 24.24, lb_ac: 1.52, seeds_sf: 4.0}
+  - {scientific: Schizachyrium scoparium, common: Little Bluestem, group: graminoid, oz_ac: 23.23, lb_ac: 1.45, seeds_sf: 8.0}
+  - {scientific: Sporobolus cryptandrus, common: Sand Dropseed, group: graminoid, oz_ac: 1.0, lb_ac: 0.06, seeds_sf: 8.0}
+  - {scientific: Achillea millefolium, common: Western Yarrow, group: forb, oz_ac: 0.49, lb_ac: 0.03, seeds_sf: 2.0}
+  - {scientific: Allium canadense, common: Meadow Garlic, group: forb, oz_ac: 0.78, lb_ac: 0.05, seeds_sf: 0.01}
+  - {scientific: Anemone cylindrica, common: Candle Anemone, group: forb, oz_ac: 0.42, lb_ac: 0.03, seeds_sf: 0.25}
+  - {scientific: Artemisia ludoviciana, common: White Sagebrush, group: forb, oz_ac: 0.04, lb_ac: 0.0, seeds_sf: 0.25}
+  - {scientific: Asclepias tuberosa, common: Butterfly Milkweed, group: forb, oz_ac: 2.03, lb_ac: 0.13, seeds_sf: 0.2}
+  - {scientific: Asclepias verticillata, common: Whorled Milkweed, group: forb, oz_ac: 0.4, lb_ac: 0.02, seeds_sf: 0.1}
+  - {scientific: Astragalus canadensis, common: Canadian Milkvetch, group: forb, oz_ac: 2.56, lb_ac: 0.16, seeds_sf: 1.0}
+  - {scientific: Baptisia alba, common: White Wild Indigo, group: forb, oz_ac: 0.77, lb_ac: 0.05, seeds_sf: 0.03}
+  - {scientific: Chamaecrista fasciculata, common: Partridge Pea, group: forb, oz_ac: 8.07, lb_ac: 0.5, seeds_sf: 0.5}
+  - {scientific: Coreopsis palmata, common: Prairie Coreopsis, group: forb, oz_ac: 0.44, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Dalea candida, common: White Prairie Clover, group: forb, oz_ac: 2.29, lb_ac: 0.14, seeds_sf: 1.0}
+  - {scientific: Dalea purpurea, common: Purple Prairie Clover, group: forb, oz_ac: 4.84, lb_ac: 0.3, seeds_sf: 2.0}
+  - {scientific: Euphorbia corollata, common: Flowering Spurge, group: forb, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Heuchera richardsonii, common: Alumroot, group: forb, oz_ac: 0.19, lb_ac: 0.01, seeds_sf: 3.0}
+  - {scientific: Liatris aspera, common: Tall Blazing Star, group: forb, oz_ac: 0.68, lb_ac: 0.04, seeds_sf: 0.25}
+  - {scientific: Potentilla arguta, common: Prairie Cinquefoil, group: forb, oz_ac: 0.76, lb_ac: 0.05, seeds_sf: 4.0}
+  - {scientific: Pycnanthemum tenuifolium, common: Slender Mountain Mint, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 0.5}
+  - {scientific: Rudbeckia hirta, common: Black-eyed Susan, group: forb, oz_ac: 1.89, lb_ac: 0.12, seeds_sf: 4.0}
+  - {scientific: Solidago nemoralis, common: Field Goldenrod, group: forb, oz_ac: 0.29, lb_ac: 0.02, seeds_sf: 2.0}
+  - {scientific: Symphyotrichum laeve, common: Smooth Blue Aster, group: forb, oz_ac: 0.79, lb_ac: 0.05, seeds_sf: 1.0}
+  - {scientific: Symphyotrichum sericeum, common: Western Silver Aster, group: forb, oz_ac: 0.19, lb_ac: 0.01, seeds_sf: 0.25}
+  - {scientific: Verbena stricta, common: Hoary Vervain, group: forb, oz_ac: 3.11, lb_ac: 0.19, seeds_sf: 2.0}
+- number: 2
+  name: Dry Prairie/Savanna (Short)
+  moisture: dry
+  community: prairie/savanna
+  height: short
+  light: sun to partial shade
+  source_pages: [51]
+  zones:
+  - {zone: 'Grass swales: Dry prairie zone', fit: best, table: 11-8-1}
+  - {zone: Vegetative filter strip, fit: potential, table: 11-8-1}
+  - {zone: 'Bioretention: Level ponding area (often planted, not seeded)', fit: potential, table: 11-8-1}
+  - {zone: 'Bioretention: Above 1-year high water level', fit: potential, table: 11-8-1}
+  - {zone: 'Bioswales: Above modified soil mix', fit: potential, table: 11-8-1}
+  - {zone: 'Bioswales: Below 1-year high water', fit: potential, table: 11-8-1}
+  - {zone: 'Bioswales: Above 1-year high water level', fit: potential, table: 11-8-1}
+  - {zone: 'Infiltration basin: Dry prairie', fit: best, table: 11-8-1}
+  - {zone: 'Stormwater wetland: Perimeter areas', fit: potential, table: 11-8-2}
+  - {zone: 'Dry detention: Upland prairie zone', fit: potential, table: 11-8-2}
+  - {zone: 'Extended dry detention: Upland prairie zone', fit: potential, table: 11-8-2}
+  - {zone: 'Wet ponds: Upland prairie zone', fit: potential, table: 11-8-2}
+  - {zone: Prairie/savanna, fit: potential, table: 11-8-3}
+  - {zone: Prairie outlots, fit: potential, table: 11-8-3}
+  - {zone: Conservation buffers, fit: potential, table: 11-8-3}
+  - {zone: Perimeter edges, fit: potential, table: 11-8-3}
+  printed_totals:
+    graminoids: {oz_ac: 113.37, lb_ac: 7.09, seeds_sf: 44.1}
+    forbs: {oz_ac: 30.22, lb_ac: 1.89, seeds_sf: 25.89}
+    mix: {oz_ac: 143.59, lb_ac: 8.97, seeds_sf: 69.99}
+  species_count: {graminoids: 9, forbs: 24}
+  species:
+  - {scientific: Bouteloua curtipendula, common: Sideoats Grama, group: graminoid, oz_ac: 58.08, lb_ac: 3.63, seeds_sf: 8.0}
+  - {scientific: Carex brevior, common: Shortbeak Sedge, group: graminoid, oz_ac: 3.0, lb_ac: 0.19, seeds_sf: 2.0}
+  - {scientific: Carex gravida, common: Heavy Sedge, group: graminoid, oz_ac: 0.36, lb_ac: 0.02, seeds_sf: 0.1}
+  - {scientific: Eragrostis spectabilis, common: Purple Lovegrass, group: graminoid, oz_ac: 0.62, lb_ac: 0.04, seeds_sf: 4.0}
+  - {scientific: Koeleria macrantha, common: Prairie Junegrass, group: graminoid, oz_ac: 1.74, lb_ac: 0.11, seeds_sf: 8.0}
+  - {scientific: Muhlenbergia racemosa, common: Marsh Muhly, group: graminoid, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 2.0}
+  - {scientific: Pascopyrum smithii, common: Western Wheatgrass, group: graminoid, oz_ac: 24.24, lb_ac: 1.52, seeds_sf: 4.0}
+  - {scientific: Schizachyrium scoparium, common: Little Bluestem, group: graminoid, oz_ac: 23.23, lb_ac: 1.45, seeds_sf: 8.0}
+  - {scientific: Sporobolus cryptandrus, common: Sand Dropseed, group: graminoid, oz_ac: 1.0, lb_ac: 0.06, seeds_sf: 8.0}
+  - {scientific: Achillea millefolium, common: Western Yarrow, group: forb, oz_ac: 0.49, lb_ac: 0.03, seeds_sf: 2.0}
+  - {scientific: Allium canadense, common: Meadow Garlic, group: forb, oz_ac: 0.78, lb_ac: 0.05, seeds_sf: 0.01}
+  - {scientific: Anemone cylindrica, common: Candle Anemone, group: forb, oz_ac: 0.34, lb_ac: 0.02, seeds_sf: 0.2}
+  - {scientific: Aquilegia canadensis, common: Red Columbine, group: forb, oz_ac: 0.57, lb_ac: 0.04, seeds_sf: 0.5}
+  - {scientific: Artemisia ludoviciana, common: White Sagebrush, group: forb, oz_ac: 0.04, lb_ac: 0.0, seeds_sf: 0.25}
+  - {scientific: Asclepias tuberosa, common: Butterfly Milkweed, group: forb, oz_ac: 1.01, lb_ac: 0.06, seeds_sf: 0.1}
+  - {scientific: Asclepias verticillata, common: Whorled Milkweed, group: forb, oz_ac: 0.4, lb_ac: 0.02, seeds_sf: 0.1}
+  - {scientific: Astragalus canadensis, common: Canadian Milkvetch, group: forb, oz_ac: 2.56, lb_ac: 0.16, seeds_sf: 1.0}
+  - {scientific: Baptisia alba, common: White Wild Indigo, group: forb, oz_ac: 0.77, lb_ac: 0.05, seeds_sf: 0.03}
+  - {scientific: Chamaecrista fasciculata, common: Partridge Pea, group: forb, oz_ac: 8.07, lb_ac: 0.5, seeds_sf: 0.5}
+  - {scientific: Coreopsis palmata, common: Prairie Coreopsis, group: forb, oz_ac: 0.44, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Dalea candida, common: White Prairie Clover, group: forb, oz_ac: 2.29, lb_ac: 0.14, seeds_sf: 1.0}
+  - {scientific: Dalea purpurea, common: Purple Prairie Clover, group: forb, oz_ac: 4.84, lb_ac: 0.3, seeds_sf: 2.0}
+  - {scientific: Euphorbia corollata, common: Flowering Spurge, group: forb, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Heuchera richardsonii, common: Alumroot, group: forb, oz_ac: 0.19, lb_ac: 0.01, seeds_sf: 3.0}
+  - {scientific: Liatris aspera, common: Tall Blazing Star, group: forb, oz_ac: 0.68, lb_ac: 0.04, seeds_sf: 0.25}
+  - {scientific: Potentilla arguta, common: Prairie Cinquefoil, group: forb, oz_ac: 0.76, lb_ac: 0.05, seeds_sf: 4.0}
+  - {scientific: Pycnanthemum tenuifolium, common: Slender Mountain Mint, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 0.5}
+  - {scientific: Rudbeckia hirta, common: Black-eyed Susan, group: forb, oz_ac: 1.89, lb_ac: 0.12, seeds_sf: 4.0}
+  - {scientific: Solidago nemoralis, common: Field Goldenrod, group: forb, oz_ac: 0.29, lb_ac: 0.02, seeds_sf: 2.0}
+  - {scientific: Solidago ulmifolia, common: Elm-leaved Goldenrod, group: forb, oz_ac: 0.67, lb_ac: 0.04, seeds_sf: 2.0}
+  - {scientific: Symphyotrichum laeve, common: Smooth Blue Aster, group: forb, oz_ac: 0.79, lb_ac: 0.05, seeds_sf: 1.0}
+  - {scientific: Symphyotrichum sericeum, common: Western Silver Aster, group: forb, oz_ac: 0.19, lb_ac: 0.01, seeds_sf: 0.25}
+  - {scientific: Verbena stricta, common: Hoary Vervain, group: forb, oz_ac: 1.56, lb_ac: 0.1, seeds_sf: 1.0}
+- number: 3
+  name: Dry Prairie (Med-Tall)
+  moisture: dry
+  community: prairie
+  height: medium-tall
+  light: sun
+  source_pages: [52, 53]
+  zones:
+  - {zone: 'Grass swales: Dry prairie zone', fit: best, table: 11-8-1}
+  - {zone: Vegetative filter strip, fit: potential, table: 11-8-1}
+  - {zone: 'Bioretention: Level ponding area (often planted, not seeded)', fit: potential, table: 11-8-1}
+  - {zone: 'Bioretention: Above 1-year high water level', fit: potential, table: 11-8-1}
+  - {zone: 'Bioswales: Above modified soil mix', fit: potential, table: 11-8-1}
+  - {zone: 'Bioswales: Below 1-year high water', fit: potential, table: 11-8-1}
+  - {zone: 'Bioswales: Above 1-year high water level', fit: potential, table: 11-8-1}
+  - {zone: 'Infiltration basin: Dry prairie', fit: best, table: 11-8-1}
+  - {zone: 'Stormwater wetland: Perimeter areas', fit: potential, table: 11-8-2}
+  - {zone: 'Dry detention: Upland prairie zone', fit: potential, table: 11-8-2}
+  - {zone: 'Extended dry detention: Upland prairie zone', fit: potential, table: 11-8-2}
+  - {zone: 'Wet ponds: Upland prairie zone', fit: potential, table: 11-8-2}
+  - {zone: Prairie, fit: potential, table: 11-8-3}
+  - {zone: Prairie outlots, fit: potential, table: 11-8-3}
+  - {zone: Conservation buffers, fit: potential, table: 11-8-3}
+  - {zone: Septic fields, fit: best, table: 11-8-3}
+  printed_totals:
+    graminoids: {oz_ac: 109.52, lb_ac: 6.85, seeds_sf: 34.11}
+    forbs: {oz_ac: 38.04, lb_ac: 2.38, seeds_sf: 22.27}
+    mix: {oz_ac: 147.56, lb_ac: 9.22, seeds_sf: 56.38}
+  species_count: {graminoids: 14, forbs: 37}
+  species:
+  - {scientific: Andropogon gerardii, common: Big Bluestem, group: graminoid, oz_ac: 8.71, lb_ac: 0.54, seeds_sf: 2.0}
+  - {scientific: Bouteloua curtipendula, common: Sideoats Grama, group: graminoid, oz_ac: 29.04, lb_ac: 1.82, seeds_sf: 4.0}
+  - {scientific: Carex brevior, common: Shortbeak Sedge, group: graminoid, oz_ac: 1.5, lb_ac: 0.09, seeds_sf: 1.0}
+  - {scientific: Carex gravida, common: Heavy Sedge, group: graminoid, oz_ac: 0.36, lb_ac: 0.02, seeds_sf: 0.1}
+  - {scientific: Elymus canadensis, common: Canada Wildrye, group: graminoid, oz_ac: 16.75, lb_ac: 1.05, seeds_sf: 2.0}
+  - {scientific: Eragrostis spectabilis, common: Purple Lovegrass, group: graminoid, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 2.0}
+  - {scientific: Hesperostipa spartea, common: Porcupinegrass, group: graminoid, oz_ac: 0.64, lb_ac: 0.04, seeds_sf: 0.01}
+  - {scientific: Koeleria macrantha, common: Prairie Junegrass, group: graminoid, oz_ac: 0.87, lb_ac: 0.05, seeds_sf: 4.0}
+  - {scientific: Muhlenbergia racemosa, common: Marsh Muhly, group: graminoid, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 1.0}
+  - {scientific: Panicum virgatum, common: Switchgrass, group: graminoid, oz_ac: 6.22, lb_ac: 0.39, seeds_sf: 2.0}
+  - {scientific: Pascopyrum smithii, common: Western Wheatgrass, group: graminoid, oz_ac: 12.12, lb_ac: 0.76, seeds_sf: 2.0}
+  - {scientific: Schizachyrium scoparium, common: Little Bluestem, group: graminoid, oz_ac: 17.42, lb_ac: 1.09, seeds_sf: 6.0}
+  - {scientific: Sorghastrum nutans, common: Indiangrass, group: graminoid, oz_ac: 14.52, lb_ac: 0.91, seeds_sf: 4.0}
+  - {scientific: Sporobolus cryptandrus, common: Sand Dropseed, group: graminoid, oz_ac: 0.5, lb_ac: 0.03, seeds_sf: 4.0}
+  - {scientific: Achillea millefolium, common: Western Yarrow, group: forb, oz_ac: 0.24, lb_ac: 0.02, seeds_sf: 1.0}
+  - {scientific: Allium canadense, common: Meadow Garlic, group: forb, oz_ac: 0.78, lb_ac: 0.05, seeds_sf: 0.01}
+  - {scientific: Anemone cylindrica, common: Candle Anemone, group: forb, oz_ac: 0.34, lb_ac: 0.02, seeds_sf: 0.2}
+  - {scientific: Artemisia ludoviciana, common: White Sagebrush, group: forb, oz_ac: 0.04, lb_ac: 0.0, seeds_sf: 0.25}
+  - {scientific: Asclepias syriaca, common: Common Milkweed, group: forb, oz_ac: 1.02, lb_ac: 0.06, seeds_sf: 0.1}
+  - {scientific: Asclepias tuberosa, common: Butterfly Milkweed, group: forb, oz_ac: 1.01, lb_ac: 0.06, seeds_sf: 0.1}
+  - {scientific: Asclepias verticillata, common: Whorled Milkweed, group: forb, oz_ac: 0.4, lb_ac: 0.02, seeds_sf: 0.1}
+  - {scientific: Astragalus canadensis, common: Canadian Milkvetch, group: forb, oz_ac: 1.28, lb_ac: 0.08, seeds_sf: 0.5}
+  - {scientific: Baptisia alba, common: White Wild Indigo, group: forb, oz_ac: 0.77, lb_ac: 0.05, seeds_sf: 0.03}
+  - {scientific: Brickellia eupatorioides, common: False Boneset, group: forb, oz_ac: 0.34, lb_ac: 0.02, seeds_sf: 0.25}
+  - {scientific: Chamaecrista fasciculata, common: Partridge Pea, group: forb, oz_ac: 8.07, lb_ac: 0.5, seeds_sf: 0.5}
+  - {scientific: Coreopsis palmata, common: Prairie Coreopsis, group: forb, oz_ac: 0.44, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Dalea candida, common: White Prairie Clover, group: forb, oz_ac: 1.15, lb_ac: 0.07, seeds_sf: 0.5}
+  - {scientific: Dalea purpurea, common: Purple Prairie Clover, group: forb, oz_ac: 1.21, lb_ac: 0.08, seeds_sf: 0.5}
+  - {scientific: Desmodium illinoense, common: Illinois Ticktrefoil, group: forb, oz_ac: 1.01, lb_ac: 0.06, seeds_sf: 0.1}
+  - {scientific: Echinacea pallida, common: Pale Coneflower, group: forb, oz_ac: 3.35, lb_ac: 0.21, seeds_sf: 0.4}
+  - {scientific: Eupatorium altissimum, common: Tall Thoroughwort, group: forb, oz_ac: 0.44, lb_ac: 0.03, seeds_sf: 0.5}
+  - {scientific: Euphorbia corollata, common: Flowering Spurge, group: forb, oz_ac: 0.27, lb_ac: 0.02, seeds_sf: 0.05}
+  - {scientific: Helianthus rigidum, common: Prairie Sunflower, group: forb, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 0.05}
+  - {scientific: Heliopsis helianthoides, common: Ox-eye, group: forb, oz_ac: 3.46, lb_ac: 0.22, seeds_sf: 0.5}
+  - {scientific: Heuchera richardsonii, common: Alumroot, group: forb, oz_ac: 0.12, lb_ac: 0.01, seeds_sf: 2.0}
+  - {scientific: Lespedeza capitata, common: Round-headed Bush Clover, group: forb, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 0.2}
+  - {scientific: Liatris aspera, common: Tall Blazing Star, group: forb, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 0.2}
+  - {scientific: Monarda fistulosa, common: Wild Bergamot, group: forb, oz_ac: 0.62, lb_ac: 0.04, seeds_sf: 1.0}
+  - {scientific: Oenothera biennis, common: Common Evening Primrose, group: forb, oz_ac: 0.97, lb_ac: 0.06, seeds_sf: 2.0}
+  - {scientific: Oligoneuron rigidum, common: Stiff Goldenrod, group: forb, oz_ac: 0.53, lb_ac: 0.03, seeds_sf: 0.5}
+  - {scientific: Potentilla arguta, common: Prairie Cinquefoil, group: forb, oz_ac: 0.19, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Pycnanthemum tenuifolium, common: Slender Mountain Mint, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 0.5}
+  - {scientific: Ratibida pinnata, common: Gray-headed Coneflower, group: forb, oz_ac: 1.45, lb_ac: 0.09, seeds_sf: 1.0}
+  - {scientific: Rudbeckia hirta, common: Black-eyed Susan, group: forb, oz_ac: 1.89, lb_ac: 0.12, seeds_sf: 4.0}
+  - {scientific: Silphium integrifolium, common: Rosinweed, group: forb, oz_ac: 0.73, lb_ac: 0.05, seeds_sf: 0.02}
+  - {scientific: Silphium laciniatum, common: Compass Plant, group: forb, oz_ac: 0.66, lb_ac: 0.04, seeds_sf: 0.01}
+  - {scientific: Solidago nemoralis, common: Field Goldenrod, group: forb, oz_ac: 0.15, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Solidago speciosa, common: Showy Goldenrod, group: forb, oz_ac: 0.46, lb_ac: 0.03, seeds_sf: 1.0}
+  - {scientific: Symphyotrichum laeve, common: Smooth Blue Aster, group: forb, oz_ac: 0.79, lb_ac: 0.05, seeds_sf: 1.0}
+  - {scientific: Symphyotrichum sericeum, common: Western Silver Aster, group: forb, oz_ac: 0.08, lb_ac: 0.0, seeds_sf: 0.1}
+  - {scientific: Verbena stricta, common: Hoary Vervain, group: forb, oz_ac: 1.56, lb_ac: 0.1, seeds_sf: 1.0}
+- number: 4
+  name: Dry Prairie/Savanna (Med-Tall)
+  moisture: dry
+  community: prairie/savanna
+  height: medium-tall
+  light: sun to partial shade
+  source_pages: [54, 55]
+  zones:
+  - {zone: 'Grass swales: Dry prairie zone', fit: best, table: 11-8-1}
+  - {zone: Vegetative filter strip, fit: potential, table: 11-8-1}
+  - {zone: 'Bioretention: Level ponding area (often planted, not seeded)', fit: potential, table: 11-8-1}
+  - {zone: 'Bioretention: Above 1-year high water level', fit: potential, table: 11-8-1}
+  - {zone: 'Bioswales: Above modified soil mix', fit: potential, table: 11-8-1}
+  - {zone: 'Bioswales: Below 1-year high water', fit: potential, table: 11-8-1}
+  - {zone: 'Bioswales: Above 1-year high water level', fit: potential, table: 11-8-1}
+  - {zone: 'Infiltration basin: Dry prairie', fit: best, table: 11-8-1}
+  - {zone: 'Stormwater wetland: Perimeter areas', fit: potential, table: 11-8-2}
+  - {zone: 'Dry detention: Upland prairie zone', fit: potential, table: 11-8-2}
+  - {zone: 'Extended dry detention: Upland prairie zone', fit: potential, table: 11-8-2}
+  - {zone: 'Wet ponds: Upland prairie zone', fit: potential, table: 11-8-2}
+  - {zone: Prairie/savanna, fit: potential, table: 11-8-3}
+  - {zone: Prairie outlots, fit: potential, table: 11-8-3}
+  - {zone: Conservation buffers, fit: potential, table: 11-8-3}
+  printed_totals:
+    graminoids: {oz_ac: 111.66, lb_ac: 6.98, seeds_sf: 35.36}
+    forbs: {oz_ac: 33.05, lb_ac: 2.07, seeds_sf: 22.82}
+    mix: {oz_ac: 144.7, lb_ac: 9.04, seeds_sf: 58.18}
+  species_count: {graminoids: 16, forbs: 40}
+  species:
+  - {scientific: Andropogon gerardii, common: Big Bluestem, group: graminoid, oz_ac: 8.71, lb_ac: 0.54, seeds_sf: 2.0}
+  - {scientific: Bouteloua curtipendula, common: Sideoats Grama, group: graminoid, oz_ac: 29.04, lb_ac: 1.82, seeds_sf: 4.0}
+  - {scientific: Carex brevior, common: Shortbeak Sedge, group: graminoid, oz_ac: 1.5, lb_ac: 0.09, seeds_sf: 1.0}
+  - {scientific: Carex gravida, common: Heavy Sedge, group: graminoid, oz_ac: 0.36, lb_ac: 0.02, seeds_sf: 0.1}
+  - {scientific: Elymus canadensis, common: Canada Wildrye, group: graminoid, oz_ac: 16.75, lb_ac: 1.05, seeds_sf: 2.0}
+  - {scientific: Eragrostis spectabilis, common: Purple Lovegrass, group: graminoid, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 2.0}
+  - {scientific: Hesperostipa spartea, common: Porcupinegrass, group: graminoid, oz_ac: 0.64, lb_ac: 0.04, seeds_sf: 0.01}
+  - {scientific: Koeleria macrantha, common: Prairie Junegrass, group: graminoid, oz_ac: 0.87, lb_ac: 0.05, seeds_sf: 4.0}
+  - {scientific: Muhlenbergia racemosa, common: Marsh Muhly, group: graminoid, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 1.0}
+  - {scientific: Panicum virgatum, common: Switchgrass, group: graminoid, oz_ac: 6.22, lb_ac: 0.39, seeds_sf: 2.0}
+  - {scientific: Pascopyrum smithii, common: Western Wheatgrass, group: graminoid, oz_ac: 12.12, lb_ac: 0.76, seeds_sf: 2.0}
+  - {scientific: Schizachyrium scoparium, common: Little Bluestem, group: graminoid, oz_ac: 17.42, lb_ac: 1.09, seeds_sf: 6.0}
+  - {scientific: Sorghastrum nutans, common: Indiangrass, group: graminoid, oz_ac: 14.52, lb_ac: 0.91, seeds_sf: 4.0}
+  - {scientific: Sporobolus compositus, common: Composite Dropseed, group: graminoid, oz_ac: 1.45, lb_ac: 0.09, seeds_sf: 1.0}
+  - {scientific: Sporobolus cryptandrus, common: Sand Dropseed, group: graminoid, oz_ac: 0.5, lb_ac: 0.03, seeds_sf: 4.0}
+  - {scientific: Sporobolus heterolepis, common: Prairie Dropseed, group: graminoid, oz_ac: 0.68, lb_ac: 0.04, seeds_sf: 0.25}
+  - {scientific: Achillea millefolium, common: Western Yarrow, group: forb, oz_ac: 0.24, lb_ac: 0.02, seeds_sf: 1.0}
+  - {scientific: Allium canadense, common: Meadow Garlic, group: forb, oz_ac: 0.78, lb_ac: 0.05, seeds_sf: 0.01}
+  - {scientific: Anemone cylindrica, common: Candle Anemone, group: forb, oz_ac: 0.17, lb_ac: 0.01, seeds_sf: 0.1}
+  - {scientific: Aquilegia canadensis, common: Red Columbine, group: forb, oz_ac: 0.46, lb_ac: 0.03, seeds_sf: 0.4}
+  - {scientific: Artemisia ludoviciana, common: White Sagebrush, group: forb, oz_ac: 0.04, lb_ac: 0.0, seeds_sf: 0.25}
+  - {scientific: Asclepias syriaca, common: Common Milkweed, group: forb, oz_ac: 1.02, lb_ac: 0.06, seeds_sf: 0.1}
+  - {scientific: Asclepias tuberosa, common: Butterfly Milkweed, group: forb, oz_ac: 1.01, lb_ac: 0.06, seeds_sf: 0.1}
+  - {scientific: Asclepias verticillata, common: Whorled Milkweed, group: forb, oz_ac: 0.2, lb_ac: 0.01, seeds_sf: 0.05}
+  - {scientific: Astragalus canadensis, common: Canadian Milkvetch, group: forb, oz_ac: 1.28, lb_ac: 0.08, seeds_sf: 0.5}
+  - {scientific: Baptisia alba, common: White Wild Indigo, group: forb, oz_ac: 0.77, lb_ac: 0.05, seeds_sf: 0.03}
+  - {scientific: Brickellia eupatorioides, common: False Boneset, group: forb, oz_ac: 0.34, lb_ac: 0.02, seeds_sf: 0.25}
+  - {scientific: Chamaecrista fasciculata, common: Partridge Pea, group: forb, oz_ac: 4.03, lb_ac: 0.25, seeds_sf: 0.25}
+  - {scientific: Coreopsis palmata, common: Prairie Coreopsis, group: forb, oz_ac: 0.22, lb_ac: 0.01, seeds_sf: 0.05}
+  - {scientific: Dalea candida, common: White Prairie Clover, group: forb, oz_ac: 0.57, lb_ac: 0.04, seeds_sf: 0.25}
+  - {scientific: Dalea purpurea, common: Purple Prairie Clover, group: forb, oz_ac: 1.21, lb_ac: 0.08, seeds_sf: 0.5}
+  - {scientific: Desmodium illinoense, common: Illinois Ticktrefoil, group: forb, oz_ac: 1.01, lb_ac: 0.06, seeds_sf: 0.1}
+  - {scientific: Echinacea pallida, common: Pale Coneflower, group: forb, oz_ac: 2.51, lb_ac: 0.16, seeds_sf: 0.3}
+  - {scientific: Eupatorium altissimum, common: Tall Thoroughwort, group: forb, oz_ac: 0.44, lb_ac: 0.03, seeds_sf: 0.5}
+  - {scientific: Euphorbia corollata, common: Flowering Spurge, group: forb, oz_ac: 0.27, lb_ac: 0.02, seeds_sf: 0.05}
+  - {scientific: Helianthus rigidum, common: Prairie Sunflower, group: forb, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 0.05}
+  - {scientific: Helianthus strumosus, common: Paleleaf Woodland Sunflower, group: forb, oz_ac: 0.52, lb_ac: 0.03, seeds_sf: 0.05}
+  - {scientific: Heliopsis helianthoides, common: Ox-eye, group: forb, oz_ac: 3.46, lb_ac: 0.22, seeds_sf: 0.5}
+  - {scientific: Heuchera richardsonii, common: Alumroot, group: forb, oz_ac: 0.12, lb_ac: 0.01, seeds_sf: 2.0}
+  - {scientific: Lespedeza capitata, common: Round-headed Bush Clover, group: forb, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 0.2}
+  - {scientific: Liatris aspera, common: Tall Blazing Star, group: forb, oz_ac: 0.27, lb_ac: 0.02, seeds_sf: 0.1}
+  - {scientific: Monarda fistulosa, common: Wild Bergamot, group: forb, oz_ac: 0.62, lb_ac: 0.04, seeds_sf: 1.0}
+  - {scientific: Oenothera biennis, common: Common Evening Primrose, group: forb, oz_ac: 0.97, lb_ac: 0.06, seeds_sf: 2.0}
+  - {scientific: Oligoneuron rigidum, common: Stiff Goldenrod, group: forb, oz_ac: 0.53, lb_ac: 0.03, seeds_sf: 0.5}
+  - {scientific: Potentilla arguta, common: Prairie Cinquefoil, group: forb, oz_ac: 0.19, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Pycnanthemum tenuifolium, common: Slender Mountain Mint, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 0.5}
+  - {scientific: Ratibida pinnata, common: Gray-headed Coneflower, group: forb, oz_ac: 1.45, lb_ac: 0.09, seeds_sf: 1.0}
+  - {scientific: Rudbeckia hirta, common: Black-eyed Susan, group: forb, oz_ac: 1.89, lb_ac: 0.12, seeds_sf: 4.0}
+  - {scientific: Silphium integrifolium, common: Rosinweed, group: forb, oz_ac: 0.73, lb_ac: 0.05, seeds_sf: 0.02}
+  - {scientific: Silphium laciniatum, common: Compass Plant, group: forb, oz_ac: 0.66, lb_ac: 0.04, seeds_sf: 0.01}
+  - {scientific: Solidago nemoralis, common: Field Goldenrod, group: forb, oz_ac: 0.15, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Solidago speciosa, common: Showy Goldenrod, group: forb, oz_ac: 0.46, lb_ac: 0.03, seeds_sf: 1.0}
+  - {scientific: Solidago ulmifolia, common: Elm-leaved Goldenrod, group: forb, oz_ac: 0.34, lb_ac: 0.02, seeds_sf: 1.0}
+  - {scientific: Symphyotrichum laeve, common: Smooth Blue Aster, group: forb, oz_ac: 0.79, lb_ac: 0.05, seeds_sf: 1.0}
+  - {scientific: Symphyotrichum sericeum, common: Western Silver Aster, group: forb, oz_ac: 0.08, lb_ac: 0.0, seeds_sf: 0.1}
+  - {scientific: Verbena stricta, common: Hoary Vervain, group: forb, oz_ac: 1.56, lb_ac: 0.1, seeds_sf: 1.0}
+- number: 5
+  name: Mesic Prairie (Short)
+  moisture: mesic
+  community: prairie
+  height: short
+  light: sun
+  source_pages: [56]
+  zones:
+  - {zone: 'Grass swales: Mesic prairie zone', fit: best, table: 11-8-1}
+  - {zone: Vegetative filter strip, fit: best, table: 11-8-1}
+  - {zone: 'Bioretention: Level ponding area (often planted, not seeded)', fit: best, table: 11-8-1}
+  - {zone: 'Bioretention: Outside level ponding area and below 1-year high water level', fit: best, table: 11-8-1}
+  - {zone: 'Bioretention: Above 1-year high water level', fit: best, table: 11-8-1}
+  - {zone: 'Bioswales: Above modified soil mix', fit: best, table: 11-8-1}
+  - {zone: 'Bioswales: Below 1-year high water', fit: best, table: 11-8-1}
+  - {zone: 'Bioswales: Above 1-year high water level', fit: best, table: 11-8-1}
+  - {zone: 'Infiltration basin: Mesic prairie', fit: best, table: 11-8-1}
+  - {zone: 'Stormwater wetland: Detention zone', fit: best, table: 11-8-2}
+  - {zone: 'Stormwater wetland: Perimeter areas', fit: best, table: 11-8-2}
+  - {zone: 'Dry detention: Wet mesic zone', fit: potential, table: 11-8-2}
+  - {zone: 'Dry detention: Mesic prairie zone', fit: best, table: 11-8-2}
+  - {zone: 'Dry detention: Upland prairie zone', fit: best, table: 11-8-2}
+  - {zone: 'Extended dry detention: Wet mesic zone', fit: potential, table: 11-8-2}
+  - {zone: 'Extended dry detention: Upland prairie zone', fit: best, table: 11-8-2}
+  - {zone: 'Wet ponds: Wet mesic zone', fit: potential, table: 11-8-2}
+  - {zone: 'Wet ponds: Upland prairie zone', fit: best, table: 11-8-2}
+  - {zone: Prairie, fit: best, table: 11-8-3}
+  - {zone: Prairie outlots, fit: best, table: 11-8-3}
+  - {zone: Conservation buffers, fit: best, table: 11-8-3}
+  - {zone: Perimeter edges, fit: best, table: 11-8-3}
+  printed_totals:
+    graminoids: {oz_ac: 104.84, lb_ac: 6.55, seeds_sf: 44.3}
+    forbs: {oz_ac: 29.22, lb_ac: 1.83, seeds_sf: 23.26}
+    mix: {oz_ac: 134.06, lb_ac: 8.38, seeds_sf: 67.56}
+  species_count: {graminoids: 14, forbs: 23}
+  note: Printed forb and mix totals do not match the listed species (listed forbs add to 18.59 oz/ac and 21.76 seeds/sf).
+  species:
+  - {scientific: Bouteloua curtipendula, common: Sideoats Grama, group: graminoid, oz_ac: 43.56, lb_ac: 2.72, seeds_sf: 6.0}
+  - {scientific: Carex bebbii, common: Bebb's Sedge, group: graminoid, oz_ac: 1.92, lb_ac: 0.12, seeds_sf: 1.5}
+  - {scientific: Carex bicknellii, common: Bicknell's Sedge, group: graminoid, oz_ac: 1.28, lb_ac: 0.08, seeds_sf: 0.5}
+  - {scientific: Carex gravida, common: Heavy Sedge, group: graminoid, oz_ac: 0.36, lb_ac: 0.02, seeds_sf: 0.1}
+  - {scientific: Carex sprengelii, common: Sprengel's Sedge, group: graminoid, oz_ac: 0.87, lb_ac: 0.05, seeds_sf: 0.2}
+  - {scientific: Carex vulpinoidea, common: Fox Sedge, group: graminoid, oz_ac: 0.87, lb_ac: 0.05, seeds_sf: 2.0}
+  - {scientific: Juncus dudleyi, common: Dudley's Rush, group: graminoid, oz_ac: 0.08, lb_ac: 0.01, seeds_sf: 6.0}
+  - {scientific: Juncus interior, common: Inland Rush, group: graminoid, oz_ac: 0.02, lb_ac: 0.0, seeds_sf: 1.0}
+  - {scientific: Juncus nodosus, common: Knotted Rush, group: graminoid, oz_ac: 0.02, lb_ac: 0.0, seeds_sf: 1.0}
+  - {scientific: Juncus tenuis, common: Poverty Rush, group: graminoid, oz_ac: 0.17, lb_ac: 0.01, seeds_sf: 4.0}
+  - {scientific: Koeleria macrantha, common: Prairie Junegrass, group: graminoid, oz_ac: 1.31, lb_ac: 0.08, seeds_sf: 6.0}
+  - {scientific: Muhlenbergia racemosa, common: Marsh Muhly, group: graminoid, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 2.0}
+  - {scientific: Pascopyrum smithii, common: Western Wheatgrass, group: graminoid, oz_ac: 24.24, lb_ac: 1.52, seeds_sf: 4.0}
+  - {scientific: Schizachyrium scoparium, common: Little Bluestem, group: graminoid, oz_ac: 29.04, lb_ac: 1.82, seeds_sf: 10.0}
+  - {scientific: Achillea millefolium, common: Western Yarrow, group: forb, oz_ac: 0.49, lb_ac: 0.03, seeds_sf: 2.0}
+  - {scientific: Allium canadense, common: Meadow Garlic, group: forb, oz_ac: 0.78, lb_ac: 0.05, seeds_sf: 0.01}
+  - {scientific: Anemone canadensis, common: Canadian Anemone, group: forb, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Anemone cylindrica, common: Candle Anemone, group: forb, oz_ac: 0.34, lb_ac: 0.02, seeds_sf: 0.2}
+  - {scientific: Anemone virginiana, common: Tall Thimbleweed, group: forb, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 0.2}
+  - {scientific: Asclepias tuberosa, common: Butterfly Milkweed, group: forb, oz_ac: 1.01, lb_ac: 0.06, seeds_sf: 0.1}
+  - {scientific: Coreopsis palmata, common: Prairie Coreopsis, group: forb, oz_ac: 0.44, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Dalea candida, common: White Prairie Clover, group: forb, oz_ac: 1.15, lb_ac: 0.07, seeds_sf: 0.5}
+  - {scientific: Dalea purpurea, common: Purple Prairie Clover, group: forb, oz_ac: 2.42, lb_ac: 0.15, seeds_sf: 1.0}
+  - {scientific: Euphorbia corollata, common: Flowering Spurge, group: forb, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Galium boreale, common: Northern Bedstraw, group: forb, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 0.5}
+  - {scientific: Heuchera richardsonii, common: Alumroot, group: forb, oz_ac: 0.12, lb_ac: 0.01, seeds_sf: 2.0}
+  - {scientific: Liatris aspera, common: Tall Blazing Star, group: forb, oz_ac: 0.68, lb_ac: 0.04, seeds_sf: 0.25}
+  - {scientific: Potentilla arguta, common: Prairie Cinquefoil, group: forb, oz_ac: 0.38, lb_ac: 0.02, seeds_sf: 2.0}
+  - {scientific: Pycnanthemum tenuifolium, common: Slender Mountain Mint, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 0.5}
+  - {scientific: Pycnanthemum virginianum, common: Common Mountain Mint, group: forb, oz_ac: 0.2, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Rudbeckia hirta, common: Black-eyed Susan, group: forb, oz_ac: 2.84, lb_ac: 0.18, seeds_sf: 6.0}
+  - {scientific: Solidago nemoralis, common: Field Goldenrod, group: forb, oz_ac: 0.29, lb_ac: 0.02, seeds_sf: 2.0}
+  - {scientific: Symphyotrichum laeve, common: Smooth Blue Aster, group: forb, oz_ac: 0.79, lb_ac: 0.05, seeds_sf: 1.0}
+  - {scientific: Symphyotrichum oolentangiense, common: Skyblue Aster, group: forb, oz_ac: 0.27, lb_ac: 0.02, seeds_sf: 0.5}
+  - {scientific: Tradescantia ohiensis, common: Ohio Spiderwort, group: forb, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 0.2}
+  - {scientific: Verbena stricta, common: Hoary Vervain, group: forb, oz_ac: 1.56, lb_ac: 0.1, seeds_sf: 1.0}
+  - {scientific: Zizia aurea, common: Golden Alexanders, group: forb, oz_ac: 1.98, lb_ac: 0.12, seeds_sf: 0.5}
+- number: 6
+  name: Mesic Prairie/Savanna (Short)
+  moisture: mesic
+  community: prairie/savanna
+  height: short
+  light: sun to partial shade
+  source_pages: [57, 58]
+  zones:
+  - {zone: 'Grass swales: Mesic prairie zone', fit: best, table: 11-8-1}
+  - {zone: Vegetative filter strip, fit: best, table: 11-8-1}
+  - {zone: 'Bioretention: Level ponding area (often planted, not seeded)', fit: best, table: 11-8-1}
+  - {zone: 'Bioretention: Outside level ponding area and below 1-year high water level', fit: best, table: 11-8-1}
+  - {zone: 'Bioretention: Above 1-year high water level', fit: best, table: 11-8-1}
+  - {zone: 'Bioswales: Above modified soil mix', fit: best, table: 11-8-1}
+  - {zone: 'Bioswales: Below 1-year high water', fit: best, table: 11-8-1}
+  - {zone: 'Bioswales: Above 1-year high water level', fit: best, table: 11-8-1}
+  - {zone: 'Infiltration basin: Mesic prairie', fit: best, table: 11-8-1}
+  - {zone: 'Stormwater wetland: Detention zone', fit: best, table: 11-8-2}
+  - {zone: 'Stormwater wetland: Perimeter areas', fit: best, table: 11-8-2}
+  - {zone: 'Dry detention: Wet mesic zone', fit: potential, table: 11-8-2}
+  - {zone: 'Dry detention: Mesic prairie zone', fit: best, table: 11-8-2}
+  - {zone: 'Dry detention: Upland prairie zone', fit: best, table: 11-8-2}
+  - {zone: 'Extended dry detention: Wet mesic zone', fit: potential, table: 11-8-2}
+  - {zone: 'Extended dry detention: Upland prairie zone', fit: best, table: 11-8-2}
+  - {zone: 'Wet ponds: Wet mesic zone', fit: potential, table: 11-8-2}
+  - {zone: 'Wet ponds: Upland prairie zone', fit: best, table: 11-8-2}
+  - {zone: Prairie/savanna, fit: best, table: 11-8-3}
+  - {zone: Prairie outlots, fit: best, table: 11-8-3}
+  - {zone: Conservation buffers, fit: best, table: 11-8-3}
+  - {zone: Perimeter edges, fit: best, table: 11-8-3}
+  printed_totals:
+    graminoids: {oz_ac: 108.14, lb_ac: 6.76, seeds_sf: 45.0}
+    forbs: {oz_ac: 28.22, lb_ac: 1.76, seeds_sf: 23.57}
+    mix: {oz_ac: 136.36, lb_ac: 8.52, seeds_sf: 68.57}
+  species_count: {graminoids: 16, forbs: 31}
+  note: Printed forb and mix totals do not match the listed species (listed forbs add to 21.55 oz/ac and 23.12 seeds/sf).
+  species:
+  - {scientific: Bouteloua curtipendula, common: Sideoats Grama, group: graminoid, oz_ac: 43.56, lb_ac: 2.72, seeds_sf: 6.0}
+  - {scientific: Carex bebbii, common: Bebb's Sedge, group: graminoid, oz_ac: 1.92, lb_ac: 0.12, seeds_sf: 1.5}
+  - {scientific: Carex bicknellii, common: Bicknell's Sedge, group: graminoid, oz_ac: 1.28, lb_ac: 0.08, seeds_sf: 0.5}
+  - {scientific: Carex gravida, common: Heavy Sedge, group: graminoid, oz_ac: 0.36, lb_ac: 0.02, seeds_sf: 0.1}
+  - {scientific: Carex sprengelii, common: Sprengel's Sedge, group: graminoid, oz_ac: 0.87, lb_ac: 0.05, seeds_sf: 0.2}
+  - {scientific: Carex vulpinoidea, common: Fox Sedge, group: graminoid, oz_ac: 0.87, lb_ac: 0.05, seeds_sf: 2.0}
+  - {scientific: Elymus hystrix, common: Eastern Bottlebrush Grass, group: graminoid, oz_ac: 2.87, lb_ac: 0.18, seeds_sf: 0.5}
+  - {scientific: Festuca subverticillata, common: Nodding Fescue, group: graminoid, oz_ac: 0.44, lb_ac: 0.03, seeds_sf: 0.2}
+  - {scientific: Juncus dudleyi, common: Dudley's Rush, group: graminoid, oz_ac: 0.08, lb_ac: 0.01, seeds_sf: 6.0}
+  - {scientific: Juncus interior, common: Inland Rush, group: graminoid, oz_ac: 0.02, lb_ac: 0.0, seeds_sf: 1.0}
+  - {scientific: Juncus nodosus, common: Knotted Rush, group: graminoid, oz_ac: 0.02, lb_ac: 0.0, seeds_sf: 1.0}
+  - {scientific: Juncus tenuis, common: Poverty Rush, group: graminoid, oz_ac: 0.17, lb_ac: 0.01, seeds_sf: 4.0}
+  - {scientific: Koeleria macrantha, common: Prairie Junegrass, group: graminoid, oz_ac: 1.31, lb_ac: 0.08, seeds_sf: 6.0}
+  - {scientific: Muhlenbergia racemosa, common: Marsh Muhly, group: graminoid, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 2.0}
+  - {scientific: Pascopyrum smithii, common: Western Wheatgrass, group: graminoid, oz_ac: 24.24, lb_ac: 1.52, seeds_sf: 4.0}
+  - {scientific: Schizachyrium scoparium, common: Little Bluestem, group: graminoid, oz_ac: 29.04, lb_ac: 1.82, seeds_sf: 10.0}
+  - {scientific: Achillea millefolium, common: Western Yarrow, group: forb, oz_ac: 0.49, lb_ac: 0.03, seeds_sf: 2.0}
+  - {scientific: Allium canadense, common: Meadow Garlic, group: forb, oz_ac: 0.78, lb_ac: 0.05, seeds_sf: 0.01}
+  - {scientific: Allium tricoccum, common: Wild Leek, group: forb, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 0.01}
+  - {scientific: Anemone canadensis, common: Canadian Anemone, group: forb, oz_ac: 0.27, lb_ac: 0.02, seeds_sf: 0.05}
+  - {scientific: Anemone cylindrica, common: Candle Anemone, group: forb, oz_ac: 0.17, lb_ac: 0.01, seeds_sf: 0.1}
+  - {scientific: Anemone virginiana, common: Tall Thimbleweed, group: forb, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 0.2}
+  - {scientific: Aquilegia canadensis, common: Red Columbine, group: forb, oz_ac: 0.29, lb_ac: 0.02, seeds_sf: 0.25}
+  - {scientific: Arisaema triphyllum, common: Jack In The Pulpit, group: forb, oz_ac: 0.87, lb_ac: 0.05, seeds_sf: 0.01}
+  - {scientific: Asclepias tuberosa, common: Butterfly Milkweed, group: forb, oz_ac: 0.51, lb_ac: 0.03, seeds_sf: 0.05}
+  - {scientific: Astragalus canadensis, common: Canadian Milkvetch, group: forb, oz_ac: 1.28, lb_ac: 0.08, seeds_sf: 0.5}
+  - {scientific: Dalea candida, common: White Prairie Clover, group: forb, oz_ac: 1.15, lb_ac: 0.07, seeds_sf: 0.5}
+  - {scientific: Dalea purpurea, common: Purple Prairie Clover, group: forb, oz_ac: 2.42, lb_ac: 0.15, seeds_sf: 1.0}
+  - {scientific: Euphorbia corollata, common: Flowering Spurge, group: forb, oz_ac: 0.27, lb_ac: 0.02, seeds_sf: 0.05}
+  - {scientific: Galium boreale, common: Northern Bedstraw, group: forb, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 0.5}
+  - {scientific: Geranium maculatum, common: Wild Geranium, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 0.02}
+  - {scientific: Heuchera richardsonii, common: Alumroot, group: forb, oz_ac: 0.12, lb_ac: 0.01, seeds_sf: 2.0}
+  - {scientific: Liatris aspera, common: Tall Blazing Star, group: forb, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 0.2}
+  - {scientific: Maianthemum racemosum, common: False Solomon's Seal, group: forb, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 0.01}
+  - {scientific: Polygonatum biflorum, common: Solomon's Seal, group: forb, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 0.01}
+  - {scientific: Potentilla arguta, common: Prairie Cinquefoil, group: forb, oz_ac: 0.38, lb_ac: 0.02, seeds_sf: 2.0}
+  - {scientific: Pycnanthemum tenuifolium, common: Slender Mountain Mint, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 0.5}
+  - {scientific: Pycnanthemum virginianum, common: Common Mountain Mint, group: forb, oz_ac: 0.2, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Rudbeckia hirta, common: Black-eyed Susan, group: forb, oz_ac: 2.84, lb_ac: 0.18, seeds_sf: 6.0}
+  - {scientific: Ruellia humilis, common: Wild Petunia, group: forb, oz_ac: 0.42, lb_ac: 0.03, seeds_sf: 0.05}
+  - {scientific: Solidago nemoralis, common: Field Goldenrod, group: forb, oz_ac: 0.29, lb_ac: 0.02, seeds_sf: 2.0}
+  - {scientific: Solidago ulmifolia, common: Elm-leaved Goldenrod, group: forb, oz_ac: 0.34, lb_ac: 0.02, seeds_sf: 1.0}
+  - {scientific: Symphyotrichum laeve, common: Smooth Blue Aster, group: forb, oz_ac: 0.79, lb_ac: 0.05, seeds_sf: 1.0}
+  - {scientific: Symphyotrichum oolentangiense, common: Skyblue Aster, group: forb, oz_ac: 0.27, lb_ac: 0.02, seeds_sf: 0.5}
+  - {scientific: Tradescantia ohiensis, common: Ohio Spiderwort, group: forb, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Verbena stricta, common: Hoary Vervain, group: forb, oz_ac: 1.56, lb_ac: 0.1, seeds_sf: 1.0}
+  - {scientific: Zizia aurea, common: Golden Alexanders, group: forb, oz_ac: 1.98, lb_ac: 0.12, seeds_sf: 0.5}
+- number: 7
+  name: Mesic Prairie (Med-Tall)
+  moisture: mesic
+  community: prairie
+  height: medium-tall
+  light: sun
+  source_pages: [59, 60]
+  zones:
+  - {zone: 'Grass swales: Mesic prairie zone', fit: best, table: 11-8-1}
+  - {zone: Vegetative filter strip, fit: best, table: 11-8-1}
+  - {zone: 'Bioretention: Level ponding area (often planted, not seeded)', fit: best, table: 11-8-1}
+  - {zone: 'Bioretention: Outside level ponding area and below 1-year high water level', fit: best, table: 11-8-1}
+  - {zone: 'Bioretention: Above 1-year high water level', fit: best, table: 11-8-1}
+  - {zone: 'Bioswales: Above modified soil mix', fit: best, table: 11-8-1}
+  - {zone: 'Bioswales: Below 1-year high water', fit: best, table: 11-8-1}
+  - {zone: 'Bioswales: Above 1-year high water level', fit: best, table: 11-8-1}
+  - {zone: 'Infiltration basin: Mesic prairie', fit: best, table: 11-8-1}
+  - {zone: 'Stormwater wetland: Detention zone', fit: best, table: 11-8-2}
+  - {zone: 'Stormwater wetland: Perimeter areas', fit: best, table: 11-8-2}
+  - {zone: 'Dry detention: Wet mesic zone', fit: potential, table: 11-8-2}
+  - {zone: 'Dry detention: Mesic prairie zone', fit: best, table: 11-8-2}
+  - {zone: 'Dry detention: Upland prairie zone', fit: best, table: 11-8-2}
+  - {zone: 'Extended dry detention: Wet mesic zone', fit: potential, table: 11-8-2}
+  - {zone: 'Extended dry detention: Upland prairie zone', fit: best, table: 11-8-2}
+  - {zone: 'Wet ponds: Wet mesic zone', fit: potential, table: 11-8-2}
+  - {zone: 'Wet ponds: Upland prairie zone', fit: best, table: 11-8-2}
+  - {zone: Prairie, fit: best, table: 11-8-3}
+  - {zone: Prairie outlots, fit: best, table: 11-8-3}
+  - {zone: Conservation buffers, fit: best, table: 11-8-3}
+  printed_totals:
+    graminoids: {oz_ac: 117.26, lb_ac: 7.33, seeds_sf: 27.05}
+    forbs: {oz_ac: 55.84, lb_ac: 3.49, seeds_sf: 33.85}
+    mix: {oz_ac: 173.1, lb_ac: 10.82, seeds_sf: 60.9}
+  species_count: {graminoids: 11, forbs: 41}
+  species:
+  - {scientific: Andropogon gerardii, common: Big Bluestem, group: graminoid, oz_ac: 8.71, lb_ac: 0.54, seeds_sf: 2.0}
+  - {scientific: Bouteloua curtipendula, common: Sideoats Grama, group: graminoid, oz_ac: 29.04, lb_ac: 1.82, seeds_sf: 4.0}
+  - {scientific: Carex bicknellii, common: Bicknell's Sedge, group: graminoid, oz_ac: 0.64, lb_ac: 0.04, seeds_sf: 0.25}
+  - {scientific: Carex brevior, common: Shortbeak Sedge, group: graminoid, oz_ac: 1.13, lb_ac: 0.07, seeds_sf: 0.75}
+  - {scientific: Carex gravida, common: Heavy Sedge, group: graminoid, oz_ac: 0.18, lb_ac: 0.01, seeds_sf: 0.05}
+  - {scientific: Carex normalis, common: Greater Straw Sedge, group: graminoid, oz_ac: 0.87, lb_ac: 0.05, seeds_sf: 0.5}
+  - {scientific: Elymus canadensis, common: Canada Wildrye, group: graminoid, oz_ac: 25.13, lb_ac: 1.57, seeds_sf: 3.0}
+  - {scientific: Panicum virgatum, common: Switchgrass, group: graminoid, oz_ac: 12.45, lb_ac: 0.78, seeds_sf: 4.0}
+  - {scientific: Schizachyrium scoparium, common: Little Bluestem, group: graminoid, oz_ac: 23.23, lb_ac: 1.45, seeds_sf: 8.0}
+  - {scientific: Sorghastrum nutans, common: Indiangrass, group: graminoid, oz_ac: 14.52, lb_ac: 0.91, seeds_sf: 4.0}
+  - {scientific: Sporobolus heterolepis, common: Prairie Dropseed, group: graminoid, oz_ac: 1.36, lb_ac: 0.09, seeds_sf: 0.5}
+  - {scientific: Achillea millefolium, common: Western Yarrow, group: forb, oz_ac: 0.24, lb_ac: 0.02, seeds_sf: 1.0}
+  - {scientific: Allium canadense, common: Meadow Garlic, group: forb, oz_ac: 0.78, lb_ac: 0.05, seeds_sf: 0.01}
+  - {scientific: Anemone canadensis, common: Canadian Anemone, group: forb, oz_ac: 0.27, lb_ac: 0.02, seeds_sf: 0.05}
+  - {scientific: Anemone cylindrica, common: Candle Anemone, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 0.1}
+  - {scientific: Asclepias syriaca, common: Common Milkweed, group: forb, oz_ac: 2.03, lb_ac: 0.13, seeds_sf: 0.2}
+  - {scientific: Asclepias tuberosa, common: Butterfly Milkweed, group: forb, oz_ac: 0.51, lb_ac: 0.03, seeds_sf: 0.05}
+  - {scientific: Astragalus canadensis, common: Canadian Milkvetch, group: forb, oz_ac: 0.64, lb_ac: 0.04, seeds_sf: 0.25}
+  - {scientific: Baptisia alba, common: White Wild Indigo, group: forb, oz_ac: 0.77, lb_ac: 0.05, seeds_sf: 0.03}
+  - {scientific: Chamaecrista fasciculata, common: Partridge Pea, group: forb, oz_ac: 8.07, lb_ac: 0.5, seeds_sf: 0.5}
+  - {scientific: Coreopsis palmata, common: Prairie Coreopsis, group: forb, oz_ac: 0.44, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Dalea candida, common: White Prairie Clover, group: forb, oz_ac: 1.15, lb_ac: 0.07, seeds_sf: 0.5}
+  - {scientific: Dalea purpurea, common: Purple Prairie Clover, group: forb, oz_ac: 2.42, lb_ac: 0.15, seeds_sf: 1.0}
+  - {scientific: Desmanthus illinoensis, common: Prairie Mimosa, group: forb, oz_ac: 5.19, lb_ac: 0.32, seeds_sf: 0.5}
+  - {scientific: Desmodium canadense, common: Showy Ticktrefoil, group: forb, oz_ac: 0.79, lb_ac: 0.05, seeds_sf: 0.1}
+  - {scientific: Desmodium illinoense, common: Illinois Ticktrefoil, group: forb, oz_ac: 1.01, lb_ac: 0.06, seeds_sf: 0.1}
+  - {scientific: Echinacea pallida, common: Pale Coneflower, group: forb, oz_ac: 4.19, lb_ac: 0.26, seeds_sf: 0.5}
+  - {scientific: Eryngium yuccifolium, common: Rattlesnake Master, group: forb, oz_ac: 0.58, lb_ac: 0.04, seeds_sf: 0.1}
+  - {scientific: Eupatorium altissimum, common: Tall Thoroughwort, group: forb, oz_ac: 0.44, lb_ac: 0.03, seeds_sf: 0.5}
+  - {scientific: Euphorbia corollata, common: Flowering Spurge, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 0.03}
+  - {scientific: Heliopsis helianthoides, common: Ox-eye, group: forb, oz_ac: 3.46, lb_ac: 0.22, seeds_sf: 0.5}
+  - {scientific: Heuchera richardsonii, common: Alumroot, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 1.0}
+  - {scientific: Lespedeza capitata, common: Round-headed Bush Clover, group: forb, oz_ac: 1.36, lb_ac: 0.09, seeds_sf: 0.25}
+  - {scientific: Liatris pycnostachya, common: Prairie Blazing Star, group: forb, oz_ac: 0.99, lb_ac: 0.06, seeds_sf: 0.25}
+  - {scientific: Monarda fistulosa, common: Wild Bergamot, group: forb, oz_ac: 1.24, lb_ac: 0.08, seeds_sf: 2.0}
+  - {scientific: Oenothera biennis, common: Common Evening Primrose, group: forb, oz_ac: 1.94, lb_ac: 0.12, seeds_sf: 4.0}
+  - {scientific: Oligoneuron rigidum, common: Stiff Goldenrod, group: forb, oz_ac: 1.06, lb_ac: 0.07, seeds_sf: 1.0}
+  - {scientific: Potentilla arguta, common: Prairie Cinquefoil, group: forb, oz_ac: 0.19, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Pycnanthemum tenuifolium, common: Slender Mountain Mint, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 0.5}
+  - {scientific: Pycnanthemum virginianum, common: Common Mountain Mint, group: forb, oz_ac: 0.2, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Ratibida pinnata, common: Gray-headed Coneflower, group: forb, oz_ac: 2.9, lb_ac: 0.18, seeds_sf: 2.0}
+  - {scientific: Rudbeckia hirta, common: Black-eyed Susan, group: forb, oz_ac: 3.79, lb_ac: 0.24, seeds_sf: 8.0}
+  - {scientific: Silphium integrifolium, common: Rosinweed, group: forb, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 0.03}
+  - {scientific: Silphium laciniatum, common: Compass Plant, group: forb, oz_ac: 0.66, lb_ac: 0.04, seeds_sf: 0.01}
+  - {scientific: Solidago speciosa, common: Showy Goldenrod, group: forb, oz_ac: 0.92, lb_ac: 0.06, seeds_sf: 2.0}
+  - {scientific: Symphyotrichum laeve, common: Smooth Blue Aster, group: forb, oz_ac: 0.79, lb_ac: 0.05, seeds_sf: 1.0}
+  - {scientific: Symphyotrichum novae-angliae, common: New England Aster, group: forb, oz_ac: 0.5, lb_ac: 0.03, seeds_sf: 0.75}
+  - {scientific: Symphyotrichum oolentangiense, common: Skyblue Aster, group: forb, oz_ac: 0.14, lb_ac: 0.01, seeds_sf: 0.25}
+  - {scientific: Tradescantia ohiensis, common: Ohio Spiderwort, group: forb, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 0.2}
+  - {scientific: Verbena stricta, common: Hoary Vervain, group: forb, oz_ac: 1.56, lb_ac: 0.1, seeds_sf: 1.0}
+  - {scientific: Veronicastrum virginicum, common: Culver's Root, group: forb, oz_ac: 0.05, lb_ac: 0.0, seeds_sf: 1.0}
+  - {scientific: Zizia aurea, common: Golden Alexanders, group: forb, oz_ac: 1.98, lb_ac: 0.12, seeds_sf: 0.5}
+- number: 8
+  name: Mesic Prairie/Savanna (Med-Tall)
+  moisture: mesic
+  community: prairie/savanna
+  height: medium-tall
+  light: sun to partial shade
+  source_pages: [61, 62]
+  zones:
+  - {zone: 'Grass swales: Mesic prairie zone', fit: best, table: 11-8-1}
+  - {zone: Vegetative filter strip, fit: best, table: 11-8-1}
+  - {zone: 'Bioretention: Level ponding area (often planted, not seeded)', fit: best, table: 11-8-1}
+  - {zone: 'Bioretention: Outside level ponding area and below 1-year high water level', fit: best, table: 11-8-1}
+  - {zone: 'Bioretention: Above 1-year high water level', fit: best, table: 11-8-1}
+  - {zone: 'Bioswales: Above modified soil mix', fit: best, table: 11-8-1}
+  - {zone: 'Bioswales: Below 1-year high water', fit: best, table: 11-8-1}
+  - {zone: 'Bioswales: Above 1-year high water level', fit: best, table: 11-8-1}
+  - {zone: 'Infiltration basin: Mesic prairie', fit: best, table: 11-8-1}
+  - {zone: 'Stormwater wetland: Detention zone', fit: best, table: 11-8-2}
+  - {zone: 'Stormwater wetland: Perimeter areas', fit: best, table: 11-8-2}
+  - {zone: 'Dry detention: Wet mesic zone', fit: potential, table: 11-8-2}
+  - {zone: 'Dry detention: Mesic prairie zone', fit: best, table: 11-8-2}
+  - {zone: 'Dry detention: Upland prairie zone', fit: best, table: 11-8-2}
+  - {zone: 'Extended dry detention: Wet mesic zone', fit: potential, table: 11-8-2}
+  - {zone: 'Extended dry detention: Upland prairie zone', fit: best, table: 11-8-2}
+  - {zone: 'Wet ponds: Wet mesic zone', fit: potential, table: 11-8-2}
+  - {zone: 'Wet ponds: Upland prairie zone', fit: best, table: 11-8-2}
+  - {zone: Prairie/savanna, fit: best, table: 11-8-3}
+  - {zone: Prairie outlots, fit: best, table: 11-8-3}
+  - {zone: Conservation buffers, fit: best, table: 11-8-3}
+  printed_totals:
+    graminoids: {oz_ac: 123.32, lb_ac: 7.71, seeds_sf: 27.25}
+    forbs: {oz_ac: 44.22, lb_ac: 2.76, seeds_sf: 27.86}
+    mix: {oz_ac: 167.54, lb_ac: 10.47, seeds_sf: 55.11}
+  species_count: {graminoids: 16, forbs: 48}
+  species:
+  - {scientific: Andropogon gerardii, common: Big Bluestem, group: graminoid, oz_ac: 8.71, lb_ac: 0.54, seeds_sf: 2.0}
+  - {scientific: Bouteloua curtipendula, common: Sideoats Grama, group: graminoid, oz_ac: 14.52, lb_ac: 0.91, seeds_sf: 2.0}
+  - {scientific: Carex bicknellii, common: Bicknell's Sedge, group: graminoid, oz_ac: 0.64, lb_ac: 0.04, seeds_sf: 0.25}
+  - {scientific: Carex brevior, common: Shortbeak Sedge, group: graminoid, oz_ac: 1.13, lb_ac: 0.07, seeds_sf: 0.75}
+  - {scientific: Carex gravida, common: Heavy Sedge, group: graminoid, oz_ac: 0.18, lb_ac: 0.01, seeds_sf: 0.05}
+  - {scientific: Carex normalis, common: Greater Straw Sedge, group: graminoid, oz_ac: 0.87, lb_ac: 0.05, seeds_sf: 0.5}
+  - {scientific: Carex scoparia, common: Broom Sedge, group: graminoid, oz_ac: 0.52, lb_ac: 0.03, seeds_sf: 1.0}
+  - {scientific: Elymus canadensis, common: Canada Wildrye, group: graminoid, oz_ac: 25.13, lb_ac: 1.57, seeds_sf: 3.0}
+  - {scientific: Elymus villosus, common: Hairy Wildrye, group: graminoid, oz_ac: 3.96, lb_ac: 0.25, seeds_sf: 0.5}
+  - {scientific: Elymus virginicus, common: Virginia Wildrye, group: graminoid, oz_ac: 20.74, lb_ac: 1.3, seeds_sf: 2.0}
+  - {scientific: Festuca subverticillata, common: Nodding Fescue, group: graminoid, oz_ac: 0.44, lb_ac: 0.03, seeds_sf: 0.2}
+  - {scientific: Panicum virgatum, common: Switchgrass, group: graminoid, oz_ac: 12.45, lb_ac: 0.78, seeds_sf: 4.0}
+  - {scientific: Schizachyrium scoparium, common: Little Bluestem, group: graminoid, oz_ac: 17.42, lb_ac: 1.09, seeds_sf: 6.0}
+  - {scientific: Sorghastrum nutans, common: Indiangrass, group: graminoid, oz_ac: 14.52, lb_ac: 0.91, seeds_sf: 4.0}
+  - {scientific: Sporobolus compositus, common: Composite Dropseed, group: graminoid, oz_ac: 0.73, lb_ac: 0.05, seeds_sf: 0.5}
+  - {scientific: Sporobolus heterolepis, common: Prairie Dropseed, group: graminoid, oz_ac: 1.36, lb_ac: 0.09, seeds_sf: 0.5}
+  - {scientific: Achillea millefolium, common: Western Yarrow, group: forb, oz_ac: 0.24, lb_ac: 0.02, seeds_sf: 1.0}
+  - {scientific: Allium canadense, common: Meadow Garlic, group: forb, oz_ac: 0.78, lb_ac: 0.05, seeds_sf: 0.01}
+  - {scientific: Allium tricoccum, common: Wild Leek, group: forb, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 0.01}
+  - {scientific: Anemone canadensis, common: Canadian Anemone, group: forb, oz_ac: 0.27, lb_ac: 0.02, seeds_sf: 0.05}
+  - {scientific: Anemone cylindrica, common: Candle Anemone, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 0.1}
+  - {scientific: Anemone virginiana, common: Tall Thimbleweed, group: forb, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 0.2}
+  - {scientific: Aquilegia canadensis, common: Red Columbine, group: forb, oz_ac: 0.34, lb_ac: 0.02, seeds_sf: 0.3}
+  - {scientific: Asclepias syriaca, common: Common Milkweed, group: forb, oz_ac: 1.02, lb_ac: 0.06, seeds_sf: 0.1}
+  - {scientific: Asclepias tuberosa, common: Butterfly Milkweed, group: forb, oz_ac: 0.51, lb_ac: 0.03, seeds_sf: 0.05}
+  - {scientific: Astragalus canadensis, common: Canadian Milkvetch, group: forb, oz_ac: 0.64, lb_ac: 0.04, seeds_sf: 0.25}
+  - {scientific: Baptisia alba, common: White Wild Indigo, group: forb, oz_ac: 0.77, lb_ac: 0.05, seeds_sf: 0.03}
+  - {scientific: Campanula americana, common: Tall Bellflower, group: forb, oz_ac: 0.26, lb_ac: 0.02, seeds_sf: 1.0}
+  - {scientific: Chamaecrista fasciculata, common: Partridge Pea, group: forb, oz_ac: 4.03, lb_ac: 0.25, seeds_sf: 0.25}
+  - {scientific: Coreopsis palmata, common: Prairie Coreopsis, group: forb, oz_ac: 0.22, lb_ac: 0.01, seeds_sf: 0.05}
+  - {scientific: Dalea candida, common: White Prairie Clover, group: forb, oz_ac: 0.57, lb_ac: 0.04, seeds_sf: 0.25}
+  - {scientific: Dalea purpurea, common: Purple Prairie Clover, group: forb, oz_ac: 1.21, lb_ac: 0.08, seeds_sf: 0.5}
+  - {scientific: Desmanthus illinoensis, common: Prairie Mimosa, group: forb, oz_ac: 5.19, lb_ac: 0.32, seeds_sf: 0.5}
+  - {scientific: Desmodium canadense, common: Showy Ticktrefoil, group: forb, oz_ac: 0.79, lb_ac: 0.05, seeds_sf: 0.1}
+  - {scientific: Desmodium illinoense, common: Illinois Ticktrefoil, group: forb, oz_ac: 1.01, lb_ac: 0.06, seeds_sf: 0.1}
+  - {scientific: Echinacea pallida, common: Pale Coneflower, group: forb, oz_ac: 2.51, lb_ac: 0.16, seeds_sf: 0.3}
+  - {scientific: Eryngium yuccifolium, common: Rattlesnake Master, group: forb, oz_ac: 0.58, lb_ac: 0.04, seeds_sf: 0.1}
+  - {scientific: Eupatorium altissimum, common: Tall Thoroughwort, group: forb, oz_ac: 0.44, lb_ac: 0.03, seeds_sf: 0.5}
+  - {scientific: Eupatorium purpureum, common: Sweetscented Joe Pye Weed, group: forb, oz_ac: 0.78, lb_ac: 0.05, seeds_sf: 0.75}
+  - {scientific: Euphorbia corollata, common: Flowering Spurge, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 0.03}
+  - {scientific: Heliopsis helianthoides, common: Ox-eye, group: forb, oz_ac: 3.46, lb_ac: 0.22, seeds_sf: 0.5}
+  - {scientific: Heuchera richardsonii, common: Alumroot, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 1.0}
+  - {scientific: Lespedeza capitata, common: Round-headed Bush Clover, group: forb, oz_ac: 1.36, lb_ac: 0.09, seeds_sf: 0.25}
+  - {scientific: Liatris pycnostachya, common: Prairie Blazing Star, group: forb, oz_ac: 0.99, lb_ac: 0.06, seeds_sf: 0.25}
+  - {scientific: Monarda fistulosa, common: Wild Bergamot, group: forb, oz_ac: 0.62, lb_ac: 0.04, seeds_sf: 1.0}
+  - {scientific: Oenothera biennis, common: Common Evening Primrose, group: forb, oz_ac: 0.97, lb_ac: 0.06, seeds_sf: 2.0}
+  - {scientific: Oligoneuron rigidum, common: Stiff Goldenrod, group: forb, oz_ac: 0.53, lb_ac: 0.03, seeds_sf: 0.5}
+  - {scientific: Physostegia virginiana, common: False Dragonhead, group: forb, oz_ac: 0.79, lb_ac: 0.05, seeds_sf: 0.2}
+  - {scientific: Potentilla arguta, common: Prairie Cinquefoil, group: forb, oz_ac: 0.19, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Pycnanthemum tenuifolium, common: Slender Mountain Mint, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 0.5}
+  - {scientific: Pycnanthemum virginianum, common: Common Mountain Mint, group: forb, oz_ac: 0.2, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Ratibida pinnata, common: Gray-headed Coneflower, group: forb, oz_ac: 2.9, lb_ac: 0.18, seeds_sf: 2.0}
+  - {scientific: Rudbeckia hirta, common: Black-eyed Susan, group: forb, oz_ac: 2.84, lb_ac: 0.18, seeds_sf: 6.0}
+  - {scientific: Silphium integrifolium, common: Rosinweed, group: forb, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 0.03}
+  - {scientific: Silphium laciniatum, common: Compass Plant, group: forb, oz_ac: 0.66, lb_ac: 0.04, seeds_sf: 0.01}
+  - {scientific: Solidago speciosa, common: Showy Goldenrod, group: forb, oz_ac: 0.46, lb_ac: 0.03, seeds_sf: 1.0}
+  - {scientific: Solidago ulmifolia, common: Elm-leaved Goldenrod, group: forb, oz_ac: 0.34, lb_ac: 0.02, seeds_sf: 1.0}
+  - {scientific: Symphyotrichum laeve, common: Smooth Blue Aster, group: forb, oz_ac: 0.4, lb_ac: 0.02, seeds_sf: 0.5}
+  - {scientific: Symphyotrichum novae-angliae, common: New England Aster, group: forb, oz_ac: 0.33, lb_ac: 0.02, seeds_sf: 0.5}
+  - {scientific: Symphyotrichum oolentangiense, common: Skyblue Aster, group: forb, oz_ac: 0.14, lb_ac: 0.01, seeds_sf: 0.25}
+  - {scientific: Tradescantia ohiensis, common: Ohio Spiderwort, group: forb, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Verbena stricta, common: Hoary Vervain, group: forb, oz_ac: 1.17, lb_ac: 0.07, seeds_sf: 0.75}
+  - {scientific: Veronicastrum virginicum, common: Culver's Root, group: forb, oz_ac: 0.04, lb_ac: 0.0, seeds_sf: 0.75}
+  - {scientific: Zizia aurea, common: Golden Alexanders, group: forb, oz_ac: 0.99, lb_ac: 0.06, seeds_sf: 0.25}
+- number: 9
+  name: Wet Prairie (Short)
+  moisture: wet
+  community: prairie
+  height: short
+  light: sun
+  source_pages: [63]
+  zones:
+  - {zone: 'Grass swales: Wet prairie zone', fit: best, table: 11-8-1}
+  - {zone: 'Infiltration basin: Wet prairie', fit: best, table: 11-8-1}
+  - {zone: 'Stormwater wetland: Semi-wet (ED) zone', fit: best, table: 11-8-2}
+  - {zone: 'Stormwater wetland: Detention zone', fit: potential, table: 11-8-2}
+  - {zone: 'Dry detention: Wet mesic zone', fit: best, table: 11-8-2}
+  - {zone: 'Extended dry detention: Wet mesic zone', fit: best, table: 11-8-2}
+  - {zone: 'Wet ponds: Wetland zone', fit: potential, table: 11-8-2}
+  - {zone: 'Wet ponds: Wet mesic zone', fit: best, table: 11-8-2}
+  - {zone: Prairie, fit: best, table: 11-8-3}
+  - {zone: Saturated wetlands, fit: best, table: 11-8-3}
+  - {zone: Prairie outlots, fit: best, table: 11-8-3}
+  - {zone: Conservation buffers, fit: best, table: 11-8-3}
+  - {zone: Perimeter edges, fit: best, table: 11-8-3}
+  printed_totals:
+    graminoids: {oz_ac: 20.84, lb_ac: 1.3, seeds_sf: 56.4}
+    forbs: {oz_ac: 17.29, lb_ac: 1.08, seeds_sf: 34.43}
+    mix: {oz_ac: 38.13, lb_ac: 2.38, seeds_sf: 90.83}
+  species_count: {graminoids: 15, forbs: 22}
+  species:
+  - {scientific: Carex bebbii, common: Bebb's Sedge, group: graminoid, oz_ac: 2.56, lb_ac: 0.16, seeds_sf: 2.0}
+  - {scientific: Carex hystericina, common: Bottlebrush Sedge, group: graminoid, oz_ac: 2.9, lb_ac: 0.18, seeds_sf: 2.0}
+  - {scientific: Carex lupulina, common: Hop Sedge, group: graminoid, oz_ac: 1.32, lb_ac: 0.08, seeds_sf: 0.1}
+  - {scientific: Carex pellita, common: Woolly Sedge, group: graminoid, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 0.2}
+  - {scientific: Carex stipata, common: Owlfruit Sedge, group: graminoid, oz_ac: 1.28, lb_ac: 0.08, seeds_sf: 1.0}
+  - {scientific: Carex vesicaria, common: Blister Sedge, group: graminoid, oz_ac: 0.36, lb_ac: 0.02, seeds_sf: 0.1}
+  - {scientific: Carex vulpinoidea, common: Fox Sedge, group: graminoid, oz_ac: 5.23, lb_ac: 0.33, seeds_sf: 12.0}
+  - {scientific: Eleocharis acicularis, common: Needle Spikerush, group: graminoid, oz_ac: 0.62, lb_ac: 0.04, seeds_sf: 1.0}
+  - {scientific: Eleocharis erythropoda, common: Bald Spikerush, group: graminoid, oz_ac: 0.56, lb_ac: 0.03, seeds_sf: 1.0}
+  - {scientific: Eleocharis obtusa, common: Blunt Spikerush, group: graminoid, oz_ac: 0.44, lb_ac: 0.03, seeds_sf: 1.0}
+  - {scientific: Juncus dudleyi, common: Dudley's Rush, group: graminoid, oz_ac: 0.14, lb_ac: 0.01, seeds_sf: 10.0}
+  - {scientific: Juncus tenuis, common: Poverty Rush, group: graminoid, oz_ac: 0.35, lb_ac: 0.02, seeds_sf: 8.0}
+  - {scientific: Juncus torreyi, common: Torrey's Rush, group: graminoid, oz_ac: 0.22, lb_ac: 0.01, seeds_sf: 8.0}
+  - {scientific: Leersia oryzoides, common: Rice Cutgrass, group: graminoid, oz_ac: 2.56, lb_ac: 0.16, seeds_sf: 2.0}
+  - {scientific: Muhlenbergia mexicana, common: Mexican Muhly, group: graminoid, oz_ac: 1.99, lb_ac: 0.12, seeds_sf: 8.0}
+  - {scientific: Agalinis tenuifolia, common: Slenderleaf False Foxglove, group: forb, oz_ac: 0.22, lb_ac: 0.01, seeds_sf: 4.0}
+  - {scientific: Anemone canadensis, common: Canadian Anemone, group: forb, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Bidens cernua, common: Nodding Beggartick, group: forb, oz_ac: 2.07, lb_ac: 0.13, seeds_sf: 1.0}
+  - {scientific: Epilobium ciliatum, common: Northern Willow Herb, group: forb, oz_ac: 0.18, lb_ac: 0.01, seeds_sf: 0.25}
+  - {scientific: Epilobium coloratum, common: Purpleleaf Willowherb, group: forb, oz_ac: 0.17, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Eupatorium perfoliatum, common: Boneset, group: forb, oz_ac: 0.27, lb_ac: 0.02, seeds_sf: 1.0}
+  - {scientific: Euthamia graminifolia, common: Grass-leaved Goldenrod, group: forb, oz_ac: 0.12, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Galium boreale, common: Northern Bedstraw, group: forb, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 0.5}
+  - {scientific: Iris shrevei, common: Blue Flag, group: forb, oz_ac: 1.31, lb_ac: 0.08, seeds_sf: 0.03}
+  - {scientific: Lobelia cardinalis, common: Cardinal Flower, group: forb, oz_ac: 0.22, lb_ac: 0.01, seeds_sf: 2.0}
+  - {scientific: Lobelia siphilitica, common: Great Lobelia, group: forb, oz_ac: 0.26, lb_ac: 0.02, seeds_sf: 3.0}
+  - {scientific: Lycopus americanus, common: Water Horehound, group: forb, oz_ac: 0.67, lb_ac: 0.04, seeds_sf: 2.0}
+  - {scientific: Lythrum alatum, common: Winged Loosestrife, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 4.0}
+  - {scientific: Mentha arvensis, common: Wild Mint, group: forb, oz_ac: 0.07, lb_ac: 0.0, seeds_sf: 0.5}
+  - {scientific: Mimulus ringens, common: Monkey Flower, group: forb, oz_ac: 0.08, lb_ac: 0.0, seeds_sf: 4.0}
+  - {scientific: Penthorum sedoides, common: Ditch Stonecrop, group: forb, oz_ac: 0.13, lb_ac: 0.01, seeds_sf: 4.0}
+  - {scientific: Polygonum pensylvanicum, common: Pennsylvania Smartweed, group: forb, oz_ac: 6.7, lb_ac: 0.42, seeds_sf: 2.0}
+  - {scientific: Polygonum punctatum, common: Water Smartweed, group: forb, oz_ac: 0.28, lb_ac: 0.02, seeds_sf: 0.05}
+  - {scientific: Pycnanthemum virginianum, common: Common Mountain Mint, group: forb, oz_ac: 0.2, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Symphyotrichum lanceolatum, common: White Panicle Aster, group: forb, oz_ac: 0.5, lb_ac: 0.03, seeds_sf: 0.5}
+  - {scientific: Verbena hastata, common: Blue Vervain, group: forb, oz_ac: 0.94, lb_ac: 0.06, seeds_sf: 2.0}
+  - {scientific: Zizia aurea, common: Golden Alexanders, group: forb, oz_ac: 1.98, lb_ac: 0.12, seeds_sf: 0.5}
+- number: 10
+  name: Wet Prairie/Savanna (Short)
+  moisture: wet
+  community: prairie/savanna
+  height: short
+  light: sun to partial shade
+  source_pages: [64, 65]
+  zones:
+  - {zone: 'Grass swales: Wet prairie zone', fit: best, table: 11-8-1}
+  - {zone: 'Infiltration basin: Wet prairie', fit: best, table: 11-8-1}
+  - {zone: 'Stormwater wetland: Semi-wet (ED) zone', fit: best, table: 11-8-2}
+  - {zone: 'Stormwater wetland: Detention zone', fit: potential, table: 11-8-2}
+  - {zone: 'Dry detention: Wet mesic zone', fit: best, table: 11-8-2}
+  - {zone: 'Extended dry detention: Wet mesic zone', fit: best, table: 11-8-2}
+  - {zone: 'Wet ponds: Wetland zone', fit: potential, table: 11-8-2}
+  - {zone: 'Wet ponds: Wet mesic zone', fit: best, table: 11-8-2}
+  - {zone: Prairie/savanna, fit: best, table: 11-8-3}
+  - {zone: Saturated wetlands, fit: best, table: 11-8-3}
+  - {zone: Prairie outlots, fit: best, table: 11-8-3}
+  - {zone: Conservation buffers, fit: best, table: 11-8-3}
+  - {zone: Perimeter edges, fit: best, table: 11-8-3}
+  printed_totals:
+    graminoids: {oz_ac: 18.43, lb_ac: 1.15, seeds_sf: 39.5}
+    forbs: {oz_ac: 19.19, lb_ac: 1.2, seeds_sf: 36.54}
+    mix: {oz_ac: 37.63, lb_ac: 2.35, seeds_sf: 76.04}
+  species_count: {graminoids: 16, forbs: 25}
+  species:
+  - {scientific: Carex bebbii, common: Bebb's Sedge, group: graminoid, oz_ac: 2.56, lb_ac: 0.16, seeds_sf: 2.0}
+  - {scientific: Carex hystericina, common: Bottlebrush Sedge, group: graminoid, oz_ac: 2.9, lb_ac: 0.18, seeds_sf: 2.0}
+  - {scientific: Carex lupulina, common: Hop Sedge, group: graminoid, oz_ac: 1.32, lb_ac: 0.08, seeds_sf: 0.1}
+  - {scientific: Carex muskingumensis, common: Muskingum Sedge, group: graminoid, oz_ac: 0.58, lb_ac: 0.04, seeds_sf: 0.1}
+  - {scientific: Carex pellita, common: Woolly Sedge, group: graminoid, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 0.2}
+  - {scientific: Carex stipata, common: Owlfruit Sedge, group: graminoid, oz_ac: 1.28, lb_ac: 0.08, seeds_sf: 1.0}
+  - {scientific: Carex vesicaria, common: Blister Sedge, group: graminoid, oz_ac: 0.36, lb_ac: 0.02, seeds_sf: 0.1}
+  - {scientific: Carex vulpinoidea, common: Fox Sedge, group: graminoid, oz_ac: 4.36, lb_ac: 0.27, seeds_sf: 10.0}
+  - {scientific: Eleocharis acicularis, common: Needle Spikerush, group: graminoid, oz_ac: 0.62, lb_ac: 0.04, seeds_sf: 1.0}
+  - {scientific: Eleocharis erythropoda, common: Bald Spikerush, group: graminoid, oz_ac: 0.56, lb_ac: 0.03, seeds_sf: 1.0}
+  - {scientific: Eleocharis obtusa, common: Blunt Spikerush, group: graminoid, oz_ac: 0.44, lb_ac: 0.03, seeds_sf: 1.0}
+  - {scientific: Juncus dudleyi, common: Dudley's Rush, group: graminoid, oz_ac: 0.08, lb_ac: 0.01, seeds_sf: 6.0}
+  - {scientific: Juncus tenuis, common: Poverty Rush, group: graminoid, oz_ac: 0.17, lb_ac: 0.01, seeds_sf: 4.0}
+  - {scientific: Juncus torreyi, common: Torrey's Rush, group: graminoid, oz_ac: 0.11, lb_ac: 0.01, seeds_sf: 4.0}
+  - {scientific: Leersia oryzoides, common: Rice Cutgrass, group: graminoid, oz_ac: 1.28, lb_ac: 0.08, seeds_sf: 1.0}
+  - {scientific: Muhlenbergia mexicana, common: Mexican Muhly, group: graminoid, oz_ac: 1.49, lb_ac: 0.09, seeds_sf: 6.0}
+  - {scientific: Agalinis tenuifolia, common: Slenderleaf False Foxglove, group: forb, oz_ac: 0.22, lb_ac: 0.01, seeds_sf: 4.0}
+  - {scientific: Anemone canadensis, common: Canadian Anemone, group: forb, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Arisaema triphyllum, common: Jack In The Pulpit, group: forb, oz_ac: 0.87, lb_ac: 0.05, seeds_sf: 0.01}
+  - {scientific: Bidens cernua, common: Nodding Beggartick, group: forb, oz_ac: 2.07, lb_ac: 0.13, seeds_sf: 1.0}
+  - {scientific: Epilobium ciliatum, common: Northern Willow Herb, group: forb, oz_ac: 0.18, lb_ac: 0.01, seeds_sf: 0.25}
+  - {scientific: Epilobium coloratum, common: Purpleleaf Willowherb, group: forb, oz_ac: 0.17, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Eupatorium perfoliatum, common: Boneset, group: forb, oz_ac: 0.27, lb_ac: 0.02, seeds_sf: 1.0}
+  - {scientific: Euthamia graminifolia, common: Grass-leaved Goldenrod, group: forb, oz_ac: 0.12, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Galium boreale, common: Northern Bedstraw, group: forb, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 0.5}
+  - {scientific: Helenium autumnale, common: Sneezeweed, group: forb, oz_ac: 0.67, lb_ac: 0.04, seeds_sf: 2.0}
+  - {scientific: Iris shrevei, common: Blue Flag, group: forb, oz_ac: 1.31, lb_ac: 0.08, seeds_sf: 0.03}
+  - {scientific: Lobelia cardinalis, common: Cardinal Flower, group: forb, oz_ac: 0.22, lb_ac: 0.01, seeds_sf: 2.0}
+  - {scientific: Lobelia siphilitica, common: Great Lobelia, group: forb, oz_ac: 0.26, lb_ac: 0.02, seeds_sf: 3.0}
+  - {scientific: Lycopus americanus, common: Water Horehound, group: forb, oz_ac: 0.67, lb_ac: 0.04, seeds_sf: 2.0}
+  - {scientific: Lythrum alatum, common: Winged Loosestrife, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 4.0}
+  - {scientific: Mentha arvensis, common: Wild Mint, group: forb, oz_ac: 0.07, lb_ac: 0.0, seeds_sf: 0.5}
+  - {scientific: Mimulus ringens, common: Monkey Flower, group: forb, oz_ac: 0.08, lb_ac: 0.0, seeds_sf: 4.0}
+  - {scientific: Penthorum sedoides, common: Ditch Stonecrop, group: forb, oz_ac: 0.13, lb_ac: 0.01, seeds_sf: 4.0}
+  - {scientific: Polygonum pensylvanicum, common: Pennsylvania Smartweed, group: forb, oz_ac: 6.7, lb_ac: 0.42, seeds_sf: 2.0}
+  - {scientific: Polygonum punctatum, common: Water Smartweed, group: forb, oz_ac: 0.28, lb_ac: 0.02, seeds_sf: 0.05}
+  - {scientific: Pycnanthemum virginianum, common: Common Mountain Mint, group: forb, oz_ac: 0.2, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Ranunculus septentrionalis, common: Swamp Buttercup, group: forb, oz_ac: 0.36, lb_ac: 0.02, seeds_sf: 0.1}
+  - {scientific: Symphyotrichum lanceolatum, common: White Panicle Aster, group: forb, oz_ac: 0.5, lb_ac: 0.03, seeds_sf: 0.5}
+  - {scientific: Verbena hastata, common: Blue Vervain, group: forb, oz_ac: 0.94, lb_ac: 0.06, seeds_sf: 2.0}
+  - {scientific: Zizia aurea, common: Golden Alexanders, group: forb, oz_ac: 1.98, lb_ac: 0.12, seeds_sf: 0.5}
+- number: 11
+  name: Wet Prairie (Med-Tall)
+  moisture: wet
+  community: prairie
+  height: medium-tall
+  light: sun
+  source_pages: [66, 67]
+  zones:
+  - {zone: 'Grass swales: Wet prairie zone', fit: best, table: 11-8-1}
+  - {zone: 'Infiltration basin: Wet prairie', fit: best, table: 11-8-1}
+  - {zone: 'Stormwater wetland: Semi-wet (ED) zone', fit: best, table: 11-8-2}
+  - {zone: 'Stormwater wetland: Detention zone', fit: potential, table: 11-8-2}
+  - {zone: 'Dry detention: Wet mesic zone', fit: best, table: 11-8-2}
+  - {zone: 'Extended dry detention: Wet mesic zone', fit: best, table: 11-8-2}
+  - {zone: 'Wet ponds: Wetland zone', fit: potential, table: 11-8-2}
+  - {zone: 'Wet ponds: Wet mesic zone', fit: best, table: 11-8-2}
+  - {zone: Prairie, fit: best, table: 11-8-3}
+  - {zone: Saturated wetlands, fit: best, table: 11-8-3}
+  - {zone: Prairie outlots, fit: best, table: 11-8-3}
+  - {zone: Conservation buffers, fit: best, table: 11-8-3}
+  printed_totals:
+    graminoids: {oz_ac: 77.82, lb_ac: 4.86, seeds_sf: 40.3}
+    forbs: {oz_ac: 19.9, lb_ac: 1.24, seeds_sf: 31.7}
+    mix: {oz_ac: 97.73, lb_ac: 6.1, seeds_sf: 72.0}
+  species_count: {graminoids: 15, forbs: 35}
+  species:
+  - {scientific: Andropogon gerardii, common: Big Bluestem, group: graminoid, oz_ac: 8.71, lb_ac: 0.54, seeds_sf: 2.0}
+  - {scientific: Calamagrostis canadensis, common: Bluejoint, group: graminoid, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 2.0}
+  - {scientific: Carex scoparia, common: Broom Sedge, group: graminoid, oz_ac: 1.56, lb_ac: 0.1, seeds_sf: 3.0}
+  - {scientific: Carex stipata, common: Owlfruit Sedge, group: graminoid, oz_ac: 0.64, lb_ac: 0.04, seeds_sf: 0.5}
+  - {scientific: Carex stricta, common: Upright Sedge, group: graminoid, oz_ac: 0.08, lb_ac: 0.01, seeds_sf: 0.1}
+  - {scientific: Carex utriculata, common: Northwest Territory Sedge, group: graminoid, oz_ac: 0.44, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Carex vulpinoidea, common: Fox Sedge, group: graminoid, oz_ac: 1.74, lb_ac: 0.11, seeds_sf: 4.0}
+  - {scientific: Elymus virginicus, common: Virginia Wildrye, group: graminoid, oz_ac: 41.49, lb_ac: 2.59, seeds_sf: 4.0}
+  - {scientific: Glyceria striata, common: Fowl Mannagrass, group: graminoid, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 4.0}
+  - {scientific: Juncus dudleyi, common: Dudley's Rush, group: graminoid, oz_ac: 0.08, lb_ac: 0.01, seeds_sf: 6.0}
+  - {scientific: Leersia oryzoides, common: Rice Cutgrass, group: graminoid, oz_ac: 0.64, lb_ac: 0.04, seeds_sf: 0.5}
+  - {scientific: Panicum virgatum, common: Switchgrass, group: graminoid, oz_ac: 18.67, lb_ac: 1.17, seeds_sf: 6.0}
+  - {scientific: Poa palustris, common: Fowl Bluegrass, group: graminoid, oz_ac: 1.34, lb_ac: 0.08, seeds_sf: 4.0}
+  - {scientific: Scirpus atrovirens, common: Green Bulrush, group: graminoid, oz_ac: 0.38, lb_ac: 0.02, seeds_sf: 4.0}
+  - {scientific: Spartina pectinata, common: Prairie Cordgrass, group: graminoid, oz_ac: 0.66, lb_ac: 0.04, seeds_sf: 0.1}
+  - {scientific: Agalinis tenuifolia, common: Slenderleaf False Foxglove, group: forb, oz_ac: 0.05, lb_ac: 0.0, seeds_sf: 1.0}
+  - {scientific: Anemone canadensis, common: Canadian Anemone, group: forb, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Arnoglossum plantagineum, common: Groovestem Indian Plantain, group: forb, oz_ac: 0.19, lb_ac: 0.01, seeds_sf: 0.02}
+  - {scientific: Asclepias incarnata, common: Swamp Milkweed, group: forb, oz_ac: 1.36, lb_ac: 0.09, seeds_sf: 0.15}
+  - {scientific: Bidens cernua, common: Nodding Beggartick, group: forb, oz_ac: 1.04, lb_ac: 0.06, seeds_sf: 0.5}
+  - {scientific: Bidens connata, common: Purplestem Beggarticks, group: forb, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 0.25}
+  - {scientific: Desmodium canadense, common: Showy Ticktrefoil, group: forb, oz_ac: 0.79, lb_ac: 0.05, seeds_sf: 0.1}
+  - {scientific: Doellingeria umbellata, common: 'Flat-Topped Aster, White Aster', group: forb, oz_ac: 0.33, lb_ac: 0.02,
+    seeds_sf: 0.5}
+  - {scientific: Epilobium coloratum, common: Purpleleaf Willowherb, group: forb, oz_ac: 0.04, lb_ac: 0.0, seeds_sf: 0.25}
+  - {scientific: Eupatorium perfoliatum, common: Boneset, group: forb, oz_ac: 0.27, lb_ac: 0.02, seeds_sf: 1.0}
+  - {scientific: Euthamia graminifolia, common: Grass-leaved Goldenrod, group: forb, oz_ac: 0.12, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Helenium autumnale, common: Sneezeweed, group: forb, oz_ac: 0.67, lb_ac: 0.04, seeds_sf: 2.0}
+  - {scientific: Helianthus grosseserratus, common: Saw-tooth Sunflower, group: forb, oz_ac: 0.29, lb_ac: 0.02, seeds_sf: 0.1}
+  - {scientific: Hypericum ascyron, common: Giant St. Johnswort, group: forb, oz_ac: 0.46, lb_ac: 0.03, seeds_sf: 2.0}
+  - {scientific: Iris shrevei, common: Blue Flag, group: forb, oz_ac: 1.31, lb_ac: 0.08, seeds_sf: 0.03}
+  - {scientific: Liatris pycnostachya, common: Prairie Blazing Star, group: forb, oz_ac: 1.98, lb_ac: 0.12, seeds_sf: 0.5}
+  - {scientific: Lobelia cardinalis, common: Cardinal Flower, group: forb, oz_ac: 0.22, lb_ac: 0.01, seeds_sf: 2.0}
+  - {scientific: Lobelia siphilitica, common: Great Lobelia, group: forb, oz_ac: 0.26, lb_ac: 0.02, seeds_sf: 3.0}
+  - {scientific: Lycopus americanus, common: Water Horehound, group: forb, oz_ac: 0.34, lb_ac: 0.02, seeds_sf: 1.0}
+  - {scientific: Lythrum alatum, common: Winged Loosestrife, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 4.0}
+  - {scientific: Mentha arvensis, common: Wild Mint, group: forb, oz_ac: 0.15, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Mimulus ringens, common: Monkey Flower, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 3.0}
+  - {scientific: Physostegia virginiana, common: False Dragonhead, group: forb, oz_ac: 0.99, lb_ac: 0.06, seeds_sf: 0.25}
+  - {scientific: Pycnanthemum virginianum, common: Common Mountain Mint, group: forb, oz_ac: 0.2, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Rumex altissimus, common: Pale Dock, group: forb, oz_ac: 0.84, lb_ac: 0.05, seeds_sf: 0.1}
+  - {scientific: Rumex orbiculatus, common: Great Water Dock, group: forb, oz_ac: 0.92, lb_ac: 0.06, seeds_sf: 0.25}
+  - {scientific: Sium suave, common: Water Parsnip, group: forb, oz_ac: 0.22, lb_ac: 0.01, seeds_sf: 0.25}
+  - {scientific: Symphyotrichum lanceolatum, common: White Panicle Aster, group: forb, oz_ac: 0.5, lb_ac: 0.03, seeds_sf: 0.5}
+  - {scientific: Symphyotrichum novae-angliae, common: New England Aster, group: forb, oz_ac: 0.5, lb_ac: 0.03, seeds_sf: 0.75}
+  - {scientific: Teucrium canadense, common: American Germander, group: forb, oz_ac: 0.22, lb_ac: 0.01, seeds_sf: 0.1}
+  - {scientific: Thalictrum dasycarpum, common: Purple Meadow-rue, group: forb, oz_ac: 0.99, lb_ac: 0.06, seeds_sf: 0.25}
+  - {scientific: Verbena hastata, common: Blue Vervain, group: forb, oz_ac: 0.94, lb_ac: 0.06, seeds_sf: 2.0}
+  - {scientific: Vernonia fasciculata, common: Ironweed, group: forb, oz_ac: 0.91, lb_ac: 0.06, seeds_sf: 0.5}
+  - {scientific: Veronicastrum virginicum, common: Culver's Root, group: forb, oz_ac: 0.11, lb_ac: 0.01, seeds_sf: 2.0}
+  - {scientific: Zizia aurea, common: Golden Alexanders, group: forb, oz_ac: 0.99, lb_ac: 0.06, seeds_sf: 0.25}
+- number: 12
+  name: Wet Prairie/Savanna (Med-Tall)
+  moisture: wet
+  community: prairie/savanna
+  height: medium-tall
+  light: sun to partial shade
+  source_pages: [68, 69]
+  zones:
+  - {zone: 'Grass swales: Wet prairie zone', fit: best, table: 11-8-1}
+  - {zone: 'Infiltration basin: Wet prairie', fit: best, table: 11-8-1}
+  - {zone: 'Stormwater wetland: Semi-wet (ED) zone', fit: best, table: 11-8-2}
+  - {zone: 'Stormwater wetland: Detention zone', fit: potential, table: 11-8-2}
+  - {zone: 'Dry detention: Wet mesic zone', fit: best, table: 11-8-2}
+  - {zone: 'Extended dry detention: Wet mesic zone', fit: best, table: 11-8-2}
+  - {zone: 'Wet ponds: Wetland zone', fit: potential, table: 11-8-2}
+  - {zone: 'Wet ponds: Wet mesic zone', fit: best, table: 11-8-2}
+  - {zone: Prairie/savanna, fit: best, table: 11-8-3}
+  - {zone: Saturated wetlands, fit: best, table: 11-8-3}
+  - {zone: Prairie outlots, fit: best, table: 11-8-3}
+  - {zone: Conservation buffers, fit: best, table: 11-8-3}
+  printed_totals:
+    graminoids: {oz_ac: 56.93, lb_ac: 3.56, seeds_sf: 37.3}
+    forbs: {oz_ac: 22.37, lb_ac: 1.39, seeds_sf: 32.31}
+    mix: {oz_ac: 79.3, lb_ac: 4.95, seeds_sf: 69.61}
+  species_count: {graminoids: 15, forbs: 38}
+  species:
+  - {scientific: Andropogon gerardii, common: Big Bluestem, group: graminoid, oz_ac: 8.71, lb_ac: 0.54, seeds_sf: 2.0}
+  - {scientific: Calamagrostis canadensis, common: Bluejoint, group: graminoid, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Carex scoparia, common: Broom Sedge, group: graminoid, oz_ac: 1.56, lb_ac: 0.1, seeds_sf: 3.0}
+  - {scientific: Carex stipata, common: Owlfruit Sedge, group: graminoid, oz_ac: 0.64, lb_ac: 0.04, seeds_sf: 0.5}
+  - {scientific: Carex stricta, common: Upright Sedge, group: graminoid, oz_ac: 0.08, lb_ac: 0.01, seeds_sf: 0.1}
+  - {scientific: Carex utriculata, common: Northwest Territory Sedge, group: graminoid, oz_ac: 0.44, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Carex vulpinoidea, common: Fox Sedge, group: graminoid, oz_ac: 1.74, lb_ac: 0.11, seeds_sf: 4.0}
+  - {scientific: Elymus virginicus, common: Virginia Wildrye, group: graminoid, oz_ac: 20.74, lb_ac: 1.3, seeds_sf: 2.0}
+  - {scientific: Glyceria striata, common: Fowl Mannagrass, group: graminoid, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 4.0}
+  - {scientific: Juncus dudleyi, common: Dudley's Rush, group: graminoid, oz_ac: 0.08, lb_ac: 0.01, seeds_sf: 6.0}
+  - {scientific: Leersia oryzoides, common: Rice Cutgrass, group: graminoid, oz_ac: 0.64, lb_ac: 0.04, seeds_sf: 0.5}
+  - {scientific: Panicum virgatum, common: Switchgrass, group: graminoid, oz_ac: 18.67, lb_ac: 1.17, seeds_sf: 6.0}
+  - {scientific: Poa palustris, common: Fowl Bluegrass, group: graminoid, oz_ac: 1.34, lb_ac: 0.08, seeds_sf: 4.0}
+  - {scientific: Scirpus atrovirens, common: Green Bulrush, group: graminoid, oz_ac: 0.38, lb_ac: 0.02, seeds_sf: 4.0}
+  - {scientific: Spartina pectinata, common: Prairie Cordgrass, group: graminoid, oz_ac: 0.66, lb_ac: 0.04, seeds_sf: 0.1}
+  - {scientific: Agalinis tenuifolia, common: Slenderleaf False Foxglove, group: forb, oz_ac: 0.05, lb_ac: 0.0, seeds_sf: 1.0}
+  - {scientific: Anemone canadensis, common: Canadian Anemone, group: forb, oz_ac: 0.54, lb_ac: 0.03, seeds_sf: 0.1}
+  - {scientific: Arisaema triphyllum, common: Jack In The Pulpit, group: forb, oz_ac: 0.87, lb_ac: 0.05, seeds_sf: 0.01}
+  - {scientific: Arnoglossum plantagineum, common: Groovestem Indian Plantain, group: forb, oz_ac: 0.19, lb_ac: 0.01, seeds_sf: 0.02}
+  - {scientific: Asclepias incarnata, common: Swamp Milkweed, group: forb, oz_ac: 0.91, lb_ac: 0.06, seeds_sf: 0.1}
+  - {scientific: Bidens cernua, common: Nodding Beggartick, group: forb, oz_ac: 1.04, lb_ac: 0.06, seeds_sf: 0.5}
+  - {scientific: Bidens connata, common: Purplestem Beggarticks, group: forb, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 0.25}
+  - {scientific: Desmodium canadense, common: Showy Ticktrefoil, group: forb, oz_ac: 0.79, lb_ac: 0.05, seeds_sf: 0.1}
+  - {scientific: Doellingeria umbellata, common: 'Flat-Topped Aster, White Aster', group: forb, oz_ac: 0.33, lb_ac: 0.02,
+    seeds_sf: 0.5}
+  - {scientific: Epilobium coloratum, common: Purpleleaf Willowherb, group: forb, oz_ac: 0.04, lb_ac: 0.0, seeds_sf: 0.25}
+  - {scientific: Eupatorium perfoliatum, common: Boneset, group: forb, oz_ac: 0.27, lb_ac: 0.02, seeds_sf: 1.0}
+  - {scientific: Euthamia graminifolia, common: Grass-leaved Goldenrod, group: forb, oz_ac: 0.12, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Helenium autumnale, common: Sneezeweed, group: forb, oz_ac: 0.67, lb_ac: 0.04, seeds_sf: 2.0}
+  - {scientific: Helianthus grosseserratus, common: Saw-tooth Sunflower, group: forb, oz_ac: 0.29, lb_ac: 0.02, seeds_sf: 0.1}
+  - {scientific: Hypericum ascyron, common: Giant St. Johnswort, group: forb, oz_ac: 0.46, lb_ac: 0.03, seeds_sf: 2.0}
+  - {scientific: Iris shrevei, common: Blue Flag, group: forb, oz_ac: 1.31, lb_ac: 0.08, seeds_sf: 0.03}
+  - {scientific: Liatris pycnostachya, common: Prairie Blazing Star, group: forb, oz_ac: 1.98, lb_ac: 0.12, seeds_sf: 0.5}
+  - {scientific: Lobelia cardinalis, common: Cardinal Flower, group: forb, oz_ac: 0.22, lb_ac: 0.01, seeds_sf: 2.0}
+  - {scientific: Lobelia siphilitica, common: Great Lobelia, group: forb, oz_ac: 0.26, lb_ac: 0.02, seeds_sf: 3.0}
+  - {scientific: Lycopus americanus, common: Water Horehound, group: forb, oz_ac: 0.34, lb_ac: 0.02, seeds_sf: 1.0}
+  - {scientific: Lysimachia ciliata, common: Fringed Loosestrife, group: forb, oz_ac: 0.28, lb_ac: 0.02, seeds_sf: 0.25}
+  - {scientific: Lythrum alatum, common: Winged Loosestrife, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 4.0}
+  - {scientific: Mentha arvensis, common: Wild Mint, group: forb, oz_ac: 0.15, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Mimulus ringens, common: Monkey Flower, group: forb, oz_ac: 0.06, lb_ac: 0.0, seeds_sf: 3.0}
+  - {scientific: Physostegia virginiana, common: False Dragonhead, group: forb, oz_ac: 0.99, lb_ac: 0.06, seeds_sf: 0.25}
+  - {scientific: Pycnanthemum virginianum, common: Common Mountain Mint, group: forb, oz_ac: 0.2, lb_ac: 0.01, seeds_sf: 1.0}
+  - {scientific: Rudbeckia laciniata, common: Tall Coneflower, group: forb, oz_ac: 0.78, lb_ac: 0.05, seeds_sf: 0.25}
+  - {scientific: Rumex altissimus, common: Pale Dock, group: forb, oz_ac: 0.84, lb_ac: 0.05, seeds_sf: 0.1}
+  - {scientific: Rumex orbiculatus, common: Great Water Dock, group: forb, oz_ac: 0.92, lb_ac: 0.06, seeds_sf: 0.25}
+  - {scientific: Sium suave, common: Water Parsnip, group: forb, oz_ac: 0.22, lb_ac: 0.01, seeds_sf: 0.25}
+  - {scientific: Symphyotrichum lanceolatum, common: White Panicle Aster, group: forb, oz_ac: 0.5, lb_ac: 0.03, seeds_sf: 0.5}
+  - {scientific: Symphyotrichum novae-angliae, common: New England Aster, group: forb, oz_ac: 0.5, lb_ac: 0.03, seeds_sf: 0.75}
+  - {scientific: Thalictrum dasycarpum, common: Purple Meadow-rue, group: forb, oz_ac: 0.99, lb_ac: 0.06, seeds_sf: 0.25}
+  - {scientific: Veratrum virginicum, common: Bunch flower, group: forb, oz_ac: 1.21, lb_ac: 0.08, seeds_sf: 0.25}
+  - {scientific: Verbena hastata, common: Blue Vervain, group: forb, oz_ac: 0.94, lb_ac: 0.06, seeds_sf: 2.0}
+  - {scientific: Vernonia fasciculata, common: Ironweed, group: forb, oz_ac: 0.91, lb_ac: 0.06, seeds_sf: 0.5}
+  - {scientific: Veronicastrum virginicum, common: Culver's Root, group: forb, oz_ac: 0.11, lb_ac: 0.01, seeds_sf: 2.0}
+  - {scientific: Zizia aurea, common: Golden Alexanders, group: forb, oz_ac: 0.99, lb_ac: 0.06, seeds_sf: 0.25}
+- number: 13
+  name: High & Low Marsh
+  moisture: emergent (shallow water)
+  community: marsh
+  height: not stated
+  light: sun
+  source_pages: [70]
+  zones:
+  - {zone: 'Stormwater wetland: Low marsh', fit: best, table: 11-8-2}
+  - {zone: 'Stormwater wetland: High marsh', fit: best, table: 11-8-2}
+  - {zone: 'Stormwater wetland: Semi-wet (ED) zone', fit: potential, table: 11-8-2}
+  - {zone: 'Wet ponds: Wetland zone', fit: best, table: 11-8-2}
+  - {zone: Emergent wetlands, fit: best, table: 11-8-3}
+  printed_totals:
+    graminoids: {oz_ac: 18.55, lb_ac: 1.16, seeds_sf: 36.05}
+    forbs: {oz_ac: 31.23, lb_ac: 1.95, seeds_sf: 14.08}
+    mix: {oz_ac: 49.78, lb_ac: 3.11, seeds_sf: 50.13}
+  species_count: {graminoids: 19, forbs: 12}
+  note: Used when water level control allows use of seed.
+  species:
+  - {scientific: Calamagrostis canadensis, common: Bluejoint, group: graminoid, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 2.0}
+  - {scientific: Carex bebbii, common: Bebb's Sedge, group: graminoid, oz_ac: 1.28, lb_ac: 0.08, seeds_sf: 1.0}
+  - {scientific: Carex hystericina, common: Bottlebrush Sedge, group: graminoid, oz_ac: 2.9, lb_ac: 0.18, seeds_sf: 2.0}
+  - {scientific: Carex lupulina, common: Hop Sedge, group: graminoid, oz_ac: 1.32, lb_ac: 0.08, seeds_sf: 0.1}
+  - {scientific: Carex muskingumensis, common: Muskingum Sedge, group: graminoid, oz_ac: 0.58, lb_ac: 0.04, seeds_sf: 0.1}
+  - {scientific: Carex pellita, common: Woolly Sedge, group: graminoid, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 0.2}
+  - {scientific: Carex sartwellii, common: Sartwell's Sedge, group: graminoid, oz_ac: 0.21, lb_ac: 0.01, seeds_sf: 0.2}
+  - {scientific: Carex stipata, common: Owlfruit Sedge, group: graminoid, oz_ac: 0.96, lb_ac: 0.06, seeds_sf: 0.75}
+  - {scientific: Carex stricta, common: Upright Sedge, group: graminoid, oz_ac: 0.41, lb_ac: 0.03, seeds_sf: 0.5}
+  - {scientific: Eleocharis acicularis, common: Needle Spikerush, group: graminoid, oz_ac: 0.31, lb_ac: 0.02, seeds_sf: 0.5}
+  - {scientific: Eleocharis erythropoda, common: Bald Spikerush, group: graminoid, oz_ac: 0.56, lb_ac: 0.03, seeds_sf: 1.0}
+  - {scientific: Eleocharis obtusa, common: Blunt Spikerush, group: graminoid, oz_ac: 0.33, lb_ac: 0.02, seeds_sf: 0.75}
+  - {scientific: Glyceria striata, common: Fowl Mannagrass, group: graminoid, oz_ac: 1.63, lb_ac: 0.1, seeds_sf: 6.0}
+  - {scientific: Juncus torreyi, common: Torrey's Rush, group: graminoid, oz_ac: 0.22, lb_ac: 0.01, seeds_sf: 8.0}
+  - {scientific: Leersia oryzoides, common: Rice Cutgrass, group: graminoid, oz_ac: 1.28, lb_ac: 0.08, seeds_sf: 1.0}
+  - {scientific: Schoenoplectus acutus, common: Hardstem Bulrush, group: graminoid, oz_ac: 0.84, lb_ac: 0.05, seeds_sf: 0.25}
+  - {scientific: Schoenoplectus fluviatilis, common: River Bulrush, group: graminoid, oz_ac: 2.03, lb_ac: 0.13, seeds_sf: 0.2}
+  - {scientific: Schoenoplectus tabernaemontani, common: Softstem Bulrush, group: graminoid, oz_ac: 2.11, lb_ac: 0.13, seeds_sf: 1.5}
+  - {scientific: Scirpus atrovirens, common: Green Bulrush, group: graminoid, oz_ac: 0.95, lb_ac: 0.06, seeds_sf: 10.0}
+  - {scientific: Alisma subcordatum, common: Water Plantain, group: forb, oz_ac: 4.36, lb_ac: 0.27, seeds_sf: 6.0}
+  - {scientific: Asclepias incarnata, common: Swamp Milkweed, group: forb, oz_ac: 1.82, lb_ac: 0.11, seeds_sf: 0.2}
+  - {scientific: Bidens cernua, common: Nodding Beggartick, group: forb, oz_ac: 1.04, lb_ac: 0.06, seeds_sf: 0.5}
+  - {scientific: Bidens connata, common: Purplestem Beggarticks, group: forb, oz_ac: 1.09, lb_ac: 0.07, seeds_sf: 0.25}
+  - {scientific: Iris shrevei, common: Blue Flag, group: forb, oz_ac: 2.18, lb_ac: 0.14, seeds_sf: 0.05}
+  - {scientific: Physostegia virginiana, common: False Dragonhead, group: forb, oz_ac: 0.99, lb_ac: 0.06, seeds_sf: 0.25}
+  - {scientific: Polygonum pensylvanicum, common: Pennsylvania Smartweed, group: forb, oz_ac: 13.4, lb_ac: 0.84, seeds_sf: 4.0}
+  - {scientific: Polygonum punctatum, common: Water Smartweed, group: forb, oz_ac: 0.28, lb_ac: 0.02, seeds_sf: 0.05}
+  - {scientific: Rumex orbiculatus, common: Great Water Dock, group: forb, oz_ac: 1.83, lb_ac: 0.11, seeds_sf: 0.5}
+  - {scientific: Sagittaria latifolia, common: Common Arrowhead, group: forb, oz_ac: 1.43, lb_ac: 0.09, seeds_sf: 2.0}
+  - {scientific: Sium suave, common: Water Parsnip, group: forb, oz_ac: 0.22, lb_ac: 0.01, seeds_sf: 0.25}
+  - {scientific: Sparganium eurycarpum, common: Common Bur Reed, group: forb, oz_ac: 2.61, lb_ac: 0.16, seeds_sf: 0.03}
+- number: 14
+  name: Woodland/Forest
+  moisture: not stated (woodland)
+  community: woodland/forest
+  height: not stated
+  light: shade
+  source_pages: [71]
+  zones:
+  - {zone: Woodlands, fit: best, table: 11-8-3}
+  - {zone: Saturated wetlands, fit: best, table: 11-8-3}
+  - {zone: Emergent wetlands, fit: best, table: 11-8-3}
+  - {zone: Prairie outlots, fit: potential, table: 11-8-3}
+  - {zone: Conservation buffers, fit: best, table: 11-8-3}
+  - {zone: Perimeter edges, fit: best, table: 11-8-3}
+  printed_totals:
+    graminoids: {oz_ac: 112.32, lb_ac: 7.02, seeds_sf: 15.77}
+    forbs: {oz_ac: 26.16, lb_ac: 1.64, seeds_sf: 24.31}
+    mix: {oz_ac: 138.48, lb_ac: 8.66, seeds_sf: 40.08}
+  species_count: {graminoids: 8, forbs: 11}
+  species:
+  - {scientific: Bromus pubescens, common: Hairy Woodland Brome, group: graminoid, oz_ac: 8.0, lb_ac: 0.5, seeds_sf: 1.4}
+  - {scientific: Carex normalis, common: Greater Straw Sedge, group: graminoid, oz_ac: 3.52, lb_ac: 0.22, seeds_sf: 2.0}
+  - {scientific: Carex sprengelii, common: Sprengel's Sedge, group: graminoid, oz_ac: 3.2, lb_ac: 0.2, seeds_sf: 0.74}
+  - {scientific: Elymus canadensis, common: Canada Wildrye, group: graminoid, oz_ac: 40.0, lb_ac: 2.5, seeds_sf: 4.77}
+  - {scientific: Elymus hystrix, common: Eastern Bottlebrush Grass, group: graminoid, oz_ac: 6.4, lb_ac: 0.4, seeds_sf: 1.12}
+  - {scientific: Elymus villosus, common: Hairy Wildrye, group: graminoid, oz_ac: 8.0, lb_ac: 0.5, seeds_sf: 1.0}
+  - {scientific: Elymus virginicus, common: Virginia Wildrye, group: graminoid, oz_ac: 41.6, lb_ac: 2.6, seeds_sf: 4.0}
+  - {scientific: Festuca subverticillata, common: Nodding Fescue, group: graminoid, oz_ac: 1.6, lb_ac: 0.1, seeds_sf: 0.74}
+  - {scientific: Anemone virginiana, common: Tall Thimbleweed, group: forb, oz_ac: 0.96, lb_ac: 0.06, seeds_sf: 0.62}
+  - {scientific: Aquilegia canadensis, common: Red Columbine, group: forb, oz_ac: 1.2, lb_ac: 0.08, seeds_sf: 1.05}
+  - {scientific: Campanula americana, common: Tall Bellflower, group: forb, oz_ac: 0.96, lb_ac: 0.06, seeds_sf: 3.75}
+  - {scientific: Desmodium illinoense, common: Illinois Ticktrefoil, group: forb, oz_ac: 3.2, lb_ac: 0.2, seeds_sf: 0.32}
+  - {scientific: Eupatorium purpureum, common: Sweetscented Joe Pye Weed, group: forb, oz_ac: 2.4, lb_ac: 0.15, seeds_sf: 2.31}
+  - {scientific: Monarda fistulosa, common: Wild Bergamot, group: forb, oz_ac: 3.2, lb_ac: 0.2, seeds_sf: 5.14}
+  - {scientific: Osmorhiza claytonii, common: Sweet Cicely, group: forb, oz_ac: 3.52, lb_ac: 0.22, seeds_sf: 0.2}
+  - {scientific: Rudbeckia laciniata, common: Tall Coneflower, group: forb, oz_ac: 3.2, lb_ac: 0.2, seeds_sf: 1.03}
+  - {scientific: Solidago ulmifolia, common: Elm-leaved Goldenrod, group: forb, oz_ac: 0.8, lb_ac: 0.05, seeds_sf: 2.39}
+  - {scientific: Veronicastrum virginicum, common: Culver's Root, group: forb, oz_ac: 0.32, lb_ac: 0.02, seeds_sf: 5.88}
+  - {scientific: Zizia aurea, common: Golden Alexanders, group: forb, oz_ac: 6.4, lb_ac: 0.4, seeds_sf: 1.62}
+- number: 15
+  name: Urban Small Area
+  moisture: not stated
+  community: prairie
+  height: short
+  light: sun
+  source_pages: [72, 73]
+  zones:
+  - {zone: Generic small urban sites, fit: best, table: 11-8-1}
+  - {zone: Generic small urban sites, fit: best, table: 11-8-3}
+  printed_totals:
+    graminoids: {oz_ac: 58.16, lb_ac: 3.635, seeds_sf: 20.311}
+    forbs: {oz_ac: 31.712, lb_ac: 1.982, seeds_sf: 20.354}
+    mix: {oz_ac: 89.872, lb_ac: 5.617, seeds_sf: 40.665}
+  species_count: {graminoids: 9, forbs: 42}
+  note: Rates printed to 3 decimals (different source format). 40.7 seeds/sf is below the 50-90 range stated in 11-8.
+  species:
+  - {scientific: Bouteloua curtipendula, common: Sideoats Grama, group: graminoid, oz_ac: 27.2, lb_ac: 1.7, seeds_sf: 3.747}
+  - {scientific: Carex brevior, common: Prairie Oval Sedge, group: graminoid, oz_ac: 1.12, lb_ac: 0.07, seeds_sf: 0.746}
+  - {scientific: Carex scoparia, common: Broom Sedge, group: graminoid, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 0.309}
+  - {scientific: Carex vulpinoidea, common: Fox Sedge, group: graminoid, oz_ac: 1.12, lb_ac: 0.07, seeds_sf: 2.571}
+  - {scientific: Elymus virginicus, common: Virginia Wildrye, group: graminoid, oz_ac: 9.6, lb_ac: 0.6, seeds_sf: 0.926}
+  - {scientific: Koeleria macrantha, common: Prairie Junegrass, group: graminoid, oz_ac: 0.96, lb_ac: 0.06, seeds_sf: 4.408}
+  - {scientific: Schizachyrium scoparium, common: Little Bluestem, group: graminoid, oz_ac: 12.8, lb_ac: 0.8, seeds_sf: 4.408}
+  - {scientific: Sporobolus compositus, common: Rough Dropseed, group: graminoid, oz_ac: 4.0, lb_ac: 0.25, seeds_sf: 2.755}
+  - {scientific: Sporobolus heterolepis, common: Prairie Dropseed, group: graminoid, oz_ac: 1.2, lb_ac: 0.075, seeds_sf: 0.441}
+  - {scientific: Achillea millefolium, common: Common Yarrow, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 0.655}
+  - {scientific: Allium canadense, common: Wild Garlic, group: forb, oz_ac: 0.64, lb_ac: 0.04, seeds_sf: 0.008}
+  - {scientific: Allium stellatum, common: Wild Prairie Onion, group: forb, oz_ac: 0.48, lb_ac: 0.03, seeds_sf: 0.121}
+  - {scientific: Amorpha canescens, common: Lead Plant, group: forb, oz_ac: 0.32, lb_ac: 0.02, seeds_sf: 0.118}
+  - {scientific: Anemone canadensis, common: Canada Anemone, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 0.029}
+  - {scientific: Aquilegia canadensis, common: Columbine, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 0.14}
+  - {scientific: Asclepias syriaca, common: Common Milkweed, group: forb, oz_ac: 0.48, lb_ac: 0.03, seeds_sf: 0.047}
+  - {scientific: Asclepias tuberosa, common: Butterfly Weed, group: forb, oz_ac: 0.8, lb_ac: 0.05, seeds_sf: 0.079}
+  - {scientific: Astragalus canadensis, common: Canadian Milkvetch, group: forb, oz_ac: 3.2, lb_ac: 0.2, seeds_sf: 1.249}
+  - {scientific: Chamaecrista fasciculata, common: Partridge Pea, group: forb, oz_ac: 6.4, lb_ac: 0.4, seeds_sf: 0.397}
+  - {scientific: Coreopsis palmata, common: Prairie Coreopsis, group: forb, oz_ac: 0.08, lb_ac: 0.005, seeds_sf: 0.018}
+  - {scientific: Dalea candida, common: White Prairie Clover, group: forb, oz_ac: 2.4, lb_ac: 0.15, seeds_sf: 1.047}
+  - {scientific: Dalea purpurea, common: Purple Prairie Clover, group: forb, oz_ac: 3.2, lb_ac: 0.2, seeds_sf: 1.322}
+  - {scientific: Echinacea pallida, common: Pale Purple Coneflower, group: forb, oz_ac: 0.96, lb_ac: 0.06, seeds_sf: 0.115}
+  - {scientific: Echinacea purpurea, common: Purple Coneflower, group: forb, oz_ac: 1.6, lb_ac: 0.1, seeds_sf: 0.242}
+  - {scientific: Eryngium yuccifolium, common: Rattlesnake Master, group: forb, oz_ac: 0.8, lb_ac: 0.05, seeds_sf: 0.138}
+  - {scientific: Eupatorium perfoliatum, common: Boneset, group: forb, oz_ac: 0.08, lb_ac: 0.005, seeds_sf: 0.294}
+  - {scientific: Euphorbia corollata, common: Flowering Spurge, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 0.029}
+  - {scientific: Gentiana alba, common: Cream Gentian, group: forb, oz_ac: 0.08, lb_ac: 0.005, seeds_sf: 0.257}
+  - {scientific: Geranium maculatum, common: Wild Geranium, group: forb, oz_ac: 0.08, lb_ac: 0.005, seeds_sf: 0.009}
+  - {scientific: Heuchera richardsonii, common: Alumroot, group: forb, oz_ac: 0.048, lb_ac: 0.003, seeds_sf: 0.771}
+  - {scientific: Lespedeza capitata, common: Round-headed Bush Clover, group: forb, oz_ac: 0.64, lb_ac: 0.04, seeds_sf: 0.118}
+  - {scientific: Liatris aspera, common: Rough Blazing Star, group: forb, oz_ac: 0.32, lb_ac: 0.02, seeds_sf: 0.118}
+  - {scientific: Liatris pycnostachya, common: Prairie Blazing Star, group: forb, oz_ac: 0.48, lb_ac: 0.03, seeds_sf: 0.121}
+  - {scientific: Lobelia siphilitica, common: Great Blue Lobelia, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 1.837}
+  - {scientific: Mimulus ringens, common: Square-stemmed Monkeyflower, group: forb, oz_ac: 0.032, lb_ac: 0.002, seeds_sf: 1.69}
+  - {scientific: Monarda fistulosa, common: Wild Bergamot, group: forb, oz_ac: 0.64, lb_ac: 0.04, seeds_sf: 1.028}
+  - {scientific: Oligoneuron rigidum, common: Stiff Goldenrod, group: forb, oz_ac: 0.64, lb_ac: 0.04, seeds_sf: 0.602}
+  - {scientific: Penstemon digitalis, common: Foxglove Beardtongue, group: forb, oz_ac: 0.32, lb_ac: 0.02, seeds_sf: 0.955}
+  - {scientific: Potentilla arguta, common: Prairie Cinquefoil, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 0.845}
+  - {scientific: Pycnanthemum virginianum, common: Virginia Mountain Mint, group: forb, oz_ac: 0.08, lb_ac: 0.005, seeds_sf: 0.404}
+  - {scientific: Ratibida columnifera, common: Long-headed Coneflower, group: forb, oz_ac: 0.96, lb_ac: 0.06, seeds_sf: 0.926}
+  - {scientific: Ratibida pinnata, common: Gray-headed Coneflower, group: forb, oz_ac: 1.28, lb_ac: 0.08, seeds_sf: 0.882}
+  - {scientific: Rudbeckia hirta, common: Black-eyed Susan, group: forb, oz_ac: 0.48, lb_ac: 0.03, seeds_sf: 1.014}
+  - {scientific: Solidago nemoralis, common: Old Field Goldenrod, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 1.102}
+  - {scientific: Symphyotrichum ericoides, common: Heath Aster, group: forb, oz_ac: 0.032, lb_ac: 0.002, seeds_sf: 0.147}
+  - {scientific: Symphyotrichum laeve, common: Smooth Blue Aster, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 0.202}
+  - {scientific: Symphyotrichum oolentangiense, common: Blue Sky Aster, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 0.294}
+  - {scientific: Tradescantia bracteata, common: Prairie Spiderwort, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 0.037}
+  - {scientific: Tradescantia ohiensis, common: Ohio Spiderwort, group: forb, oz_ac: 0.16, lb_ac: 0.01, seeds_sf: 0.029}
+  - {scientific: Verbena stricta, common: Hoary Vervain, group: forb, oz_ac: 0.8, lb_ac: 0.05, seeds_sf: 0.514}
+  - {scientific: Zizia aurea, common: Golden Alexanders, group: forb, oz_ac: 1.6, lb_ac: 0.1, seeds_sf: 0.404}
+species:
+- scientific: Achillea millefolium
+  common_names: [Western Yarrow, Common Yarrow]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8, 15]
+  salt_tolerance_11_1E: null
+- scientific: Agalinis tenuifolia
+  common_names: [Slenderleaf False Foxglove]
+  group: forb
+  mixes: [9, 10, 11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Alisma subcordatum
+  common_names: [Water Plantain]
+  group: forb
+  mixes: [13]
+  salt_tolerance_11_1E: null
+- scientific: Allium canadense
+  common_names: [Meadow Garlic, Wild Garlic]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8, 15]
+  salt_tolerance_11_1E: null
+- scientific: Allium stellatum
+  common_names: [Wild Prairie Onion]
+  group: forb
+  mixes: [15]
+  salt_tolerance_11_1E: null
+- scientific: Allium tricoccum
+  common_names: [Wild Leek]
+  group: forb
+  mixes: [6, 8]
+  salt_tolerance_11_1E: null
+- scientific: Amorpha canescens
+  common_names: [Lead Plant]
+  group: forb
+  mixes: [15]
+  salt_tolerance_11_1E: null
+- scientific: Andropogon gerardii
+  common_names: [Big Bluestem]
+  group: graminoid
+  mixes: [3, 4, 7, 8, 11, 12]
+  salt_tolerance_11_1E: listed
+- scientific: Anemone canadensis
+  common_names: [Canadian Anemone, Canada Anemone]
+  group: forb
+  mixes: [5, 6, 7, 8, 9, 10, 11, 12, 15]
+  salt_tolerance_11_1E: null
+- scientific: Anemone cylindrica
+  common_names: [Candle Anemone]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8]
+  salt_tolerance_11_1E: null
+- scientific: Anemone virginiana
+  common_names: [Tall Thimbleweed]
+  group: forb
+  mixes: [5, 6, 8, 14]
+  salt_tolerance_11_1E: null
+- scientific: Aquilegia canadensis
+  common_names: [Red Columbine, Columbine]
+  group: forb
+  mixes: [2, 4, 6, 8, 14, 15]
+  salt_tolerance_11_1E: null
+- scientific: Arisaema triphyllum
+  common_names: [Jack In The Pulpit]
+  group: forb
+  mixes: [6, 10, 12]
+  salt_tolerance_11_1E: null
+- scientific: Arnoglossum plantagineum
+  common_names: [Groovestem Indian Plantain]
+  group: forb
+  mixes: [11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Artemisia ludoviciana
+  common_names: [White Sagebrush]
+  group: forb
+  mixes: [1, 2, 3, 4]
+  salt_tolerance_11_1E: null
+- scientific: Asclepias incarnata
+  common_names: [Swamp Milkweed]
+  group: forb
+  mixes: [11, 12, 13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Asclepias syriaca
+  common_names: [Common Milkweed]
+  group: forb
+  mixes: [3, 4, 7, 8, 15]
+  salt_tolerance_11_1E: genus listed
+- scientific: Asclepias tuberosa
+  common_names: [Butterfly Milkweed, Butterfly Weed]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8, 15]
+  salt_tolerance_11_1E: genus listed
+- scientific: Asclepias verticillata
+  common_names: [Whorled Milkweed]
+  group: forb
+  mixes: [1, 2, 3, 4]
+  salt_tolerance_11_1E: genus listed
+- scientific: Astragalus canadensis
+  common_names: [Canadian Milkvetch]
+  group: forb
+  mixes: [1, 2, 3, 4, 6, 7, 8, 15]
+  salt_tolerance_11_1E: null
+- scientific: Baptisia alba
+  common_names: [White Wild Indigo]
+  group: forb
+  mixes: [1, 2, 3, 4, 7, 8]
+  salt_tolerance_11_1E: null
+- scientific: Bidens cernua
+  common_names: [Nodding Beggartick]
+  group: forb
+  mixes: [9, 10, 11, 12, 13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Bidens connata
+  common_names: [Purplestem Beggarticks]
+  group: forb
+  mixes: [11, 12, 13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Bouteloua curtipendula
+  common_names: [Sideoats Grama]
+  group: graminoid
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8, 15]
+  salt_tolerance_11_1E: genus listed
+- scientific: Brickellia eupatorioides
+  common_names: [False Boneset]
+  group: forb
+  mixes: [3, 4]
+  salt_tolerance_11_1E: null
+- scientific: Bromus pubescens
+  common_names: [Hairy Woodland Brome]
+  group: graminoid
+  mixes: [14]
+  salt_tolerance_11_1E: null
+- scientific: Calamagrostis canadensis
+  common_names: [Bluejoint]
+  group: graminoid
+  mixes: [11, 12, 13]
+  salt_tolerance_11_1E: null
+- scientific: Campanula americana
+  common_names: [Tall Bellflower]
+  group: forb
+  mixes: [8, 14]
+  salt_tolerance_11_1E: null
+- scientific: Carex bebbii
+  common_names: [Bebb's Sedge]
+  group: graminoid
+  mixes: [5, 6, 9, 10, 13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex bicknellii
+  common_names: [Bicknell's Sedge]
+  group: graminoid
+  mixes: [5, 6, 7, 8]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex brevior
+  common_names: [Shortbeak Sedge, Prairie Oval Sedge]
+  group: graminoid
+  mixes: [1, 2, 3, 4, 7, 8, 15]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex gravida
+  common_names: [Heavy Sedge]
+  group: graminoid
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex hystericina
+  common_names: [Bottlebrush Sedge]
+  group: graminoid
+  mixes: [9, 10, 13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex lupulina
+  common_names: [Hop Sedge]
+  group: graminoid
+  mixes: [9, 10, 13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex muskingumensis
+  common_names: [Muskingum Sedge]
+  group: graminoid
+  mixes: [10, 13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex normalis
+  common_names: [Greater Straw Sedge]
+  group: graminoid
+  mixes: [7, 8, 14]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex pellita
+  common_names: [Woolly Sedge]
+  group: graminoid
+  mixes: [9, 10, 13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex sartwellii
+  common_names: [Sartwell's Sedge]
+  group: graminoid
+  mixes: [13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex scoparia
+  common_names: [Broom Sedge]
+  group: graminoid
+  mixes: [8, 11, 12, 15]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex sprengelii
+  common_names: [Sprengel's Sedge]
+  group: graminoid
+  mixes: [5, 6, 14]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex stipata
+  common_names: [Owlfruit Sedge]
+  group: graminoid
+  mixes: [9, 10, 11, 12, 13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex stricta
+  common_names: [Upright Sedge]
+  group: graminoid
+  mixes: [11, 12, 13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex utriculata
+  common_names: [Northwest Territory Sedge]
+  group: graminoid
+  mixes: [11, 12]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex vesicaria
+  common_names: [Blister Sedge]
+  group: graminoid
+  mixes: [9, 10]
+  salt_tolerance_11_1E: genus listed
+- scientific: Carex vulpinoidea
+  common_names: [Fox Sedge]
+  group: graminoid
+  mixes: [5, 6, 9, 10, 11, 12, 15]
+  salt_tolerance_11_1E: genus listed
+- scientific: Chamaecrista fasciculata
+  common_names: [Partridge Pea]
+  group: forb
+  mixes: [1, 2, 3, 4, 7, 8, 15]
+  salt_tolerance_11_1E: null
+- scientific: Coreopsis palmata
+  common_names: [Prairie Coreopsis]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 7, 8, 15]
+  salt_tolerance_11_1E: null
+- scientific: Dalea candida
+  common_names: [White Prairie Clover]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8, 15]
+  salt_tolerance_11_1E: genus listed
+- scientific: Dalea purpurea
+  common_names: [Purple Prairie Clover]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8, 15]
+  salt_tolerance_11_1E: genus listed
+- scientific: Desmanthus illinoensis
+  common_names: [Prairie Mimosa]
+  group: forb
+  mixes: [7, 8]
+  salt_tolerance_11_1E: null
+- scientific: Desmodium canadense
+  common_names: [Showy Ticktrefoil]
+  group: forb
+  mixes: [7, 8, 11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Desmodium illinoense
+  common_names: [Illinois Ticktrefoil]
+  group: forb
+  mixes: [3, 4, 7, 8, 14]
+  salt_tolerance_11_1E: null
+- scientific: Doellingeria umbellata
+  common_names: ['Flat-Topped Aster, White Aster']
+  group: forb
+  mixes: [11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Echinacea pallida
+  common_names: [Pale Coneflower, Pale Purple Coneflower]
+  group: forb
+  mixes: [3, 4, 7, 8, 15]
+  salt_tolerance_11_1E: null
+- scientific: Echinacea purpurea
+  common_names: [Purple Coneflower]
+  group: forb
+  mixes: [15]
+  salt_tolerance_11_1E: null
+- scientific: Eleocharis acicularis
+  common_names: [Needle Spikerush]
+  group: graminoid
+  mixes: [9, 10, 13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Eleocharis erythropoda
+  common_names: [Bald Spikerush]
+  group: graminoid
+  mixes: [9, 10, 13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Eleocharis obtusa
+  common_names: [Blunt Spikerush]
+  group: graminoid
+  mixes: [9, 10, 13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Elymus canadensis
+  common_names: [Canada Wildrye]
+  group: graminoid
+  mixes: [3, 4, 7, 8, 14]
+  salt_tolerance_11_1E: listed
+- scientific: Elymus hystrix
+  common_names: [Eastern Bottlebrush Grass]
+  group: graminoid
+  mixes: [6, 14]
+  salt_tolerance_11_1E: null
+- scientific: Elymus villosus
+  common_names: [Hairy Wildrye]
+  group: graminoid
+  mixes: [8, 14]
+  salt_tolerance_11_1E: null
+- scientific: Elymus virginicus
+  common_names: [Virginia Wildrye]
+  group: graminoid
+  mixes: [8, 11, 12, 14, 15]
+  salt_tolerance_11_1E: null
+- scientific: Epilobium ciliatum
+  common_names: [Northern Willow Herb]
+  group: forb
+  mixes: [9, 10]
+  salt_tolerance_11_1E: null
+- scientific: Epilobium coloratum
+  common_names: [Purpleleaf Willowherb]
+  group: forb
+  mixes: [9, 10, 11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Eragrostis spectabilis
+  common_names: [Purple Lovegrass]
+  group: graminoid
+  mixes: [1, 2, 3, 4]
+  salt_tolerance_11_1E: null
+- scientific: Eryngium yuccifolium
+  common_names: [Rattlesnake Master]
+  group: forb
+  mixes: [7, 8, 15]
+  salt_tolerance_11_1E: listed
+- scientific: Eupatorium altissimum
+  common_names: [Tall Thoroughwort]
+  group: forb
+  mixes: [3, 4, 7, 8]
+  salt_tolerance_11_1E: null
+- scientific: Eupatorium perfoliatum
+  common_names: [Boneset]
+  group: forb
+  mixes: [9, 10, 11, 12, 15]
+  salt_tolerance_11_1E: null
+- scientific: Eupatorium purpureum
+  common_names: [Sweetscented Joe Pye Weed]
+  group: forb
+  mixes: [8, 14]
+  salt_tolerance_11_1E: null
+- scientific: Euphorbia corollata
+  common_names: [Flowering Spurge]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8, 15]
+  salt_tolerance_11_1E: null
+- scientific: Euthamia graminifolia
+  common_names: [Grass-leaved Goldenrod]
+  group: forb
+  mixes: [9, 10, 11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Festuca subverticillata
+  common_names: [Nodding Fescue]
+  group: graminoid
+  mixes: [6, 8, 14]
+  salt_tolerance_11_1E: null
+- scientific: Galium boreale
+  common_names: [Northern Bedstraw]
+  group: forb
+  mixes: [5, 6, 9, 10]
+  salt_tolerance_11_1E: null
+- scientific: Gentiana alba
+  common_names: [Cream Gentian]
+  group: forb
+  mixes: [15]
+  salt_tolerance_11_1E: null
+- scientific: Geranium maculatum
+  common_names: [Wild Geranium]
+  group: forb
+  mixes: [6, 15]
+  salt_tolerance_11_1E: null
+- scientific: Glyceria striata
+  common_names: [Fowl Mannagrass]
+  group: graminoid
+  mixes: [11, 12, 13]
+  salt_tolerance_11_1E: null
+- scientific: Helenium autumnale
+  common_names: [Sneezeweed]
+  group: forb
+  mixes: [10, 11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Helianthus grosseserratus
+  common_names: [Saw-tooth Sunflower]
+  group: forb
+  mixes: [11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Helianthus rigidum
+  common_names: [Prairie Sunflower]
+  group: forb
+  mixes: [3, 4]
+  salt_tolerance_11_1E: null
+- scientific: Helianthus strumosus
+  common_names: [Paleleaf Woodland Sunflower]
+  group: forb
+  mixes: [4]
+  salt_tolerance_11_1E: null
+- scientific: Heliopsis helianthoides
+  common_names: [Ox-eye]
+  group: forb
+  mixes: [3, 4, 7, 8]
+  salt_tolerance_11_1E: null
+- scientific: Hesperostipa spartea
+  common_names: [Porcupinegrass]
+  group: graminoid
+  mixes: [3, 4]
+  salt_tolerance_11_1E: null
+- scientific: Heuchera richardsonii
+  common_names: [Alumroot]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8, 15]
+  salt_tolerance_11_1E: null
+- scientific: Hypericum ascyron
+  common_names: [Giant St. Johnswort]
+  group: forb
+  mixes: [11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Iris shrevei
+  common_names: [Blue Flag]
+  group: forb
+  mixes: [9, 10, 11, 12, 13]
+  salt_tolerance_11_1E: listed
+- scientific: Juncus dudleyi
+  common_names: [Dudley's Rush]
+  group: graminoid
+  mixes: [5, 6, 9, 10, 11, 12]
+  salt_tolerance_11_1E: genus listed
+- scientific: Juncus interior
+  common_names: [Inland Rush]
+  group: graminoid
+  mixes: [5, 6]
+  salt_tolerance_11_1E: genus listed
+- scientific: Juncus nodosus
+  common_names: [Knotted Rush]
+  group: graminoid
+  mixes: [5, 6]
+  salt_tolerance_11_1E: genus listed
+- scientific: Juncus tenuis
+  common_names: [Poverty Rush]
+  group: graminoid
+  mixes: [5, 6, 9, 10]
+  salt_tolerance_11_1E: genus listed
+- scientific: Juncus torreyi
+  common_names: [Torrey's Rush]
+  group: graminoid
+  mixes: [9, 10, 13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Koeleria macrantha
+  common_names: [Prairie Junegrass]
+  group: graminoid
+  mixes: [1, 2, 3, 4, 5, 6, 15]
+  salt_tolerance_11_1E: listed
+- scientific: Leersia oryzoides
+  common_names: [Rice Cutgrass]
+  group: graminoid
+  mixes: [9, 10, 11, 12, 13]
+  salt_tolerance_11_1E: null
+- scientific: Lespedeza capitata
+  common_names: [Round-headed Bush Clover]
+  group: forb
+  mixes: [3, 4, 7, 8, 15]
+  salt_tolerance_11_1E: null
+- scientific: Liatris aspera
+  common_names: [Tall Blazing Star, Rough Blazing Star]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 6, 15]
+  salt_tolerance_11_1E: null
+- scientific: Liatris pycnostachya
+  common_names: [Prairie Blazing Star]
+  group: forb
+  mixes: [7, 8, 11, 12, 15]
+  salt_tolerance_11_1E: null
+- scientific: Lobelia cardinalis
+  common_names: [Cardinal Flower]
+  group: forb
+  mixes: [9, 10, 11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Lobelia siphilitica
+  common_names: [Great Lobelia, Great Blue Lobelia]
+  group: forb
+  mixes: [9, 10, 11, 12, 15]
+  salt_tolerance_11_1E: listed
+- scientific: Lycopus americanus
+  common_names: [Water Horehound]
+  group: forb
+  mixes: [9, 10, 11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Lysimachia ciliata
+  common_names: [Fringed Loosestrife]
+  group: forb
+  mixes: [12]
+  salt_tolerance_11_1E: null
+- scientific: Lythrum alatum
+  common_names: [Winged Loosestrife]
+  group: forb
+  mixes: [9, 10, 11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Maianthemum racemosum
+  common_names: [False Solomon's Seal]
+  group: forb
+  mixes: [6]
+  salt_tolerance_11_1E: null
+- scientific: Mentha arvensis
+  common_names: [Wild Mint]
+  group: forb
+  mixes: [9, 10, 11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Mimulus ringens
+  common_names: [Monkey Flower, Square-stemmed Monkeyflower]
+  group: forb
+  mixes: [9, 10, 11, 12, 15]
+  salt_tolerance_11_1E: null
+- scientific: Monarda fistulosa
+  common_names: [Wild Bergamot]
+  group: forb
+  mixes: [3, 4, 7, 8, 14, 15]
+  salt_tolerance_11_1E: listed
+- scientific: Muhlenbergia mexicana
+  common_names: [Mexican Muhly]
+  group: graminoid
+  mixes: [9, 10]
+  salt_tolerance_11_1E: null
+- scientific: Muhlenbergia racemosa
+  common_names: [Marsh Muhly]
+  group: graminoid
+  mixes: [1, 2, 3, 4, 5, 6]
+  salt_tolerance_11_1E: null
+- scientific: Oenothera biennis
+  common_names: [Common Evening Primrose]
+  group: forb
+  mixes: [3, 4, 7, 8]
+  salt_tolerance_11_1E: null
+- scientific: Oligoneuron rigidum
+  common_names: [Stiff Goldenrod]
+  group: forb
+  mixes: [3, 4, 7, 8, 15]
+  salt_tolerance_11_1E: listed
+- scientific: Osmorhiza claytonii
+  common_names: [Sweet Cicely]
+  group: forb
+  mixes: [14]
+  salt_tolerance_11_1E: null
+- scientific: Panicum virgatum
+  common_names: [Switchgrass]
+  group: graminoid
+  mixes: [3, 4, 7, 8, 11, 12]
+  salt_tolerance_11_1E: listed
+- scientific: Pascopyrum smithii
+  common_names: [Western Wheatgrass]
+  group: graminoid
+  mixes: [1, 2, 3, 4, 5, 6]
+  salt_tolerance_11_1E: null
+- scientific: Penstemon digitalis
+  common_names: [Foxglove Beardtongue]
+  group: forb
+  mixes: [15]
+  salt_tolerance_11_1E: null
+- scientific: Penthorum sedoides
+  common_names: [Ditch Stonecrop]
+  group: forb
+  mixes: [9, 10]
+  salt_tolerance_11_1E: null
+- scientific: Physostegia virginiana
+  common_names: [False Dragonhead]
+  group: forb
+  mixes: [8, 11, 12, 13]
+  salt_tolerance_11_1E: null
+- scientific: Poa palustris
+  common_names: [Fowl Bluegrass]
+  group: graminoid
+  mixes: [11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Polygonatum biflorum
+  common_names: [Solomon's Seal]
+  group: forb
+  mixes: [6]
+  salt_tolerance_11_1E: null
+- scientific: Polygonum pensylvanicum
+  common_names: [Pennsylvania Smartweed]
+  group: forb
+  mixes: [9, 10, 13]
+  salt_tolerance_11_1E: null
+- scientific: Polygonum punctatum
+  common_names: [Water Smartweed]
+  group: forb
+  mixes: [9, 10, 13]
+  salt_tolerance_11_1E: null
+- scientific: Potentilla arguta
+  common_names: [Prairie Cinquefoil]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8, 15]
+  salt_tolerance_11_1E: null
+- scientific: Pycnanthemum tenuifolium
+  common_names: [Slender Mountain Mint]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8]
+  salt_tolerance_11_1E: null
+- scientific: Pycnanthemum virginianum
+  common_names: [Common Mountain Mint, Virginia Mountain Mint]
+  group: forb
+  mixes: [5, 6, 7, 8, 9, 10, 11, 12, 15]
+  salt_tolerance_11_1E: listed
+- scientific: Ranunculus septentrionalis
+  common_names: [Swamp Buttercup]
+  group: forb
+  mixes: [10]
+  salt_tolerance_11_1E: null
+- scientific: Ratibida columnifera
+  common_names: [Long-headed Coneflower]
+  group: forb
+  mixes: [15]
+  salt_tolerance_11_1E: null
+- scientific: Ratibida pinnata
+  common_names: [Gray-headed Coneflower]
+  group: forb
+  mixes: [3, 4, 7, 8, 15]
+  salt_tolerance_11_1E: listed
+- scientific: Rudbeckia hirta
+  common_names: [Black-eyed Susan]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8, 15]
+  salt_tolerance_11_1E: listed
+- scientific: Rudbeckia laciniata
+  common_names: [Tall Coneflower]
+  group: forb
+  mixes: [12, 14]
+  salt_tolerance_11_1E: null
+- scientific: Ruellia humilis
+  common_names: [Wild Petunia]
+  group: forb
+  mixes: [6]
+  salt_tolerance_11_1E: null
+- scientific: Rumex altissimus
+  common_names: [Pale Dock]
+  group: forb
+  mixes: [11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Rumex orbiculatus
+  common_names: [Great Water Dock]
+  group: forb
+  mixes: [11, 12, 13]
+  salt_tolerance_11_1E: null
+- scientific: Sagittaria latifolia
+  common_names: [Common Arrowhead]
+  group: forb
+  mixes: [13]
+  salt_tolerance_11_1E: null
+- scientific: Schizachyrium scoparium
+  common_names: [Little Bluestem]
+  group: graminoid
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8, 15]
+  salt_tolerance_11_1E: listed
+- scientific: Schoenoplectus acutus
+  common_names: [Hardstem Bulrush]
+  group: graminoid
+  mixes: [13]
+  salt_tolerance_11_1E: null
+- scientific: Schoenoplectus fluviatilis
+  common_names: [River Bulrush]
+  group: graminoid
+  mixes: [13]
+  salt_tolerance_11_1E: null
+- scientific: Schoenoplectus tabernaemontani
+  common_names: [Softstem Bulrush]
+  group: graminoid
+  mixes: [13]
+  salt_tolerance_11_1E: null
+- scientific: Scirpus atrovirens
+  common_names: [Green Bulrush]
+  group: graminoid
+  mixes: [11, 12, 13]
+  salt_tolerance_11_1E: genus listed
+- scientific: Silphium integrifolium
+  common_names: [Rosinweed]
+  group: forb
+  mixes: [3, 4, 7, 8]
+  salt_tolerance_11_1E: null
+- scientific: Silphium laciniatum
+  common_names: [Compass Plant]
+  group: forb
+  mixes: [3, 4, 7, 8]
+  salt_tolerance_11_1E: null
+- scientific: Sium suave
+  common_names: [Water Parsnip]
+  group: forb
+  mixes: [11, 12, 13]
+  salt_tolerance_11_1E: null
+- scientific: Solidago nemoralis
+  common_names: [Field Goldenrod, Old Field Goldenrod]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 6, 15]
+  salt_tolerance_11_1E: null
+- scientific: Solidago speciosa
+  common_names: [Showy Goldenrod]
+  group: forb
+  mixes: [3, 4, 7, 8]
+  salt_tolerance_11_1E: null
+- scientific: Solidago ulmifolia
+  common_names: [Elm-leaved Goldenrod]
+  group: forb
+  mixes: [2, 4, 6, 8, 14]
+  salt_tolerance_11_1E: null
+- scientific: Sorghastrum nutans
+  common_names: [Indiangrass]
+  group: graminoid
+  mixes: [3, 4, 7, 8]
+  salt_tolerance_11_1E: null
+- scientific: Sparganium eurycarpum
+  common_names: [Common Bur Reed]
+  group: forb
+  mixes: [13]
+  salt_tolerance_11_1E: null
+- scientific: Spartina pectinata
+  common_names: [Prairie Cordgrass]
+  group: graminoid
+  mixes: [11, 12]
+  salt_tolerance_11_1E: listed
+- scientific: Sporobolus compositus
+  common_names: [Composite Dropseed, Rough Dropseed]
+  group: graminoid
+  mixes: [4, 8, 15]
+  salt_tolerance_11_1E: genus listed
+- scientific: Sporobolus cryptandrus
+  common_names: [Sand Dropseed]
+  group: graminoid
+  mixes: [1, 2, 3, 4]
+  salt_tolerance_11_1E: genus listed
+- scientific: Sporobolus heterolepis
+  common_names: [Prairie Dropseed]
+  group: graminoid
+  mixes: [4, 7, 8, 15]
+  salt_tolerance_11_1E: genus listed
+- scientific: Symphyotrichum ericoides
+  common_names: [Heath Aster]
+  group: forb
+  mixes: [15]
+  salt_tolerance_11_1E: genus listed
+- scientific: Symphyotrichum laeve
+  common_names: [Smooth Blue Aster]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8, 15]
+  salt_tolerance_11_1E: genus listed
+- scientific: Symphyotrichum lanceolatum
+  common_names: [White Panicle Aster]
+  group: forb
+  mixes: [9, 10, 11, 12]
+  salt_tolerance_11_1E: genus listed
+- scientific: Symphyotrichum novae-angliae
+  common_names: [New England Aster]
+  group: forb
+  mixes: [7, 8, 11, 12]
+  salt_tolerance_11_1E: genus listed
+- scientific: Symphyotrichum oolentangiense
+  common_names: [Skyblue Aster, Blue Sky Aster]
+  group: forb
+  mixes: [5, 6, 7, 8, 15]
+  salt_tolerance_11_1E: genus listed
+- scientific: Symphyotrichum sericeum
+  common_names: [Western Silver Aster]
+  group: forb
+  mixes: [1, 2, 3, 4]
+  salt_tolerance_11_1E: genus listed
+- scientific: Teucrium canadense
+  common_names: [American Germander]
+  group: forb
+  mixes: [11]
+  salt_tolerance_11_1E: null
+- scientific: Thalictrum dasycarpum
+  common_names: [Purple Meadow-rue]
+  group: forb
+  mixes: [11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Tradescantia bracteata
+  common_names: [Prairie Spiderwort]
+  group: forb
+  mixes: [15]
+  salt_tolerance_11_1E: null
+- scientific: Tradescantia ohiensis
+  common_names: [Ohio Spiderwort]
+  group: forb
+  mixes: [5, 6, 7, 8, 15]
+  salt_tolerance_11_1E: null
+- scientific: Veratrum virginicum
+  common_names: [Bunch flower]
+  group: forb
+  mixes: [12]
+  salt_tolerance_11_1E: null
+- scientific: Verbena hastata
+  common_names: [Blue Vervain]
+  group: forb
+  mixes: [9, 10, 11, 12]
+  salt_tolerance_11_1E: listed
+- scientific: Verbena stricta
+  common_names: [Hoary Vervain]
+  group: forb
+  mixes: [1, 2, 3, 4, 5, 6, 7, 8, 15]
+  salt_tolerance_11_1E: null
+- scientific: Vernonia fasciculata
+  common_names: [Ironweed]
+  group: forb
+  mixes: [11, 12]
+  salt_tolerance_11_1E: null
+- scientific: Veronicastrum virginicum
+  common_names: [Culver's Root]
+  group: forb
+  mixes: [7, 8, 11, 12, 14]
+  salt_tolerance_11_1E: null
+- scientific: Zizia aurea
+  common_names: [Golden Alexanders]
+  group: forb
+  mixes: [5, 6, 7, 8, 9, 10, 11, 12, 14, 15]
+  salt_tolerance_11_1E: listed

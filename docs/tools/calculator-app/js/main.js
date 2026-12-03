@@ -6,6 +6,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     TR55.UI.initTabs();
+    TR55.UI.buildMethodsCard();
     TR55.UI.buildScenarioCards();
     TR55.UI.buildAssumptionsPanel();
 
@@ -54,16 +55,53 @@
     // Storm-of-record controls (show/hide, mode switch, hyetograph preview)
     TR55.UI.initRecordStorm();
 
-    // Iowa / ISWMM rainfall preset
-    var iowaBtn = document.getElementById('btn-iowa-rainfall');
-    if (iowaBtn) {
-      iowaBtn.addEventListener('click', function () {
-        for (var rp in TR55.IOWA_RAINFALL) {
-          var el = document.getElementById('rain-' + rp.replace('-yr', 'yr'));
-          if (el) el.value = TR55.IOWA_RAINFALL[rp];
-        }
+    // County rainfall selector (NOAA Atlas 14 by county, from the manual)
+    var countySel = document.getElementById('rain-county');
+    function fillDepths(map) {
+      for (var rp in map) {
+        var el = document.getElementById('rain-' + rp.replace('-yr', 'yr'));
+        if (el && map[rp] !== undefined) el.value = map[rp];
+      }
+    }
+    if (countySel) {
+      countySel.addEventListener('change', function () {
+        var v = countySel.value;
+        if (v === '__builtin') fillDepths(TR55.IOWA_RAINFALL);
+        else if (v) fillDepths(TR55.Manual.countyDepths(TR55.Manual.rainfall, v) || {});
+      });
+      // Typing a depth by hand switches the selector back to manual entry.
+      TR55.RETURN_PERIODS.forEach(function (rp) {
+        var el = document.getElementById('rain-' + rp.replace('-yr', 'yr'));
+        if (el) el.addEventListener('input', function () { countySel.value = ''; });
       });
     }
+
+    // Load the manual's design values and county rainfall; fall back silently.
+    TR55.Manual.load().then(function () {
+      if (TR55.Manual.loaded) {
+        TR55.UI._defaultConfig = JSON.parse(JSON.stringify(TR55.CONFIG));
+        TR55.UI.buildMethodsCard();
+        TR55.UI.buildAssumptionsPanel();
+        TR55.UI.refreshMethodText();
+        TR55.UI.syncCanopyTab();
+        TR55.UI.updateAllCNs();
+      }
+      var rain = TR55.Manual.rainfall;
+      if (countySel && rain) {
+        var grp = document.createElement('optgroup');
+        grp.label = 'Iowa counties (NOAA Atlas 14, 24-hour)';
+        rain.counties.forEach(function (c) {
+          var o = document.createElement('option');
+          o.value = c.county; o.textContent = c.county + ' County';
+          grp.appendChild(o);
+        });
+        countySel.appendChild(grp);
+      } else {
+        var h = document.getElementById('rain-county-hint');
+        if (h) h.innerHTML = 'The county list loads from the manual&rsquo;s website, so it is not available when the ' +
+          'calculator is opened as a file. Enter depths by hand or use the built-in central Iowa values.';
+      }
+    });
 
     document.getElementById('btn-calculate').addEventListener('click', runCalculation);
 
@@ -74,11 +112,7 @@
     if (ccBtn) ccBtn.addEventListener('click', TR55.UI.calculateCanopyCredit);
 
     // Show the actual per-tree volume credit used in scenario calcs on the canopy tab.
-    var tp = TR55.CONFIG.treePlanting;
-    var cd = document.getElementById('canopy-decid-cf');
-    var ce = document.getElementById('canopy-ever-cf');
-    if (cd) cd.textContent = tp.deciduousVolumeCf;
-    if (ce) ce.textContent = tp.evergreenVolumeCf;
+    TR55.UI.syncCanopyTab();
   });
 
   function runCalculation() {

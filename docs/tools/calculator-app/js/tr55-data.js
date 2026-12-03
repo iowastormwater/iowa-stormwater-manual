@@ -272,17 +272,19 @@ TR55.CONFIG = {
     pj: 0.9,                // fraction of storms producing measurable runoff
     loadFactor: 0.2266,     // unit conversion (in·mg/L·acre -> lb)
     wqvPrecip: 1.25,        // Iowa Water Quality Volume storm depth (in), ISWMM
+    // Small-storm runoff coefficient Rv = rvIntercept + rvSlope x %impervious
+    // (ISWMM 3.01). Overridden from the manual's design values register.
+    rvIntercept: 0.05,
+    rvSlope: 0.009,
+    // Minimum soil quality restoration depth (in) for developed open space to
+    // count as fully pervious (ISWMM 3.01; IDALS checklists).
+    sqrMinDepthIn: 4,
     // ISWMM C5-S6 Section H: developed open space (lawns) that is NOT restored to
     // >=4" of healthy soil generates WQv runoff and is counted as this % impervious
     // for the unified-sizing volumes; SQR'd (>=4") open space counts as 0%. This is
     // what lets SQR lower the required WQv. Natural/preserved covers are exempt.
     // Set to 0 to disable (required volumes revert to hard-surface imperviousness only).
     unrestoredOpenSpacePct: 50,
-    // Starting value for each post-development scenario's pretreatment credit
-    // (% of WQv). The user enters the real number on the scenario card; manual
-    // sections cite 2.5%, 5% or up to 10%, so it depends on what the
-    // jurisdiction allows.
-    pretreatmentCreditPct: 5,
     tssRemovalTarget: 80,   // % TSS removal expected of practices treating the WQv
     emc: {                  // event mean concentrations, mg/L (typical mixed urban)
       'TSS': 80.0,
@@ -296,10 +298,36 @@ TR55.CONFIG = {
   // depth (inches). Rev = first 0.5", RRv = first 1.0", WQv = 1.25". Nesting:
   // infiltrate the 1" runoff-reduction volume and WQv is satisfied; recharge is
   // the 0.5" portion.
+  // revDepth / rrvDepth are the calculator's ORIGINAL method (both Rv-based).
+  // The ISWMM 3.01 method (default) uses
+  //   Rev (cf) = revImperviousFactor x impervious area (sf) x depth / 12
+  // with depth = revDepthIswmm (manual default) or revDepthLocal (local option).
   unifiedSizing: {
     revDepth: 0.5,
     rrvDepth: 1.0,
-    wqvDepth: 1.25
+    wqvDepth: 1.25,
+    revImperviousFactor: 0.95,
+    revDepthIswmm: 1.0,
+    revDepthLocal: 0.5
+  },
+
+  // --- Method choices (set on the Site & Scenarios tab) ---------------------
+  methods: {
+    // 'iswmm'    = ISWMM 3.01: retaining the full Rev (0.95 x impervious x 1 in)
+    //              meets the WQv for that area (default).
+    // 'original' = calculator's original method: Rev 0.5 in and RRv 1.0 in,
+    //              both Rv-based; retaining the RRv meets the WQv.
+    volumeRule: 'iswmm',
+    revDepthOption: 'manual',   // 'manual' (1 in) or 'local' (0.5 in) - ISWMM method only
+    // 'flat'   = flat retained volume per new tree (calculator's original)
+    // 'canopy' = ISWMM 7.04 canopy interception: Ic/12 x canopy area
+    treeMethod: 'flat',
+    // Largest WQv credit for a pretreatment practice, % of the WQv of its
+    // drainage area (ISWMM 5.01; sections disagree: 2.5%, 5% or 10%).
+    pretreatCapPct: 10,
+    // IDALS spreadsheet rule: a practice treating less than this share of its
+    // WQv gets a note (pending committee review; see C-062).
+    minTreatmentPct: 30
   },
 
   // --- Topsoil infiltration capacity (ISWMM Ch.5-S6 topsoil storage tables) --
@@ -314,6 +342,9 @@ TR55.CONFIG = {
     somPercent: 4,                // soil organic matter % (typical minimum 4)
     directRainfallInches: 1.25,   // WQv rainfall falling directly on the SQR area (ISWMM C5-S6)
     sqrDepthInches: { 'None': 0, '4-8 in': 4, '8+ in': 8 },
+    // Runoff depth from impervious surface in the WQv storm (0.95 x 1.25 in);
+    // surplus soil storage / this depth = impervious area treated (Table C5-S6-8).
+    adjacentDivisorIn: 1.1875,
     capacityPerInch: {            // inches of storage per inch of topsoil, by SOM %
       'Silt loam':       { 1: 0.13, 2: 0.17, 3: 0.20, 4: 0.24, 5: 0.28, 6: 0.31, 7: 0.35, 8: 0.39 },
       'Silty clay loam': { 1: 0.09, 2: 0.12, 3: 0.15, 4: 0.18, 5: 0.20, 6: 0.23, 7: 0.26, 8: 0.287 }
@@ -375,7 +406,12 @@ TR55.CONFIG = {
   // new trees barely moves the peak). Evergreens intercept more than deciduous.
   treePlanting: {
     deciduousVolumeCf: 10,
-    evergreenVolumeCf: 20
+    evergreenVolumeCf: 20,
+    // ISWMM 7.04 appendix A canopy interception method:
+    //   credit (cf) = Ic (in) / 12 x canopy area (sf), per tree
+    deciduousIcIn: 0.14,
+    coniferIcIn: 0.4,
+    canopySf: { small: 320, medium: 490, mlarge: 600, large: 710 }
   },
 
   // --- Detention storage safety factor (ISWMM/IDALS applies 1.15) -----------
@@ -384,7 +420,53 @@ TR55.CONFIG = {
 };
 
 // ---------------------------------------------------------------------------
-// Iowa / ISWMM 24-hr rainfall depths (inches) — one-click preset
+// Tree mature-size classes for the ISWMM 7.04 canopy method (labels; areas in CONFIG).
+TR55.TREE_SIZES = [
+  { key: 'small',  label: 'Small' },
+  { key: 'medium', label: 'Medium' },
+  { key: 'mlarge', label: 'Medium-large' },
+  { key: 'large',  label: 'Large' }
+];
+
+// ---------------------------------------------------------------------------
+// Practice types for the Practices table, grouped by function as in the manual.
+//   pretreatment: credited at most CONFIG.methods.pretreatCapPct of its WQv
+//   retains: default for "retains volume (infiltrates or reuses)"
+//   url: manual page, relative to this app (tools/calculator-app/)
+// ---------------------------------------------------------------------------
+TR55.PRACTICE_GROUPS = ['Pretreatment', 'Infiltration', 'Biofiltration', 'Filtration', 'Storage', 'Reuse'];
+TR55.PRACTICE_TYPES = [
+  { id: 'grass-swale', label: 'Grass swale', group: 'Pretreatment', pretreatment: true, retains: false, url: '../../pretreatment/grass-swales/' },
+  { id: 'filter-strip', label: 'Vegetative filter strip', group: 'Pretreatment', pretreatment: true, retains: false, url: '../../pretreatment/filter-strips/' },
+  { id: 'forebay', label: 'Sediment forebay', group: 'Pretreatment', pretreatment: true, retains: false, url: '../../pretreatment/forebays/' },
+  { id: 'hds', label: 'Hydrodynamic separator', group: 'Pretreatment', pretreatment: true, retains: false, url: '../../pretreatment/hydrodynamic-separators/' },
+  { id: 'sump', label: 'Catch basin sump', group: 'Pretreatment', pretreatment: true, retains: false, url: '../../pretreatment/catch-basin-sumps/' },
+  { id: 'inf-trench', label: 'Infiltration trench', group: 'Infiltration', retains: true, url: '../../infiltration/trenches/' },
+  { id: 'inf-basin', label: 'Infiltration basin', group: 'Infiltration', retains: true, url: '../../infiltration/basins/' },
+  { id: 'perm-pave', label: 'Permeable pavement', group: 'Infiltration', retains: true, url: '../../infiltration/permeable-pavement/' },
+  { id: 'rain-garden', label: 'Rain garden', group: 'Biofiltration', retains: true, url: '../../filtration/rain-gardens/' },
+  { id: 'bioretention', label: 'Bioretention', group: 'Biofiltration', retains: false, url: '../../filtration/bioretention/' },
+  { id: 'planter', label: 'Stormwater planter / tree trench', group: 'Biofiltration', retains: false, url: '../../filtration/planters-tree-trenches/' },
+  { id: 'bioswale', label: 'Bioswale', group: 'Biofiltration', retains: false, url: '../../conveyance/bioswales/' },
+  { id: 'sand-filter', label: 'Sand filter', group: 'Filtration', retains: false, url: '../../filtration/sand-filters/' },
+  { id: 'prop-filter', label: 'Proprietary filter', group: 'Filtration', retains: false, url: '../../filtration/proprietary-filters/' },
+  { id: 'dry-ed', label: 'Extended dry detention', group: 'Storage', retains: false, url: '../../detention/dry-detention/' },
+  { id: 'wet-pond', label: 'Wet pond', group: 'Storage', retains: false, url: '../../detention/wet-ponds/' },
+  { id: 'wetland', label: 'Constructed wetland', group: 'Storage', retains: false, url: '../../detention/wetlands/' },
+  { id: 'underground', label: 'Underground detention', group: 'Storage', retains: false, url: '../../detention/underground/' },
+  { id: 'rwh', label: 'Rainwater harvesting', group: 'Reuse', retains: true, url: '../../reuse/rainwater-harvesting/' },
+  { id: 'green-roof', label: 'Green roof', group: 'Reuse', retains: true, url: '../../reuse/green-roofs/' }
+];
+TR55.practiceType = function (id) {
+  for (var i = 0; i < TR55.PRACTICE_TYPES.length; i++) {
+    if (TR55.PRACTICE_TYPES[i].id === id) return TR55.PRACTICE_TYPES[i];
+  }
+  return null;
+};
+
+// ---------------------------------------------------------------------------
+// Central Iowa 24-hr rainfall depths (inches) — the calculator's built-in set,
+// offered in the rainfall selector next to the county NOAA Atlas 14 depths.
 // ---------------------------------------------------------------------------
 TR55.IOWA_RAINFALL = {
   '1-yr':   2.64,

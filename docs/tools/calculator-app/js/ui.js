@@ -72,8 +72,10 @@ TR55.UI.buildScenarioCards = function () {
       '(Poor to Fair to Good).</div>';
 
     var naturalGuide = '<div class="guidance" style="margin-top:12px">' +
-      'Natural Area Preservation/Restoration: pick a Woods, Brush, or Meadow cover and set its ' +
-      'condition. Use Poor for degraded or pre-restoration, Good for preserved or restored. ' +
+      '<strong>Preserved or restored natural areas:</strong> pick a Woods (Poor / Fair / Good), Meadow (use it for ' +
+      'prairie) or Brush cover from the &ldquo;Natural areas&rdquo; group. Use Poor for degraded or pre-restoration, ' +
+      'Good for preserved or restored. Natural covers are not counted as impervious, so they also keep the water ' +
+      'quality and recharge volumes low. ' +
       'Restoration means improving the condition class (Poor to Fair to Good) relative to ' +
       'pre-development.<br>' +
       'Soil Quality Restoration: set the Soil Restoration dropdown on any pervious sub-area to ' +
@@ -83,24 +85,32 @@ TR55.UI.buildScenarioCards = function () {
       'worse, raising its curve number. Decompaction (ripping or tilling the subsoil) keeps the soil ' +
       'group you entered, and is the first step before any topsoil is placed.</div>';
 
+    var sizeOpts = function (sel) {
+      return TR55.TREE_SIZES.map(function (z) {
+        return '<option value="' + z.key + '"' + (z.key === sel ? ' selected' : '') + '>' + z.label + '</option>';
+      }).join('');
+    };
     var newTreesBlock = s.ref ? '' :
-      '<h4 style="margin-top:14px">Newly Planted Trees (volume credit)</h4>' +
+      '<h4 style="margin-top:14px">Newly Planted Trees</h4>' +
       '<div class="form-row">' +
         '<div class="form-group" style="flex:1"><label>New Deciduous</label>' +
           '<input type="number" id="newtree-decid-' + s.key + '" value="0" min="0" step="1"></div>' +
-        '<div class="form-group" style="flex:1"><label>New Evergreen</label>' +
+        '<div class="form-group tree-size-group" style="flex:1"><label>Deciduous mature size</label>' +
+          '<select id="newtree-decid-size-' + s.key + '">' + sizeOpts('medium') + '</select></div>' +
+        '<div class="form-group" style="flex:1"><label>New Evergreen (conifer)</label>' +
           '<input type="number" id="newtree-ever-' + s.key + '" value="0" min="0" step="1"></div>' +
+        '<div class="form-group tree-size-group" style="flex:1"><label>Evergreen mature size</label>' +
+          '<select id="newtree-ever-size-' + s.key + '">' + sizeOpts('medium') + '</select></div>' +
       '</div>' +
-      '<div class="hint">Retained runoff volume offsets detention storage and water-quality load. ' +
-        'Peak flow is left unchanged. Per-tree volume is set in Assumptions and Settings.</div>' +
-      '<h4 style="margin-top:14px">Pretreatment Credit (water quality volume)</h4>' +
-      '<div class="form-group" style="max-width:220px"><label>Credit (% of water quality volume)</label>' +
-        '<input type="number" id="pretreat-' + s.key + '" value="' +
-          (TR55.CONFIG.waterQuality.pretreatmentCreditPct || 0) + '" min="0" max="100" step="0.5"></div>' +
-      '<div class="hint">Pretreatment (a forebay, filter strip, grass channel or sediment trap ahead of ' +
-        'the main practice) can earn a small credit against the water quality volume. Enter the share ' +
-        'your jurisdiction allows: manual sections cite 2.5%, 5% or up to 10%, so check with the local ' +
-        'reviewer. Enter 0 if there is no pretreatment or no credit is given.</div>';
+      '<div class="hint tree-hint"></div>' +
+      '<h4 style="margin-top:16px">Practices (water quality volume)</h4>' +
+      '<div class="hint practices-hint" style="margin-bottom:6px"></div>' +
+      '<div class="practices-wrap"><table class="practices-table" id="practices-' + s.key + '">' +
+        '<thead><tr><th>#</th><th style="min-width:210px">Practice type</th><th>Area draining to it (ac)</th>' +
+        '<th>Impervious % of that area</th><th>Volume provided (cf)<br><span style="text-transform:none;font-weight:400">storage/treatment volume below the overflow</span></th>' +
+        '<th>Retains volume?<br><span style="text-transform:none;font-weight:400">infiltrates or reuses</span></th>' +
+        '<th>Drains to</th><th></th></tr></thead><tbody></tbody></table></div>' +
+      '<button class="btn btn-sm btn-outline" data-add-practice="' + s.key + '" style="margin-top:6px">+ Add Practice</button>';
 
     var card = document.createElement('div');
     card.className = 'card';
@@ -130,6 +140,256 @@ TR55.UI.buildScenarioCards = function () {
   container.querySelectorAll('[data-add-sub]').forEach(function (btn) {
     btn.addEventListener('click', function () { TR55.UI.addSubarea(btn.dataset.addSub); });
   });
+  container.querySelectorAll('[data-add-practice]').forEach(function (btn) {
+    btn.addEventListener('click', function () { TR55.UI.addPractice(btn.dataset.addPractice); });
+  });
+  TR55.UI.refreshMethodText();
+};
+
+// ---------------------------------------------------------------------------
+// Practices table (per post-development scenario)
+// ---------------------------------------------------------------------------
+TR55.UI.buildPracticeTypeOptions = function (selected) {
+  var html = '';
+  TR55.PRACTICE_GROUPS.forEach(function (g) {
+    html += '<optgroup label="' + g + '">';
+    TR55.PRACTICE_TYPES.forEach(function (t) {
+      if (t.group !== g) return;
+      html += '<option value="' + t.id + '"' + (t.id === selected ? ' selected' : '') + '>' + t.label + '</option>';
+    });
+    html += '</optgroup>';
+  });
+  return html;
+};
+
+// Add a practice row. `opts` (optional): { type, area, impPct, volume, retains, drainsTo }
+TR55.UI.addPractice = function (scenario, opts) {
+  opts = opts || {};
+  var tbody = document.querySelector('#practices-' + scenario + ' tbody');
+  if (!tbody) return null;
+  if (tbody.children.length >= 12) return null;
+  var type = opts.type || 'bioretention';
+  var t = TR55.practiceType(type);
+  var retains = (opts.retains !== undefined) ? opts.retains : t.retains;
+  var tr = document.createElement('tr');
+  tr.className = 'practice-row';
+  tr.innerHTML =
+    '<td class="pr-num"></td>' +
+    '<td><select class="pr-type">' + TR55.UI.buildPracticeTypeOptions(type) + '</select>' +
+      '<a class="pr-link" href="' + t.url + '" target="_top">Manual page</a></td>' +
+    '<td><input type="number" class="pr-area" min="0" step="0.01" placeholder="ac"' +
+      (opts.area !== undefined ? ' value="' + opts.area + '"' : '') + '></td>' +
+    '<td><input type="number" class="pr-imp" min="0" max="100" step="1" placeholder="site %"' +
+      (opts.impPct !== undefined && opts.impPct !== null ? ' value="' + opts.impPct + '"' : '') +
+      ' title="Effective impervious % of the area draining to this practice. Leave blank to use the scenario\'s effective impervious %."></td>' +
+    '<td><input type="number" class="pr-vol" min="0" step="10" placeholder="cf"' +
+      (opts.volume !== undefined ? ' value="' + opts.volume + '"' : '') + '></td>' +
+    '<td><select class="pr-retains"><option value="yes"' + (retains ? ' selected' : '') + '>Yes</option>' +
+      '<option value="no"' + (!retains ? ' selected' : '') + '>No</option></select></td>' +
+    '<td><select class="pr-drains"></select></td>' +
+    '<td><button class="btn-remove" title="Remove">&times;</button></td>';
+  tbody.appendChild(tr);
+  if (opts.drainsTo !== undefined) tr.dataset.pendingDrain = String(opts.drainsTo);
+
+  var typeSel = tr.querySelector('.pr-type');
+  typeSel.addEventListener('change', function () {
+    var tt = TR55.practiceType(typeSel.value);
+    tr.querySelector('.pr-retains').value = tt.retains ? 'yes' : 'no';
+    tr.querySelector('.pr-link').href = tt.url;
+  });
+  tr.querySelector('.btn-remove').addEventListener('click', function () {
+    tr.remove();
+    TR55.UI.refreshPracticeRows(scenario);
+  });
+  TR55.UI.refreshPracticeRows(scenario);
+  return tr;
+};
+
+// Renumber rows and rebuild every "Drains to" list (keeps current choices).
+TR55.UI.refreshPracticeRows = function (scenario) {
+  var rows = document.querySelectorAll('#practices-' + scenario + ' tbody tr');
+  var ids = [];
+  rows.forEach(function (tr, i) {
+    if (!tr.dataset.uid) tr.dataset.uid = 'p' + (++TR55.UI._practiceUid);
+    ids.push(tr.dataset.uid);
+    tr.querySelector('.pr-num').textContent = i + 1;
+  });
+  rows.forEach(function (tr, i) {
+    var sel = tr.querySelector('.pr-drains');
+    var cur = sel.value;
+    if (tr.dataset.pendingDrain !== undefined) {
+      // A preset link to a row that does not exist yet waits until it does.
+      var pd = parseInt(tr.dataset.pendingDrain, 10);
+      if (!(pd >= 0)) delete tr.dataset.pendingDrain;
+      else if (ids[pd]) { cur = ids[pd]; delete tr.dataset.pendingDrain; }
+    }
+    var html = '<option value="">Nothing (leaves site)</option>';
+    ids.forEach(function (uid, j) {
+      if (j === i) return;
+      html += '<option value="' + uid + '"' + (uid === cur ? ' selected' : '') + '>Practice ' + (j + 1) + '</option>';
+    });
+    sel.innerHTML = html;
+  });
+};
+TR55.UI._practiceUid = 0;
+
+// Read the practice rows of a scenario (rows with no area are skipped).
+TR55.UI.readPractices = function (scenario) {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#practices-' + scenario + ' tbody tr'));
+  var uids = rows.map(function (tr) { return tr.dataset.uid; });
+  var out = [], map = {};
+  rows.forEach(function (tr, i) {
+    var area = parseFloat(tr.querySelector('.pr-area').value);
+    if (!(area > 0)) return;
+    map[i] = out.length;
+    var impRaw = tr.querySelector('.pr-imp').value;
+    var imp = impRaw === '' ? null : Math.max(0, Math.min(100, parseFloat(impRaw)));
+    out.push({
+      row: i + 1,
+      type: tr.querySelector('.pr-type').value,
+      area: area,
+      impPct: (imp === null || isNaN(imp)) ? null : imp,
+      volume: Math.max(0, parseFloat(tr.querySelector('.pr-vol').value) || 0),
+      retains: tr.querySelector('.pr-retains').value === 'yes',
+      _drainUid: tr.querySelector('.pr-drains').value
+    });
+  });
+  out.forEach(function (p) {
+    var j = p._drainUid ? uids.indexOf(p._drainUid) : -1;
+    p.drainsTo = (j >= 0 && map[j] !== undefined) ? map[j] : -1;
+    delete p._drainUid;
+  });
+  return out;
+};
+
+// ---------------------------------------------------------------------------
+// Method choices card (Site & Scenarios tab). Values in the text come from
+// CONFIG, so design values loaded from the manual show up here.
+// ---------------------------------------------------------------------------
+TR55.UI.buildMethodsCard = function () {
+  var el = document.getElementById('methods-container');
+  if (!el) return;
+  var c = TR55.CONFIG, m = c.methods, us = c.unifiedSizing, wq = c.waterQuality, tp = c.treePlanting;
+  var sr = c.soilRestoration.perviousCnCredit;
+  var basis = c.jurisdiction.openSpaceConditionBasis || 'credit';
+  var f = TR55.UI.formatNum;
+  var ck = function (a, b) { return a === b ? ' checked' : ''; };
+  var sf = tp.canopySf;
+  var bigD = tp.deciduousIcIn / 12 * sf.large, bigC = tp.coniferIcIn / 12 * sf.large;
+
+  var html = '<div class="card"><h3>Methods</h3>' +
+    '<p class="hint" style="margin:-4px 0 12px">The defaults follow the manual. Each choice changes how results are ' +
+    'computed. The other option is kept so you can compare with earlier runs or a local rule. Methods and values are ' +
+    'listed on the Assumptions &amp; Settings tab.</p><div class="methods-grid">';
+
+  // 1. Recharge volume / which volume meets the WQv
+  html += '<div class="method-box"><h4>Recharge and water quality volume</h4>' +
+    '<label class="method-opt"><input type="radio" name="m-volume" value="iswmm"' + ck(m.volumeRule, 'iswmm') + '>' +
+      '<span>ISWMM Section 3.01 <span class="method-default">(default)</span></span></label>' +
+    '<div class="method-sub"><select id="m-revdepth">' +
+      '<option value="manual"' + (m.revDepthOption !== 'local' ? ' selected' : '') + '>Recharge depth ' + us.revDepthIswmm + ' in (manual default)</option>' +
+      '<option value="local"' + (m.revDepthOption === 'local' ? ' selected' : '') + '>Recharge depth ' + us.revDepthLocal + ' in (local option)</option>' +
+    '</select></div>' +
+    '<label class="method-opt"><input type="radio" name="m-volume" value="original"' + ck(m.volumeRule, 'original') + '>' +
+      '<span>Calculator&rsquo;s original method (Rev ' + us.revDepth + ' in, RRv ' + us.rrvDepth + ' in)</span></label>' +
+    '<p><strong>ISWMM 3.01:</strong> the site should keep (soak in, reuse, or hold in restored soil and trees) the ' +
+      'recharge volume, Rev = ' + us.revImperviousFactor + ' &times; impervious area &times; ' + us.revDepthIswmm +
+      ' in. Lawns and other developed open space without at least ' + wq.sqrMinDepthIn + ' in of restored soil count as ' +
+      wq.unrestoredOpenSpacePct + '% impervious. <strong>If the full Rev is kept, the water quality volume for that area is ' +
+      'met.</strong> A local program may use ' + us.revDepthLocal + ' in instead. ' +
+      '<strong>Original method:</strong> both volumes use the runoff coefficient Rv, and the water quality volume is met ' +
+      'only when the kept volume reaches the ' + us.rrvDepth + ' in runoff reduction volume (RRv).</p></div>';
+
+  // 2. Soil restoration curve numbers
+  html += '<div class="method-box"><h4>Soil restoration curve numbers</h4>' +
+    '<label class="method-opt"><input type="radio" name="m-soil" value="credit"' + ck(basis, 'credit') + '>' +
+      '<span>Curve number credit <span class="method-default">(default)</span></span></label>' +
+    '<label class="method-opt"><input type="radio" name="m-soil" value="condition"' + ck(basis, 'condition') + '>' +
+      '<span>TR-55 condition (poor / fair / good)</span></label>' +
+    '<p><strong>Curve number credit</strong> (the calculator&rsquo;s method): start from the textbook curve number for the ' +
+      'cover and take ' + sr['4-8 in'] + ' points (4&ndash;8 in of restored soil) or ' + sr['8+ in'] + ' points (8 in or ' +
+      'more) off its lawn (pervious) part. <strong>TR-55 condition</strong> (as in the IDALS design checklists and ' +
+      'spreadsheets): treat the lawn part of a developed lot as poor (no restoration), fair (4&ndash;8 in) or good (8 in ' +
+      'or more) open space, then combine it with the paved part. It assumes graded soil is poor unless restored, so ' +
+      'unrestored lots get higher curve numbers. Both change runoff and peak flow, not the water quality volume.</p></div>';
+
+  // 3. Tree credit
+  html += '<div class="method-box"><h4>Tree credit</h4>' +
+    '<label class="method-opt"><input type="radio" name="m-tree" value="flat"' + ck(m.treeMethod, 'flat') + '>' +
+      '<span>Flat volume per tree <span class="method-default">(default)</span></span></label>' +
+    '<label class="method-opt"><input type="radio" name="m-tree" value="canopy"' + ck(m.treeMethod, 'canopy') + '>' +
+      '<span>ISWMM 7.04 canopy interception</span></label>' +
+    '<p><strong>Flat volume</strong> (the calculator&rsquo;s method): each new tree is credited ' + tp.deciduousVolumeCf +
+      ' cf (deciduous) or ' + tp.evergreenVolumeCf + ' cf (evergreen). <strong>Canopy interception</strong> ' +
+      '(<a href="../../filtration/planters-tree-trenches/#tree-canopy-interception-credit" target="_top">manual Section 8.4</a>, ' +
+      'from 7.04): credit = interception depth &times; mature canopy area, with ' + tp.deciduousIcIn + ' in for deciduous and ' +
+      tp.coniferIcIn + ' in for conifers, and canopy area set by mature size from the manual&rsquo;s species list (small ' +
+      f(sf.small, 0) + ' sf to large ' + f(sf.large, 0) + ' sf). A large deciduous tree earns about ' + f(bigD, 0) +
+      ' cf and a large conifer about ' + f(bigC, 0) + ' cf. Only trees within 20 ft of pavement or roofs, with enough ' +
+      'soil, qualify.</p></div>';
+
+  html += '</div>';
+
+  // Pretreatment credit cap
+  html += '<div class="form-row" style="align-items:center;margin-top:12px">' +
+    '<div class="form-group" style="flex:0 0 auto;min-width:0;margin:0"><label for="m-pretreat-cap">Pretreatment credit cap (% of the WQv of its area)</label>' +
+    '<input type="number" id="m-pretreat-cap" min="0" max="100" step="0.5" value="' + m.pretreatCapPct + '" style="max-width:120px"></div>' +
+    '<div class="hint" style="flex:1;min-width:240px">Pretreatment practices in the Practices tables are credited at most ' +
+      'this share of the water quality volume of their drainage area (manual Section 5.01: 10%). Sections of the manual ' +
+      'disagree (2.5%, 5% or 10%); the committee is still deciding (C-060). Use what your reviewer allows.</div></div>';
+  html += '</div>';
+  el.innerHTML = html;
+
+  el.querySelectorAll('input[name="m-volume"]').forEach(function (r) {
+    r.addEventListener('change', function () { TR55.CONFIG.methods.volumeRule = r.value; TR55.UI.refreshMethodText(); });
+  });
+  document.getElementById('m-revdepth').addEventListener('change', function () {
+    TR55.CONFIG.methods.revDepthOption = this.value;
+    TR55.UI.refreshMethodText();
+  });
+  el.querySelectorAll('input[name="m-soil"]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      TR55.CONFIG.jurisdiction.openSpaceConditionBasis = r.value;
+      TR55.UI.updateAllCNs();
+    });
+  });
+  el.querySelectorAll('input[name="m-tree"]').forEach(function (r) {
+    r.addEventListener('change', function () { TR55.CONFIG.methods.treeMethod = r.value; TR55.UI.refreshMethodText(); });
+  });
+  document.getElementById('m-pretreat-cap').addEventListener('change', function () {
+    var v = parseFloat(this.value);
+    TR55.CONFIG.methods.pretreatCapPct = isNaN(v) ? 0 : Math.max(0, Math.min(100, v));
+    TR55.UI.refreshMethodText();
+  });
+};
+
+// Refresh the method-dependent hints and controls on the scenario cards.
+TR55.UI.refreshMethodText = function () {
+  var c = TR55.CONFIG, m = c.methods, tp = c.treePlanting;
+  var canopy = m.treeMethod === 'canopy';
+  document.querySelectorAll('.tree-size-group').forEach(function (g) { g.style.display = canopy ? '' : 'none'; });
+  var treeHint = canopy
+    ? 'ISWMM 7.04 canopy interception: each tree earns its interception depth (' + tp.deciduousIcIn + ' in deciduous, ' +
+      tp.coniferIcIn + ' in conifer) &times; mature canopy area. Pick the size class from the manual&rsquo;s species list. ' +
+      'Count only trees within 20 ft of pavement or roofs that have enough soil.'
+    : 'Flat volume: ' + tp.deciduousVolumeCf + ' cf per deciduous tree, ' + tp.evergreenVolumeCf + ' cf per evergreen. ';
+  treeHint += ' The tree volume counts toward the recharge and water quality volumes and lowers detention storage and ' +
+    'pollutant load; peak flow is left unchanged.';
+  document.querySelectorAll('.tree-hint').forEach(function (h) { h.innerHTML = treeHint; });
+
+  var target = m.volumeRule === 'original'
+    ? 'the ' + c.unifiedSizing.rrvDepth + ' in runoff reduction volume (RRv)'
+    : 'the full recharge volume (Rev)';
+  var pHint = 'List the practices that treat the water quality volume (WQv). For each one enter the <strong>area that ' +
+    'drains to it</strong> (for a practice downstream of another, include the upstream area too, and set the upstream ' +
+    'practice to drain to it), the <strong>impervious %</strong> of that area (blank = the scenario&rsquo;s effective ' +
+    'impervious %), and the <strong>volume it provides</strong>: the storage or treatment volume below its overflow. ' +
+    'A practice gets credit for the smaller of its volume and the WQv of its area not already treated upstream. ' +
+    '<strong>Pretreatment</strong> practices are credited at most ' + m.pretreatCapPct + '% of the WQv of their area. ' +
+    'This replaces the old &ldquo;pretreatment credit %&rdquo; box: add a pretreatment row instead. ' +
+    'Set <strong>Retains volume</strong> to Yes when the practice soaks the water into the ground or reuses it; that volume ' +
+    'also counts toward the recharge volume, and a practice that keeps ' + target + ' of its area meets the WQv of that area.';
+  document.querySelectorAll('.practices-hint').forEach(function (h) { h.innerHTML = pHint; });
 };
 
 // ---------------------------------------------------------------------------
@@ -137,8 +397,12 @@ TR55.UI.buildScenarioCards = function () {
 // ---------------------------------------------------------------------------
 TR55.UI.buildCoverOptions = function () {
   var html = '';
+  var groupLabel = {
+    'Development': 'Developed land',
+    'Agricultural / Natural': 'Natural areas and farmland (preserved or restored: woods, meadow/prairie, brush)'
+  };
   for (var group in TR55.COVER_GROUPS) {
-    html += '<optgroup label="' + group + '">';
+    html += '<optgroup label="' + (groupLabel[group] || group) + '">';
     TR55.COVER_GROUPS[group].forEach(function (name) {
       html += '<option value="' + name + '">' + name + '</option>';
     });
@@ -210,7 +474,7 @@ TR55.UI.addSubarea = function (scenario) {
   div.innerHTML =
     '<div class="form-group" style="flex:3;min-width:160px">' +
       '<label>Cover Type</label>' +
-      '<select class="sa-cover">' + TR55.UI.buildCoverOptions() + '</select>' +
+      '<select class="sa-cover" title="For preserved or restored natural areas pick Woods (Poor / Fair / Good), Meadow (use for prairie) or Brush. Natural covers are not counted as impervious in the water quality and recharge volumes.">' + TR55.UI.buildCoverOptions() + '</select>' +
     '</div>' +
     '<div class="form-group" style="flex:0.7;min-width:64px">' +
       '<label title="Hydrologic Soil Group for this sub-area">Soil (HSG)</label>' +
@@ -597,6 +861,8 @@ TR55.UI.readScenarioParams = function (scenario) {
 
   var decidEl = document.getElementById('newtree-decid-' + scenario);
   var everEl = document.getElementById('newtree-ever-' + scenario);
+  var decidSz = document.getElementById('newtree-decid-size-' + scenario);
+  var everSz = document.getElementById('newtree-ever-size-' + scenario);
 
   var rainfall = TR55.UI.readRainfall();
   var record = TR55.UI.readRecordStorm();
@@ -613,11 +879,9 @@ TR55.UI.readScenarioParams = function (scenario) {
     pctPondSwamp: 0,
     newDeciduous: decidEl ? (parseInt(decidEl.value) || 0) : 0,
     newEvergreen: everEl ? (parseInt(everEl.value) || 0) : 0,
-    pretreatPct: (function () {
-      var el = document.getElementById('pretreat-' + scenario);
-      var v = el ? parseFloat(el.value) : 0;
-      return isNaN(v) ? 0 : Math.max(0, Math.min(100, v));
-    })()
+    sizeDeciduous: decidSz ? decidSz.value : 'medium',
+    sizeEvergreen: everSz ? everSz.value : 'medium',
+    practices: TR55.UI.readPractices(scenario)
   };
 };
 
@@ -655,9 +919,7 @@ TR55.UI.displayResults = function (entries) {
 
   // Newly planted tree retained-volume credit (cubic feet) per scenario.
   entries.forEach(function (e) {
-    e.treeCreditCf = (!e.meta.ref && e.res)
-      ? TR55.Canopy.plantingVolumeCredit(e.params.newDeciduous, e.params.newEvergreen)
-      : 0;
+    e.treeCreditCf = (!e.meta.ref && e.res) ? TR55.Canopy.scenarioTreeCredit(e.params) : 0;
   });
 
   var container = document.getElementById('results-container');
@@ -668,7 +930,7 @@ TR55.UI.displayResults = function (entries) {
 
   TR55.UI.computeWQ(entries);
   var wqvEl = document.getElementById('wqv-results');
-  if (wqvEl) wqvEl.innerHTML = TR55.UI.buildWQvCallout(posts);
+  if (wqvEl) wqvEl.innerHTML = TR55.UI.buildWQvCallout(posts) + TR55.UI.buildPracticesResults(posts);
   document.getElementById('gap-results').innerHTML = TR55.UI.buildGapSection(ref, posts);
   document.getElementById('detention-results').innerHTML = TR55.UI.buildDetentionSection(ref, posts);
   document.getElementById('wq-results').innerHTML = TR55.UI.buildWQSection(entries, ref, posts);
@@ -893,13 +1155,15 @@ TR55.UI.computeWQ = function (entries) {
     // open-space rule) vs the plain hard-surface %, to explain the requirement.
     e.wqvImpPct = TR55.WQ.wqvImperviousFraction(e.params.subareas || []);
     e.baseImpPct = TR55.WQ.imperviousFraction(e.params.subareas || []);
-    e.revNeed = Math.max(0, e.usRev - e.infil.totalCf);
-    // Nesting: infiltrating the 1" runoff-reduction volume satisfies WQv.
-    // Pretreatment (user-entered %) then reduces what practices must treat.
-    e.wqvAcct = TR55.WQ.wqvAccounting(e.usWQv, e.usRRv, e.infil.totalCf,
-      e.meta.ref ? 0 : (e.params.pretreatPct || 0));
-    e.rrvMet = e.wqvAcct.rrvMet;
-    e.wqvNeed = e.wqvAcct.remaining;
+    // Recharge volume and WQv accounting with soil restoration, trees and the
+    // Practices table (ISWMM 3.01 by default; original method selectable).
+    e.acct = TR55.WQ.siteAccounting(e.params, e.infil.totalCf, e.meta.ref ? [] : (e.params.practices || []));
+    e.usRev = e.acct.revRequired;
+    e.revNeed = Math.max(0, e.acct.revRequired - e.acct.retainedCf);
+    e.wqvAcct = e.acct;
+    e.savings = e.meta.ref ? null : TR55.WQ.siteDesignSavings(e.params, e.treeCreditCf || 0);
+    e.rrvMet = e.acct.targetMet;
+    e.wqvNeed = e.acct.stillNeeded;
     // Water-quality peak flow (adjusted curve number, gross, for sizing
     // diversions and swales).
     e.wqPeak = TR55.WQ.wqPeak(e.params, e.res, us.wqvDepth);
@@ -911,57 +1175,149 @@ TR55.UI.computeWQ = function (entries) {
   });
 };
 
+// Short description of the volume method in use.
+TR55.UI.volumeMethodLabel = function () {
+  var c = TR55.CONFIG, us = c.unifiedSizing;
+  if (c.methods.volumeRule === 'original') {
+    return 'calculator&rsquo;s original method (Rev ' + us.revDepth + ' in, RRv ' + us.rrvDepth + ' in)';
+  }
+  return 'ISWMM 3.01 (Rev depth ' + TR55.WQ.iswmmRevDepth() + ' in' +
+    (c.methods.revDepthOption === 'local' ? ', local option' : '') + ')';
+};
+
 // --- Headline: the water quality volume the practices must treat -----------
 TR55.UI.buildWQvCallout = function (posts) {
   if (!posts.length) return '';
   var f = TR55.UI.formatNum;
-  var us = TR55.CONFIG.unifiedSizing;
-  var tss = TR55.CONFIG.waterQuality.tssRemovalTarget || 80;
+  var c = TR55.CONFIG, us = c.unifiedSizing;
+  var tss = c.waterQuality.tssRemovalTarget || 80;
+  var original = c.methods.volumeRule === 'original';
 
-  var html = '<p class="hint" style="margin-bottom:10px">The water quality volume is the runoff the site ' +
-    'should capture and treat from the ' + us.wqvDepth + '&Prime; water quality storm (about 90% of ' +
-    'rain events are this size or smaller). Practices sized for it treat all of the runoff from most ' +
-    'storms and the first, dirtiest runoff from larger ones, and are expected to remove about ' + tss +
-    '% of total suspended solids. It is computed from each scenario’s own sub-areas.</p>';
+  var html = '<p class="hint" style="margin-bottom:10px">The water quality volume (WQv) is the runoff the site ' +
+    'should capture and treat from the ' + us.wqvDepth + '&Prime; water quality storm (about 90% of rain events are ' +
+    'this size or smaller). Practices sized for it are expected to remove about ' + tss + '% of total suspended solids. ' +
+    'Method: <strong>' + TR55.UI.volumeMethodLabel() + '</strong>. ' +
+    (original
+      ? 'The WQv is met when the volume kept on site reaches the runoff reduction volume (RRv).'
+      : 'Keeping the full recharge volume (Rev) on site meets the WQv; otherwise practices must treat what is left.') +
+    '</p>';
 
   html += '<div class="summary-callout wqv-callout">';
   posts.forEach(function (e, i) {
-    var a = e.wqvAcct;
+    var a = e.acct;
     html += (i ? '<hr class="wqv-sep">' : '') +
       '<strong style="color:' + TR55.UI.colorFor(e.meta.cls) + '">' + e.name + '</strong>: water quality ' +
-      'volume <strong>' + f(a.required, 0) + ' cf</strong> (' + f(e.wqPeak.imperviousPct, 0) +
-      '% effective impervious).<br>';
-    if (a.rrvMet) {
-      html += '<span class="row-diff">Met.</span> Soil restoration and trees retain ' +
-        f(e.infil.totalCf, 0) + ' cf, which covers the full ' + us.rrvDepth + '&Prime; runoff reduction ' +
-        'volume (' + f(e.usRRv, 0) + ' cf), so the water quality volume is satisfied.';
+      'volume <strong>' + f(a.wqvRequired, 0) + ' cf</strong> (' + f(a.effImpPct, 0) + '% effective impervious).<br>';
+    var tName = original ? 'Runoff reduction volume (RRv, ' + us.rrvDepth + '&Prime;)'
+                         : 'Recharge volume (Rev, ' + a.revDepth + '&Prime;)';
+    html += tName + ': required ' + f(a.targetCf, 0) + ' cf, kept on site ' + f(a.retainedCf, 0) + ' cf' +
+      (a.targetMet ? ' &mdash; <span class="row-diff">met</span>.'
+                   : ' (' + f(a.targetCf - a.retainedCf, 0) + ' cf short).') + '<br>';
+    var parts = [];
+    if (a.handledBySoilTrees > 0) parts.push('soil restoration and trees ' + f(a.handledBySoilTrees, 0) + ' cf');
+    if (a.treatedByPractices > 0) parts.push('practices ' + f(a.treatedByPractices, 0) + ' cf');
+    if (a.metByRetention > 0) parts.push('met by keeping the full ' + a.targetLabel + ' ' + f(a.metByRetention, 0) + ' cf');
+    if (a.wqvMet) {
+      html += '<span class="row-diff">Water quality volume met.</span> ' + (parts.length ? 'Handled by: ' + parts.join('; ') + '.' : '');
     } else {
-      var parts = [];
-      if (a.handledByInfiltration > 0) parts.push('soil restoration and trees ' + f(a.handledByInfiltration, 0) + ' cf');
-      if (a.pretreatmentCf > 0) parts.push('pretreatment credit (' + f(e.params.pretreatPct, 1) + '%) ' + f(a.pretreatmentCf, 0) + ' cf');
-      html += (parts.length ? 'Already handled: ' + parts.join(', ') + '.<br>' : '') +
-        '<span class="wqv-remaining">Still to treat: ' + f(a.remaining, 0) + ' cf</span> with practices ' +
-        'designed for about ' + tss + '% total suspended solids removal.';
+      html += (parts.length ? 'Handled by: ' + parts.join('; ') + '.<br>' : '') +
+        '<span class="wqv-remaining">Still to treat: ' + f(a.stillNeeded, 0) + ' cf</span> with practices ' +
+        'designed for about ' + tss + '% total suspended solids removal' +
+        (a.practices.length ? '' : ' (no practices entered yet)') + '.';
     }
+    html += TR55.UI.buildSavingsLine(e);
+    a.warnings.forEach(function (w) { html += '<div class="practice-warn">' + w + '</div>'; });
     html += '<br><span class="hint">Water quality peak flow ' + f(e.wqPeak.peak, 2) + ' cfs (adjusted ' +
       'curve number ' + f(e.wqPeak.adjustedCN, 0) + '), for sizing diversions to offline practices and swales.</span>';
   });
   html += '</div>';
 
   html += '<div class="guidance" style="margin-top:12px"><strong>Practices that can treat the water quality ' +
-    'volume</strong> (use one, or combine them in a treatment train):' +
+    'volume</strong> (enter them in the Practices table on each scenario card; use one, or combine them in a ' +
+    'treatment train):' +
     '<ul class="wqv-practices">' +
     '<li>Bioretention cells and rain gardens</li>' +
-    '<li>Bioswales and grass swales</li>' +
+    '<li>Bioswales; grass swales as pretreatment</li>' +
     '<li>Permeable pavement</li>' +
     '<li>Infiltration trenches and basins</li>' +
     '<li>Wet ponds and constructed stormwater wetlands</li>' +
-    '<li>Sand and media filters</li>' +
+    '<li>Sand and proprietary filters</li>' +
+    '<li>Rainwater harvesting and green roofs</li>' +
     '</ul>' +
-    'Put pretreatment (forebays, filter strips, sediment traps) ahead of them to protect the practice. ' +
+    'Put pretreatment (forebays, filter strips, sumps, separators) ahead of them to protect the practice. ' +
     'Where the receiving water is impaired for bacteria, nitrogen or phosphorus, choose practices known ' +
-    'to remove that pollutant. Size each practice using its own design section of the manual. This tool ' +
-    'gives the volume to target, not a practice design.</div>';
+    'to remove that pollutant. Size each practice using its own section of the manual. This tool ' +
+    'checks volumes; it does not design the practice.</div>';
+  return html;
+};
+
+// --- What site design saved (soil restoration and trees vs none) -----------
+TR55.UI.buildSavingsLine = function (e) {
+  var sv = e.savings;
+  if (!sv) return '';
+  var f = TR55.UI.formatNum;
+  var hasSD = sv.wqvSaved > 0.5 || sv.revSaved > 0.5 || sv.practiceSaved > 0.5;
+  if (!hasSD) {
+    return '<div class="savings-box"><strong>What site design saved:</strong> nothing yet. Soil quality ' +
+      'restoration and new trees would lower these volumes.</div>';
+  }
+  var parts = [];
+  parts.push('WQv ' + f(sv.wqvSaved, 0) + ' cf lower (' + f(sv.wqvSavedPct, 0) + '%)');
+  parts.push('Rev ' + f(sv.revSaved, 0) + ' cf lower (' + f(sv.revSavedPct, 0) + '%)');
+  var prac = sv.practiceNeedWith <= 0 && sv.practiceNeedWithout > 0
+    ? 'practices need to provide <strong>' + f(sv.practiceSaved, 0) + ' cf less</strong> (none needed)'
+    : 'practices need to provide <strong>' + f(sv.practiceSaved, 0) + ' cf less</strong> (' +
+      f(sv.practiceSavedPct, 0) + '% smaller: ' + f(sv.practiceNeedWith, 0) + ' instead of ' +
+      f(sv.practiceNeedWithout, 0) + ' cf)';
+  return '<div class="savings-box"><strong>What site design saved</strong> (soil quality restoration and new trees, ' +
+    'compared with the same layout without them): ' + parts.join('; ') + '; ' + prac + '. ' +
+    'Preserved woods, meadow and prairie also keep these volumes low, because natural covers are not counted as ' +
+    'impervious.</div>';
+};
+
+// --- Per-practice table for each post-development scenario -----------------
+TR55.UI.buildPracticesResults = function (posts) {
+  var f = TR55.UI.formatNum;
+  var m = TR55.CONFIG.methods;
+  var any = posts.some(function (e) { return e.acct && e.acct.practices.length; });
+  var html = '<h4 style="margin-top:16px">Practices: how much of the water quality volume each one treats</h4>';
+  if (!any) {
+    return html + '<p class="hint">No practices entered. Add rows in the Practices table on each post-development ' +
+      'scenario card to account for the water quality volume.</p>';
+  }
+  html += '<p class="hint" style="margin-bottom:6px">Credited = the smaller of the volume provided and the WQv of its ' +
+    'area not already treated upstream; pretreatment is capped at ' + m.pretreatCapPct + '% of the WQv of its area ' +
+    '(manual 5.01; under committee review, C-060). The note for practices below ' + m.minTreatmentPct + '% comes from ' +
+    'the IDALS spreadsheets&rsquo; minimum-treatment rule, which is pending committee review (C-062).</p>';
+  posts.forEach(function (e) {
+    var rows = e.acct ? e.acct.practices : [];
+    if (!rows.length) return;
+    var tName = e.acct.targetLabel;
+    html += '<div style="margin-top:10px;font-weight:700;color:' + TR55.UI.colorFor(e.meta.cls) + '">' + e.name + '</div>' +
+      '<div style="overflow-x:auto"><table class="results-table"><tr><th>#</th><th class="td-left">Practice</th>' +
+      '<th>Area (ac)</th><th>Impervious</th><th>WQv of its area (cf)</th><th>Treated upstream (cf)</th>' +
+      '<th>Volume provided (cf)</th><th>Credited (cf)</th><th>Share of its WQv</th><th>Kept, counts to ' + tName + ' (cf)</th>' +
+      '<th class="td-left">Notes</th></tr>';
+    rows.forEach(function (r) {
+      var notes = [];
+      if (r.drainsTo >= 0) notes.push('Drains to practice ' + rows[r.drainsTo].row + '.');
+      if (r.capped) notes.push('Pretreatment: credit capped at ' + m.pretreatCapPct + '% of its WQv.');
+      if (r.targetMet) notes.push('Keeps the full ' + tName + ' of its area, so the WQv of its area is met.');
+      if (r.belowMin) notes.push('Treats less than ' + m.minTreatmentPct + '% of its WQv. The IDALS spreadsheets give ' +
+        'no credit below this (spreadsheet rule, pending committee review).');
+      html += '<tr><td>' + r.row + '</td><td class="td-left"><a href="' + r.url + '" target="_top">' + r.label + '</a></td>' +
+        '<td>' + f(r.area, 2) + '</td><td>' + f(r.impPct, 0) + '%</td><td>' + f(r.wqv, 0) + '</td>' +
+        '<td>' + f(r.upstreamTreated, 0) + '</td><td>' + f(r.volume, 0) + '</td>' +
+        '<td class="' + (r.treated > 0 ? 'row-diff' : '') + '">' + f(r.treated, 0) + '</td>' +
+        '<td' + (r.belowMin ? ' class="row-diff-neg"' : '') + '>' + f(r.pctTreated, 0) + '%</td>' +
+        '<td>' + (r.retains ? f(r.retained, 0) : '<span class="hint">no</span>') + '</td>' +
+        '<td class="td-left" style="font-size:12px">' + notes.join(' ') + '</td></tr>';
+    });
+    html += '<tr><td></td><td class="td-left"><strong>Total</strong></td><td colspan="5"></td>' +
+      '<td><strong>' + f(e.acct.practicesTreatedRaw, 0) + '</strong></td><td></td>' +
+      '<td><strong>' + f(e.acct.practicesRetainedCf, 0) + '</strong></td><td></td></tr>';
+    html += '</table></div>';
+  });
   return html;
 };
 
@@ -978,38 +1334,41 @@ TR55.UI.buildWQSection = function (entries, ref, posts) {
   if (!live[0].res.periods[wqStorm]) wqStorm = TR55.UI.DESIGN_STORM;
 
   // --- Unified Sizing requirements + infiltration -------------------------
-  var html = '<h4>Unified Sizing volumes (ISWMM)</h4>' +
-    '<p class="hint" style="margin-bottom:10px">Required volumes are the runoff from each small design ' +
-    'storm: Recharge (Rev) = ' + us.revDepth + '&Prime;, Runoff Reduction (RRv) = ' + us.rrvDepth +
-    '&Prime;, Water Quality (WQv) = ' + us.wqvDepth + '&Prime;. They use the ISWMM small-storm runoff ' +
-    'coefficient (Rv = 0.05 + 0.009 &times; %impervious), since the plain curve-number equation ' +
-    'under-predicts small storms. Following ISWMM Ch. 5-S6, soil quality restoration helps two ways: ' +
-    '(1) it <strong>lowers the required volume</strong> — a developed lawn counts as ' +
-    (TR55.CONFIG.waterQuality.unrestoredOpenSpacePct || 0) + '% impervious for these volumes when ' +
-    'un-restored, and 0% once restored to ≥4&Prime; of healthy soil (Section H); and (2) restored-soil ' +
-    'storage above the 1.25&Prime; WQv rainfall <strong>treats adjacent impervious run-on</strong> ' +
-    '(plus any tree retention). If the infiltration provided meets the 1&Prime; runoff-reduction ' +
-    'volume, WQv treatment is waived. Otherwise the pretreatment credit entered on each scenario card ' +
-    'is taken off the WQv.</p>' +
+  var original = TR55.CONFIG.methods.volumeRule === 'original';
+  var f0 = function (n) { return TR55.UI.formatNum(n, 0); };
+  var html = '<h4>Recharge and water quality volumes (ISWMM Unified Sizing)</h4>' +
+    '<p class="hint" style="margin-bottom:10px">Method: <strong>' + TR55.UI.volumeMethodLabel() + '</strong>. ' +
+    (original
+      ? 'Recharge (Rev) = runoff from ' + us.revDepth + '&Prime; and runoff reduction (RRv) = runoff from ' + us.rrvDepth +
+        '&Prime;, both with the small-storm runoff coefficient Rv. Keeping the full RRv meets the WQv. '
+      : 'Rev = ' + us.revImperviousFactor + ' &times; effective impervious area &times; ' + TR55.WQ.iswmmRevDepth() +
+        '&Prime;. If the volume kept on site (restored soil, trees and practices that soak in or reuse water) reaches ' +
+        'the Rev, the WQv is met. ') +
+    'WQv = Rv &times; ' + us.wqvDepth + '&Prime; &times; area, with Rv = ' + cfg.rvIntercept + ' + ' + cfg.rvSlope +
+    ' &times; %impervious. Soil quality restoration helps two ways: it <strong>lowers the required volumes</strong> ' +
+    '(a developed lawn counts as ' + (cfg.unrestoredOpenSpacePct || 0) + '% impervious unless restored to at least ' +
+    cfg.sqrMinDepthIn + '&Prime;), and restored-soil storage above the ' + TR55.CONFIG.topsoil.directRainfallInches +
+    '&Prime; WQv rainfall <strong>holds run-on from nearby pavement and roofs</strong>.</p>' +
     '<div style="overflow-x:auto"><table class="results-table"><tr>' +
-    '<th>Scenario</th><th>Rev required (cf)</th><th>RRv required (cf)</th><th>WQv required (cf)</th>' +
-    '<th>Infiltration provided (cf)</th><th>Pretreatment credit (cf)</th>' +
-    '<th>Recharge still needed (cf)</th><th>WQv still needed (cf)</th></tr>';
+    '<th>Scenario</th><th>Rev required (cf)</th>' + (original ? '<th>RRv required (cf)</th>' : '') +
+    '<th>Kept: soil and trees (cf)</th><th>Kept: practices (cf)</th><th>' + (original ? 'RRv' : 'Rev') + ' met?</th>' +
+    '<th>WQv required (cf)</th><th>WQv by soil and trees (cf)</th><th>WQv by practices (cf)</th>' +
+    '<th>WQv still needed (cf)</th></tr>';
   posts.forEach(function (e) {
+    var a = e.acct;
     html += '<tr><td style="color:' + TR55.UI.colorFor(e.meta.cls) + '">' + e.name + '</td>' +
-      '<td>' + TR55.UI.formatNum(e.usRev, 0) + '</td>' +
-      '<td>' + TR55.UI.formatNum(e.usRRv, 0) + '</td>' +
-      '<td>' + TR55.UI.formatNum(e.usWQv, 0) + '</td>' +
-      '<td>' + TR55.UI.formatNum(e.infil.totalCf, 0) + '</td>' +
-      '<td>' + TR55.UI.formatNum(e.wqvAcct.pretreatmentCf, 0) +
-        (e.wqvAcct.pretreatmentCf > 0 ? ' <span class="hint">(' + TR55.UI.formatNum(e.params.pretreatPct, 1) + '%)</span>' : '') + '</td>' +
-      '<td class="' + (e.revNeed <= 0 ? 'row-diff' : 'row-diff-neg') + '">' + TR55.UI.formatNum(e.revNeed, 0) + '</td>' +
-      '<td class="' + (e.wqvNeed <= 0 ? 'row-diff' : 'row-diff-neg') + '">' +
-        (e.rrvMet ? '0 <span class="hint">(RRv met)</span>' : TR55.UI.formatNum(e.wqvNeed, 0)) + '</td></tr>';
+      '<td>' + f0(a.revRequired) + '</td>' + (original ? '<td>' + f0(a.rrvRequired) + '</td>' : '') +
+      '<td>' + f0(a.soilTreesCf) + '</td><td>' + f0(a.practicesRetainedCf) + '</td>' +
+      '<td class="' + (a.targetMet ? 'row-diff' : 'row-diff-neg') + '">' + (a.targetMet ? 'Yes' : 'No') + '</td>' +
+      '<td>' + f0(a.wqvRequired) + '</td><td>' + f0(a.handledBySoilTrees) + '</td>' +
+      '<td>' + f0(a.treatedByPractices) + '</td>' +
+      '<td class="' + (a.wqvMet ? 'row-diff' : 'row-diff-neg') + '">' +
+        (a.wqvMet ? '0 <span class="hint">(met' + (a.targetMet ? ', ' + a.targetLabel + ' kept' : '') + ')</span>' : f0(a.stillNeeded)) +
+      '</td></tr>';
   });
   html += '</table></div>' +
     '<p class="hint" style="margin-top:4px">Required volumes are for the proposed development, so the ' +
-    'pre-development condition is not listed here. Green means the requirement is met by infiltration.</p>';
+    'pre-development condition is not listed here. Green means met.</p>';
 
   // Show the effective impervious % behind the required volumes whenever the
   // open-space rule raised it above the plain hard-surface %.
@@ -1182,6 +1541,21 @@ TR55.UI.chartColor = {
 
 // Draw the peak-flow and runoff charts.
 TR55.UI.renderCharts = function (entries) {
+  // Chart.js loads from a CDN. Without it (offline, blocked), skip the charts;
+  // every number is still in the tables.
+  if (typeof window.Chart === 'undefined') {
+    document.querySelectorAll('.chart-container').forEach(function (c) {
+      if (!c.querySelector('.chart-missing')) {
+        var d = document.createElement('div');
+        d.className = 'chart-missing';
+        d.textContent = 'Chart not shown: the charting library could not load (it needs an internet connection). The tables have every number.';
+        c.appendChild(d);
+      }
+      var cv = c.querySelector('canvas'); if (cv) cv.style.display = 'none';
+      c.style.height = 'auto';
+    });
+    return;
+  }
   var live = entries.filter(function (e) { return e.res; });
   var labels = [];
   TR55.orderedPeriods(live[0] && live[0].res.periods).forEach(function (rp) {
@@ -1221,20 +1595,22 @@ TR55.UI.renderCharts = function (entries) {
   // already handled and what the practices must still treat.
   if (TR55.UI.charts.wqv) TR55.UI.charts.wqv.destroy();
   var wqvCanvas = document.getElementById('chart-wqv');
-  var posts = live.filter(function (e) { return !e.meta.ref && e.wqvAcct; });
+  var posts = live.filter(function (e) { return !e.meta.ref && e.acct; });
   if (wqvCanvas && posts.length) {
-    var pick = function (k) { return posts.map(function (e) { return Math.round(e.wqvAcct[k]); }); };
+    var pick = function (k) { return posts.map(function (e) { return Math.round(e.acct[k]); }); };
     TR55.UI.charts.wqv = new Chart(wqvCanvas.getContext('2d'), {
       type: 'bar',
       data: {
         labels: posts.map(function (e) { return e.name; }),
         datasets: [
-          { label: 'Handled by soil restoration and trees', data: pick('handledByInfiltration'),
+          { label: 'Soil restoration and trees', data: pick('handledBySoilTrees'),
             backgroundColor: 'rgba(46,133,64,0.75)', borderColor: '#2E8540', borderWidth: 1 },
-          { label: 'Pretreatment credit', data: pick('pretreatmentCf'),
-            backgroundColor: 'rgba(245,166,35,0.8)', borderColor: '#F5A623', borderWidth: 1 },
-          { label: 'Still to treat with practices', data: pick('remaining'),
-            backgroundColor: 'rgba(0,66,122,0.8)', borderColor: '#00427A', borderWidth: 1 }
+          { label: 'Practices', data: pick('treatedByPractices'),
+            backgroundColor: 'rgba(0,173,239,0.75)', borderColor: '#00ADEF', borderWidth: 1 },
+          { label: 'Met by keeping the full recharge volume', data: pick('metByRetention'),
+            backgroundColor: 'rgba(42,62,146,0.35)', borderColor: '#2A3E92', borderWidth: 1 },
+          { label: 'Still to treat', data: pick('stillNeeded'),
+            backgroundColor: 'rgba(217,72,15,0.75)', borderColor: '#D9480F', borderWidth: 1 }
         ]
       },
       options: {
@@ -1242,7 +1618,7 @@ TR55.UI.renderCharts = function (entries) {
         scales: { x: { stacked: true, beginAtZero: true, title: { display: true, text: 'cubic feet' } },
                   y: { stacked: true } },
         plugins: { legend: { position: 'top' },
-                   title: { display: true, text: 'Water Quality Volume: handled vs still to treat (cubic feet)' } }
+                   title: { display: true, text: 'Water quality volume: how it is handled (cubic feet)' } }
       }
     });
   }
@@ -1306,10 +1682,8 @@ TR55.UI.buildWorkedExample = function () {
   var reserve = cfg.topsoil.directRainfallInches;
   var infil = TR55.WQ.infiltrationProvided({ totalArea: area, subareas: subs }, 0);
   var wqvNeed = Math.max(0, wqvReq - infil.totalCf);
-  var preDefault = cfg.waterQuality.pretreatmentCreditPct || 0;
-  var acct = TR55.WQ.wqvAccounting(wqvReq,
-    TR55.WQ.requiredVolume({ totalArea: area, subareas: subs }, cfg.unifiedSizing.rrvDepth),
-    infil.totalCf, preDefault);
+  var acct = TR55.WQ.siteAccounting({ totalArea: area, subareas: subs }, infil.totalCf, []);
+  var revOriginal = cfg.methods.volumeRule === 'original';
   var wqP = TR55.WQ.wqPeak({ totalArea: area, subareas: subs, stormType: storm },
     { Tc: tcPost / 60, Fp: 1.0 }, wqvD);
 
@@ -1384,12 +1758,12 @@ TR55.UI.buildWorkedExample = function () {
 
   html += step(8, 'Water Quality Volume (WQv) and the soil-restoration credit',
     'WQv is the runoff from the ' + f(wqvD, 2) + '&Prime; water-quality storm, sized from the small-storm ' +
-    'coefficient <span style="' + eq + '">Rv = 0.05 + 0.009 &times; %impervious</span>.<br>' +
+    'coefficient <span style="' + eq + '">Rv = ' + cfg.waterQuality.rvIntercept + ' + ' + cfg.waterQuality.rvSlope + ' &times; %impervious</span>.<br>' +
     '&bull; <u>Effective impervious</u>: the restored lawn counts as 0% impervious, so this ' +
     'parcel is <strong>' + f(effImp, 0) + '%</strong> effective impervious (if it were <em>not</em> restored, ' +
     'the lawn would count at ' + (cfg.waterQuality.unrestoredOpenSpacePct || 0) + '%, giving ' +
     f(effImpUn, 0) + '% and a larger requirement).<br>' +
-    '&bull; <u>Required</u>: <span style="' + eq + '">Rv = 0.05 + 0.009 &times; ' + f(effImp, 0) + ' = ' +
+    '&bull; <u>Required</u>: <span style="' + eq + '">Rv = ' + cfg.waterQuality.rvIntercept + ' + ' + cfg.waterQuality.rvSlope + ' &times; ' + f(effImp, 0) + ' = ' +
     f(Rv, 3) + '</span>; <span style="' + eq + '">WQv = Rv &times; ' + f(wqvD, 2) + ' &times; ' + f(area, 0) +
     ' &times; 3630 = <strong>' + f(wqvReq, 0) + ' cf</strong></span> (vs ' + f(wqvReqUn, 0) +
     ' cf un-restored).<br>' +
@@ -1399,11 +1773,17 @@ TR55.UI.buildWorkedExample = function () {
     '&Prime; surplus over the pervious area = <strong>' + f(infil.sqrCf, 0) + ' cf</strong>.<br>' +
     '&bull; <u>After soil storage</u>: <span style="' + eq + '">' + f(wqvReq, 0) + ' &minus; ' + f(infil.totalCf, 0) +
     ' = ' + f(wqvNeed, 0) + ' cf</span>.<br>' +
-    '&bull; <u>Pretreatment credit</u> (' + f(preDefault, 1) + '%, the starting value on each scenario card; ' +
-    'enter what your jurisdiction allows): <span style="' + eq + '">' + f(preDefault, 1) + '% &times; ' +
-    f(wqvReq, 0) + ' = ' + f(acct.pretreatmentCf, 0) + ' cf</span>.<br>' +
-    '&bull; <u>Still to treat</u>: <strong>' + f(acct.remaining, 0) + ' cf</strong> with practices designed for ' +
-    'about ' + (cfg.waterQuality.tssRemovalTarget || 80) + '% total suspended solids removal.<br>' +
+    (revOriginal
+      ? '&bull; <u>Runoff reduction volume</u> (original method): <span style="' + eq + '">RRv = ' + f(Rv, 3) + ' &times; ' +
+        cfg.unifiedSizing.rrvDepth + ' &times; ' + f(area, 0) + ' &times; 3630 = ' + f(acct.rrvRequired, 0) + ' cf</span>. '
+      : '&bull; <u>Recharge volume</u> (ISWMM 3.01): <span style="' + eq + '">Rev = ' + cfg.unifiedSizing.revImperviousFactor +
+        ' &times; ' + f(effImp, 0) + '% &times; ' + f(area, 0) + ' ac &times; 43,560 &times; ' + acct.revDepth + '/12 = ' +
+        f(acct.revRequired, 0) + ' cf</span>. ') +
+    'The restored soil keeps ' + f(acct.retainedCf, 0) + ' cf, so the ' + acct.targetLabel + ' is ' +
+    (acct.targetMet ? '<strong>met, and the WQv is met</strong>.' : 'not met; practices must treat the rest of the WQv.') + '<br>' +
+    '&bull; <u>Still to treat</u>: <strong>' + f(acct.stillNeeded, 0) + ' cf</strong> with practices designed for ' +
+    'about ' + (cfg.waterQuality.tssRemovalTarget || 80) + '% total suspended solids removal. Enter them in the ' +
+    'Practices table; pretreatment rows earn at most ' + cfg.methods.pretreatCapPct + '% of the WQv of their area.<br>' +
     '&bull; <u>Water quality peak flow</u>: runoff depth <span style="' + eq + '">Qa = ' + f(wqvD, 2) +
     ' &times; ' + f(wqP.Rv, 3) + ' = ' + f(wqP.Qa, 3) + '&Prime;</span>. Standard curve numbers under-predict ' +
     'small storms, so the curve number is back-solved from Qa: <span style="' + eq + '">CN = 1000 / (10 + 5P + ' +
@@ -1451,7 +1831,7 @@ TR55.UI.buildAssumptionsPanel = function () {
     return '<div style="font-size:10px;font-style:italic;color:var(--color-muted);margin-top:6px">' + s + '</div>';
   }
 
-  var html = '';
+  var html = TR55.UI.buildManualValuesCard() + TR55.UI.buildOpenIssuesCard();
 
   // Soil restoration
   html += '<div class="card"><h3>Soil Quality Restoration</h3>' +
@@ -1490,7 +1870,19 @@ TR55.UI.buildAssumptionsPanel = function () {
     '<div class="form-group"><label>Deciduous (cf/tree)</label>' + num('cfg-tp-decid', tp.deciduousVolumeCf, '1') + '</div>' +
     '<div class="form-group"><label>Evergreen (cf/tree)</label>' + num('cfg-tp-ever', tp.evergreenVolumeCf, '1') + '</div>' +
     '</div>' +
-    cite('Source — Simplified per-tree retained volume; see the Tree Canopy Credits tab for the methods.') +
+    '<h4 style="margin-top:8px">ISWMM 7.04 canopy interception method</h4>' +
+    '<p class="hint" style="margin-bottom:6px">Credit per tree = interception depth &divide; 12 &times; canopy area. ' +
+    'Used when &ldquo;ISWMM 7.04 canopy interception&rdquo; is chosen on the Site &amp; Scenarios tab.</p>' +
+    '<div class="form-row">' +
+    '<div class="form-group"><label>Deciduous interception (in)</label>' + num('cfg-tp-icd', tp.deciduousIcIn, '0.01') + '</div>' +
+    '<div class="form-group"><label>Conifer interception (in)</label>' + num('cfg-tp-icc', tp.coniferIcIn, '0.01') + '</div>' +
+    '<div class="form-group"><label>Canopy, small (sf)</label>' + num('cfg-tp-cs', tp.canopySf.small, '10') + '</div>' +
+    '<div class="form-group"><label>Canopy, medium (sf)</label>' + num('cfg-tp-cm', tp.canopySf.medium, '10') + '</div>' +
+    '<div class="form-group"><label>Canopy, medium-large (sf)</label>' + num('cfg-tp-cml', tp.canopySf.mlarge, '10') + '</div>' +
+    '<div class="form-group"><label>Canopy, large (sf)</label>' + num('cfg-tp-cl', tp.canopySf.large, '10') + '</div>' +
+    '</div>' +
+    cite('Sources — Flat volume: the calculator&rsquo;s original simplified per-tree value. Canopy interception: ' +
+      'ISWMM 7.04 appendix A (2024), adapted from the Minnesota Stormwater Manual.') +
     '</div>';
 
   // Water quality
@@ -1523,9 +1915,16 @@ TR55.UI.buildAssumptionsPanel = function () {
     '<p class="hint" style="margin-bottom:10px">Design rainfall depths for the required volumes ' +
     '(runoff from each depth), and the topsoil that provides infiltration credit for soil restoration.</p>' +
     '<div class="form-row">' +
+    '<div class="form-group"><label>Water-quality depth (in)</label>' + num('cfg-us-wqv', us.wqvDepth, '0.05') + '</div>' +
+    '<div class="form-group"><label>Rv intercept a</label>' + num('cfg-wq-rva', wq.rvIntercept, '0.001') + '</div>' +
+    '<div class="form-group"><label>Rv slope b (per % impervious)</label>' + num('cfg-wq-rvb', wq.rvSlope, '0.0001') + '</div>' +
+    '</div><h4 style="margin-top:8px">Recharge volume, ISWMM 3.01 method</h4><div class="form-row">' +
+    '<div class="form-group"><label>Recharge depth, manual (in)</label>' + num('cfg-us-reviswmm', us.revDepthIswmm, '0.05') + '</div>' +
+    '<div class="form-group"><label>Recharge depth, local option (in)</label>' + num('cfg-us-revlocal', us.revDepthLocal, '0.05') + '</div>' +
+    '<div class="form-group"><label>Impervious factor</label>' + num('cfg-us-revf', us.revImperviousFactor, '0.01') + '</div>' +
+    '</div><h4 style="margin-top:8px">Calculator&rsquo;s original method</h4><div class="form-row">' +
     '<div class="form-group"><label>Recharge depth (in)</label>' + num('cfg-us-rev', us.revDepth, '0.05') + '</div>' +
     '<div class="form-group"><label>Runoff-reduction depth (in)</label>' + num('cfg-us-rrv', us.rrvDepth, '0.05') + '</div>' +
-    '<div class="form-group"><label>Water-quality depth (in)</label>' + num('cfg-us-wqv', us.wqvDepth, '0.05') + '</div>' +
     '</div><h4 style="margin-top:8px">Topsoil infiltration storage</h4><div class="form-row">' +
     '<div class="form-group"><label>Texture</label><select id="cfg-top-tex">' +
       '<option value="Silt loam"' + (top.texture === 'Silt loam' ? ' selected' : '') + '>Silt loam</option>' +
@@ -1539,7 +1938,15 @@ TR55.UI.buildAssumptionsPanel = function () {
     '<div class="form-group" style="max-width:320px"><label>Un-restored developed lawn = this % impervious</label>' +
     num('cfg-wq-openspace', wq.unrestoredOpenSpacePct, '5') +
       '<div class="hint">ISWMM = 50. A developed lawn counts as this % impervious for the required volumes ' +
-      'when not restored to ≥4&Prime; of healthy soil (0% once restored). Set 0 to disable. Natural covers are exempt.</div></div>' +
+      'when not restored to the minimum depth (0% once restored). Set 0 to disable. Natural covers are exempt.</div></div>' +
+    '<div class="form-group" style="max-width:240px"><label>Minimum restoration depth (in)</label>' +
+    num('cfg-wq-sqrmin', wq.sqrMinDepthIn, '1') + '</div>' +
+    '</div>' +
+    '<h4 style="margin-top:8px">Practices</h4><div class="form-row">' +
+    '<div class="form-group" style="max-width:320px"><label>Minimum share of its WQv a practice should treat (%)</label>' +
+    num('cfg-m-mintreat', c.methods.minTreatmentPct, '1') +
+    '<div class="hint">IDALS spreadsheet rule (no credit below this), pending committee review (C-062). The tool only ' +
+    'adds a note; it still credits the volume. The pretreatment credit cap is set on the Site &amp; Scenarios tab.</div></div>' +
     '</div>' +
     '<p class="hint" style="margin-top:6px">Restoration depth comes from the sub-area choice ' +
     '(4–8 in &rarr; 4&Prime;, ≥8 in &rarr; 8&Prime;).</p>' +
@@ -1559,13 +1966,8 @@ TR55.UI.buildAssumptionsPanel = function () {
     '<div class="form-group"><label>1/3-acre lot</label>' + num('cfg-imp-t', j.imperviousPct['Residential 1/3 acre (30% imp)'], '1') + '</div>' +
     '<div class="form-group"><label>1/2-acre lot</label>' + num('cfg-imp-h', j.imperviousPct['Residential 1/2 acre (25% imp)'], '1') + '</div>' +
     '</div>' +
-    '<h4 style="margin-top:8px">Soil-restoration curve-number model</h4><div class="form-row">' +
-    '<div class="form-group" style="max-width:420px"><label>Basis</label><select id="cfg-os-basis">' +
-      '<option value="credit"' + (j.openSpaceConditionBasis === 'credit' ? ' selected' : '') + '>Textbook baseline minus pervious CN credit (default)</option>' +
-      '<option value="condition"' + (j.openSpaceConditionBasis === 'condition' ? ' selected' : '') + '>Condition: lot pervious soil Poor / Fair / Good by depth</option>' +
-      '</select>' +
-      '<div class="hint">“Condition” sets developed-lot pervious soil to Poor (none) / Fair (4–8 in) / Good (8+ in) and recombines with impervious, i.e. proposed soils are assumed poor unless restored.</div></div>' +
-    '</div>' +
+    '<p class="hint" style="margin-top:8px">The soil-restoration curve-number method (curve number credit or TR-55 ' +
+    'condition) is chosen on the Site &amp; Scenarios tab.</p>' +
     cite('Sources — Impervious %: NRCS TR-55 cover descriptions. Condition basis: ISWMM Ch. 5-S6, ' +
       'Section H (p. 15).') +
     '</div>';
@@ -1665,9 +2067,87 @@ TR55.UI.buildAssumptionsPanel = function () {
   document.getElementById('btn-reset-assumptions').addEventListener('click', function () {
     TR55.CONFIG = JSON.parse(JSON.stringify(TR55.UI._defaultConfig));
     TR55.UI.buildAssumptionsPanel();
+    TR55.UI.buildMethodsCard();
+    TR55.UI.refreshMethodText();
+    TR55.UI.syncCanopyTab();
     TR55.UI.updateAllCNs();
     document.getElementById('assumptions-msg').textContent = 'Reset to default assumptions.';
   });
+};
+
+// Show the per-tree flat volumes on the Tree Canopy Credits tab.
+TR55.UI.syncCanopyTab = function () {
+  var tp = TR55.CONFIG.treePlanting;
+  var cd = document.getElementById('canopy-decid-cf');
+  var ce = document.getElementById('canopy-ever-cf');
+  if (cd) cd.textContent = tp.deciduousVolumeCf;
+  if (ce) ce.textContent = tp.evergreenVolumeCf;
+};
+
+// Card listing the values taken from the manual's design values register.
+TR55.UI.buildManualValuesCard = function () {
+  var M = TR55.Manual;
+  var html = '<div class="card"><h3>Values from the manual&rsquo;s design values register</h3>';
+  var ids = M ? Object.keys(M.applied || {}) : [];
+  if (!ids.length) {
+    return html + '<p class="hint">The calculator is using its built-in values. The manual&rsquo;s design values ' +
+      'register could not be loaded; this happens when the calculator is opened as a file instead of from the ' +
+      'manual&rsquo;s website.</p></div>';
+  }
+  var conflicts = ids.filter(function (id) { return M.applied[id].status === 'conflict'; });
+  html += '<p class="hint" style="margin-bottom:10px">These values were loaded from the manual&rsquo;s ' +
+    '<a href="' + M.REGISTER_URL + '" target="_top">design values register</a> when the page opened, so the calculator ' +
+    'and the manual&rsquo;s text use the same numbers. ' + conflicts.length + ' of ' + ids.length + ' are ' +
+    '<strong>still under committee review</strong> because sections of the manual disagree; the value shown is a ' +
+    'placeholder until the committee decides. You can still change any value below for a what-if run.</p>' +
+    '<div style="overflow-x:auto"><table class="results-table"><tr><th>Value</th><th class="td-left">Used for</th>' +
+    '<th>Manual value</th><th>Built-in value</th><th class="td-left">Status</th></tr>';
+  TR55.Manual.MAP.forEach(function (m) {
+    var a = M.applied[m.id];
+    if (!a) return;
+    var cls = a.status === 'conflict' ? 'status-conflict' : (a.status === 'proposed' ? 'status-proposed' : 'status-adopted');
+    html += '<tr><td><a href="' + M.REGISTER_URL + '#' + a.id + '" target="_top"><code>' + a.id + '</code></a></td>' +
+      '<td class="td-left">' + a.use + '</td>' +
+      '<td>' + a.value + (a.units ? ' ' + a.units : '') + '</td>' +
+      '<td>' + (a.builtIn === undefined ? '&mdash;' : a.builtIn) + '</td>' +
+      '<td class="td-left"><span class="status-flag ' + cls + '">' + TR55.Manual.statusLabel(a) + '</span></td></tr>';
+  });
+  html += '</table></div></div>';
+  return html;
+};
+
+// The lead's table of open water quality volume issues (from WQv-Open-Issues.md, updated).
+TR55.UI.buildOpenIssuesCard = function () {
+  var c = TR55.CONFIG, us = c.unifiedSizing, m = c.methods;
+  var rows = [
+    ['Single rain gauge', 'The ' + us.wqvDepth + ' in water quality storm comes from one central Iowa rain gauge, with data through 2006. A statewide re-analysis is recommended.',
+      'Uses ' + us.wqvDepth + ' in from the design values register. If the committee adopts a new depth there, the calculator picks it up.'],
+    ['90% or 98% of storms', 'Most sections say the water quality storm covers about 90% of rain events; Section 9.12 says 98%.',
+      'Describes it as about 90%. The depth, not the percentage, drives the numbers.'],
+    ['Required or expected removal', 'Section 1.04 says 80% total suspended solids removal is <em>required</em> for NPDES projects; Section 3.01 says it is <em>expected</em>.',
+      'Says practices are designed for about 80% removal; it does not test compliance.'],
+    ['Pretreatment credit share', 'Sections give 2.5%, 5% or up to 10% of the water quality volume.',
+      'Pretreatment is a row in the Practices table, credited at most ' + m.pretreatCapPct + '% of the WQv of its area (5.01). The cap is editable on the Site &amp; Scenarios tab.'],
+    ['Minimum treatment (30%)', 'Section 9.12 (in editing braces) and 7.04 say a practice must treat at least 30% of its WQv to earn credit; the IDALS spreadsheets apply it differently.',
+      'Flags practices below ' + m.minTreatmentPct + '% with a note, but still credits their volume.'],
+    ['Infiltrate or treat', 'A local design-standards template says the water quality volume must be <em>infiltrated</em>; the manual says <em>treated</em>.',
+      'Follows the manual (treated). Where infiltration is required, count only soil restoration, trees and practices set to &ldquo;retains volume&rdquo;.'],
+    ['Which volume satisfies the water quality volume', 'Section 3.01 says keeping the full recharge volume (' + us.revImperviousFactor + ' &times; impervious area &times; ' + us.revDepthIswmm + ' in) meets the WQv; 1.04 lets a local program use ' + us.revDepthLocal + ' in. The calculator originally used a ' + us.rrvDepth + ' in runoff reduction volume.',
+      'Follows ISWMM 3.01 by default: keeping the full recharge volume meets the WQv (' + us.revDepthLocal + ' in local option available). The calculator&rsquo;s original method (Rev ' + us.revDepth + ' in, RRv ' + us.rrvDepth + ' in) can be chosen on the Site &amp; Scenarios tab.']
+  ];
+  var html = '<div class="card"><h3>Water quality volume: open issues in the manual</h3>' +
+    '<p class="hint" style="margin-bottom:10px">Unresolved points in the manual&rsquo;s water quality volume guidance, ' +
+    'for the committee and reviewers, and how this tool handles each one.</p>' +
+    '<div style="overflow-x:auto"><table class="results-table"><tr><th>Issue</th><th class="td-left">What the manual says</th>' +
+    '<th class="td-left">How the tool handles it</th></tr>';
+  rows.forEach(function (r) {
+    html += '<tr><td style="min-width:140px">' + r[0] + '</td><td class="td-left">' + r[1] + '</td><td class="td-left">' + r[2] + '</td></tr>';
+  });
+  html += '</table></div>' +
+    '<div style="font-size:10px;font-style:italic;color:var(--color-muted);margin-top:6px">Sources — ISWMM Section 3.01 ' +
+    'Unified Sizing Criteria (2019), 1.04 (2024), 3.02 (partly updated 2023), 5.01 (2024), 7.04 (2024), 9.12 (2019). ' +
+    'See the <a href="../../reference/contradictions/" target="_top">contradictions register</a>.</div></div>';
+  return html;
 };
 
 // Copy the Assumptions form back into CONFIG.
@@ -1681,6 +2161,16 @@ TR55.UI.applyAssumptions = function () {
 
   c.treePlanting.deciduousVolumeCf = g('cfg-tp-decid');
   c.treePlanting.evergreenVolumeCf = g('cfg-tp-ever');
+  c.treePlanting.deciduousIcIn = g('cfg-tp-icd');
+  c.treePlanting.coniferIcIn = g('cfg-tp-icc');
+  c.treePlanting.canopySf = { small: g('cfg-tp-cs'), medium: g('cfg-tp-cm'), mlarge: g('cfg-tp-cml'), large: g('cfg-tp-cl') };
+  c.waterQuality.rvIntercept = g('cfg-wq-rva');
+  c.waterQuality.rvSlope = g('cfg-wq-rvb');
+  c.waterQuality.sqrMinDepthIn = g('cfg-wq-sqrmin');
+  c.unifiedSizing.revDepthIswmm = g('cfg-us-reviswmm');
+  c.unifiedSizing.revDepthLocal = g('cfg-us-revlocal');
+  c.unifiedSizing.revImperviousFactor = g('cfg-us-revf');
+  c.methods.minTreatmentPct = g('cfg-m-mintreat');
 
   c.waterQuality.annualRainfall = g('cfg-wq-rain');
   c.waterQuality.pj = g('cfg-wq-pj');
@@ -1693,6 +2183,7 @@ TR55.UI.applyAssumptions = function () {
   c.unifiedSizing.revDepth = g('cfg-us-rev');
   c.unifiedSizing.rrvDepth = g('cfg-us-rrv');
   c.unifiedSizing.wqvDepth = g('cfg-us-wqv');
+  c.waterQuality.wqvPrecip = c.unifiedSizing.wqvDepth;
   c.topsoil.texture = document.getElementById('cfg-top-tex').value;
   c.topsoil.somPercent = g('cfg-top-som');
   c.topsoil.directRainfallInches = g('cfg-top-dir');
@@ -1700,7 +2191,6 @@ TR55.UI.applyAssumptions = function () {
   c.jurisdiction.imperviousPct['Residential 1/4 acre (38% imp)'] = g('cfg-imp-q');
   c.jurisdiction.imperviousPct['Residential 1/3 acre (30% imp)'] = g('cfg-imp-t');
   c.jurisdiction.imperviousPct['Residential 1/2 acre (25% imp)'] = g('cfg-imp-h');
-  c.jurisdiction.openSpaceConditionBasis = document.getElementById('cfg-os-basis').value;
 
   c.rainfall.climateFactor = g('cfg-rf-climate');
   c.rainfall.proposedFactor = g('cfg-rf-proposed');
@@ -1719,6 +2209,9 @@ TR55.UI.applyAssumptions = function () {
   c.detentionSafetyFactor = g('cfg-det-sf');
 
   TR55.UI.updateAllCNs();
+  TR55.UI.buildMethodsCard();
+  TR55.UI.refreshMethodText();
+  TR55.UI.syncCanopyTab();
   // Refresh the worked example so it reflects the just-applied assumptions.
   var we = document.getElementById('worked-example');
   if (we) we.innerHTML = TR55.UI.buildWorkedExample();
@@ -1830,9 +2323,9 @@ TR55.UI.runValidation = function () {
     TR55.WQ.adjustedCN(1.25, 1.25 * TR55.WQ.runoffCoefficient(50)), 93, 0.01);
   // Pretreatment credit + nesting accounting
   var acctT = TR55.WQ.wqvAccounting(3000, 2400, 500, 5);
-  check('WQv accounting: 3,000 − 500 infiltration − 5% pretreatment (150) = 2,350 cf',
+  check('Original method (legacy accounting): 3,000 − 500 infiltration − 5% pretreatment (150) = 2,350 cf',
     acctT.remaining, 2350, 0.001);
-  check('WQv accounting: full RRv retained → nothing left to treat',
+  check('Original method (legacy accounting): full RRv retained → nothing left to treat',
     TR55.WQ.wqvAccounting(3000, 2400, 2500, 5).remaining, 0, 0.001);
 
   // C5-S6 open-space rule: un-restored developed lawn = 50% impervious; SQR'd = 0%.
@@ -1871,6 +2364,9 @@ TR55.UI.runValidation = function () {
 
   // Detention: qi=10, qo=5 (r=0.5), Vr=100000 cf, Type II
   // Vs/Vr = 0.682 -1.43*0.5 +1.64*0.25 -0.804*0.125 = 0.2765 → 27,650 cf
+  // Pinned to the TR-55 coefficients (the manual's register lists a = 0.683).
+  var _detII = TR55.CONFIG.detentionStorageCoeff['II'];
+  TR55.CONFIG.detentionStorageCoeff['II'] = { C0: 0.682, C1: -1.43, C2: 1.64, C3: -0.804 };
   var det = TR55.Detention.requiredStorage(10, 5, 100000, 'II');
   check('Detention Vs/Vr (r=0.5, Type II) ≈ 0.2765', det.vsVr, 0.2765, 0.01);
   check('Detention storage ≈ 27,650 cf', det.storageCubicFeet, 27650, 0.01);
@@ -1878,10 +2374,114 @@ TR55.UI.runValidation = function () {
   check('No detention when qi ≤ qo', detNone.storageCubicFeet, 0, 0.001);
   check('Detention ×1.15 safety factor, rounded to 100: 27,650 → 31,800',
     Math.round(det.storageCubicFeet * 1.15 / 100) * 100, 31800, 0.001);
+  TR55.CONFIG.detentionStorageCoeff['II'] = _detII;
 
   // Newly planted tree volume credit: 4 deciduous (10) + 2 evergreen (20) = 80 cf
   check('Tree planting credit 4 decid + 2 ever = 80 cf',
     TR55.Canopy.plantingVolumeCredit(4, 2), 80, 0.001);
+
+  // ===================== New tests (manual integration) =====================
+  // Pin every value the new tests depend on, then restore CONFIG afterwards.
+  var _saved = JSON.stringify(TR55.CONFIG);
+  var C = TR55.CONFIG;
+  C.waterQuality.rvIntercept = 0.05; C.waterQuality.rvSlope = 0.009;
+  C.waterQuality.unrestoredOpenSpacePct = 50; C.waterQuality.sqrMinDepthIn = 4;
+  C.unifiedSizing.wqvDepth = 1.25; C.unifiedSizing.revImperviousFactor = 0.95;
+  C.unifiedSizing.revDepthIswmm = 1.0; C.unifiedSizing.revDepthLocal = 0.5;
+  C.unifiedSizing.revDepth = 0.5; C.unifiedSizing.rrvDepth = 1.0;
+  C.methods.volumeRule = 'iswmm'; C.methods.revDepthOption = 'manual';
+  C.methods.pretreatCapPct = 10; C.methods.minTreatmentPct = 30;
+  C.topsoil.texture = 'Silt loam'; C.topsoil.somPercent = 4; C.topsoil.directRainfallInches = 1.25;
+  C.topsoil.capacityPerInch['Silt loam'][4] = 0.24;
+  C.treePlanting.deciduousIcIn = 0.14; C.treePlanting.coniferIcIn = 0.4;
+  C.treePlanting.canopySf = { small: 320, medium: 490, mlarge: 600, large: 710 };
+
+  // Rev per ISWMM 3.01. 1 ac: 0.5 ac pavement + 0.5 ac lawn without soil restoration.
+  // Effective impervious = (0.5×100 + 0.5×50)/1 = 75%.
+  // Rev = 0.95 × 0.75 × 43,560 × 1/12 = 2,586.4 cf; WQv = (0.05+0.009×75) × 1.25 × 3630 = 3,289.7 cf.
+  var site75 = { totalArea: 1, subareas: [
+    { coverType: 'Impervious (paved, roofs)', area: 0.5, baseHSG: 'B', restoration: 'None' },
+    { coverType: 'Open space — Good (grass >75%)', area: 0.5, baseHSG: 'B', restoration: 'None' }] };
+  var a75 = TR55.WQ.siteAccounting(site75, 0, []);
+  check('ISWMM 3.01: 1 ac, 50% paved, lawn not restored → effective impervious 75%', a75.effImpPct, 75, 0.001);
+  check('ISWMM 3.01: Rev = 0.95 × 0.75 × 43,560 × 1/12 = 2,586 cf', a75.revRequired, 2586.4, 0.001);
+  check('ISWMM 3.01: WQv = 0.725 × 1.25 × 3630 = 3,290 cf', a75.wqvRequired, 3289.7, 0.001);
+  C.methods.revDepthOption = 'local';
+  check('ISWMM 3.01 local option (0.5 in): Rev = 1,293 cf', TR55.WQ.siteAccounting(site75, 0, []).revRequired, 1293.2, 0.001);
+  C.methods.revDepthOption = 'manual';
+  // Rev kept → WQv met; just short → WQv still needs 3,289.7 − 2,500 = 789.7 cf.
+  var met = TR55.WQ.siteAccounting(site75, 2600, []);
+  results.push({ name: 'Rev kept (2,600 ≥ 2,586 cf) → WQv met, nothing left to treat',
+    pass: met.targetMet && met.wqvMet && met.stillNeeded === 0, actual: met.stillNeeded, expected: 0 });
+  check('Rev not kept (2,500 cf) → WQv still needed = 3,290 − 2,500 = 790 cf',
+    TR55.WQ.siteAccounting(site75, 2500, []).stillNeeded, 789.7, 0.001);
+  // Original method on the same site: RRv = 0.725 × 1.0 × 3630 = 2,631.75 cf, so 2,600 cf is NOT enough.
+  C.methods.volumeRule = 'original';
+  var orig = TR55.WQ.siteAccounting(site75, 2600, []);
+  check('Original method: RRv = 0.725 × 1 in × 3630 = 2,632 cf', orig.targetCf, 2631.75, 0.001);
+  results.push({ name: 'Original method: 2,600 cf kept < RRv → WQv not met (690 cf left)',
+    pass: !orig.wqvMet && Math.abs(orig.stillNeeded - 689.7) < 1, actual: orig.stillNeeded, expected: 689.7 });
+  C.methods.volumeRule = 'iswmm';
+
+  // Practices: 1 ac fully paved. WQv = 0.95 × 1.25 × 3630 = 4,310.6 cf; Rev = 0.95 × 3630 = 3,448.5 cf.
+  // Forebay (800 cf) → bioretention (3,000 cf), both draining the same 1 ac.
+  //   Forebay credit capped at 10% × 4,310.6 = 431.1 cf
+  //   Bioretention: 4,310.6 − 431.1 = 3,879.6 cf left; credit = min(3,000, 3,879.6) = 3,000 cf (70% of its WQv)
+  //   Still needed = 4,310.6 − 431.1 − 3,000 = 879.6 cf
+  var paved = { totalArea: 1, subareas: [{ coverType: 'Impervious (paved, roofs)', area: 1, baseHSG: 'B', restoration: 'None' }] };
+  var train = [
+    { type: 'forebay', area: 1, impPct: null, volume: 800, retains: false, drainsTo: 1 },
+    { type: 'bioretention', area: 1, impPct: null, volume: 3000, retains: false, drainsTo: -1 }];
+  var tA = TR55.WQ.siteAccounting(paved, 0, train);
+  check('Practices: forebay credit capped at 10% of 4,311 = 431 cf', tA.practices[0].treated, 431.06, 0.001);
+  check('Practices: bioretention credit = min(3,000, 4,311 − 431) = 3,000 cf', tA.practices[1].treated, 3000, 0.001);
+  check('Practices: WQv still needed = 4,311 − 431 − 3,000 = 880 cf', tA.stillNeeded, 879.56, 0.001);
+  results.push({ name: 'Practices: no practice retains → Rev (3,449 cf) not met',
+    pass: !tA.revMet && !tA.targetMet, actual: tA.retainedCf, expected: 0 });
+  // Same train, bioretention soaks in 3,500 cf ≥ Rev 3,448.5 → WQv of its area met.
+  train[1].volume = 3500; train[1].retains = true;
+  var tB = TR55.WQ.siteAccounting(paved, 0, train);
+  results.push({ name: 'Practices: bioretention keeps 3,500 cf ≥ Rev 3,449 cf → its area\'s WQv met, still needed 0',
+    pass: tB.practices[1].targetMet && tB.revMet && tB.stillNeeded === 0, actual: tB.stillNeeded, expected: 0 });
+  check('Practices: kept volume counted toward Rev = 3,500 cf', tB.retainedCf, 3500, 0.001);
+
+  // ISWMM 7.04 canopy method: 4 large deciduous + 2 small conifers
+  // = 4 × 0.14/12 × 710 + 2 × 0.4/12 × 320 = 33.13 + 21.33 = 54.47 cf
+  check('7.04 canopy credit: 4 large deciduous + 2 small conifers = 54.5 cf',
+    TR55.Canopy.canopyInterceptionCredit(4, 'large', 2, 'small'), 54.47, 0.001);
+  C.methods.treeMethod = 'canopy';
+  check('7.04 canopy method via scenario: 1 large conifer = 0.4/12 × 710 = 23.7 cf',
+    TR55.Canopy.scenarioTreeCredit({ newDeciduous: 0, newEvergreen: 1, sizeEvergreen: 'large' }), 23.67, 0.001);
+  C.methods.treeMethod = 'flat';
+
+  // TR-55 condition soil method: lot lawn poor/fair/good recombined with CN 98 pavement.
+  C.jurisdiction.openSpaceConditionBasis = 'condition';
+  check('Condition basis: Res 1/4 B, 4–8 in → fair 69: 0.38×98 + 0.62×69 = 80',
+    TR55.BMP.subareaCN('Residential 1/4 acre (38% imp)', 'B', '4-8 in').cn, 80, 0.001);
+  check('Condition basis: Commercial C, none → poor 86: 0.85×98 + 0.15×86 = 96',
+    TR55.BMP.subareaCN('Commercial (85% imp)', 'C', 'None').cn, 96, 0.001);
+  C.jurisdiction.openSpaceConditionBasis = 'credit';
+
+  // Design values override: a changed wq_rainfall_in (1.5 in) flows into the WQv.
+  // 1 ac paved: WQv = 0.95 × 1.5 × 3630 = 5,172.75 cf.
+  var appliedT = TR55.Manual.apply({ values: { wq_rainfall_in: { value: 1.5, units: 'in', status: 'adopted' } } }, { record: false });
+  results.push({ name: 'Design values override: wq_rainfall_in = 1.5 sets the WQv depth and soil reserve',
+    pass: !!appliedT.wq_rainfall_in && C.unifiedSizing.wqvDepth === 1.5 && C.topsoil.directRainfallInches === 1.5,
+    actual: C.unifiedSizing.wqvDepth, expected: 1.5 });
+  check('Design values override: WQv (1 ac paved, 1.5 in) = 5,173 cf',
+    TR55.WQ.siteAccounting(paved, 0, []).wqvRequired, 5172.75, 0.001);
+  C.unifiedSizing.wqvDepth = 1.25; C.topsoil.directRainfallInches = 1.25; C.waterQuality.wqvPrecip = 1.25;
+
+  // What site design saved: 1 ac Res 1/4 B with ≥8 in restoration vs none.
+  //   With:    38% → WQv = 0.392 × 1.25 × 3630 = 1,778.7 cf; soil holds (0.24×8 − 1.25) × 0.62 × 3630 = 1,507.9 cf
+  //            ≥ Rev 0.95 × 0.38 × 3630 = 1,310.4 cf → met, practices need 0
+  //   Without: 69% → WQv = 0.671 × 1.25 × 3630 = 3,044.7 cf, all for practices
+  var sv = TR55.WQ.siteDesignSavings({ totalArea: 1, subareas: [
+    { coverType: 'Residential 1/4 acre (38% imp)', area: 1, baseHSG: 'B', restoration: '8+ in' }] }, 0);
+  check('Site design saved: WQv 3,045 − 1,779 = 1,266 cf lower', sv.wqvSaved, 1266.0, 0.002);
+  check('Site design saved: practices must provide 3,045 cf less (100%)', sv.practiceSaved, 3044.7, 0.002);
+
+  TR55.CONFIG = JSON.parse(_saved);
 
   var html = '<h4>Validation Results</h4>';
   var passCount = 0;

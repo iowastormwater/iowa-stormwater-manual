@@ -1,30 +1,35 @@
 /* ========================================================================
-   Stormwater BMP Comparison Calculator — Styles
-   ISWEP visual identity (palette from the ISWEP logo; see ISWEP_Style kit).
+   Site Design and BMP Calculator — Styles
+   Iowa Stormwater Management Manual look (Iowa DNR 2024 chapters): DNR blue
+   #2A3E92, cyan #00ADEF, pale blue #D8F1F9; Roboto Condensed all-caps headings,
+   Roboto body. Originally styled for ISWEP; variable names kept.
    Class names used by js/ui.js and js/main.js are preserved.
    ======================================================================== */
 
 :root {
-  /* ISWEP palette */
-  --iswep-navy: #00427A;
-  --iswep-blue: #0077B6;
-  --iswep-sky: #00A0DC;
+  /* Iowa DNR / ISWMM palette (old --iswep-* names kept for compatibility) */
+  --dnr-blue: #2A3E92;
+  --dnr-cyan: #00ADEF;
+  --dnr-pale: #D8F1F9;
+  --iswep-navy: #2A3E92;
+  --iswep-blue: #2A3E92;
+  --iswep-sky: #00ADEF;
   --iswep-green: #2E8540;
   --iswep-gold: #F5A623;
   --iswep-sun: #FFD43B;
   --iswep-forest: #2A5434;
 
   /* App roles (names kept for JS/inline-style compatibility) */
-  --color-primary: #0077B6;
-  --color-primary-light: #2E8540;
-  --color-primary-hover: #00639A;
-  --color-secondary: #00427A;
-  --color-accent: #F5A623;
+  --color-primary: #2A3E92;
+  --color-primary-light: #00ADEF;
+  --color-primary-hover: #1F2F72;
+  --color-secondary: #2A3E92;
+  --color-accent: #00ADEF;
   --color-danger: #C0392B;
-  --color-scenarioP: #0077B6;   /* Pre-development reference: ISWEP blue */
+  --color-scenarioP: #2A3E92;   /* Pre-development reference: DNR blue */
   --color-scenarioA: #D9480F;   /* Post-dev alternative A: burnt orange */
-  --color-scenarioB: #2E8540;   /* Post-dev alternative B: ISWEP green */
-  --color-bg: #F4F8FB;
+  --color-scenarioB: #2E8540;   /* Post-dev alternative B: green */
+  --color-bg: #F3F8FB;
   --color-card: #FFFFFF;
   --color-border: #E3EAF0;
   --color-input-border: #D5DEE6;
@@ -32,13 +37,13 @@
   --color-muted: #5C6B7A;
   --color-tint: #F7FAFC;
   --color-green-tint: #EEF7F0;
-  --color-blue-tint: #EAF5FB;
+  --color-blue-tint: #D8F1F9;
   --radius: 0.9rem;
   --radius-sm: 0.55rem;
   --shadow: 0 1px 2px rgba(16, 42, 67, 0.06), 0 1px 3px rgba(16, 42, 67, 0.08);
   --shadow-md: 0 4px 14px rgba(16, 42, 67, 0.10);
-  --font-head: Montserrat, 'Segoe UI', Roboto, sans-serif;
-  --font-body: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-head: 'Roboto Condensed', 'Arial Narrow', Roboto, sans-serif;
+  --font-body: Roboto, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -60,7 +65,8 @@ h1, h2, h3, h4 {
   font-family: var(--font-head);
   font-weight: 700;
   color: var(--iswep-navy);
-  letter-spacing: -0.01em;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 a { color: var(--iswep-blue); }
@@ -78,17 +84,22 @@ a:hover { color: var(--iswep-navy); }
   align-items: center;
   gap: 16px;
 }
-.app-header::after {            /* thin logo-colored stripe under the bar */
+.app-header::after {            /* thin cyan stripe under the bar */
   content: "";
   position: absolute; left: 0; right: 0; bottom: -4px; height: 4px;
-  background: linear-gradient(90deg, var(--iswep-sky), var(--iswep-green) 55%, var(--iswep-gold));
+  background: var(--dnr-cyan);
 }
-.brand { display: inline-flex; align-items: center; gap: 0.65rem; min-width: 0; }
-.brand-logo { width: 44px; height: 44px; flex: none; }
+.brand { display: inline-flex; align-items: center; gap: 0.75rem; min-width: 0; text-decoration: none; }
+.brand-logo { height: 44px; width: auto; flex: none; }
+.back-link {
+  margin-left: auto; font-weight: 700; font-size: 13px; color: var(--dnr-blue);
+  text-decoration: none; white-space: nowrap;
+}
+.back-link:hover { text-decoration: underline; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
-.brand-name { font-family: var(--font-head); font-weight: 800; font-size: 1.15rem; color: var(--iswep-navy); }
+.brand-name { font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; color: var(--iswep-navy); text-transform: uppercase; letter-spacing: 0.02em; }
 .brand-sub {
-  font-size: 0.74rem; font-weight: 600; color: var(--iswep-green);
+  font-size: 0.74rem; font-weight: 700; color: #0083B8;
   text-transform: uppercase; letter-spacing: 0.06em;
 }
 
@@ -97,10 +108,8 @@ a:hover { color: var(--iswep-navy); }
   position: relative;
   overflow: hidden;
   color: #fff;
-  background:
-    radial-gradient(1200px 400px at 85% -10%, rgba(255, 212, 59, 0.30), transparent 60%),
-    linear-gradient(120deg, var(--iswep-navy) 0%, var(--iswep-blue) 45%, #128A6C 80%, var(--iswep-green) 100%);
-  padding: 2rem 20px 3rem;
+  background: linear-gradient(120deg, var(--dnr-blue) 0%, #23357F 60%, #1C6FB0 100%);
+  padding: 1.6rem 20px 2.6rem;
 }
 .hero::after {                  /* rolling-hills wave like the logo */
   content: "";
@@ -110,7 +119,7 @@ a:hover { color: var(--iswep-navy); }
 .hero-inner { position: relative; z-index: 1; max-width: 1360px; margin: 0 auto; padding: 0; }
 .hero h1 {
   color: #fff;
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(1.45rem, 3.2vw, 2.3rem);
   line-height: 1.15;
   margin: 0 0 0.4rem;
@@ -166,7 +175,7 @@ a:hover { color: var(--iswep-navy); }
 }
 .tab-btn:hover { color: var(--iswep-blue); background: var(--color-blue-tint); }
 .tab-btn:focus-visible { outline: 3px solid rgba(0, 160, 220, 0.45); outline-offset: 1px; }
-.tab-btn.active { color: #fff; background: var(--iswep-blue); }
+.tab-btn.active { color: #fff; background: var(--dnr-blue); }
 
 /* ---------------------------------------------------------------- Layout */
 .container { max-width: 1400px; width: 100%; margin: 0 auto; padding: 20px; flex: 1 0 auto; }
@@ -184,7 +193,7 @@ a:hover { color: var(--iswep-navy); }
   min-width: 0;
 }
 .card h3 {
-  font-size: 16px;
+  font-size: 17px;
   margin-bottom: 14px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--color-border);
@@ -327,7 +336,7 @@ textarea:focus {
   font-size: 12.5px;
   line-height: 1.6;
 }
-.guidance-card { border-left: 4px solid var(--iswep-green); }
+.guidance-card { border-left: 4px solid var(--dnr-cyan); }
 .guidance-card ol li, .guidance-card p { font-size: 13.5px; }
 
 /* Sub-area with soil restoration applied */
@@ -495,9 +504,60 @@ textarea:focus {
 .footer-brand img { width: 32px; height: 32px; flex: none; }
 .footer-brand a { font-weight: 600; color: var(--iswep-blue); text-decoration: none; }
 .footer-brand a:hover { text-decoration: underline; }
+.footer-manual { margin-left: auto; }
+
+/* ---------------------------------------------------------------- Methods card */
+.methods-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.method-box {
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--dnr-cyan);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  background: #fff;
+}
+.method-box h4 { font-size: 14px; margin-bottom: 8px; }
+.method-box label.method-opt {
+  display: flex; gap: 8px; align-items: flex-start;
+  font-weight: 600; font-size: 13.5px; color: var(--color-text);
+  margin: 4px 0; cursor: pointer;
+}
+.method-box label.method-opt input { margin-top: 3px; }
+.method-box p { font-size: 12.5px; line-height: 1.55; color: #33414E; margin: 8px 0 0; }
+.method-box .method-sub { margin: 6px 0 0 24px; }
+.method-box .method-sub select, .method-box input[type=number] {
+  padding: 5px 8px; border: 1px solid var(--color-input-border); border-radius: var(--radius-sm);
+  font-family: var(--font-body); font-size: 13px;
+}
+.method-default { font-weight: 400; color: var(--color-muted); font-size: 12px; }
+
+/* ---------------------------------------------------------------- Practices table */
+.practices-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+.practices-table th {
+  text-align: left; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+  color: var(--color-muted); padding: 4px 6px; border-bottom: 2px solid var(--color-border); vertical-align: bottom;
+}
+.practices-table td { padding: 4px 6px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+.practices-table select, .practices-table input {
+  width: 100%; padding: 6px 7px; border: 1px solid var(--color-input-border); border-radius: var(--radius-sm);
+  font-family: var(--font-body); font-size: 13px; background: #fff;
+}
+.practices-table .pr-num { font-weight: 700; color: var(--dnr-blue); width: 28px; text-align: center; }
+.practices-table .pr-link { font-size: 11.5px; white-space: nowrap; }
+.practices-table .btn-remove {
+  background: none; border: none; color: var(--color-danger); cursor: pointer; font-size: 18px; padding: 2px 6px;
+}
+.practices-wrap { overflow-x: auto; }
+.practice-warn { color: #8A4B00; background: #FFF6E5; border-left: 3px solid #F3C77A; padding: 6px 10px; margin-top: 6px; font-size: 12.5px; }
+.status-flag { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+.status-adopted { background: var(--color-green-tint); color: #1F6B30; }
+.status-proposed { background: var(--dnr-pale); color: var(--dnr-blue); }
+.status-conflict { background: #FFF1D6; color: #8A4B00; }
+.chart-missing { color: var(--color-muted); font-size: 12.5px; padding: 10px; border: 1px dashed var(--color-border); border-radius: var(--radius-sm); }
+.results-table td.td-left, .results-table th.td-left { text-align: left; }
 
 /* ---------------------------------------------------------------- Responsive */
 @media (max-width: 900px) {
+  .methods-grid { grid-template-columns: minmax(0, 1fr); }
   .grid-2 { grid-template-columns: minmax(0, 1fr); }
   .grid-3 { grid-template-columns: minmax(0, 1fr); }
   .form-row { flex-direction: column; }
@@ -526,4 +586,8 @@ textarea:focus {
   .hero h1 { color: var(--iswep-navy); }
   .tab-content { display: block !important; }
   .card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+}
+.savings-box {
+  margin: 8px 0 4px; padding: 8px 12px; font-size: 13.5px; line-height: 1.55;
+  background: var(--color-green-tint); border-left: 4px solid var(--iswep-green); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }

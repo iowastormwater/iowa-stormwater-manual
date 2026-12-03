@@ -85,3 +85,29 @@ TR55.Canopy.midsCredit = function (params) {
     total: total
   };
 };
+
+/**
+ * ISWMM 7.04 (appendix A) canopy interception credit for newly planted trees:
+ *   credit (cf) = Ic (in) / 12 × canopy area (sf), per tree
+ * Ic = CONFIG.treePlanting.deciduousIcIn / coniferIcIn; canopy area by mature
+ * size class (small / medium / mlarge / large), as chosen from the manual's
+ * species list. Only trees within the set distance of impervious surface, with
+ * enough soil volume, qualify (see the manual page).
+ */
+TR55.Canopy.canopyInterceptionCredit = function (nDeciduous, sizeDeciduous, nEvergreen, sizeEvergreen) {
+  var c = TR55.CONFIG.treePlanting;
+  var sf = c.canopySf || {};
+  var aD = sf[sizeDeciduous] || 0, aE = sf[sizeEvergreen] || 0;
+  return (nDeciduous || 0) * c.deciduousIcIn / 12 * aD +
+         (nEvergreen || 0) * c.coniferIcIn / 12 * aE;
+};
+
+/** Tree credit (cf) for a scenario, using the method chosen on the inputs tab. */
+TR55.Canopy.scenarioTreeCredit = function (params) {
+  var m = (TR55.CONFIG.methods || {}).treeMethod || 'flat';
+  if (m === 'canopy') {
+    return TR55.Canopy.canopyInterceptionCredit(params.newDeciduous, params.sizeDeciduous || 'medium',
+      params.newEvergreen, params.sizeEvergreen || 'medium');
+  }
+  return TR55.Canopy.plantingVolumeCredit(params.newDeciduous, params.newEvergreen);
+};

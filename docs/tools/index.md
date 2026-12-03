@@ -8,7 +8,7 @@ the text, so a number is never entered in two places.
 | [WQv calculator](wqv-calculator.md) | Demo |
 | [Iowa design rainfall lookup](rainfall.md) | Available (NOAA Atlas 14 by county) |
 | Unified Sizing Criteria suite (Rev, WQv, CPv, allowable release) | Planned |
-| Site credit and BMP comparison calculator | Planned: the project lead's calculator, adapted to use the design values and rainfall data, with explicit water quality volume accounting for each BMP |
+| [Site design and BMP calculator](bmp-calculator.md) | Available (draft for committee review): compares site designs, credits soil restoration, trees and practices, and accounts for the recharge and water quality volumes |
 | Winter management cost-benefit calculator | Planned |
 | Time of concentration and Rational method | Planned |
 | Bioretention designer | Planned, replacing the IDALS bioretention spreadsheets |

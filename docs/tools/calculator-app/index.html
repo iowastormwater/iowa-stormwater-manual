@@ -3,40 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stormwater BMP Comparison Calculator (TR-55)</title>
-  <link rel="icon" type="image/png" href="img/iswep_logo_64.png">
+  <title>Site Design and BMP Calculator | Iowa Stormwater Management Manual</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/images/iswmm-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <!-- Header -->
 <header class="app-header">
-  <div class="brand">
-    <img class="brand-logo" src="img/iswep_logo_64.png" alt="ISWEP logo" width="44" height="44">
+  <a class="brand" href="../../" target="_top" title="Iowa Stormwater Management Manual home">
+    <img class="brand-logo" src="../../assets/images/iowa-dnr-logo.png" alt="Iowa DNR logo" height="44">
     <div class="brand-text">
-      <span class="brand-name">ISWEP</span>
-      <span class="brand-sub">Stormwater BMP Calculator</span>
+      <span class="brand-name">Site Design and BMP Calculator</span>
+      <span class="brand-sub">Iowa Stormwater Management Manual</span>
     </div>
-  </div>
+  </a>
+  <a class="back-link" href="../../" target="_top">&larr; Back to the manual</a>
 </header>
 
 <!-- Hero band -->
 <section class="hero">
   <div class="hero-inner">
-    <h1>Stormwater BMP Comparison Calculator</h1>
-    <p class="subtitle hero-lede">TR-55 / SCS Unit Hydrograph (Shape Factor 484). Compares development scenarios and BMPs against pre-development conditions.</p>
+    <h1>Site Design and BMP Calculator</h1>
+    <p class="subtitle hero-lede">Compare a site before and after development, credit soil restoration, trees and
+      practices, and account for the recharge and water quality volumes. Runoff and peak flow use NRCS TR-55 and the
+      SCS unit hydrograph (shape factor 484).</p>
   </div>
 </section>
 
 <!-- Persistent disclaimer (shows on every tab) -->
 <div class="disclaimer-banner">
-  &#9888; This is a planning-level screening tool for comparing scenarios. Results are simplified
-  estimates for evaluating hypothetical alternatives. <strong>It is not for design, permitting, or
-  construction.</strong> For any regulatory or final-design work, use a full stormwater model
-  reviewed by a qualified engineer.
+  &#9888; <strong>Screening tool, not a routed design.</strong> Results are planning-level estimates for
+  comparing site designs. They are not for permits or construction; final designs need a routed model
+  reviewed by a qualified engineer. <strong>Draft for committee review:</strong> methods and values may change.
 </div>
 
 <!-- Tab Bar -->
@@ -59,13 +61,16 @@
   <div class="card guidance-card">
     <h3>How to use this tool</h3>
     <ol style="margin:0 0 0 18px;line-height:1.7">
-      <li>Set the rainfall distribution and 24-hour rainfall depths below. Each sub-area has its own hydrologic soil group.</li>
+      <li>Choose the methods below (the defaults follow the manual), then pick your county to fill the 24-hour rainfall depths. Each sub-area has its own hydrologic soil group.</li>
       <li>Define the Pre-Development scenario. This is the target everything is compared to.</li>
-      <li>Build two post-development alternatives (for example, conventional versus conservation design) and apply BMPs per sub-area.</li>
+      <li>Build two post-development alternatives (for example, conventional versus conservation design). Add soil restoration and trees, and list the practices that treat the water quality volume.</li>
       <li>Click Calculate &amp; Compare to see runoff, peak flows, how close each alternative comes to pre-development, the detention storage that would close the gap, and water-quality results.</li>
     </ol>
     <p class="hint" style="margin-top:10px">This is a planning and screening tool, not a substitute for a full stormwater model on a permit submittal. The methods and assumptions are stated and editable under Assumptions &amp; Settings.</p>
   </div>
+
+  <!-- Method choices (built by ui.js from CONFIG) -->
+  <div id="methods-container"></div>
 
   <!-- Site Parameters -->
   <div class="card">
@@ -91,7 +96,20 @@
 
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
       <h3 style="border:0;margin:0;padding:0">24-Hour Rainfall Depths (inches)</h3>
-      <button class="btn btn-sm btn-outline" id="btn-iowa-rainfall" title="Load the ISWMM Iowa depths">Load Iowa / ISWMM depths</button>
+    </div>
+    <div class="form-row" style="align-items:end;margin-top:8px">
+      <div class="form-group" style="max-width:340px">
+        <label for="rain-county">Fill depths for a county</label>
+        <select id="rain-county">
+          <option value="">Enter depths by hand</option>
+          <option value="__builtin">Central Iowa (calculator&rsquo;s built-in values)</option>
+        </select>
+      </div>
+      <div class="form-group" style="flex:2">
+        <div class="hint" id="rain-county-hint">NOAA Atlas 14 24-hour depths for one representative point in each county,
+          from the manual&rsquo;s <a href="../rainfall/" target="_top">Iowa design rainfall lookup</a>. You can still
+          edit any depth by hand.</div>
+      </div>
     </div>
     <div class="form-row">
       <div class="form-group"><label>1-yr</label><input type="number" id="rain-1yr" step="0.1" min="0"></div>
@@ -247,11 +265,12 @@
     <p style="margin:0">&#9888; <strong>This tab is a reference estimator and does not change your scenario results.</strong>
       It lets you compare published tree-credit methods on their own. In <strong>Calculate &amp; Compare</strong>,
       newly planted trees are credited only through the <strong>New Deciduous / New Evergreen</strong> counts on
-      each post-development scenario, as retained runoff volume:
-      <strong><span id="canopy-decid-cf">10</span> cu ft</strong> per deciduous tree and
-      <strong><span id="canopy-ever-cf">20</span> cu ft</strong> per evergreen
-      (editable under Assumptions &rarr; Newly Planted Trees). That volume lowers the required detention storage
-      and the water-quality load; <strong>peak flow is left unchanged</strong>.</p>
+      each post-development scenario, using the tree method chosen on the Site &amp; Scenarios tab: a flat volume
+      per tree (<strong><span id="canopy-decid-cf">10</span> cu ft</strong> deciduous,
+      <strong><span id="canopy-ever-cf">20</span> cu ft</strong> evergreen) or the manual&rsquo;s canopy
+      interception method (<a href="../../filtration/planters-tree-trenches/#tree-canopy-interception-credit" target="_top">Section 8.4</a>).
+      That volume counts toward the recharge and water quality volumes and lowers the required detention storage
+      and the pollutant load; <strong>peak flow is left unchanged</strong>.</p>
   </div>
 
   <div class="card">
@@ -352,14 +371,17 @@
 <!-- Footer -->
 <footer class="site-footer">
   <div class="footer-brand">
-    <img src="img/iswep_logo_64.png" alt="" width="32" height="32">
-    <span>Iowa Stormwater Education Partnership &middot; <a href="https://iowastormwater.org/" target="_blank" rel="noopener">iowastormwater.org</a></span>
+    <img src="img/iswep_logo_64.png" alt="ISWEP logo" width="32" height="32">
+    <span>Originally developed by the Iowa Storm Water Education Partnership (ISWEP) &middot;
+      <a href="https://iowastormwater.org/" target="_blank" rel="noopener">iowastormwater.org</a></span>
+    <span class="footer-manual"><a href="../../" target="_top">Iowa Stormwater Management Manual</a></span>
   </div>
 </footer>
 
 <!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script src="js/tr55-data.js"></script>
+<script src="js/manual-values.js"></script>
 <script src="js/tr55-engine.js"></script>
 <script src="js/tr55-hydrograph.js"></script>
 <script src="js/bmp.js"></script>

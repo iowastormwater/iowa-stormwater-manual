@@ -76,6 +76,8 @@ END = "<!-- ORIGINAL-TEXT:END -->"
 
 INTRO = """## Original text (unedited)
 
+Click below to open the text of the original section.
+
 !!! warning "Unedited text from the original manual"
     This is the text of the original section, pulled in automatically so reviewers can see where
     the content lands in the new structure. It has **not** been edited, checked or reorganized, and
@@ -89,7 +91,10 @@ INTRO = """## Original text (unedited)
 
 def main():
     stats = []
+    pages = yaml.safe_load(open(os.path.join(REPO, "data", "pages.yml"), encoding="utf-8"))
     for path, sources in MAP.items():
+        if pages.get(path, {}).get("web") in ("converted", "reviewed"):
+            continue  # converted pages no longer carry the original text
         full = os.path.join(REPO, "docs", path)
         text = open(full, encoding="utf-8").read()
         text = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", "", text, flags=re.S).rstrip() + "\n"
@@ -104,11 +109,10 @@ def main():
             st["page"] = path
             stats.append(st)
             pdf = f"https://www.iowadnr.gov/media/{fid}/download?inline"
-            parts.append(f"### From {label}")
+            body = f"[Open the original PDF]({pdf})\n\n" + r.stdout.rstrip()
+            parts.append(f'??? quote "From {label}"')
             parts.append("")
-            parts.append(f"[Open the original PDF]({pdf})")
-            parts.append("")
-            parts.append(r.stdout.rstrip())
+            parts.extend(("    " + line) if line.strip() else "" for line in body.split("\n"))
             parts.append("")
         parts.append(END)
         with open(full, "w", encoding="utf-8") as f:

@@ -1,85 +1,88 @@
 # Time of concentration
 
-Time of concentration (Tc) is how long it takes runoff to travel from the farthest point of a
-drainage area to the outlet. It sets the rainfall intensity in the Rational method and the shape
-of the hydrograph in TR-55 and other models, so it strongly affects peak flows and allowable release
-rates. Designers compute it; reviewers check the flow path and the inputs.
+Time of concentration (Tc) is how long runoff takes to travel from the farthest point of a drainage
+area to the outlet. It sets the rainfall intensity in the Rational method and the hydrograph shape in
+TR-55, so it strongly affects peak flows and allowable release rates. Designers compute it; reviewers
+check the flow path and inputs.
 
 !!! warning "Not yet updated"
-    This section still relies on old text (Chapter 3 Section 3, re-issued 2023 without content
-    changes). The outline below lists what the updated section should cover. Until it is written,
-    use the original text below or the original PDF with care. Where it conflicts with a current
-    chapter, the current chapter governs.
+    This section still relies on the old text (2.03; re-issued 2023 without content changes). The
+    proposed outline below shows what the updated section will cover. Where the old text conflicts
+    with a current chapter, the current chapter governs.
 
-## What the updated section should cover
+## Proposed outline
 
-**Method**
+1. **Method**: the NRCS velocity method, with Tc as the sum of sheet, shallow concentrated and channel
+   or pipe travel times.
+2. **Sheet flow**: kinematic wave equation, TR-55 roughness table and a maximum length.
+3. **Shallow concentrated and channel flow**: velocity equations and Manning's equation, with one
+   shared Manning's n table.
+4. **Natural-condition Tc and minimum Tc**: one rule for each (committee decisions).
+5. **Lag method**: a short alternative for rural watersheds, with equations instead of charts.
+6. **Choosing the flow path**: pre- and post-development paths, disconnected impervious areas and how
+   site design lengthens Tc.
+7. **Tc calculator**: build segments, pick roughness, Iowa 2-year rainfall filled in, printable
+   worksheet.
+8. **Worked example**: using an Iowa 2-year, 24-hour depth.
+9. **Limits**: frozen ground shortens Tc; snowmelt cannot be estimated this way.
 
-- KEEP: the NRCS velocity method as the standard: Tc is the sum of travel times for sheet flow,
-  shallow concentrated flow and channel or pipe flow, each \( T_t = L / (3600\,V) \).
-- KEEP: sheet flow by the kinematic wave equation with the TR-55 roughness table, for a length of
-  at most {{ v('sheet_flow_max_ft') }}; shallow concentrated flow velocity equations for paved and
-  unpaved surfaces; Manning's equation for channels and pipes.
-- DECIDE (committee): which method to use for the natural (meadow) condition. 3.01 (2019) used the
-  lag equation for natural-condition Tc; 2.03 limits the lag method to rural watersheds. This
-  matters because the natural-condition Tc sets allowable release rates (open issue).
-- DECIDE: one minimum Tc for small sites. The old text uses 0.1 hr (6 min); the Engineering
-  Technical Documents use {{ v('tc_min_min') }} (open issue).
-- KEEP (short): the NRCS lag method and its limits, as an alternative for rural watersheds, with the
-  urban adjustment charts replaced by equations.
-
-**Choosing the flow path**
-
-- ADD: guidance on pre- vs post-development flow paths, disconnected impervious areas and
-  [better site design](../planning/better-site-design.md) (longer, rougher flow paths raise Tc and
-  lower peaks). *(proposed addition)*
-- UPDATE: replace "the Engineer needs to be contacted" (SUDAS wording) with "the local jurisdiction".
-
-**Tools**
-
-- ADD: a Tc calculator: build segments (sheet, shallow, channel, pipe), pick roughness from a list,
-  2-year rainfall filled in from [Iowa design rainfall](rainfall.md), printable worksheet. It
-  replaces the nomograph, the worksheets and most of the text. *(proposed addition)*
-- MOVE: the Manning's n table to one shared reference used by conveyance and swale pages (link
-  [hydraulics](../components/hydraulics.md)).
-
-**Worked example**
-
-- UPDATE: redo the example with an Iowa 2-year, 24-hour depth (for central Iowa,
-  {{ v('rainfall_24hr_2yr_central_in') }}) instead of the national 3.6 in.
-
-**Winter** :material-snowflake:
-
-- ADD: on frozen ground, sheet and shallow flow move faster (smoother, no infiltration) and Tc
-  shortens. Note this as a limitation; the lag method already states snowmelt and rain on frozen
-  ground cannot be estimated. *(proposed addition)*
-
-## What the current text says
+## Key points from the current text
 
 - (old text) The NRCS velocity method is adopted. Other methods need approval.
-- (old text) Sheet flow: \( T_t = 0.007 (nL)^{0.8} / (P_2^{0.5} S^{0.4}) \), with L no more than 100 ft
-  and n from TR-55 (for example, smooth surfaces 0.011, dense grass 0.24, woods with light
-  underbrush 0.40, dense underbrush 0.80).
+- (old text) Sheet flow: \( T_t = 0.007 (nL)^{0.8} / (P_2^{0.5} S^{0.4}) \), with L no more than
+  {{ v('sheet_flow_max_ft') }} and n from TR-55 (for example, smooth surfaces 0.011, dense grass 0.24,
+  woods with light underbrush 0.40, dense underbrush 0.80).
 - (old text) Shallow concentrated flow: \( V = 16.1345\,s^{0.5} \) unpaved and \( V = 20.3282\,s^{0.5} \)
-  paved (ft/s, s in ft/ft).
-- (old text) Channels use Manning's equation with a large n table (from SUDAS/FHWA).
-- (old text) Minimum Tc 0.1 hr.
+  paved (ft/s, s in ft/ft). Each segment \( T_t = L / (3600\,V) \).
+- (old text) Minimum Tc 0.1 hr (6 min). The Engineering Technical Documents use {{ v('tc_min_min') }}
+  (open issue).
 - (old text) Lag method: \( T_c = L_{lag} / 0.6 \), limited to 1-2,000 acres, curve numbers 40-98,
   slopes 0.5-64% and urban area of 10% or less.
-- (old text) The example uses P2 = 3.6 in, the national TR-55 value, not an Iowa value (Iowa 2-year,
-  24-hour depths are 2.92-3.20 in).
 
-## Updates needed
+## Main updates needed
 
-- Medium-high priority: the method is sound, but the errors and the calculator opportunity make it
-  worth doing early.
-- Equation and reference errors: the sheet-flow equation shows "Ps" but defines P2; wrong table
-  numbers for n and CN; garbled lag equation symbols; wrong equation numbers. These are superseded
-  on conversion.
-- Natural-condition Tc method and minimum Tc (open issues).
-- Iowa rainfall in the example (open issue on regional vs point values).
-- Dead EFH-2 link; typos ("Pen channels", "filed inspection", "slop"); a repeated sentence on tillage.
-- Gaps: Tc for LID and disconnected sites; very small sites; frozen ground.
+- Medium-high priority: the method is sound, but the errors and the calculator make it worth doing
+  early.
+- Committee decision: the Tc method for the natural (meadow) condition. 3.01 (2019) used the lag
+  equation, but 2.03 limits the lag method to rural watersheds. This sets allowable release rates.
+- Committee decision: one minimum Tc for small sites.
+- Redo the example with Iowa rainfall (it uses the national P2 of 3.6 in; Iowa 2-year, 24-hour depths
+  are 2.92-3.20 in).
+- Fix equation and reference errors (superseded on conversion).
+- Add guidance for LID and disconnected sites, very small sites and frozen ground.
+
+??? info "Detailed notes for the writers"
+    **Method**
+
+    - Channels use Manning's equation with a large n table (from SUDAS/FHWA). Move it to one shared
+      reference used by conveyance and swale pages ([hydraulics](../components/hydraulics.md)).
+    - Replace "the Engineer needs to be contacted" (SUDAS wording) with "the local jurisdiction".
+
+    **Flow path** *(proposed addition)*
+
+    - Longer, rougher flow paths from [better site design](../planning/better-site-design.md) raise Tc
+      and lower peaks.
+
+    **Calculator** *(proposed addition)*
+
+    - Segments (sheet, shallow, channel, pipe), roughness from a list, 2-year rainfall from
+      [Iowa design rainfall](rainfall.md). Replaces the nomograph, the worksheets and most of the text.
+
+    **Worked example**
+
+    - For central Iowa use {{ v('rainfall_24hr_2yr_central_in') }}.
+
+    **Winter** :material-snowflake: *(proposed addition)*
+
+    - On frozen ground, sheet and shallow flow move faster (smoother, no infiltration) and Tc shortens.
+      The lag method already states that snowmelt and rain on frozen ground cannot be estimated.
+
+    **Errors** (superseded on conversion)
+
+    - The sheet-flow equation shows "Ps" but defines P2; wrong table numbers for n and CN; garbled lag
+      equation symbols; wrong equation numbers.
+    - Dead EFH-2 link; typos ("Pen channels", "filed inspection", "slop"); a repeated sentence on
+      tillage.
 
 ## Related pages
 

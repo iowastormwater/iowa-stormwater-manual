@@ -1,16 +1,33 @@
 # Credits for site design
 
 Site design choices that keep runoff from forming, such as restoring compacted soil, preserving
-woods and prairie, and planting trees, should earn credit toward the Unified Sizing Criteria. The
-original manual gives some of these credits, but the rules are spread across 3.01, 7.03, 7.04 and
-the IDALS design spreadsheets, and some exist only in spreadsheet formulas. This page will state
-every credit rule once, and drive one site credit calculator.
+woods and prairie, and planting trees, should earn credit toward the Unified Sizing Criteria. This
+page will state every credit rule once and drive one site credit calculator. Designers, reviewers and
+developers use it to see what a better site layout is worth.
 
-!!! info "This page is an outline"
-    The table below collects the credit rules that already exist. The methods for natural areas,
-    timber stand improvement and planted trees are new and need committee approval.
+!!! warning "Not yet updated"
+    This is a new section. The proposed outline below shows what it will cover. Today the credit
+    rules are spread across 3.01, 7.03, 7.04 and the IDALS design spreadsheets, and some exist only in
+    spreadsheet formulas. The new methods need committee approval.
 
-## Credits that exist today
+## Proposed outline
+
+1. **How credits work**: what a credit changes (curve number, impervious area or volume) and which
+   sizing criteria it counts toward.
+2. **Soil quality restoration**: curve number by restoration depth, open space treated as impervious,
+   and soil storage credit for adjacent impervious area.
+3. **Preserved woods and prairie**: keep natural-condition curve numbers, with protection
+   requirements.
+4. **Timber stand improvement**: credit for the improved condition of existing woods.
+5. **Trees**: credit per tree in and outside trenches, with species, survival and maturity
+   conditions.
+6. **Impervious disconnection and rainwater reuse**: including frozen-ground limits and keeping snow
+   storage off credited areas.
+7. **Practices in series**: minimum treatment and how credited volume passes downstream.
+8. **Site credit calculator**: the lead's BMP Comparison Calculator, adapted for the site, accounting
+   for the water quality volume treated by each practice.
+
+## Key points from the current text
 
 | Credit | Rule | Where it is stated now |
 | --- | --- | --- |
@@ -21,22 +38,43 @@ every credit rule once, and drive one site credit calculator.
 | Minimum treatment | A practice must treat at least 30% of its WQv to earn any credit | Spreadsheets only |
 | Woods and meadow | Only by choosing a natural-cover curve number | 2.05; 2.07 |
 
-## Credits to be developed
+## Main updates needed
 
-- *Preserved woodland and prairie: keep the natural-condition curve number and exclude the area from
-  impervious cover; protection requirements (easement, fencing during construction).*
-- *Timber stand improvement: credit for improved hydrologic condition of existing woods.*
-- *Planted trees outside trenches: volume per tree, with species, survival and maturity conditions.
-  Minnesota's tree credits are a model to review.*
-- *Impervious disconnection and rainwater reuse.*
+- **The lead's requested credit work**: develop methods for soil quality restoration, timber stand
+  improvement, tree planting and natural areas.
+- Adapt the lead's [BMP Comparison Calculator](https://claude.ai/artifact/6b4z4on1GuGmVNFm4Sb47c) for
+  the site, so it also accounts for the water quality volume treated by each practice.
+- Match the calculator's assumptions to this page (see detailed notes).
+- State the rules that now live only in spreadsheets (minimum treatment, SQR curve numbers) in the
+  manual.
+- Review Minnesota's tree credits as a model.
 
-## Site credit calculator
+??? info "Detailed notes for the writers"
+    **Credits to develop**
 
-*The project lead's [BMP Comparison Calculator](https://claude.ai/artifact/6b4z4on1GuGmVNFm4Sb47c)
-compares pre-development, conventional and better-site-design scenarios using TR-55. Before it
-becomes the manual's tool, its assumptions need to match this page. Two differences to resolve:*
+    - Preserved woodland and prairie: keep the natural-condition curve number and exclude the area
+      from impervious cover; protection by easement and fencing during construction.
+    - Timber stand improvement: credit for improved hydrologic condition of existing woods.
+    - Planted trees outside trenches: volume per tree, with species, survival and maturity conditions.
+    - Impervious disconnection and rainwater reuse.
+    - :material-snowflake: **Winter:** credits assume unfrozen soil; keep snow storage off credited
+      areas (link [winter](../planning/principles/winter.md)).
 
-- *It credits 10 cubic feet per deciduous tree and 20 per evergreen. Section 7.04 gives about 4 to 24
-  per tree, depending on canopy.*
-- *It lowers the curve number by 8 or 13 points for soil restoration. The IDALS checklists use the
-  TR-55 poor, fair and good tables instead.*
+    **Calculator**
+
+    - The lead's calculator compares pre-development, conventional and better-site-design scenarios
+      using TR-55. Before it becomes the manual's tool, resolve two differences:
+        - It credits 10 cubic feet per deciduous tree and 20 per evergreen. Section 7.04 gives about
+          4 to 24 per tree, depending on canopy.
+        - It lowers the curve number by 8 or 13 points for soil restoration. The IDALS checklists use
+          the TR-55 poor, fair and good tables instead.
+    - Curve-number details are on [curve number and TR-55](curve-number-tr55.md); restoration methods
+      on [soil health](../planning/soil-health.md).
+
+## Related pages
+
+- [Soil health and soil quality restoration](../planning/soil-health.md)
+- [Curve number and TR-55](curve-number-tr55.md)
+- [Better site design and natural areas](../planning/better-site-design.md)
+- [Water quality volume and small storms](water-quality-volume.md)
+- [Low impact development hydrology](lid-hydrology.md)

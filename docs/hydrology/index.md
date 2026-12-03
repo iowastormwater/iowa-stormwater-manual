@@ -1,28 +1,27 @@
 # Hydrology overview and method selection
 
 This page explains the basic ideas of stormwater hydrology and tells designers which method to use
-for which job: peak flow for a pipe, runoff volume for a water quality practice, or a full
-hydrograph for a detention basin. Reviewers use it to check that the right method was used.
+for which job. Reviewers use it to check that the right method was used.
 
 !!! warning "Not yet updated"
-    This section still relies on old text (Chapter 3 Section 1, re-issued 2023 without content
-    changes). The outline below lists what the updated section should cover. Until it is written,
-    use the original text below or the original PDF with care. Where it conflicts with a current
-    chapter, the current chapter governs.
+    This section still relies on the old text (2.01; re-issued 2023 without content changes). The
+    proposed outline below shows what the updated section will cover. Where the old text conflicts
+    with a current chapter, the current chapter governs.
 
-## What the updated section should cover
+## Proposed outline
 
-**Key ideas in plain words**
+1. **Key ideas in plain words**: what controls runoff, and the main processes (interception,
+   depression storage, infiltration, rainfall excess).
+2. **Small storms and large storms**: water quality problems come from frequent small storms;
+   flooding from rare large ones.
+3. **Which method do I use?**: one table matching each purpose to a method and page, and an
+   interactive helper.
+4. **Methods and the Unified Sizing Criteria**: which method serves Rev, WQv, CPv, Qp and Qf.
+5. **Design storms and rainfall**: link Iowa design rainfall and larger storms.
+6. **Winter hydrology**: snowmelt, rain on snow and frozen ground, which acts almost like pavement.
+7. **Terms**: definitions move to the glossary with hover text.
 
-- KEEP: what controls runoff (rainfall, soils, cover, slope, imperviousness) and the main processes
-  (interception, depression storage, infiltration, rainfall excess).
-- MOVE: the definitions (travel time, time of concentration, hydrograph, unit hydrograph, peak
-  discharge, runoff volume) to the [glossary](../reference/glossary.md) with hover text. They are
-  repeated in 2.03, 2.04 and 2.06.
-- KEEP: small storms vs large storms: most water quality problems come from frequent small storms;
-  flooding from rare large ones. Link [water quality volume](water-quality-volume.md).
-
-**Which method do I use?** (one table, reconciled with the current chapters)
+## Which method to use
 
 | Purpose | Method | Page |
 | --- | --- | --- |
@@ -34,48 +33,62 @@ hydrograph for a detention basin. Reviewers use it to check that the right metho
 | Large or complex systems, regional detention | Continuous simulation (SWMM, HEC-HMS) | [Modeling software](modeling-software.md) |
 | Ungaged streams, larger watersheds | USGS regression equations and StreamStats | *(proposed addition)* |
 
-- ADD: an interactive "Which method?" helper: inputs are area, purpose (peak, volume or storage) and
-  imperviousness; output is the method and links. *(proposed addition)*
-- UPDATE: map each method to the current [Unified Sizing Criteria](unified-sizing-criteria.md)
-  (Rev, WQv, CPv for the {{ v('cpv_storm_return_yr') }} storm, Qp for the {{ v('qp_storms_yr') }}
-  storms, Qf for the {{ v('qf_storms_yr') }} storms). The 2009 table still shows the old "Qp5".
-
-**Design storms and rainfall**
-
-- Link [Iowa design rainfall](rainfall.md) (NOAA Atlas 14 now, Atlas 15 next) and
-  [larger storms](../planning/principles/larger-storms.md).
-
-**Winter hydrology** :material-snowflake:
-
-- ADD: a short section on snowmelt, rain on snow and frozen ground. Frozen soil behaves almost like
-  pavement; infiltration credits do not hold when the ground is frozen; spring runoff can exceed
-  design assumptions. Link [winter](../planning/principles/winter.md). *(proposed addition)*
-
-## What the current text says
+## Key points from the current text
 
 - (old text) Endorsed methods: Rational, NRCS TR-55/WinTR-55, USGS regression equations, small-storm
   methods (WQv), LID hydrology and water balance.
-- (old text) Rational method: up to 160 acres for planning and 60 acres for final design; Modified
-  Rational up to 20 acres when routing is needed. These limits disagree with other chapters (open
-  issue). Replaced by a current chapter: 3.01 (2019) says the Modified Rational method is not used
-  for any detention design.
+- (old text) Rational method up to 160 acres for planning and 60 acres for final design; Modified
+  Rational up to 20 acres. These limits disagree with other chapters (open issue).
+- Replaced by a current chapter: the Modified Rational method is not used for any detention design
+  (3.01, 2019).
 - (old text) TR-55 for drainage areas up to 2,000 acres; TR-20 above that.
-- (old text) The Rational method should not be used for storage design.
-- (old text) Small storms are under about 1-1.5 in; "minor" storms 2- to 10-year; "major" storms over
-  10-year.
-- Replaced by a current chapter: Table C3-S1-1 lists "Qp5" for overbank control; the current
-  criterion is the {{ v('qp_storms_yr') }} storms, each held to the same-event natural rate (3.01,
-  2019; 1.04, 2024).
+- (old text) Small storms are under about 1-1.5 in; "minor" storms are 2- to 10-year; "major" storms
+  are over 10-year.
+- Replaced by a current chapter: overbank control is the {{ v('qp_storms_yr') }} storms held to the
+  natural rate (3.01, 2019; 1.04, 2024), not "Qp5".
 
-## Updates needed
+## Main updates needed
 
 - Medium priority: short and conceptual, but its conflicting area limits spread into other pages.
-- One set of area limits for the Rational method (open contradiction).
-- USGS regression equations are endorsed but never explained; add a link to StreamStats and the
-  current Iowa USGS report, or drop them.
-- "Water balance" is listed as a method but covered only in [water balance](../components/water-balance.md).
-- Stale cross-references ("Section 2C-7", "Figure C3-S6-3").
-- Gaps: winter hydrology, larger storms and changing rainfall.
+- Set one area limit for the Rational method (open contradiction).
+- Explain the USGS regression equations (link StreamStats and the current Iowa USGS report) or drop
+  them.
+- Add winter hydrology and larger storms.
+- Move repeated definitions (also in 2.03, 2.04 and 2.06) to the glossary.
+
+??? info "Detailed notes for the writers"
+    **Criteria mapping**
+
+    - Rev, WQv, CPv for the {{ v('cpv_storm_return_yr') }} storm, Qp for the {{ v('qp_storms_yr') }}
+      storms, Qf for the {{ v('qf_storms_yr') }} storms. The 2009 table (Table C3-S1-1) still shows
+      "Qp5".
+    - Link [Unified Sizing Criteria](unified-sizing-criteria.md).
+
+    **Tools**
+
+    - "Which method?" helper: inputs are area, purpose (peak, volume or storage) and imperviousness;
+      output is the method and links. *(proposed addition)*
+
+    **Definitions**
+
+    - Travel time, time of concentration, hydrograph, unit hydrograph, peak discharge and runoff
+      volume go to the [glossary](../reference/glossary.md).
+
+    **Winter** :material-snowflake: *(proposed addition)*
+
+    - Infiltration credits do not hold when the ground is frozen; spring runoff can exceed design
+      assumptions. Link [winter](../planning/principles/winter.md).
+
+    **Rainfall**
+
+    - Link [Iowa design rainfall](rainfall.md) (NOAA Atlas 14 now, Atlas 15 next) and
+      [larger storms](../planning/principles/larger-storms.md).
+
+    **Cleanup**
+
+    - "Water balance" is listed as a method but covered only in
+      [water balance](../components/water-balance.md).
+    - Stale cross-references ("Section 2C-7", "Figure C3-S6-3").
 
 ## Related pages
 

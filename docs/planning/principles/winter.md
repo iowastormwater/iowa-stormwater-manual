@@ -1,74 +1,97 @@
 # Winter operations and low-salt design
 
-Iowa practices spend a third of the year cold, frozen or snow-covered. Winter has to shape design
-from the start: where snow goes, how much salt a site will need, which plants and media survive
-chloride, and whether inlets and outlets keep working when frozen. Every practice page builds these
-questions into its siting, design, vegetation and maintenance sections. This page holds the shared
-guidance they link to.
+Iowa practices spend a third of the year cold, frozen or snow-covered. This page holds the shared
+guidance on snow storage, salt use, salt-tolerant materials and frozen inlets and outlets that every
+practice page links to. Designers, property managers, plow contractors and city staff all use it.
 
-!!! info "This page is an outline"
-    The original manual has almost no winter guidance. "Salt" and "chloride" appear zero times in
-    sections 9.08 through 9.13. Only permeable pavement (8) has a winter section, and native
-    landscaping (11) has a salt-tolerant plant list. The headings below are the proposed content,
-    to be written with the committee.
+!!! warning "Not yet updated"
+    This is a new section. The proposed outline below shows what it will cover. The original manual
+    has almost no winter guidance.
 
-## Why it matters
+## Proposed outline
 
-*Chloride does not settle, filter or break down. Once salt is applied, it ends up in streams,
-lakes or groundwater. Stormwater practices cannot remove it, so the only control is to use less.
-Winter sand is often the largest sediment load reaching pretreatment practices.*
+1. **Why it matters**: chloride does not settle, filter or break down, so the only control is to use
+   less salt; winter sand is often the largest sediment load reaching pretreatment.
+2. **Design the site to need less salt**: grading that keeps meltwater off walks, shade analysis,
+   permeable pavement, covered entries, and a snow storage plan.
+3. **Snow storage**: where snow may and may not go, and where its meltwater drains.
+4. **Chloride and groundwater**: when infiltration practices should not get salty runoff, and chloride
+   in ponds and wetlands.
+5. **Materials, media and plants**: salt-tolerant plants by zone, freeze-thaw resistant media, and
+   freeze-proof inlets, outlets and underdrains.
+6. **Winter operations and maintenance**: plowing near practices, deicer choice and rates, no sand on
+   permeable pavement, spring clean-out, and smart salting training.
+7. **Winter cost-benefit calculator**: what a low-salt design saves over its life.
+8. **How each practice addresses winter**: where winter appears on each practice group's pages.
 
-## Design the site to need less salt
+## Key points from the current text
 
-- *Grading and drainage that keep meltwater off walks and drives, so it doesn't refreeze.*
-- *Shade and building-shadow analysis for parking and walks.*
-- *Permeable pavement, which drains meltwater and typically needs less deicer.*
-- *Heated or covered entries where foot traffic is high.*
-- *A snow storage plan on the site plan, sized for the paved area.*
+- "Salt" and "chloride" appear zero times in sections 9.08 through 9.13.
+- Only permeable pavement (8) has a winter section.
+- Native landscaping (11) has a salt-tolerant plant list: see
+  [Tolerance for salt and ice melt](../vegetation.md#tolerance-for-salt-and-ice-melt).
+- No stormwater practice removes dissolved chloride.
 
-## Snow storage
+## Main updates needed
 
-- *Where snow may and may not be stored: keep it off infiltration and filtration practices,
-  forebays and permeable pavement.*
-- *Where meltwater from storage areas should drain: to pretreatment, never directly to an
-  infiltration practice.*
+- Write the page with the committee; it has no source text.
+- Add salt-tolerant plant lists by practice zone, starting from the native landscaping list.
+- Set minimum orifice sizes and freeze-proof intake details.
+- Build the winter cost-benefit calculator the lead requested.
+- Work the guidance into each practice's siting, design, vegetation and maintenance sections, as on
+  the [sample converted page](../../pretreatment/catch-basin-sumps.md).
 
-## Chloride and groundwater
+??? info "Detailed notes for the writers"
+    **Design the site to need less salt**
 
-- *When infiltration practices should not receive salt-laden runoff: wellhead protection areas,
-  shallow aquifers, karst.*
-- *Chloride in wet ponds and wetlands: stratification, and effects on aquatic life.*
+    - Grading and drainage that keep meltwater off walks and drives so it does not refreeze.
+    - Shade and building-shadow analysis for parking and walks.
+    - Permeable pavement, which drains meltwater and typically needs less deicer.
+    - Heated or covered entries where foot traffic is high.
+    - A snow storage plan on the site plan, sized for the paved area.
 
-## Materials, media and plants
+    **Snow storage**
 
-- *Salt-tolerant plant lists by practice zone. Start with [Tolerance for salt and ice melt](../vegetation.md#tolerance-for-salt-and-ice-melt) on the native landscaping page.*
-- *Media and aggregates that resist freeze-thaw damage.*
-- *Freeze-proof inlets, outlets, orifices and underdrains, including minimum orifice sizes and
-  submerged or reverse-slope intakes.*
+    - Keep snow off infiltration and filtration practices, forebays and permeable pavement.
+    - Drain meltwater from storage areas to pretreatment, never directly to an infiltration practice.
 
-## Winter operations and maintenance
+    **Chloride and groundwater**
 
-- *Plowing near practices: blade type, curb stops, marking practice edges.*
-- *Deicer selection and application rates; calibrated equipment; brine pre-wetting and anti-icing.*
-- *No sand on permeable pavement.*
-- *Spring clean-out of winter sand from sumps, forebays and pavements.*
-- *Smart salting training for contractors and property managers.*
+    - No salty runoff to infiltration in wellhead protection areas, over shallow aquifers or in karst
+      (see [groundwater protection](groundwater.md)).
+    - Chloride in wet ponds and wetlands: stratification and effects on aquatic life.
 
-## Winter management cost-benefit calculator
+    **Materials**
 
-*A planned tool comparing salt, sand, labor and maintenance costs for different site layouts and
-winter practices. It will show what a low-salt design saves over its life.*
+    - Media and aggregates that resist freeze-thaw damage.
+    - Freeze-proof inlets, outlets, orifices and underdrains, including minimum orifice sizes and
+      submerged or reverse-slope intakes.
 
-## How each practice addresses winter
+    **Operations**
 
-| Practice group | Where winter appears on its page |
-| --- | --- |
-| Pretreatment | Sizing for winter sand; spring clean-out; frozen sumps; plow damage to strips |
-| Conveyance | Ice in step pools; salt-tolerant bank plantings; sand filling pools |
-| Infiltration | Chloride to groundwater; snow storage exclusion; frozen-ground performance; no sand on permeable pavement |
-| Filtration | Salt-tolerant media and plants; frozen underdrains and outlets |
-| Detention | Snow storage in basins; chloride in permanent pools; outlet icing |
-| Capture and reuse | Tank and pipe freeze protection; winter shutdown |
+    - Plowing near practices: blade type, curb stops, marking practice edges.
+    - Deicer selection and application rates; calibrated equipment; brine pre-wetting and anti-icing.
+    - Spring clean-out of winter sand from sumps, forebays and pavements.
 
-The [sample converted page](../../pretreatment/catch-basin-sumps.md) shows winter items worked into
-each design criterion.
+    **Calculator**
+
+    - Compares salt, sand, labor and maintenance costs for different site layouts and winter practices.
+
+    **How each practice addresses winter**
+
+    | Practice group | Where winter appears on its page |
+    | --- | --- |
+    | Pretreatment | Sizing for winter sand; spring clean-out; frozen sumps; plow damage to strips |
+    | Conveyance | Ice in step pools; salt-tolerant bank plantings; sand filling pools |
+    | Infiltration | Chloride to groundwater; snow storage exclusion; frozen-ground performance; no sand on permeable pavement |
+    | Filtration | Salt-tolerant media and plants; frozen underdrains and outlets |
+    | Detention | Snow storage in basins; chloride in permanent pools; outlet icing |
+    | Capture and reuse | Tank and pipe freeze protection; winter shutdown |
+
+## Related pages
+
+- [Groundwater protection](groundwater.md)
+- [Native landscaping and vegetation](../vegetation.md)
+- [Cost and life-cycle](cost.md)
+- [Maintenance and ownership](maintenance.md)
+- [Catch basin sumps (worked example)](../../pretreatment/catch-basin-sumps.md)

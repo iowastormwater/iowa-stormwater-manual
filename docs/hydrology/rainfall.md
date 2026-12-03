@@ -1,93 +1,109 @@
 # Iowa design rainfall
 
-This page is the one source of design rainfall depths and intensities for every page and
-calculator in the manual. Designers use it to look up the storm they must design for; reviewers use
-it to check the numbers. When NOAA Atlas 15 is adopted, the values change here and everywhere at
-once.
+This page is the one source of design rainfall depths and intensities for every page and calculator
+in the manual. Designers use it to look up the storm they must design for; reviewers use it to check
+the numbers.
 
 !!! warning "Not yet updated"
-    This section still relies on old text (Chapter 3 Section 2; data from 2013-2015, re-issued 2023).
-    The outline below lists what the updated section should cover. Until it is written, use the
-    original text below or the original PDF with care. Where it conflicts with a current chapter, the
-    current chapter governs. NOAA Atlas 14 is the adopted rainfall source; Bulletin 71 and TP-40
-    values found in other old chapters are no longer used.
+    This section still relies on the old text (2.02; data from 2013-2015, re-issued 2023). The
+    proposed outline below shows what the updated section will cover. Where the old text conflicts
+    with a current chapter, the current chapter governs. NOAA Atlas 14 is the adopted rainfall
+    source; Bulletin 71 and TP-40 values in other old chapters are no longer used.
 
-## What the updated section should cover
+## Proposed outline
 
-**Rainfall data (the data page)**
+1. **Rainfall data**: NOAA Atlas 14 Volume 8 depths and intensities for Iowa's nine climate sections,
+   stored once with source and date, with the table errors fixed.
+2. **Rainfall lookup tool**: NOAA Atlas 14 depths by county (Atlas 15 when published), being added at
+   [rainfall lookup](../tools/rainfall.md). Every other calculator will use it.
+3. **Regional averages or point values**: whether designers may or must use NOAA point values.
+4. **Design storms and risk**: return period and annual chance in plain words, with a small
+   calculator.
+5. **Typical design return periods**: storm sewers, culverts and detention, deferring conveyance to
+   SUDAS.
+6. **Rainfall distribution**: which NRCS distribution to use with Atlas 14.
+7. **Atlas 15 and changing rainfall**: a version box and the adoption plan.
+8. **Snowmelt and rain on snow**: Atlas 14 depths are rainfall only; frozen ground and spring melt are
+   separate risks.
 
-- KEEP: NOAA Atlas 14 Volume 8 (2013) as the adopted source. Store every depth once in
-  `data/values/` with the source version and date, so pages and calculators read the same numbers.
-- KEEP: the nine climate sections and the regional depth and intensity tables (5-minute to 10-day,
-  1- to 500-year), after fixing the known table errors (see open issues).
-- ADD: central Iowa (Section 5) 24-hour depths as the default example values: 1-year
-  {{ v('rainfall_24hr_1yr_central_in') }}, 2-year {{ v('rainfall_24hr_2yr_central_in') }},
-  10-year {{ v('rainfall_24hr_10yr_central_in') }}, 100-year {{ v('rainfall_24hr_100yr_central_in') }}.
-- DECIDE (committee): may or must designers use NOAA point values (PFDS) instead of the regional
-  averages? (open issue on regional vs point values).
-- ADD: an interactive Iowa design rainfall lookup: click a county or map point, get depth and
-  intensity for any duration and return period, download CSV. Every other calculator uses it.
-  *(proposed addition)*
+## Values in use
 
-**Design storms and risk**
+Central Iowa (Section 5) 24-hour depths, NOAA Atlas 14:
 
-- KEEP: return period and annual exceedance probability, with the Poisson table rewritten as a plain
-  "chance in N years" statement and a small calculator.
-- KEEP: typical design return periods (storm sewers 2- to 10-year, culverts 25- to 50-year,
-  detention per the [Unified Sizing Criteria](unified-sizing-criteria.md)); defer conveyance to SUDAS.
-- UPDATE: rainfall distribution. The old text says NRCS Type II for Iowa. With Atlas 14, NRCS has
-  Atlas-14-based distributions; state which to use (open issue, confirm with NRCS Iowa).
-- KEEP: continuous simulation for systems over 1 square mile and regional detention (link
-  [modeling software](modeling-software.md)).
+| Storm | Depth |
+| --- | --- |
+| 1-year | {{ v('rainfall_24hr_1yr_central_in') }} |
+| 2-year | {{ v('rainfall_24hr_2yr_central_in') }} |
+| 10-year | {{ v('rainfall_24hr_10yr_central_in') }} |
+| 100-year | {{ v('rainfall_24hr_100yr_central_in') }} |
+| Water quality storm (statewide) | {{ v('wq_rainfall_in') }} |
 
-**The water quality storm**
+## Key points from the current text
 
-- MOVE: the {{ v('wq_rainfall_in') }} water quality storm and the Ames analysis to
-  [water quality volume](water-quality-volume.md); say it once there.
-- UPDATE: the analysis rests on one gauge (Ames, 1960-2006). Commission a multi-station analysis
-  with current data, and check whether the 90th percentile storm has grown (open issue).
+- (2015 tables) Depths are averages of Atlas 14 values at county seats in each of nine climate
+  sections (from SUDAS 2015). Statewide 100-year 24-hour depths range from 7.12 in (Section 5) to
+  7.99 in (Section 7, southwest); central Iowa 500-year is 9.37 in.
+- (old text) Water quality storm: at Ames (1960-2006), 90.6% of storms over 0.1 in are 1.25 in or
+  less, so 1.25 in is used statewide. This moves to [water quality volume](water-quality-volume.md).
+- (old text) Typical return periods: storm sewers 2- to 10-year (5-year most common), culverts 25- to
+  50-year, detention per the [Unified Sizing Criteria](unified-sizing-criteria.md). Minimum duration
+  for storm sewers 5 minutes.
+- (old text) Use the NRCS Type II 24-hour distribution in Iowa (open issue with Atlas 14).
+- (old text) Use continuous simulation for systems over 1 square mile and regional detention.
 
-**Atlas 15 and changing rainfall**
+## Main updates needed
 
-- ADD: a version box: "Atlas 14 Volume 8 (2013); will be replaced by Atlas 15". Explain the plan
-  for adopting Atlas 15 on [larger storms](../planning/principles/larger-storms.md).
+- **High priority.** This is the data foundation for every calculator, it has known table errors, and
+  Atlas 15 is coming.
+- Fix the table errors (see detailed notes).
+- Committee decisions: rainfall distribution with Atlas 14; regional averages vs point values.
+- Commission a multi-station water quality storm analysis with current data (open issue; it rests on
+  one Ames gauge).
+- Plan the move to Atlas 15 with [larger storms](../planning/principles/larger-storms.md).
+- Fix dead links and old names ("Soil Conservation Service" is now NRCS).
 
-**Winter** :material-snowflake:
+??? info "Detailed notes for the writers"
+    **Data**
 
-- ADD: Atlas 14 depths are rainfall only. Note snowmelt and rain-on-snow as separate risks (frozen
-  ground, early spring), and link [winter](../planning/principles/winter.md). *(proposed addition)*
+    - NOAA Atlas 14 Volume 8 (2013) supersedes Bulletin 71 (1992). Keep the regional depth and
+      intensity tables (5-minute to 10-day, 1- to 500-year).
+    - Store every depth once in `data/values/` with source version and date.
+    - Lookup tool: click a county or map point, get depth and intensity for any duration and return
+      period, download CSV. *(proposed addition)*
 
-## What the current text says
+    **Design storms**
 
-- (2013-2015 data) NOAA Atlas 14 Volume 8 (2013) supersedes Bulletin 71 (1992).
-- (2015 tables) Depths and intensities are averages of Atlas 14 values at county seats in each of
-  nine climate sections (taken from SUDAS 2015).
-- (old text) Central Iowa (Section 5) 24-hour depths: 1-year 2.67 in, 2-year 3.08 in, 10-year
-  4.46 in, 100-year 7.12 in, 500-year 9.37 in. Statewide 100-year 24-hour depths range from 7.12 in
-  (Section 5) to 7.99 in (Section 7, southwest).
-- (old text) Water quality storm: at Ames (1960-2006, events over 0.1 in), 90.6% of storms are
-  1.25 in or less, so 1.25 in is recommended statewide. Mean storm depth 0.62 in.
-- (old text) Typical return periods: storm sewers 2- to 10-year (5-year most common), culverts 25-
-  to 50-year, detention 25- to 100-year. Minimum duration for storm sewers 5 minutes.
-- (old text) Use the NRCS Type II 24-hour distribution in Iowa.
-- (old text) Continuous simulation is recommended for systems over 1 square mile and for regional
-  detention.
+    - Rewrite the Poisson table as plain "chance in N years" statements.
+    - Atlas-14-based NRCS distributions exist; confirm which to use with NRCS Iowa (open issue).
+    - Link continuous simulation to [modeling software](modeling-software.md).
 
-## Updates needed
+    **Water quality storm** (move to [water quality volume](water-quality-volume.md))
 
-- **High priority**: the data foundation for every calculator, with known table errors and
-  Atlas 15 coming.
-- Table errors: the Section 8 1-hour row repeats the 30-minute row from the 5-year column on; the
-  Section 5 30-minute 50-year value is printed "234" (2.34); Section 2 6-hour 10-year "3.6"; a
-  misaligned Section 7 intensity; the note points to the wrong table.
-- Distribution to use with Atlas 14 (open issue).
-- Regional averages vs point values (open issue).
-- Single-gauge water quality storm (open issue); period of record differs between 2.02 and 3.02.
-- Mean storm depth 0.62 in (Ames) vs 0.57 in (Des Moines) (open issue).
-- Dead links (NCDC, Iowa Mesonet climodat, NRCS directives, the old PFDS address); "Soil
-  Conservation Service" is now NRCS; a missing heading on the abstraction text.
-- Other old chapters still use Bulletin 71 depths (rational, hydrographs, LID hydrology); those drop
-  out under the lead's rule.
+    - Check whether the 90th percentile storm has grown (open issue).
+    - Period of record differs between 2.02 and 3.02. Mean storm depth 0.62 in (Ames) vs 0.57 in
+      (Des Moines) (open issue).
+
+    **Atlas 15**
+
+    - Version box: "Atlas 14 Volume 8 (2013); will be replaced by Atlas 15".
+
+    **Winter** :material-snowflake: *(proposed addition)*
+
+    - Note snowmelt and rain on snow as separate risks; link [winter](../planning/principles/winter.md).
+
+    **Table errors** (superseded on conversion)
+
+    - The Section 8 1-hour row repeats the 30-minute row from the 5-year column on.
+    - Section 5 30-minute 50-year value printed "234" (2.34).
+    - Section 2 6-hour 10-year "3.6"; a misaligned Section 7 intensity; the note points to the wrong
+      table.
+
+    **Cleanup**
+
+    - Dead links: NCDC, Iowa Mesonet climodat, NRCS directives, the old PFDS address. A missing heading
+      on the abstraction text.
+    - Other old chapters still use Bulletin 71 depths (rational, hydrographs, LID hydrology); those
+      drop out under the lead's rule.
 
 ## Related pages
 

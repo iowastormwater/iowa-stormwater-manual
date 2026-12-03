@@ -1,694 +1,574 @@
+---
+title: Stormwater management plan
+description: What a stormwater management plan (SWMP) contains, who prepares and seals it, the standard tables and appendices, and how it ties to the construction plans. Includes the Word template.
+---
+
 # Stormwater management plan
 
-Required plan contents, standard tables and the plan template.
+A stormwater management plan (SWMP) is the design report for a project's stormwater practices and conveyance. It
+describes the project, the site before and after, the methods used to size storm sewers, culverts and best management
+practices (BMPs), and the results. Reviewers working for the local jurisdiction use it to decide whether the proposed
+improvements generally comply with local requirements.
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+This page sets a standard order and content, so reviewers find the same information in the same place in every plan.
+The same format also serves agencies that review projects for grant funding.
+
+!!! abstract "At a glance"
+
+    | | |
+    | --- | --- |
+    | **When** | Any project that designs stormwater management practices or conveyance. Jurisdictions may require one with large-scale master plans, preliminary plats, site plans or construction documents. |
+    | **Who prepares it** | A licensed professional engineer, the Engineer of Record, who signs, dates and seals it. |
+    | **Who reviews it** | The local jurisdiction, under its own review process, plus any agency funding the project. |
+    | **Contents** | Ten parts (I to X), up to 19 standard tables, and appendices A to K. See [Plan contents](#plan-contents). |
+    | **Template** | [Download the SWMP template (Word)](https://www.iowadnr.gov/media/7418/download), Iowa DNR, 2020. |
+    | **Does not replace** | Other federal, state or local permits: dam construction, floodplain, NPDES, local construction site erosion and sediment control (COSESCO), Section 404 and others. |
+    | **Winter** | Not covered in 1.05. This page adds snow storage, salt-sensitive practices and winter maintenance as plan items. *(proposed addition)* |
 
-<!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
+## Preparing and reviewing the plan
 
-## Original text (unedited)
+### The Engineer of Record
 
-!!! warning "Unedited text from the original manual"
-    This is the text of the original section, pulled in automatically so reviewers can see where
-    the content lands in the new structure. It has **not** been edited, checked or reorganized, and
-    it may contain extraction errors. Tables, equations and figures do not convert well, and some
-    table values and figure labels are left out on purpose (only text confirmed visible on the page
-    is kept). Use the **PDF page** links to see the original page. Numbers here are not linked to the
-    [design values register](../reference/design-values.md), and contradictions in this text are
-    tracked in the [contradictions register](../reference/contradictions.md).
+The SWMP is prepared by the Engineer of Record for the project. The engineer:
+
+- Performs all analyses by accepted methods, such as those in this manual, [SUDAS](https://iowasudas.org) and other
+  standards the local jurisdiction or review authority accepts for the project type.
+- Verifies that all data used are correct, fit the site, and match local requirements and the guidance in this manual,
+  SUDAS and other applicable standards.
+- Attaches a **cover sheet** with at least:
+    1. Project name, address and city or county (local jurisdiction).
+    2. Any project ID number assigned by the jurisdiction.
+    3. The firm or agency preparing the report.
+    4. The owner or client who authorized the report.
+    5. The engineer's signed, dated and sealed certification, complying with Iowa Administrative Code 193C-6.1(542B).
+       Draft or preliminary versions need not be signed if the page with the seal is clearly marked "PRELIMINARY".
+- Includes a **table of contents** listing the parts below and every appendix.
+- Addresses **every** heading in the outline. If a heading does not apply, says so, with a short reason where useful.
+- Puts detailed calculations and supporting information in **appendices** attached to the SWMP.
 
-### From 1.05 Stormwater Management Plan (2020)
+!!! info "Wording"
+
+    1.05 says the SWMP "shall be prepared by the Engineer of Record" and uses "will" for the engineer's duties.
+    Elsewhere the manual calls itself a guideline, not a standard. How firm this wording should be is an open
+    question for the committee (C-061). Local ordinances decide what is required.
 
-[Open the original PDF](https://www.iowadnr.gov/media/7366/download?inline)
+### Review by the jurisdiction
 
-*[PDF page 1](https://www.iowadnr.gov/media/7366/download?inline#page=1)*
-
-#### iowa  stormwater
-
-#### management manual
-
-#### 1.05 Stormwater
-
-*[PDF page 2](https://www.iowadnr.gov/media/7366/download?inline#page=2): table of contents, not imported.*
-
-*[PDF page 3](https://www.iowadnr.gov/media/7366/download?inline#page=3)*
-
-#### 1.05-1 PURPOSE
-
-A Stormwater Management Plan (SWMP) should be prepared for any project that includes the design of stormwater management practices or conveyance facilities. Local jurisdictions may require SWMPs to be submitted with large-scale master plans, preliminary plats and site plan submittals. They may also be prepared to accompany construction documents for the design of stormwater management or conveyance facilities.
-
-The SWMP will be prepared by a licensed professional engineer to describe the general nature of the project and the methods used to design storm sewers, culverts and best management practices (BMPs). The SWMP will be used by reviewers working on behalf of local jurisdictions to determine if the proposed improvements are in general compliance with local requirements.
-
-The purpose of this section is to outline the information that needs to be included in the SWMP and how that information can be organized. This will aid reviewers by presenting information in an organized and standardized fashion, making it easier to determine that plans are complete, with all information required for review and a common location where various pieces of design information can be found.
-
-The format of the SWMP outlined by this section is primarily intended to aid in review of plans by local jurisdictions and other agencies which may need to review plans to determine if practices meet the requirements of grant funding programs. Preparation of this report does not waive or satisfy any other federal, state or local permit requirements, which may require additional information or studies to be prepared (e.g., dam construction, floodplain, NDPES, COSESCO, 404 permitting, etc.).
-
-*[PDF page 4](https://www.iowadnr.gov/media/7366/download?inline#page=4)*
-
-#### 1.05-2 INSTRUCTIONS
-
-1\. The Stormwater Management Plan (SWMP) shall be prepared by the Engineer of Record for the project. a. They will be responsible for preforming all analyses according to accepted methods such as those described within ISWMM, the Statewide Urban Design Standards and Specifications (SUDAS) and other standards as acceptable to the local jurisdiction or review authority, based on project type.
-
-b. It is the responsibility of the Engineer to verify that all data used to prepare the SWMP is correct and appropriate based on site conditions and in alignment with local requirements and design guidance in ISWMM, SUDAS and other applicable standards.
-
-c. The Engineer will attach a cover sheet to the SWMP, which will include at a minimum:
-
-i. The project name, address and city/county (local jurisdiction)
-
-ii. Any project ID number assigned by the local jurisdiction
-
-iii. The firm or agency preparing the report
-
-iv. The owner or client that has authorized preparation of the report
-
-v. An Engineer’s signed, dated and sealed certification, complying with Iowa Administrative Code 193C-6.1(542B); draft or preliminary versions of reports may not be signed if they are clearly marked “PRELIMINARY” on the page which includes the Engineer’s seal
-
-d. The SWMP will include a table of contents, including the items referenced in Section 1.05-3 and noting all Appendices which include more detailed design calculations and reference information.
-
-e. The SWMP should be complete and address all topics referenced in the outline. If a certain heading within the outline does not apply to a project, the SWMP should note that it is not applicable and offer a brief explanation if appropriate.
-
-f. More technical information detailing design calculations and supporting information will be organized into Appendices and attached as part of the SWMP.
-
-2\. The jurisdiction or review agency will develop a process to receive and review the SWMP. a. The review will determine if the SWMP is consistent with locally adopted design standards and requirements. This does not constitute full acceptance of the improvement plans, alignments, grades or other project design elements.
-
-b. The Engineer of Record maintains sole responsibility for project design and all calculations presented within the SWMP.
-
-3\. When reporting routing calculation results, values may be rounded to an appropriate number of significant digits. This is left to the discretion of the designer, but it is suggested that smaller values such as flow rate (when reported in cfs) be rounded to the nearest 0.01 when values are under 1, to the nearest 0.1 when values are under 10 and to the nearest whole number in all other cases. Flow volumes (when reported in cubic feet) may be rounded to the nearest 100 when values are below 10,000, to the nearest 1,000 when values are below 100,000 and to the nearest 10,000 in all other cases.
-
-*[PDF page 5](https://www.iowadnr.gov/media/7366/download?inline#page=5)*
-
-#### 1.05-3 CONTENT
-
-The Stormwater Management Plan (SWMP) should include the following information and be organized in this manner, unless amended by the local jurisdiction:
-
-#### I. PROJECT DESCRIPTION
-
-Provide a basic description of the project and its purpose.
-
-Include a summary of local jurisdictional stormwater management requirements.
-
-Indicate if the proposed project considers future development plans within the watershed being studied (e.g., are the practices being designed at this time intended to manage runoff from future phases, or are additional practice planned to be implemented later?). Detail to what extent existing upstream or downstream stormwater practices were considered as part of the project.
-
-Describe how runoff from upstream off-site areas is being considered (e.g., are these flows being detained or are adjustments being made to pass these flows through the practice?).
-
-Complete Table 1.05-3.1 with information based on local site and watershed conditions. If the project will drain to multiple outfall locations, provide a separate column for each.
-
-#### TABLE 1.05-3.1: Existing Site Conditions
-
-#### NOTE
-
-Parameter  
-Unit  
-Watershed #1  
-Watershed #2
-
-On-Site Area acres
-
-Upstream Off-Site Area acres
-
-Throughout this report, if more than one table of a given type is needed, add a letter suffix to the table number (e.g., 1a, 1b, etc.)
-
-Direct Discharge Area acres
-
-For developments draining to more than one location or BMP, provide separate tables for the watershed area draining to each location.
-
-#### II. SUMMARY OF PROJECT IMPACTS
-
-Provide a quick summary of the expected hydrologic changes and management practices to be used to mitigate negative impacts. Be aware that information to be provided in greater detail later in this report will be needed to complete this table.
-
-For more information on release  
-rate adjustments, look ahead to  
-Part III.G, Part IV.B and Part V.C of  
-this plan.
-
-Complete Table 1.05-3.2 with information based on project stormwater calculations. Values in the “Required” column should be based on local jurisdictional application of ISWMM and account for release rate adjustments for upstream off-site and/or direct discharge runoff.
-
-*[PDF page 6](https://www.iowadnr.gov/media/7366/download?inline#page=6)*
-
-#### TABLE 1.05-3.2: Stormwater Management Summary
-
-*(Figure or table text: BMP Name or Identification; Required (1) Provided; Recharge Volume (1); Water Quality Volume (1))*
-
-CPv 1-year Maximum Peak Release Rate (at outlet)
-
-Max. Storage—site watershed total (in watershed-inches)
-
-High-Water Elevation within Stormwater BMP
-
-10-year Maximum Peak Release Rate (at outlet)
-
-Max. Storage—site watershed total (in watershed-inches)
-
-High-Water Elevation within Stormwater BMP
-
-100-year Maximum Peak Release Rate (at outlet)
-
-Max. Storage—site watershed total (in watershed-inches)
-
-High-Water Elevation within Stormwater BMP
-
-Auxiliary Spillway Elevation
-
-Crest of Dam Elevation
-
-1\. For watershed area to be treated by the BMP. Refer to Part V.C of the SWMP for calculations for allowable release rates.
-
-#### III. PRE-PROJECT CONDITIONS
-
-A. SOIL CONDITIONS
-
-1\. Soil Types and Hydrologic Soil Groups Provide a brief description of site soil conditions including drainage characteristics. Use the best available information for the project site based on geotechnical reports or county soil maps. Relevant soil maps should be included in Appendix F.
-
-Complete Table 1.05-3.3 based on site conditions.
-
-TABLE 1.05-3.3: Site Soil Properties  
-Soil Classification  
-Area (acres)  
-Hydrologic Soil Group (HSG)
-
-Site Total
-
-2\. Depth to Water Table Include details about seasonal groundwater levels (can influence grading, buildings, infiltrative practices).
-
-*[PDF page 7](https://www.iowadnr.gov/media/7366/download?inline#page=7)*
-
-3\. Presence of Hydric Soils List any areas or soil types with hydric soil properties.
-
-4\. Soil Conditions for Infiltration-Based Practices Describe supporting information or tests used to project subsoil infiltration rates (if applicable). Provide estimated infiltration and percolation rates or hydraulic conductivities of surface and subsurface soils. Are there potential sites that have sandy soils with high percolation rates? Refer to ISWMM Section 7.02 as applicable.
-
-5\. Bedrock or Karst Topography Note conditions such as the depth to bedrock or the presence of Karst topography, based on information from soil surveys or geotechnical reports.
-
-B. SITE VEGETATION
-
-Provide a general description of existing surface conditions. Briefly describe existing surface vegetation (farmstead, row crops, woodlands, native prairie, savanna, etc.).
-
-For woodland areas or native prairie, provide a general description of the woodland area (e.g., volunteer growth, small-diameter trees, larger mature trees, invasive species, restored prairie, historic prairie remnant, etc.). Include a brief overview of any information about the presence of wetlands within the project area (e.g., National Wetland Inventory maps, delineation report, etc.).
-
-C. TOPOGRAPHY AND GENERAL DRAINAGE PATTERNS
-
-Include a brief description of site topography (slopes, ridgelines, drainage patterns). Note if any areas have critical or unstable slopes. Topographic maps may be included in Appendix E. Some jurisdictions may have sensitive-area ordinances or other restrictions related to surface slopes, which may need to be included in the response to this topic.
-
-D. EXISTING STREAMS AND FLOODPLAINS
-
-1\. Streams or Drainageways Passing through Site Identify any perennial or intermittent streams and/or concentrated flow paths that pass through the site work area.
-
-2\. Receiving Waters Identify the first uniquely named stream or waterbody located downstream of the project area. Note the approximate distance to that waterbody.
-
-3\. FEMA FIRM Panel Information Complete the information below for the site area:
-
-Map Number: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-
-Revision Date: MONTH DAY, YEAR
-
-The site is located within Zone \_\_\_\_ – \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_(Description)
-
-Source: FEMA Flood Map Service Center – www.msc.fema.gov/portal/home
-
-Attach maps in Appendix H.
-
-*[PDF page 8](https://www.iowadnr.gov/media/7366/download?inline#page=8)*
-
-4\. Floodplain Protection or Stream Buffer Requirements Note any expected protection requirements.
-
-#### NOTE
-
-5\. Floodplain or Stream Buffer Impacts Note any expected grading, obstructions or alterations within these areas and any mitigation or permit requirements. Note if proposed construction activities require any state or local floodplain construction permits. The designer may wish to review historical aerial photos or other maps to review historic stream locations if the project is along a perennial stream or river. Such maps may also be included in Appendix H.
-
-IDNR mapping resources can be found at: www.iowadnr.gov/ Conservation/Mapping-GIS
-
-E. HISTORIC (NATURAL) SITE CONDITIONS
-
-Describe historic (natural) site conditions. Note the Curve Number(s) or other rainfall loss parameters used to represent natural site conditions (refer to ISWMM Section 3.01 or as adopted by local jurisdictional ordinances or policies).
-
-F. EXISTING SITE CONDITIONS
-
-Describe existing site conditions, land uses and impervious surface coverage. These should specifically relate to factors which would be used to select site rainfall loss parameters. Refer to ISWMM Sections 2.05, 3.01 and 7.03 for additional information.
-
-Detailed calculations may be included in Appendices A and E.
-
-Adapt Table 1.05-3.4 with information as appropriate to reference the various land uses at a given site. Divide the site into separate watersheds when the site discharges to multiple outflow points or where multiple stormwater detention BMPs are proposed.
-
-TABLE 1.05-3.4: Existing Site Conditions  
-Parameter  
-Watershed #1  
-Watershed #2
-
-*(Figure or table text: Total Site Area acres; Row Crop Agriculture acres; Woodland acres; Natural acres; Lawns or Open Spaces acres; Impervious Surfaces acres; Impervious % %; Weighted Curve Number (1); Time of Concentration (1) minutes)*
-
-1\. May be changed to other relevant runoff loss parameter used in stormwater management modeling.
-
-G. CONTRIBUTING OFF-SITE DRAINAGE
-
-Detail the property of watershed areas where flows enter the project site and any stormwater management practices in those areas.
-
-*[PDF page 9](https://www.iowadnr.gov/media/7366/download?inline#page=9)*
-
-Adapt Table 1.05-3.5 with information as appropriate to reference the various land uses for upstream areas. List information about watersheds to different practices separately when multiple stormwater detention BMPs are proposed.
-
-#### TABLE 1.05-3.5: Upstream Off-Site Conditions (1)
-
-#### Parameter
-
-#### Watershed #1
-
-#### Watershed #2
-
-*(Figure or table text: Total Site Area acres; Row Crop Agriculture acres; Woodland acres; Natural acres; Lawns or Open Spaces acres; Impervious Surfaces acres; Impervious % %; Weighted Curve Number (2); Time of Concentration minutes)*
-
-1\. Separate tables may be required if both existing and future conditions are reviewed.
-
-2\. May be changed to other relevant runoff loss parameter used in stormwater management modeling.
-
-The characteristics of runoff from upstream off-site areas may influence the allowable outflow rates from stormwater practices. In some cases, upstream watershed characteristics may be expected to change over time. This may require looking at both existing and future conditions to understand how a new stormwater practice is expected to operate right after construction and in the foreseeable future. ISWMM Section 3.01-5 describes how inflow from off-site areas may be considered when determining site stormwater management requirements for various scenarios.
-
-Referring to that section, the following information may be used to determine allowable release rates when stormwater practices will receive flows from upstream, off-site areas (ISWMM Section 3.01-5.C has definitions of the various scenarios):
-
-##### Scenario A:
-
-CPv: Natural Upstream Off-Site Volume  +  Developed On-Site Volume (1)
-
-Developed Peak Rate for entire watershed (1)
-
-Qp and Qf: Natural Rate for entire watershed (no off-site information needed) (2)
-
-##### Scenario B:
-
-CPv: Existing Upstream Off-Site Rate and Volume + Developed On-Site Rate and Volume (1)
-
-Developed Peak Rate for entire watershed (1)
-
-Qp and Qf: Existing Upstream Off-Site Rate +  Natural Rate for on-site areas (2)
-
-Scenario C:  
-CPv:  
-Current:  
-Existing Upstream Off-Site Rate + Natural Rate for On-Site areas  
-Future:  
-Natural Upstream Off-Site Volume +  Developed On-Site Volume (1)
-
-Developed Peak Rate for entire watershed (1)
-
-Qp and Qf: Current: Existing Upstream Off-Site Rate +  Natural Rate for On-Site areas (2)
-
-Future: Natural Rate for entire watershed (no off-site information needed) (2)
-
-1\. Used in the calculation for the allowable release rate for extended detention of the CPv (see ISWMM Section 3.01).
-
-2\. Some jurisdictions may have other requirements for management of larger storm events (e.g., also not exceeding the 5-year existing rate). Refer to the local ordinance or policies for requirements.
-
-*[PDF page 10](https://www.iowadnr.gov/media/7366/download?inline#page=10)*
-
-Enter relevant data from the stormwater modeling output for upstream off-site areas into Table 1.05- 3.6. Complete a table of this type for areas which drain to each stormwater detention BMP or at every point of discharge from the project.
-
-#### TABLE 1.05-3.6: Upstream Off-Site Hydrologic Summary
-
-Natural  
-Existing  
-Rainfall Peak rate  
-Volume Peak rate  
-Volume Peak rate  
-Storm Event  
-CF  
-CF  
-CF
-
-*(Figure or table text: WQv 1.25; CPv 1-year; Qp 2-year; 5-year; 10-year; Qf 25-year; 50-year; 100-year; NOTE)*
-
-Relevant information from Table 6 should be used to calculate the allowable release rate from stormwater practices. A summary of how allowable release rates are calculated should be included in Part V.C of the SWMP. Details of these calculations can be incorporated into Appendix C.
-
-H. OTHER HISTORIC OR EXISTING SITE ISSUES OF NOTE
-
-Note any other environmentally sensitive resources, water quality issues or downstream conveyance limitations which were considered in project design.
-
-#### IV. PROPOSED SITE CONDITIONS
-
-A. OVERALL SITE PROPERTIES
-
-Describe proposed site conditions. Describe soil management and/or restoration conditions planned (which would relate to selection of CNs for open spaces—refer to ISWMM Section 7.03). Detailed calculations may be included in Appendices A and E.
-
-Adapt Table 1.05-3.7 with information as appropriate to reference the various land uses at a given site. Divide the site into separate watersheds when the site discharges to multiple outflow points, or where multiple stormwater detention BMPs are proposed.
-
-If no downstream conveyance limitations are identified, an assessment of downstream hydrologic conditions may not be required (unless requested by the jurisdiction). This may be true if outflow rates from the project are limited so that (1) the post-project peak release rates meet USC guidelines for extended detention of the CPv event, and (2) peak release rates for the Qp and Qf events are below those expected from on-site areas using a CN=58 and natural condition Tc. If such an analysis is required, summarize results in Part VIII of the SWMP and include relevant calculations in Appendix C. Refer to ISWMM Sections 3.01 and 9.07 for more information.
-
-*[PDF page 11](https://www.iowadnr.gov/media/7366/download?inline#page=11)*
-
-#### TABLE 1.05-3.7: Proposed Site Conditions
-
-#### Parameter
-
-#### Watershed #1
-
-#### Watershed #2
-
-*(Figure or table text: Total Site Area acres; Woodland acres; Natural acres; Lawns or Open Spaces acres; Impervious Surfaces acres; Impervious % %; Curve Number (1); Time of Concentration minutes)*
-
-1\. May be changed to other relevant runoff loss parameter used in stormwater management modeling.
-
-B. DIRECT DISCHARGE AREAS
-
-#### NOTE
-
-Refer to ISWMM Section 3.01-5.A for additional information.
-
-If there are site areas that will drain from the site without passing through a stormwater management practice, describe those in this part of the SWMP. Allowable outflow rates from on-site stormwater practices may need to be adjusted to offset for such flows. A summary of how allowable release rates are calculated should be included in Part V.3 of the SWMP. Details of these calculations can be incorporated into Appendix C.
-
-Adapt Table 1.05-3.8 with information as appropriate to reference the various land uses within watershed areas which leave the site area without passing through a stormwater water quality and/ or detention practice. Divide these areas by watersheds when the site discharges to multiple outflow points.
-
-#### TABLE 1.05-3.8: Direct Discharge Summary
-
-#### Parameter
-
-#### Area #1
-
-#### Area #2
-
-*(Figure or table text: Direct Discharge Area acres; Woodland acres; Natural acres; Lawns or Open Spaces acres; Impervious Surfaces acres; Impervious % %; Curve Number (1); Time of Concentration minutes)*
-
-1\. May be changed to other relevant runoff loss parameter used in stormwater management modeling.
-
-*[PDF page 12](https://www.iowadnr.gov/media/7366/download?inline#page=12)*
-
-#### V. STORMWATER MODELING INFORMATION
-
-A. STORMWATER MODEL(S) USED
-
-#### NOTE
-
-List the software programs used to simulate the stormwater model for the site area.
-
-B. PARAMETERS
-
-1\. Time of Concentration Note the method used to calculate times of concentration. Refer to ISWMM Section 2.03 for more information. Details of these calculations may be included in Appendices A and/or C.
-
-As per ISWMM, models for  
-stormwater detention routing  
-should be completed with software  
-using NRCS TR-55 computational  
-methods, unless another type of  
-model is approved by the local  
-jurisdiction.
-
-2\. Precipitation Describe the rainfall depths and distribution used for stormwater management and conveyance calculations. Refer to ISWMM Section 2.02 for rainfall values.
-
-Complete Table 1.05-3.9 with the rainfall values used for stormwater modeling for detention BMPs.
-
-#### TABLE 1.05-3.9: Design Rainfall Values
-
-#### Rainfall
-
-*(Figure or table text: 1-year; 2-year; 5-year; 10-year; 25-year; 50-year; 100-year; 500-year)*
-
-3\. Rainfall Losses List the runoff loss method and parameters used for stormwater models and calculations. Refer to ISWMM Sections 2.04 and 2.05, as applicable.
-
-Provide related tables of values, as needed.
-
-#### TABLE 1.05-3.10: Hydrologic Model Rainfall Losses
-
-#### Surface Cover
-
-#### Runoff Loss Coefficient
-
-*(Figure or table text: Natural Conditions; Row Crop Agriculture; Open Spaces; Impervious Surfaces)*
-
-*[PDF page 13](https://www.iowadnr.gov/media/7366/download?inline#page=13)*
-
-#### TABLE 1.05-3.11: Rational Method Runoff Coefficients
-
-*(Figure or table text: Surface Cover C Value; Open Spaces; Row Crop Agriculture; Impervious Surfaces; C. RELEASE RATE CALCULATIONS; NOTE)*
-
-For the site or subwatershed area, summarize how the allowable release rate was calculated. Generally, this will be based on local jurisdictional requirements, with appropriate adjustments to account for upstream off-site flow and direct discharge from on-site areas. Reference Part III.G and Part IV.B of the SWMP, as applicable. Detailed calculations may be included in Appendix C.
-
-Complete a table similar to the one below for each stormwater detention practice. Adapt table as needed to reflect project conditions.
-
-#### TABLE 1.05-3.12: Release Rate Calculation Summary
-
-Refer to ISWMM Section 3.01-5 for more\` information about adjustments to release rates to account for direct discharge of upstream off-site flows. When describing adjustments for off-site flows, identify which scenario is most applicable, based on the definitions in Section 3.01-5.C.
-
-#### Allowable Release
-
-#### Rate for On-Site
-
-#### Areas (CFS)
-
-#### Adjustment for
-
-#### Upstream Off-Site
-
-#### Areas (CFS)
-
-#### Deduction for Direct
-
-#### Discharge from
-
-#### On-Site Areas (CFS)
-
-#### Adjusted Allowable
-
-#### Release Rate from
-
-#### Practice (CFS)
-
-*(Figure or table text: 1-year (CPv); 2-year; 5-year; 10-year; 25-year; 50-year; 100-year; VI. STORMWATER MANAGEMENT APPROACHES; A. RECHARGE VOLUME)*
-
-Briefly describe structural and non-structural stormwater BMPs employed on-site to address local requirements related to Recharge Volume (Rev).
-
-Adapt Table 1.05-3.13 based on the methods used. Refer to ISWMM Section 3.01 for additional guidance.
-
-More details of these calculations may be included in Appendix B.
-
-*[PDF page 14](https://www.iowadnr.gov/media/7366/download?inline#page=14)*
-
-#### TABLE 1.05-3.13: Recharge Volume Summary
-
-#### BMP Type or Identification
-
-#### Recharge Volume Retained by BMP (CF)
-
-*(Figure or table text: Recharge Volume Retained by BMPs (CF); Site Recharge Volume Target (CF); % of Site Recharge Volume Retained; B. WATER QUALITY VOLUME)*
-
-Briefly describe structural and non-structural stormwater BMPs employed on-site to address local requirements related to Water Quality Volume (WQv). If the same practices are used for both Recharge Volume and Water Quality, simply refer to Part VI.A for descriptions as applicable.
-
-Adapt Table 1.05-3.14 based on the methods used. Refer to ISWMM Section 3.01 for additional guidance.
-
-More details of these calculations may be included in Appendix B.
-
-#### TABLE 1.05-3.14: Water Quality Volume Summary
-
-#### BMP Type or Identification
-
-#### Water Quality Volume Treated by BMP (CF)
-
-*(Figure or table text: Water Quality Volume Treated by BMPs (CF); Site Water Quality Volume Requirement (CF); % of Site Water Quality Volume Treated; C. STORMWATER DETENTION PRACTICES)*
-
-Briefly describe stormwater BMPs used for stormwater detention, either to provide extended detention of the Channel Protection Volume (CPv), or to address Overbank and Extreme Flood Events (Qp and Qf, respectively). Refer to ISWMM Sections 9.01–9.13 for additional information. More details on these calculations may be included in Appendix C.
-
-*[PDF page 15](https://www.iowadnr.gov/media/7366/download?inline#page=15)*
-
-Enter relevant data from the stormwater modeling output into Table 1.05-3.15. Complete a table of this
-
-#### NOTE
-
-type for each stormwater detention BMP or at every point of discharge from the project.
-
-For developments draining to more  
-TABLE 1.05-3.15: Hydrologic Summary  
-than one location or BMP, provide  
-Developed (1)
-
-separate tables for the watershed area draining to each location.
-
-inches  
-cfs  
-CF  
-cfs  
-CF  
-cfs  
-CF
-
-*(Figure or table text: 1.25; CPv 1-year; Qp 2-year; 5-year; 10-year; Qf 25-year; 50-year; 100-year)*
-
-1\. Flow data into the proposed management practice (prior to detention release rate control).
-
-Enter relevant data from the stormwater modeling output into Table 1.05-3.16. Also enter the allowable release rate from the BMP, based on local jurisdictional requirements. Complete a table of this type for each stormwater detention BMP or at every point of discharge from the project. Allowable release rate should match information provided in Table 1.05-3.12.
-
-#### TABLE 1.05-3.16: Stormwater Compliance Review
-
-#### Allowable
-
-#### Release Rate
-
-#### (CFS)
-
-#### Proposed
-
-#### Outflow
-
-#### (CFS)
-
-#### Water Surface
-
-#### Elevation
-
-#### (feet)
-
-#### Maximum Temporary
-
-#### Storage (1)
-
-#### (CF)
-
-#### Maximum Temporary
-
-#### Storage (1)
-
-#### (Watershed inches)
-
-*(Figure or table text: 1-year (CPv); 2-year; 5-year; 10-year; 25-year; 50-year; 100-year)*
-
-1\. Above permanent pool or lowest basin surface elevation.
-
-*[PDF page 16](https://www.iowadnr.gov/media/7366/download?inline#page=16)*
-
-Enter stage-storage information for each stormwater detention BMP into Tables 1.05-3.17 and 1.05-3.18. Table 1.05-17 may be omitted if the practice does not feature a permanent pool of water. Complete tables of this type for each stormwater detention BMP or at every point of discharge from the project.
-
-#### TABLE 1.05-3.17: Stormwater Detention BMP Permanent Pool Stage-Storage Information (1)
-
-*(Figure or table text: Contour Area (SF); Incremental Volume (CF); Cumulative Volume (CF); Elevation \[feet\])*
-
-1\. Include only stage-storage information for volume below permanent pool (“dead” storage).
-
-#### TABLE 1.05-3.18: Stormwater Detention BMP Temporary Stage-Storage Information (1)
-
-*(Figure or table text: Contour Area (SF); Incremental Volume (CF); Cumulative Volume (CF); Elevation \[feet\]; Total Permanent Pool Storage (CF))*
-
-Combined Permanent Pool and Temporary Storage (CF)
-
-1\. Include only stage-storage information for temporary detention volumes (“live” storage).
-
-*[PDF page 17](https://www.iowadnr.gov/media/7366/download?inline#page=17)*
-
-Enter information to describe the various stages of outfall control for each stormwater detention BMP into Table 1.05-3.19. Complete a table of this type for each stormwater detention BMP or at every point of discharge from the project.
-
-#### TABLE 1.05-3.19: Stormwater Detention BMP Outlet Control Information
-
-Control Stage  
-Elevation  
-Size  
-Type  
-Notes
-
-­
-
-Auxiliary Spillway
-
-Dam Crest
-
-Describe methods used to size culverts, storm sewer pipes, inlets and channels. Details of the capacity analysis may be included in Appendices A, D and E.
-
-#### VIII. DOWNSTREAM ANALYSIS
-
-If a downstream routing analysis is required for a given project, describe its findings here. Refer to ISWMM Section 9.07 for additional information.
-
-#### IX. OTHER RELEVANT INFORMATION
-
-Include any other relevant information. Include a summary of any past related studies which were used as a basis for this report. Include PDF copies of such studies with the SWMP (as Appendix K).
-
-*[PDF page 18](https://www.iowadnr.gov/media/7366/download?inline#page=18)*
-
-APPENDIX A SUBAREA LAND USE CALCULATIONS (TIME OF CONCENTRATION CALCULATIONS MAY GO HERE)
-
-The calculations should demonstrate how data on various land uses (open spaces and impervious covers) were used to calculate rainfall loss parameters for both existing and post-project conditions.
-
-Include calculations for individual subareas to be used for routing models (typically to calculate NRCS Curve Numbers) and to size inlets and pipes along the storm conveyance system (may be used to calculate either Curve Numbers or rational method Runoff Coefficient, depending on the calculation method used to size the storm network).
-
-Time of concentration calculations will often need to be included here but may be omitted for calculations that are included within hydrologic modeling input in Appendix C.
-
-APPENDIX B RECHARGE VOLUME AND WATER QUALITY VOLUME CALCULATIONS
-
-Show how recharge volume and water quality volume requirements were calculated, based on parameters listed in Appendix A. Include sizing calculations for individual structural and non-structural BMPs that are proposed to address these requirements. Refer to ISWMM Section 3.01-4 for additional information.
-
-APPENDIX C HYDROGRAPH MODELING INPUT AND OUTPUT (TIME OF CONCENTRATION CALCULATIONS MAY GO HERE, IF CALCULATED BY SOFTWARE)
-
-Include information to demonstrate the input parameters entered into the hydrologic model and the resulting output. Required information is detailed in ISWMM Section 9.03-7.
-
-If hydrograph data is output in tabular or text-based format, highlight key input and output parameters such as watershed areas, Curve Numbers, time of concentration, network connections, stage-storagedischarge relationships, outlet controls, peak flow rates and runoff volumes.
-
-Include any calculations for allowable release rates, based on adjustments for flow from upstream offsite or direct discharge areas. Refer to ISWMM Section 3.01-5 for more information.
-
-If site conditions require a downstream hydrologic analysis, include it within this appendix.
-
-*[PDF page 19](https://www.iowadnr.gov/media/7366/download?inline#page=19)*
-
-APPENDIX D STORM SEWER PIPE, INTAKE AND CULVERT DESIGN CALCULATIONS
-
-Include design calculations used to size culverts, storm sewer pipes and inlet structures. If the system is not expected to convey the design storm event without surcharge, a pressure flow model showing the hydraulic grade line may be required by the jurisdiction. Include calculations for erosion protection at pipe outfalls.
-
-Include calculations used to size and space inlet structures along roadways, including spread of gutter flow.
-
-Attach relevant inlet or surface flow calculations used to determine Minimum Protection Elevations (MPEs) for structures near channels, storm inlets or stormwater BMPs.
-
-Analyze swales, channels and catastrophic overflow paths to define easement locations for the 100year storm event or review the need for surface erosion protection.
-
-Refer to local requirements and SUDAS as applicable for design.
-
-APPENDIX E WATERSHED OR DRAINAGE AREA MAPS
-
-Watershed or drainage maps should not exceed 11” x 17” in size and should be printed at a measurable scale. These maps should identify watershed or subwatershed boundaries and the measured flow path used to calculate time of concentration.
-
-Maps should note the areas draining to each stormwater BMP and delineate the areas draining to individual stormwater inlets or culverts (may be separate maps, as needed for clarity).
-
-Maps should be included that reflect both pre- and post-project watershed boundaries and topographic conditions.
-
-Maps should include the extent of off-site flow areas which enter the project site. Such areas may need to be shown on a separate sheet, depending on the size of the drainage area.
-
-The defined watershed areas should be numbered or labeled consistently with the storm network numbering system used on the plat, site plan or construction documents. Subareas used for stormwater detention modeling should match those used in the routing model. Additionally, watershed areas and runoff loss parameters (Curve Number or runoff coefficient, as applicable) should be labeled for each subarea.
-
-The maps for post-project conditions should show catastrophic overflow paths at all low points. Demonstrate how runoff exceeding the capacity of intakes or the storm network will be directed through the site or to management facilities.
-
-*[PDF page 20](https://www.iowadnr.gov/media/7366/download?inline#page=20)*
-
-APPENDIX F SOIL PROPERTY MAPS OR GEOTECHNICAL INFORMATION
-
-Soil properties can be downloaded from the NRCS Web Soil Survey online application. Maps printed from that site should include any parameters used for design or development of this report (which may include Hydrologic Soil Group classification, depth to groundwater or soil erosion factors). Relevant parts of geotechnical reports may also be included.
-
-APPENDIX G WETLAND INFORMATION
-
-Include information related to the presence of wetlands on-site, such as a map from the National Wetlands Inventory, wetland delineation report, etc.
-
-APPENDIX H FLOODPLAIN MAPS (IF NEEDED)
-
-If the site is located within a Special Flood Hazard Zone as designated on a local FEMA Flood Insurance Rate Map (FIRM), provide an excerpt of the map showing the site area. Maps can be downloaded from the FEMA Flood Map Service Center. Historical aerial photographs used to evaluate stream migration patterns may also be included here.
-
-APPENDIX I PERMIT DOCUMENTATION
-
-If the project is subject to federal or state permit requirements, such as floodplain, dam construction or 404 permitting, include documentation to demonstrate that the required permits are being pursued or have been obtained.
-
-APPENDIX J MAINTENANCE PLAN
-
-Attach maintenance plans for stormwater BMPs as required by local jurisdictions or grant-funding sources.
-
-APPENDIX K PAST RELATED STORMWATER STUDIES
-
-Include a PDF copy of any past studies which were used as a basis for development of the SWMP.
-
-*[PDF page 21](https://www.iowadnr.gov/media/7366/download?inline#page=21)*
-
-#### 1.05-4 PLAN INTEGRATION
-
-The SWMP may identify specific design information to be illustrated on preliminary plats, site plans or construction documents. These documents should include the following information related to the SWMP:
-
-1\. Label and number culverts, storm structures and pipes in a fashion consistent with calculations and maps included in the SWMP. Match storm structure types, pipe slopes, lengths and sizes to those listed in the calculations within the SWMP.
-
-2\. Provide details for any stormwater management control structures. The sizes and elevations of various control stages shown on the plans should match those listed in the summary information and model input within the SWMP.
-
-3\. Show any required erosion protection at pipe outfalls, labelling the surface area, depth, quantity and type of material used.
-
-4\. Show a contour line for the expected 100-year-storm high-water elevation on the site grading plan, for the purposes of defining overflow paths and the extents of required surface water flowage or drainage easements. Delineate and label any required easements.
-
-5\. Define Finished Floor or Minimum Protection Elevations for structures or single-family lots near areas where regulatory floodplains exist or where high-water elevations caused by a 100-year storm event are projected.
-
-6\. Show and label the boundaries of Special Flood Hazard Zones from a FIRM.
-
-<!-- ORIGINAL-TEXT:END -->
+- Each jurisdiction or review agency sets its own process to receive and review SWMPs.
+- The review checks whether the SWMP is consistent with locally adopted design standards and requirements. It is
+  **not** full acceptance of the improvement plans, alignments, grades or other design elements.
+- The Engineer of Record keeps sole responsibility for the project design and every calculation in the SWMP.
+
+### Rounding
+
+Round reported routing results to a sensible number of significant digits. This is up to the designer; suggested:
+
+- **Flow rates (cfs):** {{ v('cp_round_flow_rule') }}.
+- **Volumes (cf):** {{ v('cp_round_volume_rule') }}.
+
+## Plan contents
+
+Organize the SWMP in this order unless the local jurisdiction changes it.
+
+- If more than one table of a type is needed, add a letter (Table 1a, 1b, and so on).
+- For a site draining to more than one location or BMP, give separate tables for the watershed draining to each.
+
+The blank tables below match 1.05. The [Word template](#template) holds the same tables with example entries.
+
+### I. Project description
+
+- The project and its purpose.
+- A summary of the local stormwater management requirements.
+- Whether the project considers future development in the watershed: are the practices meant to manage runoff from
+  future phases, or will more practices be built later? How far were existing upstream or downstream practices
+  considered?
+- How runoff from upstream off-site areas is handled: is it detained, or are adjustments made to pass it through the
+  practice?
+
+??? info "Table 1.05-3.1. Site areas (one column per outfall)"
+
+    | Parameter | Unit | Watershed #1 | Watershed #2 |
+    | --- | --- | --- | --- |
+    | On-site area | ac | | |
+    | Upstream off-site area | ac | | |
+    | Direct discharge area | ac | | |
+
+### II. Summary of project impacts
+
+A short summary of the expected changes in hydrology and the practices used to reduce harm. Complete Table 1.05-3.2
+from the project calculations; it draws on later parts of the plan. "Required" values come from the jurisdiction's
+application of this manual, adjusted for upstream off-site flow and direct discharge (see Parts III.G, IV.B and V.C).
+
+??? info "Table 1.05-3.2. Stormwater management summary (one per BMP)"
+
+    | Storm | Item | Required | Provided |
+    | --- | --- | --- | --- |
+    | Rev | Recharge volume | | |
+    | WQv | Water quality volume | | |
+    | CPv (1-year) | Maximum peak release rate (at outlet) | | |
+    | | Maximum storage, site watershed total (watershed-in) | | |
+    | | High-water elevation in the BMP | | |
+    | 10-year | Maximum peak release rate (at outlet) | | |
+    | | Maximum storage, site watershed total (watershed-in) | | |
+    | | High-water elevation in the BMP | | |
+    | 100-year | Maximum peak release rate (at outlet) | | |
+    | | Maximum storage, site watershed total (watershed-in) | | |
+    | | High-water elevation in the BMP | | |
+    | | Auxiliary spillway elevation | | |
+    | | Crest of dam elevation | | |
+
+    For the watershed area treated by the BMP. Allowable release rate calculations are in Part V.C.
+
+    The table summarizes only the CPv, 10-year and 100-year storms. Table 1.05-3.16 covers all of them.
+
+### III. Pre-project site conditions
+
+**A. Soils**
+
+1. **Soil types and hydrologic soil groups.** Describe site soils, including drainage. Use the best information
+   available (geotechnical reports or county soil maps). Put soil maps in Appendix F. Complete Table 1.05-3.3.
+2. **Depth to water table.** Seasonal groundwater levels, which affect grading, buildings and infiltration practices.
+3. **Hydric soils.** Any areas or soil types with hydric properties.
+4. **Soils for infiltration practices.** Tests or information used to estimate subsoil infiltration rates; estimated
+   infiltration and percolation rates or hydraulic conductivity of surface and subsurface soils; any sandy soils with
+   high percolation rates. See [Infiltration site evaluation](../infiltration/site-evaluation.md).
+5. **Bedrock or karst.** Depth to bedrock or karst, from soil surveys or geotechnical reports.
+
+??? info "Table 1.05-3.3. Site soil properties"
+
+    | Soil classification | Area (ac) | Hydrologic soil group |
+    | --- | --- | --- |
+    | | | |
+    | Site total | | |
+
+**B. Site vegetation.** Existing surface cover (farmstead, row crops, woodland, native prairie, savanna and so on).
+For woodland or prairie, describe it (volunteer growth, small trees, mature trees, invasive species, restored prairie,
+historic prairie remnant). Note any information on wetlands (National Wetlands Inventory maps, delineation report).
+
+**C. Topography and drainage.** Slopes, ridgelines and drainage patterns. Note critical or unstable slopes. Some
+jurisdictions have sensitive-area or slope ordinances that this part should answer. Topographic maps may go in
+Appendix E.
+
+**D. Streams and floodplains**
+
+1. Perennial or intermittent streams and concentrated flow paths through the work area.
+2. **Receiving water:** the first named stream or waterbody downstream, and its approximate distance.
+3. **FEMA flood map:** map number, revision date and flood zone, from the
+   [FEMA Flood Map Service Center](https://msc.fema.gov/portal/home). Attach maps in Appendix H. DNR mapping
+   resources are also available.
+4. Expected floodplain protection or stream buffer requirements.
+5. Grading, obstructions or changes in these areas, with any mitigation or permits, including state or local
+   floodplain construction permits. Along a perennial stream or river, consider historic aerial photos to review past
+   stream locations (Appendix H).
+
+**E. Historic (natural) site conditions.** Describe them, and the curve numbers or other loss parameters used for the
+natural condition, per the [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md) or local ordinance.
+
+**F. Existing site conditions.** Land uses and impervious cover, especially anything that drives the choice of loss
+parameters. See [Curve number and TR-55](../hydrology/curve-number-tr55.md) and
+[Soil health](../planning/soil-health.md). Details in Appendices A and E. Complete Table 1.05-3.4, one per watershed
+where the site drains to more than one outlet or BMP.
+
+??? info "Table 1.05-3.4. Existing site conditions"
+
+    | Parameter | Unit | Watershed #1 |
+    | --- | --- | --- |
+    | Total site area | ac | |
+    | Row crop agriculture | ac | |
+    | Woodland | ac | |
+    | Natural | ac | |
+    | Lawns or open spaces | ac | |
+    | Impervious surfaces | ac | |
+    | Impervious | % | |
+    | Weighted curve number (or other loss parameter) | | |
+    | Time of concentration | min | |
+
+**G. Contributing off-site drainage.** Describe the watersheds where flow enters the site, and any practices in them.
+Complete Table 1.05-3.5. Upstream conditions may change over time, so both existing and future conditions may be
+needed to understand how a practice will work right after construction and later. Off-site flow can change the
+allowable release from the site's practices; the method is on [Off-site flow](../hydrology/offsite-flow.md).
+
+??? info "Table 1.05-3.5. Upstream off-site conditions"
+
+    Separate tables may be needed for existing and future conditions.
+
+    | Parameter | Unit | Watershed #1 | Watershed #2 |
+    | --- | --- | --- | --- |
+    | Total area | ac | | |
+    | Row crop agriculture | ac | | |
+    | Woodland | ac | | |
+    | Natural | ac | | |
+    | Lawns or open spaces | ac | | |
+    | Impervious surfaces | ac | | |
+    | Impervious | % | | |
+    | Weighted curve number (or other loss parameter) | | | |
+    | Time of concentration | min | | |
+
+??? info "Off-site scenarios A, B and C: what to use for allowable release rates"
+
+    Scenarios are defined in 3.01-5.C; see [Off-site flow](../hydrology/offsite-flow.md).
+
+    | Scenario | CPv | Qp and Qf |
+    | --- | --- | --- |
+    | **A** | Natural upstream off-site volume + developed on-site volume (for the CPv release rate); developed peak rate for the entire watershed. | Natural rate for the entire watershed (no off-site information needed). |
+    | **B** | Existing upstream off-site rate and volume + developed on-site rate and volume; developed peak rate for the entire watershed. | Existing upstream off-site rate + natural rate for on-site areas. |
+    | **C** | Current: existing upstream off-site rate + natural rate for on-site areas. Future: natural upstream off-site volume + developed on-site volume; developed peak rate for the entire watershed. | Current: existing upstream off-site rate + natural rate for on-site areas. Future: natural rate for the entire watershed. |
+
+    Some jurisdictions add other rules for larger storms, such as not exceeding the 5-year existing rate. Check the
+    local ordinance (see the open issue on release rates, C-006).
+
+Enter the model results for upstream off-site areas in Table 1.05-3.6, one per detention BMP or point of discharge.
+Use them to calculate the allowable release rate (Part V.C; details in Appendix C).
+
+??? info "Table 1.05-3.6. Upstream off-site hydrologic summary"
+
+    | Storm | Rainfall (in) | Natural peak (cfs) | Natural volume (cf) | Existing peak (cfs) | Existing volume (cf) | Developed peak (cfs) | Developed volume (cf) |
+    | --- | --- | --- | --- | --- | --- | --- | --- |
+    | WQv | {{ v('wq_rainfall_in', 'value') }} | | | | | | |
+    | CPv (1-year) | | | | | | | |
+    | Qp (2-year) | | | | | | | |
+    | Qp (5-year) | | | | | | | |
+    | Qp (10-year) | | | | | | | |
+    | Qf (25-year) | | | | | | | |
+    | Qf (50-year) | | | | | | | |
+    | Qf (100-year) | | | | | | | |
+
+    1.05 marks the "Developed" heading with an asterisk but gives no footnote. For off-site areas it presumably means
+    future developed conditions (see Scenario C).
+
+**H. Other site issues.** Other sensitive resources, water quality issues or downstream conveyance limits considered in
+the design.
+
+!!! note "Proposed addition (not in 1.05): natural resource inventory"
+
+    1.04 (2024) asks for a **natural resource inventory** early in design, but 1.05 (2020) has no place for it. Part III
+    is the natural home: soils, slopes, wetlands, floodplains, streams and their past paths, existing woodland and
+    prairie, and cultural resources. DNR's Natural Resource Inventory example maps (file 7415) show what to collect.
+    See [Better site design and natural areas](../planning/better-site-design.md).
+
+### IV. Proposed site conditions
+
+**A. Overall site.** Describe the proposed conditions, including planned soil management and restoration, which sets
+the curve numbers for open space (see [Soil health](../planning/soil-health.md)). Details in Appendices A and E.
+Complete Table 1.05-3.7, one per watershed where needed.
+
+- :material-snowflake: **Winter:** Show where plowed snow will be stored and where its meltwater goes. Keep snow
+  storage off stormwater practices that are damaged by sand or salt, and say which practices are salt-sensitive. See
+  [Winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+
+??? info "Table 1.05-3.7. Proposed site conditions"
+
+    | Parameter | Unit | Watershed #1 | Watershed #2 |
+    | --- | --- | --- | --- |
+    | Total site area | ac | | |
+    | Woodland | ac | | |
+    | Natural | ac | | |
+    | Lawns or open spaces | ac | | |
+    | Impervious surfaces | ac | | |
+    | Impervious | % | | |
+    | Curve number (or other loss parameter) | | | |
+    | Time of concentration | min | | |
+
+!!! note "Proposed addition (not in 1.05): soil management plan"
+
+    1.04 (2024) and 3.01 ask for a **soil management plan** showing which areas are protected and how disturbed soils
+    are restored. 1.05 has no appendix for it. Add it as an appendix (or attach it to Appendix A, where the open-space
+    curve numbers are justified). See [Soil health and soil quality restoration](../planning/soil-health.md).
+
+**B. Direct discharge areas.** Describe any parts of the site that leave without passing through a practice. The
+allowable release from on-site practices may need to be reduced to offset them (see
+[Off-site flow](../hydrology/offsite-flow.md) and 3.01-5.A). Summarize the calculation in Part V.C; details in
+Appendix C. Complete Table 1.05-3.8.
+
+??? info "Table 1.05-3.8. Direct discharge summary"
+
+    | Parameter | Unit | Area #1 | Area #2 |
+    | --- | --- | --- | --- |
+    | Direct discharge area | ac | | |
+    | Woodland | ac | | |
+    | Natural | ac | | |
+    | Lawns or open spaces | ac | | |
+    | Impervious surfaces | ac | | |
+    | Impervious | % | | |
+    | Curve number (or other loss parameter) | | | |
+    | Time of concentration | min | | |
+
+### V. Stormwater modeling
+
+**A. Models used.** List the software. Detention routing models should use NRCS TR-55 computational methods unless the
+jurisdiction approves another model. See [Storage routing](../components/storage-routing.md) and
+[Modeling software](../hydrology/modeling-software.md).
+
+**B. Parameters**
+
+1. **Time of concentration:** the method used ([Time of concentration](../hydrology/time-of-concentration.md)).
+   Details in Appendices A or C.
+2. **Precipitation:** the rainfall depths and distribution used for detention and conveyance
+   ([Iowa design rainfall](../hydrology/rainfall.md)). Complete Table 1.05-3.9.
+3. **Rainfall losses:** the loss method and parameters ([Rational method](../hydrology/rational-method.md),
+   [Curve number and TR-55](../hydrology/curve-number-tr55.md)). Complete Tables 1.05-3.10 and 1.05-3.11 as needed.
+
+??? info "Tables 1.05-3.9 to 1.05-3.11. Rainfall and losses"
+
+    **Table 1.05-3.9. Design rainfall**
+
+    | Storm | Rainfall (in) |
+    | --- | --- |
+    | 1-year | |
+    | 2-year | |
+    | 5-year | |
+    | 10-year | |
+    | 25-year | |
+    | 50-year | |
+    | 100-year | |
+    | 500-year | |
+
+    **Table 1.05-3.10. Hydrologic model rainfall losses**
+
+    | Surface cover | Runoff loss coefficient |
+    | --- | --- |
+    | Natural conditions | |
+    | Row crop agriculture | |
+    | Open spaces | |
+    | Impervious surfaces | |
+
+    **Table 1.05-3.11. Rational method runoff coefficients**
+
+    | Surface cover | C value |
+    | --- | --- |
+    | Open spaces | |
+    | Row crop agriculture | |
+    | Impervious surfaces | |
+
+**C. Release rate calculations.** For each site or subwatershed, summarize how the allowable release rate was
+found: usually the local requirement, adjusted for upstream off-site flow (Part III.G) and direct discharge (Part IV.B).
+Say which off-site scenario applies. Details in Appendix C. Complete Table 1.05-3.12 for each detention practice.
+
+??? info "Table 1.05-3.12. Release rate calculation summary"
+
+    | Storm | Allowable release for on-site areas (cfs) | Adjustment for upstream off-site areas (cfs) | Deduction for direct discharge from on-site areas (cfs) | Adjusted allowable release from the practice (cfs) |
+    | --- | --- | --- | --- | --- |
+    | 1-year (CPv) | | | | |
+    | 2-year | | | | |
+    | 5-year | | | | |
+    | 10-year | | | | |
+    | 25-year | | | | |
+    | 50-year | | | | |
+    | 100-year | | | | |
+
+### VI. Stormwater management approaches
+
+**A. Recharge volume.** Describe the structural and non-structural practices used to meet local recharge volume (Rev)
+requirements ([Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)). Complete Table 1.05-3.13. Details in
+Appendix B.
+
+**B. Water quality volume.** Describe the practices used to meet local water quality volume (WQv) requirements
+([Water quality volume](../hydrology/water-quality-volume.md)). If the same practices serve Rev, refer to Part VI.A.
+Complete Table 1.05-3.14. Details in Appendix B.
+
+- :material-snowflake: **Winter:** Note which water quality practices receive plowed snow or salty runoff, and how they
+  are protected (salt-tolerant plants, pretreatment for winter sand, low-salt maintenance). *(proposed addition)*
+
+??? info "Tables 1.05-3.13 and 1.05-3.14. Rev and WQv summaries"
+
+    **Table 1.05-3.13. Recharge volume summary**
+
+    | BMP type or identification | Recharge volume retained by BMP (cf) |
+    | --- | --- |
+    | | |
+    | Recharge volume retained by BMPs (cf) | |
+    | Site recharge volume target (cf) | |
+    | % of site recharge volume retained | |
+
+    **Table 1.05-3.14. Water quality volume summary**
+
+    | BMP type or identification | Water quality volume treated by BMP (cf) |
+    | --- | --- |
+    | | |
+    | Water quality volume treated by BMPs (cf) | |
+    | Site water quality volume requirement (cf) | |
+    | % of site water quality volume treated | |
+
+**C. Detention practices.** Describe the practices that provide extended detention of the channel protection volume
+(CPv) or control overbank and extreme floods (Qp and Qf). See [Storage and detention](../detention/index.md). Details in
+Appendix C. For each detention practice or point of discharge, complete:
+
+- **Table 1.05-3.15**, hydrologic summary: flow into the practice before detention.
+- **Table 1.05-3.16**, compliance review: allowable release (matching Table 1.05-3.12), proposed outflow, water level
+  and highest temporary storage.
+- **Tables 1.05-3.17 and 1.05-3.18**, stage-storage: permanent pool ("dead" storage; omit if there is no permanent
+  pool) and temporary ("live") storage.
+- **Table 1.05-3.19**, outlet control: each stage of the outlet. See [Outlet structures](../components/outlets.md).
+
+??? info "Tables 1.05-3.15 to 1.05-3.19. Detention summaries"
+
+    **Table 1.05-3.15. Hydrologic summary** (flow into the practice, before detention)
+
+    | Storm | Rainfall (in) | Natural peak (cfs) | Natural volume (cf) | Existing peak (cfs) | Existing volume (cf) | Developed peak (cfs) | Developed volume (cf) |
+    | --- | --- | --- | --- | --- | --- | --- | --- |
+    | WQv | {{ v('wq_rainfall_in', 'value') }} | | | | | | |
+    | CPv (1-year) | | | | | | | |
+    | Qp (2-year) | | | | | | | |
+    | Qp (5-year) | | | | | | | |
+    | Qp (10-year) | | | | | | | |
+    | Qf (25-year) | | | | | | | |
+    | Qf (50-year) | | | | | | | |
+    | Qf (100-year) | | | | | | | |
+
+    Developed: flow into the proposed practice, before detention release control.
+
+    **Table 1.05-3.16. Stormwater compliance review**
+
+    | Storm | Allowable release rate (cfs) | Proposed outflow (cfs) | Water surface elevation (ft) | Highest temporary storage (cf) | Highest temporary storage (watershed-in) |
+    | --- | --- | --- | --- | --- | --- |
+    | 1-year (CPv) | | | | | |
+    | 2-year | | | | | |
+    | 5-year | | | | | |
+    | 10-year | | | | | |
+    | 25-year | | | | | |
+    | 50-year | | | | | |
+    | 100-year | | | | | |
+
+    Storage above the permanent pool or the lowest basin surface. Watershed-inches: see
+    [Storage routing](../components/storage-routing.md#documentation-for-review).
+
+    **Table 1.05-3.17. Permanent pool stage-storage** (below the permanent pool only)
+
+    | Elevation (ft) | Contour area (sf) | Incremental volume (cf) | Cumulative volume (cf) |
+    | --- | --- | --- | --- |
+    | | | | |
+
+    **Table 1.05-3.18. Temporary stage-storage** (temporary detention only)
+
+    | Elevation (ft) | Contour area (sf) | Incremental volume (cf) | Cumulative volume (cf) |
+    | --- | --- | --- | --- |
+    | | | | |
+    | Total permanent pool storage (cf) | | | |
+    | Combined permanent pool and temporary storage (cf) | | | |
+
+    **Table 1.05-3.19. Outlet control**
+
+    | Control stage | Elevation | Size | Type | Notes |
+    | --- | --- | --- | --- | --- |
+    | 1 | | | | |
+    | 2 | | | | |
+    | 3 | | | | |
+    | 4 | | | | |
+    | 5 | | | | |
+    | 6 | | | | Auxiliary spillway |
+    | 7 | | | | Dam crest |
+
+### VII. Stormwater conveyance design
+
+Describe the methods used to size culverts, storm sewers, inlets and channels. Details in Appendices A, D and E.
+
+### VIII. Downstream analysis
+
+If a downstream routing analysis is required, describe the findings. See
+[Downstream hydrologic assessment](../hydrology/downstream-assessment.md).
+
+- If no downstream conveyance limits are found, a downstream assessment may not be required (unless the jurisdiction
+  asks). This can be the case when (1) post-project release rates meet the CPv extended detention guidelines, and
+  (2) peak releases for the Qp and Qf storms are below those from the on-site area with curve number
+  {{ v('natural_cn_local_cap', 'value') }} and natural-condition Tc. 1.04 (2024) states the waiver differently; see the
+  open issue C-068. If an analysis is required, summarize it here and put the calculations in Appendix C.
+
+### IX. Other relevant information
+
+Anything else relevant, including a summary of past studies used as a basis for the report. Attach PDF copies
+(Appendix K).
+
+### X. Appendices
+
+| Appendix | Contents |
+| --- | --- |
+| **A. Subarea land use calculations** | How land uses (open space and impervious cover) give the loss parameters for existing and post-project conditions. Calculations for each routing subarea (usually curve numbers) and for sizing inlets and pipes (curve numbers or rational C). Time of concentration may go here, or in Appendix C if computed in the model. |
+| **B. Rev and WQv calculations** | How the Rev and WQv requirements were calculated from Appendix A, with sizing calculations for each structural and non-structural practice. See [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md). |
+| **C. Hydrograph model input and output** | Model inputs and resulting outputs, as listed on [Storage routing: documentation for review](../components/storage-routing.md#documentation-for-review). Highlight key values in text output: areas, curve numbers, Tc, network connections, stage-storage-discharge, outlet controls, peaks and volumes. Include allowable release calculations with off-site and direct discharge adjustments, and any downstream analysis. |
+| **D. Storm sewer, intake and culvert calculations** | Pipe, culvert and inlet sizing. Where the system will not carry the design storm without surcharge, a pressure-flow (hydraulic grade line) model may be required. Erosion protection at pipe outfalls. Inlet sizing and spacing along streets, including gutter spread. Calculations for minimum protection elevations (MPEs) of structures near channels, inlets or BMPs. Analysis of swales, channels and catastrophic overflow paths to set 100-year easements or check the need for erosion protection. Follow local requirements and SUDAS. |
+| **E. Watershed and drainage maps** | No larger than {{ v('cp_swmp_map_max_size') }}, at a measurable scale. Watershed and subwatershed boundaries and the Tc flow path. Areas draining to each BMP and to each inlet or culvert (separate maps if clearer). Pre- and post-project boundaries and topography. Off-site areas entering the site (separate sheet if large). Labels consistent with the storm network numbering on the plans and with the routing model; area and loss parameter labeled for each subarea. Post-project maps show catastrophic overflow paths at all low points and how flow above inlet or pipe capacity is carried through the site. |
+| **F. Soil maps or geotechnical information** | NRCS Web Soil Survey maps showing the parameters used (HSG, depth to groundwater, erodibility), and relevant parts of geotechnical reports. |
+| **G. Wetland information** | National Wetlands Inventory map, wetland delineation report or similar. |
+| **H. Floodplain maps** (if needed) | FIRM excerpt if the site is in a Special Flood Hazard Area. Historic aerial photos used to evaluate stream migration. |
+| **I. Permit documentation** | Evidence that required federal or state permits (floodplain, dam construction, Section 404) are being pursued or have been obtained. See [Regulations and permits](../stormwater-in-iowa/regulations.md). |
+| **J. Maintenance plan** | Maintenance plans for the BMPs, as the jurisdiction or funding source requires. See [Maintenance and ownership](../planning/principles/maintenance.md). :material-snowflake: **Winter:** include winter tasks: snow storage locations, spring sediment cleanout, outlet ice checks and the salt-reduction practices the owner will follow. *(proposed addition)* |
+| **K. Past related studies** | PDF copies of past studies used as a basis for the SWMP. |
+
+!!! note "Proposed addition (not in 1.05): minimum content of the maintenance plan"
+
+    1.05 asks only that a maintenance plan be attached. A minimum list would make plans easier to review: the
+    responsible party and contact, legal access, an inspection and maintenance schedule for each practice, the
+    winter items above, sediment disposal, and how records are kept. The shared list belongs on
+    [Maintenance and ownership](../planning/principles/maintenance.md).
+
+## Plan integration
+
+The SWMP may call for design information on the preliminary plat, site plan or construction documents. Those documents
+should:
+
+1. Label and number culverts, storm structures and pipes the same way as the SWMP's calculations and maps. Structure
+   types, pipe slopes, lengths and sizes match the SWMP.
+2. Detail every stormwater control structure. Sizes and elevations of each control stage match the SWMP summary and
+   model input.
+3. Show erosion protection at pipe outfalls, labeled with area, depth, quantity and material.
+4. Show the expected 100-year high-water contour on the grading plan, to define overflow paths and the extent of
+   surface water flowage or drainage easements. Show and label required easements.
+5. Set finished floor or minimum protection elevations for structures or lots near regulatory floodplains or projected
+   100-year high water.
+6. Show and label Special Flood Hazard Area boundaries from the FIRM.
+7. :material-snowflake: Show snow storage areas on the site or grading plan. *(proposed addition)*
+
+## Template
+
+[:material-file-word: Download the SWMP template (Word, Iowa DNR, 2020)](https://www.iowadnr.gov/media/7418/download){ .md-button }
+
+The template follows the outline above, part for part. Its conventions:
+
+- Grey boxes (†): text to edit.
+- Orange text (‡): example responses to replace or delete. These are a useful teaching set, for example sample
+  ordinance requirements, soils tables, off-site scenarios and an outlet-stage table.
+- Blue text (††): directions for completing tables, to delete when done.
+- The engineer adds the cover sheet and table of contents.
+
+!!! warning "Known issues in the template"
+
+    - The template numbers its tables 1 to 18; 1.05 numbers them 1.05-3.1 to 1.05-3.19 (1.05 has a separate
+      rational-method table). This page uses the 1.05 numbers (C-120).
+    - Some example entries contain errors: Table 7's example values are shifted by one row, Table 6 has "1,210,00",
+      Table 2's example rows say watershed-inches but hold cubic feet, blank Table 12 is pre-filled, and Appendix G
+      still carries a draft note ("need to discuss") (C-089). Check example values before reusing them.
+    - The template has no section for the natural resource inventory or the soil management plan (see the proposed
+      additions above).
+
+    Plan: generate the template and an online SWMP form from the same source as this page, so they cannot drift
+    apart.
+
+## Corrections
+
+!!! warning "Correction"
+
+    1.05 has leftover references from an earlier draft. On this page:
+
+    - "Relevant information from Table 6" means Table 1.05-3.6.
+    - "Part V.3" (direct discharge) means Part V.C.
+    - "Table 1.05-17 may be omitted" means Table 1.05-3.17.
+    - Appendix C says the required model information "is detailed in ISWMM Section 9.03-7". There is no 9.03-7; the
+      list is the documentation list in 9.03-3, now on [Storage routing](../components/storage-routing.md#documentation-for-review) (C-113).
+    - "NDPES" is NPDES. "COSESCO" is a local construction site erosion and sediment control ordinance or permit.
+    - Tables 1.05-3.1 and 1.05-3.4 are both titled "Existing Site Conditions"; Table 1.05-3.1 is a site area summary
+      and is retitled above.
+
+!!! question "For the committee"
+
+    - **Small projects.** 1.05 assumes a professional engineer for every plan. Should small projects, such as an HOA
+      rain garden or a small grant-funded practice, have a simplified plan?
+    - **Storms in Table 1.05-3.2.** The summary covers only the CPv, 10-year and 100-year storms. Should it list all
+      Unified Sizing Criteria storms, or say why not?
+
+## References
+
+- Iowa Department of Natural Resources. *Stormwater Management Plan Template* (Word). 2020.
+- Iowa Department of Natural Resources. *Natural Resource Inventory Example Maps.* 2021.
+- Iowa Administrative Code 193C-6.1(542B), engineer's seal and certification.
+- FEMA Flood Map Service Center: <https://msc.fema.gov/portal/home>.
+- USDA NRCS Web Soil Survey: <https://websoilsurvey.nrcs.usda.gov>.

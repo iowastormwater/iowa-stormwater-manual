@@ -1,656 +1,694 @@
+---
+title: Outlet structures
+description: How orifices, weirs, perforated risers, standpipes, multi-stage outlets, trash racks and auxiliary spillways control the release from a stormwater practice, and how to compute their stage-discharge.
+---
+
 # Outlet structures
 
-Multi-stage outlets, orifices, weirs, risers, trash racks and overflows.
+The outlet controls how fast water leaves a stormwater practice. Each type of opening has its own relationship
+between water depth (stage) and flow (discharge). Combine those relationships and you get the stage-discharge table
+that a routing model needs to show the practice meets the release limits of the
+[Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md).
+
+This page is the shared reference for outlet hydraulics. Detention basins, wet ponds, wetlands, underground storage,
+bioretention with detention and permeable pavement underdrains all link here instead of repeating it.
+
+<figure markdown>
+  ![Cross-section of a wet pond outlet. A small pipe draws water from 3 to 4 feet below the permanent pool through a bar grate and passes through a water level control structure with stop logs, then into a concrete multi-stage outlet structure set in the embankment. A perforated secondary inlet rises from the pond bottom. Higher openings and a grate on top of the structure pass larger storms, and a large primary spillway pipe leaves through the embankment. Labels note an optional threaded cap with a drilled orifice and an optional orifice plate on the primary spillway.](../assets/images/components/outlets/multi-stage-outlet-example.png){ loading=lazy }
+  <figcaption>Figure 11.3-1. A multi-stage outlet for a wet pond. Low openings control the WQv and CPv; higher openings pass larger storms; the primary spillway carries everything to the outfall.</figcaption>
+</figure>
+
+!!! abstract "At a glance"
+
+    | | |
+    | --- | --- |
+    | **Purpose** | Turn a planned release rate into openings of a known size and elevation, and produce the stage-discharge table for [storage routing](storage-routing.md). |
+    | **Used by** | [Dry detention](../detention/dry-detention.md), [wet ponds](../detention/wet-ponds.md), [wetlands](../detention/wetlands.md), [underground detention](../detention/underground.md), [bioretention](../filtration/bioretention.md) and [permeable pavement](../infiltration/permeable-pavement.md) with detention. |
+    | **Two families** | **Closed conduits** (perforated risers, orifices, pipes): flow grows slowly as water rises, so they give tight control of small storms. **Weirs**: flow grows quickly as water rises, so they pass large storms. |
+    | **Key numbers** | Orifice coefficient {{ v('orifice_cd') }} (square edge). Rectangular weir {{ v('weir_c_rectangular') }}. Broad-crested weir {{ v('weir_c_broad_crested') }} to {{ v('cp_weir_c_broad_crested_max') }}. Trash rack open area at least {{ v('trash_rack_open_area_ratio') }} times the controlled orifice. Orifices under {{ v('drilled_cap_threshold_in') }}: use a drilled cap or perforated riser. |
+    | **Overflow** | Almost every practice needs an [auxiliary spillway](#auxiliary-spillways) for storms larger than the design storm or a clogged outlet. |
+    | **Winter** | Small openings, upturned risers and stop logs can freeze or ice over. Submerged (hooded) intakes draw from below the ice. Snowmelt can arrive while low outlets are blocked, so the overflow must work. *(proposed addition, except the upturned riser note from 9.04)* |
+
+## How outlet controls work
+
+Most practices need more than one opening to meet the Unified Sizing Criteria for both small and large storms:
+
+- **Low stages** pass small flows during common storms. Perforated risers, small orifices and small pipes do this.
+- **Higher stages** pass larger flows during big storms. Larger pipes or weirs, often built into the sides or top of
+  an intake structure, do this.
+- A **primary spillway** pipe carries flow from the multi-stage structure to the outfall.
+- An **auxiliary spillway**, usually a long earthen weir, carries a very large storm along a planned path.
+
+Closed conduits restrict flow even as water rises, so they are used where tight control is needed. Weirs pass much
+more flow as the water rises, so they give less control and suit large storms. Figure 11.3-2 shows the difference.
+
+<figure markdown>
+  ![Line graph of water level above the bottom of the opening (0 to 3 feet) against flow (0 to 20 cfs). The curve for a 12-inch diameter vertical orifice rises steeply and reaches about 6 cfs at 3 feet. The curve for a 12-inch wide sharp-crested weir bends to the right and reaches about 17 cfs at 3 feet.](../assets/images/components/outlets/orifice-vs-weir-flow-chart.png){ loading=lazy }
+  <figcaption>Figure 11.3-2. Flow through a 12-inch diameter orifice compared with flow over a 12-inch wide sharp-crested weir. At 3 ft of water the weir passes almost three times as much.</figcaption>
+</figure>
+
+The stage-discharge relationships on this page go into a routing model, which shows whether the practice meets its
+release limits. See [Storage routing](storage-routing.md). How much storage to plan for first is on
+[Estimating detention storage](../detention/storage-estimating.md).
+
+## Orifices and closed conduits
+
+### Perforated risers
+
+A perforated riser is a vertical pipe with rows of evenly spaced round holes. Water enters through the holes and flows
+into the outlet pipe. Use one where flow must be held to a very low rate:
+
+- When calculations call for an orifice smaller than {{ v('drilled_cap_threshold_in') }}. Many small holes are much
+  less likely to clog completely than one small orifice.
+- Above a small control orifice. The riser keeps debris large enough to plug the orifice from reaching it.
+
+<figure markdown>
+  ![Diagram of a perforated riser standing in water, with a bottom orifice plate below the water. Dimensions show the hole diameter d, half-spacing d/2 at the top and bottom rows, h from the datum to the water surface, and hs from the datum to the top of the perforated section. The datum is half a row spacing below the centerline of the lowest row of holes.](../assets/images/components/outlets/perforated-riser-definitions.png){ loading=lazy }
+  <figcaption>Figure 11.3-3. Perforated riser terms. The datum is half the vertical row spacing below the centerline of the lowest row of holes.</figcaption>
+</figure>
+
+**Flow through a perforated riser** (McEnroe, 1988), for a riser without a bottom orifice plate:
+
+\[ Q = C_s \left( \frac{2 A_s}{3 h_s} \right) \sqrt{2g}\; h^{3/2} \]
+
+| Symbol | Meaning |
+| --- | --- |
+| \(Q\) | Flow (cfs) |
+| \(C_s\) | Discharge coefficient of the side holes, {{ v('cp_perf_riser_cs') }} |
+| \(A_s\) | Total area of the side holes (sq ft) |
+| \(h_s\) | Length of the perforated segment of the riser (ft) |
+| \(h\) | Height of the water surface above the datum (ft) |
+| \(g\) | Gravity, 32.2 ft/s² |
+
+- Measure \(h\) and \(h_s\) from the same datum: half the vertical spacing between rows below the centerline of the
+  lowest row.
+- The equation holds only while \(h < h_s\), and only while the pipe or orifice downstream can carry more than the
+  riser. Above \(h_s\), or once the downstream opening controls, use the orifice equation.
+- If a downstream orifice controls the flow, size that orifice with the [orifice equation](#orifices). Size the riser
+  to pass at least {{ v('cp_perf_riser_capacity_factor') }} the orifice's design flow, so debris around the riser does
+  not cut the flow.
+- Clean, small aggregate can be placed around the riser as a filter. The smallest stone must be larger than the riser
+  openings.
+- Put any control orifice where crews can reach it, such as a drilled cap on the end of a drain pipe inside the outlet
+  structure (Figure 11.3-4).
+    - :material-snowflake: **Winter:** Small holes and the stone around them can freeze shut when water stands in the
+      riser. Holes set below the normal pool, or a drain that keeps the riser empty between storms, help. Check
+      the riser after thaws. *(proposed addition)*
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+<figure markdown>
+  ![Cross-section of a perforated riser surrounded by a mound of clean small aggregate, connected by a subdrain pipe to a concrete outlet structure downslope. A label points to a cap with an orifice opening on the end of the subdrain inside the structure.](../assets/images/components/outlets/perforated-riser-arrangement.png){ loading=lazy }
+  <figcaption>Figure 11.3-4. A perforated riser in clean aggregate, draining to an outlet structure. The control orifice is a drilled cap inside the structure, where it can be reached for cleaning.</figcaption>
+</figure>
+
+**Table 11.3-1. Largest number of perforation columns on a riser** (from 9.04 Table 9.04-2.1)
 
-<!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
+| Riser diameter (in) | 1/4 in holes | 1/2 in holes | 3/4 in holes | 1 in holes |
+| --- | --- | --- | --- | --- |
+| 4 | 8 | 8 | – | – |
+| 6 | 12 | 12 | 9 | – |
+| 8 | 16 | 16 | 12 | 8 |
+| 10 | 20 | 20 | 14 | 10 |
+| 12 | 24 | 24 | 18 | 12 |
 
-## Original text (unedited)
+"–" means the hole size does not fit that riser. 9.04 prints these cells as "±".
 
-!!! warning "Unedited text from the original manual"
-    This is the text of the original section, pulled in automatically so reviewers can see where
-    the content lands in the new structure. It has **not** been edited, checked or reorganized, and
-    it may contain extraction errors. Tables, equations and figures do not convert well, and some
-    table values and figure labels are left out on purpose (only text confirmed visible on the page
-    is kept). Use the **PDF page** links to see the original page. Numbers here are not linked to the
-    [design values register](../reference/design-values.md), and contradictions in this text are
-    tracked in the [contradictions register](../reference/contradictions.md).
+### Orifices
 
-### From 9.04 Design and Modeling of Outlet Controls (2021)
+An orifice is a circular or rectangular opening of set shape and size. Flow depends on the water depth above the
+opening, its area and its edge:
 
-[Open the original PDF](https://www.iowadnr.gov/media/7372/download?inline)
+\[ Q = C_d A_o \sqrt{2 g h} \]
 
-*[PDF page 1](https://www.iowadnr.gov/media/7372/download?inline#page=1)*
+\[ A_o = \frac{\pi D_o^2}{4} \;\text{(circular)} \qquad A_o = b\,D \;\text{(rectangular)} \]
 
-#### iowa	 storm water
+| Symbol | Meaning |
+| --- | --- |
+| \(Q\) | Flow (cfs) |
+| \(C_d\) | Discharge coefficient: {{ v('orifice_cd') }} for a square-edged, uniform entrance; {{ v('cp_orifice_cd_ragged') }} for a ragged edge (FHWA, 1996) |
+| \(A_o\) | Area of the orifice or pipe (sq ft) |
+| \(D_o\) | Orifice or pipe diameter (ft) |
+| \(b\), \(D\) | Width and height of a rectangular orifice (ft) |
+| \(h\) | Effective head (ft), see below |
+| \(g\) | Gravity, 32.2 ft/s² |
 
-#### management manual
+**Measuring the head**
 
-#### 9.04	 Design and Modeling
+- **Free outfall** (unsubmerged): measure \(h\) from the **center** of the orifice up to the upstream water surface.
+- **Submerged:** \(h\) is the difference between the headwater and tailwater surfaces.
 
-*[PDF page 2](https://www.iowadnr.gov/media/7372/download?inline#page=2): table of contents, not imported.*
+!!! warning "Common review error"
 
-*[PDF page 3](https://www.iowadnr.gov/media/7372/download?inline#page=3)*
+    Many submitted calculations measure the head from the **bottom** of the opening instead of its **center**. This
+    overstates the flow through the orifice.
 
-#### 9.04-1	 OVERVIEW
+<figure markdown>
+  ![Two side-by-side diagrams of water behind a wall with an orifice. On the left, unsubmerged: water jets freely out of the orifice and h is measured from the orifice center to the upstream water surface. On the right, submerged: water stands on both sides and h is the difference between the upstream and downstream water surfaces.](../assets/images/components/outlets/orifice-head-unsubmerged-submerged.png){ loading=lazy }
+  <figcaption>Figure 11.3-5. Head on an unsubmerged orifice (left) and a submerged orifice (right).</figcaption>
+</figure>
 
-#### A. INTRODUCTION
+**Smallest orifice.** The current chapters disagree on the smallest orifice allowed. 9.04 says to avoid orifices
+under {{ v('drilled_cap_threshold_in') }} and use a drilled cap or perforated riser instead; 3.02, 9.08 and 9.13 allow
+{{ v('min_orifice_in') }}. Until the committee decides, check the local jurisdiction's rule.
 
-The outflow from a stormwater management practice depends on the type and the size of the outlet structure. A relationship between the stage and the discharge can be determined from the hydraulics of these structures. The selected outlet design provides the ability to regulate flow.
+- :material-snowflake: **Winter:** The smaller the orifice, the more easily ice, frozen leaves or slush can block it.
+  Where a small orifice is unavoidable, protect it with a hood or riser and keep it below the normal pool or ice line.
+  *(proposed addition)*
 
-The outlet may be configured as a single outlet, but typically the outfall will need to be configured with multiple outlet stages and types to achieve effective flow control to meet USC criteria for both small and large storms. Typically, lower stages are designed to pass lower flow rates during more common events. Perforated risers, orifices and smaller-diameter pipes are often used for this purpose. During large events, outfall stages that are elevated above the bottom of the practice are often used to allow higher levels of flow than the smaller, lower-stage outlets can be expected to pass. Larger pipes or weirs often serve this function. These can be built into the sides or top of an area intake structure to which the lower-stage controls are typically connected. A larger-diameter primary spillway pipe is most often used to direct runoff from this multi-stage control structure to the outfall.
+### Pipes and culverts
 
-In almost all cases, stormwater practices need to have an auxiliary spillway which directs overflows along a specific path, should a very large event occur. Auxiliary spillways are usually longer weirs constructed out of earth materials. In some cases they are protected with Turf Reinforcement Mats, articulated concrete blocks or mats or other forms of protection to prevent surface erosion.
+Pipes and culverts are often the outlet control. In a multi-stage structure, the weirs and orifices upstream of the
+outlet pipe may limit the release, if their capacity is less than the pipe's. If not, or for a single-stage outlet,
+check the capacity of the outlet pipe or culvert itself. Methods are in the
+[SUDAS Design Manual](https://iowasudas.org/manuals/design-manual/), Chapter 2, and FHWA HEC-22 *Urban Drainage
+Design Manual*, Chapters 7 and 8. See also [Hydraulics basics](hydraulics.md).
 
-Understanding the hydraulics of each of these outlet types allows the designer to develop a stagedischarge relationship. This can be input into routing models, allowing the actual performance of the stormwater management practice to be evaluated. From this routing, it can be determined if the release rate restrictions to comply with the USC requirements for a given site have been achieved. This section provides an overview of outlet structure hydraulics and design for stormwater management facilities.
+- **Low flows in a pipe that is not full:** the pipe entrance may act as a weir. Check each elevation both as a pipe and
+  as a weir, and use the lower flow.
 
-#### B. GENERAL TYPES OF CONTROLS
+## Weirs
 
-Outfall controls within this section are generally grouped into two categories: (1) closed conduits (perforated risers, orifices, pipes and culverts) and (2) overflow weirs.
+Rectangular sharp-crested weirs, broad-crested weirs and overflow spillways are all computed with the general weir
+equation (Brater and King, 1976):
 
-Closed Conduits are often used when greater levels of flow restriction are required. These controls are often used for lower-stage controls to control flow rates during smaller storm events. Larger-diameter pipes are often used as the primary spillway from the multi-stage outfall to the outlet. Weirs typically provide less control as water levels rise, so they are often used to control flow rates during larger storm events.
+\[ Q = C_w\, L\, H^{3/2} \]
 
-*[PDF page 4](https://www.iowadnr.gov/media/7372/download?inline#page=4)*
+| Symbol | Meaning |
+| --- | --- |
+| \(Q\) | Flow over the weir (cfs) |
+| \(C_w\) | Weir coefficient (below) |
+| \(L\) | Effective weir length (ft), measured along the crest |
+| \(H\) | Water depth above the crest (ft) |
 
-#### 9.04-2	ORIFICES/CLOSED CONDUITS
+- A **sharp-crested weir** is a thin vertical edge, such as a wall or the top edges of an inlet structure.
+- A **broad-crested weir** makes flow travel some distance over a nearly level crest, such as an auxiliary spillway.
 
-Flow through orifices and conduits remains fairly restricted even as water levels upstream of the opening rise. For this reason, they are effective for use when greater flow restrictions are desired.
+### Rectangular sharp-crested weirs
 
-#### A. PERFORATED RISER
+Openings in the top or side of an inlet structure are usually designed as rectangular sharp-crested weirs. Use
+\(C_w\) = {{ v('weir_c_rectangular') }}.
 
-A perforated riser may be used in situations where flowrates need to be restricted to a very low level. This is conceptually illustrated in Figure 9.04-2-1. The riser is a vertical pipe perforated with equallyspaced round holes. Water enters through the holes and is allowed to flow into the outlet pipe conduit.
+### Broad-crested weirs
 
-A perforated riser is an effective approach when calculations show that a very small diameter orifice (smaller than 4”) is needed to control flow.  A perforated riser may also be placed above a small orifice that controls flow.  Multiple small openings reduces the chance that the small diameter orifice outfall will become completely clogged.  This arrangement also prevents debris that would be large enough to plug the control orifice from passing through the riser.  To convey this concept, Figure 9.04-2-1 shows the orifice located just below the openings in the riser.  However, in practice it is recommended to place such an orifice where it can be accessible for maintenance, such as in the cap of a drain pipe within an outfall structure (refer to Figure 9.04-2-2)
+A raised, relatively long control section is a broad-crested weir. It is the usual model for an auxiliary spillway.
+The section can be trapezoidal, triangular or circular.
 
-Figure 9.04-2.1:  Perforated riser variable definitions. (1)
+- Design software often uses a minimum \(C_w\) of {{ v('weir_c_broad_crested') }}.
+- True broad-crested flow happens when the upstream head is between about {{ v('cp_broad_crest_head_ratio_range') }}
+  times the crest breadth (in the direction of flow) (USBR, 1997).
+- If the upstream edge is rounded enough to prevent contraction and the crest slopes enough to offset friction, flow
+  passes through critical depth on the crest. This gives the largest value, \(C_w\) = {{ v('cp_weir_c_broad_crested_max') }}.
+- Otherwise use Table 11.3-2. \(L\) in the weir equation is the width along the crest of the dam; \(b\) in the table is
+  the breadth of the crest in the direction of flow.
 
-*(Figure or table text: d/2; d; Water surface; h hs; d/2; Bottom Orifice; Plate)*
+??? info "Table 11.3-2. Broad-crested weir coefficient \(C_w\) by head and crest breadth (Brater and King, 1976)"
 
-d = diameter of each opening For definitions of h and hs, refer to Equation 9.04-2.1
+    Head measured at least 2.5 h upstream of the weir. From 9.04 Table 9.04-3.1.
 
-A formula was developed by McEnroe (1988) in reference to Figure 9.04-2-2 that defined the intake characteristics of a perforated riser without a bottom orifice plate and is expressed as:
+    | Head h (ft) | b = 0.50 | 0.75 | 1.00 | 1.50 | 2.00 | 2.50 | 3.00 | 4.00 | 5.00 | 10.00 | 15.00 |
+    | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+    | 0.2 | 2.80 | 2.75 | 2.69 | 2.62 | 2.54 | 2.48 | 2.44 | 2.38 | 2.34 | 2.49 | 2.68 |
+    | 0.4 | 2.92 | 2.80 | 2.72 | 2.64 | 2.61 | 2.60 | 2.58 | 2.54 | 2.50 | 2.56 | 2.70 |
+    | 0.6 | 3.08 | 2.89 | 2.75 | 2.64 | 2.61 | 2.60 | 2.68 | 2.69 | 2.70 | 2.70 | 2.70 |
+    | 0.8 | 3.30 | 3.04 | 2.85 | 2.68 | 2.60 | 2.60 | 2.67 | 2.68 | 2.68 | 2.69 | 2.64 |
+    | 1.0 | 3.32 | 3.14 | 2.98 | 2.75 | 2.66 | 2.64 | 2.65 | 2.67 | 2.68 | 2.68 | 2.63 |
+    | 1.2 | 3.32 | 3.20 | 3.08 | 2.86 | 2.70 | 2.65 | 2.64 | 2.67 | 2.66 | 2.69 | 2.64 |
+    | 1.4 | 3.32 | 3.26 | 3.20 | 2.92 | 2.77 | 2.68 | 2.64 | 2.64 | 2.65 | 2.67 | 2.64 |
+    | 1.6 | 3.32 | 3.29 | 3.28 | 3.07 | 2.89 | 2.75 | 2.68 | 2.66 | 2.65 | 2.64 | 2.63 |
+    | 1.8 | 3.32 | 3.32 | 3.31 | 3.07 | 2.88 | 2.74 | 2.68 | 2.66 | 2.65 | 2.64 | 2.63 |
+    | 2.0 | 3.32 | 3.31 | 3.30 | 3.03 | 2.85 | 2.76 | 2.27\* | 2.68 | 2.65 | 2.64 | 2.63 |
+    | 2.5 | 3.32 | 3.32 | 3.31 | 3.28 | 3.07 | 2.89 | 2.81 | 2.72 | 2.67 | 2.64 | 2.63 |
+    | 3.0 | 3.32 | 3.32 | 3.32 | 3.32 | 3.20 | 3.05 | 2.92 | 2.73 | 2.66 | 2.64 | 2.63 |
+    | 3.5 | 3.32 | 3.32 | 3.32 | 3.32 | 3.32 | 3.19 | 2.97 | 2.76 | 2.68 | 2.64 | 2.63 |
+    | 4.0 | 3.32 | 3.32 | 3.32 | 3.32 | 3.32 | 3.32 | 3.07 | 2.79 | 2.70 | 2.64 | 2.63 |
+    | 4.5 | 3.32 | 3.32 | 3.32 | 3.32 | 3.32 | 3.32 | 3.32 | 2.88 | 2.74 | 2.64 | 2.63 |
+    | 5.0 | 3.32 | 3.32 | 3.32 | 3.32 | 3.32 | 3.32 | 3.32 | 3.07 | 2.79 | 2.64 | 2.63 |
+    | 5.5 | 3.32 | 3.32 | 3.32 | 3.32 | 3.32 | 3.32 | 3.32 | 3.32 | 2.88 | 2.64 | 2.63 |
 
-*[PDF page 5](https://www.iowadnr.gov/media/7372/download?inline#page=5)*
+    \* As printed in 9.04. It breaks the pattern of its row and column (2.76 and 2.68 on either side, 2.74 to 2.81
+    above and below) and is probably a transposition of 2.72. Check against Brater and King before using it.
 
-Equation 9.04-2.1:  Equation for flow through a perforated riser with circular openings
+### V-notch weirs
 
-Where: Cs = dimensionless discharge coefficient of the side holes As = total area of the side holes (ft2) hs = length of the perforated segment of the riser pipe (ft) h = elevation difference between water surface and bottom of lowest opening (ft) g = gravitational constant 32.2 ft/s2
+\[ Q = {{ v('cp_vnotch_coeff', 'value') }}\, \tan\!\left(\frac{\theta}{2}\right) h^{2.5} \]
 
-The variables h and hs are measured from the same datum. That datum is set at half of the vertical spacing between the centerlines of horizontal rows of openings (noted as “d” in Figure 9.04-2-1). The coefficient “Cs” is 0.611 (McEnroe et al, 1988). Equation 9.04-2-1 is only valid when h &lt; hs. Also, this equation will represent the stage-discharge relationship through the perforated riser as long as the capacity of the downstream outlet conduit (or control orifice) is greater than the capacity of the perforated riser. (1)
+where \(\theta\) is the notch angle (degrees) and \(h\) is the head above the bottom of the notch (ft) (Brater and King,
+1976).
 
-If a downstream orifice is used as the flow control, the downstream opening would be designed using the equation for orifices. In that arrangement, it is advised to size the perforated riser to pass at least twice the design flowrate expected to pass through the downstream control orifice. This ensures that flow through the system is not reduced by clogging around the perforated riser.
+### Cipolletti (trapezoidal) weirs
 
-Clean, small-diameter aggregate may be placed around the perforated riser to act as a filter to prevent debris from clogging the openings of the riser. In such an arrangement, the minimum size of the selected aggregate should be larger than the openings of the riser. (1)
+A Cipolletti weir has side slopes of {{ v('cp_cipolletti_side_slope') }} (vertical to horizontal) and is treated as fully
+contracted. Its coefficient does not depend on length or crest height:
 
-Figure 9.04-2.2:  Example Perforated Riser arrangement
+\[ Q = {{ v('cp_weir_c_cipolletti', 'value') }}\, L\, h^{3/2} \]
 
-*(Figure or table text: Downstream inlet; Perforated riser; Clean, small-; diameter aggregate; Subdrain)*
+where \(L\) is measured along the bottom of the crest, not along the water surface. Accuracy is about ±5% (USBR, 1997).
+For the coefficient to hold, install it as follows:
 
-Cap with orifice opening on end of subdrain (if needed)
+- Plate thickness at the opening {{ v('cp_weir_plate_edge_in') }}. A thicker plate can be chamfered on the downstream
+  edge at more than 45° (60° recommended).
+- Downstream water surface at least {{ v('cp_cipolletti_min_head_ft') }} below the crest.
+- Measured head more than {{ v('cp_cipolletti_min_head_ft') }} and less than \(L/3\), measured at least
+  {{ v('cp_cipolletti_head_station_multiple', 'value') }}\(h\) upstream of the weir.
+- Crest height above the channel bottom (\(P\)) and distance from each side of the channel (\(b\)) both more than
+  {{ v('cp_cipolletti_approach_multiple', 'value') }}\(h_{max}\), where \(h_{max}\) is the largest expected head.
 
-1\. Figure 9.04-2-1 and text above adapted from Akan, A. Osman, Urban Stormwater Hydrology, A Guide to Engineering Calculations (CRC Press, 1993)
+### Proportional weirs
 
-*[PDF page 6](https://www.iowadnr.gov/media/7372/download?inline#page=6)*
+A proportional (Sutro) weir has a shaped opening that makes flow rise in a straight line with head (Sandvik, 1985;
+FHWA HEC-22):
 
-TABLE 9.04-2.1:  Maximum number of perforated columns  
-Hole Diameter  
-Riser Diameter  
-1/4  
-1/2  
-3/4
+\[ Q = {{ v('cp_proportional_weir_coeff', 'value') }}\, a^{1/2}\, b \left( H - \frac{a}{3} \right) \]
 
-± ±
+\[ \frac{x}{b} = 1 - \frac{1}{3.17} \arctan \sqrt{\frac{y}{a}} \]
 
-±
+where \(a\) is the height of the rectangular base of the opening, \(b\) its width, \(H\) the head above the bottom of
+the opening, and \(x\) the opening width at height \(y\) above the top of the base (all in ft).
 
-#### B. ORIFICES
+## Standpipes and inlet boxes
 
-An orifice is a circular or rectangular opening of a prescribed shape and size. The flow rate through the orifice depends on the height of the water above the opening and the size and edge treatment of the orifice. For a single orifice, as illustrated in Figure 9.01-2-3, the orifice discharge can be determined using the standard orifice equation below.
+Standpipes (round) and inlet boxes (rectangular) have openings parallel to the water surface. Both drain into a barrel
+sized large enough not to surcharge.
 
-Equation 9.04-2.2:  Equation for flow through an orifice
+<figure markdown>
+  ![Cross-section of a pond against an embankment. A vertical standpipe of diameter D rises from an oversized barrel that runs through the embankment. Water stands a height H above the top of the standpipe and flows down into it.](../assets/images/components/outlets/standpipe-inlet-box.png){ loading=lazy }
+  <figcaption>Figure 11.3-6. A standpipe drains into an oversized barrel. At low head the rim acts as a weir; at high head the opening acts as an orifice.</figcaption>
+</figure>
 
-Where: Q = the orifice flow discharge (cfs) Cd = dimensionless coefficient of discharge A0 = cross-sectional area of orifice or pipe (ft2) g = acceleration due to gravity (32.2 ft/sec2) Do = diameter of orifice or pipe (ft) h = effective head on the orifice, from the center of orifice to the water surface (ft)
+**At low head** the rim acts as a weir. Use the [weir equation](#weirs) with the crest length measured around the
+inside walls:
 
-Equation 9.04-2.3:  For circular orifices
+\[ L = \pi D \;\text{(standpipe)} \qquad L = 2B + 2D \;\text{(inlet box with inside dimensions } B \times D\text{)} \]
 
-Equation 9.04-2.4:  For rectangular orifices
+The weir coefficient for a standpipe or box rim differs from a straight rectangular weir. Choose it with care.
 
-Where:	 b = width (in ft) D = depth (height in ft)
+**At high head** the opening acts as an orifice. Use the [orifice equation](#orifices) with \(A_o\) = the horizontal
+area of the opening.
 
-Typical values for Cd are 0.6 for square-edge uniform entrance conditions, and 0.4 for ragged-edge orifices (FHWA, 1996).
+The change from weir to orifice flow is gradual, and where it happens is not well established. Common practice is to
+use the weir equation below a transition head \(h_T\) and the orifice equation above it. \(h_T\) is the head at which
+the two equations give the same flow:
 
-*[PDF page 7](https://www.iowadnr.gov/media/7372/download?inline#page=7)*
+\[ h_T = \frac{C_o\, A_o \sqrt{2g}}{C_w\, L} \]
 
-#### NOTE
+with \(C_o\) the orifice coefficient, \(C_w\) the weir coefficient, \(A_o\) the horizontal opening area (sq ft) and
+\(L\) the rim length (ft). Routing software usually checks both equations at each stage and uses the lower flow.
 
-If the orifice discharges as a free outfall (unsubmerged), then the effective head is measured vertically from the CENTER of the orifice to the upstream (headwater) surface elevation. If the orifice discharge is submerged, then the effective head is the difference in elevation of the headwater and tailwater surfaces as shown in Figure 9.04-2.3.
+!!! warning "Correction"
 
-Figure 9.04-2.3:  Measurement of Head Conditions for Unsubmerged and Submerged Orifices
+    9.04 Equation 9.04-4.8 prints \(h_T = C_o A_o / (C_w L)\), without \(\sqrt{2g}\). With the orifice and weir
+    equations as written in 9.04 (\(Q = C_d A \sqrt{2gh}\) and \(Q = C_w L H^{3/2}\)), setting the two flows equal
+    gives the equation above. The printed form understates the transition head by a factor of about 8.
+    Example: a 4 ft diameter standpipe, \(C_o\) = {{ v('orifice_cd', 'value') }}, \(C_w\) = {{ v('weir_c_rectangular', 'value') }},
+    \(A_o\) = \(L\) = 12.57. The printed form gives 0.18 ft; the corrected form gives 1.45 ft, where both equations
+    give 72.8 cfs.
 
-Unsubmerged Orifice
+## Multi-stage outlets
 
-Submerged Orifice
+Orifices, weirs and pipes can be combined to meet each element of the Unified Sizing Criteria: water quality volume,
+channel protection volume, overbank flood protection and extreme flood protection. There are two arrangements:
 
-Mismeasurement of head condition  
-(h) in free outfall conditions is  
-a common error observed on  
-stormwater reviews. Some  
-calculations mistakenly measure  
-head conditions from the water  
-surface to the bottom of the  
-opening, rather than its center.
+- **Shared outlet control:** several openings (orifices, weirs or drops) at different elevations on one standpipe or
+  inlet box, all draining to one larger conduit. Routing software usually calls this "multi-stage".
+- **Separate outlet controls:** each opening has its own path out of the practice.
 
-*(Figure or table text: h; h; Q; Q; C. PIPES AND CULVERTS; NOTE)*
+In Figure 11.3-1, the lowest control serves the extended detention of a wet pond. The extended detention openings
+are sized so the extended detention volume drains over at least {{ v('cpv_drawdown_min_hr') }}. See
+[Water quality volume and small storms](../hydrology/water-quality-volume.md) for the CPv release method.
 
-Pipes and culverts are often used as outlet control structures. In multi-stage systems, weir and/or orifice elements located upstream of the outfall pipe may be the limiting factor in release rates, if their capacity is less than that of the outfall pipe. When that is not the case, or if single-stage outfalls are planned, the capacity of the outfall culvert or pipe system may be needed. For methods to calculate pipe or culvert capacity, refer to Chapter 2 of the Design Manual of SUDAS or Chapters 7 and 8 for the Urban Drainage Manual (Hydraulic Engineering Circular No. 22, Third Edition, Sept 2009; Federal Highway Administration). (2)
+- **Small CPv orifice.** When the CPv orifice must be smaller than {{ v('drilled_cap_threshold_in') }}, use a threaded
+  cap on a small pipe, with the opening drilled in the center of the cap. Make sure every upstream inlet or grate
+  opening is smaller than the CPv orifice, so anything that gets through can also pass the orifice.
+- **Low-flow intake.** Figure 11.3-1 shows the low-flow pipe entry, with a bar grate, set {{ v('pond_intake_depth_ft') }}
+  below the permanent pool.
+- **Orifice plate on the primary spillway.** Optional. Use it to control the rate when a larger primary spillway pipe
+  is needed to keep outfall velocity down.
+- **Grate.** Set it above the structure or angled inside it (Figure 11.3-1 shows 3 in bar spacing). See
+  [Trash racks and grates](#trash-racks-and-grates).
 
-For low-flow conditions when the culvert is not full, the opening of the pipe may act like a weir. In such cases, the outflow through the pipe should be evaluated at various elevations as both a pipe and a weir, using the lower flow rate of the two values for design.
+### Designing a multi-stage outlet
 
-2\. Text above adapted from U.S. Dept. of Transportation Urban Drainage Design Manual (Hydraulic Engineering Circular No. 22, Third Edition, September 2009, Revised August 2013)
+1. **Estimate the storage needed** for each storm. See [Estimating detention storage](../detention/storage-estimating.md).
+2. **Choose the structure:** outlet pipe diameter, riser size, weir lengths or orifice areas, and the elevation of
+   each stage. Figures 11.3-7 and 11.3-8 show common arrangements.
+3. **Build the stage-discharge table.** Compute each opening with the equations above. The final table, or rating
+   curve, is a composite of all openings active at each elevation.
+4. **Route each design storm** through the practice. See [Storage routing](storage-routing.md).
+5. **Adjust and repeat** until the smallest structure and storage meet every release limit. Software makes these
+   iterations quick. It is encouraged, because it handles the interactions between stages most accurately.
 
-*[PDF page 8](https://www.iowadnr.gov/media/7372/download?inline#page=8)*
+<figure markdown>
+  ![Two isometric sketches of a box inlet. On the left, the top edges of the box act as weirs with length L around the interior cross-section A, and a rectangular orifice of height H and width W is cut in one side. On the right, the top edges act as a second weir and a lower weir notch of length L is cut into one side.](../assets/images/components/outlets/multi-stage-weirs-orifice-weir.png){ loading=lazy }
+  <figcaption>Figure 11.3-7. Two multi-stage inlet boxes: weirs on top with an orifice on the side (left), and weirs on top with a lower weir on the side (right).</figcaption>
+</figure>
 
-#### 9.04-3	WEIR CONTROLS
+As water rises, a side opening changes from weir flow to orifice flow (Figure 11.3-8). If water gets deep enough over
+the inlet, the box itself can act as an orifice, limited by its inside cross-section (see
+[Standpipes and inlet boxes](#standpipes-and-inlet-boxes)). Flow conditions in the barrel and outlet pipe also affect
+the structure's performance.
 
-Rectangular broad-crested weirs, overflow spillways and sharp-crested weirs are included in this group. The discharge over these structures is determined using the general form of the equation (Brater and King, 1976). A sharp-crested weir is a relatively thin, vertical element that flow passes across. A vertical wall or the openings on the top of an inlet structure are examples. A broad-crested weir requires flow to pass over a nearly level surface for a longer distance. Overflow across an auxiliary spillway is an example where flow may pass across several feet of the spillway crest before it can crest over the downslope beyond.
+<figure markdown>
+  ![Two side views of water behind a wall with a rectangular opening. On the left the water is well above the top of the opening and flow jets through it as an orifice, with head H to the water surface. On the right the water is below the top of the opening and spills over the bottom edge as a weir.](../assets/images/components/outlets/orifice-weir-transition.png){ loading=lazy }
+  <figcaption>Figure 11.3-8. The same opening acts as an orifice when submerged (left) and as a weir when the water is below its top (right).</figcaption>
+</figure>
 
-Equation 9.04-3.5:  Weir equation
+<figure markdown>
+  ![Cross-section of a hillside with a perforated riser in a stone mound connected by a pipe to a concrete outlet structure. Labels: flow through perforated riser; flow control through pipe opening or orifice at end; top openings acting as weir or orifice depending on water depth; flow control by pipe opening size or orifice plate at outlet.](../assets/images/components/outlets/multi-stage-outfall-structure.png){ loading=lazy }
+  <figcaption>Figure 11.3-9. Where flow is controlled in a multi-stage outfall. Not every outlet needs every part; designs vary with the control needed for small and large storms.</figcaption>
+</figure>
 
-Where: Cw = weir discharge coefficient (use values from Table 9.04-3.1) L = effective weir length (ft) H = water depth above the crest (ft) Q = flow over weir (cfs)
+**Entering outlets in software.** Many programs treat the main pipe out of the structure as "Culvert A". Openings that
+drain through Culvert A are entered as multi-stage ("yes"). Anything that bypasses it, such as an auxiliary spillway, is
+not ("no"). Details are on [Storage routing](storage-routing.md#entering-the-outlet).
 
-In contrast to closed conduits and orifices, flow across a weir increases considerably with deeper flow depths. For this reason, they are less effective for use when greater flow restrictions are desired.
+## Low-flow inlets
 
-Figure 9.04-3.1:  Graph comparison of flow across a weir vs. head condition
+Low-flow inlets need extra care to keep them from clogging and, for ponds and wetlands, to draw water from below the
+surface.
 
-*(Figure or table text: 3.0; 2.0; Water Level Above Bottom of Opening (feet); 0.5; Flow Comparison (Orifice vs. Weir); 0.0)*
+### Hooded outlets
 
-0.0  
-2.0  
-4.0  
-6.0  
-8.0  
-10.0
+A hood cast or fixed to the outside of the inlet structure forces water to come up from below the surface to reach the
+orifice. This keeps floating trash and debris away from a small CPv orifice. The orifice elevation sets the normal pool.
 
-Flow (cfs)
+- :material-snowflake: **Winter:** Because the hood draws from below the surface, it keeps working under a thin ice
+  cover where a surface opening would freeze over. Keep the hood's lower edge well below the expected ice thickness.
+  *(proposed addition)*
 
-Flow Through 12" Diameter Vertical Orifice Flow Over 12" Wide Sharp Crested Weir
+<figure markdown>
+  ![Cross-section of an outlet structure at the edge of a pond. A box-shaped hood is fixed to the outside face of the structure over the orifice. An arrow shows water flowing down and up under the hood into the orifice, then down through the structure to the outlet pipe.](../assets/images/components/outlets/hooded-outlet.png){ loading=lazy }
+  <figcaption>Figure 11.3-10. A debris hood. Water flows up under the hood to the orifice, leaving floating debris outside.</figcaption>
+</figure>
 
-*[PDF page 9](https://www.iowadnr.gov/media/7372/download?inline#page=9)*
+### Water level control structures
 
-#### A. RECTANGULAR WEIRS
+A water level control structure draws water through a pipe from several feet below the normal pool. The water must rise
+over removable stop logs before it leaves the practice or flows on to a multi-stage structure. These work best for
+[stormwater wetlands](../detention/wetlands.md) and [wet ponds](../detention/wet-ponds.md):
 
-The openings on the top or side of an inlet structure are often designed as rectangular, sharp-crested weirs. Flow across the weir is determined using Equation 9.04-3-1, using a Cw = 3.33.
+- Remove stop logs to draw the pool down for maintenance.
+- Add stop logs in steps to raise the pool slowly while bench and shoreline plants establish.
+- :material-snowflake: **Winter:** Stop logs can freeze in place. Plan drawdowns and pool changes for the frost-free
+  season, and do not count on adjusting the pool during a winter thaw. *(proposed addition)*
 
-*(Figure or table text: Figure 9.04-3.2:  Rectangular Weirs; h; Q; h; L; Front view; Side view; B. BROAD-CRESTED WEIRS)*
+<figure markdown>
+  ![Cross-section of a tall rectangular structure set in the ground with an inlet pipe on the left and an outlet pipe on the right. Stacked stop logs stand inside the structure between the pipes. Labels say adding or removing stop logs maintains or adjusts the permanent pool level, all logs may be removed to draw the pool down a few feet for maintenance, and the water level may be raised in increments during establishment of bench and shoreline vegetation.](../assets/images/components/outlets/water-level-control-structure.png){ loading=lazy }
+  <figcaption>Figure 11.3-11. Water level control structure with stop logs.</figcaption>
+</figure>
 
-A weir in the form of a relatively long, raised channel control crest section is a broad-crested weir. This arrangement is commonly applied to auxiliary spillways. The flow control section can have different shapes, such as trapezoidal, triangular or circular. A minimum value for Cw of 2.6 is often used by design software programs.
+### Upturned risers
 
-Figure 9.04-3.3:  Side, cross-section illustrations of a broad-crested weir
+A pipe can draw water from below the surface and turn upward inside the multi-stage structure. The top of the pipe sets
+the normal pool. A cap with an orifice can be added if a smaller opening is needed for flow control, and a bottom cap
+gives maintenance access.
 
-*(Figure or table text: L; Cross-section view; Flow; b; Profile view)*
+- :material-snowflake: **Winter:** In an open-top structure the end of an upturned pipe can freeze, so it stops working
+  in cold weather (9.04).
+- The pool level cannot easily be changed unless a separate valve-controlled pipe is added.
 
-*[PDF page 10](https://www.iowadnr.gov/media/7372/download?inline#page=10)*
+<figure markdown>
+  ![Cross-section of a pond and outlet structure. A pipe runs from a riser inlet in the pond along the bottom to the outlet structure, where it turns upward. An arrow shows flow coming up through the upturned pipe and spilling over its top. A bottom cap on the pipe is labelled for maintenance access.](../assets/images/components/outlets/upturned-riser.png){ loading=lazy }
+  <figcaption>Figure 11.3-12. Upturned riser. The top of the pipe sets the normal pool; a cap with an orifice can be added for flow control.</figcaption>
+</figure>
 
-True broad-crested weir flow will occur when upstream head above the crest is between the limits of about 1/20 and 1/2 the crest length in the direction of flow (USBR, 1997). If the upstream edge of a broad-crested weir is so rounded as to prevent contraction, and if the slope of the crest is as great as the loss of head due to friction, flow will pass through critical depth at the weir crest; this gives the maximum C­w value of 3.087. Information on C values as a function of weir crest breadth and head is given in Table 9.04-3-1. (3)
+### Protecting the subsurface line
 
-#### TABLE 9.04-3.1:  Values of Cw for different width and head conditions.
+- Anchor the intake line below the water surface with a concrete collar near the end of the pipe.
+- Protect the opening with a rodent guard, to keep animals and debris out.
+- Add a perforated riser as a second way for water to enter.
 
-#### NOTE
+<figure markdown>
+  ![Cross-section of a pond with an intake pipe on the bottom leading to a water level control structure and then an outlet structure. Labels point to a rodent guard on the pipe end, a concrete collar anchoring the pipe, and a perforated riser rising from the pipe as a second inlet.](../assets/images/components/outlets/subsurface-inlet-protections.png){ loading=lazy }
+  <figcaption>Figure 11.3-13. Subsurface intake protection: rodent guard, concrete collar and a perforated riser as a secondary inlet.</figcaption>
+</figure>
 
-Note that L in Equation 9.04-3-1 is the width of the crest (measured along the crest of the dam) while b in Table 9.04-3-1 is the length of flow across the crest (perpendicular to the dam).
+!!! note "Proposed addition (not in 9.04): salt and deep-water intakes"
 
-Development vs. Regional  
-stormwater management and  
-the benefits and challenges of  
-the scale of the practice and its  
-ownership of best management  
-practices is included in the Unified  
-Sizing Criteria Section 3.01.
+    Water carrying road salt is denser than fresh water and can collect near the bottom of ponds and wetlands,
+    especially in late winter and spring. A deep intake or bottom draw may then release the saltiest water first.
+    Where chloride matters downstream, consider the intake depth together with the water quality and thermal goals,
+    and reduce salt at the source. See [Winter operations and low-salt design](../planning/principles/winter.md).
 
-3\. Text above adapted from Brater, E.F. and King, H.W., Handbook of Hydraulics, 6th ed. McGraw Hill Book Company (1976)
+## Trash racks and grates
 
-*[PDF page 11](https://www.iowadnr.gov/media/7372/download?inline#page=11)*
+Trash racks and safety grates are a critical part of an outlet. A poorly designed rack can let an outlet clog and fail
+during a large storm. Racks and grates should:
 
-#### C. V-NOTCH WEIRS
+- Keep debris away from the critical openings so they do not clog.
+- Catch debris where it is easy to remove.
+- Keep people and animals out of confined conveyance and outlet areas.
+- Keep anyone from being drawn into the outlet, and let them climb to safety. See
+  [Safety and access](../planning/principles/safety.md).
 
-The discharge through a V-notch weir (Figure 9.04-3.4) can be calculated from the following equation (Brater and King, 1976).
+<figure markdown>
+  ![Cross-section of a pond with a riser inlet and pipe leading to a concrete outlet structure in the embankment. Labels show option 1, an internal inclined grate inside the structure, and option 2, a domed trash rack on top of the structure.](../assets/images/components/outlets/trash-rack-options.png){ loading=lazy }
+  <figcaption>Figure 11.3-14. Trash rack options on a riser structure: an inclined grate inside the structure, or a rack on top of it.</figcaption>
+</figure>
 
-Equation 9.04-3.2:   Flow across a V-notch weir
+### Rack design
 
-Where:  
-Q = discharge (cfs)  
-Ø = angle of V-notch (degrees)  
-h = head on apex of notch (ft)
+- **Open area.** Make the total open area large enough that partial plugging does not restrict the outlet. A common
+  rule of thumb is at least {{ v('trash_rack_open_area_ratio') }} times the area of the controlled orifice (ASCE,
+  1992). Figure 11.3-15 gives an alternate method based on outlet size.
+- **Location.** Make the rack surface as large as practical, and set it far enough from the outlet that it does not
+  reduce the outlet's capacity. The outlet's control must not shift to the grate, and the grate must not raise the
+  headwater above planned levels.
+- **Inclined racks** work best for lower-stage outlets. Debris rides up the rack as the water rises, and it can be
+  raked off from the top of the structure.
+- **Slope.** Slope racks at pipe and conduit entrances about {{ v('cp_trash_rack_slope_range_h') }}, so trash slides up
+  the rack. Use the flatter slope where the approach flow is slower.
+- **Bar spacing.** Base it on the smallest opening protected: openings must be smaller than the downstream opening.
+    - For small pipes, keep openings smaller than the pipe diameter. For larger pipes, openings no more than
+      {{ v('cp_trash_rack_max_opening_in') }}.
+    - Spacing under {{ v('cp_trash_rack_min_spacing_in') }} may clog with floating debris.
+    - To keep mature fish in ponds and wetlands, avoid spacing over {{ v('cp_trash_rack_min_spacing_in') }}.
+    - Where the public can reach the structure, avoid openings over {{ v('trash_rack_bar_spacing_max_in') }}, which can
+      trap hands or feet.
+    - In areas with more debris, such as woods, allow more open area.
+- **Separate rack for a small orifice.** Give a small orifice its own rack, so the rack for the other outlets can be
+  simpler and sturdier, with wider bar spacing.
+- **Hinges.** Hinge racks (for example along the top) so they can be opened for cleaning. A rack bolted or set in
+  concrete keeps crews from removing debris, and the outlet will eventually stop working as designed.
+- **Collapsible racks** are an option where clogging is excessive or a person could be pinned. Debris can also be
+  caught upstream of a culvert opening with posts set in the ground or a chain safety net (USBR, 1978; UDFCD, 1992).
+- :material-snowflake: **Winter:** Ice and frozen debris can blind a rack. Use the blockage check below, and make sure
+  water has a route past a blocked rack (a higher opening or the auxiliary spillway). *(proposed addition)*
+
+### Head loss and open area
+
+Check head loss through the rack assuming part of it is blocked, as a worst case. A working assumption of
+{{ v('cp_trash_rack_blockage_pct') }} blockage is common. Two empirical equations are given for comparison.
 
-Figure 9.04-3.4:  Variable illustration for V-notch weirs
+**Kirschmer equation** (ASCE/WEF, 1992), for bar screens:
 
-*(Figure or table text: A; H; A; D. TRAPEZOIDAL (CIPOLLETTI) WEIR)*
+\[ H_g = K_{g1} \left( \frac{w}{x} \right)^{4/3} \left( \frac{V_u^2}{2g} \right) \sin\theta_g \]
 
-The Cipolletti (or trapezoidal) weir has side slopes in the vertical to horizontal ratio of 4:1. Cipolletti weirs are considered fully contracted, and are installed as described below. The discharge coefficient for Cipolletti weirs is 3.367 (in English units), and it does not depend on L or P as for the rectangular weir. The discharge coefficient formulation is simpler than for rectangular weirs, but the accuracy is somewhat decreased—about ±5% (USBR, 1997). The Cipolletti weir equation is shown below for Q in cfs (cubic feet per second), and head and length in feet units (USBR, 1997).
+| Symbol | Meaning |
+| --- | --- |
+| \(H_g\) | Head loss through the grate (ft) |
+| \(K_{g1}\) | Bar shape factor: 2.42 sharp-edged rectangular; 1.83 rectangular with semicircular upstream face; 1.79 circular; 1.67 rectangular with semicircular upstream and downstream faces |
+| \(w\) | Largest bar width facing the flow (in) |
+| \(x\) | Clear spacing between bars (in) |
+| \(V_u\) | Approach velocity (ft/s) |
+| \(\theta_g\) | Angle of the grate from horizontal (degrees) |
+
+**Fitted-curve equation** (Debo and Reese, 1995):
 
-*[PDF page 12](https://www.iowadnr.gov/media/7372/download?inline#page=12)*
+\[ H_g = K_{g2} \frac{V_u^2}{2g} \]
 
-Equation 9.04-3.3:   For Cipolletti (trapezoidal) weirs
+where \(A_r\) is the ratio of bar area to grate area and
 
-Where:  
-Q = discharge (cfs)  
-L = weir length (ft)  
-h = depth of water above crest (ft)
+| Bar shape | \(K_{g2}\) |
+| --- | --- |
+| Sharp-edged rectangular, length/thickness = 10 | \(0.00158 - 0.03217 A_r + 7.1789 A_r^2\) |
+| Sharp-edged rectangular, length/thickness = 5 | \(-0.00731 + 0.69453 A_r + 7.0856 A_r^2\) |
+| Round-edged rectangular, length/thickness = 10.9 | \(0.00101 + 0.02520 A_r + 6.0000 A_r^2\) |
+| Circular | \(0.00866 + 0.13589 A_r + 6.0357 A_r^2\) |
+
+**Alternate open-area method** (UDFCD, 2001). Figure 11.3-15 gives the ratio of rack open area \(A_t\) to outlet area
+\(A_{ot}\) from the outlet diameter or smallest dimension \(D\) (in):
 
-Figure 9.04-3.5:  Variable illustration for Trapezoidal weirs
+\[ \frac{A_t}{A_{ot}} = 77\, e^{-0.124 D} \]
 
-*(Figure or table text: End view; Side slope; b b; 4V:1H; h; Water; L; P; B; Bottom of upstream channel or water body)*
+for outlets up to 24 in, and {{ v('cp_trash_rack_ratio_large_outlet') }} for larger outlets.
+
+<figure markdown>
+  ![Semi-log chart. The vertical axis is the ratio of trash rack open area to total outlet area, from 1 to 1000. The horizontal axis is outlet diameter or minimum dimension in inches, from 0 to 24 and then a break to 100. A red line falls from about 77 at 0 inches to about 4 at 24 inches, then stays level at 4 out to 100 inches. The line is labelled At/Aot = 77 e to the minus 0.124 D.](../assets/images/components/outlets/trash-rack-open-area-chart.png){ loading=lazy }
+  <figcaption>Figure 11.3-15. Minimum trash rack open area by outlet size. Source: Urban Drainage and Flood Control District (now Mile High Flood District), 2001.</figcaption>
+</figure>
+
+## Auxiliary spillways
+
+An auxiliary (emergency) spillway gives a controlled overflow when flow exceeds the practice's largest design storm, or
+when the outlet is clogged or damaged. It is an open channel, usually trapezoidal, with an inlet channel, a control
+section and an exit channel. It must pass its design flow without erosive velocities and without overtopping the dam
+crest.
+
+**Design storm.** For the smaller detention basins covered by this manual, 9.04 sets the minimum as passing the
+{{ v('aux_spillway_design_storm_yr') }} flood without overtopping the crest of the dam. It also describes the spillway
+as passing "events greater than the 100-year flood". Other chapters differ; see the open issue below and
+[Embankments, spillways and dam safety](embankments.md). Basins large enough to need DNR review of the dam may need
+more extensive study.
 
-Note that L is measured along the bottom of the weir crest (not along the water surface). Weir side slopes should have a vertical-to-horizontal ratio of 4:1. Head (h) should be measured at a distance of at least 4h upstream of the weir.
+**General criteria**
 
-It doesn’t matter how thick the weir is, except where water flows through the weir. The weir should be between 0.03 and 0.08 inches thick at the opening. If the bulk of the weir is thicker than 0.08 inch, the downstream edge of the opening can be chamfered at an angle greater than 45° (60° is recommended) to achieve the desired thickness of the edges. Water surface downstream of the weir should be at least 0.2 feet below the weir crest (i.e., below the bottom of the opening).
+- Operates only for floods larger than the primary spillway's design flood.
+- Velocities non-erosive, about {{ v('nonerosive_velocity_fps') }}, or the spillway is armored (turf reinforcement
+  mats, articulated concrete blocks or mats, or similar).
+- Not built on fill, where feasible; fill erodes more easily when overtopped. If it must be on fill, use a ramp
+  spillway design.
+- Generally near one end of the dam.
+- Smooth horizontal and vertical transitions and alignment; approach and exit channels on a consistent grade without
+  abrupt bends.
+- Outlet a safe distance from the downstream toe of the embankment. Consider surface protection and energy
+  dissipation at the outlet (see [Outfalls and energy dissipation](outfalls.md)).
+- Side slopes no steeper than {{ v('cp_aux_spillway_side_slope_h') }}.
+- :material-snowflake: **Winter:** Rain on frozen ground or snowmelt can fill a basin while low outlets are iced, so
+  the auxiliary spillway may operate in smaller events than it was designed for. Keep it clear of snow storage piles
+  and keep its armoring or vegetation in good condition going into spring. *(proposed addition)*
 
-Measured head (h) should be greater than 0.2 feet, but less than L/3. The distance P is measured from the bottom of the upstream channel to the crest of the weir, and should be greater than 2hmax, where hmax is the maximum expected head. b is measured from the sides of the channel and also should be greater than 2hmax.
+**Earthen auxiliary spillways**
 
-*[PDF page 13](https://www.iowadnr.gov/media/7372/download?inline#page=13)*
+- Bottom width at least {{ v('cp_aux_spillway_bottom_width_min_ft') }}.
+- Crest at least {{ v('cp_aux_spillway_depth_major_ft') }} below the dam crest for major structures, and at least
+  {{ v('aux_spillway_below_crest_ft') }} for other structures.
+- For major structures, a level profile through the crest control section at least
+  {{ v('cp_aux_spillway_level_section_ft') }} long.
+- Channel slope between {{ v('cp_aux_spillway_channel_slope_pct') }}.
 
-#### E. PROPORTIONAL WEIRS
+The most common type is a broad-crested weir cut through original ground next to the embankment, trapezoidal for ease
+of construction (Figure 11.3-16).
 
-The proportional weir is distinguished from other control devices by having a linear head-discharge relationship achieved by allowing the discharge area to vary non-linearly with head. (4)
+<figure markdown>
+  ![Three line drawings of an excavated emergency spillway. a, plan view: an approach channel curves around the end of the embankment into a hatched level crest and control section, then a straight exit section; a note says the control section need not line up with the dam centerline. b, profile along the centerline: the approach channel rises at a minimum 2 percent to a level section of 3 meters (10 feet) or more, then the exit section drops; stage Hp and critical depth dc are marked. c, cross-section at the control section: a trapezoid of bottom width b and top width T with 2 to 1 side slopes, depth d and 2d on each side.](../assets/images/components/outlets/auxiliary-spillway-schematic.png){ loading=lazy }
+  <figcaption>Figure 11.3-16. Excavated auxiliary spillway: plan, profile and control section. Source: FHWA HEC-22 (2009), as printed in 9.04.</figcaption>
+</figure>
 
-A typical proportional weir is shown in Figure 9.04-3-6. Design equations for proportional weirs are (Sandvik, 1985):
+**Flow and velocity.** Compute flow with the [broad-crested weir equation](#broad-crested-weirs). Check velocity as
+the flow divided by the flow area, roughly the crest width times the flow depth. NRCS manuals give spillway guidance
+for different soils and vegetation: choose the vegetal retardance class from the vegetation, then the bottom width
+from the retardance and the design flow. For erosion protection in the first year, assume minimum retardance.
 
-Equation 9.04-3.4:
+**Dam safety permits.** A DNR permit may be needed to build, modify, draw down or remove a dam. The thresholds are in
+567 Iowa Administrative Code 71.3 and depend mainly on dam height and storage. They are covered once on
+[Embankments, spillways and dam safety](embankments.md). Nothing in this manual waives any State of Iowa dam safety
+or permitting requirement.
 
-Equation 9.04-3.5:
+??? info "Dam permit thresholds as printed in 9.04 (2021). Check the current rule."
 
-Where: Q = discharge (cfs) Dimensions a, b, H, x, and y are shown in Figure 9.04-3.6 (all in ft)
+    9.04 quotes the DNR dam safety web page. A permit is required for:
 
-Figure 9.04-3.6:  Proportional Weir Dimensions
+    - **Rural areas:** a dam 5 ft or higher storing more than 50 ac-ft (25 ac-ft with no emergency spillway) at the
+      top of dam; a dam 5 ft or higher with more than 18 ac-ft of permanent storage; any dam across a stream draining
+      more than 10 square miles; a dam within 1 mile of a city, 10 ft or higher, storing 10 ac-ft or more, whose
+      discharge flows through the city.
+    - **Urban areas:** any dam over the thresholds in 71.3(1) "a", "b" or "d".
+    - **Low head dams:** on a stream draining 2 square miles or more (urban) or 10 square miles or more (rural).
+    - **Modifications** beyond ordinary maintenance, including changes to spillway height or dimensions or to
+      operating procedures, for dams over these thresholds.
 
-*(Figure or table text: x; H; y; a; b)*
-
-4\. Adapted from Urban Drainage Manual (Hydraulic Engineering Circular No. 22, Third Edition, Sept 2009; Federal Highway Administration)
-
-*[PDF page 14](https://www.iowadnr.gov/media/7372/download?inline#page=14)*
-
-#### 9.04-4	STANDPIPES AND INLETS
-
-Standpipes and inlet boxes have intake openings that are parallel to the water surface, as shown in Figure 9.04-4.1. The structure is called a standpipe if it has a circular cross section and an inlet box if it has a rectangular cross section. Both surface openings discharge into a barrel sized large enough to prevent surcharge.
-
-*(Figure or table text: Figure 9.04-4.1:; Embankment; H; D; Q; Q; barrel)*
-
-Standpipes and inlet boxes operate as weirs when the head over the structure is low (Equation C3- S12- 2). The crest length, L, is calculated as:
-
-Equation 9.04-4.6:  For circular standpipes
-
-Equation 9.04-4.7:  For inlet boxes
-
-For the equations above, these measurements should be taken from the dimensions around the walls along the inside of the structure.
-
-The equations above are for standpipes and inlet boxes, respectively, where D = pipe diameter (ft) and B and D are the side lengths of the inlet box. It is important to note that the Cw coefficient for this type of structure will have a different value from rectangular weirs and need special attention to detail. At higher heads, the standpipe and inlet box will function as an orifice (Equation 9.04-2.1) will apply. The ranges over which the weir and orifice equation apply are not well established. The change from weir to orifice behavior occurs gradually over a transition depth. Typical practice is to use a transition head, hT, defined as:
-
-Equation 9.04-4.8:  For inlet boxes
-
-and use the weir equation for h &lt; hT and the orifice equation for h &gt; hT. Co = orifice coefficient Cw = weir coefficient Ao = Area of orifice (area at inlet measured horizontally) (ft2) L = Length of weir (perimeter) (in ft)
-
-*[PDF page 15](https://www.iowadnr.gov/media/7372/download?inline#page=15)*
-
-#### 9.04-5	MULTI-STAGE OUTLETS
-
-Combinations of orifices, weirs, and pipes can provide multi-stage outlet control to restrict outflow to meet requirements of the Unified Sizing Criteria (e.g., water quality volume, channel protection volume, overbank flood protection volume, and/or extreme flood protection volume).
-
-#### NOTE
-
-There are generally two types of combination outlets: shared outlet control structures and separate outlet controls. Shared outlet control is typically a number of individual outlet openings (orifices), weirs or drops at different elevations on a standpipe or inlet box which all flow to a common larger conduit or pipe.
-
-Figure 9.04-5.1 shows an example of an outlet structure designed for multiple levels of control, including the lower-level control for the wet ED pond. The extended detention orifice plate outlet devices are sized to provide the total area needed to drain the ED volume with a draw-down period of at least 24 hours (refer to Section 3.02 for more information).
-
-Figure 9.04-5.1:  Multi-stage outlet example
-
-This arrangement is often defined as “multi-stage” by many routing software programs. Selecting “yes” for multi-stage operation tells the program that a given control will ultimately drain through the primary spillway of the multistage structure, often denoted as
-
-##### Grate Alternatives
-
-Make sure soils are compacted along exterior of pipe inlets.  Bententonite application may be
-
-##### Higher stage(s)
-
-Larger storm outlet Typical configuration(s):
-
-needed to seal off water flow.
-
-weirs, pipes, orifices
-
-Select one: Above structure Angled within structure
-
-*(Figure or table text: (Bar spacing 3”); Secondary inlet Hickenbottom, perforated; pipe or inlet Pipe entry w/bar grate; Flowline 3-4’ below; permanent pool)*
-
-##### Primary spillway
-
-Largest storm control Typical configuration(s):
-
-Pipe or box conduit
-
-##### Water level control structure
-
-Stoplogs used to sustain pool level
-
-##### Wqv, cpv storm outlet
-
-Typical configuration(s):
-
-##### Optional orifice plate
-
-Rate control when larger primary spillway is needed
-
-*(Figure or table text: small diameter pipe; to reduce outfall velocity; Multi-stage outlet structure; Pre-cast or cast in-place)*
-
-##### Optional threaded cap
-
-When cpv orifice size needs to be less than 4”. When used, opening should be drilled in center of cap.
-
-Make sure upstream inlet or grate openings are less
-
-(position in slope when possible for aesthetics)
-
-than cpv orifice diameter
-
-*[PDF page 16](https://www.iowadnr.gov/media/7372/download?inline#page=16)*
-
-#### A. DESIGN OF MULTI-STAGE OUTLETS
-
-For the sizing of risers, it is necessary to first estimate the required volume of storage and then explore the physical characteristics of the riser. Methods to estimate required storage volume to meet USC requirements are included in Section 9.02.
-
-The physical characteristics of the outlet structure include the outlet pipe diameter, the riser diameter, either the length of the weir or the area of the orifice, and the elevation characteristics of the riser. Standpipes or inlet boxes with weir flow and orifice flow are illustrated in Figure 9.04-5-2 and Figure 9.04-5-3, respectively. The equations used to define the relationship between the discharge (Q) and the depth in feet (h) above the weir or orifice are explained in Sections 9.04-2 and 9.04-3.
-
-#### NOTE
-
-Figure 9.04-5.2: Example of a Multi-stage Outlet with Weirs on Top and Orifice on Side
-
-Figure 9.04-5.3: Example of a Multi-stage Outlet with Weirs on Top and Lower Weir on Side
-
-*(Figure or table text: Top edges also; Top edges also; act as weirs “L” (#2); act as weirs “L”; Interior; Interior)*
-
-If depth above inlet becomes  
-large enough, orifice condition  
-may restrict flow, based on cross  
-section area of inlet interior.  
-See Section 9.04-4 for more  
-information.
-
-crosssection area “A”
-
-crosssection area “A”
-
-*(Figure or table text: Weir at; Orifice opening on side (commonly; “W” “H”; lower elevation; rectangular or; on side; circular))*
-
-The flow conditions for different water surface conditions can also alter the flow condition (orifice vs. weir) for the outlet structure, as illustrated in Figure 9.04-5-4. The flow condition changes from a weir to an orifice as the water surface elevation rises. The flow conditions in the standpipe or inlet box barrel and the outlet pipe can also impact the hydraulic performance of the structure.
-
-Figure 9.04-5.4:  Illustration of transition between orifice and weir flow conditions through an opening
-
-*(Figure or table text: Orifice Flow; Weir Flow; Water surface; Rectangular; opening; H; H)*
-
-*[PDF page 17](https://www.iowadnr.gov/media/7372/download?inline#page=17)*
-
-Multi-stage outlets use separate openings or devices at different elevations and control the rate of discharge from a facility during both small and larger storm events. A number of iterative storage routings are usually required to arrive at a minimum structure size and storage volume that provides proper control. Currently, routing software programs allow for design iterations to be completed much more quickly than manual calculation required in the past.
-
-The final stage-discharge table or rating curve will be a composite of the different outlets that are used for different elevations within the multi-stage outfall structure. Figure 9.04-5.5 shows an example of a multi-stage outfall structure.
-
-Figure 9.04-5.5:  Multi-stage outfall structure example
-
-*(Figure or table text: Top openings (weir or orifice; control depending on water; depth above opening); NOTE; Flow through perforated riser)*
-
-Multi-stage outlets may not require all the components shown in Figure 9.04-5.5.
-
-Designs will vary as needed to  
-provide various levels of flow  
-control for smaller and larger  
-storms.
-
-*(Figure or table text: Flow control through pipe; opening or orifice at end; Flow control by pipe opening size; or orifice plate at outlet)*
-
-Many routing software programs automatically consider these effects when developing stage-storage relationships for multi-stage outfall design. Use of such programs is encouraged, to most accurately consider interactions among different outlet stages.
-
-*[PDF page 18](https://www.iowadnr.gov/media/7372/download?inline#page=18)*
-
-#### 9.04-6	LOW-FLOW INLET CONSIDERATIONS
-
-Special design consideration is needed for low-flow inlets, to prevent clogging and to accommodate subsurface water withdrawal, where applicable.
-
-#### A. SUBSURFACE INLET DESIGNS
-
-1\. HOODED OUTFALLS
-
-A hooded outfall can prevent floatable materials from clogging a smaller-diameter orifice, often used to meet CPv release rate requirements. This application uses a circular or rectangular hood cast or fixed to the exterior of a storm inlet structure. This forces water to be drawn from below the water surface up to the orifice elevation, which establishes the normal pool elevation.
-
-Figure 9.04-6.1:  Subsurface inlet using debris hood
-
-*(Figure or table text: Debris hood option; Flow goes up under; debris hood; 2\. WATER LEVEL CONTROL STRUCTURES)*
-
-Water level control structures can draw water from several feet below the normal pool. This is most advantageous for stormwater wetlands and wet ponds. These structures use removable stop logs to establish the normal pool elevation. Water is drawn from below the surface through an inlet pipe. Water has to pass up and over the stop logs before passing out of the practice, or on to a multi-stage outlet structure.
-
-These devices provide the ability to remove the stop logs, allowing water levels to be drawn down for maintenance, or filled in stages during the initial vegetation establishment periods.
-
-*[PDF page 19](https://www.iowadnr.gov/media/7372/download?inline#page=19)*
-
-Figure 9.04-6.2:  Water Level Control Structure
-
-Adding or removing stoplogs allows
-
-the permanent pool level to be
-
-maintained or adjusted.
-
-Water level may be raised in increments during establishment of
-
-bench and shoreline vegetation
-
-All logs may be  
-removed to allow  
-pool to be drawn  
-down a few feet for
-
-maintenance
-
-3\. UPTURNED RISERS
-
-Pipes can be installed that withdraw water below the water surface, but are turned upward within the multi-stage outfall structure. The upper end of the pipe establishes the normal pool elevation. In opentop multi-stage structures, the end of the upturned pipe could freeze during cold weather, preventing its operation during those times. These designs do not allow the normal pool elevations to be easily changed, unless a separate valve-controlled pipe is incorporated into the design.
-
-Figure 9.04-6.3:  Upturned Riser example
-
-Flow comes up through upturned pipe (cap may be placed if an orifice smaller than
-
-pipe diameter is needed for flow control)
-
-Riser inlet
-
-Bottom cap for maintenance access
-
-*[PDF page 20](https://www.iowadnr.gov/media/7372/download?inline#page=20)*
-
-#### B. SUBSURFACE INLET LINE PROTECTIONS
-
-The subsurface line should be anchored below the water surface through installation of a concrete collar near the end of the pipe. The opening should be protected by a rodent guard to prevent animals or debris from entering the line. Incorporating a perforated riser as a secondary inlet provides a second method of water entry.
-
-Figure 9.04-6.4:  Subsurface inlet protections
-
-Perforated Riser
-
-Concrete collar
-
-Rodent guard
-
-*[PDF page 21](https://www.iowadnr.gov/media/7372/download?inline#page=21)*
-
-#### 9.04-7	TRASH RACKS AND GRATES
-
-Trash racks reduce the effects of clogging by debris and trash, allowing outlets to operate as intended. Improper trash rack design could allow outfalls to become clogged and not operate as needed during extreme storm events. Trash racks and safety grates are a critical element of outlet structure design and serve several important functions:
-
-- Keeping debris away from the entrance to the outlet works to avoid clogging the critical portions of the structure
-
-- Capturing debris in such a way that removal is relatively easy
-
-- Ensuring that people and animals are kept out of confined conveyance and outlet areas
-
-- Providing a safety system that prevents anyone from being drawn into the outlet, and allows them to climb to safety
-
-#### A. GENERAL PARAMETERS
-
-The location and size of the trash rack depends on a number of factors, including head losses through the rack, structural convenience, safety and size of the outlet. Well designed trash racks can also have an aesthetically pleasing appearance.
-
-An example of trash racks used on a riser outlet structure is shown in Figure 9.04-7-1. The inclined vertical bar rack is most effective for lower-stage outlets. Debris will ride up the trash rack as water levels rise. This design also allows for removal of accumulated debris with a rake while standing on top of the structure.
-
-Figure 9.04-7.1:  Trash rack arrangement options
-
-*(Figure or table text: Option 2: Trash rack; above structure; Option 1: Internal; inclined grate)*
-
-*[PDF page 22](https://www.iowadnr.gov/media/7372/download?inline#page=22)*
-
-The trash racks must have a combined total open area such that partial plugging will not adversely restrict flows through the outlet works. While a universal guideline does not exist for stormwater outlets, a common rule of thumb is to provide a trash rack open area at least 10 times larger than the control outlet orifice (ASCE, 1992). The surface area of all trash racks should be maximized and the trash racks should be located a suitable distance from the protected outlet to avoid interference with the hydraulic capacity of the outlet. The spacing of trash rack bars must be based on the size of the smallest outlet protected (spacing of bars or openings should be smaller than the downstream opening being protected). Where a small orifice is provided, a separate trash rack for that outlet should be used, so that a simpler, sturdier trash rack with more widely spaced members can be used for the other outlets. Spacing of the rack bars should be wide enough to avoid interference but close enough to provide the level of clogging protection required. To facilitate removal of accumulated debris and sediment from around the outlet structure, the racks should have hinged connections. If the rack is bolted or set in concrete, it will preclude removal of accumulated material and will eventually adversely affect the outlet hydraulics.
-
-Trash racks at entrances to pipes and conduits should be sloped at about 3:1 to 5:1 to allow trash to slide up the rack with flow pressure and rising water level; the slower the approach flow, the flatter the angle. Rack opening rules of thumb are found in various industry literature. Figure 9.04-7-2 gives opening estimates based on outlet diameter (UDFCD, 2005). Judgment should be used in an area with higher debris (e.g., a wooded area), which may require more opening space.
-
-The bar opening space for small pipes should be less than the pipe diameter. For larger-diameter pipes, openings should be no greater than 6 inches. The following parameters should also be considered in trash rack design:
-
-- Spacing less than 3 inches may be subject to clogging by floatable debris.
-
-- To prevent passage of mature fish in ponds and wetlands, avoid spacing larger than 3 inches.
-
-- Where the structures could be accessed by the public, avoid openings larger than 4 inches, which could allow bodily extremities to become stuck in the grate.
-
-Collapsible racks are an option if clogging becomes excessive or if a person becomes pinned to the rack. Alternately, debris for culvert openings can be caught upstream from the opening by using pipes placed in the ground or a chain safety net (USBR, 1978; UDFCD, 1992). Racks can be hinged on top to allow for easy opening and cleaning. The control for the outlet should not shift to the grate, nor should the grate cause the headwater to rise above planned levels.
-
-*[PDF page 23](https://www.iowadnr.gov/media/7372/download?inline#page=23)*
-
-#### B. HEAD LOSSES AND OPEN AREA
-
-Head losses through the grate can be calculated. A number of empirical loss equations exist, though many have difficult to estimate variables. Two are provided below to allow for comparison.
-
-ASCE/WEF (1992) provides the following equation (based on German experiments) for losses through bar screens. Grate openings should be calculated assuming a certain percentage blockage as a worst case to determine losses and upstream head. Often 40–50% blockage is chosen as a working assumption.
-
-g=32.2 ft/s2
-
-Equation 9.04-7.9:
-
-Where: Hg = head loss through grate (ft) Kg1 = bar shape factor 2.42 – sharp-edged rectangular 1.83 – rectangular bars with semicircular upstream faces 1.79 – circular bars 1.67 – rectangular bars with semicircular upstream and downstream faces w = maximum cross-sectional bar width facing the flow (in) x = clear spacing between bars (in) Vu 	 = approach velocity (ft/s) Ø = angle of the grate in respect to horizontal (degrees)
-
-Equation 9.04-7.10:
-
-Where: Kg2 is defined from a series of fit curves as:
-
-Sharp-edged rectanfular (length/thickness = 10) Kg2 = 0.00158 – 0.03217Ar + 7.1789Ar
-
-Sharp-edged rectanfular (length/thickness = 5) Kg2 = – 0.00731 + 0.69453Ar + 7.0856Ar
-
-Round-edged rectanfular (length/thickness = 10.9) Kg2 = 0.00101 + 0.02520Ar + 6.0000Ar
-
-Circular cross-section Kg2 = 0.00866 + 0.13589Ar + 6.0357Ar
-
-And Ar is the ratio of the area of the bars to the area of the grate section.
-
-Secondary source: Municipal Stormwater Management  by Thomas Debo and Andrew Reese &#124; Feb 14, 1995 https://www.amazon.com/s?k=9781420032260&i=stripbooks&linkCode=qs
-
-*[PDF page 24](https://www.iowadnr.gov/media/7372/download?inline#page=24)*
-
-Figure 9.04-7-2. Minimum trash rack open area
-
-Figure 9.04-7-2 is an alternate method used for selecting the trash rack size, based on the crosssectional area of the outlet.
-
-Source: Urban Drainage and Flood Control District, 2001 (Denver, CO)
-
-*[PDF page 25](https://www.iowadnr.gov/media/7372/download?inline#page=25)*
-
-#### 9.04-8	AUXILIARY SPILLWAYS
-
-Auxiliary spillway designs are open channels, usually trapezoidal in cross section, and consist of an inlet channel, a control section and an exit channel (see Figure 9.04-8-1). The auxiliary spillway is proportioned to pass flows in excess of the design flood (typically events greater than the 100year flood) without allowing excessive velocities and without overtopping the crest of the dam embankment.
-
-Once flow crests over the spillway, it operates as open channel flow. Both the approach and exit channels should have a consistent grade and an alignment without abrupt curves or changes in direction. Spillway side slopes should be no steeper than 3:1 horizontal to vertical.
-
-#### A. GENERAL PARAMETERS
-
-The purpose of an auxiliary spillway is to provide a controlled overflow for flows in excess of the maximum design storm for a storage facility, or in the case that the outfall structure is not operating as designed due to debris, damage, etc. Figure 9.04-8-1 shows an example of an auxiliary spillway. For these smaller detention basins, the minimum threshold for auxiliary spillway design is conveyance of a 500-year flood discharge without overtopping the crest of the dam (the parts that are elevated above the emergency spillway). Basins that are large enough to require IDNR review of dam designs may require more extensive study to demonstrate compliance with state dam safety requirements.
-
-General design criteria for auxiliary spillways are:
-
-- Should only operate at floods greater than the primary spillway (pipe or conduit) design flood
-
-- Flow velocities should be non-erosive: ≈ 5 fps (or reinforced to protect from erosion)
-
-- Not constructed on fill material, when feasible (fill materials are more likely to erode when overtopped)
-
-- Generally located near one end of the dam
-
-- If it must be placed in an area of fill, use ramp spillway design (see Figure 9.04-8-1)
-
-- Use smooth horizontal and vertical transitions and alignments
-
-- Place outlet a safe distance from the downstream toe of the structure
-
-- Consider need for surface protection and energy dissipation at the outlet
-
-Design criteria for earthen auxiliary spillways are:
-
-- Minimum bottom width: 10 feet
-
-- For major structures, minimum depth is 3 feet below dam crest
-
-- For non-major structures, minimum depth is 1.5 feet below dam crest
-
-- For major structures, the profile through the auxiliary spillway should be horizontal for at least 30 feet through the crest control section
-
-- Channel slopes: greater than 1%, but less than 10%
-
-The most common type of emergency spillway is a broad-crested overflow weir cut through original ground next to the embankment. The transverse cross-section of the weir cut is typically trapezoidal in
-
-*[PDF page 26](https://www.iowadnr.gov/media/7372/download?inline#page=26)*
-
-shape for ease of construction. Such an excavated emergency spillway is illustrated below.
-
-Figure 9.04-8.1:  Auxiliary Spillway Design Schematic (5)
-
-5\. Urban Drainage Manual (Hydraulic Engineering Circular No. 22, Third Edition, Sept 2009; Federal Highway Administration)
-
-*[PDF page 27](https://www.iowadnr.gov/media/7372/download?inline#page=27)*
-
-#### B. FLOW AND VELOCITY CALCULATIONS
-
-Flow across an auxiliary spillway is calculated using the equations for broad-crested weirs. Velocity can be checked by dividing the expected flow rate (Q) by the cross-sectional area (A) during a given event. Area can generally be calculated by multiplying the width of the spillway crest by the expected depth of flow.
-
-NRCS manuals provide guidance for the selection of emergency spillway characteristics for different soil conditions and different types of vegetation. The selection of degree of retardance for a given spillway depends on the vegetation. Knowing the retardance factor and the estimated discharge rate, the emergency spillway bottom width can be determined. For erosion protection during the first year, assume minimum retardance.
-
-#### C. REGULATORY REQUIREMENTS (6)
-
-The Iowa DNR website currently has the following notes about permit requirements:
-
-A DNR dam construction permit may be required to construct a dam, modify an existing dam, drawdown the water level, or remove a dam.
-
-The thresholds for when a Flood Plain Permit from this department is required are outlined in 567 Iowa Administrative Code Chapter 71.3 and are listed below. The thresholds are primarily based on both dam height and water storage volumes. The height of a dam is defined as the vertical distance from the top of the dam to the lowest elevation at the downstream toe of the dam, typically the streambed.
-
-IN RURAL AREAS:
-
-- Any dam designed to provide a sum of permanent and temporary storage exceeding 50 acre-feet at the top of dam elevation, or 25 acre-feet if the dam does not have an emergency spillway, and which has a height of 5 feet or more.
-
-- Any dam designed to provide permanent storage in excess of 18 acre-feet and which has a height of 5 feet or more.
-
-- Any dam across a stream draining more than 10 square miles.
-
-- Any dam located within 1 mile of an incorporated municipality, if the dam has a height of 10 feet or more, stores 10 acre-feet or more at the top of dam elevation, and is situated such that the discharge from the dam will flow through the incorporated area.
-
-IN URBAN AREAS:
-
-Any dam which exceeds the thresholds in 71.3(1) “a,” “b” or “d.”
-
-LOW HEAD DAMS:
-
-Any low head dam on a stream draining 2 or more square miles in an urban area, or 10 or more square miles in a rural area. For additional information see low head dam guidance documents.
-
-6\. www.iowadnr.gov/Environmental-Protection/Land-Quality/Dam-Safety
-
-*[PDF page 28](https://www.iowadnr.gov/media/7372/download?inline#page=28)*
-
-MODIFICATIONS TO EXISTING DAMS ALSO REQUIRE PERMITTING:
-
-Modification or alteration of any dam or appurtenant structure beyond the scope of ordinary maintenance or repair, or any change in operating procedures, if the dimensions or effects of the dam exceed the applicable thresholds above. Changes in the spillway height or dimensions of the dam or spillway are examples of modifications for which approval is required.
-
-More detailed information is included in the current version of Iowa DNR Technical Bulletin 16. No guidance in the Iowa Stormwater Management Manual shall be interpreted as waiving any dam safety or permitting requirements established by the State of Iowa.
-
-<!-- ORIGINAL-TEXT:END -->
+    Details: DNR Technical Bulletin 16 and the
+    [DNR dam safety program](https://www.iowadnr.gov/Environmental-Protection/Land-Quality/Dam-Safety).
+
+## Construction
+
+General construction requirements are on [Construction and protection](../planning/principles/construction.md).
+Items specific to outlets:
+
+- Compact soil well along the outside of pipes entering structures. A bentonite application may be needed to seal off
+  seepage along the pipe.
+- Place control orifices where crews can reach them, such as a drilled cap inside the outlet structure.
+- Install the structure, grates and orifices at the planned sizes and elevations. Record as-built elevations of every
+  stage: they must match the stage-discharge table in the [stormwater management plan](../plans/stormwater-management-plan.md).
+  *(proposed addition: as-built check)*
+- Aggregate around a perforated riser must be clean and larger than the riser openings.
+
+## Operation and maintenance
+
+General guidance is on [Maintenance and ownership](../planning/principles/maintenance.md).
+
+| Activity | Schedule |
+| --- | --- |
+| Remove debris from trash racks and grates; rake inclined racks from the top of the structure. | After significant storms and at routine inspections. *(schedule proposed; 9.04 gives none)* |
+| Open hinged racks and clean around orifices, drilled caps and riser holes. | At routine inspections, and whenever water stays high after a storm. |
+| Check perforated riser holes and the stone around them for clogging. | At routine inspections. |
+| Use stop logs to draw the pool down for maintenance, or raise it in steps during plant establishment. | As needed. |
+| Check rodent guards, concrete collars and hoods. | At routine inspections. |
+| Check the auxiliary spillway for erosion, woody growth and blockages. | At routine inspections and after large storms. |
+| :material-snowflake: **Late fall:** clear leaves from racks, grates and orifices; check that drilled caps and risers drain; adjust stop logs before freeze-up. *(proposed addition)* | Before the first hard freeze. |
+| :material-snowflake: **Winter:** check for ice blocking small orifices, upturned risers and grates after thaws and rain on snow; keep snow piles out of the spillway and away from the outlet. *(proposed addition)* | After thaws and winter storms. |
+| :material-snowflake: **Spring:** inspect the whole outlet after snowmelt; remove sand and debris washed in over winter. *(proposed addition)* | Right after snowmelt. |
+
+## Cost
+
+9.04 has no cost information. Cost data is planned; see [Cost and life-cycle](../planning/principles/cost.md).
+
+## Design checklist
+
+9.04 does not tag its criteria with [emphasis levels](../about/emphasis-levels.md). Use this list to review plans.
+
+**Stage-discharge**
+
+- [ ] Every outlet stage is shown with its type, size and elevation, and these match the plans and the model.
+- [ ] Orifice head measured to the center of the opening (free outfall) or to the tailwater (submerged).
+- [ ] Coefficients stated: orifice {{ v('orifice_cd') }} (square edge) or {{ v('cp_orifice_cd_ragged') }} (ragged); rectangular weir {{ v('weir_c_rectangular') }}; broad-crested weir from Table 11.3-2 or {{ v('weir_c_broad_crested') }} minimum.
+- [ ] Standpipes and inlet boxes checked as both weir and orifice; pipes not flowing full checked as both pipe and weir.
+- [ ] Perforated riser used only for \(h < h_s\); riser passes at least {{ v('cp_perf_riser_capacity_factor') }} the downstream orifice flow.
+- [ ] Stages that drain through the primary spillway entered as multi-stage; overflows that bypass it entered separately.
+
+**Clogging and access**
+
+- [ ] Orifices smaller than {{ v('drilled_cap_threshold_in') }} use a drilled cap or perforated riser (or meet the local minimum; see C-023).
+- [ ] Every upstream inlet or grate opening is smaller than the CPv orifice.
+- [ ] Trash rack open area at least {{ v('trash_rack_open_area_ratio') }} times the controlled orifice, or per Figure 11.3-15; head loss checked with {{ v('cp_trash_rack_blockage_pct') }} blockage.
+- [ ] Bar spacing smaller than the opening protected; no openings over {{ v('trash_rack_bar_spacing_max_in') }} where the public has access.
+- [ ] Racks hinged or removable; control orifices reachable for cleaning.
+
+**Overflow**
+
+- [ ] Auxiliary spillway passes the {{ v('aux_spillway_design_storm_yr') }} storm without overtopping the dam crest (or the local requirement).
+- [ ] Spillway velocity non-erosive (about {{ v('nonerosive_velocity_fps') }}) or armored; not on fill where feasible; side slopes {{ v('cp_aux_spillway_side_slope_h') }} or flatter.
+- [ ] Dam safety permit need checked.
+
+**Winter** *(proposed addition)*
+
+- [ ] Low-flow intakes and hoods sit below the expected ice; no upturned riser in an open-top structure unless freezing is acceptable.
+- [ ] A route past a blocked rack or iced low outlet exists.
+- [ ] No snow storage in the auxiliary spillway or over the outlet structure.
+
+??? info "What changed from 9.04"
+
+    - Equations retyped from images; symbols defined next to each equation.
+    - Equation numbering and cross-references fixed (see the correction below); misplaced side note about site versus
+      regional management (9.04 p. 8) removed, since it belongs on the [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md) page.
+    - Dam permit thresholds moved into a collapsed box, with the rule linked, so the page does not drift from DNR's
+      current text (C-067).
+    - The multi-stage outlet figure also appears in 9.03 and the detention chapters. It is shown once, here.
+
+!!! warning "Correction: cross-references in 9.04"
+
+    9.04 cites several items by the wrong number. On this page they are replaced by links:
+
+    - "Equation C3-S12-2" (standpipes) is the weir equation, 9.04 Equation 9.04-3.5. The text also calls it
+      "Equation 9.04-3-1", and the proportional-weir shape equation is also numbered 9.04-3.5.
+    - "Figure 9.01-2-3" (orifices) should be Figure 9.04-2.3.
+    - The standpipe text says the orifice equation is "Equation 9.04-2.1". That is the perforated riser equation; the
+      orifice equation is 9.04-2.2.
+    - The McEnroe equation is said to refer to "Figure 9.04-2-2"; the variables are defined in Figure 9.04-2-1.
+
+## References
+
+- Akan, A. O. *Urban Stormwater Hydrology: A Guide to Engineering Calculations.* CRC Press, 1993.
+- ASCE and WEF. *Design and Construction of Urban Stormwater Management Systems.* ASCE Manual of Practice 77 / WEF
+  MOP FD-20, 1992.
+- Brater, E. F., and H. W. King. *Handbook of Hydraulics,* 6th ed. McGraw-Hill, 1976.
+- Debo, T. N., and A. J. Reese. *Municipal Stormwater Management.* Lewis Publishers, 1995.
+- Federal Highway Administration. *Urban Drainage Design Manual,* Hydraulic Engineering Circular No. 22, 3rd ed.,
+  2009 (revised 2013).
+- Iowa Department of Natural Resources. Dam safety program and Technical Bulletin 16. 567 Iowa Administrative Code
+  71.3.
+- McEnroe, B. M., J. M. Steichen, and R. M. Schweiger. *Hydraulics of Perforated Riser Inlets for Underground-Outlet
+  Terraces.* Transactions of the ASAE 31(4), 1988.
+- Sandvik, A. "Proportional Weirs for Stormwater Pond Outlets." *Civil Engineering,* ASCE, March 1985.
+- U.S. Bureau of Reclamation. *Water Measurement Manual,* 3rd ed., 1997.
+- Urban Drainage and Flood Control District (now Mile High Flood District). *Urban Storm Drainage Criteria Manual,*
+  Volume 2, 2001.

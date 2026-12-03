@@ -1,0 +1,394 @@
+# Outlet structures (11.3), storage routing (11.5), stormwater management plans (12.2) and specifications (12.4).
+# Prefix cp_. See data/README.md for the schema. Values shared with detention pages live in detention.yml and
+# core-hydrology.yml and are reused, not repeated here.
+
+# ---------- Outlet structures (9.04, 2021) ----------
+- id: cp_orifice_cd_ragged
+  name: Orifice discharge coefficient (ragged edge)
+  group: Outlets and routing
+  value: 0.4
+  units: ''
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-2.B (2021), citing FHWA (1996)
+
+- id: cp_perf_riser_cs
+  name: Discharge coefficient of the side holes of a perforated riser (McEnroe equation)
+  group: Outlets and routing
+  value: 0.611
+  units: ''
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-2.A (2021), citing McEnroe et al. (1988)
+
+- id: cp_perf_riser_capacity_factor
+  name: Perforated riser capacity as a multiple of the design flow through the downstream control orifice
+  group: Outlets and routing
+  value: 2
+  units: times
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-2.A (2021)
+  notes: '"At least twice the design flowrate", so clogging around the riser does not reduce flow.'
+
+- id: cp_weir_c_broad_crested_max
+  name: Broad-crested weir coefficient where flow passes through critical depth (largest value)
+  group: Outlets and routing
+  value: 3.087
+  units: ''
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-3.B (2021), citing Brater and King (1976)
+
+- id: cp_broad_crest_head_ratio_range
+  name: Range of head-to-crest-breadth ratio for true broad-crested weir flow
+  group: Outlets and routing
+  value: 0.05-0.5
+  units: ''
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-3.B (2021), citing USBR (1997)
+  notes: Printed as "about 1/20 and 1/2 the crest length in the direction of flow".
+
+- id: cp_vnotch_coeff
+  name: Coefficient in the V-notch weir equation Q = coefficient x tan(angle/2) x h^2.5
+  group: Outlets and routing
+  value: 2.5
+  units: ''
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-3.C (2021), citing Brater and King (1976)
+
+- id: cp_weir_c_cipolletti
+  name: Cipolletti (trapezoidal) weir coefficient
+  group: Outlets and routing
+  value: 3.367
+  units: ''
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-3.D (2021), citing USBR (1997)
+  notes: Accuracy about plus or minus 5%.
+
+- id: cp_cipolletti_side_slope
+  name: Cipolletti weir side slope (vertical to horizontal)
+  group: Outlets and routing
+  value: '4V:1H'
+  units: ''
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-3.D (2021)
+
+- id: cp_cipolletti_min_head_ft
+  name: Smallest measured head on a Cipolletti weir (also the least drop from crest to downstream water surface)
+  group: Outlets and routing
+  value: 0.2
+  units: ft
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-3.D (2021)
+  notes: Head should also be less than L/3.
+
+- id: cp_cipolletti_head_station_multiple
+  name: Head on a Cipolletti weir is measured at least this many times the head upstream of the weir
+  group: Outlets and routing
+  value: 4
+  units: times h
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-3.D (2021)
+
+- id: cp_cipolletti_approach_multiple
+  name: Crest height above the channel bottom (P) and distance from the channel sides (b), as a multiple of the largest head
+  group: Outlets and routing
+  value: 2
+  units: times hmax
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-3.D (2021)
+
+- id: cp_weir_plate_edge_in
+  name: Thickness of a sharp-crested (Cipolletti) weir plate at the opening
+  group: Outlets and routing
+  value: 0.03-0.08
+  units: in
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-3.D (2021)
+  notes: Thicker plates are chamfered downstream at more than 45 degrees (60 degrees recommended).
+
+- id: cp_proportional_weir_coeff
+  name: Coefficient in the proportional (Sutro) weir equation Q = coefficient x a^0.5 x b x (H - a/3)
+  group: Outlets and routing
+  value: 4.97
+  units: ''
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-3.E (2021), citing Sandvik (1985) via HEC-22
+
+- id: cp_trash_rack_slope_range_h
+  name: Trash rack slope at pipe and conduit entrances, horizontal per 1 vertical
+  group: Outlets and routing
+  value: 3-5
+  units: H:1V
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-7.A (2021)
+  notes: Flatter where the approach flow is slower.
+
+- id: cp_trash_rack_min_spacing_in
+  name: Trash rack bar spacing below which floatable debris tends to clog the rack (also the largest spacing that keeps mature fish in ponds and wetlands)
+  group: Outlets and routing
+  value: 3
+  units: in
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-7.A (2021)
+
+- id: cp_trash_rack_max_opening_in
+  name: Largest trash rack opening for larger-diameter pipes
+  group: Outlets and routing
+  value: 6
+  units: in
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-7.A (2021)
+
+- id: cp_trash_rack_blockage_pct
+  name: Blockage assumed when checking head loss through a trash rack or grate
+  group: Outlets and routing
+  value: 40-50
+  units: '%'
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04-7.B (2021), citing ASCE/WEF (1992)
+
+- id: cp_trash_rack_ratio_large_outlet
+  name: Trash rack open area as a multiple of outlet area for outlets 24 in and larger (alternate method)
+  group: Outlets and routing
+  value: 4
+  units: times
+  status: adopted
+  applies_to: ['11.3']
+  source: 9.04 Figure 9.04-7-2 (2021), from UDFCD (2001)
+  notes: For smaller outlets the chart follows At/Aot = 77 e^(-0.124 D), D in inches.
+
+- id: cp_aux_spillway_side_slope_h
+  name: Steepest auxiliary spillway side slope, horizontal per 1 vertical
+  group: Outlets and routing
+  value: 3
+  units: H:1V
+  status: adopted
+  applies_to: ['11.3', '11.9']
+  source: 9.04-8 (2021)
+
+- id: cp_aux_spillway_bottom_width_min_ft
+  name: Minimum bottom width of an earthen auxiliary spillway
+  group: Outlets and routing
+  value: 10
+  units: ft
+  status: adopted
+  applies_to: ['11.3', '11.9']
+  source: 9.04-8.A (2021)
+
+- id: cp_aux_spillway_depth_major_ft
+  name: Minimum depth of an earthen auxiliary spillway below the dam crest, major structures
+  group: Outlets and routing
+  value: 3
+  units: ft
+  status: adopted
+  applies_to: ['11.3', '11.9']
+  source: 9.04-8.A (2021)
+  notes: Non-major structures use aux_spillway_below_crest_ft (1.5 ft).
+
+- id: cp_aux_spillway_level_section_ft
+  name: Minimum length of level profile through the crest control section, major structures
+  group: Outlets and routing
+  value: 30
+  units: ft
+  status: adopted
+  applies_to: ['11.3', '11.9']
+  source: 9.04-8.A (2021)
+
+- id: cp_aux_spillway_channel_slope_pct
+  name: Auxiliary spillway channel slope (more than the low value, less than the high value)
+  group: Outlets and routing
+  value: 1-10
+  units: '%'
+  status: adopted
+  applies_to: ['11.3', '11.9']
+  source: 9.04-8.A (2021)
+
+# ---------- Storage routing (9.03, 2019) ----------
+- id: cp_stage_storage_entry_interval_ft
+  name: Typical elevation increment for stage-storage data entered in routing software
+  group: Outlets and routing
+  value: 0.5-1
+  units: ft
+  status: adopted
+  applies_to: ['11.5']
+  source: 9.03-2.C item 5 (2019)
+  notes: The submitted table may not exceed stage_storage_interval_ft (1 ft).
+
+- id: cp_routing_dt_fraction_tp
+  name: Largest routing time step as a fraction of the time to peak of the inflow hydrograph
+  group: Outlets and routing
+  value: 0.2
+  units: x tp
+  status: proposed
+  applies_to: ['11.5']
+  source: Proposed for the storage-indication appendix; standard guidance (for example McCuen; old C3-S10 printed a garbled version)
+  notes: The 9.03 time-step rule (1 or 2 min) governs for software models; this applies to hand or spreadsheet routing.
+
+# ---------- Stormwater management plan (1.05, 2020) ----------
+- id: cp_round_flow_rule
+  name: Suggested rounding of flow rates reported in a SWMP
+  group: Plans and submittals
+  value: 0.01 cfs below 1 cfs; 0.1 cfs below 10 cfs; whole cfs otherwise
+  units: ''
+  status: adopted
+  applies_to: ['12.2']
+  source: 1.05-2 item 3 (2020)
+  notes: Designer's discretion.
+
+- id: cp_round_volume_rule
+  name: Suggested rounding of runoff volumes reported in a SWMP
+  group: Plans and submittals
+  value: nearest 100 cf below 10,000 cf; nearest 1,000 cf below 100,000 cf; nearest 10,000 cf otherwise
+  units: ''
+  status: adopted
+  applies_to: ['12.2']
+  source: 1.05-2 item 3 (2020)
+  notes: Designer's discretion.
+
+- id: cp_swmp_map_max_size
+  name: Largest sheet size for SWMP watershed and drainage maps
+  group: Plans and submittals
+  value: 11 x 17
+  units: in
+  status: adopted
+  applies_to: ['12.2']
+  source: 1.05 Appendix E (2020)
+
+# ---------- Design Standards Specifications (Jan 2023) ----------
+- id: cp_spec_media_lift_in
+  name: Lift thickness for placing bioretention and bioswale modified soil
+  group: Plans and submittals
+  value: 8-12
+  units: in
+  status: adopted
+  applies_to: ['12.4', '8.3', '6.3']
+  source: Specifications, Bioretention 3.2.G (2023)
+
+- id: cp_spec_media_overfill_pct
+  name: Overfill of modified soil to allow for natural settlement (also the shrinkage allowance in the pay quantity)
+  group: Plans and submittals
+  value: 5
+  units: '%'
+  status: adopted
+  applies_to: ['12.4', '8.3', '6.3']
+  source: Specifications, Bioretention 1.8.G and 3.2.G (2023)
+
+- id: cp_spec_mulch_depth_in
+  name: Shredded hardwood mulch depth over bioretention modified soil (when specified)
+  group: Plans and submittals
+  value: 3
+  units: in
+  status: adopted
+  applies_to: ['12.4', '8.3']
+  source: Specifications, Bioretention 3.2.K (2023)
+
+- id: cp_spec_storage_lift_in
+  name: Largest lift of storage aggregate under permeable pavement
+  group: Plans and submittals
+  value: 6
+  units: in
+  status: adopted
+  applies_to: ['12.4', '7.5']
+  source: Specifications, porous HMA 3.5 and PICP 3.5 (2023)
+
+- id: cp_spec_pcc_placement_temp_f
+  name: Air temperature range for placing pervious PCC
+  group: Plans and submittals
+  value: 45-85
+  units: deg F
+  status: adopted
+  applies_to: ['12.4', '7.5']
+  source: Specifications, pervious PCC (2023)
+
+- id: cp_spec_pcc_unit_weight_pcf
+  name: Pervious PCC fresh unit weight range
+  group: Plans and submittals
+  value: 115-130
+  units: pcf
+  status: adopted
+  applies_to: ['12.4', '7.5']
+  source: Specifications, pervious PCC (2023)
+
+- id: cp_spec_hma_void_min_pct
+  name: Minimum air void ratio of porous HMA
+  group: Plans and submittals
+  value: 20
+  units: '%'
+  status: adopted
+  applies_to: ['12.4', '7.5']
+  source: Specifications, porous HMA 2.5.B (2023)
+
+- id: cp_spec_hma_binder_pct
+  name: Porous HMA binder content, by weight of dry aggregate
+  group: Plans and submittals
+  value: 5-6
+  units: '%'
+  status: adopted
+  applies_to: ['12.4', '7.5']
+  source: Specifications, porous HMA 2.5.C (2023)
+
+- id: cp_spec_hma_no_traffic_hr
+  name: Time porous HMA is kept free of all vehicle traffic after final rolling
+  group: Plans and submittals
+  value: 48
+  units: hr
+  status: adopted
+  applies_to: ['12.4', '7.5']
+  source: Specifications, porous HMA 3.7 (2023)
+
+- id: cp_spec_sqr_test_depth_in
+  name: Shovel and rod penetrometer tests reach this far below the treated depth (specification)
+  group: Plans and submittals
+  value: 2
+  units: in
+  status: conflict
+  conflict: C-043
+  applies_to: ['12.4', '3.3']
+  source: Specifications, SQR 3.4 (2023)
+  notes: 7.03 (2016) uses 4 in for the shovel test (see sqr_test_depth_below_tillage_in); Ch 11 draft uses a screwdriver test.
+
+- id: cp_spec_compost_blanket_in
+  name: Compost blanket over aerated turf (SQR Method 8)
+  group: Plans and submittals
+  value: 0.5-0.75
+  units: in
+  status: adopted
+  applies_to: ['12.4', '3.3']
+  source: Specifications, SQR Method 8 (2023)
+
+- id: cp_spec_pavement_collector_in
+  name: Default underdrain collector pipe diameter under permeable pavement (laterals use 4 in)
+  group: Plans and submittals
+  value: 6
+  units: in
+  status: conflict
+  conflict: C-019
+  applies_to: ['12.4', '7.5']
+  source: Specifications, pervious PCC 2.2 and PICP (2023)
+  notes: 4 in laterals conflict with the 6 in minimum in Chapter 8 (2019). See C-019 and C-028.
+
+- id: cp_spec_picp_bedding_in
+  name: No. 8 bedding layer under permeable interlocking concrete pavers (specification)
+  group: Plans and submittals
+  value: 1.5-2
+  units: in
+  status: conflict
+  conflict: C-028
+  applies_to: ['12.4', '7.5']
+  source: Specifications, PICP 3.7 (2023)
+  notes: Chapter 8 uses 2 in (pp_paver_bedding_in).

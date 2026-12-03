@@ -54,6 +54,11 @@ hydrology/modeling-software.md: {number: "4.13", title: "Modeling software", sta
 
 practices/index.md: {number: "", title: "Practices by function", status: draft, web: converted, kind: hub, formerly: [], sources: [], summary: "Stormwater practices grouped by what they do."}
 
+site-design/index.md: {number: "", title: "Site design practices", status: draft, web: converted, kind: hub, formerly: [], sources: [], summary: "Practices that keep runoff from forming: they earn credit toward the Rev and WQv and shrink the practices needed downstream."}
+site-design/soil-quality-restoration.md: {number: "", title: "Soil quality restoration", status: draft, web: converted, kind: practice, formerly: [], sources: ["8642", "7367", "7383"], summary: "Restoring compacted soil and topsoil so lawns and open space absorb small storms."}
+site-design/natural-areas.md: {number: "", title: "Natural area preservation and restoration", status: draft, web: converted, kind: practice, formerly: [], sources: ["7655", "4883"], summary: "Keeping woods, prairie, wetlands and stream buffers out of grading, and restoring them, including timber stand improvement."}
+site-design/trees.md: {number: "", title: "Tree planting and preservation", status: draft, web: converted, kind: practice, formerly: [], sources: ["7661"], summary: "Credit for planted and preserved trees."}
+site-design/disconnection.md: {number: "", title: "Impervious area disconnection", status: draft, web: converted, kind: practice, formerly: [], sources: ["7391", "7367"], summary: "Directing roof and pavement runoff onto pervious, restored areas instead of pipes."}
 pretreatment/index.md: {number: "5.1", title: "Pretreatment overview", status: current, web: converted, kind: hub, formerly: ["5.01"], sources: ["7368"], summary: "Why pretreatment matters, how to size it, and the credit it earns."}
 pretreatment/grass-swales.md: {number: "5.2", title: "Grass swales", status: current, web: converted, kind: practice, formerly: ["5.02", "C9-S1", "C9-S2", "C9-S3"], sources: ["7656"], summary: "Vegetated channels that slow and pretreat runoff."}
 pretreatment/filter-strips.md: {number: "5.3", title: "Vegetative filter strips", status: current, web: converted, kind: practice, formerly: ["5.03", "C9-S4"], sources: ["7657"], summary: "Sheet flow across dense vegetation."}

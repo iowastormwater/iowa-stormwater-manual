@@ -77,6 +77,11 @@ Guidance for planning, designing, building and maintaining stormwater practices 
 
 <div class="grid cards iswmm-functions" markdown>
 
+-   :material-tree-outline: **[Site design practices](site-design/index.md)**
+
+    [Soil quality restoration](site-design/soil-quality-restoration.md) · [Natural areas](site-design/natural-areas.md) ·
+    [Trees](site-design/trees.md) · [Disconnection](site-design/disconnection.md)
+
 -   :material-filter-outline: **[Pretreatment](pretreatment/index.md)**
 
     [Grass swales](pretreatment/grass-swales.md) · [Filter strips](pretreatment/filter-strips.md) ·

@@ -145,6 +145,12 @@ nav:
       - Modeling software: hydrology/modeling-software.md
   - Practices:
       - practices/index.md
+      - Site Design Practices:
+          - site-design/index.md
+          - Soil quality restoration: site-design/soil-quality-restoration.md
+          - Natural area preservation and restoration: site-design/natural-areas.md
+          - Tree planting and preservation: site-design/trees.md
+          - Impervious area disconnection: site-design/disconnection.md
       - Pretreatment:
           - pretreatment/index.md
           - Grass swales: pretreatment/grass-swales.md

@@ -1,352 +1,261 @@
+---
+title: Water quality volume and small storms
+description: How to calculate the water quality volume (WQv), the runoff coefficient Rv, the adjusted curve number and the WQv peak flow. Every practice page links here.
+---
+
 # Water quality volume and small storms
 
-The one place WQv, Rv, the adjusted curve number and the WQv peak flow are explained. Every practice links here.
+The water quality volume (WQv) is the runoff a site must capture and treat to protect water quality. It is the
+runoff from the {{ v('wq_rainfall_in') }} water quality storm. This page is the one place the manual explains how to
+calculate it. Every practice page links here instead of repeating the method.
 
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
+Use this page to:
 
-<!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
+- calculate the WQv for a site or the area draining to a practice;
+- apply the rule for open space without healthy topsoil;
+- find the adjusted curve number and peak flow for the water quality storm, which you need to size diversions,
+  swales and bioswales.
 
-## Original text (unedited)
+The criterion itself, and how to show a site meets it, are on [Unified Sizing Criteria](unified-sizing-criteria.md).
+Try the [WQv calculator](../tools/wqv-calculator.md).
 
-!!! warning "Unedited text from the original manual"
-    This is the text of the original section, pulled in automatically so reviewers can see where
-    the content lands in the new structure. It has **not** been edited, checked or reorganized, and
-    it may contain extraction errors. Tables, equations and figures do not convert well, and some
-    table values and figure labels are left out on purpose (only text confirmed visible on the page
-    is kept). Use the **PDF page** links to see the original page. Numbers here are not linked to the
-    [design values register](../reference/design-values.md), and contradictions in this text are
-    tracked in the [contradictions register](../reference/contradictions.md).
+!!! abstract "At a glance"
 
-### From 3.02 Small Storm Hydrology (2023)
+    | | |
+    | --- | --- |
+    | **Design storm** | {{ v('wq_rainfall_in') }} of rain. About {{ v('wq_storm_exceedance_pct') }} of rain events in Iowa are this size or smaller. |
+    | **Runoff coefficient** | \( R_v = {{ v('rv_intercept', 'value') }} + {{ v('rv_slope', 'value') }}\, I \), with \( I \) = percent impervious |
+    | **Volume** | \( WQv\ (\text{cf}) = 43{,}560 \times P \times R_v \times A / 12 \), with \( A \) in acres |
+    | **Unrestored open space** | Open space with less than {{ v('sqr_min_depth_in') }} of topsoil or soil quality restoration counts as {{ v('unrestored_open_space_impervious_pct') }} impervious |
+    | **Peak flow** | Use an adjusted curve number for the WQv storm (standard curve numbers underestimate small-storm runoff) |
+    | **Units** | Report WQv in cubic feet |
+    | **Rev credit** | If a site retains its full [recharge volume (Rev)](unified-sizing-criteria.md#recharge-volume-rev-runoff-reduction), its WQv is met |
 
-[Open the original PDF](https://www.iowadnr.gov/media/7389/download?inline)
+## The water quality storm
 
-*[PDF page 1](https://www.iowadnr.gov/media/7389/download?inline#page=1)*
+Most rain in Iowa falls in small storms, and those storms produce most of the year's runoff and pollution. The WQv
+targets them. Practices sized for the {{ v('wq_rainfall_in') }} storm capture and treat all the runoff from about
+{{ v('wq_storm_exceedance_pct') }} of storms and the first, dirtiest part of the runoff from larger storms. Practices
+that treat the WQv can typically be expected to reduce total suspended solids (TSS) by about
+{{ v('usc_tss_reduction_pct') }}.
 
-##### Chapter 3 - Section 6 Small Storm Hydrology
+The {{ v('wq_rainfall_in') }} depth comes from an analysis of daily rainfall at one gauge (Ames). A statewide
+re-analysis with current data is recommended. See the open issues below.
 
-##### A. Introduction
+## Calculating the WQv
 
-Water quality control designs are focused more on the annual runoff volume rather than peak storm events. Typically, smaller storm events account for the majority of annual rainfall and runoff volumes. Three methods, based on varying assumptions, and subsequently varying levels of complexity, are described in this section for determining the appropriate water quality volume, water quality capture volume, and optimization of capture volume for detention basin systems. The methods use storage volume as a surrogate for water quality, which is strictly a hydraulic issue and is the limitation of these methods.
+**Step 1. Percent impervious, \( I \).** Find the impervious share of the site or the area draining to the practice,
+written as a percentage (for 73% impervious, \( I = 73 \)).
 
-##### B. Water quality volume and peak flow
+Open spaces with compacted soil or too little organic matter to grow good vegetation without heavy watering make
+runoff even in small storms. So **areas without at least {{ v('sqr_min_depth_in') }} of topsoil or
+[soil quality restoration](../planning/soil-health.md) count as {{ v('unrestored_open_space_impervious_pct') }}
+impervious**:
 
-1\. Water quality volume calculation. The water quality volume (WQv) is the treatment volume required to remove a significant percentage of the stormwater pollution load, defined as an 80% removal of the average annual post- development total suspended solids (TSS) load. This is achieved by intercepting and treating a portion of the runoff from all storms and all the runoff from 90% of the storms that occur on average during the course of a year. The water quality treatment volume is calculated by multiplying the 90th percentile annual rainfall event by the volumetric runoff coefficient (Rv) and the site area. Rv is defined as:
+\[
+I_{effective} = I + U \times \frac{ {{ v('unrestored_open_space_impervious_pct', 'value') }} }{100}
+\]
 
-𝑅𝑣= 0.05 + 0.009(𝐼)
+where \( U \) is the open space without the minimum topsoil or restoration, as a percentage of the area. Open space
+that does have it counts as pervious. If none of the open space is restored, \( U = 100 - I \).
 
-I = percent of impervious cover (%)
+**Step 2. Runoff coefficient (Schueler's "short-cut method", 1987).**
 
-For the state of Iowa, the average 90% cumulative frequency annual rainfall event is 1.25 inches. The procedure for determining the 90% cumulative frequency rainfall depth is described in Chapter 3 – Section 2 Rainfall and Runoff Analysis.
+\[
+R_v = {{ v('rv_intercept', 'value') }} + {{ v('rv_slope', 'value') }}\, I
+\]
 
-Therefore, WQv is calculated using the following formula:
+**Step 3. Water quality volume.**
 
-𝑊𝑄𝑣= 𝑅𝑣× 1.25𝑖𝑛𝑐ℎ𝑒𝑠× 𝐴
+\[
+WQv\ (\text{cf}) = \frac{43{,}560 \times P \times R_v \times A}{12}
+\]
 
-WQv = water quality volume (ac-ft) Rv = volumetric runoff coefficient A = total drainage area (ac)
+- \( P \) = {{ v('wq_rainfall_in') }} (water quality storm depth)
+- \( A \) = area in acres
+- The runoff depth over the area is \( Q_a = P \times R_v \) (watershed-inches).
 
-WQv can be expressed in inches simply as Qa =1.25Rv
+??? example "Worked examples (3.01)"
 
-Qa = runoff volume (in) for the water quality design rainfall event.
+    **Example 1.** 1 acre, 73% impervious, open space with at least {{ v('sqr_min_depth_in') }} of topsoil:
 
-2\. Water quality volume peak flow calculation. The peak rate of discharge is needed for the sizing of off-line diversion structures and to design grass channels. Conventional NRCS methods underestimate the volume and rate of runoff for rainfall events less than 2 inches. This discrepancy in estimating runoff and discharge rates can lead to situations where a significant amount of runoff bypasses the filtering treatment practice due to an inadequately- sized diversion structure, or leads to the design of undersized grass channels.
+    \[R_v = 0.05 + 0.009 \times 73 = 0.7070\]
 
-The following procedure can be used to estimate peak discharges for small storm events. It relies on the volume of runoff computed using the small storm hydrology method (Pitt, 1994) and uses the NRCS TR-55 peak discharge method.
+    \[WQv = \frac{43{,}560 \times 1.25 \times 0.7070 \times 1}{12} = 3{,}208 \text{ cf}\]
 
-*[PDF page 2](https://www.iowadnr.gov/media/7389/download?inline#page=2)*
+    **Example 2.** The same acre, but the open space has less than {{ v('sqr_min_depth_in') }} of topsoil:
 
-a. Step 1. Using the WQv, a corresponding curve number (CN) is computed from the following equation:
+    \[I_{effective} = 73 + (100 - 73) \times 0.50 = 86.5\]
 
-𝐶𝑁=
+    \[R_v = 0.05 + 0.009 \times 86.5 = 0.8285\]
 
-\[10 + 5𝑃+ 10𝑄𝑎\] −10(𝑄𝑎
+    \[WQv = \frac{43{,}560 \times 1.25 \times 0.8285 \times 1}{12} = 3{,}759 \text{ cf}\]
 
-2 + 1.25𝑄𝑎𝑃)
+    Restoring the topsoil cuts the WQv by 551 cf, or 15%.
 
-P = rainfall, in inches (use 1.25 inches for the water quality storm in Iowa) Qa = water quality runoff volume, in watershed inches (1.25Rv)
+### Quick reference table
 
-Note: The above equation is derived from the NRCS runoff curve number method described in detail in NEH- 4, Hydrology (NRCS 1985) and NRCS TR-55 Chapter 2: Estimating Runoff. The CN can also be obtained graphically using NRCS Figure D.10.1.
+Use this table for preliminary design and for checking plans. Calculate final designs with the equations above,
+using the actual post-development conditions.
 
-b. Step 2. Once a CN is computed, the time of concentration (Tc) is computed (based on the methods in
+| Impervious | Rv | WQv per acre (cf) | Adjusted CN for the WQv storm |
+| --- | --- | --- | --- |
+| 0% | 0.050 | 227 | 73 |
+| 5% | 0.095 | 431 | 77 |
+| 10% | 0.140 | 635 | 80 |
+| 15% | 0.185 | 839 | 82 |
+| 20% | 0.230 | 1,044 | 85 |
+| 25% | 0.275 | 1,248 | 86 |
+| 30% | 0.320 | 1,452 | 88 |
+| 35% | 0.365 | 1,656 | 89 |
+| 40% | 0.410 | 1,860 | 90 |
+| 45% | 0.455 | 2,065 | 92 |
+| 50% | 0.500 | 2,269 | 93 |
+| 55% | 0.545 | 2,473 | 93 |
+| 60% | 0.590 | 2,677 | 94 |
+| 65% | 0.635 | 2,881 | 95 |
+| 70% | 0.680 | 3,086 | 96 |
+| 75% | 0.725 | 3,290 | 97 |
+| 80% | 0.770 | 3,494 | 97 |
+| 85% | 0.815 | 3,698 | 98 |
+| 90% | 0.860 | 3,902 | 98 |
+| 95% | 0.905 | 4,106 | 99 |
+| 100% | 0.950 | 4,311 | 99 |
 
-identified in TR-55 and Chapter 3 – Section 3 Time of Concentration). c. Step 3. Using the computed CN, Tc and drainage area (A), in acres, the peak discharge Qp is determined using
+Table 4.4-1. Rv, WQv per acre and adjusted curve number for the {{ v('wq_rainfall_in') }} storm (3.01 Table 3.01-2.2).
+"Impervious" is the effective percentage after applying the open-space rule.
 
-the procedure in TR-55. Note that the CN is computed manually outside the program and then entered manually. The Tc computation menu in TR-55 can be used. The user will need to enter the water quality design storm depth (1.25 inches) as well.
+!!! warning "Correction"
 
-Note: When using TR-55 software for this procedure, the user is cautioned to re-enter the original CN for the site when going on to compute the peak rate, runoff volumes, and hydrographs for the larger 1-year through 100-year recurrence intervals.
+    3.01 shows "–" for Rv and WQv at 0% impervious. The equation gives Rv = 0.05 and 227 cf per acre, filled in above.
+    All other rows check against the equations.
 
-3\. Example calculation of peak discharge for water quality storm. A 5-acre small commercial site has 1.2 acres of flat roof, 3.4 acres of parking, and 0.4 acres of open space. The weighted volumetric runoff coefficient (Rv) is:
+### Credit for runoff reduction
 
-𝑅𝑣= 0.05 + 0.009(𝐼)
+- Volume retained by practices for the [Rev](unified-sizing-criteria.md#recharge-volume-rev-runoff-reduction)
+  counts toward the WQv. If the full Rev is retained, the WQv for that area is met.
+- Pretreatment practices can earn part of the WQv as credit; see [Pretreatment](../pretreatment/index.md).
+- Other credits (soil restoration, trees, natural areas, reuse) are on [Credits for site design](credits.md).
+
+## Adjusted curve number and WQv peak flow
+
+The WQv is a volume, but some designs need a peak flow or a hydrograph for the water quality storm:
 
-𝑅𝑣= 0.05 + 0.009(92%)
-
-𝑅𝑣= 0.878 = 0.88
-
-For the water quality rainfall depth of 1.25 inches, the runoff volume for this site is:
-
-𝑄𝑎= 𝑅𝑣× 𝑃= 0.88 × 1.25𝑖𝑛𝑐ℎ𝑒𝑠= 1.1𝑤𝑎𝑡𝑒𝑟𝑠ℎ𝑒𝑑 𝑖𝑛𝑐ℎ𝑒𝑠
-
-*(Figure or table text: WQv is:; 𝑊𝑄𝑣= (1.25𝑖𝑛𝑐ℎ𝑒𝑠× 0.88 × 5𝑎𝑐𝑟𝑒𝑠); × 43,560𝑓𝑡2; 𝑎𝑐𝑟𝑒𝑠 = 19,995𝑓𝑡3)*
-
-Using Qa = 1.1 watershed inches and P = 1.25 inches compute the CN for the WQ storm.
-
-𝐶𝑁= \[10 + (5)(1.25) + (10)(1.1𝑖𝑛𝑐ℎ𝑒𝑠)\] −10\[(1.1𝑖𝑛𝑐ℎ𝑒𝑠)2 + 1.25(1.1)(1.25𝑖𝑛𝑐ℎ𝑒𝑠)\]0.5 = 98.6
-
-(Use 98)
-
-*[PDF page 3](https://www.iowadnr.gov/media/7389/download?inline#page=3)*
-
-Using TR-55 software:
-
-- Manually enter the Tc = 10 minutes (0.17 hr) in the data entry menu
-
-- Enter the manually computed CN for the WQv rainfall (CN = 98)
-
-- Enter the watershed name and configuration when prompted
-
-- Enter the watershed area - 5 acres
-
-- In the rainfall data entry menu - manually enter the WQ rainfall depth of 1.25 inches
-
-- Run the computation
-
-The computed value for the Qwq for this problem is 6.7 cfs. The computed runoff volume in the program output is 1.018 watershed inches, which is relatively close to the runoff volume determined from the Rv method. The unit peak discharge (qu) would be 841.6 csm/in.
-
-As noted above, when computing the runoff volume and peak rate for the larger storms (i.e., 1- year, 2-year, 10year, and 100-year), use the published CN’s provided in TR-55 or use the custom CN menu to determine a CN that fits the impervious area configuration for the project area.
-
-C. Method for demonstrating compliance with the Channel Protection volume (CPv) release rate criteria It should be noted that even though the CPv criteria is termed “Channel Protection volume”, compliance is shown by demonstrating that the release rate is being held below an allowable level to provide the desired level of extended detention.
-
-1\. TR-55 is used for this procedure. Begin the analysis by entering the watershed land use and site configuration information into a TR-55 software program. Use the normal TR-55 procedures for determining the composite CN for the watershed and for determining the time of concentration, Tc.
-
-2\. The channel protection volume is determined for the 1-year, 24-hour duration storm. Enter the 1-year, 24-hour storm depth in TR-55 or use the 1-year rainfall depth from the default rainfall file for the Iowa county where the project is located.
-
-3\. Run the TR-55 analysis. The software program may provide the following information: a. The unit peak discharge, qu, (cfs/mi2/in). b. The total runoff volume for the CPv event, in watershed inches, Qa.
-
-If the software program doesn’t report out this information, these values can be calculated using the procedures described on page 9 of Section 9.02.
-
-4\. Using the unit peak discharge, qu, find the ratio of outflow to inflow (qo/qi) for T = 24 hours from Figure C3-S6-1.
-
-5\. The allowable release rate (qo) that is not to be exceeded to demonstrate compliance with the Channel Protection volume (CPv) criteria, can be computed from the equation: qo = qo/qi x qi, where qo/qi = the ratio read from the graph in Figure C3-S6-1 (from Step 4), qi = the peak inflow rate to the practice during the CPv event (in cfs).
-
-6\. With qo/qi, compute the ratio of storage to runoff volume (Vs/Vr).
-
-*(Figure or table text: \= 0.683 −1.43 (𝑞𝑜; ) + 1.64 (𝑞𝑜; ); −0.804 (𝑞𝑜; ); 𝑉𝑠 𝑉𝑟; 𝑞𝑖; 𝑞𝑖; 𝑞𝑖)*
-
-7\. Compute the extended detention storage volume: Vs = (Vs/Vr) x Vr
-
-- Note that Vr is equal to Qa and was determined from the TR-55 runoff analysis, as noted above.
-
-- Vs may be converted from watershed-inches to acre-feet by Vs/12 x A, where Vs is the depth in inches and A is in acres.
-
-8\. Compute an estimate of the required orifice area (Ao), for extended detention design:
-
-*[PDF page 4](https://www.iowadnr.gov/media/7389/download?inline#page=4)*
-
-𝐴𝑜=  
-𝑞𝑜  
-𝐶(2𝑔ℎ𝑜)0.5 =  
-𝑞𝑜
-
-qo = Allowable release rate for the CPv event (cfs) ho = estimated head above orifice at projected high-water elevation from the CPv event (feet) Ao = estimated orifice size (square feet) C = orifice coefficient (0.60) g = gravitational constant (32.2 ft/s2)
-
-9\. Determine the estimated required orifice diameter (do): do = (4Ao/π)0.5 (do is in feet)
-
-##### Figure C3-S6-1: Detention time vs. discharge ratios (qo/qi)
-
-If the preceding process results in a computed orifice diameter of less than 3 inches, the final design may instead use a 3-inch orifice as the control for the CPv event. In this case, the final routing modeling of the practice may end up showing that the allowable CPv release rate is exceeded. This would most commonly occur in practices with smaller watersheds where the CPv discharge rate may end up exceeding the allowable value, typically by a fraction of a cubic foot per second (cfs).
-
-However, the minimal increase in flow expected is acceptable when balanced against potential maintenance issues that may arise from using an orifice smaller than 3 inches in size. It should be noted that if runoff from multiple smaller sites can be treated by a best management practice that serves a larger area, the CPv requirements may be fully achieved while still using an outflow control above the minimum size of 3 inches.
-
-If the CPv orifice size is 3 inches, exceeding the allowable CPv discharge is acceptable provided that the final design also
-
-*[PDF page 5](https://www.iowadnr.gov/media/7389/download?inline#page=5)*
-
-does not exceed the recommended high-water depths for the CPv event, as described in the sections of ISWMM related to various practice types. Exceeding the recommended high-water depths would increase the head condition on the outlet, further increasing the outflow rate beyond the target maximum value.
-
-Figure C3-S6-2: Approximate detention basin routing
-
-Source: NRCS TR-55, 1986
-
-10\. The designer should note that using the procedure above and Figure C3-S6-2 for determination of required storage volume is a first approximation to be used for initial sizing. During the final design, a full reservoir routing should be performed to confirm the performance of the storage basin outlet structure with respect to release rate and water surface elevation for the range of storm events under consideration. The final routing model should verify that the peak discharge rate expected from the final design is not expected to exceed the calculated value of the allowable release rate (qo) (except as noted where a minimum orifice size is being employed as noted on the previous page).
-
-##### D. Maximized water quality capture volume
-
-The American Society of Civil Engineers (ASCE) and the Water and Environment Federation (WEF, 1998) have provided a regression equation to maximize the water capture volume that builds upon the earlier work by Urbonas et al. (1990). The procedure is summarized below:
-
-1\. Long-term rainfall characteristics. The cumulative probability distributions of daily precipitation data for 40 years in Orlando, FL and Cincinnati, OH are presented in Figure C3-S6-3. These data were screened to include only precipitation events 0.1 inch or greater in Cincinnati, and 0.06 inch or greater in Orlando. Cumulative occurrence probabilities were computed for values ranging from 0.1-2 in. The data described in Figure C3-S6-3 indicates most of the daily values to be less than 1 inch in total depth. In Cincinnati, which has 40 in/yr of precipitation, 90% of the events produce less than 0.8 in of rainfall. A similar analysis for rainfall at Ames, IA for the period of record 1960-2004 indicates a 90% cumulative rainfall depth of 1.25 inches. By contrast, the 2-year, 24-hour storm produces precipitation of 2.9 inches in Cincinnati while the 2-year, 24-hour duration storm in
-
-*[PDF page 6](https://www.iowadnr.gov/media/7389/download?inline#page=6)*
-
-central Iowa is 2.91 inches. This long-term pattern of rainfall suggests that capturing and treating runoff from smaller storms should capture a large percentage of the runoff events and runoff volume that occur in the urban landscape.
-
-2\. Capture of stormwater runoff. Long-term simulations of runoff were examined for six US cities by Roesner et al. (1991) using the storage, treatment, overflow, runoff model (STORM). The six cities were Butte, MT; Chattanooga, TE; Cincinnati, OH; Detroit, MI; San Francisco, CA; and Tucson, AZ. STORM is a simplified hydrologic model that translates a time series of hourly rainfall to runoff, then routes the runoff through detention storage. Hourly precipitation records of 40 to 60 years were processed by Roesner et al. (1991) for a variety of detention basin sizes for the six cities. These simulations were performed using the characteristics of the most typically-occurring urban- developments found in each city. Table C3-S6-1 lists the average annual rainfall and the area weighted runoff coefficient at each of the study watersheds. Runoff capture efficiencies of detention basins were tested using an outflow discharge rate that emptied or drained the design storage volume in 24 hours, based on field study findings by Grizzard et al. (1986). The findings by Roesner et al. (1991) are illustrated in Figure C3-S6-4.
-
-Figure C3-S6-3: Cumulative probability distribution of daily precipitation for two cities in the US
-
-Source: Roesner et al., 1991
-
-##### Table C3-S6-1: Hydrologic parameters used at six study watersheds
-
-##### Watershed runoff
-
-##### City
-
-##### Average annual
-
-##### rainfall (inches)
-
-coefficient (C)  
-Butte, MT  
-14.6  
-0.44  
-Chattanooga, TN  
-29.5  
-0.63  
-Cincinnati, OH  
-39.9  
-0.50  
-Detroit, MI  
-35.0  
-0.47  
-San Francisco, CA  
-19.3  
-0.65  
-Tucson, AZ  
-11.6  
-0.50  
-Source: Roesner et. al, 1991
-
-A cost-effective basin size can be represented as that which is located on the “knee of the curve” for capture efficiency. This “knee” is evident on the six curves in Figure C3-S6-4. Urbonas et al (1990) defined this “knee” as the optimized capture volume, and reported on a sensitivity study they performed relative to this volume for the
-
-*[PDF page 7](https://www.iowadnr.gov/media/7389/download?inline#page=7)*
-
-Denver, Colorado area. Later, Urbonas and Stahre (1993) redefined this “knee” as the maximized volume, because it is the point at which rapidly- diminishing returns in the number of runoff events captured begin to occur. For each of the six study watersheds previously described, the maximized storage volume values are listed in Table C3-S6-2. The sensitivity investigation by Urbonas et al. (1990) also estimated the average annual stormwater removal rates of total suspended sediments, using the maximized volume as the surcharge storage above a permanent pool of a retention pond. Estimates of total suspended sediment removals were performed using the procedure reported by Driscoll (1983). Similarly, the runoff capture and total suspended sediment removal efficiencies were estimated for capture volumes equal to 70% and 200% of the maximized volume. These findings are summarized in Table C3-S6-3.
-
-Figure C3-S6-4: Runoff capture rates vs. unit storage volume at six study sites
-
-Source: Roesner et al., 1991
-
-##### Table C3-S6-2: Maximized unit storage volume at six study watersheds
-
-##### City
-
-##### Maximized Storage Volume\*
-
-inches  
-acre-feet  
-Butte, MT  
-0.25  
-0.021  
-Chattanooga, TN  
-0.50  
-0.042  
-Cincinnati, OH  
-0.40  
-0.033  
-Detroit, MI  
-0.30  
-0.025  
-San Francisco, CA  
-0.30  
-0.025  
-Tucson, AZ  
-0.30  
-0.025  
-\*Based on the ratio of runoff volume captured from all  
-storms
-
-Source: Roesner et al, 1991
-
-##### Table C3-S6-3: Sensitivity of the BMP capture volume in Denver, CO
-
-##### Capture volume to
-
-##### maximized volume ratio
-
-##### Annual runoff
-
-##### volume captured (%)
-
-##### No. storms
-
-##### completely captured
-
-Average annual  
-TSS removed (%)  
-0.7  
-0.7  
-2.0  
-Source: Urbonas et al, 1990
-
-*[PDF page 8](https://www.iowadnr.gov/media/7389/download?inline#page=8)*
-
-As can be seen from Figure C3-S6-4 and Table C3-S6-2 and Table C3-S6-3, most runoff-producing events occur as a result of the predominant population of smaller storms, namely, less than 0.5-1.25 inches of precipitation. To be effective, stormwater quality management should be designed based on these smaller events. As a result, detention facilities, wetland basins, infiltration facilities, media filters, grass swales, and other treatment BMPs should be sized to accommodate runoff volumes and flows from such storm events to maximize pollution control benefits in a cost-effective manner.
-
-##### E. Estimating a maximized water quality capture volume
-
-When local resources permit, the stormwater quality capture volume may best be found using continuous hydrologic simulation and local long-term hourly (or 15-minute time increment) precipitation records. However, it is possible to obtain a first-order estimate of the needed capture volume using simplified procedures that target the most typicallyoccurring population of runoff events. Figure C3-S6-5 contains a map of the contiguous 48 states of the US with the mean annual runoff-producing rainfall depths superimposed (Driscoll et al., 1989). The mean depths are based on a 6hour inter-event time to define a new storm event, and a minimum depth of 0.10 inches of precipitation for a storm to produce incipient runoff. Guo and Urbonas (1995) found simple regression equations to relate the mean precipitation depths in Figure C3-S6-5 to maximized water quality runoff capture volumes (the “knee” of the cumulative probability curve). The analytical procedure was based on a simple transformation of each storm’s volume of precipitation to a runoff volume using a runoff coefficient, C. A third-order regression equation, Equation C3-S6-1 (Urbonas et al., 1990) was derived using data from the 1983 NURP studies of more than 60 urban watersheds over a two- year period (EPA, 1983). Since the data was collected nationally over a two-year period, Equation C3-S6-1 will have broad applicability in the US, for smaller storm events.
-
-𝐶= 0.858𝑖3 −0.774𝑖+ 0.004
-
-C = runoff coefficient i = watershed imperviousness ratio (percent total imperviousness divided by 100)
-
-Equation C3-S6-6 relates mean precipitation depth taken from Figure C3-S6-5 to the maximized detention volume. The coefficients listed in Table C3-S6-4 are based on an analysis of long-term data from seven precipitation- gauging sites located in different meteorological regions of the US. The correlation of determination coefficient, R2, has a range of 0.80- 0.97.
-
-𝑃0 = (𝑎)(𝐶)(𝑃6)
-
-P0 = maximized detention volume in watershed-inches (determined using either the event or volume capture ratio “a” from Table C3-S6-4) a = regression constant from least-squares analysis C = watershed runoff coefficient P6 = mean storm precipitation volume (watershed inches) (Figure C3-S6-5 or local data)
-
-The mean precipitation value, P6, can be obtained from Figure C3-S6-5 or referenced from local rainfall data.
-
-The maximized detention volume, P0, can determined using either the event capture ratio or the volume capture ratio as its basis.
-
-Table C3-S6-4 lists the maximized detention volume/mean precipitation ratios based on either the ratio of the total number of storm runoff events captured, or the fraction of the total stormwater runoff volume from a catchment. These
-
-*[PDF page 9](https://www.iowadnr.gov/media/7389/download?inline#page=9)*
-
-can be used to estimate the annual average maximized detention volume at any given site. All that is needed is the watershed’s “C” and its mean annual precipitation, P6. The actual size of the runoff event to target for water quality enhancement should be based on the evaluation of local hydrology and water quality needs. However, examination of Table C3-S6-4 indicates that the use of larger detention volumes does not significantly improve the average annual removal of total suspended sediments or other settleable constituents. It is likely that an extended detention volume equal to a volume between the runoff from a mean precipitation event taken from Figure C3-S6-5 and the maximized event obtained using Equation C3-S6-7 will provide the optimally-sized and most cost-effective BMP facility. A BMP sized to capture such a volume will also capture the leading edge (first flush) of the runoff hydrograph resulting from larger storms. Runoff volumes that exceed the design detention volume either bypass the facility or receive less-efficient treatment than do the smaller volume storms, and have only a minimal net effect on the detention basin’s performance. If, however, the design volume is larger and has an outlet to drain it in the same amount of time as the smaller basin, the smallest runoff events will be detained only for a brief interval by the larger outlet. Analysis of long-term precipitation records in the US shows that small events always seem to have the greatest preponderance. Therefore, over-sizing the detention can cause the most frequent runoff events to receive less treatment than provided by properly-designed small basins.
-
-Table C3-S6-4: Values of coefficient “a” in Equation C3-S6-7 for finding the maximized detention storage volume\*
-
-##### Drain time of capture volume
-
-##### 12-hr
-
-##### 24-hr
-
-##### 48-hr
-
-Event capture ratio  
-a =  
-1.109  
-1.299  
-1.545  
-r2 =  
-0.97  
-0.91  
-0.85
-
-Volume capture ratio a = 1.312 1.582 1.963 r2 = 0.80 0.93 0.85 \*Approximately 85th percentile runoff event (range 82-88%) Source: Guo and Urbonas, 1995
-
-##### F. Design example
-
-##### Water quality capture volume estimate
-
-A project site in the western suburbs of Des Moines, IA has a 280-acre watershed. At full build-out, the project is expected to have about 36% of its area covered by impervious surface. A regional detention basin is one of the alternatives being considered for water quality enhancement. Determine the maximized storage volume. The detention basin needs to be sized and designed to drain its water quality capture volume in 24 hours.
-
-1\. Determine the C value for the project watershed, using Equation C3-S6-6 (i = 0.36):
-
-𝐶= 0.858𝑖3 −0.78𝑖2 −0.774𝑖+ 0.04 0.858(0.36)3 −0.78(0.36)2 −0.774(0.36) + 0.04 = 0.26
-
-2\. Determine the mean precipitation depth, P6, for the Des Moines area from Figure C3-S6-5: P6 = 0.57 inches
-
-3\. From Table C3-S6-4, find the coefficient a = 1.299 for the 24-hour drain time. The maximized detention volume is calculated as follows from Equation C3-S6-7:
-
-𝑃0 = (1.299)(𝐶)(𝑃6) = (1.299)(0.26)(0.57𝑖𝑛𝑐ℎ𝑒𝑠) = 0.192 𝑤𝑎𝑡𝑒𝑟𝑠ℎ𝑒𝑑 𝑖𝑛𝑐ℎ𝑒𝑠
-
-This is equivalent to 0.016 ac-ft/ac. The volume of an extended detention basin for this 280-acre watershed needs to be 4.48 ac-ft. Recommend this volume be increased by at least 20% to account for the loss in volume from sediment accumulation. The final design then can show a total volume for the basin of 5.38 ac-ft with an outlet designed to empty out the bottom 4.5 ac-ft of this volume in approximately 24 hours.
-
-<!-- ORIGINAL-TEXT:END -->
+- sizing a [flow splitter or diversion](../components/flow-splitters.md) that sends the WQv to an
+  [off-line practice](../planning/choosing-practices.md);
+- designing [grass swales](../pretreatment/grass-swales.md) and [bioswales](../conveyance/bioswales.md), which must
+  pass the WQv peak at a limited velocity.
+
+Standard NRCS curve numbers underestimate runoff volume and peak rate for rain under about
+{{ v('usc_nrcs_small_storm_limit_in') }}. Using them can undersize a diversion, so much of the runoff bypasses
+treatment, or undersize a swale. Instead, back-calculate a curve number from the WQv runoff depth (Pitt, 1994) and use
+it with the TR-55 peak discharge method.
+
+**Step 1. Adjusted curve number.** With \( P \) = {{ v('wq_rainfall_in') }} and \( Q_a = P \times R_v \)
+(watershed-inches):
+
+\[
+CN = \frac{1000}{10 + 5P + 10Q_a - 10\left(Q_a^2 + 1.25\, Q_a P\right)^{0.5}}
+\]
+
+This comes from the NRCS curve number runoff equation (NEH-4; TR-55 Chapter 2). The last column of Table 4.4-1 gives
+the result for each impervious percentage.
+
+**Step 2. Time of concentration.** Compute Tc with the TR-55 methods. See [Time of concentration](time-of-concentration.md).
+
+**Step 3. Peak discharge.** Run TR-55 with the adjusted CN, the Tc, the area and the {{ v('wq_rainfall_in') }} rainfall
+to get the WQv peak flow. Enter the adjusted CN by hand.
+
+!!! tip "Keep two models"
+
+    The adjusted curve numbers are only for the water quality storm. For the 1-year to 100-year storms, use the
+    standard TR-55 curve numbers (or a custom CN for the actual impervious layout). One way: build the watershed model
+    with standard curve numbers, save a copy, and enter the adjusted CNs in the copy for the WQv storm only.
+
+??? example "Worked example: WQv peak flow for a 5-acre commercial site (3.02, legacy text)"
+
+    | Input | Value |
+    | --- | --- |
+    | Area | 5 ac: 1.2 ac flat roof, 3.4 ac parking, 0.4 ac open space |
+    | Impervious | (1.2 + 3.4) / 5 = 92% |
+    | Time of concentration | 10 min (0.17 hr) |
+
+    \[R_v = 0.05 + 0.009 \times 92 = 0.878 \approx 0.88\]
+
+    \[Q_a = 0.88 \times 1.25 = 1.1 \text{ watershed-inches}\]
+
+    \[WQv = \frac{1.25 \times 0.88 \times 5 \times 43{,}560}{12} = 19{,}965 \text{ cf}\]
+
+    \[CN = \frac{1000}{10 + 5(1.25) + 10(1.1) - 10\left(1.1^2 + 1.25 \times 1.1 \times 1.25\right)^{0.5}} = 98.6 \Rightarrow \text{use } 98\]
+
+    TR-55 with CN 98, Tc 10 min, 5 ac and 1.25 in of rain gives:
+
+    | Result | Value |
+    | --- | --- |
+    | WQv peak flow | 6.7 cfs |
+    | Runoff volume reported by TR-55 | 1.018 watershed-inches (close to the 1.1 from the Rv method) |
+    | Unit peak discharge \( q_u \) | 841.6 csm/in |
+
+!!! warning "Correction"
+
+    - 3.02 prints the example WQv as **19,995 ft³**. With Rv = 0.88 it is **19,965 cf** (19,920 cf with Rv = 0.878).
+    - 3.02 prints the adjusted CN equation with a misplaced bracket and the exponent shown as "1". The equation above
+      is the standard form; it reproduces the 98.6 in the example and the CNs in Table 4.4-1.
+    - 3.02 reports WQv in acre-feet. This manual reports it in cubic feet (1 ac-ft = 43,560 cf).
+
+## Winter and the water quality storm
+
+*(proposed addition)*
+
+- :material-snowflake: **Winter:** Frozen or saturated ground behaves almost like pavement, so snowmelt and early
+  spring rain can make far more runoff from lawns and open space than the WQv method assumes. Practices should pass
+  these flows safely through their overflow even if they cannot treat all of them.
+- :material-snowflake: **Winter:** WQv practices remove sediment and some nutrients, but not dissolved chloride from
+  road and parking lot salt. Reduce salt at the source. See
+  [Winter operations and low-salt design](../planning/principles/winter.md).
+
+## Other small-storm methods (legacy 3.02 material)
+
+3.02 Small Storm Hydrology (old Chapter 3 Section 6, partly updated December 2023) also contains material that the
+current sections do not use. It is summarized here so nothing is lost. **It is legacy content and is not part of the
+Unified Sizing Criteria.**
+
+- **Channel protection (CPv) release rate method (3.02 §C).** This part was rewritten in 2023 to match 3.01. It is
+  the step-by-step method for the allowable CPv release rate (unit peak discharge, ratio of outflow to inflow for a
+  24-hour drawdown, storage-to-runoff ratio, orifice size) and the {{ v('min_orifice_in') }} minimum orifice. It now
+  lives on [Estimating detention storage](../detention/storage-estimating.md) and
+  [Outlet structures](../components/outlets.md); the criterion is on
+  [Unified Sizing Criteria](unified-sizing-criteria.md#channel-protection-volume-cpv).
+- **Maximized water quality capture volume (WQCV) (3.02 §D to §F).** A capture-volume method from ASCE/WEF (1998),
+  Urbonas and others (1990, 1995) and Roesner and others (1991), based on rainfall and runoff studies in Orlando,
+  Cincinnati, Denver and six other U.S. cities. It sizes a detention basin at the "knee of the curve" of runoff capture
+  efficiency, using a runoff coefficient and a mean storm depth (P6; {{ v('mean_storm_depth_in') }} in 2.02). Its
+  3.02 example (a 280-acre area in West Des Moines) gives a much smaller volume than the WQv. The manual never says
+  when it may be used instead of the WQv. **Use the WQv.** The committee may drop the WQCV method or keep it as
+  background only.
+- **Rainfall frequency.** 3.02 compares Ames (90% of daily rainfall at or below 1.25 in) with Cincinnati
+  (90% below 0.8 in) and quotes a central Iowa 2-year, 24-hour depth of 2.91 in. That is a Bulletin 71 value; the
+  current NOAA Atlas 14 value is {{ v('rainfall_24hr_2yr_central_in') }}. See [Iowa design rainfall](rainfall.md).
+
+## Related pages
+
+- [Unified Sizing Criteria](unified-sizing-criteria.md): all five criteria and how to show compliance
+- [WQv calculator](../tools/wqv-calculator.md)
+- [Soil health and soil quality restoration](../planning/soil-health.md)
+- [Credits for site design](credits.md)
+- [Curve number and TR-55](curve-number-tr55.md)
+- [Flow splitters and diversions](../components/flow-splitters.md)
+- [Iowa design rainfall](rainfall.md)
+
+## References
+
+- Iowa DNR. *Iowa Stormwater Management Manual*, Section 3.01 Unified Sizing Criteria. 2019.
+- Iowa DNR. *Iowa Stormwater Management Manual*, Section 3.02 Small Storm Hydrology (partly updated). 2023.
+- Pitt, R. *Small Storm Hydrology.* University of Alabama at Birmingham, 1994.
+- Schueler, T. *Controlling Urban Runoff: A Practical Manual for Planning and Designing Urban BMPs.* Metropolitan
+  Washington Council of Governments, 1987.
+- USDA NRCS. *National Engineering Handbook*, Section 4, Hydrology (NEH-4). 1985.
+- USDA NRCS. *Urban Hydrology for Small Watersheds* (TR-55). 1986.
+- ASCE and WEF. *Urban Runoff Quality Management.* 1998.
+- Roesner, L.A., Burgess, E.H., and Aldrich, J.A. "The hydrology of urban runoff quality management." 1991.
+- Urbonas, B., Guo, J., and Tucker, L.S. "Optimization of stormwater quality capture volume." 1990.

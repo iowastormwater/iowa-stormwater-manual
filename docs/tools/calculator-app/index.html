@@ -61,9 +61,8 @@
 
   <div class="card guidance-card gd-intro">
     <h3>Design the site first</h3>
-    <p>Six short steps. Start with the site, then keep natural areas, restore soil, plant trees and send roof runoff onto
-      lawn. The bar below shows how much water the downstream practices still have to handle, compared with conventional
-      development.</p>
+    <p>Enter the site, then the natural areas kept, soil restoration, trees and disconnected roofs. The bar shows the
+      volume downstream practices still have to handle, compared with conventional development.</p>
     <p class="hint" style="margin-top:6px">Methods in use: <span id="gd-methods"></span>
       <button type="button" class="link-btn" id="gd-change-methods">Change methods</button></p>
   </div>
@@ -107,8 +106,8 @@
         <div class="hint" id="gd-rain-text"></div></div>
     </div>
     <h4 style="margin-top:10px">Site areas</h4>
-    <p class="gd-lede">Everything inside the property line, including areas you keep natural. Most sites need one area.
-      Add an area where the soil group, the land cover today or the kind of development changes.</p>
+    <p class="gd-lede">Everything inside the property line, including natural areas you keep. Add an area only where the
+      soil group, land cover today or development type changes.</p>
     <div class="gd-table-wrap">
       <table class="gd-areas single" id="gd-areas">
         <thead><tr>
@@ -127,21 +126,19 @@
       <span class="hint" id="gd-area-total"></span></div>
     <ul class="gd-hints">
       <li><strong>Soil group:</strong> from the NRCS Web Soil Survey.</li>
-      <li><strong>Land cover today:</strong> the site before development, for the existing-condition reference that detention is
-        sized to. Natural areas you keep (step 2) are counted separately. Some programs require meadow or good pasture here; check local rules.</li>
-      <li><strong>Development type:</strong> fills in roofs and pavement (buildings, streets, drives, walks and parking) from the NRCS
-        TR-55 percentage for that type, applied to the part of the area you develop. Or enter roofs and pavement yourself; typing a number
-        switches the row to &ldquo;Enter myself&rdquo;. The rest of the developed part is modeled as lawn, so soil restoration can be credited.
-        TR-55&rsquo;s lot curve numbers assume lawns in good condition; the calculator treats lawn that is not restored as compacted, so its
-        curve number is a bit higher than the TR-55 lot table.</li>
+      <li><strong>Land cover today:</strong> the site before development; detention is sized to it. Natural areas you keep are
+        entered in step 2. Some programs require meadow or good pasture here; check local rules.</li>
+      <li><strong>Development type:</strong> sets roofs and pavement from the NRCS TR-55 percentage for that type, applied to the
+        developed part of the area. Typing a number switches the row to &ldquo;Enter myself&rdquo;. The rest of the developed part is
+        lawn. Lawn that is not restored is treated as compacted, so its curve number is a bit higher than the TR-55 lot table.</li>
     </ul>
     <div class="gd-grid">
       <div class="form-group"><label for="gd-tc-pre">Time of concentration today (min)</label>
-        <input type="number" id="gd-tc-pre" min="6" step="1" value="30"><div class="hint">Travel time for runoff from the farthest point. The Advanced tab has a helper.</div></div>
+        <input type="number" id="gd-tc-pre" min="6" step="1" value="30"><div class="hint">Travel time from the farthest point. The Advanced tab has a helper.</div></div>
       <div class="form-group"><label for="gd-tc-post">Time of concentration after development (min)</label>
         <input type="number" id="gd-tc-post" min="6" step="1" value="15"><div class="hint">Used for both conventional and this design.</div></div>
     </div>
-    <p class="hint">Times of concentration are for the whole site: the calculator treats it as one drainage area with one outlet.</p>
+    <p class="hint">The site is modeled as one drainage area with one outlet.</p>
     <div id="gd-s1-note"></div>
   </section>
 
@@ -178,7 +175,7 @@
           <option value="8+ in" selected>8 in or more (strongly recommended)</option></select>
         <div class="hint">At least 4 in counts as pervious; 8 in also stores runoff from roofs.</div></div>
       <div class="form-group"><label for="gd-om">Organic matter of restored topsoil</label>
-        <select id="gd-om"></select><div class="hint">Sets the soil storage (7.03 Table C5-S6-6). Shared with the Assumptions tab.</div></div>
+        <select id="gd-om"></select><div class="hint">Sets soil storage (7.03 Table C5-S6-6). Also set on the Assumptions tab.</div></div>
     </div>
     </div>
     <div id="gd-s3-live"></div>
@@ -210,7 +207,7 @@
       <div class="form-group"><label for="gd-disc-sf">Roofs and pavement draining onto restored lawn (sf)</label>
         <input type="number" id="gd-disc-sf" min="0" step="100" value="0"><div class="hint" id="gd-disc-ac"></div></div>
       <div class="form-group"><label for="gd-disc-recv">Restored lawn that runoff crosses (ac)</label>
-        <input type="number" id="gd-disc-recv" min="0" step="0.1" value="0"><div class="hint">Only the area sheet flow actually crosses. Part of the restored lawn in step 3. <span id="gd-disc-avail"></span></div></div>
+        <input type="number" id="gd-disc-recv" min="0" step="0.1" value="0"><div class="hint">Only the area sheet flow crosses, within the restored lawn in step 3. <span id="gd-disc-avail"></span></div></div>
     </div>
     <div class="gd-limits"><strong>Credited only within these limits</strong> (proposed):
       <ul id="gd-disc-limits"></ul>

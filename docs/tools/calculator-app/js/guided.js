@@ -581,11 +581,11 @@ TR55.Guided = {
     var afterSD = sv.practiceNeedWith;
     var ok = inp.area > 0;
     $('gd-t-wqv').textContent = ok ? f(left) + ' cf' : '—';
-    $('gd-t-wqv-was').textContent = ok ? '(was ' + f(was) + ' cf with conventional development)' : 'Enter the site area to start.';
+    $('gd-t-wqv-was').textContent = ok ? '(conventional: ' + f(was) + ' cf)' : 'Enter the site area to start.';
     var revWas = conv.revRequired;
     var revLeft = Math.max(0, des.revRequired - des.retainedCf);
     $('gd-t-rev').textContent = ok ? f(revLeft) + ' cf' : '—';
-    $('gd-t-rev-was').textContent = ok ? '(was ' + f(revWas) + ' cf)' : '';
+    $('gd-t-rev-was').textContent = ok ? '(conventional: ' + f(revWas) + ' cf)' : '';
     var pSD = was > 0 ? Math.max(0, (was - afterSD) / was * 100) : 0;
     var pPr = was > 0 ? Math.max(0, (afterSD - left) / was * 100) : 0;
     $('gd-bar-sd').style.width = Math.min(100, pSD) + '%';
@@ -706,7 +706,7 @@ TR55.Guided = {
       html += 'Restored lawn counts as pervious instead of ' + c.waterQuality.unrestoredOpenSpacePct + '% impervious. ' +
         'Its topsoil stores ' + f(store, 2) + ' in (' + f(per, 2) + ' in per inch at ' + t.somPercent + '% organic matter)' +
         (store > t.directRainfallInches
-          ? ', ' + f(store - t.directRainfallInches, 2) + ' in more than the ' + t.directRainfallInches + ' in that falls on it: room for runoff from roofs or pavement (step 4).'
+          ? ', ' + f(store - t.directRainfallInches, 2) + ' in more than the ' + t.directRainfallInches + ' in that falls on it. The extra can take runoff from roofs or pavement (step 4).'
           : ', no more than the ' + t.directRainfallInches + ' in that falls on it, so it cannot take runoff from roofs or pavement. 8 in of topsoil is strongly recommended.');
     } else if (L.lawn > 0) {
       html += 'Lawn that is not restored counts as ' + c.waterQuality.unrestoredOpenSpacePct + '% impervious in the water quality and recharge volumes.';
@@ -836,9 +836,9 @@ TR55.Guided = {
     var saved = needC - needD, savedPct = needC > 0 ? saved / needC * 100 : 0;
 
     var sentence = saved > 0.5
-      ? 'Site design measures reduced the volume your practices must treat by <strong>' + f(savedPct) + '% (' + f(saved) + ' cf)</strong>' +
+      ? 'Site design reduced the volume practices must treat by <strong>' + f(savedPct) + '% (' + f(saved) + ' cf)</strong>' +
         (revC - revD > 0.5 ? ', and the recharge volume still to keep by ' + f(pctChange(revC, revD) * -1) + '% (' + f(revC - revD) + ' cf)' : '') + '.'
-      : 'No site design measures entered yet, so practices must treat the same volume as conventional development.';
+      : 'No site design entered yet. Practices must treat the same volume as conventional development.';
     var p10c = conv.res.periods['10-yr'], p10d = des.res.periods['10-yr'];
     if (p10c && p10d && p10c.qp > 0) {
       var dq = pctChange(p10c.qp, p10d.qp);

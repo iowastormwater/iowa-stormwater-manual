@@ -6,8 +6,8 @@ description: Planting new trees and keeping mature ones, the conditions for doin
 # Tree planting and preservation
 
 A tree's canopy catches rain before it reaches the ground, and its roots open up the soil and pull water back out of
-it between storms. Trees also shade pavement, cool runoff,
-cut heating and cooling costs, and raise property values.
+it between storms. Trees also shade pavement, cool runoff, cut
+heating and cooling costs, and raise property values.
 
 This page covers trees planted or kept on their own: street trees, parking lot islands, yards and common areas, and
 mature trees kept through construction. Trees in a [stormwater planter or tree trench](../filtration/planters-tree-trenches.md)
@@ -54,7 +54,7 @@ are designed and credited on that page. Groups of trees large enough to be woods
 - Choose species suited to the site's soil, moisture, light and space, and hardy in Iowa. Use a mix of species; avoid
   relying on any one genus. <span class="em em-target">Target</span>
 - The [tree list](../filtration/planters-tree-trenches.md#tree-list) from 7.04 gives about 50 species with mature
-  height, canopy and size class. Note its open issue on maples ([C-041](../reference/contradictions.md#c-041)).
+  height, canopy and size class. See its open issue on maples ([C-041](../reference/contradictions.md#c-041)).
 - :material-snowflake: **Winter:** Within the salt spray and splash zone of salted roads, walks and parking lots, pick
   salt-tolerant species. Conifers next to busy roads are often damaged by salt spray. Keep root zones out of snow
   storage, which piles salt where roots are. See [Winter operations and low-salt design](../planning/principles/winter.md).
@@ -98,7 +98,7 @@ are designed and credited on that page. Groups of trees large enough to be woods
 
 Tree prices vary with size and species. In paved areas the soil volume costs more than the tree; see
 [Cost](../filtration/planters-tree-trenches.md#cost) for structural cells and soils. Preserving a mature tree costs
-little more than the fence, and replaces decades of growth.
+little more than the fence and saves decades of growth.
 
 ## What it earns
 
@@ -157,14 +157,14 @@ Twenty medium deciduous street trees and ten medium conifers along a parking lot
 
 The committee needs to choose one method, or keep 7.04's method next to pavement and use the flat credit elsewhere.
 Either way the WQv credit for trees is modest: on the 10-acre example on [Site design practices](index.md), 30 trees
-cover about 2% of the site's WQv. Their larger stormwater value comes through the soil they need and the woods they can
-become. The Minnesota Stormwater Manual credits trees through the pervious area under the canopy, soil storage and
+cover about 2% of the site's WQv. Most of their stormwater benefit comes from the soil they need and, over time, from
+woods. The Minnesota Stormwater Manual credits trees through the pervious area under the canopy, soil storage and
 evapotranspiration; the committee may want to consider that approach later.
 
 - :material-snowflake: **Winter:** The deciduous credit assumes leaves; in winter and early spring, interception is
   small. This is one reason the credit is kept small. *(proposed addition)*
 
-See how this changes your site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
+Try your own site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
 
 ## Design checklist
 

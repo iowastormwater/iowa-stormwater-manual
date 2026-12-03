@@ -5,12 +5,12 @@ description: Practices that keep runoff from forming - soil quality restoration,
 
 # Site design practices
 
-These practices come first because they work before any runoff exists. Healthy soil, woods, prairie and trees soak up
-small storms where the rain lands; disconnected roofs and pavement send their runoff onto that ground instead of into a
-pipe. Each one earns credit toward the
+These practices come first because they keep runoff from forming. Healthy soil, woods, prairie and trees soak up small
+storms where the rain lands; disconnected roofs and pavement send their runoff onto that ground instead of into a pipe.
+Each one earns credit toward the
 [recharge volume (Rev)](../hydrology/unified-sizing-criteria.md#recharge-volume-rev-runoff-reduction) and the
-[water quality volume (WQv)](../hydrology/water-quality-volume.md), and lowers the curve number for larger storms. What
-they handle, a bioretention cell, pond or detention basin downstream does not have to be built for.
+[water quality volume (WQv)](../hydrology/water-quality-volume.md), and lowers the curve number for larger storms. Runoff
+they hold does not need a practice downstream.
 
 Plan them at the concept stage, with the [natural resource inventory](../planning/better-site-design.md) and the soil
 management plan. Choose the downstream practices after.
@@ -24,9 +24,9 @@ management plan. Choose the downstream practices after.
 
 Table 1. Site design practices and the credit each earns.
 
-## What it adds up to
+## Example: a 10-acre residential site { #what-it-adds-up-to }
 
-A 10-acre residential site on HSG B soil, central Iowa. 3.5 acres (35%) will be roofs, streets and drives; 6.5 acres
+HSG B soil, central Iowa. 3.5 acres (35%) will be roofs, streets and drives; 6.5 acres
 are lawns and open space, including 1 acre of existing woods. Two layouts:
 
 - **Conventional:** the woods are cleared and graded with the rest; topsoil is stripped and not replaced (less than
@@ -63,8 +63,8 @@ are lawns and open space, including 1 acre of existing woods. Two layouts:
 | 1-year, 24-hour runoff ({{ v('rainfall_24hr_1yr_central_in') }}) | 1.38 in, 50,200 cf | 0.71 in, 25,600 cf | about half |
 | 10-year, 24-hour runoff ({{ v('rainfall_24hr_10yr_central_in') }}) | 2.97 in, 107,700 cf | 1.94 in, 70,500 cf | about a third less |
 
-The downstream bioretention (or other water quality practice) shrinks from 29,834 cf to 11,389 cf: **18,445 cf** that
-does not have to be built or maintained. At roughly 1.5 ft of effective storage depth (ponding plus water held in the
+The downstream bioretention (or other water quality practice) shrinks from 29,834 cf to 11,389 cf, or 18,445 cf less
+to build and maintain. At roughly 1.5 ft of effective storage depth (ponding plus water held in the
 media and stone), that is about 12,000 sf, or 0.28 acre, of bioretention. If the remaining 7,932 cf of Rev is retained
 by infiltrating practices, the site's whole WQv is met.
 
@@ -99,7 +99,7 @@ Try your own site in the [Site design and BMP calculator](../tools/bmp-calculato
 - [Tree planting and preservation](trees.md): the 7.04 canopy credit, a flat per-tree credit, and preserved trees.
 - [Impervious area disconnection](disconnection.md): roofs and pavement draining across restored ground.
 
-Related: [Credits for site design](../hydrology/credits.md) (every credit rule in one list),
+Related: [Credits for site design](../hydrology/credits.md),
 [Better site design and natural areas](../planning/better-site-design.md),
 [Soil health](../planning/soil-health.md),
 [Native landscaping and vegetation](../planning/vegetation.md).

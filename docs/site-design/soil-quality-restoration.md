@@ -6,18 +6,18 @@ description: Protect healthy soil and restore compacted soil after grading, so l
 # Soil quality restoration
 
 Construction strips topsoil and compacts what is left. A graded lawn on compacted subsoil can shed almost as much water
-in a small storm as pavement. Soil quality restoration (SQR) puts the sponge back: it loosens compacted soil, restores
-topsoil depth and organic matter, and brings back roots, worms and soil microbes. Protecting healthy soil so it never
-needs restoring is part of the same practice.
+in a small storm as pavement. Soil quality restoration (SQR) loosens compacted soil, restores topsoil depth and
+organic matter, and brings back roots, worms and soil microbes. It also covers protecting healthy soil so it never
+needs restoring.
 
-Restored soil does three things for the site's stormwater design:
+For stormwater design, restored soil:
 
-- it keeps open space from counting as partly impervious, which lowers the [WQv](../hydrology/water-quality-volume.md)
+- keeps open space from counting as partly impervious, which lowers the [WQv](../hydrology/water-quality-volume.md)
   and the [Rev](../hydrology/unified-sizing-criteria.md#recharge-volume-rev-runoff-reduction);
-- it can store runoff from nearby roofs and pavement, which counts toward both;
-- it lowers the curve number for larger storms.
+- can store runoff from nearby roofs and pavement, which counts toward both;
+- lowers the curve number for larger storms.
 
-It also grows better lawns and plantings with less watering and fertilizer.
+Restored lawns and plantings also need less water and fertilizer.
 
 <figure markdown>
   ![Three soil columns drawn side by side. Left: tall prairie grasses over a deep, dark topsoil layer with roots reaching far down. Middle: corn stubble over a thinner dark layer. Right: short turf grass over a very thin dark layer on light-colored subsoil.](../assets/images/site-design/soil-quality-restoration/soil-profiles-prairie-crop-turf.jpg){ loading=lazy }
@@ -257,7 +257,7 @@ SQR is not sized like a basin. The design steps are:
    treat (below).
 4. **For larger storms,** pick the curve number for the restored open space (see [Curve number](#curve-number-reduction)).
 
-Organic matter assumptions matter. If testing after construction falls short of the value used in design, more
+If testing after construction falls short of the value used in design, more
 restoration or another downstream practice will be needed.
 
 ## Construction
@@ -344,7 +344,7 @@ no fertilizer. See [Native landscaping and vegetation](../planning/vegetation.md
   per acre.
 - Reusing the site's own topsoil (Methods 3 to 5) is usually cheapest. Exporting topsoil and importing compost later
   costs twice.
-- Set against the cost: each acre of open space restored to at least {{ v('sqr_min_depth_in') }} removes about
+- Each acre of open space restored to at least {{ v('sqr_min_depth_in') }} removes about
   2,040 cf of WQv and 1,720 cf of Rev that a downstream practice would otherwise have to hold (see below), and the
   restored lawn needs less water and fertilizer.
 
@@ -368,9 +368,8 @@ For each acre of open space restored (instead of left compacted):
 \[\Delta Rev = {{ v('rev_impervious_factor', 'value') }} \times (0.5 \times 43{,}560 \text{ sf}) \times \frac{ {{ v('rev_depth_in', 'value') }} \text{ in}}{12} \approx 1{,}720 \text{ cf}\]
 
 That cuts the WQv of the open space itself by 90%, from about 2,270 cf to 230 cf per acre, before any runoff from roofs
-or pavement is counted. On a typical residential site it lowers the whole site's WQv by a third or more; see the
-example on
-[Site design practices](index.md#what-it-adds-up-to).
+or pavement is counted. On a typical residential site it lowers the whole site's WQv by a third or more (see the
+[example](index.md#what-it-adds-up-to)).
 
 ### Soil storage credit for adjacent impervious area
 
@@ -396,8 +395,8 @@ Table 2. Available water storage in healthy soil by organic matter (7.03 Table C
 a bulk density of 1.25 g/cm³). The last two columns are calculated from it. Profile totals are as printed in 7.03 and
 use unrounded per-inch values, so they can differ by 0.01 from the per-inch value × depth.
 
-A 4 in profile never has excess storage, and a 6 in profile only above about 5% organic matter. This is the practical
-reason {{ v('sqr_target_depth_in') }} of restored topsoil is strongly recommended.
+A 4 in profile never has excess storage, and a 6 in profile only above about 5% organic matter. This is why
+{{ v('sqr_target_depth_in') }} of restored topsoil is strongly recommended.
 
 **Step 2. Excess storage** = storage − {{ v('wq_rainfall_in') }}.
 
@@ -427,8 +426,7 @@ offset runoff that leaves the site untreated somewhere else.
     | Roof WQv | \(2{,}400 \text{ sf} \times 1.1875 / 12\) | 238 cf |
     | Storage available for it | \(3{,}000 \text{ sf} \times 0.97 / 12\) | 243 cf |
 
-    The roof's WQv (and its Rev of \(0.95 \times 2{,}400 \times 1/12 = 190\) cf) is fully met in the yard. Nothing
-    from this roof needs to go to a downstream practice.
+    The roof's WQv (and its Rev of \(0.95 \times 2{,}400 \times 1/12 = 190\) cf) is fully met in the yard.
 
 ??? example "Worked examples from 7.03"
 
@@ -451,7 +449,7 @@ met.
 
 ### Curve number reduction
 
-Restored soil makes less runoff in large storms too. Two methods are in use, and **the committee has not chosen
+Restored soil also makes less runoff in large storms. Two methods are in use, and **the committee has not chosen
 between them** ([C-063](../reference/contradictions.md#c-063)). Both are spreadsheet or calculator rules, not stated in
 a current chapter, so both are proposed here.
 
@@ -488,7 +486,7 @@ the curve number by 8 to 11 points on this lot.
 - :material-snowflake: **Winter:** All three credits assume unfrozen soil. Design overflows and downstream conveyance
   for snowmelt and rain on frozen ground, when restored soil acts much like pavement. *(proposed addition)*
 
-See how this changes your site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
+Try your own site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
 
 ## Design checklist
 

@@ -6,12 +6,9 @@ description: Keep woods, prairie, wetlands and stream buffers out of grading, re
 # Natural area preservation and restoration
 
 Undisturbed woods, prairie and wetlands have deep, loose, root-filled soil and a cover of plants and leaf litter. They
-absorb more rain than any lawn, and they cost nothing to build. Keeping them out of grading is the cheapest
-stormwater practice on most sites. Where natural cover is gone or degraded, it can be restored: lawn or cropland to
+absorb more rain than lawn and cost nothing to build. On most sites, keeping them out of grading is the cheapest
+stormwater practice. Where natural cover is gone or degraded, it can be restored: lawn or cropland to
 prairie, and weedy, overgrazed or overcrowded woods to healthy woodland through **timber stand improvement**.
-
-This page covers both. It is for designers laying out a site, developers deciding what to keep, city staff reviewing
-plans, and the HOAs and park departments that will own these areas.
 
 !!! info "How this page was built"
 
@@ -30,7 +27,7 @@ plans, and the HOAs and park departments that will own these areas.
     | **Typical uses** | Woodlots, savanna and prairie remnants, wetlands, stream and wetland buffers, floodplains, steep slopes; outlots and common areas in subdivisions; parks; corporate campuses. |
     | **Site limits** | Natural areas must be protected for good (easement, outlot or deed restriction) to earn credit. At least {{ v('sd_na_min_area_ac') }} and {{ v('sd_na_min_width_ft') }} wide. *(proposed)* |
     | **Relative cost** | Preservation: often negative (less clearing, grading and topsoil work). Restoration: native seed {{ v('veg_mix_cost_range_usd_ac') }} for seed alone, plus site preparation and 3 years of establishment care. |
-    | **Maintenance effort** | Low once established, but not zero: invasive species control, prescribed burning or mowing for prairie, periodic timber stand work. |
+    | **Maintenance effort** | Low once established: invasive species control, prescribed burning or mowing for prairie, periodic timber stand work. |
     | **Winter performance** | Natural soils freeze less deeply under leaf litter and standing plants than bare or mowed ground, but still store little when frozen. Keep snow storage and salty runoff out. *(proposed addition)* |
 
 ## When to use it
@@ -57,7 +54,7 @@ plans, and the HOAs and park departments that will own these areas.
 - **Natural wetlands as treatment practices.** Do not route untreated runoff into a natural wetland and count it as a
   water quality practice; treat runoff before it reaches the wetland. *(proposed addition)*
 - **Small or narrow fragments** (under {{ v('sd_na_min_area_ac') }} or {{ v('sd_na_min_width_ft') }} wide): they are
-  easily trampled, mowed or invaded. They still count as pervious under the open-space rule if their soil is healthy.
+  often trampled, mowed or invaded. They still count as pervious under the open-space rule if their soil is healthy.
 
 ## Design criteria
 
@@ -204,7 +201,7 @@ for restoration is the change from the existing to the restored cover or conditi
 Table 1. Curve numbers for natural cover (NRCS TR-55 Tables 2-2a and 2-2c; meadow as in Chapter 11 Table 11-2-1).
 Brush in good condition, if needed: {{ v('sd_cn_brush_good_hsg_b', 'value') }} on HSG B.
 
-**What the difference is worth.** Runoff per acre on HSG B soil, central Iowa 24-hour rainfall (NRCS runoff equation,
+**Runoff by cover.** Runoff per acre on HSG B soil, central Iowa 24-hour rainfall (NRCS runoff equation,
 \(I_a = 0.2S\)):
 
 | Cover (HSG B) | CN | 1-year ({{ v('rainfall_24hr_1yr_central_in') }}) | 10-year ({{ v('rainfall_24hr_10yr_central_in') }}) | 100-year ({{ v('rainfall_24hr_100yr_central_in') }}) |
@@ -241,7 +238,7 @@ Table 3. Proposed conditions for the natural area credit.
 - :material-snowflake: **Winter:** Like all soil-based credits, these assume unfrozen ground. Design overflows for
   snowmelt and rain on frozen soil.
 
-See how this changes your site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
+Try your own site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
 
 ## Design checklist
 

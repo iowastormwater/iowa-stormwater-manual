@@ -5,8 +5,8 @@ Stormwater practices grouped by what they do.
 ## Pages in this part
 
 - [Site design practices](../site-design/index.md): soil quality restoration, natural areas (including timber stand
-  improvement), trees and impervious area disconnection. Listed first because the runoff they prevent is runoff
-  nothing downstream has to be built, paid for or maintained to handle.
+  improvement), trees and impervious area disconnection. Listed first because runoff they prevent needs no practice
+  downstream.
 - [Pretreatment](../pretreatment/index.md): grass swales, filter strips, forebays, hydrodynamic separators and catch
   basin sumps.
 - [Conveyance](../conveyance/index.md): regenerative conveyance, bioswales and open channels.

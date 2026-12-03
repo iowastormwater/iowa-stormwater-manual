@@ -5,13 +5,12 @@ description: Send roof and pavement runoff across restored lawn or natural areas
 
 # Impervious area disconnection
 
-A roof whose downspouts empty into the storm sewer is **connected**: every drop that lands on it leaves the site. The
+A roof whose downspouts empty into the storm sewer is **connected**: all its runoff leaves the site. The
 same roof with its downspouts spilling onto a lawn is **disconnected**: in small storms the lawn soaks up the runoff
 and nothing reaches the street. Pavement can be disconnected the same way, by draining its edge onto a strip of
 restored soil or a natural area instead of into a curb and inlet.
 
-Disconnection costs little and is easy to understand, but it only works if the receiving ground can take the water.
-That is why it is paired with [soil quality restoration](soil-quality-restoration.md) or a preserved
+Disconnection costs little but works only if the receiving ground can take the water, so it is paired with [soil quality restoration](soil-quality-restoration.md) or a preserved
 [natural area](natural-areas.md).
 
 !!! info "How this page was built"
@@ -132,8 +131,8 @@ chapter.
 
 ## Cost
 
-Very low: splash blocks, extensions and a little grading. The real cost is the restored soil, which the site needs
-anyway. Each disconnected roof is runoff that a downstream practice does not have to hold.
+Very low: splash blocks, extensions and a little grading. Most of the cost is the restored soil, which the site
+needs anyway.
 
 ## What it earns
 
@@ -188,14 +187,14 @@ For a lot that is 25% impervious on HSG B soil:
 | Compacted lawn, not restored (\(CN_p\) = {{ v('sqr_cn_poor_hsg_b', 'value') }}) | 84 | 81 |
 | Lawn with {{ v('sqr_target_depth_in') }} restored (\(CN_p\) = {{ v('sqr_cn_good_hsg_b', 'value') }}) | 70 | 66 |
 
-Disconnection is worth 3 to 4 points; restoring the soil it drains onto is worth 14 to 15 more. Using this adjustment
+Disconnection lowers the curve number 3 to 4 points; restoring the soil it drains onto lowers it 14 to 15 more. Using this adjustment
 for credit is **proposed**; the open-space curve numbers are an open issue
 ([C-063](../reference/contradictions.md#c-063)).
 
 - :material-snowflake: **Winter:** These credits assume unfrozen soil. On frozen ground, disconnected runoff flows
   over the lawn to the street; downstream conveyance must carry it. *(proposed addition)*
 
-See how this changes your site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
+Try your own site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
 
 ## Design checklist
 

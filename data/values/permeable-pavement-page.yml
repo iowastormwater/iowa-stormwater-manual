@@ -1,0 +1,464 @@
+# Permeable pavement page (7.5): values used on docs/infiltration/permeable-pavement.md that are not
+# already in permeable-pavement.yml, infiltration.yml or core-hydrology.yml. See data/README.md for the schema.
+# Source: 8 Permeable Pavement Systems (file 7399, issued 9.1.2019), page numbers as printed.
+
+# ---------- Surface types (Tables C8-S1-1 and C8-S1-9) ----------
+- id: ppx_pp_thickness_in
+  name: Permeable paver unit thickness
+  group: Permeable pavement
+  value: 3
+  units: in
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 Tables C8-S1-1, C8-S1-9 (2019)
+
+- id: ppx_pc_thickness_in
+  name: Pervious concrete pavement thickness
+  group: Permeable pavement
+  value: 5-8
+  units: in
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 Tables C8-S1-1, C8-S1-9 (2019)
+
+- id: ppx_pa_thickness_in
+  name: Porous asphalt pavement thickness
+  group: Permeable pavement
+  value: 3-4
+  units: in
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 Tables C8-S1-1, C8-S1-9 (2019)
+
+- id: ppx_pa_void_pct
+  name: Void space of porous asphalt
+  group: Permeable pavement
+  value: 15-18
+  units: '%'
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 4 (2019)
+
+- id: ppx_conventional_asphalt_void_pct
+  name: Void space of conventional asphalt (for comparison)
+  group: Permeable pavement
+  value: 2-3
+  units: '%'
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 4 (2019)
+
+- id: ppx_storage_depth_pedestrian_in
+  name: Minimum storage aggregate depth under pedestrian-only permeable pavement
+  group: Permeable pavement
+  value: 6
+  units: in
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 Table C8-S1-1 (2019)
+  notes: 8 in for other uses (pp_storage_depth_min_in, C-028).
+
+- id: ppx_pc_min_batch_sf
+  name: Minimum batch (placement) size for pervious concrete and porous asphalt
+  group: Permeable pavement
+  value: 500
+  units: sf
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 Table C8-S1-1 (2019)
+  notes: Pavers have no minimum.
+
+- id: ppx_pc_cure_days
+  name: Pervious concrete cure period (covered)
+  group: Permeable pavement
+  value: 7
+  units: days
+  status: adopted
+  applies_to: ['7.5', '12.4']
+  source: 8 Table C8-S1-1 (2019)
+
+- id: ppx_pa_cure_hr
+  name: Porous asphalt cure period
+  group: Permeable pavement
+  value: 24
+  units: hr
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 Table C8-S1-1 (2019)
+
+- id: ppx_pp_install_rate_sf_day
+  name: Typical mechanical paver installation rate, per machine
+  group: Permeable pavement
+  value: 5000
+  units: sf/day
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 Table C8-S1-1 (2019)
+  notes: Stated as "over 5,000 square feet per day per machine".
+
+- id: ppx_longevity_pp_yr
+  name: Expected life of permeable pavers
+  group: Permeable pavement
+  value: 25-30
+  units: yr
+  status: adopted
+  applies_to: ['7.5', '3.6.7']
+  source: 8 Table C8-S1-1 (2019)
+
+- id: ppx_longevity_pc_pa_yr
+  name: Expected life of pervious concrete and porous asphalt
+  group: Permeable pavement
+  value: 5-20
+  units: yr
+  status: adopted
+  applies_to: ['7.5', '3.6.7']
+  source: 8 Table C8-S1-1 (2019)
+
+# ---------- Siting and subgrade ----------
+- id: ppx_subgrade_slope_max_pct
+  name: Steepest slope of the subgrade (bottom of the storage aggregate)
+  group: Permeable pavement
+  value: 1
+  units: '%'
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 pp. 29, 37, 46 (2019)
+  notes: Lateral slopes flat. Steeper subgrades need baffles or terraces.
+
+- id: ppx_terrace_slope_pct
+  name: Pavement slope at or above which a terraced subgrade is recommended
+  group: Permeable pavement
+  value: 4
+  units: '%'
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 37 (2019)
+
+- id: ppx_low_cbr_pct
+  name: Soaked California Bearing Ratio below which the subgrade may need compaction
+  group: Permeable pavement
+  value: 4
+  units: '%'
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 8 margin note (2019)
+
+- id: ppx_low_cbr_proctor_pct
+  name: Compaction target (Standard Proctor) for low-CBR subgrades that need compaction
+  group: Permeable pavement
+  value: 95
+  units: '%'
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 8 margin note (2019)
+
+- id: ppx_subgrade_protect_ft
+  name: Material left in place above the storage aggregate bottom until construction traffic ends
+  group: Permeable pavement
+  value: 2
+  units: ft
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 pp. 8, 44 (2019)
+
+# ---------- Drawdown (Chapter 8 gives several; see C-029 and C-014) ----------
+- id: ppx_full_exfil_drain_hr
+  name: Time for the subsoil to drain the storage volume where no subdrain is used (full exfiltration)
+  group: Permeable pavement
+  value: 24-48
+  units: hr
+  status: conflict
+  conflict: C-029
+  applies_to: ['7.5']
+  source: 8 p. 16 (2019)
+  notes: Chapter 8 also gives 48 hr (subdrain), 48-72 hr (extended detention, inspection) and 72 hr (maximum depth definition, construction). See C-029 and C-014.
+
+- id: ppx_ed_drawdown_hr
+  name: Extended detention of the WQv in the storage aggregate (at least / not more than)
+  group: Permeable pavement
+  value: 48-72
+  units: hr
+  status: conflict
+  conflict: C-029
+  applies_to: ['7.5']
+  source: 8 pp. 32, 49 (2019)
+  notes: Same range used for the post-construction inspection check (p. 49). See C-029.
+
+- id: ppx_baffle_pass_time_hr
+  name: Time for baffle geotextile to pass the design storage volume (typical)
+  group: Permeable pavement
+  value: 24-48
+  units: hr
+  status: conflict
+  conflict: C-029
+  applies_to: ['7.5']
+  source: 8 p. 29 (2019)
+
+# ---------- Underdrains, observation wells, edges ----------
+- id: ppx_underdrain_above_subgrade_in
+  name: Typical height of the underdrain above the subgrade (minimum separation in the details)
+  group: Permeable pavement
+  value: 2
+  units: in
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 pp. 25, 30, details 1-4 (2019)
+
+- id: ppx_underdrain_camera_in
+  name: Minimum underdrain diameter for camera inspection
+  group: Permeable pavement
+  value: 8
+  units: in
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 pp. 27, 30 (2019)
+  notes: 6 in minimum for cleanout is pp_subdrain_min_diameter_in (C-028).
+
+- id: ppx_trench_cover_in
+  name: Minimum storage aggregate depth above the underdrain invert in an underdrain trench
+  group: Permeable pavement
+  value: 12
+  units: in
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 Table C8-S1-8 (2019)
+  notes: Detail 4B also shows a trench at least 12 in wide.
+
+- id: ppx_obs_well_diameter_in
+  name: Observation well diameter (rigid perforated PVC)
+  group: Permeable pavement
+  value: 3-6
+  units: in
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 32, detail 7B (3 in minimum) (2019)
+
+- id: ppx_obs_well_embed_in
+  name: Depth an independent observation well is set into the stone to prevent lateral movement (optional)
+  group: Permeable pavement
+  value: 4
+  units: in
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 detail 7B (2019)
+
+- id: ppx_edge_restraint_depth_in
+  name: Minimum depth of concrete edge restraint or adjacent pavement at transitions (extend to bottom of storage aggregate)
+  group: Permeable pavement
+  value: 8
+  units: in
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 details 5A, 6B (2019)
+
+- id: ppx_fabric_lap_concrete_in
+  name: Minimum engineering fabric extension on the concrete side at a transition to existing asphalt
+  group: Permeable pavement
+  value: 6
+  units: in
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 detail 5A (2019)
+
+- id: ppx_weep_hole_max_in
+  name: Weep hole diameter in subgrade baffles (maximum)
+  group: Permeable pavement
+  value: 1-2
+  units: in
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 details 6A, 6B (2019)
+
+# ---------- Maintenance ----------
+- id: ppx_edge_maintenance_ft
+  name: Width of the pavement edge that receives run-on and needs extra cleaning
+  group: Permeable pavement
+  value: 2-5
+  units: ft
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 53 (2019)
+
+- id: ppx_joint_refill_months
+  name: First refill of paver joint aggregate after installation
+  group: Permeable pavement
+  value: 3-6
+  units: months
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 53 (2019)
+
+- id: ppx_joint_replace_mm
+  name: Replace paver joint material when it is more than this far below the paver surface
+  group: Permeable pavement
+  value: 3
+  units: mm
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 66 maintenance requirements (2019)
+  notes: Printed as "when less than 3 mm of surface"; read as joint material more than 3 mm below the paver lip.
+
+- id: ppx_standing_water_check_in
+  name: Rainfall depth after which the pavement is checked for standing water
+  group: Permeable pavement
+  value: 1
+  units: in
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 66 (2019)
+
+- id: ppx_owner_commitment_yr
+  name: Owner's signed maintenance commitment period
+  group: Permeable pavement
+  value: 10
+  units: yr
+  status: adopted
+  applies_to: ['7.5', '3.6.2']
+  source: 8 p. 66 (2019)
+
+- id: ppx_leaf_blower_mph
+  name: Minimum air speed of a leaf blower used on pavers
+  group: Permeable pavement
+  value: 120
+  units: mph
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 52 (2019)
+
+- id: ppx_shop_vac_hp
+  name: Minimum wet/dry shop vacuum motor (peak) for small paver areas
+  group: Permeable pavement
+  value: 4
+  units: hp
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 52 (2019)
+
+- id: ppx_shop_vac_cfm
+  name: Minimum wet/dry shop vacuum suction for small paver areas
+  group: Permeable pavement
+  value: 130
+  units: cfm
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 52 (2019)
+
+- id: ppx_vacuum_sweeper_cfm
+  name: Minimum suction of a heavy-duty vacuum sweeper for restorative cleaning
+  group: Permeable pavement
+  value: 14000
+  units: cfm
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 52 (2019)
+
+- id: ppx_power_wash_psi
+  name: Power washer pressure for restorative cleaning
+  group: Permeable pavement
+  value: 1,400-1,800
+  units: psi
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 52 (2019)
+
+- id: ppx_power_wash_angle_deg
+  name: Power washer spray angle
+  group: Permeable pavement
+  value: 30
+  units: degrees
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 52 (2019)
+
+- id: ppx_power_wash_distance_in
+  name: Power washer nozzle distance from the surface
+  group: Permeable pavement
+  value: 18-24
+  units: in
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 52 (2019)
+
+# ---------- Winter (8.3.3) ----------
+- id: ppx_nacl_min_temp_f
+  name: Lowest air temperature at which sodium chloride (rock salt) is effective
+  group: Winter
+  value: 16
+  units: °F
+  status: adopted
+  applies_to: ['7.5', '3.6.1']
+  source: 8 p. 56 (2019)
+
+- id: ppx_cacl2_min_temp_f
+  name: Lowest air temperature at which calcium chloride is effective
+  group: Winter
+  value: 0
+  units: °F
+  status: adopted
+  applies_to: ['7.5', '3.6.1']
+  source: 8 p. 56 (2019)
+
+- id: ppx_kcl_min_temp_f
+  name: Lowest air temperature at which potassium chloride melts ice
+  group: Winter
+  value: 15
+  units: °F
+  status: adopted
+  applies_to: ['7.5', '3.6.1']
+  source: 8 p. 56 (2019)
+
+- id: ppx_scm_class_c_pct
+  name: Class C fly ash replacement that protects concrete from calcium or potassium chloride
+  group: Winter
+  value: 33
+  units: '%'
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 56 (2019)
+
+- id: ppx_scm_class_f_pct
+  name: Class F fly ash (or slag) replacement that protects concrete from calcium or potassium chloride
+  group: Winter
+  value: 25
+  units: '%'
+  status: adopted
+  applies_to: ['7.5']
+  source: 8 p. 56 (2019)
+
+# ---------- Sizing: design infiltration rates (Table C8-S1-2; adopted under C-003) ----------
+- id: ppx_design_rate_gravel_in_hr
+  name: Design infiltration rate, HSG A gravel, sandy gravel, silty gravel (GW, GP, GM, SW)
+  group: Infiltration
+  value: 1.63
+  units: in/hr
+  status: adopted
+  applies_to: ['7.2', '7.5']
+  source: 8 Table C8-S1-2 (2019); adopted under C-003
+  notes: Should move to infiltration.yml with the rest of the table.
+
+- id: ppx_design_rate_sand_in_hr
+  name: Design infiltration rate, HSG A sand, loamy sand, sandy loam (SP)
+  group: Infiltration
+  value: 0.8
+  units: in/hr
+  status: adopted
+  applies_to: ['7.2', '7.5']
+  source: 8 Table C8-S1-2 (2019); adopted under C-003
+
+- id: ppx_design_rate_hsg_c_in_hr
+  name: Design infiltration rate, HSG C (sandy clay loam; ML)
+  group: Infiltration
+  value: 0.2
+  units: in/hr
+  status: adopted
+  applies_to: ['7.2', '7.5']
+  source: 8 Table C8-S1-2 (2019); adopted under C-003
+
+- id: ppx_design_rate_hsg_d_in_hr
+  name: Design infiltration rate, HSG D (clay loam, silty clay loam, sandy clay, silty clay, clay)
+  group: Infiltration
+  value: 0.06
+  units: in/hr
+  status: adopted
+  applies_to: ['7.2', '7.5']
+  source: 8 Table C8-S1-2 (2019); adopted under C-003

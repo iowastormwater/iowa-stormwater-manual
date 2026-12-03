@@ -1,352 +1,311 @@
+---
+title: Detention retrofits and hybrids
+description: Rules for practices in series, hybrid designs (bioretention in detention, pavers over subsurface storage, wetland and wet pond blends) and retrofits of older detention basins.
+---
+
 # Detention retrofits and hybrids
 
-Improving existing basins, and combined pond and wetland designs.
-
-!!! info "This page is an outline"
-    The full text is in the original source linked in the box above. This page will be converted
-    and streamlined in a later phase.
-
-<!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
-
-## Original text (unedited)
-
-!!! warning "Unedited text from the original manual"
-    This is the text of the original section, pulled in automatically so reviewers can see where
-    the content lands in the new structure. It has **not** been edited, checked or reorganized, and
-    it may contain extraction errors. Tables, equations and figures do not convert well, and some
-    table values and figure labels are left out on purpose (only text confirmed visible on the page
-    is kept). Use the **PDF page** links to see the original page. Numbers here are not linked to the
-    [design values register](../reference/design-values.md), and contradictions in this text are
-    tracked in the [contradictions register](../reference/contradictions.md).
-
-### From 9.12 Detention Retrofits (2019)
-
-[Open the original PDF](https://www.iowadnr.gov/media/7377/download?inline)
-
-*[PDF page 1](https://www.iowadnr.gov/media/7377/download?inline#page=1)*
-
-#### iowa storm water
-
-#### management manual
-
-#### 9.12	 Stormwater Detention
-
-*[PDF page 2](https://www.iowadnr.gov/media/7377/download?inline#page=2): table of contents, not imported.*
-
-*[PDF page 3](https://www.iowadnr.gov/media/7377/download?inline#page=3)*
-
-This section reviews parameters for combinations, adaptations and retrofits of stormwater best management practices (BMPs). This section directly addresses these scenarios:
-
-Multiple practices are used in series to meet stormwater objectives
-
-Combinations and hybrids of different types of practices to meet both water quality and quantity goals
-
-Retrofits of existing practices
-
-*[PDF page 4](https://www.iowadnr.gov/media/7377/download?inline#page=4)*
-
-#### 9.12-2	 PRACTICES IN SERIES
-
-#### NOTE
-
-Using a set of BMPs in a series to meet stormwater objectives is a recommended approach. However, care must be taken to not overload any one practice. This could lead to poorer performance of such practices, sacrificing their performance and overall quality and aesthetics. It also could lead to more frequent or extensive maintenance of undersized practices. For this reason, this section reviews parameters and documentation needs for designing practices that operate collectively to manage water quality requirements.
-
-Practices for water quantity are  
-evaluated by reviewing routing  
-models to determine if overall  
-release rate requirements for a  
-given site are being met.
-
-#### A. PARAMETERS FOR SERIES OF BMPS
-
-When multiple practices are used in a series to meet a water quality treatment goal, the following parameters should be followed:
-
-To avoid overwhelming any one practice, size each BMP element to manage at least 30% of the WQv requirements for the area that drains directly to the practice in addition to any remainder of WQv not treated by upstream practices.  TARGET
-
-A practice may not satisfy more than 100% of the WQv requirements for the watershed area upstream of the practice or manage WQv requirements already managed by an another practice located upstream. (It is not allowed to provide excess management in one area to offset insufficient management in downstream areas.)  ESSENTIAL
-
-Provide properly sized pretreatment measures (sized for all areas that have not passed through another pretreatment or treatment practice upstream).  ESSENTIAL
-
-Bypass untreated runoff from off-site areas around such a series of BMPs. Alternatively, if untreated runoff is allowed to enter a practice from off-site areas, size the practice as needed to manage this runoff.  TARGET
-
-Design calculations demonstrate that erosion would not be expected near points of water entry during a 10-year or 100-year storm event. This is checked by verifying that flow velocities would not exceed 5 fps for the 10-year and 10 fps for the 100-year event.  ESSENTIAL
-
-Provide calculations to demonstrate capacities of storm inlets and pipes (or surface overflow paths) that connect the BMP series for the 1-year through 100-year storm events.  TARGET
-
-Through the series of BMPs, satisfy 100% of the WQv requirements for the given site area. As runoff leaves the most downstream practice, verify that all elements of the USC required by the local jurisdiction have been achieved.  ESSENTIAL
-
-*[PDF page 5](https://www.iowadnr.gov/media/7377/download?inline#page=5)*
-
-#### B. DOCUMENTATION
-
-When designing water quality BMPs that operate in a series, provide the following documentation:
-
-Calculations for each BMP showing that it is sized to manage at least &#123;30%&#125; of the WQv requirements for the area that drains directly to the practice, in addition to any remainder of WQv not treated by upstream practices
-
-Calculations for sizing pretreatment measures
-
-Calculations demonstrating that erosion would not be expected near points of water entry during a 10-year or 100-year storm event, as noted in Part A.
-
-Calculations demonstrating capacities of storm inlets and pipes (or surface overflow paths) that connect the BMP series for the 1-year through 100-year storm events (as needed)
-
-A summary table demonstrating the portion of the service area WQv requirements that are addressed by each practice. The total WQv managed by all practices in combination should satisfy 100% of the WQv requirements
-
-*(Figure or table text: Table 9.12-2-1: Example WQv compliance Table; Rv; BMP; BMP; BMP; BMPs; Treated; by BMP; Area to be; Untreated WQv; Untreated WQv; from Upstream; WQv Treated by; Treated by BMP; % of WQv Treated; Total WQv to BMP; WQv of Area to be; Practice)*
-
-(acres)  
-(%)  
-(CF)  
-(CF)  
-(CF)  
-(CF)  
-(%)  
-(CF)
-
-Green Roof  
-0.50  
-100%  
-0.950  
-2,155  
-2,155  
-1,724  
-80%  
-Bioretention
-
-Cell #2
-
-2.00  
-50%  
-0.500  
-4,538  
-4,538  
-2,723  
-60%  
-1,815  
-Bioretention
-
-Bioretention Cell #1
-
-Cell #2
-
-1.00  
-50%  
-0.500  
-2,269  
-2,246  
-4,515  
-3,160  
-70%  
-1,354  
-Stormwater
-
-Bioretention Cell #2
-
-Wetland
-
-20.00  
-65%  
-0.635  
-57,626  
-1,354  
-58,981  
-58,981  
-100%  
-Discharge
-
-Stormwater Wetland
-
-from Site
-
-*[PDF page 7](https://www.iowadnr.gov/media/7377/download?inline#page=7)*
-
-In some cases, different BMPs are combined to meet various aspects of the USC. This subsection explores some of these potential combinations and how designs should be adapted in such cases.
-
-#### A. PARAMETERS FOR BIORETENTION FEATURES WITHIN DETENTION AREAS
-
-#### NOTE
-
-Bioretention cells may be set within the footprint of dry or extended dry detention practices. A bioretention cell itself may be designed to provide detention storage above the cell. However, there are challenges to this approach. Soil materials within the bioretention cell need to be protected from compaction by the long-term presence of deeper water storage. Also, flows from extended detention should draw down quick enough to prevent damage to desired permanent vegetation.
-
-When providing stormwater detention above bioretention cells, follow these parameters:
-
-Permanent vegetation should  
-be selected with care for areas  
-that are expected to have deeper  
-depths of inundation, or where  
-such inundation may last for a  
-longer period.
-
-Detention ponding depth requirements above the level surface of the bioretention cell should be as follows:  ESSENTIAL
-
-TABLE 9.12-3.1: Maximum Temporary Storage Depths over Bioretention Cells  
-Event  
-Recommended Depth  
-Allowable Depth  
-inches  
-inches
-
-*(Figure or table text: WQv event; CPv event; 10-year event; 100-year event)*
-
-While it is desired to reduce outflow rates to provide extended detention of the CPv event with a 24-hour draw-down, it is important to not “overdetain” such runoff so that draw-down will be extended over several days, which could make it difficult to maintain the desired level of diversity in permanent vegetation. For this reason, the outflow rate should be no less than 50% of the maximum allowable release rate calculated for the CPv event. Review modeled water surface elevations during the draw-down period. Adjust plant materials as needed based on the expected inundation period. Note plant selection resource based on inundation levels and duration.  TARGET
-
-For the same reasons as parameter #2, employ multi-stage outlets that release runoff from larger storm events (2-year to 100-year) at rates that are no less than 50% of the allowable release rates. This is to meet the stormwater management goals set forth in the USC, but limit the length of time that higher depths of temporary storage are observed.  TARGET
-
-*[PDF page 8](https://www.iowadnr.gov/media/7377/download?inline#page=8)*
-
-#### B. PARAMETERS FOR PERMEABLE PAVERS WITH SUBSURFACE DETENTION
-
-In some cases, additional aggregate may be installed below permeable pavement systems to provide stormwater detention of larger storm events. Subsurface stormwater chambers may reduce the depth or footprint of aggregate layers to achieve this goal.
-
-When designing permeable pavement systems that are paired with aggregate or stormwater chambers for stormwater detention, consider the following:
-
-All the flow from the WQv event should pass through the surface of the permeable pavement surface. An exception to this requirement is that water from roof drains may be directed to the subsurface aggregate layers or chambers by pipes or subdrains. Refer to Section 8.01 on properly sizing the surface area of the permeable pavement installation to meet this criteria.  ESSENTIAL
-
-Determine how runoff from larger storms will be routed into the subsurface storage volume. This can be accomplished in one of two ways:  ESSENTIAL
-
-a. Increase the size of the permeable paver installation to allow infiltration of these larger events.
-
-b. Provide an alternate way for runoff to enter the subsurface storage volume. Surface inlets can be designed to catch flows that exceed the capacity of the paver surface and allow those flows to enter a subsurface chamber system or exfiltrate from distribution pipes into an aggregate storage layer. In some cases, subsurface chambers may be needed to act as a manifold to allow runoff to enter aggregate layers quickly enough to prevent upstream surcharge of the system.
-
-Design a multi-stage outlet control for the subsurface detention system that will restrict the release rate from the aggregate layers or stormwater chambers to allowable levels.  ESSENTIAL
-
-#### C. PARAMETERS FOR STORMWATER WETLAND/
-
-#### WET DETENTION POND COMBINATIONS
-
-When designing a stormwater wetland that will provide stormwater treatment above a wet detention pond (that is being designed as a separate practice downstream), follow the following parameters:
-
-CASE #1: THE POND / WETLAND SYSTEM ARE SEPARATE AND DISTINCT PRACTICES, SEPARATED BY AN EARTHEN BERM, DAM OR RIDGE.
-
-A piped connection and auxiliary spillway would usually be required to route runoff from the upstream to the downstream practice.
-
-The upstream pond or wetland should be sized to manage at least 30% of the WQv requirements for the area that drains directly to the practice in addition to any remainder of WQv not treated by upstream practices.  ESSENTIAL
-
-The downstream practice should manage the remainder of the WQv requirements that are not being managed by the practice directly upstream, or other upstream practices.  ESSENTIAL
-
-Refer to the ISWMM Sections for Stormwater Wetlands and Wet Detention Ponds.  Design each practice as described within the applicable section.
-
-Perform routing models that demonstrate that outflow rates leaving the combined practices are below allowable levels set by the USC.  ESSENTIAL
-
-*[PDF page 9](https://www.iowadnr.gov/media/7377/download?inline#page=9)*
-
-CASE #2: THE POND / WETLAND SYSTEM ARE NOT SEPARATE AND DISTINCT.
-
-This arrangement may create a conflict between the guidance for wetlands and ponds.
-
-a. Stormwater Wetlands should have water depths of more than 1.5 feet for no more than 35% of the total surface area of the permanent pool.
-
-b. Stormwater ponds should have no more than 15% of the total surface area of the permanent pool in shallow water zones.
-
-Recognizing this issue, pond / wetland combinations in this arrangement may have proportions of shallow and deep zones that fall between these two guidelines.
-
-a. In such a circumstance, Water Quality volume treatment levels should be determined by the following:  ESSENTIAL
-
-#### TABLE 9.12-3.2: Relationship Between Deep Pool Area and WQv Storage Adjustment
-
-#### % of Permanent Pool Surface Area with
-
-#### Design Water Depth Greater than 1.5 feet
-
-#### Total shallow and deep pool volumes should provide
-
-#### at least this % of WQv to be treated by the BMP
-
-Below 35% 100% (follow Stormwater Wetland Section)
-
-*(Figure or table text: 35% 100%; 40% 110%; 45% 120%; 50% 130%; 55% 140%; 60% 150%; 65% 160%; 70% 170%; 75% 180%; 80% 190%; 85% 200%)*
-
-Above 85% 200% (follow Wet Detention Pond Section)
-
-Within these combined practices, the design should denote separate wetland and wet pond zones.  Refer to the Stormwater Wetland Section (9.08) for the design of wetland areas and the Wet Detention Pond Section (9.11) for the design of pond areas in such arrangements.
-
-*[PDF page 10](https://www.iowadnr.gov/media/7377/download?inline#page=10)*
-
-#### 9.12-4	 RETROFIT OPPORTUNITIES
-
-Many older detention areas were sized using methods that did not consider management of small storm events. Some of these methods also have not provided effective storage for larger storm events. These methods often resulted in practices with a single-stage outlet control. This outlet, inlet or pipe was often too large to effectively control outflow during smaller events. The storage provided within the basin was often insufficient to store runoff expected from a 100-year, 24-hour storm event.
-
-#### NOTE
-
-Practices expected to be less effective at stormwater management may be adapted to better manage runoff from smaller storm events. Instead of practices that are marginally effective at managing rare storm events, practices may be retrofitted to provide higher levels of management from more frequently occurring events.
-
-#### A. SMALL-SCALE DETENTION RETROFITS
-
-Remember that 98% of all rainfall events in Iowa fall below the CPv level, so effective management of these events may provide the greatest benefits to reduction of flash flooding and channel erosion in urban watersheds.
-
-These retrofits may be applied to a detention area for an individual site or development area. Typically such retrofits will serve watersheds of 40 acres or less. These practices may be adapted to provide extended detention of the CPv or even adapted into practices that can manage for water quality.
-
-Under existing conditions, detailed modeling of such practices may show limited reductions for outflows during small storm events. These practices may also be projected to overtop during longer-duration larger storm events. For this reason, such practices may be retrofitted to provide better detention of smaller storm events, while using a multi-stage design to more effectively pass flows from larger events downstream.
-
-When considering such retrofits, refer to the following guidance:
-
-Does the geometry and topography of the current practice allow for it to be adapted to include water quality management features (such as a bioretention cell or stormwater wetland), referring to Section 9.12-3?
-
-Develop a NRCS TR-55 model of the practice, using existing storage volumes and outlet controls. The model should review events from the WQv event up to the 500-year, 24-hour storm event.
-
-Review the outfall controls. Are they single-stage or multi-stage in nature?
-
-Develop designs that include multi-stage outlet controls.
-
-a. A smaller-diameter lower stage may be needed to provide extended detention of the WQv or CPv event, or to maximize reductions in peak flows as much as possible.  TARGET
-
-b. Check to see if this event can be detained without overtopping the existing detention basin.
-
-c. Adjust the outfall design as needed to prevent overtopping.  TARGET
-
-*[PDF page 11](https://www.iowadnr.gov/media/7377/download?inline#page=11)*
-
-Develop higher-stage controls to control runoff from larger storm events. Meeting USC requirements for these events is encouraged, but often will not be feasible in older, undersized detention facilities.
-
-a. The multi-stage outfall should be designed so that the 10-year storm event is allowed to pass through the primary spillway (outfall pipe) and the detention area will not overtop.  TARGET
-
-b. Flows from larger events may overtop the basin. Make sure a well defined auxiliary spillway is provided, set 1.5 feet below the crest elevation of the remainder of the dam or grading that defines the basin.  ESSENTIAL
-
-c. Check flow spreads and velocities over the auxiliary spillway to make sure the flows from the 500-year storm event will be passed within the defined spillway area. Evaluate the need for surface erosion protection of this spillway based on frequency of overtopping and expected flow velocities.  ESSENTIAL
-
-Review expected changes in the function of the detention area.
-
-a. How much are flow rates increased/decreased during various flow events? Will increases in flow rates during larger flow events negatively impact properties or structures downstream?
-
-b. What are changes in the high-water elevations within the basin during the events studied? Will this increase flooding risk for structures, properties or vehicles within or upstream of the detention area?  ESSENTIAL
-
-c. Upon completing this evaluation, determine if such a retrofit is advisable at the given site, based on the parameters above.
-
-#### B. LARGER-SCALE DETENTION RETROFITS
-
-These retrofits may be applied to a detention area for multiple-site or regional stormwater management. Typically such retrofits will serve watersheds of 40 acres or more. Such facilities could be adapted to dry ED basins, stormwater wetlands and wet detention ponds.
-
-When considering such retrofits, refer to the following guidance:
-
-Is there sufficient area within the practice to adapt its use to a dry ED basin, stormwater wetland or wet pond? Refer to the applicable section of ISWMM for design guidance.
-
-Develop a NRCS TR-55 model of the practice, using existing storage volumes and outlet controls. The model should review events from the WQv event up to the 500-year, 24-hour storm event.
-
-Review the outfall controls. Are they single-stage or multi-stage in nature?
-
-Develop designs that include multi-stage outlet controls.
-
-a. A smaller-diameter, lower stage may be needed to attempt to provide extended detention of the WQv or CPv event, or to maximize reductions in peak flows.
-
-b. Check to see if this event can be detained without overtopping the existing detention basin.
-
-c. Adjust the outfall design as needed to prevent overtopping.  TARGET
-
-*[PDF page 12](https://www.iowadnr.gov/media/7377/download?inline#page=12)*
-
-Develop higher stage controls to control runoff from larger storm events. Meeting USC requirements for these events is encouraged, but often will not be feasible in older, undersized detention facilities.
-
-a. The multi-stage outfall should be designed so that the 25-year storm event is allowed to pass through the primary spillway (outfall pipe) and the detention area will not overtop.  TARGET
-
-b. Flows from larger events may overtop the basin. Make sure a well defined auxiliary spillway is provided, set 1.5 feet below the crest elevation of the remainder of the dam or grading that defines the basin.
-
-c. Check flow spreads and velocities over the auxiliary spillway to make sure the flows from the 500-year storm event will be passed within the defined spillway area. Evaluate the need for surface erosion protection of this spillway based on frequency of overtopping and expected flow velocities.  ESSENTIAL
-
-Review expected changes in the function of the detention area.
-
-a. How much are flowrates increased/decreased during various flow events? Will increases in flow rates during larger flow events negatively impact properties or structures downstream?
-
-b. What are changes in the high-water elevations within the basin during the events studied? Will this increase any risk of flooding of structures or properties within or upstream of the detention area? For this scale of practice, this will often be a determining factor as to whether retrofits are possible. Such retrofits should not substantially increase the risk of flooding building structures upstream or around the practice.  ESSENTIAL
-
-Upon completing this evaluation, determine if such a retrofit is advisable at the given site.
-
-<!-- ORIGINAL-TEXT:END -->
+Many sites use more than one practice, or combine two practice types in one footprint. Many older basins also do
+little for the small, frequent storms that cause most channel erosion. This page sets the rules for three situations:
+
+- **Practices in series:** several practices that together treat the water quality volume (WQv).
+- **Hybrid designs:** two practice types combined in one footprint, such as bioretention inside a detention basin.
+- **Retrofits:** upgrading existing detention basins.
+
+It comes from 9.12 (2019). The rules for practices in series apply to **every** practice in the manual, not just
+detention.
+
+!!! info "Related pages"
+
+    - Urban flood storage and recreation in detention basins (multi-use depth limits): see
+      [Dry and extended dry detention](dry-detention.md).
+    - Design of each practice: [stormwater wetlands](wetlands.md), [wet ponds](wet-ponds.md),
+      [dry detention](dry-detention.md), [underground detention](underground.md),
+      [bioretention](../filtration/bioretention.md), [permeable pavement](../infiltration/permeable-pavement.md).
+    - Water quantity in a series is checked with routing models of the whole system: see
+      [Storage routing](../components/storage-routing.md).
+
+## Practices in series
+
+Using several practices in a row (a "treatment train") is a recommended approach. But no single practice should be
+overloaded: an undersized practice performs worse, looks worse and needs more frequent maintenance.
+
+### Design rules
+
+When several practices together meet a water quality goal:
+
+- **Minimum share.** Size each practice to manage at least {{ v('treatment_min_pct_wqv') }} of the WQv of the area that
+  drains directly to it, plus any WQv not treated by practices upstream. <span class="em em-target">Target</span>
+- **No over-treatment trading.** A practice may not claim more than {{ v('treatment_max_pct_wqv') }} of the WQv of its
+  own upstream area, or WQv already managed by a practice upstream. Extra treatment in one area cannot make up for too
+  little treatment in another. <span class="em em-essential">Essential</span>
+- **Pretreatment** sized for every area that has not already passed through pretreatment or treatment upstream.
+  <span class="em em-essential">Essential</span> See [Pretreatment](../pretreatment/index.md).
+- **Off-site runoff.** Bypass untreated off-site runoff around the series, or size the practices to manage it.
+  <span class="em em-target">Target</span> See [Off-site flow](../hydrology/offsite-flow.md).
+- **Entry velocities.** Show that points where water enters each practice will not erode: velocity no more than
+  {{ v('bio_entrance_velocity_max_fps') }} in the 10-year storm and {{ v('dx_series_entry_velocity_100yr_fps') }} in the
+  100-year storm. <span class="em em-essential">Essential</span>
+- **Connections.** Show the capacity of the inlets, pipes or surface overflow paths that connect the practices for the
+  1-year through 100-year storms. <span class="em em-target">Target</span>
+- **Total.** Together the practices treat 100% of the site's WQv. Where runoff leaves the last practice, confirm every
+  Unified Sizing Criteria element required by the jurisdiction is met. <span class="em em-essential">Essential</span>
+- :material-snowflake: **Winter:** In a series, the first practice takes most of the winter sand and the highest salt
+  concentrations. Make it the one that is easiest to clean out and that tolerates salt (for example a forebay or sump,
+  not a bioretention cell). *(proposed addition)*
+
+### Documentation
+
+For a series of water quality practices, submit:
+
+1. Calculations showing each practice treats at least {{ v('treatment_min_pct_wqv') }} of the WQv of its direct
+   drainage area, plus any WQv left untreated upstream.
+2. Pretreatment sizing calculations.
+3. Entry velocity calculations for the 10-year and 100-year storms.
+4. Capacity calculations for the inlets, pipes or overflow paths connecting the practices, for the 1-year through
+   100-year storms (as needed).
+5. A summary table showing the share of the WQv each practice treats, totaling 100% (example below).
+
+??? example "Example WQv compliance table (9.12 Table 9.12-2-1)"
+
+    | Practice | Area | Impervious | Rv | WQv of own area | Untreated WQv from upstream | Total WQv to practice | WQv treated | % treated | Untreated WQv passed on | Downstream practice |
+    | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+    | Green roof | 0.50 ac | 100% | 0.950 | 2,155 cf | 0 | 2,155 cf | 1,724 cf | 80% | 431 cf | Bioretention cell 2 |
+    | Bioretention cell 1 | 2.00 ac | 50% | 0.500 | 4,538 cf | 0 | 4,538 cf | 2,723 cf | 60% | 1,815 cf | Bioretention cell 2 |
+    | Bioretention cell 2 | 1.00 ac | 50% | 0.500 | 2,269 cf | 2,246 cf | 4,515 cf | 3,160 cf | 70% | 1,354 cf | Stormwater wetland |
+    | Stormwater wetland | 20.00 ac | 65% | 0.635 | 57,626 cf | 1,354 cf | 58,981 cf | 58,981 cf | 100% | 0 | Discharge from site |
+
+    WQv = Rv × {{ v('wq_rainfall_in') }} × area. Every practice treats at least 30% of what reaches it, and the
+    wetland treats the rest, so the site's full WQv (66,588 cf) is treated. All values check.
+
+!!! warning "Correction"
+
+    9.12 prints the minimum share as "{30%}", with editing braces left in, in the documentation list. The same rule
+    appears without braces in the design rules. The value is tracked as C-062, because the spreadsheets apply it in two
+    different ways (zero credit below 30%, or full WQv passed downstream).
+
+## Hybrid designs
+
+### Bioretention within detention
+
+Bioretention cells can sit inside the footprint of a dry or extended dry detention basin, and a bioretention cell can
+itself have detention storage above it. The soil media must be protected from compaction by long-standing deep water,
+and extended detention must drain quickly enough to protect the plants.
+
+- Keep ponding depths above the level surface of the bioretention cell within these limits:
+  <span class="em em-essential">Essential</span>
+
+    | Storm | Recommended depth | Allowable depth |
+    | --- | --- | --- |
+    | WQv | {{ v('bio_ponding_wqv_in') }} | |
+    | CPv | {{ v('bio_ponding_cpv_rec_in') }} | {{ v('bio_ponding_cpv_max_in') }} |
+    | 10-year | {{ v('dx_bio_ponding_10yr_rec_in') }} | {{ v('bio_ponding_10yr_max_in') }} |
+    | 100-year | {{ v('dx_bio_ponding_100yr_rec_in') }} | {{ v('bio_ponding_100yr_max_in') }} |
+
+- **Do not over-detain the CPv.** Release it at no less than {{ v('bio_release_min_pct_allowable') }} of the maximum
+  allowable CPv release rate, so drawdown is not stretched over several days, which makes it hard to keep a diverse
+  planting. Review the modeled water levels during drawdown and choose plants for the expected depth and duration of
+  flooding. <span class="em em-target">Target</span>
+- Likewise, use multi-stage outlets that release the 2-year through 100-year storms at no less than
+  {{ v('bio_release_min_pct_allowable') }} of the allowable rates, to meet the Unified Sizing Criteria while limiting how
+  long deep water stands. <span class="em em-target">Target</span>
+- Select plants with care where flooding is deeper or longer. See
+  [Native landscaping and vegetation](../planning/vegetation.md).
+
+!!! warning "Correction"
+
+    9.12 ends this rule with an unwritten placeholder: "Note plant selection resource based on inundation levels and
+    duration." The link above to the vegetation page stands in for it. The WQv ponding depth here differs from the
+    bioretention section (C-025).
+
+### Permeable pavers with subsurface detention
+
+Extra stone, or stormwater chambers, below permeable pavement can detain larger storms. Chambers can reduce the depth or
+footprint of the stone. When pairing permeable pavement with subsurface detention:
+
+- **All WQv flow passes through the pavement surface.** The exception: roof drains may be piped directly to the
+  subsurface stone or chambers. Size the pavement surface area to meet this on
+  [Permeable pavement](../infiltration/permeable-pavement.md). <span class="em em-essential">Essential</span>
+- **Decide how larger storms enter the storage**, either: <span class="em em-essential">Essential</span>
+    - a larger pavement area that can take in these storms; or
+    - another entry: surface inlets that catch flow beyond the pavement's capacity and send it into a chamber system or
+      distribution pipes in the stone. Chambers may be needed as a manifold so water enters the stone fast enough to
+      avoid surcharging upstream.
+- **Multi-stage outlet** on the subsurface storage that limits releases to the allowable rates.
+  <span class="em em-essential">Essential</span> Design guidance for the storage and outlet is on
+  [Underground detention](underground.md).
+- :material-snowflake: **Winter:** Plowed snow piled on permeable pavement clogs it with sand and grit, and its
+  meltwater carries chloride into the stone. Keep snow storage off the paver area. *(proposed addition)*
+
+!!! warning "Correction"
+
+    9.12 refers to "Section 8.01" for paver sizing. Permeable pavement is Section 8 in the current manual (now
+    [Permeable pavement](../infiltration/permeable-pavement.md)).
+
+### Wetland and wet pond combinations
+
+**Case 1: separate practices**, divided by an earthen berm, dam or ridge. A pipe connection and an auxiliary spillway
+are usually needed to pass water from the upstream practice to the downstream one.
+
+- Size the upstream pond or wetland to manage at least {{ v('treatment_min_pct_wqv') }} of the WQv of its direct
+  drainage area, plus any WQv not treated upstream. <span class="em em-essential">Essential</span>
+- The downstream practice manages the rest of the WQv. <span class="em em-essential">Essential</span>
+- Design each practice by its own page ([wetlands](wetlands.md), [wet ponds](wet-ponds.md)).
+- Route the combined system to show outflows are below the allowable rates. <span class="em em-essential">Essential</span>
+
+**Case 2: blended, not separate.** The two sets of rules conflict: a wetland allows no more than
+{{ v('dx_wetland_pool_zones_max_pct') }} of its pool area deeper than {{ v('shallow_zone_depth_ft') }}, while a wet pond
+allows no more than {{ v('pond_shallow_area_max_pct') }} of its pool area in shallow zones. A blend can fall between.
+
+- Set the required pool volume (shallow plus deep pool volume) from the share of the pool surface deeper than
+  {{ v('shallow_zone_depth_ft') }}: <span class="em em-essential">Essential</span>
+    - {{ v('dx_wetland_pool_zones_max_pct') }} or less: at least {{ v('wetland_pool_wqv_multiple', 'value') }} × WQv
+      (follow the [wetland](wetlands.md) rules).
+    - {{ v('dx_blend_pond_threshold_pct') }} or more: at least {{ v('pond_pool_wqv_multiple', 'value') }} × WQv (follow
+      the [wet pond](wet-ponds.md) rules).
+    - In between: add 10% of the WQv for each {{ v('dx_blend_step_pct') }} step in the deeper share (Table 9.12-3.2,
+      below).
+- Mark separate wetland and wet pond zones on the plans, and design each zone by its own page.
+
+??? example "Table 9.12-3.2: required pool volume for blended designs"
+
+    | Share of pool surface deeper than 1.5 ft | Pool volume, at least this share of the WQv |
+    | --- | --- |
+    | Below 35% | 100% (wetland rules) |
+    | 35% | 100% |
+    | 40% | 110% |
+    | 45% | 120% |
+    | 50% | 130% |
+    | 55% | 140% |
+    | 60% | 150% |
+    | 65% | 160% |
+    | 70% | 170% |
+    | 75% | 180% |
+    | 80% | 190% |
+    | 85% | 200% |
+    | Above 85% | 200% (wet pond rules) |
+
+    9.12 does not say how to treat values between rows. Until the committee decides, use the next row up (for 47%,
+    use 50% → 130%). The wetland and wet pond workbooks (7412, 7413) contain an interpolation formula.
+
+!!! info "What counts as \"shallow\""
+
+    9.12 and the wetland workbook split shallow and deep at {{ v('shallow_zone_depth_ft') }}. The wet pond section uses
+    a 1-3 ft safety bench, and the wet pond workbook defaults to 3 ft (C-106). The table above uses
+    {{ v('shallow_zone_depth_ft') }}.
+
+## Retrofits of existing detention
+
+Many older basins were sized without considering small storms. They often have a single-stage outlet too large to
+control small storms, and not enough storage for the 100-year storm. Retrofitting can shift a basin from being
+marginally effective in rare storms to working well in frequent ones. 9.12 notes that most Iowa rainfall events are
+smaller than the CPv storm ({{ v('dx_events_below_cpv_pct') }} by its figure, uncited; see C-048), so managing them
+well gives the biggest reduction in flash flooding and channel erosion in urban watersheds.
+
+Retrofits are divided by drainage area at {{ v('retrofit_large_site_ac') }}.
+
+### Small-scale retrofits ({{ v('retrofit_large_site_ac') }} or less)
+
+These serve a single site or development. They can be adapted to provide extended detention of the CPv, or to treat
+water quality.
+
+1. **Can it be adapted?** Check whether the basin's shape and topography allow water quality features, such as a
+   bioretention cell or a stormwater wetland (see [Hybrid designs](#hybrid-designs)).
+2. **Model the existing basin** with TR-55, using its existing storage and outlet, for storms from the WQv event to the
+   {{ v('dx_retrofit_model_storm_yr') }}, 24-hour storm. Existing basins often show little reduction in small storms and
+   may overtop in longer, larger storms.
+3. **Review the outlet.** Is it single-stage or multi-stage?
+4. **Design a multi-stage outlet.**
+    - A smaller low stage may be needed to provide extended detention of the WQv or CPv, or to reduce peak flows as much
+      as possible. <span class="em em-target">Target</span>
+    - Check whether this storm can be held without overtopping the basin, and adjust the outlet to prevent overtopping.
+      <span class="em em-target">Target</span>
+5. **Control larger storms** with higher stages. Meeting the Unified Sizing Criteria is encouraged but often not
+   feasible in older, undersized basins.
+    - Pass the {{ v('dx_retrofit_primary_small_yr') }} storm through the primary spillway (outlet pipe) without
+      overtopping. <span class="em em-target">Target</span>
+    - Larger storms may overtop the basin. Provide a well-defined auxiliary spillway
+      {{ v('aux_spillway_below_crest_ft') }} below the crest of the rest of the dam or grading.
+      <span class="em em-essential">Essential</span>
+    - Check flow spread and velocity over the auxiliary spillway so the {{ v('aux_spillway_design_storm_yr') }} storm
+      stays within the defined spillway. Decide on erosion protection from how often it will overflow and how fast.
+      <span class="em em-essential">Essential</span> See [Embankments, spillways and dam safety](../components/embankments.md).
+6. **Review how the basin's function changes.**
+    - How do outflows change in each storm? Will higher outflows in large storms harm property or structures
+      downstream?
+    - How do high water levels in the basin change? Will flood risk rise for structures, property or vehicles in or
+      upstream of the basin? <span class="em em-essential">Essential</span>
+    - Then decide whether the retrofit is advisable.
+
+### Large-scale retrofits ({{ v('retrofit_large_site_ac') }} or more)
+
+These serve several sites or a region. They can be adapted into extended dry detention basins, stormwater wetlands or
+wet ponds. The steps are the same as for small retrofits, with these differences:
+
+1. **Is there room** to convert the basin to [extended dry detention](dry-detention.md), a
+   [stormwater wetland](wetlands.md) or a [wet pond](wet-ponds.md)? Design by the applicable page.
+2. Model from the WQv event to the {{ v('dx_retrofit_model_storm_yr') }} storm, and review the outlet, as above.
+3. A smaller low stage may be needed to try to provide extended detention of the WQv or CPv, or to maximize peak
+   reductions. Adjust the outlet to prevent overtopping. <span class="em em-target">Target</span>
+4. Pass the {{ v('dx_retrofit_primary_large_yr') }} storm through the primary spillway without overtopping.
+   <span class="em em-target">Target</span> Provide a well-defined auxiliary spillway
+   {{ v('aux_spillway_below_crest_ft') }} below the crest, and check that the {{ v('aux_spillway_design_storm_yr') }}
+   storm stays within it, with erosion protection as needed. <span class="em em-essential">Essential</span>
+5. **Flood risk.** Retrofits must not substantially increase the risk of flooding buildings upstream of or around the
+   basin. At this scale this is often what decides whether a retrofit is possible.
+   <span class="em em-essential">Essential</span>
+
+**For all retrofits**
+
+- Raising a dam, changing a spillway or changing how a dam operates can require a DNR dam permit. See
+  [Dam safety permits](../components/embankments.md#dam-safety-permits).
+- :material-snowflake: **Winter:** Older basins are often used for snow storage. A retrofit adding bioretention, a
+  wetland or a small low-flow orifice should include a snow storage plan that keeps plowed snow off the new features,
+  and a freeze-resistant low stage. *(proposed addition)*
+
+!!! note "Proposed addition (not in 9.12)"
+
+    9.12 has no figures, no construction or maintenance guidance and no case studies. The committee may want to add
+    before-and-after retrofit examples (the urban flood storage retrofit figure in 9.10 is one candidate), schematics of
+    the hybrid designs and a series flow chart. The {{ v('dx_retrofit_model_storm_yr') }} storm check also needs a
+    rainfall source; see [Larger storms and changing rainfall](../planning/principles/larger-storms.md).
+
+## Design checklist
+
+**Practices in series**
+
+- [ ] Each practice manages at least {{ v('treatment_min_pct_wqv') }} of its direct WQv plus any untreated upstream WQv. *(Target)*
+- [ ] No practice claims more than {{ v('treatment_max_pct_wqv') }} of its upstream WQv, or WQv treated upstream. *(Essential)*
+- [ ] Pretreatment for all areas not already pretreated. *(Essential)*
+- [ ] Off-site runoff bypassed or included in sizing. *(Target)*
+- [ ] Entry velocities no more than {{ v('bio_entrance_velocity_max_fps') }} (10-year) and {{ v('dx_series_entry_velocity_100yr_fps') }} (100-year). *(Essential)*
+- [ ] Connection capacity shown for the 1- to 100-year storms. *(Target)*
+- [ ] 100% of the site WQv treated; all required USC elements met where runoff leaves the site. *(Essential)*
+- [ ] WQv compliance table submitted.
+
+**Hybrids**
+
+- [ ] Ponding over bioretention within the recommended / allowable depths. *(Essential)*
+- [ ] Releases from bioretention-in-detention at least {{ v('bio_release_min_pct_allowable') }} of the allowable rates. *(Target)*
+- [ ] Pavers over subsurface detention: all WQv passes through the pavement (roof drains excepted); larger storms have a defined entry; multi-stage outlet. *(Essential)*
+- [ ] Separate pond and wetland: upstream practice at least {{ v('treatment_min_pct_wqv') }} of its WQv; downstream practice the rest; combined routing meets allowable rates. *(Essential)*
+- [ ] Blended pond and wetland: pool volume from Table 9.12-3.2; wetland and pond zones shown separately. *(Essential)*
+
+**Retrofits**
+
+- [ ] TR-55 model of the existing basin from the WQv event to the {{ v('dx_retrofit_model_storm_yr') }} storm.
+- [ ] Multi-stage outlet; low stage for extended detention where possible; no overtopping in that storm. *(Target)*
+- [ ] Primary spillway passes the {{ v('dx_retrofit_primary_small_yr') }} storm (small) or {{ v('dx_retrofit_primary_large_yr') }} storm (large) without overtopping. *(Target)*
+- [ ] Auxiliary spillway {{ v('aux_spillway_below_crest_ft') }} below the crest, holding the {{ v('aux_spillway_design_storm_yr') }} storm, with erosion protection as needed. *(Essential)*
+- [ ] Changes in downstream flows and upstream high water reviewed; no substantial increase in flood risk to buildings. *(Essential)*
+
+**Winter** *(proposed addition)*
+
+- [ ] First practice in a series is the easiest to clean and most salt tolerant.
+- [ ] Snow storage plan keeps snow off pavers, bioretention and new low-flow features.
+
+## References
+
+- Iowa Stormwater Management Manual, Section 9.12, *Stormwater Detention Combinations and Retrofits* (December 2019).
+- Center for Watershed Protection. *Urban Subwatershed Restoration Manual Series: Urban Stormwater Retrofit Practices*,
+  Version 1.0. August 2007. (Cited in 9.08; a useful retrofit reference.)

@@ -1,0 +1,618 @@
+# Constructed wetlands (9.5), underground detention (9.6), retrofits and hybrids (9.7), embankments and
+# dam safety (11.9) and outfalls (11.10). Shared detention values live in detention.yml.
+# See data/README.md for the schema.
+
+# ---------- Constructed stormwater wetlands (9.08) ----------
+- id: dx_wetland_space_wqv_pct
+  name: Wetland footprint needed for the WQv, share of the drainage area (planning estimate)
+  group: Detention
+  value: 3-5
+  units: '%'
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 8 (2021)
+
+- id: dx_space_extreme_flood_pct
+  name: Basin footprint needed to manage the extreme flood, share of the drainage area (planning estimate)
+  group: Detention
+  value: 6-12
+  units: '%'
+  status: adopted
+  applies_to: ['9.5', '9.3']
+  source: 9.08 p. 8 (2021); 9.09 (2019)
+
+- id: dx_wetland_high_impervious_pct
+  name: Impervious cover above which a wetland may serve less than the typical minimum drainage area
+  group: Detention
+  value: 65
+  units: '%'
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 8 (2021)
+
+- id: dx_wetland_drawdown_ft
+  name: Pool drawdown the outlet and outfall elevation must allow (maintenance and establishment)
+  group: Detention
+  value: 3
+  units: ft
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 8, 19 (2021)
+
+- id: dx_basin_buffer_ft
+  name: Perimeter buffer outside the 100-year high water and the embankment toe (wetlands)
+  group: Detention
+  value: 25
+  units: ft
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 12, 15 (2021)
+
+- id: dx_setback_building_ft
+  name: Setback from buildings for detention basins and wetlands
+  group: Detention
+  value: 25
+  units: ft
+  status: conflict
+  conflict: C-017
+  applies_to: ['9.5', '9.3', '9.4']
+  source: 9.08 p. 11 (2021); 9.09 p. 6 (2019)
+  notes: Placeholder from the newest current section; see C-017. Infiltrating practices use 10 ft from foundations.
+
+- id: dx_setback_septic_ft
+  name: Setback from septic tanks and drain fields for detention basins and wetlands (non-infiltrating)
+  group: Detention
+  value: 50
+  units: ft
+  status: adopted
+  applies_to: ['9.5', '9.3', '9.4']
+  source: 9.08 p. 11 (2021); 9.09 p. 6 (2019)
+  notes: Infiltrating practices use 100 ft (setback_septic_ft).
+
+- id: dx_wetland_wqv_ed_max_pct
+  name: Largest share of the WQv a retrofit wetland may handle as extended detention
+  group: Detention
+  value: 50
+  units: '%'
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 6, 17 (2021)
+
+- id: dx_wetland_wqv_ed_rise_ft
+  name: Largest rise above the permanent pool when the WQv is held as extended detention
+  group: Detention
+  value: 1.5
+  units: ft
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 6-7, Table 9.08-1-1 (2021)
+
+- id: dx_wetland_deeper_water_ft
+  name: Minimum depth of the deeper-water areas in a wetland (Major design elements, item 3)
+  group: Detention
+  value: 5
+  units: ft
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 9 (2021)
+  notes: The depth-zone table defines the deep pool as 36 in or deeper. The two statements are not reconciled in 9.08.
+
+- id: dx_wetland_deep_pool_depth_in
+  name: Wetland deep pool zone, depth below the permanent pool (this depth or more)
+  group: Detention
+  value: 36
+  units: in
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 15 (2021)
+
+- id: dx_wetland_shallow_pool_depth_in
+  name: Wetland shallow pool zone, depth below the permanent pool
+  group: Detention
+  value: 18-36
+  units: in
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 15 (2021)
+
+- id: dx_wetland_low_marsh_depth_in
+  name: Wetland low marsh zone, depth below the permanent pool
+  group: Detention
+  value: 6-18
+  units: in
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 15 (2021)
+
+- id: dx_wetland_high_marsh_depth_in
+  name: Wetland high marsh zone, depth below the permanent pool
+  group: Detention
+  value: 0-6
+  units: in
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 15 (2021)
+
+- id: dx_wetland_pool_zones_max_pct
+  name: Shallow plus deep pool zones, largest share of the permanent pool surface area
+  group: Detention
+  value: 35
+  units: '%'
+  status: adopted
+  applies_to: ['9.5', '9.7']
+  source: 9.08 p. 15 (2021); 9.12 p. 9 (2019); workbook 7412
+
+- id: dx_wetland_marsh_balance_pct
+  name: Largest difference between low marsh and high marsh areas
+  group: Detention
+  value: 20
+  units: '%'
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 15, 43 (2021)
+  notes: 9.08 p. 15 and the example measure it as a share of the permanent pool area; Step 7 (p. 28) says a share of the marsh area.
+
+- id: dx_wetland_ed_zone_inundation_hr
+  name: Typical inundation of the semi-wet (extended detention) zone after a storm
+  group: Detention
+  value: 24-48
+  units: hr
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 15 (2021)
+
+- id: dx_wetland_berm_height_ft
+  name: Microtopography berms, height above the permanent pool (minimum)
+  group: Detention
+  value: 1
+  units: ft
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 17 (2021)
+
+- id: dx_wetland_berm_slope_h
+  name: Steepest berm side slope below the CPv high water, horizontal per 1 vertical
+  group: Detention
+  value: 4
+  units: H:1V
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 17 (2021)
+
+- id: dx_wetland_berm_velocity_fps
+  name: Largest CPv velocity between wetland berms
+  group: Detention
+  value: 5
+  units: fps
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 17 (2021)
+
+- id: dx_wetland_check_dam_tolerance_ft
+  name: Check dam crest set within this distance of the permanent pool elevation
+  group: Detention
+  value: 0.25
+  units: ft
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 17 (2021)
+
+- id: dx_wetland_bench_depth_ft
+  name: Largest depth of the safety bench around a wetland deep pool
+  group: Detention
+  value: 2
+  units: ft
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 17 (2021)
+
+- id: dx_wetland_contour_interval_ft
+  name: Contour interval on wetland grading plans
+  group: Detention
+  value: 0.5
+  units: ft
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 17 (2021)
+
+- id: dx_grate_opening_min_in
+  name: Smallest opening in grates over wetland outlet intakes and pipe openings
+  group: Detention
+  value: 3
+  units: in
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 19 (2021)
+
+- id: dx_spillway_velocity_max_fps
+  name: Largest overflow and outlet velocity up to the 100-year storm (wetland spillways and outlets)
+  group: Detention
+  value: 10
+  units: fps
+  status: conflict
+  conflict: C-026
+  applies_to: ['9.5', '11.9']
+  source: 9.08 p. 7 (2021)
+  notes: 9.04 calls about 5 fps non-erosive on vegetated auxiliary spillways; see C-026.
+
+- id: dx_spillway_armor_storm_yr
+  name: Armor the spillway (TRM, articulated block) if it overflows in this storm or a more frequent one
+  group: Detention
+  value: 10
+  units: yr
+  status: adopted
+  applies_to: ['9.5', '11.9']
+  source: 9.08 p. 7 (2021)
+
+- id: dx_wetland_sediment_loss_pct
+  name: Loss of wetland pool and marsh volume that triggers full sediment removal
+  group: Detention
+  value: 25
+  units: '%'
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 58 (2021)
+
+- id: dx_wetland_sediment_interval_yr
+  name: Typical interval between full sediment removals in a wetland
+  group: Detention
+  value: 10-20
+  units: yr
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 58 (2021)
+
+- id: dx_staged_fill_wait_weeks
+  name: Wait after high marsh vegetation starts before raising the wetland to the final pool
+  group: Detention
+  value: 2
+  units: weeks
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 53 (2021)
+  notes: 9.11 uses 2-3 weeks for wet ponds.
+
+- id: dx_inspect_pretreat_per_year
+  name: Wetland forebay and pretreatment inspections per year (minimum)
+  group: Maintenance access
+  value: 2
+  units: per year
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 58 (2021)
+
+- id: dx_inspect_inlets_per_year
+  name: Wetland inlet and outlet inspections per year (minimum)
+  group: Maintenance access
+  value: 3
+  units: per year
+  status: adopted
+  applies_to: ['9.5']
+  source: 9.08 p. 58 (2021)
+
+# ---------- Underground detention (9.13) ----------
+- id: dx_ug_stage_interval_ft
+  name: Largest stage interval in underground detention stage-storage tables
+  group: Detention
+  value: 0.5
+  units: ft
+  status: adopted
+  applies_to: ['9.6']
+  source: 9.13 p. 23 (2024)
+
+- id: dx_ug_isolator_tss_pct
+  name: TSS reduction reported for isolator rows in testing
+  group: Detention
+  value: 80
+  units: '%'
+  status: adopted
+  applies_to: ['9.6']
+  source: 9.13 p. 11 (2024), citing Pitt and Voorhees 2019 and NJCAT 2020
+  notes: Reported performance, not a design criterion.
+
+- id: dx_ug_isolator_inspect_first_year
+  name: Isolator row inspections in the first year (minimum)
+  group: Maintenance access
+  value: 4
+  units: ''
+  status: adopted
+  applies_to: ['9.6']
+  source: 9.13 Table 9.13-4-1 (2024)
+
+- id: dx_ug_isolator_inspect_per_year
+  name: Isolator row inspections per year after the first year (minimum)
+  group: Maintenance access
+  value: 2
+  units: per year
+  status: adopted
+  applies_to: ['9.6']
+  source: 9.13 Table 9.13-4-1 (2024)
+
+- id: dx_ug_system_inspect_first_year
+  name: Underground detention system inspections in the first year (minimum)
+  group: Maintenance access
+  value: 2
+  units: ''
+  status: adopted
+  applies_to: ['9.6']
+  source: 9.13 Table 9.13-4-1 (2024)
+
+- id: dx_ug_system_inspect_per_year
+  name: Underground detention system inspections per year after the first year (minimum)
+  group: Maintenance access
+  value: 1
+  units: per year
+  status: adopted
+  applies_to: ['9.6']
+  source: 9.13 Table 9.13-4-1 (2024)
+
+- id: dx_ug_cleanout_trigger_pct
+  name: Clean the isolator row when this share of its sediment capacity is filled
+  group: Maintenance access
+  value: 10
+  units: '%'
+  status: adopted
+  applies_to: ['9.6']
+  source: 9.13 Table 9.13-4-1 (2024)
+
+- id: dx_ug_typical_cleanouts_per_year
+  name: Typical sediment removals per year from the isolator row sump
+  group: Maintenance access
+  value: 1-2
+  units: per year
+  status: adopted
+  applies_to: ['9.6']
+  source: 9.13 Table 9.13-4-1 (2024)
+
+# ---------- Retrofits and hybrids (9.12) ----------
+- id: dx_series_entry_velocity_100yr_fps
+  name: Largest velocity at points of entry to practices in series, 100-year storm
+  group: Detention
+  value: 10
+  units: fps
+  status: adopted
+  applies_to: ['9.7']
+  source: 9.12 p. 4 (2019); C-020 resolved by rule
+  notes: The 10-year limit is bio_entrance_velocity_max_fps (5 fps).
+
+- id: dx_bio_ponding_10yr_rec_in
+  name: Ponding over bioretention for the 10-year storm, recommended
+  group: Detention
+  value: 24
+  units: in
+  status: adopted
+  applies_to: ['9.7', '7.4']
+  source: 9.12 Table 9.12-3.1 (2019)
+
+- id: dx_bio_ponding_100yr_rec_in
+  name: Ponding over bioretention for the 100-year storm, recommended
+  group: Detention
+  value: 48
+  units: in
+  status: adopted
+  applies_to: ['9.7', '7.4']
+  source: 9.12 Table 9.12-3.1 (2019)
+
+- id: dx_blend_pond_threshold_pct
+  name: Share of a blended pond-wetland pool deeper than the shallow-zone depth at and above which wet pond rules apply (200% WQv)
+  group: Detention
+  value: 85
+  units: '%'
+  status: adopted
+  applies_to: ['9.7']
+  source: 9.12 Table 9.12-3.2 (2019)
+
+- id: dx_blend_step_pct
+  name: Table 9.12-3.2 step, required pool volume rises 10% of WQv for each step of this much deeper area
+  group: Detention
+  value: 5
+  units: '%'
+  status: adopted
+  applies_to: ['9.7']
+  source: 9.12 Table 9.12-3.2 (2019)
+
+- id: dx_retrofit_model_storm_yr
+  name: Largest storm modeled when evaluating a detention retrofit
+  group: Detention
+  value: 500
+  units: yr
+  status: adopted
+  applies_to: ['9.7']
+  source: 9.12 p. 10-11 (2019)
+
+- id: dx_retrofit_primary_small_yr
+  name: Small retrofits (40 ac or less) pass this storm through the primary spillway without overtopping
+  group: Detention
+  value: 10
+  units: yr
+  status: adopted
+  applies_to: ['9.7']
+  source: 9.12 p. 11 (2019)
+
+- id: dx_retrofit_primary_large_yr
+  name: Large retrofits (40 ac or more) pass this storm through the primary spillway without overtopping
+  group: Detention
+  value: 25
+  units: yr
+  status: adopted
+  applies_to: ['9.7']
+  source: 9.12 p. 12 (2019)
+
+- id: dx_events_below_cpv_pct
+  name: Share of Iowa rainfall events smaller than the CPv storm (as stated in 9.12)
+  group: Detention
+  value: 98
+  units: '%'
+  status: conflict
+  conflict: C-048
+  applies_to: ['9.7']
+  source: 9.12 p. 10 (2019)
+  notes: No source given; see C-048.
+
+# ---------- Embankments, spillways and dam safety (9.04, 9.08-9.11) ----------
+- id: dx_dam_crest_width_small_ft
+  name: Embankment crest width allowed where the whole basin can be reached from adjacent pavement
+  group: Detention
+  value: 6
+  units: ft
+  status: adopted
+  applies_to: ['11.9', '9.3']
+  source: 9.09; 9.10 (2019)
+
+- id: dx_dam_crest_crown_ft
+  name: Rise from the edge to the center of the embankment crest
+  group: Detention
+  value: 0.1
+  units: ft
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.09; 9.10; 9.11 (2019)
+
+- id: dx_embankment_slope_pref_h
+  name: Preferred embankment and auxiliary spillway side slope, horizontal per 1 vertical
+  group: Detention
+  value: 4
+  units: H:1V
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.08 (2021); 9.09-9.11 (2019)
+
+- id: dx_aux_spillway_bottom_width_ft
+  name: Minimum bottom width of an earthen auxiliary spillway
+  group: Detention
+  value: 10
+  units: ft
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.04-8 (2021)
+
+- id: dx_aux_spillway_below_crest_major_ft
+  name: Auxiliary spillway crest below the dam crest, major structures
+  group: Detention
+  value: 3
+  units: ft
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.04-8 (2021)
+
+- id: dx_aux_spillway_level_length_ft
+  name: Level length of the auxiliary spillway control section, major structures
+  group: Detention
+  value: 30
+  units: ft
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.04-8 (2021)
+
+- id: dx_aux_spillway_channel_slope_pct
+  name: Auxiliary spillway channel slope range
+  group: Detention
+  value: 1-10
+  units: '%'
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.04-8 (2021)
+
+- id: dx_dam_permit_height_ft
+  name: Dam height at or above which the storage thresholds for a DNR dam permit apply
+  group: Dam safety
+  value: 5
+  units: ft
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.04-8 C (2021); 9.08 Step 8 (2021); 567 IAC 71.3
+  notes: Regulatory threshold quoted from DNR. Check the current rule and Form 542-1014. See C-067.
+
+- id: dx_dam_permit_total_storage_acft
+  name: Total (permanent plus temporary) storage that triggers a dam permit, with an emergency spillway
+  group: Dam safety
+  value: 50
+  units: ac-ft
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.04-8 C (2021); 9.08 Step 8 (2021); 567 IAC 71.3
+  notes: 25 ac-ft if the dam has no emergency spillway. See C-067.
+
+- id: dx_dam_permit_total_storage_no_spillway_acft
+  name: Total storage that triggers a dam permit when the dam has no emergency spillway
+  group: Dam safety
+  value: 25
+  units: ac-ft
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.04-8 C (2021); 567 IAC 71.3
+
+- id: dx_dam_permit_permanent_storage_acft
+  name: Permanent storage that triggers a dam permit
+  group: Dam safety
+  value: 18
+  units: ac-ft
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.04-8 C (2021); 9.08 Step 8 (2021); 567 IAC 71.3
+
+- id: dx_dam_permit_drainage_sqmi
+  name: Drainage area above which any dam across a stream needs a permit (rural areas)
+  group: Dam safety
+  value: 10
+  units: sq mi
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.04-8 C (2021); 9.08 Step 8 (2021); 567 IAC 71.3
+
+- id: dx_dam_permit_city_distance_mi
+  name: Distance from an incorporated city within which the city thresholds apply
+  group: Dam safety
+  value: 1
+  units: mi
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.04-8 C (2021); 567 IAC 71.3
+
+- id: dx_dam_permit_city_height_ft
+  name: Dam height near a city that (with the storage and flow-path tests) triggers a permit
+  group: Dam safety
+  value: 10
+  units: ft
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.04-8 C (2021); 567 IAC 71.3
+
+- id: dx_dam_permit_city_storage_acft
+  name: Storage near a city that (with the height and flow-path tests) triggers a permit
+  group: Dam safety
+  value: 10
+  units: ac-ft
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.04-8 C (2021); 567 IAC 71.3
+
+- id: dx_low_head_dam_urban_sqmi
+  name: Low head dams in urban areas need a permit on streams draining this area or more
+  group: Dam safety
+  value: 2
+  units: sq mi
+  status: adopted
+  applies_to: ['11.9']
+  source: 9.04-8 C (2021); 567 IAC 71.3
+  notes: 10 sq mi in rural areas.
+
+# ---------- Outfalls and riprap aprons (9.08-9.11, Engineering Technical Documents) ----------
+- id: dx_riprap_apron_max_pipe_in
+  name: Riprap apron (HEC-14 Chapter 10) recommended for pipe outlets up to this diameter
+  group: Detention
+  value: 60
+  units: in
+  status: adopted
+  applies_to: ['11.10']
+  source: Engineering Technical Documents (7414), Outlet Revetment Protection
+
+- id: dx_riprap_tw_default_ratio
+  name: Tailwater depth to assume (as a fraction of pipe diameter) when tailwater is unknown
+  group: Detention
+  value: 0.4
+  units: x D
+  status: adopted
+  applies_to: ['11.10']
+  source: Engineering Technical Documents (7414); HEC-14 (2006) Eq. 10.4
+  notes: The D50 equation applies for tailwater between 0.4D and 1.0D.

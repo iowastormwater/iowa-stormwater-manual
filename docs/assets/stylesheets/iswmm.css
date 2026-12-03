@@ -153,3 +153,14 @@
 .iswmm-home-footer { border-top: 1px solid var(--iswmm-pale); margin-top: 2em; padding-top: 1em; font-size: 0.78rem; }
 .md-typeset .iswmm-home-footer img.iswmm-logo { width: 240px; max-width: 240px; margin: 0 0 0.5em; }
 .md-content:has(.iswmm-hero) .md-content__button { display: none; }
+
+/* Rainfall lookup */
+.calc.rain select { max-width: 24em; }
+.rain-coords { margin: 0.8em 0; }
+.rain-coords summary { cursor: pointer; font-weight: 600; }
+.rain-table-wrap { overflow-x: auto; }
+.md-typeset table.rain-table { font-size: 0.72rem; border-collapse: collapse; }
+.md-typeset table.rain-table th, .md-typeset table.rain-table td { padding: 0.25em 0.5em; text-align: right; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset table.rain-table tr.rain-24 { background: var(--iswmm-pale); font-weight: 600; }
+.md-typeset table.rain-table td.rain-usc { background: #ffe9a8; color: #3a2f00; }
+.rain-tag { display: block; font-size: 0.75em; font-weight: 700; color: var(--iswmm-blue); }

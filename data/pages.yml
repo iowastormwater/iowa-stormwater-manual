@@ -108,10 +108,12 @@ plans/checklists.md: {number: "12.3", title: "Design review checklists", status:
 plans/specifications.md: {number: "12.4", title: "Specifications and details", status: current, web: converted, kind: topic, formerly: [], sources: ["7416"], summary: "Construction specifications and standard details for stormwater practices."}
 
 tools/index.md: {number: "", title: "Tools and calculators", status: draft, web: converted, kind: hub, formerly: [], sources: [], summary: "Interactive calculators built on the manual's design values."}
+tools/rainfall.md: {number: "", title: "Iowa design rainfall lookup", status: draft, web: converted, kind: tool, formerly: [], sources: [], summary: "NOAA Atlas 14 rainfall depths for every Iowa county."}
 tools/wqv-calculator.md: {number: "", title: "WQv calculator (demo)", status: draft, web: converted, kind: tool, formerly: [], sources: ["7367"], summary: "Water quality volume for a site, using the design values register."}
 
 review/index.md: {number: "", title: "Draft review", status: draft, web: converted, kind: hub, formerly: [], sources: [], summary: "What is still unsettled in the draft web edition."}
 review/questions.md: {number: "", title: "Questions for the project lead", status: draft, web: converted, kind: reference, formerly: [], sources: [], summary: "Choices waiting on a decision, with the default in use."}
+review/decisions.md: {number: "", title: "Decisions made", status: draft, web: converted, kind: reference, formerly: [], sources: [], summary: "Decisions made by the project lead."}
 reference/index.md: {number: "", title: "Reference", status: draft, web: converted, kind: hub, formerly: [], sources: [], summary: "Glossary, references, design values and lookups."}
 reference/design-values.md: {number: "", title: "Design values register", status: draft, web: converted, kind: reference, formerly: [], sources: [], summary: "Every design number used in the manual, stored once."}
 reference/contradictions.md: {number: "", title: "Contradictions register", status: draft, web: converted, kind: reference, formerly: [], sources: [], summary: "Every place the original chapters disagree, with the decision needed."}

@@ -49,15 +49,7 @@ legacy and new pages.
 
 ## Decisions
 
-| Date | Decision | By |
-| --- | --- | --- |
-| 2026-12-02 | Contradictions: where an old chapter disagrees with a new committee-updated chapter, the new chapter governs; old-only errors are superseded | Lead |
-| 2026-12-02 | Site may be public; content is not sensitive | Lead |
-| 2026-12-02 | Use DNR branding from the 2024 chapters | Lead |
-| 2026-12-02 | Start with a clickable prototype to react to | Lead |
-| 2026-12-02 | Winter/low-salt design woven into each practice's design principles, not a separate section | Lead |
-| 2026-12-02 | Single-source design values with a contradictions list | Lead |
-| 2026-12-02 | Platform: MkDocs Material on GitHub Pages, repository iowastormwater/iowa-stormwater-manual | Claude (proposed), lead agreed to GitHub |
+The decisions table lives on the site: `docs/review/decisions.md` (Draft Review tab). Add new decisions there.
 
 ## Session notes
 
@@ -73,4 +65,6 @@ legacy and new pages.
 - Lead asked to simplify the front page for sharing and explain contradictions; done. Drafted a share email in the lead's voice (in chat; not sent).
 - Imported the unedited original text into 49 pages (scripts in `scripts/original-text/`). Only text confirmed visible by OCR is kept, so hidden PDF text is excluded; this also drops some table values and figure labels (about 1,300 lines of 71,000), noted on each page. Not imported: superseded old 1.04/1.05 in the old Ch 1 PDF, the SWMP Word template, glossary 9.14 (replaced by the site glossary), spreadsheets, and image-only NRI maps. After any re-import, search docs for hidden strings before committing.
 - 2026-12-03: Built out all chapters (11 parallel helpers): 34 current pages converted, 40 yellow outlines, shared construction/maintenance/safety/embankments/outfalls pages, 30 new contradictions, 95 glossary terms. Cleanup later: duplicate design-rate ids (ppx_design_rate_* vs o2_infil_design_rate_*, primary o2_); outlets.md could link 9.04-8 auxiliary spillway text to embankments.md.
+- 2026-12-03 (later): Lead provided the state law text; affected items recast as strongly recommended, law not named. New homepage (finished-product look) and Draft Review tab (questions, decisions, contradictions, status). Alternative compliance approaches page. New environment "iowa-stormwater-manual" (adds NOAA HDSC and Census hosts; setup script installs MkDocs, PyMuPDF, Tesseract). Rainfall lookup tool in progress (scripts/fetch_rainfall.py builds data/rainfall/iowa_counties.json). Yellow pages being streamlined.
+- Calculator requirements (lead, 2026-12-03): the lead will send her calculation tool package; adapt it for the site, use the design values register and rainfall data, and account explicitly for the water quality volume (runoff from the water quality storm) and how BMPs capture/treat it.
 - Note: Material for MkDocs reaches end of life May 2027; its maintained successor is Zensical (reads mkdocs.yml). Plan a migration in 2027.

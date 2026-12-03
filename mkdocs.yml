@@ -56,6 +56,7 @@ extra_javascript:
   - assets/javascripts/mathjax-config.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
   - assets/javascripts/calculators.js
+  - assets/javascripts/rainfall.js
 
 plugins:
   - search
@@ -195,6 +196,7 @@ nav:
       - Specifications and details: plans/specifications.md
   - Tools:
       - tools/index.md
+      - Iowa design rainfall lookup: tools/rainfall.md
       - WQv calculator (demo): tools/wqv-calculator.md
   - Reference:
       - reference/index.md
@@ -206,6 +208,7 @@ nav:
   - Draft Review:
       - review/index.md
       - Questions for the project lead: review/questions.md
+      - Decisions made: review/decisions.md
       - Contradictions register: reference/contradictions.md
       - Project status dashboard: reference/status-dashboard.md
       - Page status labels: about/page-status.md

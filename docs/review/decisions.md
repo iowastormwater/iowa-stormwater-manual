@@ -1,0 +1,22 @@
+# Decisions made
+
+Decisions made by the project lead so far, newest first. Open choices are on
+[Questions for the project lead](questions.md); each shows the default in use until it is decided.
+
+| Date | Decision | Where it shows on the site |
+| --- | --- | --- |
+| 2026-12-03 | Add a rainfall lookup tool using NOAA Atlas 14 depths (Atlas 15 when published). | [Tools](../tools/index.md) |
+| 2026-12-03 | The lead's BMP comparison calculator will be adapted for the site. It must account explicitly for the water quality volume (runoff from the water quality storm) and how BMPs treat it. | [Credits for site design](../hydrology/credits.md) |
+| 2026-12-03 | Make room in the Unified Sizing Criteria for alternative approaches a city may offer: design storm of record, city- or watershed-wide model, regional facilities and fee in lieu. | [Alternative compliance approaches](../hydrology/alternative-approaches.md) |
+| 2026-12-03 | Not-yet-updated sections get a short proposed outline, streamlined, with detailed notes collapsed. | Yellow pages |
+| 2026-12-03 | The site should work like the finished product; draft material lives in this Draft Review tab. | Home page, this tab |
+| 2026-12-03 | Do not name the 2024 state law. Items it affects are written as strongly recommended, not required: topsoil preservation, compaction, placement and depth; release rates for the 5- to 100-year storms; handling of off-site flow beyond pass-through. Everything else stays as written. | [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md), [For local jurisdictions](../stormwater-in-iowa/jurisdictions.md), practice pages |
+| 2026-12-03 | Convert every committee-updated section in the sample page format; give every other section an outline, highlighted yellow. | All pages |
+| 2026-12-03 | Keep a running list of questions and a table of decisions. | This tab |
+| 2026-12-02 | Contradictions: where an old (2009-era) chapter disagrees with a newer committee-updated chapter, the newer chapter governs. Errors only in old chapters are superseded. | [Contradictions register](../reference/contradictions.md) |
+| 2026-12-02 | Every design number is stored once and shown everywhere it is used; contradictions are listed. | [Design values](../reference/design-values.md) |
+| 2026-12-02 | Winter operations and low-salt design are woven into each practice's design, not added at the end. | Practice pages |
+| 2026-12-02 | Reorganize by function: background, design principles, then practices grouped by what they do. | Site menus |
+| 2026-12-02 | Use the look of the 2024 committee-updated chapters (DNR colors and logo). | Whole site |
+| 2026-12-02 | The site may be public; the content is not sensitive. | |
+| 2026-12-02 | Build on GitHub Pages (MkDocs Material); repository iowastormwater/iowa-stormwater-manual. | |

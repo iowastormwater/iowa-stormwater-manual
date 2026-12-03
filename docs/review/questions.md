@@ -16,7 +16,7 @@ Section numbers in brackets are the original ISWMM sections.
 10. **Which web calculator should be built first?** *Default: WQv/USC suite, then bioretention.*
 
 ### Credits and calculators
-11. **Credits calculator:** your BMP Comparison Calculator credits 10/20 cf per tree vs 7.04's ~4-24 cf; lowers CN by 8 or 13 points for SQR vs the checklists' TR-55 poor/fair/good. Which approach? What exactly did the reviewer ask for on water quality?
+11. **Credits calculator:** your BMP Comparison Calculator credits 10/20 cf per tree vs 7.04's ~4-24 cf; lowers CN by 8 or 13 points for SQR vs the checklists' TR-55 poor/fair/good. Which approach? ~~What exactly did the reviewer ask for on water quality?~~ *Answered 2026-12-03: the calculator must account explicitly for the water quality volume and how BMPs treat it.*
 12. **Spreadsheet-only rules** (50% rule for unrestored open space, 30% minimum treatment, 10% pretreatment, 1.15/1.2 storage factor, SQR curve numbers): write them into the manual text? *Default: shown as proposed values.*
 13. **Rain barrels:** add guidance and any credit? *Default: proposed-addition note only.*
 14. **Swale and filter strip WQv credit (C-060):** *Default: pretreatment only; no volume credit except SQR in strips.*
@@ -61,3 +61,6 @@ Section numbers in brackets are the original ISWMM sections.
 
 ### Added 2026-12-03
 45. **Alternative compliance approaches** (new page: design storm of record, city- or watershed-wide model, regional facilities and fee in lieu): which of these should the manual describe in detail first, and are there Iowa examples to feature? *Default: outline of all three, proposed for committee review.*
+46. **Soil quality restoration as a practice:** add a new practice group, **Site design practices** (soil quality restoration, natural area preservation, tree planting and timber stand improvement, impervious disconnection), each with design guidance and the credit it earns? *Default: not yet; SQR stays a planning topic until you decide.*
+47. **Rainfall lookup:** county values (one representative point per county) plus a link to NOAA's exact point value. Is county-level detail enough, or should the tool look up any point? *Default: county values plus NOAA link.*
+48. **Your calculator:** when you send the package, should it replace the demo WQv calculator, and should it use the manual's design values register (so a committee decision updates it automatically)? *Default: yes to both.*

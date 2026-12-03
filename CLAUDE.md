@@ -100,7 +100,7 @@ prefer to give instructions first and react to a concrete prototype.
 
 ## Questions for the lead
 
-Keep a running list in `docs/review/questions.md` (shown in the Draft Review tab). When a choice is the lead's to
+Keep a running list in `docs/review/questions.md` and a table of the lead's decisions in `docs/review/decisions.md` (both in the Draft Review tab). When a choice is the lead's to
 make, use a sensible default, note it there, and keep working.
 
 ## Writing style

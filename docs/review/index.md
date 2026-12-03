@@ -51,6 +51,7 @@ Each page lists its open review items at the bottom. All of them are in the
 ## Review pages
 
 - [Questions for the project lead](questions.md): choices waiting on a decision, with the default in use.
+- [Decisions made](decisions.md): what has been decided so far.
 - [Contradictions register](../reference/contradictions.md): every disagreement and error, with recommendations.
 - [Project status dashboard](../reference/status-dashboard.md): the status of every page.
 - [Page status labels](../about/page-status.md): what Current, Legacy, Draft and Planned mean.

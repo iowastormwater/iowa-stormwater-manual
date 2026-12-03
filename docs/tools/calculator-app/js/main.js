@@ -86,6 +86,7 @@
         TR55.UI.syncCanopyTab();
         TR55.UI.updateAllCNs();
       }
+      TR55.UI.refreshMethodText();
       var rain = TR55.Manual.rainfall;
       if (countySel && rain) {
         var grp = document.createElement('optgroup');
@@ -96,6 +97,7 @@
           grp.appendChild(o);
         });
         countySel.appendChild(grp);
+        if (TR55.Guided) TR55.Guided.addCounties(rain.counties);
       } else {
         var h = document.getElementById('rain-county-hint');
         if (h) h.innerHTML = 'The county list loads from the manual&rsquo;s website, so it is not available when the ' +
@@ -113,6 +115,9 @@
 
     // Show the actual per-tree volume credit used in scenario calcs on the canopy tab.
     TR55.UI.syncCanopyTab();
+
+    // Guided design mode (first tab).
+    if (TR55.Guided) TR55.Guided.init();
   });
 
   function runCalculation() {
@@ -138,22 +143,8 @@
       }
     }
 
-    // Apply rainfall adjustment factors. For each scenario and storm:
-    //   depth x climateFactor x (1 + climateUpliftPct[storm]/100) x (post-dev ? proposedFactor : 1)
-    // climateFactor is a blanket multiplier; climateUpliftPct is the per-storm
-    // climate-change increase (larger for rarer storms); proposedFactor is an
-    // extra bump applied only to post-development scenarios.
-    var rf = TR55.CONFIG.rainfall || {};
-    var climate = rf.climateFactor || 1;
-    var proposed = rf.proposedFactor || 1;
-    var uplift = rf.climateUpliftPct || {};
-    entries.forEach(function (e) {
-      var scenMult = climate * (e.meta.ref ? 1 : proposed);
-      for (var rp in e.params.rainfall) {
-        var up = 1 + ((uplift[rp] || 0) / 100);
-        e.params.rainfall[rp] = e.params.rainfall[rp] * scenMult * up;
-      }
-    });
+    // Apply rainfall adjustment factors (climate, proposed-condition factors).
+    TR55.UI.applyRainfallFactors(entries);
 
     // Calculate each scenario that has data.
     entries.forEach(function (e) {

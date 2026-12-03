@@ -416,7 +416,7 @@ TR55.WQ.practiceAccounting = function (practices, siteImpPct) {
  * @param soilTreesCf  volume held by restored soil (surplus storage) and trees
  * @param practices    practice rows (see practiceAccounting); may be empty
  */
-TR55.WQ.siteAccounting = function (params, soilTreesCf, practices) {
+TR55.WQ.siteAccounting = function (params, soilTreesCf, practices, opts) {
   var cfg = TR55.CONFIG, us = cfg.unifiedSizing;
   var method = (cfg.methods || {}).volumeRule || 'iswmm';
   var area = params.totalArea || 0;
@@ -438,7 +438,12 @@ TR55.WQ.siteAccounting = function (params, soilTreesCf, practices) {
   }
 
   soilTreesCf = Math.max(0, soilTreesCf || 0);
-  var retained = soilTreesCf + pa.retainedCf;
+  // Volume that counts toward the Rev/RRv. Normally the same as the WQv credit;
+  // the disconnection credit counts at most the Rev of the disconnected area
+  // (opts.revCreditCf), as in the manual's effective-impervious-area method.
+  var revCredit = (opts && opts.revCreditCf !== undefined && opts.revCreditCf !== null)
+    ? Math.max(0, opts.revCreditCf) : soilTreesCf;
+  var retained = revCredit + pa.retainedCf;
   var targetMet = target > 0 && retained >= target - 0.5;
   var soil = Math.min(soilTreesCf, wqv);
   var practicesCf = Math.min(pa.treatedCf, Math.max(0, wqv - soil));
@@ -450,7 +455,7 @@ TR55.WQ.siteAccounting = function (params, soilTreesCf, practices) {
     wqvRequired: wqv,
     revRequired: rev, revDepth: revDepth, rrvRequired: rrv,
     targetCf: target, targetLabel: method === 'original' ? 'RRv' : 'Rev',
-    soilTreesCf: soilTreesCf,
+    soilTreesCf: soilTreesCf, revCreditCf: revCredit,
     practices: pa.rows, practicesTreatedRaw: pa.treatedCf, practicesRetainedCf: pa.retainedCf,
     retainedCf: retained,
     revMet: rev > 0 && retained >= rev - 0.5,
@@ -466,16 +471,17 @@ TR55.WQ.siteAccounting = function (params, soilTreesCf, practices) {
 
 /**
  * What site design saved: re-run the scenario's accounting with the site-design
- * credits switched off (no soil quality restoration, no new trees) and take the
- * difference. Practices are left out of both runs, so "practices must provide"
- * is the WQv left after soil restoration and trees (0 when the Rev/RRv is kept).
- * Preserved/restored natural covers stay as entered (they are exempt from the
- * open-space rule either way).
+ * credits switched off (no soil quality restoration, no trees, so no soil storage
+ * credit either) and take the difference. Practices are left out of both runs, so
+ * "practices must provide" is the WQv left after soil restoration and trees (0
+ * when the Rev/RRv is kept). Preserved/restored natural covers stay as entered
+ * (they are exempt from the open-space rule either way). The soil storage credit
+ * follows the method chosen (TR55.WQ.soilCredit).
  * @returns {Object} { withSD, without, wqvSaved, wqvSavedPct, revSaved, revSavedPct,
  *                     practiceNeedWith, practiceNeedWithout, practiceSaved, practiceSavedPct }
  */
 TR55.WQ.siteDesignSavings = function (params, treeCreditCf) {
-  var withInfil = TR55.WQ.infiltrationProvided(params, treeCreditCf || 0).totalCf;
+  var sc = TR55.WQ.soilCredit(params, treeCreditCf || 0);
   var bare = {
     totalArea: params.totalArea,
     subareas: (params.subareas || []).map(function (sa) {
@@ -484,7 +490,7 @@ TR55.WQ.siteDesignSavings = function (params, treeCreditCf) {
       return c;
     })
   };
-  var withSD = TR55.WQ.siteAccounting(params, withInfil, []);
+  var withSD = TR55.WQ.siteAccounting(params, sc.wqvCf, [], { revCreditCf: sc.revCf });
   var without = TR55.WQ.siteAccounting(bare, 0, []);
   var pct = function (a, b) { return b > 0 ? a / b * 100 : 0; };
   var out = { withSD: withSD, without: without };
@@ -497,4 +503,93 @@ TR55.WQ.siteDesignSavings = function (params, treeCreditCf) {
   out.practiceSaved = out.practiceNeedWithout - out.practiceNeedWith;
   out.practiceSavedPct = pct(out.practiceSaved, out.practiceNeedWithout);
   return out;
+};
+
+// ===========================================================================
+// Impervious area disconnection and the soil storage credit method
+// ===========================================================================
+
+/**
+ * Soil storage credit for roofs and pavement disconnected onto restored soil
+ * (ISWMM 7.03 Part G, used for filter strips in 5.03; disconnection method
+ * proposed on the manual's Impervious area disconnection page):
+ *   excess (in)     = capacity per inch × depth − WQ rainfall (1.25 in)
+ *   A_imp,max (sf)  = receiving area × excess ÷ 1.1875 in
+ *   storage (cf)    = receiving area × excess ÷ 12
+ *   WQv held (cf)   = min(WQv of the disconnected area, storage)
+ *   Rev held (cf)   = min(WQv held, Rev of the disconnected area)
+ * Fully treated when the disconnected area is no larger than A_imp,max.
+ * @param {number} impSf        roof and pavement area disconnected (sf)
+ * @param {number} receivingAc  restored area the runoff sheet-flows across (ac)
+ * @param {string} restoration  depth key of the receiving area ('4-8 in', '8+ in')
+ */
+TR55.WQ.disconnectionCredit = function (impSf, receivingAc, restoration) {
+  var t = TR55.CONFIG.topsoil;
+  impSf = Math.max(0, impSf || 0);
+  receivingAc = Math.max(0, receivingAc || 0);
+  var depth = t.sqrDepthInches[restoration] || 0;
+  var storageIn = TR55.WQ.topsoilCapacityPerInch() * depth;
+  var excessIn = Math.max(0, storageIn - t.directRainfallInches);
+  var recvSf = receivingAc * 43560;
+  var maxImpSf = TR55.WQ.imperviousAreaTreated(recvSf * excessIn / 12);
+  var impAc = impSf / 43560;
+  var impWqvCf = TR55.WQ.wqvCf(impAc, 100);
+  var impRevCf = TR55.WQ.retentionTargetCf(impAc, 100);
+  var storageCf = recvSf * excessIn / 12;
+  var held = Math.min(impWqvCf, storageCf);
+  return {
+    impSf: impSf, receivingAc: receivingAc, depthIn: depth, storageIn: storageIn, excessIn: excessIn,
+    maxImpSf: maxImpSf, impWqvCf: impWqvCf, impRevCf: impRevCf, storageCf: storageCf,
+    heldWqvCf: held, heldRevCf: Math.min(held, impRevCf),
+    fullyTreated: impSf > 0 && impSf <= maxImpSf + 0.5,
+    treatedImpSf: Math.min(impSf, maxImpSf)
+  };
+};
+
+/**
+ * Volume credited to restored soil and trees, by the soil storage credit method
+ * (CONFIG.methods.soilStorageCredit):
+ *   'routed' (default) - restored soil earns credit only for the roofs and
+ *            pavement routed onto it (params.disconnect), as the manual says:
+ *            surplus storage in one place cannot offset runoff elsewhere.
+ *   'all'    - the calculator's original method: all surplus storage in every
+ *            restored sub-area counts (TR55.WQ.infiltrationProvided).
+ * params.disconnect = { impSf, receivingAc, restoration, meetsLimits }.
+ * @returns {Object} { method, wqvCf, revCf, soilCf, treeCf, disc }
+ */
+TR55.WQ.soilCredit = function (params, treeCreditCf) {
+  var m = (TR55.CONFIG.methods || {}).soilStorageCredit || 'routed';
+  var treeCf = Math.max(0, treeCreditCf || 0);
+  if (m === 'all') {
+    var inf = TR55.WQ.infiltrationProvided(params, treeCf);
+    return { method: m, wqvCf: inf.totalCf, revCf: inf.totalCf, soilCf: inf.sqrCf, treeCf: treeCf, disc: null };
+  }
+  var d = params.disconnect;
+  var disc = null;
+  if (d && d.impSf > 0 && d.receivingAc > 0) {
+    disc = TR55.WQ.disconnectionCredit(d.impSf, d.receivingAc, d.restoration || '8+ in');
+    disc.meetsLimits = d.meetsLimits !== false;
+    if (!disc.meetsLimits) { disc.heldWqvCf = 0; disc.heldRevCf = 0; disc.fullyTreated = false; disc.treatedImpSf = 0; }
+  }
+  var soilCf = disc ? disc.heldWqvCf : 0;
+  return { method: m, wqvCf: soilCf + treeCf, revCf: (disc ? disc.heldRevCf : 0) + treeCf,
+           soilCf: soilCf, treeCf: treeCf, disc: disc };
+};
+
+/**
+ * Everything the WQv/Rev accounting needs for one scenario, in one call (used by
+ * the results tab and the guided mode, so both give the same numbers).
+ * @param {Object}  params  scenario params (subareas, totalArea, practices, trees, disconnect)
+ * @param {boolean} isRef   pre-development reference (no credits, no practices)
+ * @param {number}  [treeCreditCf]  tree credit (cf); computed from params if omitted
+ */
+TR55.WQ.scenarioAccounting = function (params, isRef, treeCreditCf) {
+  var treeCf = isRef ? 0 : (treeCreditCf !== undefined && treeCreditCf !== null
+    ? treeCreditCf : TR55.Canopy.scenarioTreeCredit(params));
+  var soil = isRef ? { method: null, wqvCf: 0, revCf: 0, soilCf: 0, treeCf: 0, disc: null }
+                   : TR55.WQ.soilCredit(params, treeCf);
+  var acct = TR55.WQ.siteAccounting(params, soil.wqvCf, isRef ? [] : (params.practices || []),
+    { revCreditCf: soil.revCf });
+  return { treeCf: treeCf, soil: soil, acct: acct,
+           savings: isRef ? null : TR55.WQ.siteDesignSavings(params, treeCf) };
 };

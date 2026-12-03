@@ -81,3 +81,9 @@ Section numbers in brackets are the original ISWMM sections.
 59. **Natural area thresholds (proposed):** at least 0.25 ac and 35 ft wide, protected by easement or outlot, fenced during construction, with a management plan. Acceptable? *Default: as proposed.*
 60. **Timber stand improvement "good" condition (proposed):** invasive woody cover at most 10% and ground cover at least 75%, verified after the work. Acceptable, and who verifies (forester, city, DNR)? *Default: as proposed; a forester's or ecologist's letter.*
 61. **Disconnection limits (proposed):** at most 1,000 sf of roof per downspout, a flow path of at least 25 ft over restored or preserved soil, and discharge at least 5 ft from the foundation. Acceptable? *Default: as proposed.*
+
+### Guided calculator mode (added 2026-12-03)
+62. **Soil storage credit in the calculator:** restored soil now earns storage credit only for roofs and pavement routed onto it (as the site design pages say). The original calculator counted every restored area's extra storage. Keep "routed" as the default, with the original as an option? *Default: routed.*
+63. **Wetlands and stream buffers in the guided mode** are modeled with the meadow curve number, and the "conventional" comparison grades them to lawn. Acceptable for screening? *Default: yes.*
+64. **Pre-development cover** defaults to row crop. Should it default to meadow (stricter) instead? *Default: row crop, user can change.*
+65. **Rainwater reuse** is counted as a practice that keeps water, pending the credit rule in C-065. OK? *Default: yes.*

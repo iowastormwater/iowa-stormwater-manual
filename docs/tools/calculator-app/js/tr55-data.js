@@ -322,6 +322,11 @@ TR55.CONFIG = {
     // 'flat'   = flat retained volume per new tree (calculator's original)
     // 'canopy' = ISWMM 7.04 canopy interception: Ic/12 x canopy area
     treeMethod: 'flat',
+    // Soil storage credit (surplus storage in restored topsoil):
+    // 'routed' = only for roofs/pavement routed onto the restored soil
+    //            (ISWMM 7.03; disconnection method proposed) (default)
+    // 'all'    = all surplus storage on the site (calculator's original)
+    soilStorageCredit: 'routed',
     // Largest WQv credit for a pretreatment practice, % of the WQv of its
     // drainage area (ISWMM 5.01; sections disagree: 2.5%, 5% or 10%).
     pretreatCapPct: 10,
@@ -407,6 +412,7 @@ TR55.CONFIG = {
   treePlanting: {
     deciduousVolumeCf: 10,
     evergreenVolumeCf: 20,
+    preservedVolumeCf: 20,      // per preserved existing tree (flat method, proposed)
     // ISWMM 7.04 appendix A canopy interception method:
     //   credit (cf) = Ic (in) / 12 x canopy area (sf), per tree
     deciduousIcIn: 0.14,

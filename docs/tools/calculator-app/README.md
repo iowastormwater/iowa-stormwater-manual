@@ -12,6 +12,35 @@ follows the Schueler Simple Method and the Iowa Stormwater Management Manual (IS
 
 It is a planning and comparison tool, not a permit-grade routed model.
 
+## Guided design (first tab)
+
+"Design the site first": a six-step walk-through for designers, reviewers and boards. A running tally at the top
+shows the water quality volume still to treat and the recharge volume still to keep, against conventional
+development, and updates as each input changes.
+
+1. **Site:** name, total area, county (fills the 24-hour rainfall), soil group, land cover today, roofs and pavement
+   (ac), times of concentration.
+2. **Protect what's there** (proposed): woods (with condition and timber stand improvement), prairie, wetland and
+   stream buffer kept out of grading. Woods with timber stand improvement use the good-condition curve number;
+   prairie, wetland and buffer are modeled as meadow.
+3. **Restore:** lawn restored and its depth, organic matter (shared with the Assumptions tab), turf or cropland
+   converted to prairie, new and preserved trees.
+4. **Reduce:** roofs and pavement disconnected onto restored lawn (proposed; credited only when the limits box is
+   ticked, and only what the lawn's surplus storage holds), rainwater reuse (counted as a reuse practice).
+5. **Treat what's left:** the remaining WQv and Rev, rough practice sizes, and the same Practices table as the
+   scenario cards.
+6. **Summary:** existing, conventional and this design side by side (WQv, Rev, practice volume, curve number, 1- and
+   10-year runoff and peak, detention estimate), a one-line result, Print, and **Open in advanced view**, which writes
+   the three scenarios into the scenario cards (Pre-Development = existing, Scenario 1 = conventional, Scenario 2 =
+   this design).
+
+The guided mode has no math of its own. `js/guided.js` turns the answers into three ordinary scenarios and runs them
+through `TR55.Engine.calculateScenario`, `TR55.UI.applyRainfallFactors`, `TR55.UI.computeWQ` (which calls
+`TR55.WQ.scenarioAccounting`) and `TR55.UI.detentionCf`, the same functions as Calculate & Compare. It follows the
+Methods card. "Conventional" is the same development with natural areas graded to lawn, no soil restoration, trees,
+disconnection or reuse. Lawn that is not restored is treated as compacted: one soil group worse under the curve number
+credit method, "poor" under the TR-55 condition method.
+
 ## Running it
 
 On the manual site it is served at `tools/calculator-app/` and embedded on the
@@ -37,10 +66,11 @@ Plain JavaScript (ES5), loaded in this order. Each file adds to one shared objec
 | `js/tr55-engine.js` | Core TR-55 equations: curve number, runoff depth, time of concentration, graphical peak method (backup) |
 | `js/tr55-hydrograph.js` | SCS unit hydrograph convolution and rainfall distributions; this is the peak-flow method the app uses |
 | `js/bmp.js` | Soil Quality Restoration credit and compaction penalty applied to curve numbers |
-| `js/water-quality.js` | Pollutant loads, Unified Sizing volumes, topsoil storage credit, practices accounting (`practiceAccounting`, `siteAccounting`) and the site-design savings (`siteDesignSavings`) |
+| `js/water-quality.js` | Pollutant loads, Unified Sizing volumes, topsoil storage credit, practices accounting (`practiceAccounting`, `siteAccounting`), site-design savings (`siteDesignSavings`), disconnection (`disconnectionCredit`, `soilCredit`) and the one-call `scenarioAccounting` used by both tabs |
 | `js/detention.js` | TR-55 Chapter 6 detention storage screening |
 | `js/canopy-credit.js` | Tree credit estimators: flat volume and the ISWMM 7.04 canopy interception method |
 | `js/ui.js` | Builds the page, reads inputs, renders results and charts, Assumptions panel, validation tests |
+| `js/guided.js` | Guided design tab: stepper, running tally, summary, print, and reading/writing the scenario cards |
 | `js/main.js` | Startup and the Calculate button |
 | `css/style.css` | Styling (manual's DNR look: header, hero band, pill tabs, cards) |
 | `img/` | ISWEP logo used in the footer credit |
@@ -84,3 +114,30 @@ Following the project lead's decisions of 2026-12-03:
   lists 0.683 for the constant where TR-55 has 0.682). 22 new tests cover Rev per 3.01, Rev kept → WQv
   met, the original method's RRv, a forebay → bioretention treatment train, the 7.04 tree method, the
   condition soil method, the design-values override and the site-design savings.
+
+## Guided design and site design credits (2026-12-03)
+
+- **Guided design tab** (above). The old Site & Scenarios tab is now "Advanced: Site & Scenarios".
+- **Soil storage credit method** (new Methods choice). Default **routed**: surplus storage in restored soil is
+  credited only for roofs and pavement routed onto it (`TR55.WQ.disconnectionCredit`: WQv held = min(WQv of the
+  disconnected area, receiving area × surplus); Rev held = min(that, Rev of the disconnected area)), as the manual's
+  soil quality restoration and disconnection pages say. **All surplus storage** is the calculator's original method.
+  This changes Advanced results for scenarios with restored soil and no disconnection entered: they no longer get a
+  soil storage credit unless the original method is chosen.
+- **Site design credits** block on each post-development scenario card: preserved trees (proposed
+  20 cf each, `sd_tree_flat_preserved_cf`) and disconnection (area, receiving restored area, its depth, limits
+  box).
+- **TR-55 condition method now covers lawns** ("Open space" covers): poor / fair / good by restoration depth, as in
+  Method A on the soil quality restoration page. Before, it applied only to lot covers.
+- `siteAccounting` takes an optional `opts.revCreditCf` (what counts toward the Rev, when it differs from the WQv
+  credit). `TR55.Manual.values` keeps the whole register for text in the app; three tree values are now mapped.
+- **Validation: 93 tests.** The 65 earlier tests all pass (the savings test written for the original soil storage
+  credit pins that method). New: disconnection (manual's roof and parking examples), routed vs all-surplus, preserved
+  trees, condition method on lawns, the 10-acre worked example on Site design practices (WQv 29,834 to 16,562 cf; left
+  for practices 11,389 cf; Rev left 7,932 cf; 18,445 cf saved; curve numbers 85.7 and 73.9), and guided = advanced for
+  the same inputs (each scenario, all results, to 1e-9).
+- Worked example difference: the page rounds the conventional curve number (85.65) to 86 before the runoff equation;
+  the calculator does not, so its conventional 1-year and 10-year runoff are 1.7% and 1.1% lower than the page (49,300
+  and 106,500 cf vs 50,200 and 107,700 cf). At CN 86 the engine reproduces the page exactly. The parking-lot example
+  on the disconnection page gives 495 cf held instead of 485 cf because the calculator uses 0.28 in/in × 8 in = 2.24 in
+  where the page uses the 7.03 table's 2.22 in.

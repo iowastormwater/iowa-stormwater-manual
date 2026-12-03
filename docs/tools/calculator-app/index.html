@@ -28,8 +28,9 @@
 <section class="hero">
   <div class="hero-inner">
     <h1>Site Design and BMP Calculator</h1>
-    <p class="subtitle hero-lede">Compare a site before and after development, credit soil restoration, trees and
-      practices, and account for the recharge and water quality volumes. Runoff and peak flow use NRCS TR-55 and the
+    <p class="subtitle hero-lede">Design the site first: see how keeping natural areas, restoring soil, planting trees
+      and disconnecting roofs shrink the practices you need. Then compare scenarios in detail and account for the recharge
+      and water quality volumes. Runoff and peak flow use NRCS TR-55 and the
       SCS unit hydrograph (shape factor 484).</p>
   </div>
 </section>
@@ -42,8 +43,9 @@
 </div>
 
 <!-- Tab Bar -->
-<nav class="tab-bar">
-  <button class="tab-btn active" data-tab="tab-input">Site &amp; Scenarios</button>
+<nav class="tab-bar" aria-label="Calculator sections">
+  <button class="tab-btn active" id="tabbtn-guided" data-tab="tab-guided" aria-current="true">Guided design</button>
+  <button class="tab-btn" data-tab="tab-input">Advanced: Site &amp; Scenarios</button>
   <button class="tab-btn" data-tab="tab-results">Results &amp; Charts</button>
   <button class="tab-btn" data-tab="tab-canopy">Tree Canopy Credits</button>
   <button class="tab-btn" data-tab="tab-assumptions">Assumptions &amp; Settings</button>
@@ -53,13 +55,207 @@
 <div class="container">
 
 <!-- ================================================================== -->
-<!-- TAB 1: INPUT -->
+<!-- TAB 0: GUIDED DESIGN -->
 <!-- ================================================================== -->
-<div id="tab-input" class="tab-content active">
+<div id="tab-guided" class="tab-content active">
+
+  <div class="card guidance-card gd-intro">
+    <h3>Design the site first</h3>
+    <p>Six short steps. Start with the site, then keep natural areas, restore soil, plant trees and send roof runoff onto
+      lawn. The bar below shows how much water the downstream practices still have to handle, compared with conventional
+      development.</p>
+    <p class="hint" style="margin-top:6px">Methods in use: <span id="gd-methods"></span>
+      <button type="button" class="link-btn" id="gd-change-methods">Change methods</button></p>
+  </div>
+
+  <div class="gd-tally" id="gd-tally">
+    <div class="gd-tally-inner" role="status" aria-live="polite">
+      <div class="gd-tally-item"><span class="gd-tally-label">Water quality volume still to treat</span>
+        <strong id="gd-t-wqv" class="gd-tally-num">&mdash;</strong> <span id="gd-t-wqv-was" class="gd-tally-was"></span></div>
+      <div class="gd-tally-item"><span class="gd-tally-label">Recharge volume still to keep</span>
+        <strong id="gd-t-rev" class="gd-tally-num">&mdash;</strong> <span id="gd-t-rev-was" class="gd-tally-was"></span></div>
+    </div>
+    <div class="gd-bar" id="gd-bar-wrap" role="progressbar" aria-label="Share of the water quality volume handled"
+      aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span class="gd-bar-sd" id="gd-bar-sd"></span><span class="gd-bar-pr" id="gd-bar-pr"></span>
+    </div>
+    <div class="gd-tally-split"><span class="gd-key gd-key-sd"></span>site design <span class="gd-key gd-key-pr"></span>practices
+      <span id="gd-t-split"></span></div>
+  </div>
+
+  <nav class="gd-stepper" aria-label="Guided design steps">
+    <ol>
+      <li><button type="button" class="gd-step-btn" data-step="0"><span class="gd-num">1</span><span class="gd-lbl">Site</span></button></li>
+      <li><button type="button" class="gd-step-btn" data-step="1"><span class="gd-num">2</span><span class="gd-lbl">Protect what&rsquo;s there</span></button></li>
+      <li><button type="button" class="gd-step-btn" data-step="2"><span class="gd-num">3</span><span class="gd-lbl">Restore</span></button></li>
+      <li><button type="button" class="gd-step-btn" data-step="3"><span class="gd-num">4</span><span class="gd-lbl">Reduce</span></button></li>
+      <li><button type="button" class="gd-step-btn" data-step="4"><span class="gd-num">5</span><span class="gd-lbl">Treat what&rsquo;s left</span></button></li>
+      <li><button type="button" class="gd-step-btn" data-step="5"><span class="gd-num">6</span><span class="gd-lbl">Summary</span></button></li>
+    </ol>
+    <div class="gd-progress"><div class="gd-progress-track"><span id="gd-progress-bar"></span></div>
+      <p id="gd-progress" class="gd-progress-text" aria-live="polite"></p></div>
+  </nav>
+
+  <!-- Step 1 -->
+  <section class="card gd-step" data-step="0" aria-labelledby="gd-h-0">
+    <h3 id="gd-h-0" tabindex="-1">Step 1. Your site</h3>
+    <div class="gd-grid">
+      <div class="form-group"><label for="gd-name">Project name</label>
+        <input type="text" id="gd-name" placeholder="e.g. Prairie Ridge, phase 1"><div class="hint">Optional. Shows on the printout.</div></div>
+      <div class="form-group"><label for="gd-area">Total site area (ac)</label>
+        <input type="number" id="gd-area" min="0" step="0.1" value="10"><div class="hint">Everything inside the property line, including areas you keep natural.</div></div>
+      <div class="form-group"><label for="gd-county">County</label>
+        <select id="gd-county"><option value="__builtin">Central Iowa (calculator&rsquo;s built-in depths)</option></select>
+        <div class="hint" id="gd-rain-text"></div></div>
+      <div class="form-group"><label for="gd-hsg">Main soil group (HSG)</label>
+        <select id="gd-hsg"></select><div class="hint">From the NRCS Web Soil Survey. Used for the whole site.</div></div>
+      <div class="form-group"><label for="gd-existing">Land cover today</label>
+        <select id="gd-existing"></select><div class="hint">The site before development, for the existing-condition reference that detention is sized to. Natural areas you keep (step 2) are counted separately. Some programs require meadow or good pasture here; check local rules.</div></div>
+      <div class="form-group"><label for="gd-imp">Roofs and pavement after development (ac)</label>
+        <input type="number" id="gd-imp" min="0" step="0.1" value="3.5"><div class="hint">Buildings, streets, drives, walks and parking. <span id="gd-imp-pct"></span></div></div>
+      <div class="form-group"><label for="gd-tc-pre">Time of concentration today (min)</label>
+        <input type="number" id="gd-tc-pre" min="6" step="1" value="30"><div class="hint">Travel time for runoff from the farthest point. The Advanced tab has a helper.</div></div>
+      <div class="form-group"><label for="gd-tc-post">Time of concentration after development (min)</label>
+        <input type="number" id="gd-tc-post" min="6" step="1" value="15"><div class="hint">Used for both conventional and this design.</div></div>
+    </div>
+    <div id="gd-s1-note"></div>
+  </section>
+
+  <!-- Step 2 -->
+  <section class="card gd-step" data-step="1" aria-labelledby="gd-h-1" hidden>
+    <h3 id="gd-h-1" tabindex="-1">Step 2. Protect what&rsquo;s there <span class="proposed-tag">proposed</span></h3>
+    <p class="gd-lede">Areas kept out of grading keep their healthy soil. They count as 0% impervious and use natural-cover
+      curve numbers. In the conventional comparison they are graded to lawn.
+      <a href="../../site-design/natural-areas/#what-it-earns" target="_top">Natural area credit</a></p>
+    <div class="gd-grid">
+      <div class="form-group"><label for="gd-woods">Woods kept (ac)</label>
+        <input type="number" id="gd-woods" min="0" step="0.1" value="0"></div>
+      <div class="form-group"><label for="gd-woods-cond">Woods condition today</label>
+        <select id="gd-woods-cond"><option value="Poor">Poor (grazed, burned, invasive shrubs)</option>
+          <option value="Fair" selected>Fair</option><option value="Good">Good (litter and brush cover the soil)</option></select>
+        <div class="hint">TR-55 hydrologic condition. Used for today and, unless improved, after development.</div></div>
+      <div class="form-group gd-check"><label class="check-label" for="gd-tsi"><input type="checkbox" id="gd-tsi">
+        Timber stand improvement will be done</label><div class="hint" id="gd-tsi-hint"></div></div>
+      <div class="form-group"><label for="gd-prairie">Prairie or meadow kept (ac)</label>
+        <input type="number" id="gd-prairie" min="0" step="0.1" value="0"><div class="hint">Modeled as meadow.</div></div>
+      <div class="form-group"><label for="gd-wetland">Wetland kept (ac)</label>
+        <input type="number" id="gd-wetland" min="0" step="0.1" value="0"><div class="hint">Modeled as meadow (screening assumption). Do not route runoff into natural wetlands for credit.</div></div>
+      <div class="form-group"><label for="gd-buffer">Stream buffer kept (ac)</label>
+        <input type="number" id="gd-buffer" min="0" step="0.1" value="0"><div class="hint">Modeled as meadow.</div></div>
+    </div>
+    <p class="gd-conditions" id="gd-na-conditions"></p>
+    <div id="gd-s2-live"></div>
+  </section>
+
+  <!-- Step 3 -->
+  <section class="card gd-step" data-step="2" aria-labelledby="gd-h-2" hidden>
+    <h3 id="gd-h-2" tabindex="-1">Step 3. Restore</h3>
+    <h4>Soil quality restoration</h4>
+    <p class="gd-lede">Loosen compacted soil and put back topsoil with organic matter.
+      <a href="../../site-design/soil-quality-restoration/#what-it-earns" target="_top">What it earns</a></p>
+    <div class="gd-grid">
+      <div class="form-group"><label for="gd-sqr-ac">Lawn and open space restored (ac)</label>
+        <div class="gd-inline"><input type="number" id="gd-sqr-ac" min="0" step="0.1" value="0">
+          <button type="button" class="btn btn-sm btn-outline" id="gd-sqr-all">All of it</button></div>
+        <div class="hint">The rest of the lawn is left as graded. <span id="gd-lawn-avail"></span></div></div>
+      <div class="form-group"><label for="gd-sqr-depth">Restored topsoil depth</label>
+        <select id="gd-sqr-depth"><option value="None">None</option><option value="4-8 in">4 to 8 in</option>
+          <option value="8+ in" selected>8 in or more (strongly recommended)</option></select>
+        <div class="hint">At least 4 in counts as pervious; 8 in also stores runoff from roofs.</div></div>
+      <div class="form-group"><label for="gd-om">Organic matter of restored topsoil</label>
+        <select id="gd-om"></select><div class="hint">Sets the soil storage (7.03 Table C5-S6-6). Shared with the Assumptions tab.</div></div>
+      <div class="form-group"><label for="gd-prairie-conv">Turf or cropland converted to native prairie (ac)</label>
+        <input type="number" id="gd-prairie-conv" min="0" step="0.1" value="0">
+        <div class="hint">Part of the developed area planted to natives instead of lawn. Counts as meadow once established. <span class="proposed-tag">proposed</span></div></div>
+    </div>
+    <div id="gd-s3-live"></div>
+    <h4 style="margin-top:14px">Trees</h4>
+    <div class="gd-grid">
+      <div class="form-group"><label for="gd-tree-decid">New deciduous trees</label>
+        <input type="number" id="gd-tree-decid" min="0" step="1" value="0"></div>
+      <div class="form-group gd-tree-size" hidden><label for="gd-tree-decid-size">Deciduous mature size</label>
+        <select id="gd-tree-decid-size"></select></div>
+      <div class="form-group"><label for="gd-tree-ever">New evergreen trees</label>
+        <input type="number" id="gd-tree-ever" min="0" step="1" value="0"></div>
+      <div class="form-group gd-tree-size" hidden><label for="gd-tree-ever-size">Evergreen mature size</label>
+        <select id="gd-tree-ever-size"></select></div>
+      <div class="form-group"><label for="gd-tree-pres">Existing trees preserved</label>
+        <input type="number" id="gd-tree-pres" min="0" step="1" value="0"><div class="hint">Outside the natural areas in step 2.</div></div>
+    </div>
+    <p class="hint" id="gd-tree-hint"></p>
+  </section>
+
+  <!-- Step 4 -->
+  <section class="card gd-step" data-step="3" aria-labelledby="gd-h-3" hidden>
+    <h3 id="gd-h-3" tabindex="-1">Step 4. Reduce</h3>
+    <h4>Disconnect roofs and pavement <span class="proposed-tag">proposed</span></h4>
+    <p class="gd-lede">Send downspouts and pavement edges across restored lawn instead of into pipes. The lawn&rsquo;s spare
+      soil storage holds the runoff. <a href="../../site-design/disconnection/#what-it-earns" target="_top">Disconnection method</a></p>
+    <div class="gd-grid">
+      <div class="form-group"><label for="gd-disc-sf">Roofs and pavement draining onto restored lawn (sf)</label>
+        <input type="number" id="gd-disc-sf" min="0" step="100" value="0"><div class="hint" id="gd-disc-ac"></div></div>
+      <div class="form-group"><label for="gd-disc-recv">Restored lawn that runoff crosses (ac)</label>
+        <input type="number" id="gd-disc-recv" min="0" step="0.1" value="0"><div class="hint">Only the area sheet flow actually crosses. Part of the restored lawn in step 3.</div></div>
+    </div>
+    <div class="gd-limits"><strong>Credited only within these limits</strong> (proposed):
+      <ul id="gd-disc-limits"></ul>
+      <label class="check-label" for="gd-disc-ok"><input type="checkbox" id="gd-disc-ok" checked> The layout meets these limits</label>
+    </div>
+    <div id="gd-disc-result"></div>
+    <h4 style="margin-top:14px">Rainwater reuse</h4>
+    <p class="gd-lede">Water collected from roofs and used on site (irrigation, toilet flushing) between storms.
+      <a href="../../reuse/rainwater-harvesting/" target="_top">Rainwater harvesting</a>
+      <span class="hint" style="display:block">Counted as a reuse practice that keeps water; the manual&rsquo;s reuse credit is still open (C-065).</span></p>
+    <div class="gd-grid">
+      <div class="form-group"><label for="gd-rwh-cf">Volume used between storms (cf)</label>
+        <input type="number" id="gd-rwh-cf" min="0" step="10" value="0"></div>
+      <div class="form-group"><label for="gd-rwh-roof">Roof area draining to the tank (sf)</label>
+        <input type="number" id="gd-rwh-roof" min="0" step="100" value="0"><div class="hint">Not the same roof as above.</div></div>
+    </div>
+  </section>
+
+  <!-- Step 5 -->
+  <section class="card gd-step" data-step="4" aria-labelledby="gd-h-4" hidden>
+    <h3 id="gd-h-4" tabindex="-1">Step 5. Treat what&rsquo;s left</h3>
+    <p class="gd-live" id="gd-s5-left"></p>
+    <p class="gd-suggest"><span id="gd-suggest"></span>
+      <button type="button" class="btn btn-sm btn-outline" id="gd-add-suggested">Add bioretention sized for what is left</button></p>
+    <details class="gd-details"><summary>How the practices table works</summary>
+      <div class="hint practices-hint" style="margin:6px 0"></div></details>
+    <div id="gd-practices-wrap"></div>
+    <button type="button" class="btn btn-sm btn-outline" id="gd-add-practice" style="margin-top:6px">+ Add practice</button>
+    <div id="gd-prac-result" style="margin-top:10px"></div>
+  </section>
+
+  <!-- Step 6 -->
+  <section class="card gd-step gd-summary-step" data-step="5" aria-labelledby="gd-h-5" hidden>
+    <h3 id="gd-h-5" tabindex="-1">Step 6. Summary: conventional vs this design</h3>
+    <div id="gd-summary"></div>
+    <div class="gd-actions">
+      <button type="button" class="btn btn-primary" id="gd-print">Print summary</button>
+      <button type="button" class="btn btn-outline" id="gd-open-adv">Open in advanced view</button>
+      <span class="hint">Advanced view loads Pre-Development = existing, Scenario 1 = conventional, Scenario 2 = this design.</span>
+    </div>
+  </section>
+
+  <div class="gd-nav">
+    <button type="button" class="btn btn-outline" id="gd-back">&larr; Back</button>
+    <button type="button" class="btn btn-primary" id="gd-next">Next &rarr;</button>
+  </div>
+</div>
+
+<!-- ================================================================== -->
+<!-- TAB 1: INPUT (advanced) -->
+<!-- ================================================================== -->
+<div id="tab-input" class="tab-content">
+
+  <div class="card note-card" id="adv-loaded-note" hidden></div>
 
   <!-- How to use -->
   <div class="card guidance-card">
-    <h3>How to use this tool</h3>
+    <h3>Advanced: build the scenarios yourself</h3>
+    <p style="margin-bottom:8px">New to the calculator? Start on the <strong>Guided design</strong> tab, which builds these three
+      scenarios for you and can load them here with &ldquo;Open in advanced view&rdquo;.</p>
     <ol style="margin:0 0 0 18px;line-height:1.7">
       <li>Choose the methods below (the defaults follow the manual), then pick your county to fill the 24-hour rainfall depths. Each sub-area has its own hydrologic soil group.</li>
       <li>Define the Pre-Development scenario. This is the target everything is compared to.</li>
@@ -389,6 +585,7 @@
 <script src="js/detention.js"></script>
 <script src="js/canopy-credit.js"></script>
 <script src="js/ui.js"></script>
+<script src="js/guided.js"></script>
 <script src="js/main.js"></script>
 
 <!-- Populate reference tables on load -->

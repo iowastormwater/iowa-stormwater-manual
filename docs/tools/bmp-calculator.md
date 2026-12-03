@@ -12,6 +12,33 @@ stormwater practices (BMPs) do for runoff, and check the recharge and water qual
     for permits or construction. Size each practice with its own section of the manual. It is a draft
     for committee review: methods and values may change.
 
+## Guided design: design the site first
+
+The calculator opens on **Guided design**, six short steps that show what site design is worth in cubic feet before
+any practice is sized. A bar at the top shows the **water quality volume still to treat** and the **recharge volume
+still to keep**, compared with conventional development, and changes as you type.
+
+1. **Site:** area, county (fills the rainfall), soil group, land cover today, roofs and pavement, times of
+   concentration.
+2. **Protect what's there:** woods, prairie, wetland and stream buffer kept out of grading, and timber stand
+   improvement ([natural areas](../site-design/natural-areas.md), *proposed*).
+3. **Restore:** [soil quality restoration](../site-design/soil-quality-restoration.md) area and depth, prairie
+   conversion, new and preserved [trees](../site-design/trees.md).
+4. **Reduce:** roofs and pavement [disconnected](../site-design/disconnection.md) onto restored lawn (*proposed*;
+   credited only within the limits shown, and only what the soil can hold), and rainwater reuse.
+5. **Treat what's left:** the water quality and recharge volumes left for practices, rough practice sizes, and the
+   Practices table.
+6. **Summary:** existing condition, conventional and this design side by side: WQv, Rev, practice volume, curve
+   number, 1- and 10-year runoff and peak flow, and detention storage, with a one-line result such as "Site design
+   measures reduced the volume your practices must treat by 62% (18,445 cf)." Print it, or open it in the advanced
+   view.
+
+"Conventional" is the same development with no site design: natural areas graded to lawn, no soil restoration, no
+trees, no disconnection and no reuse. The guided mode uses the same calculations and method choices as the advanced
+view; **Open in advanced view** loads existing, conventional and this design into the three scenario cards. With the
+10-acre example on [Site design practices](../site-design/index.md#what-it-adds-up-to) it reproduces the page: WQv
+29,834 cf conventional and 16,562 cf with site design, 11,389 cf left for practices.
+
 ## Who it is for
 
 Engineers and city staff checking a concept plan, developers and builders comparing layouts, and
@@ -19,6 +46,7 @@ reviewers, board members or residents who want to see how much a better site des
 
 ## What it does
 
+- **Guided design** (above), then an **advanced view** for full control.
 - **Three scenarios.** A pre-development target and two post-development alternatives, for example
   conventional development and a design with soil restoration, trees and preserved woods.
 - **Runoff and peak flow** for the 1- to 500-year 24-hour storms, from NRCS TR-55 curve numbers and
@@ -33,13 +61,14 @@ reviewers, board members or residents who want to see how much a better site des
 
 ## Method choices and defaults
 
-The defaults follow the manual. Each choice is on the calculator's first tab, with a short
-explanation, so results can be compared with earlier runs or a local rule.
+The defaults follow the manual. Each choice is on the calculator's Advanced tab, with a short
+explanation, so results can be compared with earlier runs or a local rule. The guided mode uses the same choices.
 
 | Choice | Default | Alternative |
 | --- | --- | --- |
 | Recharge and water quality volume | **ISWMM 3.01:** Rev = {{ v('rev_impervious_factor', 'value') }} × impervious area × {{ v('rev_depth_in') }}. Open space without {{ v('sqr_min_depth_in') }} of restored soil counts as {{ v('unrestored_open_space_impervious_pct') }} impervious. If the full Rev is kept on site, the WQv for that area is met. A local {{ v('usc_rev_local_depth_in') }} depth can be chosen. | The calculator's original method: Rev 0.5 in and runoff reduction volume (RRv) 1.0 in, both from the runoff coefficient Rv; keeping the RRv meets the WQv. |
-| Soil restoration curve numbers | **Curve number credit:** 8 or 13 points off the lawn part of the cover for 4–8 in or 8 in or more of restored soil. | **TR-55 condition**, as in the IDALS design checklists: the lawn part of a lot is poor, fair or good open space depending on restoration depth. |
+| Soil restoration curve numbers | **Curve number credit:** 8 or 13 points off the lawn part of the cover for 4–8 in or 8 in or more of restored soil. | **TR-55 condition**, as in the IDALS design checklists: lawns, and the lawn part of a lot, are poor, fair or good open space depending on restoration depth. |
+| Soil storage credit | **Routed:** surplus storage in restored soil (beyond {{ v('wq_rainfall_in') }}) is credited only for roofs and pavement that drain across it, up to what it holds ([disconnection](../site-design/disconnection.md#what-it-earns), *proposed*). | **All surplus storage:** every restored area's surplus counts, as if roofs drained onto all of it (the calculator's original method). |
 | Tree credit | **Flat volume:** 10 cf per new deciduous tree, 20 cf per evergreen. | **Canopy interception** ([Section 8.4](../filtration/planters-tree-trenches.md#tree-canopy-interception-credit), from 7.04): interception depth ({{ v('tree_ic_deciduous_in') }} deciduous, {{ v('tree_ic_conifer_in') }} conifer) × mature canopy area ({{ v('tree_canopy_small_sf') }} to {{ v('tree_canopy_large_sf') }}). |
 
 ## How it accounts for the water quality volume
@@ -59,6 +88,9 @@ trains. For each practice the calculator:
    area meets the WQv of that area.
 5. Notes any practice that treats less than {{ v('treatment_min_pct_wqv') }} of its WQv, the IDALS
    spreadsheets' minimum-treatment rule, which is still under committee review.
+
+Each post-development scenario also has **Site design credits** (*proposed*): preserved trees
+({{ v('sd_tree_flat_preserved_cf') }} each) and roofs and pavement disconnected onto restored soil.
 
 For the whole site it then reports the WQv required, the share handled by soil restoration and trees,
 the share treated by practices, and what is still needed; and the Rev required, kept and whether it

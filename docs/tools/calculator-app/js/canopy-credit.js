@@ -105,9 +105,16 @@ TR55.Canopy.canopyInterceptionCredit = function (nDeciduous, sizeDeciduous, nEve
 /** Tree credit (cf) for a scenario, using the method chosen on the inputs tab. */
 TR55.Canopy.scenarioTreeCredit = function (params) {
   var m = (TR55.CONFIG.methods || {}).treeMethod || 'flat';
-  if (m === 'canopy') {
-    return TR55.Canopy.canopyInterceptionCredit(params.newDeciduous, params.sizeDeciduous || 'medium',
-      params.newEvergreen, params.sizeEvergreen || 'medium');
-  }
-  return TR55.Canopy.plantingVolumeCredit(params.newDeciduous, params.newEvergreen);
+  var planted = m === 'canopy'
+    ? TR55.Canopy.canopyInterceptionCredit(params.newDeciduous, params.sizeDeciduous || 'medium',
+        params.newEvergreen, params.sizeEvergreen || 'medium')
+    : TR55.Canopy.plantingVolumeCredit(params.newDeciduous, params.newEvergreen);
+  return planted + TR55.Canopy.preservedTreeCredit(params.preservedTrees);
+};
+
+/** Preserved existing trees (proposed flat credit per tree, cf). Trees inside a
+ *  credited natural area are not counted again. */
+TR55.Canopy.preservedTreeCredit = function (n) {
+  var c = TR55.CONFIG.treePlanting.preservedVolumeCf;
+  return Math.max(0, n || 0) * (c >= 0 ? c : 20);
 };

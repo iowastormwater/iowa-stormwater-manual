@@ -50,7 +50,9 @@ TR55.BMP.degradeHSG = function (hsg) {
  *  Applies to developed "lot" covers (residential/commercial/industrial/etc.),
  *  not the explicit "Open space — ..." or natural covers. */
 TR55.BMP.usesConditionBasis = function (coverType) {
-  if (coverType.indexOf('Open space') === 0) return false;
+  // Open space (lawns) is the cover the condition method was written for
+  // (manual SQR page, Method A): poor / fair / good by restoration depth.
+  if (coverType.indexOf('Open space') === 0) return true;
   var dev = TR55.COVER_GROUPS['Development'] || [];
   return dev.indexOf(coverType) >= 0;
 };
@@ -97,4 +99,17 @@ TR55.BMP.subareaCN = function (coverType, hsg, restorationLevel) {
     cn: cn, baseCN: baseCN, reduced: cn < baseCN,
     reduction: baseCN - cn, perviousFraction: pervFrac
   };
+};
+
+/**
+ * Curve number for a sub-area row as the inputs tab fills it: the soil group is
+ * dropped one level when the sub-area was not decompacted, then subareaCN.
+ * @returns {Object} subareaCN result plus { effHSG, degraded }
+ */
+TR55.BMP.rowCN = function (coverType, hsg, restorationLevel, decompacted) {
+  var effHSG = decompacted === false ? TR55.BMP.degradeHSG(hsg) : hsg;
+  var r = TR55.BMP.subareaCN(coverType, effHSG, restorationLevel || 'None');
+  r.effHSG = effHSG;
+  r.degraded = effHSG !== hsg;
+  return r;
 };

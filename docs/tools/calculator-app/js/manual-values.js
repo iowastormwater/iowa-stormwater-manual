@@ -16,6 +16,7 @@ TR55.Manual = {
   REGISTER_URL: '../../reference/design-values/',
   applied: {},        // id -> { id, name, value, units, status, conflict, builtIn, use }
   loaded: false,      // true once design values were applied from the register
+  values: {},         // the whole register as loaded (id -> {value, units, ...}), for text in the app
   rainfall: null,     // county rainfall JSON, once loaded
   ready: null         // Promise resolved when both fetches have settled
 };
@@ -59,6 +60,9 @@ TR55.Manual.MAP = [
     paths: [['topsoil', 'capacityPerInch', 'Silt loam', '8']] },
   { id: 'sqr_adjacent_divisor_in', use: 'Impervious runoff depth used to convert surplus soil storage to impervious area treated',
     paths: [['topsoil', 'adjacentDivisorIn']] },
+  { id: 'sd_tree_flat_deciduous_cf', use: 'Flat tree credit: each new deciduous tree (proposed)', paths: [['treePlanting', 'deciduousVolumeCf']] },
+  { id: 'sd_tree_flat_evergreen_cf', use: 'Flat tree credit: each new evergreen tree (proposed)', paths: [['treePlanting', 'evergreenVolumeCf']] },
+  { id: 'sd_tree_flat_preserved_cf', use: 'Flat tree credit: each preserved existing tree (proposed)', paths: [['treePlanting', 'preservedVolumeCf']] },
   { id: 'detention_storage_fs', use: 'Safety factor on the detention storage estimate', paths: [['detentionSafetyFactor']] },
   { id: 'db_vsvr_a', use: 'Detention storage curve (Type II shapes): constant a', coeff: 'C0', sign: 1 },
   { id: 'db_vsvr_b', use: 'Detention storage curve (Type II shapes): coefficient b', coeff: 'C1', sign: -1 },
@@ -126,6 +130,7 @@ function _fetchJson(url) {
 /** Fetch design values and county rainfall. Resolves (never rejects) when both settle. */
 TR55.Manual.load = function () {
   var pValues = _fetchJson(TR55.Manual.VALUES_URL).then(function (json) {
+    TR55.Manual.values = (json && json.values) || {};
     TR55.Manual.apply(json);
   }).catch(function () { /* fall back to built-in defaults */ });
   var pRain = _fetchJson(TR55.Manual.RAINFALL_URL).then(function (json) {
@@ -161,4 +166,18 @@ TR55.Manual.statusLabel = function (item) {
   if (item.status === 'conflict') return 'Under committee review' + (item.conflict ? ' (' + item.conflict + ')' : '');
   if (item.status === 'proposed') return 'Proposed';
   return 'Adopted';
+};
+
+/**
+ * A register value as text with its units ("6%", "1,000 sf"), for hints in the
+ * app; `fallback` (a number) is used when the register is not loaded.
+ */
+TR55.Manual.valueText = function (id, fallback, units) {
+  var item = TR55.Manual.values[id];
+  var v = item && isFinite(parseFloat(item.value)) ? parseFloat(item.value) : fallback;
+  var u = item && item.units !== undefined ? item.units : (units || '');
+  if (v === undefined || v === null) return '';
+  var txt = Number(v).toLocaleString('en-US');
+  if (!u) return txt;
+  return u === '%' ? txt + '%' : txt + ' ' + u;
 };

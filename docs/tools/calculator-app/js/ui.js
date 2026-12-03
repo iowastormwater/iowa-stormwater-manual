@@ -46,6 +46,8 @@ TR55.UI.initTabs = function () {
         tc.classList.remove('active');
       });
       document.getElementById(btn.dataset.tab).classList.add('active');
+      btns.forEach(function (b) { if (b === btn) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      if (btn.dataset.tab === 'tab-guided' && TR55.Guided && TR55.Guided.refresh) TR55.Guided.refresh();
     });
   });
 };
@@ -103,13 +105,10 @@ TR55.UI.buildScenarioCards = function () {
           '<select id="newtree-ever-size-' + s.key + '">' + sizeOpts('medium') + '</select></div>' +
       '</div>' +
       '<div class="hint tree-hint"></div>' +
+      TR55.UI.siteCreditsHtml(s.key) +
       '<h4 style="margin-top:16px">Practices (water quality volume)</h4>' +
       '<div class="hint practices-hint" style="margin-bottom:6px"></div>' +
-      '<div class="practices-wrap"><table class="practices-table" id="practices-' + s.key + '">' +
-        '<thead><tr><th>#</th><th style="min-width:210px">Practice type</th><th>Area draining to it (ac)</th>' +
-        '<th>Impervious % of that area</th><th>Volume provided (cf)<br><span style="text-transform:none;font-weight:400">storage/treatment volume below the overflow</span></th>' +
-        '<th>Retains volume?<br><span style="text-transform:none;font-weight:400">infiltrates or reuses</span></th>' +
-        '<th>Drains to</th><th></th></tr></thead><tbody></tbody></table></div>' +
+      TR55.UI.practicesTableHtml(s.key) +
       '<button class="btn btn-sm btn-outline" data-add-practice="' + s.key + '" style="margin-top:6px">+ Add Practice</button>';
 
     var card = document.createElement('div');
@@ -144,6 +143,36 @@ TR55.UI.buildScenarioCards = function () {
     btn.addEventListener('click', function () { TR55.UI.addPractice(btn.dataset.addPractice); });
   });
   TR55.UI.refreshMethodText();
+};
+
+// Practices table markup (scenario cards and the guided mode share it).
+TR55.UI.practicesTableHtml = function (key) {
+  return '<div class="practices-wrap"><table class="practices-table" id="practices-' + key + '">' +
+    '<thead><tr><th scope="col">#</th><th scope="col" style="min-width:210px">Practice type</th><th scope="col">Area draining to it (ac)</th>' +
+    '<th scope="col">Impervious % of that area</th><th scope="col">Volume provided (cf)<br><span style="text-transform:none;font-weight:400">storage/treatment volume below the overflow</span></th>' +
+    '<th scope="col">Retains volume?<br><span style="text-transform:none;font-weight:400">infiltrates or reuses</span></th>' +
+    '<th scope="col">Drains to</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead><tbody></tbody></table></div>';
+};
+
+// Site design credits on a post-development scenario card: preserved trees and
+// impervious disconnection (both proposed methods).
+TR55.UI.siteCreditsHtml = function (key) {
+  var id = function (n) { return n + '-' + key; };
+  return '<h4 style="margin-top:14px">Site design credits <span class="proposed-tag">proposed</span></h4>' +
+    '<div class="form-row">' +
+      '<div class="form-group" style="flex:1"><label for="' + id('pretree') + '">Preserved existing trees</label>' +
+        '<input type="number" id="' + id('pretree') + '" value="0" min="0" step="1">' +
+        '<div class="hint">Not inside a credited natural area. <a href="../../site-design/trees/#preserved-trees-proposed" target="_top">Trees</a></div></div>' +
+      '<div class="form-group" style="flex:1.2"><label for="' + id('disc-imp') + '">Roofs and pavement disconnected (sf)</label>' +
+        '<input type="number" id="' + id('disc-imp') + '" value="0" min="0" step="100"></div>' +
+      '<div class="form-group" style="flex:1.2"><label for="' + id('disc-recv') + '">Restored soil receiving it (ac)</label>' +
+        '<input type="number" id="' + id('disc-recv') + '" value="0" min="0" step="0.1"></div>' +
+      '<div class="form-group" style="flex:1"><label for="' + id('disc-depth') + '">Its restored depth</label>' +
+        '<select id="' + id('disc-depth') + '"><option value="8+ in">8 in or more</option><option value="4-8 in">4 to 8 in</option></select></div>' +
+      '<div class="form-group" style="flex:1.2;display:flex;align-items:end"><label class="check-label" for="' + id('disc-ok') + '">' +
+        '<input type="checkbox" id="' + id('disc-ok') + '" checked> Meets the disconnection limits</label></div>' +
+    '</div>' +
+    '<div class="hint disc-hint"></div>';
 };
 
 // ---------------------------------------------------------------------------
@@ -309,7 +338,7 @@ TR55.UI.buildMethodsCard = function () {
     '<p><strong>Curve number credit</strong> (the calculator&rsquo;s method): start from the textbook curve number for the ' +
       'cover and take ' + sr['4-8 in'] + ' points (4&ndash;8 in of restored soil) or ' + sr['8+ in'] + ' points (8 in or ' +
       'more) off its lawn (pervious) part. <strong>TR-55 condition</strong> (as in the IDALS design checklists and ' +
-      'spreadsheets): treat the lawn part of a developed lot as poor (no restoration), fair (4&ndash;8 in) or good (8 in ' +
+      'spreadsheets): treat lawns, and the lawn part of a developed lot, as poor (no restoration), fair (4&ndash;8 in) or good (8 in ' +
       'or more) open space, then combine it with the paved part. It assumes graded soil is poor unless restored, so ' +
       'unrestored lots get higher curve numbers. Both change runoff and peak flow, not the water quality volume.</p></div>';
 
@@ -327,6 +356,21 @@ TR55.UI.buildMethodsCard = function () {
       f(sf.small, 0) + ' sf to large ' + f(sf.large, 0) + ' sf). A large deciduous tree earns about ' + f(bigD, 0) +
       ' cf and a large conifer about ' + f(bigC, 0) + ' cf. Only trees within 20 ft of pavement or roofs, with enough ' +
       'soil, qualify.</p></div>';
+
+  // 4. Soil storage credit
+  var sc = m.soilStorageCredit || 'routed';
+  html += '<div class="method-box"><h4>Soil storage credit</h4>' +
+    '<label class="method-opt"><input type="radio" name="m-soilcredit" value="routed"' + ck(sc, 'routed') + '>' +
+      '<span>Only for roofs and pavement routed onto restored soil <span class="method-default">(default)</span></span></label>' +
+    '<label class="method-opt"><input type="radio" name="m-soilcredit" value="all"' + ck(sc, 'all') + '>' +
+      '<span>All surplus storage on the site (calculator&rsquo;s original)</span></label>' +
+    '<p><strong>Routed</strong> (manual <a href="../../site-design/soil-quality-restoration/#soil-storage-credit-for-adjacent-impervious-area" target="_top">7.03 soil storage credit</a>; ' +
+      '<a href="../../site-design/disconnection/" target="_top">disconnection method</a> <span class="proposed-tag">proposed</span>): ' +
+      'restored topsoil holds water beyond the ' + c.topsoil.directRainfallInches + ' in that falls on it. That surplus is ' +
+      'credited only for roofs and pavement that drain across it as sheet flow; enter them under Site design credits on ' +
+      'each scenario. Surplus storage in one place cannot offset runoff that leaves the site elsewhere. ' +
+      '<strong>All surplus storage:</strong> every restored sub-area&rsquo;s surplus counts, as if roofs and pavement drain ' +
+      'onto all of it.</p></div>';
 
   html += '</div>';
 
@@ -355,6 +399,9 @@ TR55.UI.buildMethodsCard = function () {
   });
   el.querySelectorAll('input[name="m-tree"]').forEach(function (r) {
     r.addEventListener('change', function () { TR55.CONFIG.methods.treeMethod = r.value; TR55.UI.refreshMethodText(); });
+  });
+  el.querySelectorAll('input[name="m-soilcredit"]').forEach(function (r) {
+    r.addEventListener('change', function () { TR55.CONFIG.methods.soilStorageCredit = r.value; TR55.UI.refreshMethodText(); });
   });
   document.getElementById('m-pretreat-cap').addEventListener('change', function () {
     var v = parseFloat(this.value);
@@ -390,6 +437,18 @@ TR55.UI.refreshMethodText = function () {
     'Set <strong>Retains volume</strong> to Yes when the practice soaks the water into the ground or reuses it; that volume ' +
     'also counts toward the recharge volume, and a practice that keeps ' + target + ' of its area meets the WQv of that area.';
   document.querySelectorAll('.practices-hint').forEach(function (h) { h.innerHTML = pHint; });
+
+  var dHint = (m.soilStorageCredit === 'all')
+    ? 'Soil storage credit method: <strong>all surplus storage</strong>, so the disconnection entries above are not used; ' +
+      'every restored sub-area&rsquo;s surplus storage is credited. Preserved trees still count.'
+    : 'Disconnection (<a href="../../site-design/disconnection/" target="_top">proposed method</a>): roofs and pavement that ' +
+      'drain as sheet flow across restored soil. The soil holds what its surplus storage allows (beyond the ' +
+      c.topsoil.directRainfallInches + ' in of rain on it); the rest goes to the practices below. Limits: receiving slope ' +
+      TR55.Manual.valueText('sqr_adjacent_max_slope_pct', 6, '%') + ' or less, sheet flow, no flow across walks or drives, ' +
+      'at most ' + TR55.Manual.valueText('sd_disc_roof_max_sf_per_downspout', 1000, 'sf') + ' of roof per downspout. ' +
+      'Preserved trees: ' + (c.treePlanting.preservedVolumeCf) + ' cf each (proposed flat credit).';
+  document.querySelectorAll('.disc-hint').forEach(function (h) { h.innerHTML = dHint; });
+  if (TR55.Guided && TR55.Guided.refresh) TR55.Guided.refresh();
 };
 
 // ---------------------------------------------------------------------------
@@ -543,10 +602,9 @@ TR55.UI.updateCN = function (row) {
 
   // Effective soil group: dropped one level if this sub-area was not decompacted.
   var decompacted = decompSel ? decompSel.value === 'yes' : true;
-  var effHSG = decompacted ? baseHSG : TR55.BMP.degradeHSG(baseHSG);
-  var degraded = effHSG !== baseHSG;
-
-  var result = TR55.BMP.subareaCN(coverType, effHSG, restoreLevel);
+  var result = TR55.BMP.rowCN(coverType, baseHSG, restoreLevel, decompacted);
+  var effHSG = result.effHSG;
+  var degraded = result.degraded;
   if (result.cn !== null) {
     cnInput.value = result.cn;
     if (degraded && result.reduced) {
@@ -881,8 +939,21 @@ TR55.UI.readScenarioParams = function (scenario) {
     newEvergreen: everEl ? (parseInt(everEl.value) || 0) : 0,
     sizeDeciduous: decidSz ? decidSz.value : 'medium',
     sizeEvergreen: everSz ? everSz.value : 'medium',
+    preservedTrees: numVal('pretree-' + scenario, true),
+    disconnect: document.getElementById('disc-imp-' + scenario) ? {
+      impSf: numVal('disc-imp-' + scenario),
+      receivingAc: numVal('disc-recv-' + scenario),
+      restoration: document.getElementById('disc-depth-' + scenario).value,
+      meetsLimits: document.getElementById('disc-ok-' + scenario).checked
+    } : null,
     practices: TR55.UI.readPractices(scenario)
   };
+  function numVal(id, isInt) {
+    var el = document.getElementById(id);
+    if (!el) return 0;
+    var v = isInt ? parseInt(el.value, 10) : parseFloat(el.value);
+    return v > 0 ? v : 0;
+  }
 };
 
 // ---------------------------------------------------------------------------
@@ -1070,6 +1141,34 @@ TR55.UI.buildGapSection = function (ref, posts) {
   return html;
 };
 
+// Screening detention storage (cf) for one scenario and storm: TR-55 Ch. 6 storage
+// to bring its peak to the pre-development peak, times the safety factor, less the
+// tree retention credit, rounded to 100 cf. Shared with the guided mode.
+TR55.UI.detentionCf = function (e, refPeriod, rp) {
+  var p = e.res.periods[rp];
+  if (!p || !refPeriod) return 0;
+  var sf = TR55.CONFIG.detentionSafetyFactor || 1;
+  var det = TR55.Detention.requiredStorage(p.qp, refPeriod.qp, p.vol.cubicFeet, e.params.stormType);
+  var netCf = Math.max(0, det.storageCubicFeet * sf - (e.treeCreditCf || 0));
+  return Math.round(netCf / 100) * 100;
+};
+
+// Rainfall adjustment factors, applied to each entry's params in place. For each storm:
+//   depth x climateFactor x (1 + climateUpliftPct[storm]/100) x (post-dev ? proposedFactor : 1)
+TR55.UI.applyRainfallFactors = function (entries) {
+  var rf = TR55.CONFIG.rainfall || {};
+  var climate = rf.climateFactor || 1;
+  var proposed = rf.proposedFactor || 1;
+  var uplift = rf.climateUpliftPct || {};
+  entries.forEach(function (e) {
+    var scenMult = climate * (e.meta.ref ? 1 : proposed);
+    for (var rp in e.params.rainfall) {
+      var up = 1 + ((uplift[rp] || 0) / 100);
+      e.params.rainfall[rp] = e.params.rainfall[rp] * scenMult * up;
+    }
+  });
+};
+
 // --- Structural control (detention) screening ------------------------------
 TR55.UI.buildDetentionSection = function (ref, posts) {
   if (!ref) {
@@ -1095,12 +1194,7 @@ TR55.UI.buildDetentionSection = function (ref, posts) {
     if (!rpd) return;
     html += '<tr><td>' + rp + '</td>';
     posts.forEach(function (e) {
-      var p = e.res.periods[rp];
-      var det = TR55.Detention.requiredStorage(p.qp, rpd.qp, p.vol.cubicFeet, e.params.stormType);
-      // Apply safety factor, then credit newly planted tree retention, round to 100 cf.
-      var required = det.storageCubicFeet * sf;
-      var netCf = Math.max(0, required - (e.treeCreditCf || 0));
-      netCf = Math.round(netCf / 100) * 100;
+      var netCf = TR55.UI.detentionCf(e, rpd, rp);
       html += '<td>' + (netCf > 0
         ? TR55.UI.formatNum(netCf / 43560, 3) +
           ' <span class="hint">(' + TR55.UI.formatNum(netCf, 0) + ' cf)</span>'
@@ -1113,7 +1207,8 @@ TR55.UI.buildDetentionSection = function (ref, posts) {
   if (anyCredit) {
     var notes = posts.filter(function (e) { return e.treeCreditCf > 0; }).map(function (e) {
       return e.name + ': ' + TR55.UI.formatNum(e.treeCreditCf, 0) + ' cf (' +
-        e.params.newDeciduous + ' deciduous + ' + e.params.newEvergreen + ' evergreen)';
+        e.params.newDeciduous + ' deciduous + ' + e.params.newEvergreen + ' evergreen' +
+        (e.params.preservedTrees ? ' new, ' + e.params.preservedTrees + ' preserved' : '') + ')';
     });
     html += '<p class="hint" style="margin-top:6px">Tree planting retention applied. ' + notes.join('; ') + '.</p>';
   }
@@ -1129,6 +1224,9 @@ TR55.UI.computeWQ = function (entries) {
   if (live.length === 0) return;
   var wqStorm = TR55.UI.WQ_STORM;
   if (!live[0].res.periods[wqStorm]) wqStorm = TR55.UI.DESIGN_STORM;
+  live.forEach(function (e) {
+    if (e.treeCreditCf === undefined) e.treeCreditCf = e.meta.ref ? 0 : TR55.Canopy.scenarioTreeCredit(e.params);
+  });
 
   // Required volumes use the ISWMM small-storm runoff coefficient Rv (the raw
   // curve-number equation under-predicts small storms). Soil restoration + trees
@@ -1157,11 +1255,16 @@ TR55.UI.computeWQ = function (entries) {
     e.baseImpPct = TR55.WQ.imperviousFraction(e.params.subareas || []);
     // Recharge volume and WQv accounting with soil restoration, trees and the
     // Practices table (ISWMM 3.01 by default; original method selectable).
-    e.acct = TR55.WQ.siteAccounting(e.params, e.infil.totalCf, e.meta.ref ? [] : (e.params.practices || []));
+    // The soil storage credit follows the method chosen (routed onto restored soil,
+    // default; or all surplus storage). TR55.WQ.scenarioAccounting is shared with
+    // the guided mode, so both give the same numbers.
+    var sa = TR55.WQ.scenarioAccounting(e.params, e.meta.ref, e.treeCreditCf || 0);
+    e.soilCredit = sa.soil;
+    e.acct = sa.acct;
     e.usRev = e.acct.revRequired;
     e.revNeed = Math.max(0, e.acct.revRequired - e.acct.retainedCf);
     e.wqvAcct = e.acct;
-    e.savings = e.meta.ref ? null : TR55.WQ.siteDesignSavings(e.params, e.treeCreditCf || 0);
+    e.savings = sa.savings;
     e.rrvMet = e.acct.targetMet;
     e.wqvNeed = e.acct.stillNeeded;
     // Water-quality peak flow (adjusted curve number, gross, for sizing
@@ -1225,6 +1328,7 @@ TR55.UI.buildWQvCallout = function (posts) {
         'designed for about ' + tss + '% total suspended solids removal' +
         (a.practices.length ? '' : ' (no practices entered yet)') + '.';
     }
+    html += TR55.UI.buildDisconnectionLine(e);
     html += TR55.UI.buildSavingsLine(e);
     a.warnings.forEach(function (w) { html += '<div class="practice-warn">' + w + '</div>'; });
     html += '<br><span class="hint">Water quality peak flow ' + f(e.wqPeak.peak, 2) + ' cfs (adjusted ' +
@@ -1249,6 +1353,26 @@ TR55.UI.buildWQvCallout = function (posts) {
     'to remove that pollutant. Size each practice using its own section of the manual. This tool ' +
     'checks volumes; it does not design the practice.</div>';
   return html;
+};
+
+// --- Impervious disconnection (soil storage credit routed onto restored soil) ---
+TR55.UI.buildDisconnectionLine = function (e) {
+  var sc = e.soilCredit, f = TR55.UI.formatNum;
+  if (!sc || sc.method !== 'routed') return '';
+  var d = sc.disc;
+  if (!d) {
+    var restored = (e.params.subareas || []).some(function (sa) { return sa.restoration && sa.restoration !== 'None'; });
+    return restored ? '<div class="hint" style="margin-top:4px">Restored soil earns a storage credit only for roofs and ' +
+      'pavement routed onto it; none entered (Site design credits on the scenario card).</div>' : '';
+  }
+  if (!d.meetsLimits) {
+    return '<div class="practice-warn">Disconnection not credited: the &ldquo;meets the disconnection limits&rdquo; box is not ticked.</div>';
+  }
+  return '<div class="hint" style="margin-top:4px">Disconnection <span class="proposed-tag">proposed</span>: ' +
+    f(d.impSf, 0) + ' sf of roofs and pavement onto ' + f(d.receivingAc, 2) + ' ac of restored soil (' +
+    f(d.excessIn, 2) + ' in surplus storage; it can take up to ' + f(d.maxImpSf, 0) + ' sf). Held in the soil: ' +
+    f(d.heldWqvCf, 0) + ' cf of WQv and ' + f(d.heldRevCf, 0) + ' cf of Rev' +
+    (d.fullyTreated ? ' (fully treated).' : ' (partly treated; the rest goes to practices).') + '</div>';
 };
 
 // --- What site design saved (soil restoration and trees vs none) -----------
@@ -2476,10 +2600,16 @@ TR55.UI.runValidation = function () {
   //   With:    38% → WQv = 0.392 × 1.25 × 3630 = 1,778.7 cf; soil holds (0.24×8 − 1.25) × 0.62 × 3630 = 1,507.9 cf
   //            ≥ Rev 0.95 × 0.38 × 3630 = 1,310.4 cf → met, practices need 0
   //   Without: 69% → WQv = 0.671 × 1.25 × 3630 = 3,044.7 cf, all for practices
+  // (Written for the calculator's original soil storage credit: all surplus storage counts.)
+  C.methods.soilStorageCredit = 'all';
   var sv = TR55.WQ.siteDesignSavings({ totalArea: 1, subareas: [
     { coverType: 'Residential 1/4 acre (38% imp)', area: 1, baseHSG: 'B', restoration: '8+ in' }] }, 0);
   check('Site design saved: WQv 3,045 − 1,779 = 1,266 cf lower', sv.wqvSaved, 1266.0, 0.002);
   check('Site design saved: practices must provide 3,045 cf less (100%)', sv.practiceSaved, 3044.7, 0.002);
+  C.methods.soilStorageCredit = 'routed';
+
+  // ===================== Guided design and site design credits ==============
+  if (TR55.Guided) TR55.UI.guidedValidation(check, results, C);
 
   TR55.CONFIG = JSON.parse(_saved);
 
@@ -2493,6 +2623,144 @@ TR55.UI.runValidation = function () {
   });
   html += '<p style="margin-top:12px;font-weight:600">' + passCount + '/' + results.length + ' tests passed</p>';
   container.innerHTML = html;
+};
+
+// Tests for the guided mode and the site design credits (called from
+// runValidation with CONFIG pinned; CONFIG is restored by the caller).
+TR55.UI.guidedValidation = function (check, results, C) {
+  var G = TR55.Guided;
+  var reg = function (id, fb) {
+    var it = TR55.Manual.values && TR55.Manual.values[id];
+    var v = it ? parseFloat(it.value) : NaN;
+    return isFinite(v) ? v : fb;
+  };
+  C.topsoil.somPercent = 5; C.topsoil.capacityPerInch['Silt loam'][5] = 0.28;
+  C.topsoil.sqrDepthInches = { 'None': 0, '4-8 in': 4, '8+ in': 8 }; C.topsoil.adjacentDivisorIn = 1.1875;
+  C.methods.soilStorageCredit = 'routed'; C.methods.treeMethod = 'flat';
+  C.treePlanting.deciduousVolumeCf = 10; C.treePlanting.evergreenVolumeCf = 20; C.treePlanting.preservedVolumeCf = 20;
+  C.rainfall.climateFactor = 1; C.rainfall.proposedFactor = 1;
+  TR55.RETURN_PERIODS.forEach(function (rp) { C.rainfall.climateUpliftPct[rp] = 0; });
+  C.detentionSafetyFactor = 1.15;
+
+  // Disconnection (soil storage credit), 8 in at 5% organic matter: 0.28 × 8 − 1.25 = 0.99 in surplus.
+  // Roof 2,400 sf onto a 3,000 sf yard: can take 3,000 × 0.99 / 1.1875 = 2,501 sf, so the whole
+  // roof WQv 2,400 × 1.1875 / 12 = 237.5 cf is held (manual: 238 cf).
+  var d1 = TR55.WQ.disconnectionCredit(2400, 3000 / 43560, '8+ in');
+  results.push({ name: 'Disconnection: 2,400 sf roof onto 3,000 sf restored yard is fully treated',
+    pass: d1.fullyTreated, actual: d1.maxImpSf, expected: 2501 });
+  check('Disconnection: roof WQv held in the yard = 2,400 × 1.1875 / 12 = 237.5 cf', d1.heldWqvCf, 237.5, 0.001);
+  // Parking 12,000 sf onto a 6,000 sf strip: partial; held = 6,000 × 0.99 / 12 = 495 cf (the manual
+  // shows 485 cf because its 8 in profile stores 2.22 in, from unrounded per-inch values).
+  var d2 = TR55.WQ.disconnectionCredit(12000, 6000 / 43560, '8+ in');
+  check('Disconnection partial: 12,000 sf pavement onto 6,000 sf strip holds 6,000 × 0.99 / 12 = 495 cf', d2.heldWqvCf, 495, 0.001);
+  var rest = { totalArea: 1, subareas: [{ coverType: 'Open space — Good (grass >75%)', area: 1, baseHSG: 'B', restoration: '8+ in' }] };
+  var routed0 = TR55.WQ.soilCredit(rest, 0).wqvCf;
+  C.methods.soilStorageCredit = 'all';
+  var all0 = TR55.WQ.soilCredit(rest, 0).wqvCf;
+  C.methods.soilStorageCredit = 'routed';
+  results.push({ name: 'Soil storage credit, routed: restored lawn with nothing routed onto it earns 0 cf (all-surplus method: ' +
+    Math.round(all0) + ' cf)', pass: routed0 === 0 && Math.abs(all0 - 0.99 * 3630) < 1, actual: routed0, expected: 0 });
+  check('Preserved trees (proposed flat credit): 3 × 20 cf = 60 cf',
+    TR55.Canopy.scenarioTreeCredit({ newDeciduous: 0, newEvergreen: 0, preservedTrees: 3 }), 60, 0.001);
+  C.jurisdiction.openSpaceConditionBasis = 'condition';
+  check('Condition basis on lawn (open space), HSG B: none → poor 79',
+    TR55.BMP.subareaCN('Open space — Good (grass >75%)', 'B', 'None').cn, 79, 0.001);
+  check('Condition basis on lawn (open space), HSG B: 8 in → good 61',
+    TR55.BMP.subareaCN('Open space — Good (grass >75%)', 'B', '8+ in').cn, 61, 0.001);
+
+  if (!G || !G.compute) return;
+
+  // Worked example, Site design practices page: 10 ac, HSG B, 3.5 ac roofs and pavement, 1 ac woods
+  // kept (fair), 5.5 ac lawn restored 8 in at 5% OM, 1.2 ac of roofs onto 2.0 ac of it. TR-55
+  // condition curve numbers, central Iowa 24-hour rainfall from the register.
+  var P1 = reg('rainfall_24hr_1yr_central_in', 2.67), P10 = reg('rainfall_24hr_10yr_central_in', 4.46);
+  var we = { name: '', area: 10, hsg: 'B', existing: 'Cultivated — Straight row, good', impAc: 3.5, tcPre: 30, tcPost: 15,
+    woodsAc: 1, woodsCond: 'Fair', tsi: false, prairieAc: 0, wetlandAc: 0, bufferAc: 0,
+    sqrAc: 5.5, sqrDepth: '8+ in', prairieConvAc: 0, newDecid: 0, newEver: 0, sizeDecid: 'medium', sizeEver: 'medium',
+    preservedTrees: 0, discSf: 1.2 * 43560, discRecvAc: 2, discOk: true, rwhCf: 0, rwhRoofSf: 0, practices: [],
+    rainfall: { '1-yr': P1, '10-yr': P10 }, stormType: 'II' };
+  var run = G.compute(we);
+  var cv = run.entries[1], ds = run.entries[2];
+  check('Worked example: conventional WQv = 29,834 cf', cv.acct.wqvRequired, 29834, 0.01);
+  check('Worked example: site design WQv = 16,562 cf (44% less)', ds.acct.wqvRequired, 16562, 0.01);
+  check('Worked example: conventional Rev = 23,277 cf', cv.acct.revRequired, 23277, 0.01);
+  check('Worked example: site design Rev = 12,070 cf', ds.acct.revRequired, 12070, 0.01);
+  check('Worked example: roof WQv held in the restored lawn = 5,173 cf', ds.soilCredit.disc.heldWqvCf, 5173, 0.01);
+  check('Worked example: roof Rev held in the restored lawn = 4,138 cf', ds.soilCredit.disc.heldRevCf, 4138, 0.01);
+  check('Worked example: WQv left for practices = 16,562 − 5,173 = 11,389 cf', ds.savings.practiceNeedWith, 11389, 0.01);
+  check('Worked example: Rev left to retain downstream = 12,070 − 4,138 = 7,932 cf',
+    ds.savings.withSD.revRequired - ds.savings.withSD.retainedCf, 7932, 0.01);
+  check('Worked example: practices shrink by 29,834 − 11,389 = 18,445 cf (62%)',
+    cv.savings.practiceNeedWith - ds.savings.practiceNeedWith, 18445, 0.01);
+  check('Worked example: composite curve number, conventional 85.7', cv.res.CN, 85.65, 0.01);
+  check('Worked example: composite curve number, site design 73.9', ds.res.CN, 73.85, 0.01);
+  check('Worked example: 10-yr runoff, site design ≈ 70,500 cf', ds.res.periods['10-yr'].vol.cubicFeet, 70500, 0.01);
+  check('Worked example: 1-yr runoff, site design ≈ 25,600 cf', ds.res.periods['1-yr'].vol.cubicFeet, 25600, 0.01);
+  // The page rounds the conventional curve number (85.65) to 86 before the runoff equation. At 86 the
+  // engine reproduces the page; the calculator itself uses 85.65 unrounded, which is 1.1% (10-yr) and
+  // 1.7% (1-yr) lower, so those two are checked within 2%.
+  var cnR = Math.round(cv.res.CN);
+  check('Worked example: 1-yr runoff, conventional, at the page\'s rounded CN 86 = 50,200 cf',
+    TR55.Engine.runoffDepth(P1, cnR) * 10 * 3630, 50200, 0.01);
+  check('Worked example: 10-yr runoff, conventional, at the page\'s rounded CN 86 = 107,700 cf',
+    TR55.Engine.runoffDepth(P10, cnR) * 10 * 3630, 107700, 0.01);
+  check('Worked example: 1-yr runoff, conventional, unrounded CN 85.65 ≈ 50,200 cf within 2%',
+    cv.res.periods['1-yr'].vol.cubicFeet, 50200, 0.02);
+  check('Worked example: 10-yr runoff, conventional, unrounded CN 85.65 ≈ 107,700 cf within 2%',
+    cv.res.periods['10-yr'].vol.cubicFeet, 107700, 0.02);
+  we.tsi = true;
+  check('Worked example with timber stand improvement (woods good): composite curve number 73.4',
+    G.compute(we).entries[2].res.CN, 73.4, 0.002);
+
+  // Guided = advanced for the same inputs: load the guided answers into the scenario cards,
+  // read them back the way Calculate & Compare does, and compare every result.
+  C.jurisdiction.openSpaceConditionBasis = 'credit';
+  var rain = {}; for (var rp in TR55.IOWA_RAINFALL) rain[rp] = TR55.IOWA_RAINFALL[rp];
+  var rich = { name: 'Test', area: 12, hsg: 'C', existing: 'Pasture — Fair', impAc: 4, tcPre: 35, tcPost: 14,
+    woodsAc: 1.5, woodsCond: 'Poor', tsi: true, prairieAc: 0.5, wetlandAc: 0.3, bufferAc: 0.4,
+    sqrAc: 3, sqrDepth: '8+ in', prairieConvAc: 0.6, newDecid: 10, newEver: 4, sizeDecid: 'large', sizeEver: 'small',
+    preservedTrees: 5, discSf: 30000, discRecvAc: 1.2, discOk: true, rwhCf: 1500, rwhRoofSf: 8000,
+    practices: [
+      { row: 1, type: 'forebay', area: 3, impPct: null, volume: 400, retains: false, drainsTo: 1 },
+      { row: 2, type: 'bioretention', area: 3, impPct: null, volume: 5000, retains: false, drainsTo: -1 }],
+    rainfall: rain, stormType: 'MSE3' };
+  var snap0 = G.readAdvanced();
+  var g = G.compute(rich);
+  var adv = null, err = null;
+  try {
+    G.writeAdvanced(G.toSnapshot(rich));
+    adv = TR55.UI.SCENARIOS.map(function (s) {
+      return { meta: s, params: TR55.UI.readScenarioParams(s.key), name: s.name, res: null };
+    });
+    TR55.UI.applyRainfallFactors(adv);
+    adv.forEach(function (e) { e.res = TR55.Engine.calculateScenario(e.params); });
+    TR55.UI.computeWQ(adv);
+  } catch (ex) { err = ex; }
+  G.writeAdvanced(snap0);
+  var names = ['Existing (pre-development)', 'Conventional (Scenario 1)', 'This design (Scenario 2)'];
+  [0, 1, 2].forEach(function (i) {
+    var a = g.entries[i], b = adv && adv[i];
+    var keys = [], worst = err ? Infinity : 0;
+    if (b) {
+      var pairs = [
+        ['CN', a.res.CN, b.res.CN], ['1-yr runoff', a.res.periods['1-yr'].vol.cubicFeet, b.res.periods['1-yr'].vol.cubicFeet],
+        ['10-yr peak', a.res.periods['10-yr'].qp, b.res.periods['10-yr'].qp], ['100-yr peak', a.res.periods['100-yr'].qp, b.res.periods['100-yr'].qp],
+        ['WQv', a.acct.wqvRequired, b.acct.wqvRequired], ['Rev', a.acct.revRequired, b.acct.revRequired],
+        ['WQv still needed', a.acct.stillNeeded, b.acct.stillNeeded], ['kept', a.acct.retainedCf, b.acct.retainedCf],
+        ['tree credit', a.treeCreditCf, b.treeCreditCf], ['practice need after site design', a.savings ? a.savings.practiceNeedWith : 0,
+          b.savings ? b.savings.practiceNeedWith : 0]];
+      if (i > 0) pairs.push(['10-yr detention', TR55.UI.detentionCf(a, g.entries[0].res.periods['10-yr'], '10-yr'),
+        TR55.UI.detentionCf(b, adv[0].res.periods['10-yr'], '10-yr')]);
+      pairs.forEach(function (p) {
+        var dlt = Math.abs(p[1] - p[2]) / Math.max(1, Math.abs(p[1]));
+        if (dlt > 1e-9) keys.push(p[0]);
+        worst = Math.max(worst, dlt);
+      });
+    }
+    results.push({ name: 'Guided = advanced, same inputs: ' + names[i] + ' (curve number, runoff, peaks, WQv, Rev, credits' +
+      (i ? ', detention' : '') + ')' + (keys.length ? ' differs in ' + keys.join(', ') : '') + (err ? ' error: ' + err.message : ''),
+      pass: !err && worst <= 1e-9, actual: worst, expected: 0 });
+  });
 };
 
 // ---------------------------------------------------------------------------

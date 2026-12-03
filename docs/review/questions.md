@@ -74,3 +74,10 @@ Section numbers in brackets are the original ISWMM sections.
 54. **Detention storage constant:** the manual's storage estimate uses 0.683 as the first coefficient (Vs/Vr = 0.683 − 1.43r + 1.64r² − 0.804r³); TR-55 publishes 0.682. Typo in the manual, or intended? *Default: the calculator uses the manual's 0.683; results differ by about 0.1%.*
 55. **Rev met by one practice:** when a single practice keeps the full Rev of its own drainage area, the calculator credits the whole WQv of that area (reading of 3.01: "if the full Rev is retained, the WQv for that area is met"). Correct reading? *Default: yes.*
 56. **30% minimum treatment** (IDALS spreadsheets): should a practice treating less than 30% of its area's WQv earn no credit, or just get a warning? *Default: warning only.*
+
+### Site design credits (added 2026-12-03)
+57. **Soil quality restoration curve number (C-153):** TR-55 open space poor / fair / good by restoration depth (IDALS checklists), or the calculator's 8- and 13-point credit? The two start from different baselines. *Default: offer both in the calculator; TR-55 condition method in the text.*
+58. **Tree credit method and scope (C-154):** 7.04 canopy interception (about 4 to 24 cf per tree, within the set distance of impervious surface), the flat 10 / 20 cf per tree, or both? Should trees anywhere on the site earn credit, or only those near impervious surfaces? *Default: both methods; credit only within the 7.04 distance.*
+59. **Natural area thresholds (proposed):** at least 0.25 ac and 35 ft wide, protected by easement or outlot, fenced during construction, with a management plan. Acceptable? *Default: as proposed.*
+60. **Timber stand improvement "good" condition (proposed):** invasive woody cover at most 10% and ground cover at least 75%, verified after the work. Acceptable, and who verifies (forester, city, DNR)? *Default: as proposed; a forester's or ecologist's letter.*
+61. **Disconnection limits (proposed):** at most 1,000 sf of roof per downspout, a flow path of at least 25 ft over restored or preserved soil, and discharge at least 5 ft from the foundation. Acceptable? *Default: as proposed.*

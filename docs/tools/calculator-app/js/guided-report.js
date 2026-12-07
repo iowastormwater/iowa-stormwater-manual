@@ -126,7 +126,7 @@
   // ---------------------------------------------------------------------------
   // Results rows (shared with the Summary)
   // ---------------------------------------------------------------------------
-  /** Rows for the results table: { group } or { label, note, e, c, d, dec, unit }. */
+  /** Rows for the results table: { group } or { label, note, e, c, d, dec, unit, how }. */
   G.summaryRows = function (out) {
     var pre = out.entries[0], conv = out.entries[1], des = out.entries[2];
     var cA = conv.acct, dA = des.acct;
@@ -136,21 +136,22 @@
     var per = function (e, rp, k) { var p = e.res.periods[rp]; return p ? (k === 'vol' ? p.vol.cubicFeet : p[k]) : null; };
     var det = function (e, rp) { return TR55.UI.detentionCf(e, pre.res.periods[rp], rp); };
     var rows = [];
-    var row = function (label, e, c, d, dec, unit, note) { rows.push({ label: label, e: e, c: c, d: d, dec: dec, unit: unit, note: note || '' }); };
+    // how: [methods page anchor, kind] for the small on-screen "How this is calculated" link (not in the report).
+    var row = function (label, e, c, d, dec, unit, note, how) { rows.push({ label: label, e: e, c: c, d: d, dec: dec, unit: unit, note: note || '', how: how }); };
     rows.push({ group: 'Small storms: water quality and recharge' });
-    row('Water quality volume (WQv)', null, cA.wqvRequired, dA.wqvRequired, 0, 'cf', f(cA.effImpPct) + '% vs ' + f(dA.effImpPct) + '% effective impervious');
-    row('Recharge volume (Rev)', null, cA.revRequired, dA.revRequired, 0, 'cf');
-    row('Volume practices must treat', null, needC, needD, 0, 'cf', 'WQv left after site design');
-    row('Recharge volume practices must keep', null, revC, revD, 0, 'cf');
-    if (dA.practices.length) row('Still to treat after your practices', null, needC, dA.stillNeeded, 0, 'cf', 'conventional has no practices entered');
+    row('Water quality volume (WQv)', null, cA.wqvRequired, dA.wqvRequired, 0, 'cf', f(cA.effImpPct) + '% vs ' + f(dA.effImpPct) + '% effective impervious', ['effective-impervious']);
+    row('Recharge volume (Rev)', null, cA.revRequired, dA.revRequired, 0, 'cf', '', ['recharge-and-water-quality-volumes', 'open']);
+    row('Volume practices must treat', null, needC, needD, 0, 'cf', 'WQv left after site design', ['whole-site']);
+    row('Recharge volume practices must keep', null, revC, revD, 0, 'cf', '', ['whole-site']);
+    if (dA.practices.length) row('Still to treat after your practices', null, needC, dA.stillNeeded, 0, 'cf', 'conventional has no practices entered', ['practices']);
     rows.push({ group: 'Larger storms: runoff and peak flow' });
-    row('Curve number', pre.res.CN, conv.res.CN, des.res.CN, 1, '');
-    row('1-year runoff volume', per(pre, '1-yr', 'vol'), per(conv, '1-yr', 'vol'), per(des, '1-yr', 'vol'), 0, 'cf', f(per(conv, '1-yr', 'P'), 2) + ' in of rain');
-    row('1-year peak flow', per(pre, '1-yr', 'qp'), per(conv, '1-yr', 'qp'), per(des, '1-yr', 'qp'), 1, 'cfs');
-    row('10-year runoff volume', per(pre, '10-yr', 'vol'), per(conv, '10-yr', 'vol'), per(des, '10-yr', 'vol'), 0, 'cf', f(per(conv, '10-yr', 'P'), 2) + ' in of rain');
-    row('10-year peak flow', per(pre, '10-yr', 'qp'), per(conv, '10-yr', 'qp'), per(des, '10-yr', 'qp'), 1, 'cfs');
-    row('Detention storage to hold the 10-year peak to existing', null, det(conv, '10-yr'), det(des, '10-yr'), 0, 'cf', 'screening estimate (TR-55 Ch. 6)');
-    if (pre.res.periods['100-yr']) row('Detention storage, 100-year', null, det(conv, '100-yr'), det(des, '100-yr'), 0, 'cf');
+    row('Curve number', pre.res.CN, conv.res.CN, des.res.CN, 1, '', '', ['restoration-cn', 'open']);
+    row('1-year runoff volume', per(pre, '1-yr', 'vol'), per(conv, '1-yr', 'vol'), per(des, '1-yr', 'vol'), 0, 'cf', f(per(conv, '1-yr', 'P'), 2) + ' in of rain', ['runoff']);
+    row('1-year peak flow', per(pre, '1-yr', 'qp'), per(conv, '1-yr', 'qp'), per(des, '1-yr', 'qp'), 1, 'cfs', '', ['peak-flow']);
+    row('10-year runoff volume', per(pre, '10-yr', 'vol'), per(conv, '10-yr', 'vol'), per(des, '10-yr', 'vol'), 0, 'cf', f(per(conv, '10-yr', 'P'), 2) + ' in of rain', ['runoff']);
+    row('10-year peak flow', per(pre, '10-yr', 'qp'), per(conv, '10-yr', 'qp'), per(des, '10-yr', 'qp'), 1, 'cfs', '', ['peak-flow']);
+    row('Detention storage to hold the 10-year peak to existing', null, det(conv, '10-yr'), det(des, '10-yr'), 0, 'cf', 'screening estimate (TR-55 Ch. 6)', ['detention', 'estimate']);
+    if (pre.res.periods['100-yr']) row('Detention storage, 100-year', null, det(conv, '100-yr'), det(des, '100-yr'), 0, 'cf', '', ['detention', 'estimate']);
     return rows;
   };
 

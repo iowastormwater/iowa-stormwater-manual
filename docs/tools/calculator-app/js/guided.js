@@ -32,9 +32,14 @@ TR55.Guided = {
   var int = function (id) { var el = $(id); var v = el ? parseInt(el.value, 10) : NaN; return v > 0 ? v : 0; };
   var link = function (href, text) { return '<a href="' + href + '" target="_top">' + text + '</a>'; };
   // Small "How this is calculated" link to the matching section of the methods page (hidden in print).
-  var how = function (anchor) {
-    return ' <a class="gd-how" href="../calculator-methods/#' + anchor + '" target="_top">How this is calculated</a>';
+  // kind marks a shaky basis: 'assumed' (no Iowa data), 'proposed' (draft method), 'open' (open contradiction),
+  // 'estimate' (screening estimate).
+  var HOW_KIND = { assumed: 'Assumed value', proposed: 'Proposed method', open: 'Open question', estimate: 'Estimate' };
+  var how = function (anchor, kind) {
+    return ' <a class="gd-how" href="../calculator-methods/#' + anchor + '" target="_top">' +
+      (HOW_KIND[kind] ? HOW_KIND[kind] + ' &mdash; how this is calculated' : 'How this is calculated') + '</a>';
   };
+  G.how = how;
   var PROPOSED = '<span class="proposed-tag">proposed</span>';
 
   // -------------------------------------------------------------------------
@@ -1053,7 +1058,7 @@ TR55.Guided = {
       out.innerHTML = w.rows.length
         ? '<table class="gd-help-table"><tbody>' + rows + '<tr class="gd-help-total"><th scope="row" class="td-left">Total</th><td>' + f(w.sumMin, 1) +
           ' min</td></tr></tbody></table>' + (w.sumMin < G.TC_MIN - 1e-9 ? '<div class="hint">Less than the ' + G.TC_MIN + ' min minimum; ' + G.TC_MIN + ' min is used.</div>' : '') +
-          '<div class="hint">Sheet flow uses the 2-year, 24-hour rainfall: ' + f(P2, 2) + ' in.</div>'
+          '<div class="hint">Sheet flow uses the 2-year, 24-hour rainfall: ' + f(P2, 2) + ' in.' + how('sheet-flow-limit', 'proposed') + '</div>'
         : '<div class="hint">Enter a length and slope for at least one part.</div>';
       if (w.incomplete.length) out.innerHTML += '<div class="practice-warn">Left out until its slope' +
         (w.incomplete.indexOf('channel') >= 0 ? ', n and hydraulic radius are' : ' is') + ' entered: ' +
@@ -1090,6 +1095,7 @@ TR55.Guided = {
           html += '<p>To hold all of it, the lawn would need about ' + f(d.sf * TR55.WQ.impervWqvRunoffIn() / excess) + ' sf (' +
             f(excess, 2) + ' in of spare soil storage).</p>';
         }
+        html += '<p>' + how('disconnection-estimate', 'assumed') + '</p>';
       } else {
         html = '<div class="hint">Enter the buildings, or the driveways and walks, that drain to lawn.</div>';
       }
@@ -1102,7 +1108,8 @@ TR55.Guided = {
       var why = { tank: 'limited by the tank size', roof: 'limited by the roof&rsquo;s water quality volume', use: 'limited by how much water is used' };
       $('gd-re-out').innerHTML = ro.roofSf > 0 && ro.tankGal > 0
         ? '<p>Tank ' + f(re.tankCf) + ' cf; roof water quality volume ' + f(re.roofWqvCf) + ' cf; use ' + f(re.useGpd) + ' gal per day &times; ' +
-          f(ro.days) + ' days = ' + f(re.drawnCf) + ' cf. Volume used between storms: <strong>' + f(re.cf) + ' cf</strong> (' + why[re.limit] + ').</p>'
+          f(ro.days) + ' days = ' + f(re.drawnCf) + ' cf. Volume used between storms: <strong>' + f(re.cf) + ' cf</strong> (' + why[re.limit] + ').' +
+          how('rainwater-reuse', 'assumed') + '</p>'
         : '<div class="hint">Enter the roof area and tank size.</div>';
       $('gd-re-use').disabled = !(ro.roofSf > 0 && ro.tankGal > 0);
     }
@@ -1255,7 +1262,7 @@ TR55.Guided = {
         'Count only trees whose trunk is within ' + TR55.Manual.valueText('tree_credit_max_distance_ft', 20, 'ft') + ' of roofs or pavement.'
       : 'Flat credit (ISWEP calculator) ' + PROPOSED + ': ' + tp.deciduousVolumeCf + ' cf per deciduous, ' + tp.evergreenVolumeCf + ' cf per evergreen, any size.') +
       ' Existing trees kept: ' + tp.preservedVolumeCf + ' cf each ' + PROPOSED + '. ' +
-      link('../../site-design/trees/#what-it-earns', 'Tree credits');
+      link('../../site-design/trees/#what-it-earns', 'Tree credits') + how('trees');
   }
 
   function renderTally(inp, a) {
@@ -1316,12 +1323,12 @@ TR55.Guided = {
         var nrcs = TR55.IMPERVIOUS_FRACTION[ar.dev];
         t = (la.pct === nrcs ? 'NRCS TR-55: ' + la.pct + '% impervious' : la.pct + '% impervious (Assumptions tab; NRCS TR-55: ' + nrcs + '%)') +
           ' &times; ' + f(la.D, 2) + ' ac developed' + (la.protectedAc > 0 ? ' (area minus ' + f(la.protectedAc, 2) + ' ac of natural areas kept)' : '') +
-          ' = ' + f(la.impIn, 2) + ' ac. Change the percentage on the Assumptions tab.';
+          ' = ' + f(la.impIn, 2) + ' ac. Change the percentage on the Assumptions tab.' + (la.lots !== null && la.D > 0 ? '' : how('site-areas'));
         if (la.lots !== null && la.D > 0) {
           t += '<br>About ' + f(la.lots) + ' lots of ' + G.lotLabel(ar.dev) + '. Roofs about ' + f(la.roofs, 2) + ' ac (' + f(la.lots) + ' &times; ' +
             f(inp.roofSfPerLot) + ' sf), streets ' + f(la.streets, 2) + ' ac, drives, walks and parking ' + f(la.drives, 2) + ' ac.' +
             ' Lots = ' + f(la.D, 2) + ' ac less ' + f(inp.streetSharePct) + '% for street right-of-way, &divide; lot size; streets = ' +
-            f(inp.streetPavedPct) + '% of the right-of-way paved (assumed values).' + how('site-areas');
+            f(inp.streetPavedPct) + '% of the right-of-way paved (assumed values).' + how('lot-split', 'assumed');
         }
       } else if (ar.dev === '' && ar.area > 0) {
         t = 'Choose a development type, or type the impervious area.';
@@ -1375,7 +1382,7 @@ TR55.Guided = {
         var asIs = TR55.WQ.siteAccounting(a.built.design, 0, []);
         html += ' Keeping them out of grading lowers the water quality volume by about <strong>' +
           f(graded.wqvRequired - asIs.wqvRequired) + ' cf</strong> and the recharge volume by about <strong>' +
-          f(graded.revRequired - asIs.revRequired) + ' cf</strong>, compared with grading them to lawn.';
+          f(graded.revRequired - asIs.revRequired) + ' cf</strong>, compared with grading them to lawn.' + how('natural-areas', 'proposed');
       }
       html += '</p>';
     }
@@ -1412,9 +1419,9 @@ TR55.Guided = {
         'Its topsoil stores ' + f(store, 2) + ' in (' + f(per, 2) + ' in per inch at ' + t.somPercent + '% organic matter)' +
         (store > t.directRainfallInches
           ? ', ' + f(store - t.directRainfallInches, 2) + ' in more than the ' + t.directRainfallInches + ' in that falls on it. The extra can take runoff from roofs or pavement (step 4).'
-          : ', no more than the ' + t.directRainfallInches + ' in that falls on it, so it cannot take runoff from roofs or pavement. 8 in of topsoil is strongly recommended.') + how('soil-storage-credit');
+          : ', no more than the ' + t.directRainfallInches + ' in that falls on it, so it cannot take runoff from roofs or pavement. 8 in of topsoil is strongly recommended.') + how('soil-storage-credit', 'assumed');
     } else if (L.lawn > 0) {
-      html += 'Lawn that is not restored counts as ' + c.waterQuality.unrestoredOpenSpacePct + '% impervious in the water quality and recharge volumes.';
+      html += 'Lawn that is not restored counts as ' + c.waterQuality.unrestoredOpenSpacePct + '% impervious in the water quality and recharge volumes.' + how('effective-impervious');
     }
     var cw = a.conv.acct.wqvRequired, dw = a.design.acct.wqvRequired;
     if (ok3 && cw - dw > 0.5) {
@@ -1454,7 +1461,7 @@ TR55.Guided = {
       if (dA.roofs !== null) {
         info = nmA + ': ' + (dA.lots !== null ? 'about ' + f(dA.lots) + ' lots, ' : '') + f(dA.roofs, 2) + ' ac of roofs, ' + f(dA.streets, 2) +
           ' ac of streets and ' + f(dA.drives, 2) + ' ac of drives, walks and parking. Roofs still connected: ' + f(Math.max(0, dA.roofs - discRoofAc - rwhAc), 2) + ' ac' +
-          (rwhAc > 0 ? ' (after disconnection and the roof to the tank)' : '') + '.';
+          (rwhAc > 0 ? ' (after disconnection and the roof to the tank)' : '') + '.' + how('lot-split', 'assumed');
       } else {
         info = nmA + ': ' + f(dA.imp, 2) + ' ac of impervious area (roofs not split out in step 1). Still connected: ' +
           f(Math.max(0, dA.imp - L.discImpSf / 43560 - rwhAc), 2) + ' ac.';
@@ -1482,7 +1489,7 @@ TR55.Guided = {
             ? 'Your ' + f(d.impSf) + ' sf is within that: its water quality volume (' + f(d.heldWqvCf) + ' cf) and recharge volume (' +
               f(d.heldRevCf) + ' cf) are held in the soil.'
             : 'Your ' + f(d.impSf) + ' sf is more than that: the soil holds ' + f(d.heldWqvCf) + ' cf of its ' + f(d.impWqvCf) +
-              ' cf water quality volume; the rest goes to practices. Add receiving lawn or disconnect less.') + how('disconnection') + '</p>';
+              ' cf water quality volume; the rest goes to practices. Add receiving lawn or disconnect less.') + how('disconnection', 'proposed') + '</p>';
       }
     }
     $('gd-disc-result').innerHTML = html + warnHtml(L.warn.filter(function (w) { return /receiving lawn|Disconnected|tank|same roof/.test(w); }));
@@ -1494,7 +1501,7 @@ TR55.Guided = {
     var revAfterSD = Math.max(0, sv.withSD.revRequired - sv.withSD.retainedCf);
     $('gd-s5-left').innerHTML = !G._last.miss.tally.length
       ? 'After site design, practices must treat <strong>' + f(afterSD) + ' cf</strong> of water quality volume and keep <strong>' +
-        f(revAfterSD) + ' cf</strong> of recharge volume (soak in or reuse). If they keep the full recharge volume, the water quality volume is met.' + how('practices')
+        f(revAfterSD) + ' cf</strong> of recharge volume (soak in or reuse). If they keep the full recharge volume, the water quality volume is met.' + how('whole-site')
       : 'Enter the site in step 1.';
     var left = des.stillNeeded;
     var sugg = '';
@@ -1516,7 +1523,8 @@ TR55.Guided = {
       html += '<p class="gd-live">Practices treat <strong>' + f(des.treatedByPractices) + ' cf</strong>' +
         (des.practicesRetainedCf > 0 ? ' and keep ' + f(des.practicesRetainedCf) + ' cf toward the recharge volume' : '') +
         (des.metByRetention > 0 ? '; the full recharge volume is kept, which meets the rest of the water quality volume' : '') +
-        '. Still to treat: <strong>' + f(left) + ' cf</strong>.</p>';
+        '. Still to treat: <strong>' + f(left) + ' cf</strong>.' +
+        how('practices', des.practices.some(function (r) { return r.capped || r.belowMin; }) ? 'open' : '') + '</p>';
       des.practices.forEach(function (r) {
         if (r.guidedReuse) return;
         var notes = [];
@@ -1614,7 +1622,7 @@ TR55.Guided = {
         return '<tr><td class="td-left">' + x.label + '</td><td>' + f(x.ac, 2) + '</td><td>' + f(x.cf) + '</td><td>' + f(S.total > 0 ? x.cf / S.total * 100 : 0) + '%</td></tr>';
       }).join('') + '<tr class="tot"><th class="td-left">Total</th><td>' + f(a.built.land.A, 2) + '</td><td>' + f(S.total) + '</td><td>100%</td></tr></tbody></table>' +
       '<p class="hint">Estimate: the WQv split by each source&rsquo;s share of the runoff coefficient. Disconnected roofs and pavement are held in the ' +
-      'restored soil (step 4).</p>';
+      'restored soil (step 4).' + how('wqv-by-source', 'estimate') + '</p>';
     if (!(S.rowAc > 0)) return;
     $('gd-street-wrap').hidden = false;
     var des = a.design.acct, tr = G.streetRow(), credited = 0;
@@ -1626,7 +1634,7 @@ TR55.Guided = {
     $('gd-street-line').innerHTML = 'Streets make about <strong>' + f(S.streetsCf) + ' cf</strong> (' + f(S.total > 0 ? S.streetsCf / S.total * 100 : 0) +
       '%) of this design&rsquo;s WQv. Street runoff goes straight to the storm sewer, so practices that receive street drainage must treat it: ' +
       'curb-cut bioretention, tree trenches, permeable pavement, swales, or a pond or wetland downstream.' +
-      (left > 0.5 ? ' About <strong>' + f(left) + ' cf</strong> of the WQv still to treat is street runoff.' : '');
+      (left > 0.5 ? ' About <strong>' + f(left) + ' cf</strong> of the WQv still to treat is street runoff.' : '') + how('street-runoff', 'assumed');
     var v = $('gd-street-dest').value, html = '';
     if (v === 'none') {
       html = '<p class="practice-warn">Street runoff is not treated on this site: its ' + f(S.streetsCf) + ' cf stays in the WQv still to treat.</p>';
@@ -1711,7 +1719,8 @@ TR55.Guided = {
             (c !== 0 ? ' (' + (p > 0 ? '+' : '−') + f(Math.abs(p)) + '%)' : '') + '</span>';
       }
       var cell = function (v) { return v === null ? '<span class="hint">—</span>' : f(v, r.dec) + unit; };
-      rows.push('<tr><th scope="row" class="td-left">' + r.label + (r.note ? '<div class="hint">' + r.note + '</div>' : '') + '</th>' +
+      var hw = r.how ? how(r.how[0], r.how[1]) : '';
+      rows.push('<tr><th scope="row" class="td-left">' + r.label + (r.note || hw ? '<div class="hint">' + (r.note || '') + hw + '</div>' : '') + '</th>' +
         '<td>' + cell(r.e) + '</td><td>' + cell(c) + '</td><td><strong>' + cell(d) + '</strong></td><td>' + ch + '</td></tr>');
     });
 

@@ -70,8 +70,10 @@ into parts:
 Impervious percentages by development type (NRCS TR-55 Table 2-2a, editable on the Assumptions tab): residential
 1/8 ac lots 65%, 1/4 ac 38%, 1/3 ac 30%, 1/2 ac 25%, 1 ac 20%, 2 ac 12%; commercial 85%; industrial 72%.
 
-**Residential lot types: roofs, streets and drives.** TR-55 does not say whether its lot percentages include streets.
-The calculator assumes they do and splits the impervious area:
+### Residential lots: roofs, streets and drives { #lot-split }
+
+TR-55 does not say whether its lot percentages include streets. The calculator assumes they do and splits the
+impervious area:
 
 \[ A_{ROW} = A_{dev} \times \frac{s_{ROW}}{100} \qquad N_{lots} = \text{round}\!\left(\frac{A_{dev} - A_{ROW}}{a_{lot}}\right) \]
 
@@ -97,6 +99,12 @@ ac; right-of-way 1.68 ac; lots \(= 6.72 / 0.25 = 26.9\), rounded to 27; roofs \(
 ac; streets \(= 1.68 \times 0.60 = 1.01\) ac; drives, walks and parking 0.82 ac; lawn and open space
 \(8.40 - 3.19 - 0.40 = 4.81\) ac after 0.4 ac of prairie conversion.
 
+!!! caution "Use care: development type and lot split"
+
+    The TR-55 percentages are national averages for typical layouts. The right-of-way share (20%), paved share (60%)
+    and roof area (2,200 sf) are assumed values with no Iowa data. Check them against the plan; change them on the
+    Assumptions tab, or enter the impervious area measured from the plan.
+
 ## Curve numbers { #curve-numbers }
 
 Each part of each scenario gets a curve number (CN) from NRCS TR-55 Table 2-2 for its cover and soil group. The
@@ -104,13 +112,19 @@ scenario CN is the area-weighted average:
 
 \[ CN_{composite} = \frac{\sum CN_i \, A_i}{\sum A_i} \]
 
-Roofs and pavement are CN {{ v('cn_impervious', 'value') }}. Lawn is TR-55 open space. Kept prairie, wetland and
+Roofs and pavement are CN {{ v('cn_impervious', 'value') }}. Lawn is TR-55 open space.
+
+### Natural areas and woods { #natural-areas }
+
+Natural areas kept out of grading count as 0% impervious in the WQv and Rev (*proposed*). Kept prairie, wetland and
 stream buffer, and prairie conversion, are TR-55 meadow (HSG B: {{ v('cn_meadow_hsg_b', 'value') }}). Woods use the
 condition chosen in step 2 (HSG B: poor 66, fair {{ v('sd_cn_woods_fair_hsg_b', 'value') }}, good
 {{ v('sd_cn_woods_good_hsg_b', 'value') }}); with timber stand improvement, the woods use the good-condition CN
 after development ([natural areas](../site-design/natural-areas.md#curve-numbers-for-larger-storms), *proposed*).
 
-**Soil restoration (Methods choice on the Advanced tab).**
+### Soil restoration curve number { #restoration-cn }
+
+Methods choice on the Advanced tab.
 
 | | Default: TR-55 condition (IDALS checklists; [7.03](../site-design/soil-quality-restoration.md#curve-number-reduction)) | Alternative: CN credit (ISWEP calculator) |
 | --- | --- | --- |
@@ -149,6 +163,14 @@ pasture 74; HSG B meadow (prairie) 58. With the CN credit method the conventiona
       (TR-55 Figure 2-4) is not applied. Disconnection changes the WQv and Rev only.
     - The pre-development CN is the land cover entered. The calculator does not apply the natural-condition CN cap
       ({{ v('natural_cn_max') }}) used for allowable release rates.
+
+!!! caution "Use care: natural areas and soil restoration"
+
+    - The natural area credit (0% impervious, meadow and woods curve numbers) and the good-condition CN after timber
+      stand improvement are proposed and have no Iowa monitoring behind them. Confirm the areas will be protected
+      and the woods condition with a forester.
+    - The two restoration methods give different curve numbers (HSG B, 8 in: 61 or 48). Run the site with each
+      (Methods card on the Advanced tab) to see how much the result depends on the choice.
 
 ## Runoff depth and volume { #runoff }
 
@@ -208,7 +230,9 @@ travel times along the longest flow path with the NRCS velocity method (TR-55 Ch
 | \(V\) | velocity | ft/s |
 | \(R\) | hydraulic radius (pipe flowing full: diameter ÷ 4) | ft |
 
-**Sheet flow length limit.** The guided walk-through limits sheet flow to {{ v('sheet_flow_max_ft') }} and counts
+### Sheet flow length limit { #sheet-flow-limit }
+
+The guided walk-through limits sheet flow to {{ v('sheet_flow_max_ft') }} and counts
 any longer sheet flow as unpaved shallow concentrated flow. The Advanced tab's Tc helper limits it to 300 ft (the
 TR-55 limit).
 
@@ -230,6 +254,8 @@ If the first 300 ft were sheet flow, the Advanced helper would give 35.1 min for
       Advanced tab (TR-55). The legacy 2.03 text and the Engineering Technical Documents differ as well.
     - Minimum Tc: the calculator uses 0.1 hr (6 min), as in 2.03. The register value is {{ v('tc_min_min') }}
       ([C-011](../reference/contradictions.md#c-011)).
+    - Use care: Tc drives the peak flows and the detention estimate. Check the flow path on a contour map and confirm
+      the sheet flow length and minimum Tc with the local reviewer.
 
 ## Peak flow { #peak-flow }
 
@@ -308,11 +334,14 @@ Conventional: \(r = 0.56\), 29,000 cf.
     - **Trees.** Subtracting the tree credit from detention storage is an ISWEP calculator method; no manual section
       gives it.
     - The safety factor is under committee review ([C-024](../reference/contradictions.md#c-024)).
+    - Use care: this is a screening estimate for one outlet. Size the basin by routing the storms through the
+      outlet, and check which storms and release rates the local rule requires.
 
 ## Recharge and water quality volumes { #recharge-and-water-quality-volumes }
 
-**Effective impervious percentage** ([Water quality volume](../hydrology/water-quality-volume.md#calculating-the-wqv), 3.01).
-Developed open space (lawn) without at least {{ v('sqr_min_depth_in') }} of restored soil counts as
+### Effective impervious area { #effective-impervious }
+
+[Water quality volume](../hydrology/water-quality-volume.md#calculating-the-wqv), 3.01. Developed open space (lawn) without at least {{ v('sqr_min_depth_in') }} of restored soil counts as
 {{ v('unrestored_open_space_impervious_pct') }} impervious. Natural cover and restored lawn count as pervious.
 
 \[ I = \frac{100 \times \big(A_{imp} + \tfrac{ {{ v('unrestored_open_space_impervious_pct', 'value') }} }{100}\, A_{unrestored}\big)}{A} \qquad R_v = {{ v('rv_intercept', 'value') }} + {{ v('rv_slope', 'value') }}\, I \]
@@ -358,6 +387,9 @@ gross value (no credits). This design: \(Q_a = 0.439\) in, \(CN_{adj} = 88.8\), 
 !!! caution "Caution: recharge and water quality volumes"
 
     - The Rev factor and depths are under committee review ([C-008](../reference/contradictions.md#c-008)).
+    - Use care: counting unrestored lawn as {{ v('unrestored_open_space_impervious_pct') }} impervious is a manual
+      rule, not a measurement, and it makes most of the gap between conventional and this design. The value is on
+      the Assumptions tab ("Water Quality").
     - The manual runs the adjusted CN with the TR-55 peak discharge method. The calculator uses the unit hydrograph
       and the storm shape chosen, which can give a somewhat different peak.
 
@@ -403,6 +435,12 @@ Example (10-acre): \(S_{soil} = 0.28 \times 8 = 2.24\) in; \(E = 0.99\) in; the 
     Table 2 on [Soil quality restoration](../site-design/soil-quality-restoration.md#soil-storage-credit-for-adjacent-impervious-area)
     prints profile totals from unrounded values (2.22 in), so excess storage differs by up to 0.02 in.
 
+!!! caution "Use care: soil texture and organic matter"
+
+    Storage per inch assumes silt loam. Organic matter (4% by default) is an assumed value with no Iowa data; each 1%
+    changes the storage by about 0.03 to 0.04 in per inch. Test the topsoil after placement and enter the measured
+    organic matter and texture on the Assumptions tab.
+
 ## Disconnection { #disconnection }
 
 Roofs and drives, walks and parking disconnected onto restored lawn (*proposed*,
@@ -427,7 +465,9 @@ Example (10-acre): 29,700 sf of roofs and 10,800 sf of drives, 40,500 sf in all,
 is held. \(Rev_{held} = 0.95 \times 40{,}500 / 12 = 3{,}206\) cf. With the 493 cf tree credit, WQv left for practices:
 \(15{,}933 - 4{,}008 - 493 = 11{,}432\) cf. Rev left: \(11{,}539 - 3{,}206 - 493 = 7{,}839\) cf.
 
-**Walk-through estimate ("Help me calculate this", step 4).**
+### Walk-through estimate { #disconnection-estimate }
+
+"Help me calculate this" in step 4.
 
 \[ A_{roof} = N \times R \times \frac{p}{100} \qquad N_{ds} = N \times n_{ds} \times \frac{p}{100} \qquad A_{receiving} = L_{path} \times w \times N_{ds} \]
 
@@ -437,6 +477,12 @@ area each. The receiving area is capped at the restored lawn. Example (hand, mat
 × 2,200 sf × 50% = 22,000 sf of roof; 20 × 4 × 50% = 40 downspouts; 25 ft × 10 ft × 40 = 10,000 sf of receiving
 lawn. 10-acre example: 27 lots × 2,200 sf × 50% = 29,700 sf; 27 driveways × 400 sf = 10,800 sf; 54 downspouts ×
 50 ft × 20 ft = 54,000 sf = 1.24 ac.
+
+!!! caution "Use care: disconnection"
+
+    The credit and its limits are proposed. The calculator does not check slope, flow path or downspout spacing; it
+    trusts the box. Roof area, downspouts, share to lawn, spread width and flow path start from assumed values with no
+    Iowa data. Measure them from the grading plan (Assumptions tab, "Assumed values").
 
 ## Trees { #trees }
 
@@ -474,6 +520,9 @@ medium-large deciduous \(30 \times 0.14/12 \times 600 = 210\) cf, 10 medium ever
     trees (flat, or the canopy method with the measured crown). The calculator uses the flat value under both tree
     methods.
 
+    Use care: the calculator does not check the {{ v('tree_credit_max_distance_ft') }} distance rule or soil volume.
+    Count only trees that meet them, and use the mature canopy of the species planted.
+
 ## Rainwater reuse estimate { #rainwater-reuse }
 
 The tank is entered as a reuse practice that keeps its volume, draining the roof area entered. "Help me calculate
@@ -502,6 +551,9 @@ roof, 1,200 gal of tanks (160 cf), 6,000 sf irrigated at 1 in per week (214 cf i
     single-storm simplification (*proposed*); the credit method is open
     ([C-065](../reference/contradictions.md#c-065)).
 
+    Use care: the 3-day drawdown and 1 in per week of irrigation are assumed values with no Iowa data, and irrigation
+    stops outside the growing season. Use the water demand the plumbing or irrigation designer gives.
+
 ## Practices accounting { #practices }
 
 Each practice row has a type, the whole area draining to it (including areas that pass through upstream practices),
@@ -519,7 +571,8 @@ reuses it) and which practice it drains to. Practices are taken upstream first. 
 - Pretreatment cap: 5.01 ([Pretreatment](../pretreatment/index.md#how-credit-works)); sections disagree
   ([C-060](../reference/contradictions.md#c-060)).
 
-**Whole site.**
+### Whole site { #whole-site }
+
 
 \[ WQv_{soil+trees} = \min(V_{soil} + V_{trees},\ WQv) \qquad WQv_{practices} = \min\big(\textstyle\sum \text{credit}_i,\ WQv - WQv_{soil+trees}\big) \]
 
@@ -533,7 +586,9 @@ Example (hand, matches Validation tests): 1 ac of parking (100% impervious), WQv
 credit \(= \min(3{,}000, 4{,}311 - 431) = 3{,}000\) cf (70% of its WQv). Still to treat: 880 cf. If the cell
 infiltrates 3,500 cf instead, it keeps more than the 3,449 cf Rev, so the WQv is met.
 
-**WQv by source** (step 5, an estimate). Because \(R_v = a + bI\), the WQv splits into a part for each impervious
+### WQv by source { #wqv-by-source }
+
+Step 5, an estimate. Because \(R_v = a + bI\), the WQv splits into a part for each impervious
 source and a part for the rest:
 
 \[ WQv_{source} = WQv \times \frac{100\, b\, A_{source}}{a A + 100\, b\, A_{eff}} \]
@@ -544,7 +599,9 @@ not split by type. 10-acre example: \(a A + 100 b A_{eff} = 0.5 + 0.9 \times 3.3
 \(15{,}933 \times 0.9 \times 1.01 / 3.51 = 4{,}116\) cf; connected roofs and disconnected roofs 2,784 cf each; drives,
 walks and parking 2,338 cf connected and 1,013 cf disconnected; lawn and other pervious ground 2,898 cf.
 
-**Street runoff** (step 5). "Where does street runoff go?" adds a practice row for the right-of-way: area = street
+### Street runoff { #street-runoff }
+
+Step 5. "Where does street runoff go?" adds a practice row for the right-of-way: area = street
 right-of-way, impervious share = paved street ÷ right-of-way (60% with the defaults), volume = the WQv of that area.
 10-acre example: 1.68 ac at 60%, \(R_v = 0.59\), \(0.59 \times 1.25 \times 1.68 \times 3{,}630 = 4{,}498\) cf.
 
@@ -553,6 +610,14 @@ right-of-way, impervious share = paved street ÷ right-of-way (60% with the defa
     [Credits for site design](../hydrology/credits.md) states that a practice must treat at least
     {{ v('treatment_min_pct_wqv') }} of its WQv to earn any credit. The calculator still credits it and shows a note,
     because the rule is under review ([C-062](../reference/contradictions.md#c-062)).
+
+!!! caution "Use care: practices and WQv by source"
+
+    - The pretreatment cap ([C-060](../reference/contradictions.md#c-060)) and the minimum treatment rule are open.
+      Check the rule the local reviewer applies (Methods card on the Advanced tab).
+    - The WQv by source is a proportional split, not a separate runoff calculation for each surface, and the street
+      share depends on the assumed right-of-way and paved shares. Use it to plan where practices go, not to size
+      them.
 
 ## Pollutant loads { #pollutant-loads }
 

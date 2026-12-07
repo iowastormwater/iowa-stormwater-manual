@@ -56,7 +56,8 @@ With only step 1 filled, the tally would show 27,629 cf of water quality volume 
 recharge volume (Rev) to keep, the same as conventional development.
 
 [How this is calculated: site areas](calculator-methods.md#site-areas) ·
-[time of concentration](calculator-methods.md#time-of-concentration)
+[lot split (assumed values)](calculator-methods.md#lot-split) ·
+[time of concentration (sheet flow limit proposed)](calculator-methods.md#sheet-flow-limit)
 
 ## Step 2. Protect what's there { #step-2-protect }
 
@@ -82,8 +83,8 @@ buffer are in the creek corridor, which is not developed, so they are the same i
 With steps 1 and 2 filled, the tally would show 25,938 cf to treat (conventional 27,163 cf) and 19,988 cf of Rev to
 keep (conventional 21,022 cf).
 
-[How this is calculated: curve numbers for woods and meadow](calculator-methods.md#curve-numbers) ·
-[effective impervious area](calculator-methods.md#recharge-and-water-quality-volumes)
+[How this is calculated: natural areas and woods (proposed)](calculator-methods.md#natural-areas) ·
+[effective impervious area](calculator-methods.md#effective-impervious)
 
 ## Step 3. Restore { #step-3-restore }
 
@@ -110,8 +111,8 @@ trees, 10 × {{ v('tree_ic_conifer_in') }} ÷ 12 × {{ v('rp_tree_canopy_medium_
 
 With steps 1 to 3 filled, the tally would show 15,440 cf to treat and 11,045 cf of Rev to keep.
 
-[How this is calculated: effective impervious area](calculator-methods.md#recharge-and-water-quality-volumes) ·
-[soil storage](calculator-methods.md#soil-storage-credit) · [trees](calculator-methods.md#trees)
+[How this is calculated: effective impervious area](calculator-methods.md#effective-impervious) ·
+[soil storage (assumed organic matter)](calculator-methods.md#soil-storage-credit) · [trees](calculator-methods.md#trees)
 
 ## Step 4. Reduce { #step-4-reduce }
 
@@ -155,8 +156,9 @@ the disconnected back-yard downspouts.
 With steps 1 to 4 filled, the tally shows 11,272 cf to treat and 7,679 cf of Rev to keep. The reuse volume counts as a
 practice that keeps water.
 
-[How this is calculated: disconnection](calculator-methods.md#disconnection) ·
-[rainwater reuse](calculator-methods.md#rainwater-reuse)
+[How this is calculated: disconnection (proposed)](calculator-methods.md#disconnection) ·
+[walk-through (assumed values)](calculator-methods.md#disconnection-estimate) ·
+[rainwater reuse (open question)](calculator-methods.md#rainwater-reuse)
 
 ## Step 5. Treat what's left { #step-5-treat }
 
@@ -193,7 +195,9 @@ bioretention or 4,979 sf of infiltration trench. The tally reads 5,974 cf still 
 6,879 cf of Rev still to keep (conventional 21,022 cf). Site design handles 58% of the conventional WQv and
 practices 20%.
 
-[How this is calculated: practices accounting and WQv by source](calculator-methods.md#practices)
+[How this is calculated: practices accounting](calculator-methods.md#practices) ·
+[WQv by source (estimate)](calculator-methods.md#wqv-by-source) ·
+[street runoff (assumed values)](calculator-methods.md#street-runoff)
 
 ## Results { #results }
 
@@ -219,28 +223,29 @@ corridor is the same in all three.
 **Water quality volume.** Runoff from the {{ v('wq_rainfall_in') }} storm that practices must capture and treat. Conventional
 development counts the 5.81 ac of compacted lawn as half impervious, so its effective impervious cover is 61%. This
 design restores most of the lawn and keeps the woods, so its effective impervious cover is 33% and its WQv is 41%
-lower. [Method](calculator-methods.md#recharge-and-water-quality-volumes)
+lower. [Method](calculator-methods.md#effective-impervious)
 
 **Recharge volume.** The part of the WQv to soak in or reuse on site: {{ v('rev_impervious_factor', 'value') }} × effective impervious
 area × {{ v('rev_depth_in') }}. It
-drops 45% for the same reason as the WQv. [Method](calculator-methods.md#recharge-and-water-quality-volumes)
+drops 45% for the same reason as the WQv. [Method (open question)](calculator-methods.md#recharge-and-water-quality-volumes)
 
 **Volume practices must treat.** The WQv less what the restored soil holds from the disconnected roofs and drives
 (4,008 cf) and the tree credit (493 cf). Site design cut it from 27,163 cf to 11,432 cf (58%).
-[Method](calculator-methods.md#practices)
+[Method](calculator-methods.md#whole-site)
 
 **Recharge volume practices must keep.** The Rev less the Rev held in the soil (3,206 cf) and the tree credit
-(493 cf). If practices kept all of it, the WQv would be met too.
+(493 cf). If practices kept all of it, the WQv would be met too. [Method](calculator-methods.md#whole-site)
 
 **Still to treat after practices.** What is left after the reuse tanks, the street bioretention and the rain garden:
 5,974 cf. The design still needs about that much more treatment, for example a larger rain garden or a second
 bioretention cell. Conventional has no practices entered, so its row repeats its WQv.
+[Method](calculator-methods.md#practices)
 
 **Curve number.** For storms larger than the WQv. Today the site is crops (78) with woods (60) and creek meadow and
 pasture (71 and 74 on soil group C): 76.3. Conventional development adds 3.19 ac of roofs and pavement (98) and
 compacted lawn ("poor", 79): 84.4. This design has restored lawn ("good", 61), prairie (58), woods in good condition
 after timber stand improvement (55) and the creek corridor: 73.9, below today's value.
-[Method](calculator-methods.md#curve-numbers)
+[Method (restoration method open)](calculator-methods.md#restoration-cn)
 
 **1- and 10-year runoff.** The NRCS runoff equation with each scenario's curve number. This design makes less runoff
 than the farm field today in both storms, and about a third less than conventional development in the 10-year storm.
@@ -255,7 +260,7 @@ today's (22.2 cfs against 17.9 cfs in the 10-year storm) even though its runoff 
 today's peak, times the safety factor ({{ v('detention_storage_fs') }}), less the tree credit. For the 10-year storm:
 outflow ÷ inflow = 17.9 ÷ 22.2 = 0.81, storage ÷ runoff = 0.17, 0.17 × 67,397 cf × 1.15 − 493 cf ≈ 13,000 cf.
 Conventional development would need 29,000 cf. The 100-year estimate is 29,200 cf against 48,700 cf.
-[Method](calculator-methods.md#detention)
+[Method (screening estimate)](calculator-methods.md#detention)
 
 ## What the report and spreadsheet contain { #report-and-spreadsheet }
 

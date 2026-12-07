@@ -90,3 +90,8 @@ Section numbers in brackets are the original ISWMM sections.
 
 ### Calculator: future features (added 2026-12-03)
 66. **GIS (map) features:** later, the calculator could let a user draw or pick the site on a map and fill in soil groups (NRCS Web Soil Survey), land cover, slopes and rainfall automatically. Which matter most: soils, land cover, drawing the site boundary, or exporting a shapefile? Any city or county GIS data to connect to? *Default: soils and site boundary first; planned for after the committee review of the calculator.*
+
+### Calculator walk-throughs (added 2026-12-07)
+67. **Disconnection walk-through defaults:** 2,200 sf roof per house, 4 downspouts, 50% of downspouts to lawn, 10 ft spread width and 25 ft flow path per downspout. Reasonable for Iowa subdivisions? *Default: as listed; all editable.*
+68. **Rainwater reuse estimate** (until C-065 is decided): the smallest of the tank volume, the roof's WQv, and 3 days of use between storms (irrigation default 1 in per week). Is 3 days a reasonable drawdown time? *Default: 3 days.*
+69. **Sheet flow limit in the Tc walk-through:** uses the manual's proposed 100 ft (sheet_flow_max_ft); flow beyond that counts as unpaved shallow concentrated flow. The advanced tab's Tc helper still uses TR-55's 300 ft. Use 100 ft in both? *Default: 100 ft in the guided mode; advanced unchanged until you decide.*

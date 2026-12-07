@@ -22,13 +22,19 @@ and recharge volume (Rev) left to treat, compared with conventional development.
    where the soil group, land cover or type of development changes. A development type (residential
    lots from 1/8 to 2 acres, commercial, industrial) fills in roofs and pavement from the NRCS TR-55
    impervious percentage, which can be changed on the Assumptions tab. You can also enter roofs and
-   pavement directly, or leave an area undeveloped.
+   pavement directly, or leave an area undeveloped. Under each time of concentration box, "Help me
+   calculate this" adds up sheet, shallow concentrated and channel or pipe flow with the TR-55 method
+   ([time of concentration](../hydrology/time-of-concentration.md)) and fills the box.
 2. **Protect:** woods, prairie, wetland and stream buffer kept out of grading, and timber stand
    improvement ([natural areas](../site-design/natural-areas.md), *proposed*).
 3. **Restore:** [soil quality restoration](../site-design/soil-quality-restoration.md) area and depth,
    prairie conversion, and new and preserved [trees](../site-design/trees.md).
 4. **Reduce:** roofs and pavement [disconnected](../site-design/disconnection.md) onto restored lawn
-   (*proposed*; credited only within the limits shown), and rainwater reuse.
+   (*proposed*; credited only within the limits shown), and rainwater reuse. Each can be typed in, or
+   estimated with "Help me calculate this": buildings × roof area × share of downspouts to lawn, and
+   the lawn the water crosses; for reuse, the smallest of the tank volume, the roof's WQv and the water
+   used between storms (a simple estimate; the [harvesting credit](../reuse/rainwater-harvesting.md)
+   is open, C-065).
 5. **Treat what's left:** remaining WQv and Rev, approximate practice sizes, and the practices table.
 6. **Summary:** existing, conventional and proposed design compared for WQv, Rev, practice volume,
    curve number, 1- and 10-year runoff and peak flow, and detention storage. Print it or open it in

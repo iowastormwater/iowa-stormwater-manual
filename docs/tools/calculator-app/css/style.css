@@ -708,8 +708,34 @@ textarea:focus {
 .gd-area-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 6px 0 8px; }
 .gd-hints { font-size: 12.5px; color: var(--color-muted); margin: 4px 0 12px 18px; line-height: 1.5; max-width: 1100px; }
 
+/* Optional walk-throughs ("Help me calculate this") */
+.gd-tc-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px; align-items: start; }
+.gd-tc-col > .form-group input { max-width: 180px; }
+.gd-help { margin: 0 0 10px; font-size: 13px; }
+.gd-help > summary { cursor: pointer; color: var(--dnr-blue); font-weight: 600; padding: 2px 0; }
+.gd-help > summary:focus-visible { outline: 2px solid var(--dnr-cyan, #00ADEF); outline-offset: 2px; }
+.gd-help-body { border: 1px solid var(--color-border); border-left: 4px solid var(--dnr-blue); border-radius: var(--radius-sm);
+  background: var(--color-tint); padding: 8px 12px 10px; margin-top: 4px; }
+.gd-help fieldset { border: 0; border-top: 1px solid var(--color-border); margin: 6px 0 0; padding: 6px 0 0; min-width: 0; }
+.gd-help legend { font-weight: 600; font-size: 12.5px; padding: 0 4px 0 0; }
+.gd-help-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 2px 14px; }
+.gd-help-grid .gd-wide { grid-column: span 2; }
+.gd-help-grid.gd-al { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.gd-help-grid.gd-al label { min-height: 3.1em; display: flex; align-items: flex-end; }
+.gd-help .form-group { margin-bottom: 6px; }
+.gd-help .check-label { display: block; margin: 3px 0; }
+.gd-help-out { margin: 8px 0; }
+.gd-help-out p { margin: 4px 0; }
+.gd-help-table { border-collapse: collapse; font-size: 13px; margin: 4px 0; }
+.gd-help-table td, .gd-help-table th { padding: 2px 12px 2px 0; text-align: right; font-weight: 400; font-variant-numeric: tabular-nums; }
+.gd-help-table .td-left { text-align: left; }
+.gd-help-total td, .gd-help-total th { border-top: 1px solid var(--color-border); font-weight: 700; }
+.gd-ok { color: #1E6B34; font-weight: 600; }
+.gd-no { color: #8A4B00; font-weight: 600; }
+
 @media (max-width: 900px) {
   .gd-stepper ol { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gd-tc-row { grid-template-columns: minmax(0, 1fr); }
   .gd-sum-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {

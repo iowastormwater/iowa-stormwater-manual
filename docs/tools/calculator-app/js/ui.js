@@ -2849,6 +2849,131 @@ TR55.UI.guidedValidation = function (check, results, C) {
     results.push({ name: 'Two site areas with the same soil group = one area: ' + names[i] + c.note,
       pass: c.worst <= 1e-9, actual: c.worst, expected: 0 });
   });
+
+  // ---- Optional walk-throughs ("Help me calculate this") ----
+  if (G.tcWalk) TR55.UI.guidedWalkValidation(check, results, C);
+};
+
+// Tests for the guided walk-throughs: Tc, disconnection and reuse estimates,
+// and "Use this estimate" filling the boxes.
+TR55.UI.guidedWalkValidation = function (check, results, C) {
+  var G = TR55.Guided;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // Tc walk-through = the Advanced tab's helper for the same segments.
+  var segs = [
+    { type: 'sheet', n: 0.24, length: 100, slope: 0.01 },
+    { type: 'shallow', length: 800, slope: 0.015, isPaved: false },
+    { type: 'channel', length: 1200, slope: 0.005, n: 0.05, R: 0.96 }];
+  var box = $('tc-segs-helper');
+  if (box && $('rain-2yr')) {
+    var keep = box.innerHTML, keepCount = TR55.UI.tcSegCount.helper;
+    box.innerHTML = '';
+    segs.forEach(function (sg) {
+      TR55.UI.addTcSegment('helper', sg.type);
+      var el = box.lastElementChild;
+      el.querySelector('.tc-length').value = sg.length;
+      el.querySelector('.tc-slope').value = sg.slope;
+      if (sg.type === 'sheet') {
+        var sel = el.querySelector('.tc-surface');
+        Array.prototype.forEach.call(sel.options, function (o) { if (parseFloat(o.value) === sg.n) sel.value = o.value; });
+      } else if (sg.type === 'shallow') {
+        el.querySelector('.tc-paved').value = sg.isPaved ? '1' : '0';
+      } else {
+        el.querySelector('.tc-n').value = sg.n; el.querySelector('.tc-R').value = sg.R;
+      }
+    });
+    var advSegs = TR55.UI.readTcSegments('helper');
+    var advMin = TR55.Engine.timeOfConcentration(advSegs) * 60;
+    box.innerHTML = keep; TR55.UI.tcSegCount.helper = keepCount;
+    var P2 = parseFloat($('rain-2yr').value) || 3.1;
+    var w = G.tcWalk(segs, P2);
+    check('Guided Tc walk-through = Advanced Tc helper (sheet + shallow + channel, ' + TR55.UI.formatNum(advMin, 1) + ' min)', w.sumMin, advMin, 1e-9);
+    // TR-55 Example 3-1 segment AB: dense grass n 0.24, 100 ft, 1%, P2 3.6 in = 0.30 hr.
+    check('Guided Tc walk-through: TR-55 Example 3-1 sheet flow (0.30 hr = 18 min)',
+      G.tcWalk([segs[0]], 3.6).sumMin, 18.0, 0.02);
+    var mx = G.sheetMax();
+    check('Guided Tc walk-through: sheet flow beyond the manual limit (' + mx + ' ft) continues as unpaved shallow flow',
+      G.tcWalk([{ type: 'sheet', n: 0.15, length: mx + 150, slope: 0.02 }], 3).sumMin,
+      G.tcWalk([{ type: 'sheet', n: 0.15, length: mx, slope: 0.02 }, { type: 'shallow', length: 150, slope: 0.02, isPaved: false }], 3).sumMin, 1e-12);
+  }
+
+  // Disconnection estimate: 20 houses × 2,200 sf × 50% = 22,000 sf; 20 × 4 downspouts × 50% = 40;
+  // receiving 25 ft × 10 ft × 40 = 10,000 sf = 0.2296 ac; capped at the restored lawn.
+  var de = G.discEstimate({ buildings: 20, roofSf: 2200, downspouts: 4, pctToLawn: 50, paved: 0, pavedSf: 400,
+    pathFt: 25, widthFt: 10, restoredAc: 2 });
+  check('Disconnection estimate: 20 houses × 2,200 sf × 50% = 22,000 sf', de.sf, 22000, 1e-12);
+  check('Disconnection estimate: receiving lawn 25 ft × 10 ft × 40 downspouts = 10,000 sf', de.recvAc * 43560, 10000, 1e-9);
+  var dc = G.discEstimate({ buildings: 20, roofSf: 2200, downspouts: 4, pctToLawn: 50, paved: 10, pavedSf: 400,
+    pathFt: 25, widthFt: 10, restoredAc: 0.1 });
+  results.push({ name: 'Disconnection estimate: receiving lawn capped at the restored lawn (0.1 ac); driveways add 4,000 sf',
+    pass: dc.capped && Math.abs(dc.recvAc - 0.1) < 1e-12 && dc.sf === 26000, actual: dc.recvAc, expected: 0.1 });
+
+  // Reuse estimate: 2,000 sf roof → WQv 0.95 × 1.25/12 × 2,000 = 197.9 cf; 1,000 gal tank = 133.7 cf;
+  // 5,000 sf irrigated at 1 in/week = 59.5 cf/day × 3 days = 178.6 cf → tank governs (133.7 cf).
+  var re = G.reuseEstimate({ roofSf: 2000, tankGal: 1000, irrSf: 5000, irrInWk: 1, indoorGpd: 0, days: 3 });
+  check('Reuse estimate: roof WQv 2,000 sf = 197.9 cf', re.roofWqvCf, 0.95 * 1.25 / 12 * 2000, 1e-9);
+  check('Reuse estimate: 1,000 gal tank governs (133.7 cf)', re.cf, 1000 / 7.48052, 1e-9);
+  check('Reuse estimate: indoor 50 gal/day for 3 days governs (20.1 cf)',
+    G.reuseEstimate({ roofSf: 2000, tankGal: 1000, irrSf: 0, irrInWk: 1, indoorGpd: 50, days: 3 }).cf, 150 / 7.48052, 1e-9);
+
+  // "Use this estimate" fills the boxes and the tally updates.
+  if (!G._ready || !$('gd-re-use')) return;
+  var ids = ['gd-disc-sf', 'gd-disc-recv', 'gd-rwh-cf', 'gd-rwh-roof', 'gd-re-roof', 'gd-re-tank', 'gd-re-irr', 'gd-re-irrin',
+    'gd-re-indoor', 'gd-re-days', 'gd-de-n', 'gd-de-roof', 'gd-de-ds', 'gd-de-pct', 'gd-de-pn', 'gd-de-len', 'gd-de-w', 'gd-tc-post',
+    'gd-tcw-post-sl', 'gd-tcw-post-ss', 'gd-tcw-post-hl', 'gd-tcw-post-hs', 'gd-tcw-post-cl'];
+  var checks = ['gd-disc-ok', 'gd-de-c1', 'gd-de-c2', 'gd-de-c3', 'gd-de-c4'];
+  var saved = {};
+  ids.forEach(function (id) { saved[id] = $(id).value; });
+  checks.forEach(function (id) { saved[id] = $(id).checked; });
+  var sqrBox = document.querySelector('#tab-guided [data-a="0"][data-k="sqrAc"]');
+  var savedSqr = sqrBox ? sqrBox.value : '';
+  var savedDisc = $('gd-disc-area').value;
+  var savedDepth = $('gd-sqr-depth').value;
+  try {
+    $('gd-disc-area').value = '0';
+    $('gd-sqr-depth').value = '8+ in';
+    if (sqrBox) sqrBox.value = '1';
+    ['gd-disc-sf', 'gd-disc-recv', 'gd-rwh-cf', 'gd-rwh-roof'].forEach(function (id) { $(id).value = '0'; });
+    G.update();
+    var area = G._last.inp.area;
+    var before = G._last.acc.design.acct.stillNeeded, beforeText = $('gd-t-wqv').textContent;
+    $('gd-re-roof').value = 2000; $('gd-re-tank').value = 1000; $('gd-re-irr').value = 5000; $('gd-re-irrin').value = 1;
+    $('gd-re-indoor').value = 0; $('gd-re-days').value = 3;
+    G.update();
+    $('gd-re-use').click();
+    var after = G._last.acc.design.acct.stillNeeded;
+    results.push({ name: 'Reuse "Use this estimate" fills 134 cf and 2,000 sf, and the tally drops',
+      pass: $('gd-rwh-cf').value === '134' && $('gd-rwh-roof').value === '2000' && (area > 0 ? after < before - 1 && $('gd-t-wqv').textContent !== beforeText : true),
+      actual: parseFloat($('gd-rwh-cf').value), expected: 134 });
+    // Disconnection: 20 houses × 2,200 sf × 50%, receiving lawn capped by the restored lawn in the area.
+    var rest = G._last.acc.built.land.areas[0].sqr;
+    $('gd-de-n').value = 20; $('gd-de-roof').value = 2200; $('gd-de-ds').value = 4; $('gd-de-pct').value = 50; $('gd-de-pn').value = 0;
+    $('gd-de-len').value = 25; $('gd-de-w').value = 10;
+    ['gd-de-c1', 'gd-de-c2', 'gd-de-c3'].forEach(function (id) { $(id).checked = true; });
+    G.update();
+    var b2 = G._last.acc.design.acct.stillNeeded;
+    $('gd-de-use').click();
+    var expRecv = +Math.min(10000 / 43560, rest).toFixed(3);
+    results.push({ name: 'Disconnection "Use this estimate" fills 22,000 sf and ' + expRecv + ' ac, ticks the limits box, and the tally drops',
+      pass: $('gd-disc-sf').value === '22000' && parseFloat($('gd-disc-recv').value) === expRecv && $('gd-disc-ok').checked &&
+        (area > 0 && rest > 0 && (C.methods.soilStorageCredit || 'routed') !== 'all' ? G._last.acc.design.acct.stillNeeded < b2 - 1 : true),
+      actual: parseFloat($('gd-disc-recv').value), expected: expRecv });
+    // Tc: Use this Tc fills the box with the walk-through total (at least the 6-min minimum).
+    $('gd-tcw-post-sl').value = 100; $('gd-tcw-post-ss').value = 2; $('gd-tcw-post-hl').value = 0; $('gd-tcw-post-cl').value = 0;
+    G.update();
+    $('gd-tcw-post-use').click();
+    var expTc = +Math.max(6, G.tcWalk(G.readTcWalk('post'), G._last.inp.rainfall['2-yr']).sumMin).toFixed(1);
+    check('Tc "Use this Tc" fills the after-development box (' + expTc + ' min)', parseFloat($('gd-tc-post').value), expTc, 1e-12);
+  } finally {
+    ids.forEach(function (id) { $(id).value = saved[id]; });
+    checks.forEach(function (id) { $(id).checked = saved[id]; });
+    if (sqrBox) sqrBox.value = savedSqr;
+    $('gd-disc-area').value = savedDisc;
+    $('gd-sqr-depth').value = savedDepth;
+    ['gd-de-msg', 'gd-re-msg', 'gd-tcw-post-msg'].forEach(function (id) { $(id).textContent = ''; });
+    G.update();
+  }
 };
 
 // ---------------------------------------------------------------------------

@@ -18,7 +18,8 @@ It is a planning and comparison tool, not a permit-grade routed model.
 shows the water quality volume still to treat and the recharge volume still to keep, against conventional
 development, and updates as each input changes.
 
-1. **Site:** name, county (fills the 24-hour rainfall), times of concentration (site-wide: one outlet), and a
+1. **Site:** name, county (fills the 24-hour rainfall), times of concentration (site-wide: one outlet; each box has an
+   optional "Help me calculate this" walk-through, below), and a
    **site areas** table (one row by default; "Add an area" for more, up to 8). Each site area has a name, area, soil
    group, land cover today, **development type** and roofs and pavement (ac). Development types are "Enter roofs and
    pavement myself", the eight NRCS TR-55 types (residential 1/8, 1/4, 1/3, 1/2, 1 and 2 ac lots, commercial,
@@ -36,7 +37,7 @@ development, and updates as each input changes.
    matter (shared with the Assumptions tab) and new and preserved trees are site-wide.
 4. **Reduce:** roofs and pavement disconnected onto restored lawn in a chosen site area (proposed; credited only when
    the limits box is ticked, and only what the lawn's surplus storage holds), rainwater reuse (counted as a reuse
-   practice).
+   practice). Both have an optional "Help me calculate this" walk-through (below).
 5. **Treat what's left:** the remaining WQv and Rev, rough practice sizes, and the same Practices table as the
    scenario cards.
 6. **Summary:** existing, conventional and this design side by side (WQv, Rev, practice volume, curve number, 1- and
@@ -165,3 +166,29 @@ Following the project lead's decisions of 2026-12-03:
   kept; 5.0 ac with the Assumptions tab at 50%), lots = the same roofs and pavement entered by hand, a two-area site
   (6 ac HSG B + 4 ac HSG C lots) = the Advanced tab with the same sub-areas typed in by hand (each scenario) and = Open
   in advanced view, and two areas with the same soil group = one area (each scenario).
+
+## Help me calculate this (2026-12-07)
+
+Following the lead's request of 2026-12-07. Every box stays the default way to enter a value. Below the time of
+concentration boxes (step 1) and the disconnection and reuse boxes (step 4) is a collapsed "Help me calculate this"
+walk-through. It fills the box only when the user clicks **Use this Tc** or **Use this estimate**; typing in the box
+afterwards overrides it.
+
+- **Time of concentration** (`G.tcWalk`, one each for today and after development): sheet flow (TR-55 surface roughness,
+  length up to 300 ft, slope, 2-year 24-hour rainfall of the selected county), shallow concentrated flow (paved or
+  unpaved) and channel or pipe flow (Manning's n, hydraulic radius, slope). Same `TR55.Engine` functions as the Advanced
+  tab's Tc helper. The filled value is at least 6 min. Slopes are entered in percent.
+- **Disconnection** (`G.discEstimate`): buildings × roof area per building (default 2,200 sf) × share of downspouts to
+  lawn, plus driveways and walks × area each. Receiving lawn = flow path length (default
+  `sd_disc_min_flow_length_ft`) × width per downspout (default 10 ft) × downspouts to lawn, capped at the restored lawn
+  in the chosen site area. Roof per downspout and flow path length are checked against the register values; the other
+  limits are checkboxes. All must pass to tick "The layout meets these limits". Driveway lawn strips are not added to the
+  receiving area automatically.
+- **Rainwater reuse** (`G.reuseEstimate`): roof area, tank size, area irrigated × in per week (default 1), indoor use
+  (gal per day) and days between storms (default 3). Volume used between storms = the smallest of the tank volume, the
+  roof's WQv (`TR55.WQ.wqvCf` at 100% impervious) and the use over those days. A simple estimate, labeled proposed: the
+  manual's credit needs a daily simulation (C-065).
+- **Validation: 116 tests.** New: Tc walk-through = the Advanced helper for the same three segments, TR-55 Example 3-1
+  sheet flow (0.30 hr), the 300 ft sheet flow limit, 20 houses × 2,200 sf × 50% = 22,000 sf, receiving lawn
+  25 × 10 × 40 = 10,000 sf and its cap, three reuse cases, and "Use this estimate" / "Use this Tc" filling the boxes
+  with the tally updating.

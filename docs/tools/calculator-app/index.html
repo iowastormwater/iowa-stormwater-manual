@@ -132,13 +132,16 @@
         developed part of the area. Typing a number switches the row to &ldquo;Enter myself&rdquo;. The rest of the developed part is
         lawn. Lawn that is not restored is treated as compacted, so its curve number is a bit higher than the TR-55 lot table.</li>
     </ul>
-    <div class="gd-grid">
-      <div class="form-group"><label for="gd-tc-pre">Time of concentration today (min)</label>
-        <input type="number" id="gd-tc-pre" min="6" step="1" value="30"><div class="hint">Travel time from the farthest point. The Advanced tab has a helper.</div></div>
-      <div class="form-group"><label for="gd-tc-post">Time of concentration after development (min)</label>
-        <input type="number" id="gd-tc-post" min="6" step="1" value="15"><div class="hint">Used for both conventional and this design.</div></div>
+    <div class="gd-tc-row">
+      <div class="gd-tc-col"><div class="form-group"><label for="gd-tc-pre">Time of concentration today (min)</label>
+        <input type="number" id="gd-tc-pre" min="6" step="0.1" value="30"><div class="hint">Travel time from the farthest point to the outlet.</div></div>
+        <div id="gd-tcw-pre-wrap"></div></div>
+      <div class="gd-tc-col"><div class="form-group"><label for="gd-tc-post">Time of concentration after development (min)</label>
+        <input type="number" id="gd-tc-post" min="6" step="0.1" value="15"><div class="hint">Used for both conventional and this design.</div></div>
+        <div id="gd-tcw-post-wrap"></div></div>
     </div>
-    <p class="hint">The site is modeled as one drainage area with one outlet.</p>
+    <p class="hint">The site is modeled as one drainage area with one outlet. Minimum 6 min.
+      <a href="../../hydrology/time-of-concentration/" target="_top">Time of concentration</a></p>
     <div id="gd-s1-note"></div>
   </section>
 
@@ -198,6 +201,9 @@
   <!-- Step 4 -->
   <section class="card gd-step" data-step="3" aria-labelledby="gd-h-3" hidden>
     <h3 id="gd-h-3" tabindex="-1">Step 4. Reduce</h3>
+    <p class="gd-lede">Counts roofs and pavement that drain onto restored lawn, and roof water collected and used on site.
+      <a href="../../site-design/disconnection/" target="_top">Disconnection</a> &middot;
+      <a href="../../reuse/rainwater-harvesting/" target="_top">Rainwater harvesting</a></p>
     <h4>Disconnect roofs and pavement <span class="proposed-tag">proposed</span></h4>
     <p class="gd-lede">Send downspouts and pavement edges across restored lawn instead of into pipes. The lawn&rsquo;s spare
       soil storage holds the runoff. <a href="../../site-design/disconnection/#what-it-earns" target="_top">Disconnection method</a></p>
@@ -209,6 +215,7 @@
       <div class="form-group"><label for="gd-disc-recv">Restored lawn that runoff crosses (ac)</label>
         <input type="number" id="gd-disc-recv" min="0" step="0.1" value="0"><div class="hint">Only the area sheet flow crosses, within the restored lawn in step 3. <span id="gd-disc-avail"></span></div></div>
     </div>
+    <div id="gd-de-wrap"></div>
     <div class="gd-limits"><strong>Credited only within these limits</strong> (proposed):
       <ul id="gd-disc-limits"></ul>
       <label class="check-label" for="gd-disc-ok"><input type="checkbox" id="gd-disc-ok" checked> The layout meets these limits</label>
@@ -224,6 +231,7 @@
       <div class="form-group"><label for="gd-rwh-roof">Roof area draining to the tank (sf)</label>
         <input type="number" id="gd-rwh-roof" min="0" step="100" value="0"><div class="hint">Not the same roof as above.</div></div>
     </div>
+    <div id="gd-re-wrap"></div>
   </section>
 
   <!-- Step 5 -->

@@ -136,6 +136,7 @@ TR55.Guided = {
     $('gd-print').addEventListener('click', G.print);
     $('gd-open-adv').addEventListener('click', G.openAdvanced);
 
+    G.initWalks();
     G._ready = true;
     G.go(0, false);
   };
@@ -538,6 +539,333 @@ TR55.Guided = {
     return { built: b, entries: entries };
   };
 
+
+  // -------------------------------------------------------------------------
+  // Optional walk-throughs ("Help me calculate this")
+  // -------------------------------------------------------------------------
+  // Each box in step 1 (times of concentration) and step 4 (disconnection,
+  // rainwater reuse) can be typed in directly. The walk-throughs are collapsed
+  // helpers that estimate a value and fill the box only when the user clicks
+  // the button; typing in the box afterwards overrides them. The Tc math is the
+  // Advanced tab's (TR55.Engine sheet, shallow and channel flow); the step 4
+  // estimates are simple products of the user's counts and areas.
+  var reg = function (id, fb) {
+    var it = TR55.Manual.values && TR55.Manual.values[id];
+    var v = it ? parseFloat(it.value) : NaN;
+    return isFinite(v) ? v : fb;
+  };
+  var GAL_PER_CF = 7.48052;
+  // Manual's sheet flow limit (design values register, sheet_flow_max_ft); 100 ft if not loaded.
+  G.sheetMax = function () {
+    var it = TR55.Manual && TR55.Manual.values && TR55.Manual.values.sheet_flow_max_ft;
+    var v = it ? parseFloat(it.value) : NaN;
+    return isFinite(v) && v > 0 ? v : 100;
+  };
+  G.TC_MIN = 6;              // minimum Tc, min (TR55.Engine.timeOfConcentration: 0.1 hr)
+
+  /**
+   * Time of concentration from flow segments, with the Advanced tab's helper
+   * math. segs: [{type:'sheet', n, length, slope}, {type:'shallow', length,
+   * slope, isPaved}, {type:'channel', n, R, slope, length}] (slope in ft/ft).
+   * Segments with no length are skipped.
+   */
+  G.tcWalk = function (segs, P2) {
+    var E = TR55.Engine, rows = [], used = [];
+    var maxL = G.sheetMax(), list = [];
+    // Sheet flow longer than the manual's limit continues as unpaved shallow concentrated flow.
+    segs.forEach(function (s) {
+      if (s.type === 'sheet' && s.length > maxL) {
+        var a = {}; for (var k in s) a[k] = s[k];
+        a.length = maxL; a.capped = true; list.push(a);
+        list.push({ type: 'shallow', length: s.length - maxL, slope: s.slope, isPaved: false, fromSheet: true });
+      } else list.push(s);
+    });
+    list.forEach(function (s) {
+      if (!(s.length > 0)) return;
+      var seg = {}; for (var k in s) seg[k] = s[k];
+      if (seg.type === 'sheet') seg.P2 = P2;
+      var hr = seg.type === 'sheet' ? E.sheetFlowTt(seg.n, seg.length, P2, seg.slope)
+        : seg.type === 'shallow' ? E.shallowConcTt(seg.length, seg.slope, seg.isPaved)
+        : E.channelFlowTt(seg.length, seg.n, seg.R, seg.slope);
+      rows.push({ type: seg.type, min: hr * 60, capped: !!seg.capped, fromSheet: !!seg.fromSheet });
+      delete seg.capped; delete seg.fromSheet;
+      used.push(seg);
+    });
+    var sum = rows.reduce(function (a, r) { return a + r.min; }, 0);
+    return { rows: rows, sumMin: sum, tcMin: used.length ? E.timeOfConcentration(used) * 60 : 0, segments: used };
+  };
+
+  /**
+   * Disconnection estimate. o: { buildings, roofSf (per building), downspouts
+   * (per building), pctToLawn, paved (count of driveways/walks), pavedSf (each),
+   * pathFt, widthFt, restoredAc (restored lawn in the chosen area) }.
+   */
+  G.discEstimate = function (o) {
+    var share = Math.max(0, Math.min(100, o.pctToLawn || 0)) / 100;
+    var roof = (o.buildings || 0) * (o.roofSf || 0) * share;
+    var pave = (o.paved || 0) * (o.pavedSf || 0);
+    var nDs = (o.buildings || 0) * (o.downspouts || 0) * share;
+    var recvSf = (o.pathFt || 0) * (o.widthFt || 0) * nDs;
+    var restSf = (o.restoredAc || 0) * 43560;
+    return {
+      roofSf: roof, pavedSf: pave, sf: roof + pave, downspouts: nDs,
+      sfPerDownspout: o.downspouts > 0 ? (o.roofSf || 0) / o.downspouts : 0,
+      recvSfPaths: recvSf, recvAc: Math.min(recvSf, restSf) / 43560, capped: recvSf > restSf + 1e-6
+    };
+  };
+
+  /**
+   * Rainwater reuse estimate (simple; the manual's credit needs a daily
+   * simulation the tool does not have): the smallest of the tank volume, the
+   * water quality volume of the roof, and the water used in `days` after a
+   * storm. o: { roofSf, tankGal, irrSf, irrInWk, indoorGpd, days }.
+   */
+  G.reuseEstimate = function (o) {
+    var roofWqv = TR55.WQ.wqvCf((o.roofSf || 0) / 43560, 100);
+    var tank = (o.tankGal || 0) / GAL_PER_CF;
+    var useGpd = (o.irrSf || 0) * (o.irrInWk || 0) / 12 / 7 * GAL_PER_CF + (o.indoorGpd || 0);
+    var drawn = useGpd * (o.days || 0) / GAL_PER_CF;
+    var cf = Math.min(tank, roofWqv, drawn);
+    return { roofWqvCf: roofWqv, tankCf: tank, useGpd: useGpd, drawnCf: drawn, cf: Math.max(0, cf),
+             limit: cf === tank ? 'tank' : (cf === roofWqv ? 'roof' : 'use') };
+  };
+
+  var fld = function (id, label, input, hint, cls) {
+    return '<div class="form-group' + (cls ? ' ' + cls : '') + '"><label for="' + id + '">' + label + '</label>' + input +
+      (hint ? '<div class="hint">' + hint + '</div>' : '') + '</div>';
+  };
+  var nIn = function (id, v, step, extra) {
+    return '<input type="number" id="' + id + '" min="0" step="' + (step || 'any') + '" value="' + v + '"' + (extra || '') + '>';
+  };
+  var helpSummary = function (what) {
+    return '<summary>Help me calculate this<span class="sr-only"> (' + what + ')</span></summary>';
+  };
+
+  function tcWalkHtml(k) {
+    var p = 'gd-tcw-' + k + '-';
+    var today = k === 'pre';
+    var nOpts = '';
+    for (var s in TR55.SHEET_FLOW_N) {
+      var def = today ? 'Cultivated: residue cover ≤20%' : 'Grass: short grass prairie';
+      nOpts += '<option value="' + TR55.SHEET_FLOW_N[s] + '"' + (s === def ? ' selected' : '') + '>' + s + ' (n = ' + TR55.SHEET_FLOW_N[s] + ')</option>';
+    }
+    return '<details class="gd-help" id="' + p + 'box">' + helpSummary(today ? 'time of concentration today' : 'time of concentration after development') +
+      '<div class="gd-help-body">' +
+      '<p class="hint">Follow the longest flow path to the outlet. Leave a length at 0 to skip that part. Same TR-55 math as the Advanced tab.</p>' +
+      '<fieldset><legend>1. Sheet flow</legend><div class="gd-help-grid">' +
+        fld(p + 'sn', 'Surface', '<select id="' + p + 'sn">' + nOpts + '</select>', '', 'gd-wide') +
+        fld(p + 'sl', 'Length (ft)', nIn(p + 'sl', 100, '1'), 'Up to ' + G.sheetMax() + ' ft (manual, proposed); flow beyond that is counted as shallow flow.') +
+        fld(p + 'ss', 'Slope (%)', nIn(p + 'ss', 2, '0.1')) +
+      '</div></fieldset>' +
+      '<fieldset><legend>2. Shallow concentrated flow</legend><div class="gd-help-grid">' +
+        fld(p + 'hp', 'Surface', '<select id="' + p + 'hp"><option value="0"' + (today ? ' selected' : '') + '>Unpaved</option><option value="1"' +
+          (today ? '' : ' selected') + '>Paved (gutters, drives)</option></select>', '', 'gd-wide') +
+        fld(p + 'hl', 'Length (ft)', nIn(p + 'hl', today ? 400 : 300, '1')) +
+        fld(p + 'hs', 'Slope (%)', nIn(p + 'hs', today ? 2 : 1, '0.1')) +
+      '</div></fieldset>' +
+      '<fieldset><legend>3. Channel or pipe flow</legend><div class="gd-help-grid">' +
+        fld(p + 'cl', 'Length (ft)', nIn(p + 'cl', 0, '1')) +
+        fld(p + 'cs', 'Slope (%)', nIn(p + 'cs', today ? 0.5 : 1, '0.1')) +
+        fld(p + 'cn', 'Manning&rsquo;s n', nIn(p + 'cn', today ? 0.05 : 0.013, '0.001'), 'Pipe 0.013; grass swale 0.03 to 0.05.') +
+        fld(p + 'cr', 'Hydraulic radius (ft)', nIn(p + 'cr', today ? 0.5 : 0.25, '0.01'), 'Pipe flowing full: diameter (ft) &divide; 4.') +
+      '</div></fieldset>' +
+      '<div class="gd-help-out" id="' + p + 'out"></div>' +
+      '<button type="button" class="btn btn-sm btn-outline" id="' + p + 'use">Use this Tc</button> <span class="hint" id="' + p + 'msg" aria-live="polite"></span>' +
+      '</div></details>';
+  }
+
+  function discHelpHtml() {
+    var maxDs = reg('sd_disc_roof_max_sf_per_downspout', 1000);
+    var minLen = reg('sd_disc_min_flow_length_ft', 25);
+    var off = TR55.Manual.valueText('sd_disc_foundation_offset_ft', 5, 'ft');
+    var chk = function (id, text) {
+      return '<label class="check-label" for="' + id + '"><input type="checkbox" id="' + id + '" class="gd-de-chk"> ' + text + '</label>';
+    };
+    return '<details class="gd-help" id="gd-de-box">' + helpSummary('disconnected roofs and pavement') +
+      '<div class="gd-help-body">' +
+      '<fieldset><legend>Roofs</legend><div class="gd-help-grid gd-al">' +
+        fld('gd-de-n', 'Buildings or lots', nIn('gd-de-n', 0, '1')) +
+        fld('gd-de-roof', 'Roof area per building (sf)', nIn('gd-de-roof', 2200, '50'), 'Single-family house: about 2,000 to 2,500 sf.') +
+        fld('gd-de-ds', 'Downspouts per building', nIn('gd-de-ds', 4, '1')) +
+        fld('gd-de-pct', 'Downspouts pointed to lawn (%)', nIn('gd-de-pct', 50, '5', ' max="100"'), 'Back-yard downspouts are usually the ones that can go to lawn.') +
+      '</div></fieldset>' +
+      '<fieldset><legend>Driveways and walks that drain to lawn</legend><div class="gd-help-grid">' +
+        fld('gd-de-pn', 'How many', nIn('gd-de-pn', 0, '1')) +
+        fld('gd-de-pa', 'Area of each (sf)', nIn('gd-de-pa', 400, '50')) +
+      '</div></fieldset>' +
+      '<fieldset><legend>Lawn the roof water crosses</legend><div class="gd-help-grid">' +
+        fld('gd-de-len', 'Flow path length (ft)', nIn('gd-de-len', minLen, '1'), 'From the splash block to the end of the restored lawn.') +
+        fld('gd-de-w', 'Width per downspout (ft)', nIn('gd-de-w', 10, '1'), 'How wide the water spreads.') +
+      '</div></fieldset>' +
+      '<fieldset><legend>Limits</legend><div id="gd-de-auto"></div>' +
+        chk('gd-de-c1', 'Water is released at least ' + off + ' from the foundation, onto a splash block or spreader') +
+        chk('gd-de-c2', 'Receiving lawn slopes ' + TR55.Manual.valueText('sqr_adjacent_max_slope_pct', 6, '%') + ' or less, away from buildings, with sheet flow') +
+        chk('gd-de-c3', 'Flow does not cross walks, drives, steps or parking stalls; no snow storage on the lawn') +
+        '<span id="gd-de-c4-wrap">' + chk('gd-de-c4', 'Driveway and walk edges: paved flow ' + TR55.Manual.valueText('strip_max_paved_flow_ft', 60, 'ft') +
+          ' or less; lawn strip at least ' + TR55.Manual.valueText('strip_min_length_ft', 10, 'ft') + ' and half the paved flow length') + '</span>' +
+        '<div class="hint">Roof per downspout at most ' + f(maxDs) + ' sf and flow path at least ' + f(minLen) + ' ft are checked from the numbers above.</div>' +
+      '</fieldset>' +
+      '<div class="gd-help-out" id="gd-de-out"></div>' +
+      '<button type="button" class="btn btn-sm btn-outline" id="gd-de-use">Use this estimate</button> <span class="hint" id="gd-de-msg" aria-live="polite"></span>' +
+      '</div></details>';
+  }
+
+  function reuseHelpHtml() {
+    return '<details class="gd-help" id="gd-re-box">' + helpSummary('rainwater reuse') +
+      '<div class="gd-help-body">' +
+      '<div class="gd-help-grid gd-al">' +
+        fld('gd-re-roof', 'Roof area draining to the tank (sf)', nIn('gd-re-roof', 0, '100')) +
+        fld('gd-re-tank', 'Tank size (gal)', nIn('gd-re-tank', 0, '100')) +
+        fld('gd-re-irr', 'Area irrigated (sf)', nIn('gd-re-irr', 0, '100'), 'Lawn or landscape watered from the tank.') +
+        fld('gd-re-irrin', 'Irrigation (in per week)', nIn('gd-re-irrin', 1, '0.1'), 'Lawn in summer: about 1 in. Native plantings need little once established.') +
+        fld('gd-re-indoor', 'Indoor use (gal per day)', nIn('gd-re-indoor', 0, '10'), 'Toilet flushing and similar. From the plumbing designer.') +
+        fld('gd-re-days', 'Days between storms', nIn('gd-re-days', 3, '1'), 'Days the tank has to empty. Assumed.') +
+      '</div>' +
+      '<p class="hint">Simple estimate ' + PROPOSED + ': the smallest of the tank volume, the roof&rsquo;s water quality volume, and the water used ' +
+        'in the days between storms. The manual&rsquo;s credit uses a daily simulation that is not in this tool and is still open (C-065). ' +
+        'Irrigation counts only in the growing season.</p>' +
+      '<div class="gd-help-out" id="gd-re-out"></div>' +
+      '<button type="button" class="btn btn-sm btn-outline" id="gd-re-use">Use this estimate</button> <span class="hint" id="gd-re-msg" aria-live="polite"></span>' +
+      '</div></details>';
+  }
+
+  var val = function (id) { var el = $(id); var v = el ? parseFloat(el.value) : NaN; return isFinite(v) && v > 0 ? v : 0; };
+
+  /** Read one Tc walk-through ('pre' or 'post') as engine segments. */
+  G.readTcWalk = function (k) {
+    var p = 'gd-tcw-' + k + '-';
+    return [
+      { type: 'sheet', n: parseFloat($(p + 'sn').value) || 0.011, length: val(p + 'sl'), slope: val(p + 'ss') / 100 },
+      { type: 'shallow', length: val(p + 'hl'), slope: val(p + 'hs') / 100, isPaved: $(p + 'hp').value === '1' },
+      { type: 'channel', length: val(p + 'cl'), slope: val(p + 'cs') / 100, n: val(p + 'cn'), R: val(p + 'cr') }
+    ];
+  };
+
+  G.readDiscHelp = function () {
+    var L = G._last && G._last.acc ? G._last.acc.built.land : null;
+    var inp = G._last ? G._last.inp : null;
+    return { buildings: val('gd-de-n'), roofSf: val('gd-de-roof'), downspouts: val('gd-de-ds'), pctToLawn: val('gd-de-pct'),
+             paved: val('gd-de-pn'), pavedSf: val('gd-de-pa'), pathFt: val('gd-de-len'), widthFt: val('gd-de-w'),
+             restoredAc: L && inp ? L.areas[inp.discArea].sqr : 0 };
+  };
+
+  G.readReuseHelp = function () {
+    return { roofSf: val('gd-re-roof'), tankGal: val('gd-re-tank'), irrSf: val('gd-re-irr'), irrInWk: val('gd-re-irrin'),
+             indoorGpd: val('gd-re-indoor'), days: val('gd-re-days') };
+  };
+
+  var NAMES = { sheet: 'Sheet flow', shallow: 'Shallow concentrated flow', channel: 'Channel or pipe flow' };
+
+  function renderWalks(inp) {
+    var P2 = inp.rainfall['2-yr'] || 0;
+    ['pre', 'post'].forEach(function (k) {
+      var out = $('gd-tcw-' + k + '-out');
+      if (!out) return;
+      var w = G.tcWalk(G.readTcWalk(k), P2);
+      var rows = w.rows.map(function (r) {
+        return '<tr><td class="td-left">' + NAMES[r.type] + (r.capped ? ' (first ' + G.sheetMax() + ' ft)' : r.fromSheet ? ' (rest of the sheet flow path)' : '') + '</td><td>' + f(r.min, 1) + ' min</td></tr>';
+      }).join('');
+      out.innerHTML = w.rows.length
+        ? '<table class="gd-help-table"><tbody>' + rows + '<tr class="gd-help-total"><th scope="row" class="td-left">Total</th><td>' + f(w.sumMin, 1) +
+          ' min</td></tr></tbody></table>' + (w.sumMin < G.TC_MIN - 1e-9 ? '<div class="hint">Less than the ' + G.TC_MIN + ' min minimum; ' + G.TC_MIN + ' min is used.</div>' : '') +
+          '<div class="hint">Sheet flow uses the 2-year, 24-hour rainfall: ' + f(P2, 2) + ' in.</div>'
+        : '<div class="hint">Enter a length for at least one part.</div>';
+      $('gd-tcw-' + k + '-use').disabled = !w.rows.length;
+    });
+
+    if ($('gd-de-out')) {
+      var o = G.readDiscHelp(), d = G.discEstimate(o);
+      var maxDs = reg('sd_disc_roof_max_sf_per_downspout', 1000), minLen = reg('sd_disc_min_flow_length_ft', 25);
+      var okDs = d.downspouts > 0 ? d.sfPerDownspout <= maxDs + 1e-9 : true, okLen = d.downspouts > 0 ? o.pathFt >= minLen - 1e-9 : true;
+      var mark = function (ok) { return ok ? '<span class="gd-ok">Meets</span>' : '<span class="gd-no">Does not meet</span>'; };
+      $('gd-de-auto').innerHTML = d.downspouts > 0
+        ? '<div class="hint">Roof per downspout: ' + f(d.sfPerDownspout) + ' sf. ' + mark(okDs) + '</div>' +
+          '<div class="hint">Flow path: ' + f(o.pathFt) + ' ft. ' + mark(okLen) + '</div>' : '';
+      $('gd-de-c4-wrap').hidden = !(o.paved > 0);
+      var multi = inp.areas.length > 1, where = multi ? ' in ' + esc(G.areaLabel(inp.areas[inp.discArea], inp.discArea)) : '';
+      var html = '';
+      if (d.sf > 0) {
+        html += '<p>Disconnected: ' + (d.roofSf > 0 ? f(o.buildings) + ' &times; ' + f(o.roofSf) + ' sf &times; ' + f(o.pctToLawn) + '% = ' + f(d.roofSf) + ' sf of roof' : '') +
+          (d.roofSf > 0 && d.pavedSf > 0 ? ' + ' : '') + (d.pavedSf > 0 ? f(o.paved) + ' &times; ' + f(o.pavedSf) + ' sf = ' + f(d.pavedSf) + ' sf of pavement' : '') +
+          '. Total <strong>' + f(d.sf) + ' sf</strong>.</p>';
+        if (d.downspouts > 0) {
+          html += '<p>Receiving lawn: ' + f(o.pathFt) + ' ft &times; ' + f(o.widthFt) + ' ft &times; ' + f(d.downspouts, d.downspouts % 1 ? 1 : 0) +
+            ' downspouts = ' + f(d.recvSfPaths) + ' sf' + (d.capped ? ', more than the ' + f(o.restoredAc, 2) + ' ac of restored lawn' + where +
+            '; <strong>' + f(d.recvAc, 2) + ' ac</strong> is used.' : ' = <strong>' + f(d.recvAc, 2) + ' ac</strong>.') +
+            (d.pavedSf > 0 ? ' Add the lawn strips beside driveways and walks to the box yourself.' : '') + '</p>';
+        }
+        var t3 = TR55.CONFIG.topsoil, depth = t3.sqrDepthInches[inp.sqrDepth] || 0;
+        var excess = TR55.WQ.topsoilCapacityPerInch() * depth - t3.directRainfallInches;
+        if (excess > 0) {
+          html += '<p>To hold all of it, the lawn would need about ' + f(d.sf * TR55.WQ.impervWqvRunoffIn() / excess) + ' sf (' +
+            f(excess, 2) + ' in of spare soil storage).</p>';
+        }
+      } else {
+        html = '<div class="hint">Enter the buildings, or the driveways and walks, that drain to lawn.</div>';
+      }
+      $('gd-de-out').innerHTML = html;
+      $('gd-de-use').disabled = !(d.sf > 0);
+    }
+
+    if ($('gd-re-out')) {
+      var ro = G.readReuseHelp(), re = G.reuseEstimate(ro);
+      var why = { tank: 'limited by the tank size', roof: 'limited by the roof&rsquo;s water quality volume', use: 'limited by how much water is used' };
+      $('gd-re-out').innerHTML = ro.roofSf > 0 && ro.tankGal > 0
+        ? '<p>Tank ' + f(re.tankCf) + ' cf; roof water quality volume ' + f(re.roofWqvCf) + ' cf; use ' + f(re.useGpd) + ' gal per day &times; ' +
+          f(ro.days) + ' days = ' + f(re.drawnCf) + ' cf. Volume used between storms: <strong>' + f(re.cf) + ' cf</strong> (' + why[re.limit] + ').</p>'
+        : '<div class="hint">Enter the roof area and tank size.</div>';
+      $('gd-re-use').disabled = !(ro.roofSf > 0 && ro.tankGal > 0);
+    }
+  }
+
+  // Fill a box and let the tally update (same path as typing in it).
+  function fill(id, v) {
+    var el = $(id);
+    el.value = v;
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  G.useTcWalk = function (k) {
+    var w = G.tcWalk(G.readTcWalk(k), (G._last ? G._last.inp : G.read()).rainfall['2-yr'] || 0);
+    if (!w.rows.length) return;
+    var v = +Math.max(G.TC_MIN, w.sumMin).toFixed(1);
+    fill(k === 'pre' ? 'gd-tc-pre' : 'gd-tc-post', v);
+    $('gd-tcw-' + k + '-msg').textContent = 'Filled in ' + v + ' min.';
+  };
+
+  G.useDiscHelp = function () {
+    var o = G.readDiscHelp(), d = G.discEstimate(o);
+    if (!(d.sf > 0)) return;
+    var maxDs = reg('sd_disc_roof_max_sf_per_downspout', 1000), minLen = reg('sd_disc_min_flow_length_ft', 25);
+    var ok = (d.downspouts > 0 ? d.sfPerDownspout <= maxDs + 1e-9 && o.pathFt >= minLen - 1e-9 : true) &&
+      ['gd-de-c1', 'gd-de-c2', 'gd-de-c3'].every(function (id) { return $(id).checked; }) &&
+      (!(o.paved > 0) || $('gd-de-c4').checked);
+    $('gd-disc-ok').checked = ok;
+    fill('gd-disc-sf', Math.round(d.sf));
+    if (d.downspouts > 0) fill('gd-disc-recv', +d.recvAc.toFixed(3));
+    $('gd-de-msg').textContent = 'Filled in ' + f(d.sf) + ' sf' + (d.downspouts > 0 ? ' and ' + f(d.recvAc, 2) + ' ac' : '') +
+      '. Limits ' + (ok ? 'met.' : 'not all met, so the box below the limits is cleared.');
+  };
+
+  G.useReuseHelp = function () {
+    var ro = G.readReuseHelp(), re = G.reuseEstimate(ro);
+    if (!(ro.roofSf > 0 && ro.tankGal > 0)) return;
+    fill('gd-rwh-roof', Math.round(ro.roofSf));
+    fill('gd-rwh-cf', Math.round(re.cf));
+    $('gd-re-msg').textContent = 'Filled in ' + f(re.cf) + ' cf and ' + f(ro.roofSf) + ' sf.';
+  };
+
+  G.initWalks = function () {
+    $('gd-tcw-pre-wrap').innerHTML = tcWalkHtml('pre');
+    $('gd-tcw-post-wrap').innerHTML = tcWalkHtml('post');
+    $('gd-de-wrap').innerHTML = discHelpHtml();
+    $('gd-re-wrap').innerHTML = reuseHelpHtml();
+    $('gd-tcw-pre-use').addEventListener('click', function () { G.useTcWalk('pre'); });
+    $('gd-tcw-post-use').addEventListener('click', function () { G.useTcWalk('post'); });
+    $('gd-de-use').addEventListener('click', G.useDiscHelp);
+    $('gd-re-use').addEventListener('click', G.useReuseHelp);
+  };
+
   // -------------------------------------------------------------------------
   // Rendering
   // -------------------------------------------------------------------------
@@ -553,6 +881,7 @@ TR55.Guided = {
     renderStep3(inp, a);
     renderStep4(inp, a);
     renderStep5(inp, a);
+    renderWalks(inp);
     if (G.step === G.STEPS.length - 1) renderSummary(inp);
   };
 

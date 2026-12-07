@@ -85,13 +85,17 @@ Section numbers in brackets are the original ISWMM sections.
 ### Guided calculator mode (added 2026-12-03)
 62. **Soil storage credit in the calculator:** restored soil now earns storage credit only for roofs and pavement routed onto it (as the site design pages say). The original calculator counted every restored area's extra storage. Keep "routed" as the default, with the original as an option? *Default: routed.*
 63. **Wetlands and stream buffers in the guided mode** are modeled with the meadow curve number, and the "conventional" comparison grades them to lawn. Acceptable for screening? *Default: yes.*
-64. **Pre-development cover** defaults to row crop. Should it default to meadow (stricter) instead? *Default: row crop, user can change.*
+64. ~~**Pre-development cover**~~ *Answered 2026-12-07: site- and jurisdiction-dependent; the user chooses, no default.* defaults to row crop. Should it default to meadow (stricter) instead? *Default: row crop, user can change.*
 65. **Rainwater reuse** is counted as a practice that keeps water, pending the credit rule in C-065. OK? *Default: yes.*
 
 ### Calculator: future features (added 2026-12-03)
 66. **GIS (map) features:** later, the calculator could let a user draw or pick the site on a map and fill in soil groups (NRCS Web Soil Survey), land cover, slopes and rainfall automatically. Which matter most: soils, land cover, drawing the site boundary, or exporting a shapefile? Any city or county GIS data to connect to? *Default: soils and site boundary first; planned for after the committee review of the calculator.*
 
 ### Calculator walk-throughs (added 2026-12-07)
-67. **Disconnection walk-through defaults:** 2,200 sf roof per house, 4 downspouts, 50% of downspouts to lawn, 10 ft spread width and 25 ft flow path per downspout. Reasonable for Iowa subdivisions? *Default: as listed; all editable.*
+67. ~~**Disconnection walk-through defaults:**~~ *Answered 2026-12-07: no Iowa data; keep as stated assumptions on the Assumptions tab, with a manual override.* 2,200 sf roof per house, 4 downspouts, 50% of downspouts to lawn, 10 ft spread width and 25 ft flow path per downspout. Reasonable for Iowa subdivisions? *Default: as listed; all editable.*
 68. **Rainwater reuse estimate** (until C-065 is decided): the smallest of the tank volume, the roof's WQv, and 3 days of use between storms (irrigation default 1 in per week). Is 3 days a reasonable drawdown time? *Default: 3 days.*
 69. **Sheet flow limit in the Tc walk-through:** uses the manual's proposed 100 ft (sheet_flow_max_ft); flow beyond that counts as unpaved shallow concentrated flow. The advanced tab's Tc helper still uses TR-55's 300 ft. Use 100 ft in both? *Default: 100 ft in the guided mode; advanced unchanged until you decide.*
+
+### Calculator direction (added 2026-12-07)
+70. **Jurisdiction presets:** when a user picks a city or county, load its requirements (WQv depth, release-rate storms, pre-development condition, Rev depth, credits it accepts). Which cities would pilot this, and who keeps each city's settings current? *Default: plan only; build after committee review.*
+71. **Next review step:** show the committee now (polish, plus a short "how to review" guide) or keep adding content first? *Open; to discuss.*

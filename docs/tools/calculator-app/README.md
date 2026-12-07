@@ -215,7 +215,7 @@ Following the lead's feedback of 2026-12-07.
   cover today and development type start at "Choose…". Land cover today has no default or recommendation (local rules
   set the pre-development condition). The tally shows "Enter the site area to start." (then "Choose a development
   type") until there is enough input; the summary, Print and Open in advanced view wait for soil group, land cover and
-  times of concentration. **Load example (10-acre site)** fills the example on Site design practices (`G.EXAMPLE`);
+  times of concentration. **Load example (3-acre site, every input filled)** (`G.loadExample3`, `G.EXAMPLE3`, `G.EXAMPLE3_WALKS`) fills every step and walk-through. **Load example (10-acre site)** fills the example on Site design practices (`G.EXAMPLE`);
   **Clear** empties the form. `G.fill` / `G.formState` read and write the whole guided form.
 - **Assumed values (no Iowa data yet)** on the Assumptions tab (`CONFIG.assumed`): roof area per house or lot 2,200 sf,
   4 downspouts, 50% to lawn, 10 ft spread width, 25 ft flow path, 3 days between storms, 1 in per week irrigation. The
@@ -265,3 +265,4 @@ Following the lead's decisions of 2026-12-07.
   box is ticked; CSV sections and WQv; a changed assumed value reported as changed; helpers leave the selects alone
   until "Use this"; the development type helper; WQv by source adds up; street runoff to bioretention adds a row for
   the right-of-way and its volume is credited; "Not treated" removes it.
+- Script and CSS tags in index.html carry a `?v=` version so browsers load new files after an update; change it on each release.

@@ -712,7 +712,11 @@ textarea:focus {
 .gd-tc-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px; align-items: start; }
 .gd-tc-col > .form-group input { max-width: 180px; }
 .gd-help { margin: 0 0 10px; font-size: 13px; }
-.gd-help > summary { cursor: pointer; color: var(--dnr-blue); font-weight: 600; padding: 2px 0; }
+.gd-help > summary { cursor: pointer; color: var(--dnr-blue); font-weight: 600; display: inline-block;
+  padding: 3px 10px; margin: 4px 0; background: #D8F1F9; border: 1px solid #00ADEF; border-radius: 14px; font-size: 0.9em; }
+.gd-help > summary:hover { background: #c3e9f6; }
+.gd-help[open] > summary { background: #fff; }
+@media print { .gd-help { display: none; } }
 .gd-help > summary:focus-visible { outline: 2px solid var(--dnr-cyan, #00ADEF); outline-offset: 2px; }
 .gd-help-body { border: 1px solid var(--color-border); border-left: 4px solid var(--dnr-blue); border-radius: var(--radius-sm);
   background: var(--color-tint); padding: 8px 12px 10px; margin-top: 4px; }

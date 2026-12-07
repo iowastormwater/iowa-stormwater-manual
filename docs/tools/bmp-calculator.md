@@ -16,7 +16,7 @@ with credit for soil restoration, natural areas, trees and stormwater practices 
 
 The calculator opens on the Guided design tab with an empty form. A bar at the top shows the water
 quality volume (WQv) and recharge volume (Rev) left to treat, compared with conventional development.
-"Load example (10-acre site)" fills the example below; "Clear" empties the form.
+"Load example (3-acre site, every input filled)" fills every step, including the walk-throughs, two site areas and a street runoff practice. "Load example (10-acre site)" fills the example below. "Clear" empties the form.
 
 1. **Site:** county (sets rainfall), times of concentration, and the site areas. Each area has its
    own size, soil group, existing land cover, development type, and impervious area (roofs, streets,

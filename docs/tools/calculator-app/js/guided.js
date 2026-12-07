@@ -139,6 +139,7 @@ TR55.Guided = {
     $('gd-csv').addEventListener('click', function () { G.downloadCsv(); });
     $('gd-open-adv').addEventListener('click', G.openAdvanced);
     $('gd-example').addEventListener('click', function () { G.loadExample(); });
+    $('gd-example3').addEventListener('click', function () { G.loadExample3(); });
     $('gd-clear').addEventListener('click', function () { G.clear(); });
 
     G.initWalks();
@@ -283,6 +284,49 @@ TR55.Guided = {
 
   G.loadExample = function (opts) { G.fill(G.EXAMPLE, { resetWalks: true, quiet: opts && opts.quiet }); };
   G.clear = function () { G.fill({}, { resetWalks: true }); };
+
+  // A 3-acre site with every guided input filled, for walking through the tool. Two site areas:
+  // homes on 1/4-acre lots (HSG B, farmed today) and a corner along a creek (HSG C, pasture today).
+  // Land cover today and times of concentration are filled for the example only.
+  G.EXAMPLE3 = {
+    name: 'Example: 3-acre site', county: 'Polk',
+    areas: [
+      { name: 'Homes', area: 2.2, hsg: 'B', existing: 'Cultivated — Straight row, good',
+        dev: 'Residential 1/4 acre (38% imp)', woodsAc: 0.25, sqrAc: 0.8, prairieConvAc: 0.1 },
+      { name: 'Creek corner', area: 0.8, hsg: 'C', existing: 'Pasture — Fair', dev: 'manual', impAc: 0.1, roofAc: 0.05,
+        prairieAc: 0.15, wetlandAc: 0.1, bufferAc: 0.2, sqrAc: 0.15 }
+    ],
+    woodsCond: 'Fair', tsi: true, sqrDepth: '8+ in', om: 5,
+    newDecid: 10, newEver: 4, preservedTrees: 6,
+    discArea: 0, discRoofSf: 6600, discPavedSf: 1500, discRecvAc: 0.4, discOk: true,
+    rwhCf: 300, rwhRoofSf: 2200,
+    practices: [{ type: 'rain-garden', area: 0.15, impPct: 60, volume: 250 }]
+  };
+  // Walk-through inputs filled for the 3-acre example, so each "Help me calculate this" shows worked numbers.
+  G.EXAMPLE3_WALKS = {
+    'gd-tcw-pre-sn': '0.17', 'gd-tcw-pre-sl': 100, 'gd-tcw-pre-ss': 1, 'gd-tcw-pre-hl': 500, 'gd-tcw-pre-hs': 1, 'gd-tcw-pre-hp': '0',
+    'gd-tcw-post-sl': 60, 'gd-tcw-post-ss': 2, 'gd-tcw-post-hl': 150, 'gd-tcw-post-hs': 2, 'gd-tcw-post-hp': '1',
+    'gd-tcw-post-cl': 400, 'gd-tcw-post-cs': 1, 'gd-tcw-post-cn': 0.013, 'gd-tcw-post-cr': 0.25,
+    'gd-de-pn': 6, 'gd-de-pa': 250,
+    'gd-re-roof': 2200, 'gd-re-tank': 2500, 'gd-re-irr': 3000
+  };
+  G.loadExample3 = function (opts) {
+    G.fill(G.EXAMPLE3, { resetWalks: true, quiet: opts && opts.quiet });
+    for (var id in G.EXAMPLE3_WALKS) { var el = $(id); if (el) el.value = G.EXAMPLE3_WALKS[id]; }
+    ['gd-de-c1', 'gd-de-c2', 'gd-de-c3', 'gd-de-c4'].forEach(function (id) { $(id).checked = true; });
+    G.update();
+    // Times of concentration from the filled walk-throughs, so the boxes match them.
+    var P2 = G._last && G._last.inp ? G._last.inp.rainfall['2-yr'] : 3;
+    ['pre', 'post'].forEach(function (k) {
+      setBox('gd-tc-' + k, +Math.max(6, G.tcWalk(G.readTcWalk(k), P2).sumMin).toFixed(1));
+    });
+    G.update();
+    // Street runoff to curb-cut bioretention, sized for the street WQv.
+    $('gd-street-dest').value = 'curbcut';
+    G.setStreetDest('curbcut');
+    G.useStreetVolume();
+    G.go(0, false);
+  };
 
   // -------------------------------------------------------------------------
   // Site areas

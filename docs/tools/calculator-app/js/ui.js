@@ -8,6 +8,11 @@ TR55.UI = {};
 TR55.UI.DEV_TYPES = ['Residential 1/8 acre (65% imp)', 'Residential 1/4 acre (38% imp)',
   'Residential 1/3 acre (30% imp)', 'Residential 1/2 acre (25% imp)', 'Residential 1 acre (20% imp)',
   'Residential 2 acre (12% imp)', 'Commercial (85% imp)', 'Industrial (72% imp)'];
+// Assumed values on the Assumptions tab: [CONFIG.assumed key, label, input step].
+TR55.UI.ASSUMED = [['roofSf', 'Roof area per house or lot (sf)', '50'], ['downspouts', 'Downspouts per building', '1'],
+  ['pctToLawn', 'Downspouts sent to lawn (%)', '5'], ['spreadWidthFt', 'Spread width per downspout (ft)', '1'],
+  ['flowPathFt', 'Flow path across the lawn (ft)', '1'], ['reuseDays', 'Days between storms (rainwater tank)', '1'],
+  ['irrigationInWk', 'Irrigation from a tank (in per week)', '0.1']];
 TR55.UI.devTypeLabel = function (k) {
   return k.replace(/ \(\d+% imp\)$/, '').replace(/^Residential (.*) acre$/, 'Residential, $1-acre lots')
     .replace(/^Commercial$/, 'Commercial and business').replace(/^Industrial$/, 'Industrial');
@@ -2107,6 +2112,16 @@ TR55.UI.buildAssumptionsPanel = function () {
       'Section H (p. 15).') +
     '</div>';
 
+  // Assumed values for the guided walk-throughs (no Iowa data yet)
+  var as = c.assumed || {};
+  html += '<div class="card"><h3>Assumed values (no Iowa data yet)</h3>' +
+    '<p class="hint" style="margin-bottom:10px">Starting values for the Guided design tab: the roof area per lot that splits ' +
+    'residential lots into roofs and streets, drives and walks, and the disconnection and rainwater reuse walk-throughs. ' +
+    'Each can also be changed in the walk-through.</p><div class="form-row">' +
+    TR55.UI.ASSUMED.map(function (x) {
+      return '<div class="form-group"><label for="cfg-as-' + x[0] + '">' + x[1] + '</label>' + num('cfg-as-' + x[0], as[x[0]], x[2]) + '</div>';
+    }).join('') + '</div></div>';
+
   // Rainfall adjustment factors
   html += '<div class="card"><h3>Rainfall Adjustment Factors</h3>' +
     '<p class="hint" style="margin-bottom:10px">Adjustments to the 24-hour design-storm rainfall. ' +
@@ -2324,6 +2339,8 @@ TR55.UI.applyAssumptions = function () {
   c.topsoil.directRainfallInches = g('cfg-top-dir');
 
   TR55.UI.DEV_TYPES.forEach(function (k, i) { c.jurisdiction.imperviousPct[k] = g('cfg-imp-' + i); });
+  if (!c.assumed) c.assumed = {};
+  TR55.UI.ASSUMED.forEach(function (x) { var v = g('cfg-as-' + x[0]); if (v >= 0) c.assumed[x[0]] = v; });
 
   c.rainfall.climateFactor = g('cfg-rf-climate');
   c.rainfall.proposedFactor = g('cfg-rf-proposed');
@@ -2345,6 +2362,7 @@ TR55.UI.applyAssumptions = function () {
   TR55.UI.buildMethodsCard();
   TR55.UI.refreshMethodText();
   TR55.UI.syncCanopyTab();
+  if (TR55.Guided && TR55.Guided.refresh) TR55.Guided.refresh();
   // Refresh the worked example so it reflects the just-applied assumptions.
   var we = document.getElementById('worked-example');
   if (we) we.innerHTML = TR55.UI.buildWorkedExample();
@@ -2917,9 +2935,12 @@ TR55.UI.guidedWalkValidation = function (check, results, C) {
   check('Reuse estimate: indoor 50 gal/day for 3 days governs (20.1 cf)',
     G.reuseEstimate({ roofSf: 2000, tankGal: 1000, irrSf: 0, irrInWk: 1, indoorGpd: 50, days: 3 }).cf, 150 / 7.48052, 1e-9);
 
-  // "Use this estimate" fills the boxes and the tally updates.
+  // "Use this estimate" fills the boxes and the tally updates (on the 10-acre example, loaded explicitly).
   if (!G._ready || !$('gd-re-use')) return;
-  var ids = ['gd-disc-sf', 'gd-disc-recv', 'gd-rwh-cf', 'gd-rwh-roof', 'gd-re-roof', 'gd-re-tank', 'gd-re-irr', 'gd-re-irrin',
+  var form0 = G.formState(), walk0 = TR55.UI.saveGuidedWalks();
+  G.loadExample({ quiet: true });
+  var type = function (id, v) { $(id).value = v; $(id).dispatchEvent(new Event('input', { bubbles: true })); };
+  var ids = ['gd-disc-sf', 'gd-disc-pave', 'gd-disc-recv', 'gd-rwh-cf', 'gd-rwh-roof', 'gd-re-roof', 'gd-re-tank', 'gd-re-irr', 'gd-re-irrin',
     'gd-re-indoor', 'gd-re-days', 'gd-de-n', 'gd-de-roof', 'gd-de-ds', 'gd-de-pct', 'gd-de-pn', 'gd-de-len', 'gd-de-w', 'gd-tc-post',
     'gd-tcw-post-sl', 'gd-tcw-post-ss', 'gd-tcw-post-hl', 'gd-tcw-post-hs', 'gd-tcw-post-cl'];
   var checks = ['gd-disc-ok', 'gd-de-c1', 'gd-de-c2', 'gd-de-c3', 'gd-de-c4'];
@@ -2934,22 +2955,22 @@ TR55.UI.guidedWalkValidation = function (check, results, C) {
     $('gd-disc-area').value = '0';
     $('gd-sqr-depth').value = '8+ in';
     if (sqrBox) sqrBox.value = '1';
-    ['gd-disc-sf', 'gd-disc-recv', 'gd-rwh-cf', 'gd-rwh-roof'].forEach(function (id) { $(id).value = '0'; });
+    ['gd-disc-sf', 'gd-disc-pave', 'gd-disc-recv', 'gd-rwh-cf', 'gd-rwh-roof'].forEach(function (id) { $(id).value = ''; });
     G.update();
     var area = G._last.inp.area;
     var before = G._last.acc.design.acct.stillNeeded, beforeText = $('gd-t-wqv').textContent;
-    $('gd-re-roof').value = 2000; $('gd-re-tank').value = 1000; $('gd-re-irr').value = 5000; $('gd-re-irrin').value = 1;
-    $('gd-re-indoor').value = 0; $('gd-re-days').value = 3;
+    type('gd-re-roof', 2000); type('gd-re-tank', 1000); type('gd-re-irr', 5000); type('gd-re-irrin', 1);
+    type('gd-re-indoor', 0); type('gd-re-days', 3);
     G.update();
     $('gd-re-use').click();
     var after = G._last.acc.design.acct.stillNeeded;
     results.push({ name: 'Reuse "Use this estimate" fills 134 cf and 2,000 sf, and the tally drops',
-      pass: $('gd-rwh-cf').value === '134' && $('gd-rwh-roof').value === '2000' && (area > 0 ? after < before - 1 && $('gd-t-wqv').textContent !== beforeText : true),
+      pass: $('gd-rwh-cf').value === '134' && $('gd-rwh-roof').value === '2000' && area > 0 && after < before - 1 && $('gd-t-wqv').textContent !== beforeText,
       actual: parseFloat($('gd-rwh-cf').value), expected: 134 });
     // Disconnection: 20 houses × 2,200 sf × 50%, receiving lawn capped by the restored lawn in the area.
     var rest = G._last.acc.built.land.areas[0].sqr;
-    $('gd-de-n').value = 20; $('gd-de-roof').value = 2200; $('gd-de-ds').value = 4; $('gd-de-pct').value = 50; $('gd-de-pn').value = 0;
-    $('gd-de-len').value = 25; $('gd-de-w').value = 10;
+    type('gd-de-n', 20); type('gd-de-roof', 2200); type('gd-de-ds', 4); type('gd-de-pct', 50); type('gd-de-pn', 0);
+    type('gd-de-len', 25); type('gd-de-w', 10);
     ['gd-de-c1', 'gd-de-c2', 'gd-de-c3'].forEach(function (id) { $(id).checked = true; });
     G.update();
     var b2 = G._last.acc.design.acct.stillNeeded;
@@ -2957,10 +2978,10 @@ TR55.UI.guidedWalkValidation = function (check, results, C) {
     var expRecv = +Math.min(10000 / 43560, rest).toFixed(3);
     results.push({ name: 'Disconnection "Use this estimate" fills 22,000 sf and ' + expRecv + ' ac, ticks the limits box, and the tally drops',
       pass: $('gd-disc-sf').value === '22000' && parseFloat($('gd-disc-recv').value) === expRecv && $('gd-disc-ok').checked &&
-        (area > 0 && rest > 0 && (C.methods.soilStorageCredit || 'routed') !== 'all' ? G._last.acc.design.acct.stillNeeded < b2 - 1 : true),
+        area > 0 && rest > 0 && ((C.methods.soilStorageCredit || 'routed') !== 'all' ? G._last.acc.design.acct.stillNeeded < b2 - 1 : true),
       actual: parseFloat($('gd-disc-recv').value), expected: expRecv });
     // Tc: Use this Tc fills the box with the walk-through total (at least the 6-min minimum).
-    $('gd-tcw-post-sl').value = 100; $('gd-tcw-post-ss').value = 2; $('gd-tcw-post-hl').value = 0; $('gd-tcw-post-cl').value = 0;
+    type('gd-tcw-post-sl', 100); type('gd-tcw-post-ss', 2); type('gd-tcw-post-hl', 0); type('gd-tcw-post-cl', 0);
     G.update();
     $('gd-tcw-post-use').click();
     var expTc = +Math.max(6, G.tcWalk(G.readTcWalk('post'), G._last.inp.rainfall['2-yr']).sumMin).toFixed(1);
@@ -2972,7 +2993,118 @@ TR55.UI.guidedWalkValidation = function (check, results, C) {
     $('gd-disc-area').value = savedDisc;
     $('gd-sqr-depth').value = savedDepth;
     ['gd-de-msg', 'gd-re-msg', 'gd-tcw-post-msg'].forEach(function (id) { $(id).textContent = ''; });
-    G.update();
+    G.fill(form0, { quiet: true });
+    TR55.UI.restoreGuidedWalks(walk0);
+  }
+  TR55.UI.guidedLinkValidation(check, results, C);
+};
+
+// Walk-through boxes and their "user edited" flags, saved and restored around page tests.
+TR55.UI.saveGuidedWalks = function () {
+  var out = [];
+  document.querySelectorAll('#tab-guided .gd-help input').forEach(function (el) {
+    out.push({ id: el.id, v: el.type === 'checkbox' ? el.checked : el.value, user: el.dataset.user || '' });
+  });
+  out.push({ id: 'gd-roof-lot', v: document.getElementById('gd-roof-lot').value, user: document.getElementById('gd-roof-lot').dataset.user || '' });
+  return { boxes: out, opened: TR55.Guided._deOpened, open: document.getElementById('gd-de-box').open };
+};
+TR55.UI.restoreGuidedWalks = function (w) {
+  w.boxes.forEach(function (b) {
+    var el = document.getElementById(b.id);
+    if (!el) return;
+    if (el.type === 'checkbox') el.checked = b.v; else el.value = b.v;
+    if (b.user) el.dataset.user = b.user; else delete el.dataset.user;
+  });
+  TR55.Guided._deOpened = w.opened;
+  document.getElementById('gd-de-box').open = w.open;
+  TR55.Guided.update();
+};
+
+// Tests for step 1 → step 4 (lots, roofs, prefills and caps), the blank start and Load example.
+TR55.UI.guidedLinkValidation = function (check, results, C) {
+  var G = TR55.Guided;
+  var $ = function (id) { return document.getElementById(id); };
+  var LOT = 'Residential 1/4 acre (38% imp)';
+  var rain = {}; for (var rp in TR55.IOWA_RAINFALL) rain[rp] = TR55.IOWA_RAINFALL[rp];
+  var site = function (areas, extra) {
+    var o = { name: '', areas: areas, tcPre: 30, tcPost: 15, woodsCond: 'Fair', tsi: false, sqrDepth: '8+ in', roofSfPerLot: 2200,
+      newDecid: 0, newEver: 0, sizeDecid: 'medium', sizeEver: 'medium', preservedTrees: 0, discArea: 0, discRoofSf: 0, discPavedSf: 0,
+      discRecvAc: 0, discOk: true, rwhCf: 0, rwhRoofSf: 0, practices: [], rainfall: rain, stormType: 'II' };
+    for (var k in (extra || {})) o[k] = extra[k];
+    return o;
+  };
+
+  // 10 ac of 1/4-acre lots: 10 ÷ 0.25 = 40 lots; roofs 40 × 2,200 sf = 88,000 sf = 2.02 ac;
+  // streets, drives and walks 3.80 − 2.02 = 1.78 ac.
+  var L1 = G.landUse(site([G.newArea({ area: 10, hsg: 'B', dev: LOT })])).areas[0];
+  check('Lots: 10 ac of 1/4-acre lots = 40 lots', L1.lots, 40, 1e-12);
+  check('Lots: roofs 40 × 2,200 sf = 2.02 ac', L1.roofs, 88000 / 43560, 1e-9);
+  check('Lots: streets, drives and walks 3.80 − 2.02 = 1.78 ac', L1.streets, 3.8 - 88000 / 43560, 1e-9);
+  var Lc = G.landUse(site([G.newArea({ area: 10, hsg: 'B', dev: 'Commercial (85% imp)', roofAc: 3 })])).areas[0];
+  results.push({ name: 'Commercial area with 3 ac of roofs entered: 8.5 ac roofs and pavement = 3 ac roofs + 5.5 ac other pavement',
+    pass: Lc.lots === null && Math.abs(Lc.roofs - 3) < 1e-12 && Math.abs(Lc.streets - 5.5) < 1e-9, actual: Lc.streets, expected: 5.5 });
+
+  // Disconnection cap: 100,000 sf of roofs entered on the 88,000 sf of roofs in the area.
+  var Ld = G.landUse(site([G.newArea({ area: 10, hsg: 'B', dev: LOT, sqrAc: 5 })], { discRoofSf: 100000, discRecvAc: 2 }));
+  results.push({ name: 'Disconnection capped at the area\'s roofs: 100,000 sf entered, 88,000 sf used, with a warning',
+    pass: Math.abs(Ld.discImpSf - 88000) < 1e-6 && Ld.warn.some(function (w) { return /Disconnected roofs/.test(w); }),
+    actual: Ld.discImpSf, expected: 88000 });
+  var dCap = G.discEstimate({ buildings: 50, roofSf: 2200, downspouts: 4, pctToLawn: 100, paved: 0, pavedSf: 0, pathFt: 25, widthFt: 10,
+    restoredAc: 5, roofCapSf: 88000 });
+  results.push({ name: 'Disconnection walk-through capped at the area\'s roofs: 50 × 2,200 sf = 110,000 sf, 88,000 sf used',
+    pass: dCap.roofCapped && Math.abs(dCap.roofSf - 88000) < 1e-9, actual: dCap.roofSf, expected: 88000 });
+
+  if (!G._ready || !$('gd-example')) return;
+  var form0 = G.formState(), walk0 = TR55.UI.saveGuidedWalks(), step0 = G.step;
+  var type = function (el, v) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
+  var box = function (k) { return document.querySelector('#tab-guided [data-a="0"][data-k="' + k + '"]'); };
+  var noBad = function (id) { return !/NaN|undefined|Infinity/.test($(id).textContent); };
+  try {
+    // Blank start: no prefilled acres, a prompt in the tally, no NaN anywhere (tally, steps, summary).
+    G.clear();
+    var blankBoxes = ['gd-tc-pre', 'gd-tc-post', 'gd-tree-decid', 'gd-disc-sf', 'gd-disc-recv', 'gd-rwh-cf', 'gd-de-n']
+      .filter(function (id) { return $(id).value !== ''; }).concat(['area', 'impAc', 'woodsAc', 'sqrAc']
+      .filter(function (k) { return box(k).value !== ''; }));
+    G.go(G.STEPS.length - 1, false);
+    var blankOk = blankBoxes.length === 0 && box('hsg').value === '' && box('existing').value === '' && box('dev').value === '' &&
+      $('gd-t-wqv').textContent === '—' && /Enter the site area to start/.test($('gd-tally').textContent) &&
+      noBad('tab-guided') && /To see the summary/.test($('gd-summary').textContent);
+    results.push({ name: 'Blank start: no acres or choices filled, tally says "Enter the site area to start.", no NaN in steps or summary' +
+      (blankBoxes.length ? ' (filled: ' + blankBoxes.join(', ') + ')' : ''), pass: blankOk, actual: blankBoxes.length, expected: 0 });
+    // Area entered but no development type yet: still a prompt, no numbers.
+    type(box('area'), 10);
+    results.push({ name: 'Blank start: area entered without a development type keeps the prompt and shows no volumes',
+      pass: $('gd-t-wqv').textContent === '—' && /development type/.test($('gd-tally').textContent) && noBad('tab-guided'),
+      actual: 0, expected: 0 });
+
+    // Step 4 prefill from step 1: 10 ac of 1/4-acre lots → 40 buildings of 2,200 sf.
+    box('dev').value = LOT; box('dev').dispatchEvent(new Event('change', { bubbles: true }));
+    type($('gd-roof-lot'), 2200);
+    var pre1 = $('gd-de-n').value === '40' && $('gd-de-roof').value === '2200' &&
+      /about 40 lots, 2\.02 ac of roofs and 1\.78 ac of streets/.test($('gd-disc-from1').textContent);
+    type(box('area'), 5);
+    var pre2 = $('gd-de-n').value === '20';
+    results.push({ name: 'Step 4 prefill from step 1: 40 lots × 2,200 sf, and 20 lots when the area changes to 5 ac',
+      pass: pre1 && pre2, actual: parseFloat($('gd-de-n').value), expected: 20 });
+    type($('gd-de-n'), 25);
+    type(box('area'), 10);
+    var kept = $('gd-de-n').value === '25';
+    type($('gd-de-n'), '');
+    results.push({ name: 'Step 4 prefill: a number the user typed (25) is kept when step 1 changes; emptying the box follows step 1 again (40)',
+      pass: kept && $('gd-de-n').value === '40', actual: parseFloat($('gd-de-n').value), expected: 40 });
+
+    // Load example reproduces the worked example on Site design practices.
+    G.loadExample({ quiet: true });
+    var acc = G._last.acc;
+    check('Load example: conventional WQv = 29,834 cf', acc.conv.acct.wqvRequired, 29834, 0.01);
+    check('Load example: site design WQv = 16,562 cf', acc.design.acct.wqvRequired, 16562, 0.01);
+    check('Load example: left for practices = 11,389 cf', acc.design.savings.practiceNeedWith, 11389, 0.01);
+    results.push({ name: 'Load example: the tally shows 11,389 cf still to treat',
+      pass: $('gd-t-wqv').textContent === '11,389 cf', actual: parseFloat($('gd-t-wqv').textContent.replace(/,/g, '')), expected: 11389 });
+  } finally {
+    G.fill(form0, { quiet: true });
+    TR55.UI.restoreGuidedWalks(walk0);
+    G.go(step0, false);
   }
 };
 

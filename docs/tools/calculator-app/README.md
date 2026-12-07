@@ -192,3 +192,34 @@ afterwards overrides it.
   sheet flow (0.30 hr), the 300 ft sheet flow limit, 20 houses × 2,200 sf × 50% = 22,000 sf, receiving lawn
   25 × 10 × 40 = 10,000 sf and its cap, three reuse cases, and "Use this estimate" / "Use this Tc" filling the boxes
   with the tally updating.
+
+## Step 1 linked to step 4, trees vs woods, blank start (2026-12-07)
+
+Following the lead's feedback of 2026-12-07.
+
+- **Roofs vs streets, drives and walks** (`G.landUse`, per area: `lots`, `roofs`, `streets`). Residential lot types:
+  lots = developed area ÷ average lot size (TR-55 lot sizes are averages; `G.LOT_AC`), rounded; roofs = lots × roof
+  area per lot (step 1 box, shown when an area has lots; default from the Assumptions tab); the rest of the roofs and
+  pavement is streets, drives and walks. Other areas: optional "Of which roofs (ac)" box; otherwise only the total.
+- **Step 4** shows the chosen area's lots, roofs and streets and the roofs still connected. The disconnection
+  walk-through fills buildings = lots and roof area per building from step 1. A box the user types in is marked
+  "user edited" (`data-user`) and no longer follows step 1; emptying it hands it back. The main entry is now two boxes:
+  roofs and driveways/walks/parking edges. Disconnected roofs are capped at the area's roofs and pavement at its
+  streets, drives and walks (when known), then the total at its roofs and pavement. The reuse roof plus disconnected
+  roofs is checked against the site's roofs when every developed area has them.
+- **Trees (step 3):** labels say "outside protected woods"; one sentence says these are in addition to the woods
+  credit; a reminder appears when step 2 keeps woods.
+- **Blank start:** no acres, counts, times of concentration or Tc walk-through lengths and slopes; soil group, land
+  cover today and development type start at "Choose…". Land cover today has no default or recommendation (local rules
+  set the pre-development condition). The tally shows "Enter the site area to start." (then "Choose a development
+  type") until there is enough input; the summary, Print and Open in advanced view wait for soil group, land cover and
+  times of concentration. **Load example (10-acre site)** fills the example on Site design practices (`G.EXAMPLE`);
+  **Clear** empties the form. `G.fill` / `G.formState` read and write the whole guided form.
+- **Assumed values (no Iowa data yet)** on the Assumptions tab (`CONFIG.assumed`): roof area per house or lot 2,200 sf,
+  4 downspouts, 50% to lawn, 10 ft spread width, 25 ft flow path, 3 days between storms, 1 in per week irrigation. The
+  walk-throughs and the roof area per lot follow them until the user types in the box.
+- **Validation: 130 tests.** New: 10 ac of 1/4-acre lots = 40 lots, 2.02 ac of roofs, 1.78 ac of streets, drives and
+  walks; commercial roofs entered; disconnection capped at the area's roofs (landUse and walk-through); blank start (no
+  filled boxes, prompt, no NaN in steps or summary; prompt kept until a development type is chosen); step 4 prefill
+  (40 then 20 lots) and the user-edited override; Load example (WQv 29,834 → 16,562 cf; 11,389 cf left; tally). The
+  "Use this estimate" tests now load the example first instead of relying on page defaults.

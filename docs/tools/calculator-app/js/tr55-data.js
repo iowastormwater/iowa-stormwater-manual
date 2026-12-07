@@ -356,6 +356,21 @@ TR55.CONFIG = {
     }
   },
 
+  // --- Assumed values (no Iowa data yet) -----------------------------------
+  // Starting values for the Guided design walk-throughs (disconnection and
+  // rainwater reuse) and the roof area per lot used to split residential lots
+  // into roofs and streets, drives and walks. Editable on the Assumptions tab;
+  // each can also be changed in the walk-through itself.
+  assumed: {
+    roofSf: 2200,          // roof area per house or lot (sf)
+    downspouts: 4,         // downspouts per building
+    pctToLawn: 50,         // share of downspouts sent to lawn (%)
+    spreadWidthFt: 10,     // width the water spreads per downspout (ft)
+    flowPathFt: 25,        // flow path across the lawn (ft)
+    reuseDays: 3,          // days between storms for a rainwater tank to empty
+    irrigationInWk: 1      // irrigation from a rainwater tank (in per week)
+  },
+
   // --- Jurisdiction options (defaults reproduce current behavior) ----------
   jurisdiction: {
     // Override impervious % for residential lot covers (used in the Rv-based

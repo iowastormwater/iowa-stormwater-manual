@@ -2,6 +2,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Calculator guided mode opens blank (with Load example and Clear buttons). Lot types in Step 1 estimate lots and roof area, which Step 4 uses for disconnection. Step 3 trees are counted in addition to protected woods. Assumed values are listed on the Assumptions tab. |
 | 2026-12-07 | Calculator guided mode: optional "Help me calculate this" walk-throughs for time of concentration (Step 1), disconnected roofs and pavement, and rainwater reuse (Step 4). Typed values still work. |
 | 2026-12-03 | Editing pass across the site for plainer, shorter wording. Outline pages use one heading, "What the current text says", for the summary of the current text. |
 | 2026-12-03 | Calculator: the guided mode now takes several site areas, each with its own soil group, land cover and development type. NRCS lot sizes (1/8 to 2 acres, commercial, industrial) fill in roofs and pavement, or you can enter your own. |

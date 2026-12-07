@@ -754,3 +754,14 @@ textarea:focus {
   body.printing-guided .gd-sum-table { font-size: 11.5px; }
   body.printing-guided .card { page-break-inside: auto; }
 }
+
+.gd-grid.gd-al label { min-height: 3.1em; display: flex; align-items: flex-end; }
+/* Guided design: example/clear buttons, roof split, tree reminder (2026-12-07) */
+.gd-intro-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.gd-roof-lot { max-width: 460px; margin: 4px 0 10px; }
+.gd-areas .gda-roof { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: 4px; }
+.gd-areas .gda-roof[hidden] { display: none; }
+.gd-areas .gda-roof input { width: 90px; }
+.gd-areas .gda-roof label { font-weight: 600; color: var(--color-muted); margin: 0; }
+.gd-note { font-size: 13px; background: #FFF8E1; border-left: 4px solid #F2B705; padding: 6px 10px; margin: 6px 0; border-radius: 0 4px 4px 0; }
+.gd-roof-lot input { max-width: 200px; }

@@ -14,27 +14,36 @@ with credit for soil restoration, natural areas, trees and stormwater practices 
 
 ## Guided design
 
-The calculator opens on the Guided design tab. A bar at the top shows the water quality volume (WQv)
-and recharge volume (Rev) left to treat, compared with conventional development.
+The calculator opens on the Guided design tab with an empty form. A bar at the top shows the water
+quality volume (WQv) and recharge volume (Rev) left to treat, compared with conventional development.
+"Load example (10-acre site)" fills the example below; "Clear" empties the form.
 
 1. **Site:** county (sets rainfall), times of concentration, and the site areas. Each area has its
    own size, soil group, existing land cover, development type, and roofs and pavement. Add an area
    where the soil group, land cover or type of development changes. A development type (residential
    lots from 1/8 to 2 acres, commercial, industrial) fills in roofs and pavement from the NRCS TR-55
    impervious percentage, which can be changed on the Assumptions tab. You can also enter roofs and
-   pavement directly, or leave an area undeveloped. Under each time of concentration box, "Help me
+   pavement directly, or leave an area undeveloped. Residential lots are split into roofs (number of
+   lots × roof area per lot; TR-55 lot sizes are averages) and streets, drives and walks; for other
+   areas you can enter the roofs. Land cover today has no default: local rules set the
+   pre-development condition. Under each time of concentration box, "Help me
    calculate this" adds up sheet, shallow concentrated and channel or pipe flow with the TR-55 method
    ([time of concentration](../hydrology/time-of-concentration.md)) and fills the box.
 2. **Protect:** woods, prairie, wetland and stream buffer kept out of grading, and timber stand
    improvement ([natural areas](../site-design/natural-areas.md), *proposed*).
 3. **Restore:** [soil quality restoration](../site-design/soil-quality-restoration.md) area and depth,
-   prairie conversion, and new and preserved [trees](../site-design/trees.md).
+   prairie conversion, and new and preserved [trees](../site-design/trees.md) outside the protected
+   woods, in addition to the woods credit.
 4. **Reduce:** roofs and pavement [disconnected](../site-design/disconnection.md) onto restored lawn
-   (*proposed*; credited only within the limits shown), and rainwater reuse. Each can be typed in, or
+   (*proposed*; credited only within the limits shown), and rainwater reuse. The number of lots and
+   roof area from step 1 fill the walk-through, and disconnected roofs cannot exceed the area's roofs.
+   Each can be typed in, or
    estimated with "Help me calculate this": buildings × roof area × share of downspouts to lawn, and
    the lawn the water crosses; for reuse, the smallest of the tank volume, the roof's WQv and the water
    used between storms (a simple estimate; the [harvesting credit](../reuse/rainwater-harvesting.md)
-   is open, C-065).
+   is open, C-065). The walk-through starting values (roof area, downspouts, share to lawn, spread
+   width, flow path, days between storms, irrigation) are assumptions with no Iowa data yet, listed on
+   the Assumptions tab.
 5. **Treat what's left:** remaining WQv and Rev, approximate practice sizes, and the practices table.
 6. **Summary:** existing, conventional and proposed design compared for WQv, Rev, practice volume,
    curve number, 1- and 10-year runoff and peak flow, and detention storage. Print it or open it in

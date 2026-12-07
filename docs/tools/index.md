@@ -9,6 +9,7 @@ the text, so a number is never entered in two places.
 | [Iowa design rainfall lookup](rainfall.md) | Available (NOAA Atlas 14 by county) |
 | Unified Sizing Criteria suite (Rev, WQv, CPv, allowable release) | Planned |
 | [Site design and BMP calculator](bmp-calculator.md) | Available (draft for committee review): compares site designs, credits soil restoration, trees and practices, and accounts for the recharge and water quality volumes |
+| [Calculator methods and equations](calculator-methods.md) | Reference: every equation, method and assumed value in the site design and BMP calculator, with sources |
 | Winter management cost-benefit calculator | Planned |
 | Time of concentration and Rational method | Planned |
 | Bioretention designer | Planned, replacing the IDALS bioretention spreadsheets |

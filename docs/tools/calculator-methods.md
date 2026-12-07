@@ -1,0 +1,641 @@
+# Calculator methods and equations
+
+This page lists the equations, methods and assumed values used by the
+[Site design and BMP calculator](bmp-calculator.md), with the source of each. It describes what the calculator code
+does (calculator version 2026-12-07). Where the code and a manual page differ, a Caution box says so.
+
+Worked numbers come from the 10-acre example ("Load example (10-acre site)" in the calculator, also on
+[Site design practices](../site-design/index.md#what-it-adds-up-to)): 10 ac on HSG B soil, farmed today
+(straight row crops, good condition) with 1 ac of woods in fair condition; after development, 3.5 ac of roofs and
+pavement, the woods kept, 5.5 ac of lawn restored to 8 in at 5% organic matter, and 1.2 ac of roofs disconnected
+onto 2.0 ac of that lawn. Times of concentration are 30 min today and 15 min after development. Rainfall is the
+calculator's built-in central Iowa set. Methods the example does not use have a short hand example.
+
+## How the calculator works { #how-the-calculator-works }
+
+The calculator runs three scenarios: existing (pre-development), a post-development alternative, and a second
+alternative. On the Guided design tab these are "Existing", "Conventional" (the same development with natural areas
+graded to lawn and no soil restoration, trees, disconnection or reuse) and "This design". The guided tab has no math
+of its own: it turns the answers into the same three scenarios the Advanced tab uses and runs them through the same
+functions, so both tabs give the same numbers. Each scenario is one drainage area with one time of concentration
+and one outlet. Runoff is not routed through ponds or pipes. Results are screening estimates for planning and for
+comparing site designs, not a permit design.
+
+## Rainfall { #rainfall }
+
+The calculator computes the 24-hour storms for the 1- to 500-year return periods, plus an optional storm of record.
+
+| Item | What the calculator uses | Source |
+| --- | --- | --- |
+| Depths | 24-hour depths for the county chosen (NOAA Atlas 14, same data as the [rainfall lookup](rainfall.md)), or the built-in central Iowa set, or depths typed in | NOAA Atlas 14 Vol. 8 |
+| Built-in central Iowa set | 1-yr 2.64 in, 2-yr 3.06 in, 5-yr 3.81 in, 10-yr 4.50 in, 25-yr 5.53 in, 50-yr 6.40 in, 100-yr 7.33 in, 200-yr 7.95 in, 500-yr 9.29 in | ISWEP calculator |
+| Storm shape | NRCS Type II (default). Types I, IA and III and the NRCS Atlas 14 shapes MSE3 (more intense) and MSE4 (less intense) can be chosen on the Advanced tab | TR-55 Appendix B; NEH 630 Ch. 4 |
+
+Rainfall factors (Assumptions tab, all off by default) change each storm depth:
+
+\[ P_{used} = P \times F_{climate} \times \left(1 + \frac{U_{storm}}{100}\right) \times F_{proposed} \]
+
+| Variable | Meaning | Default |
+| --- | --- | --- |
+| \(P\) | 24-hour depth for the storm (in) | from the county |
+| \(F_{climate}\) | multiplier on every scenario | 1.0 |
+| \(U_{storm}\) | percent added to that return period (presets are illustrative) | 0% |
+| \(F_{proposed}\) | extra multiplier on post-development scenarios only | 1.0 |
+
+!!! caution "Caution: built-in central Iowa depths"
+
+    The calculator's built-in central Iowa set is not the same as the register's central Iowa values
+    (1-yr {{ v('rainfall_24hr_1yr_central_in') }}, 2-yr {{ v('rainfall_24hr_2yr_central_in') }}, 10-yr
+    {{ v('rainfall_24hr_10yr_central_in') }}, 100-yr {{ v('rainfall_24hr_100yr_central_in') }} on
+    [Iowa design rainfall](../hydrology/rainfall.md)). Choose the county for a real site. The 10-acre example uses the
+    built-in set so its numbers match the Site design practices page.
+
+## Site areas and impervious area { #site-areas }
+
+Each site area has its own size, soil group, land cover today and development type. The guided tab splits each area
+into parts:
+
+\[ A_{dev} = A - A_{kept} \qquad A_{imp} = \frac{I_{type}}{100} \times A_{dev} \qquad A_{lawn} = A_{dev} - A_{imp} - A_{prairie} \]
+
+| Variable | Meaning | Units |
+| --- | --- | --- |
+| \(A\) | site area | ac |
+| \(A_{kept}\) | woods, prairie, wetland and stream buffer kept out of grading | ac |
+| \(I_{type}\) | impervious percentage for the development type, or the impervious area typed in | % |
+| \(A_{prairie}\) | lawn and open space converted to native prairie | ac |
+
+Impervious percentages by development type (NRCS TR-55 Table 2-2a, editable on the Assumptions tab): residential
+1/8 ac lots 65%, 1/4 ac 38%, 1/3 ac 30%, 1/2 ac 25%, 1 ac 20%, 2 ac 12%; commercial 85%; industrial 72%.
+
+**Residential lot types: roofs, streets and drives.** TR-55 does not say whether its lot percentages include streets.
+The calculator assumes they do and splits the impervious area:
+
+\[ A_{ROW} = A_{dev} \times \frac{s_{ROW}}{100} \qquad N_{lots} = \text{round}\!\left(\frac{A_{dev} - A_{ROW}}{a_{lot}}\right) \]
+
+\[ A_{roofs} = \min\!\left(A_{imp},\ \frac{N_{lots} \times R}{43{,}560}\right) \qquad A_{streets} = \min\!\left(A_{ROW} \times \frac{s_{paved}}{100},\ A_{imp} - A_{roofs}\right) \]
+
+\[ A_{drives} = A_{imp} - A_{roofs} - A_{streets} \]
+
+| Variable | Meaning | Default |
+| --- | --- | --- |
+| \(s_{ROW}\) | share of the developed land in street right-of-way | 20% (assumed) |
+| \(a_{lot}\) | lot size of the development type | 1/8 to 2 ac |
+| \(R\) | roof area per house or lot | 2,200 sf (assumed) |
+| \(s_{paved}\) | share of the right-of-way that is paved | 60% (assumed) |
+
+For other areas, roofs can be typed in, and the rest of the impervious area counts as drives, walks and parking.
+
+Example (hand, matches a Validation test): 10 ac of 1/4-acre lots, nothing kept. \(A_{imp} = 0.38 \times 10 = 3.8\)
+ac; right-of-way 2.0 ac; lots \(= 8.0 / 0.25 = 32\); roofs \(= 32 \times 2{,}200 / 43{,}560 = 1.62\) ac; streets
+\(= 2.0 \times 0.60 = 1.20\) ac; drives, walks and parking \(= 3.80 - 1.62 - 1.20 = 0.98\) ac.
+
+The 10-acre example has the impervious area typed in (3.5 ac), so it has no lot split.
+
+## Curve numbers { #curve-numbers }
+
+Each part of each scenario gets a curve number (CN) from NRCS TR-55 Table 2-2 for its cover and soil group. The
+scenario CN is the area-weighted average:
+
+\[ CN_{composite} = \frac{\sum CN_i \, A_i}{\sum A_i} \]
+
+Roofs and pavement are CN {{ v('cn_impervious', 'value') }}. Lawn is TR-55 open space. Kept prairie, wetland and
+stream buffer, and prairie conversion, are TR-55 meadow (HSG B: {{ v('cn_meadow_hsg_b', 'value') }}). Woods use the
+condition chosen in step 2 (HSG B: poor 66, fair {{ v('sd_cn_woods_fair_hsg_b', 'value') }}, good
+{{ v('sd_cn_woods_good_hsg_b', 'value') }}); with timber stand improvement, the woods use the good-condition CN
+after development ([natural areas](../site-design/natural-areas.md#curve-numbers-for-larger-storms), *proposed*).
+
+**Soil restoration (Methods choice on the Advanced tab).**
+
+| | Default: TR-55 condition (IDALS checklists; [7.03](../site-design/soil-quality-restoration.md#curve-number-reduction)) | Alternative: CN credit (ISWEP calculator) |
+| --- | --- | --- |
+| Lawn, no restoration | open space, poor | textbook open space, good, one soil group worse (compaction) |
+| Lawn, 4 to 8 in | open space, fair | textbook cover minus {{ v('sd_cn_credit_fair_pts', 'value') }} points |
+| Lawn, 8 in or more | open space, good | textbook cover minus {{ v('sd_cn_credit_good_pts', 'value') }} points |
+| HSG B values | 79 / 69 / 61 | 74 / 53 / 48 |
+
+For a TR-55 lot cover (used on the Advanced tab), the two methods work on the pervious part of the lot:
+
+\[ \text{Condition: } CN = \text{round}\big(f_{imp} \times 98 + (1 - f_{imp}) \times CN_{open}\big) \qquad \text{Credit: } CN = CN_{table} - \text{round}\big(c \times (1 - f_{imp})\big) \]
+
+where \(f_{imp}\) is the lot's impervious fraction, \(CN_{open}\) the poor, fair or good open space CN and \(c\) the
+credit in points. Neither method goes below CN 30. On the Advanced tab, unticking "decompacted" drops a sub-area one
+soil group (A to B, B to C, C to D) under either method.
+
+Example (10-acre, default method):
+
+| Scenario | Calculation | CN |
+| --- | --- | --: |
+| Existing | \((1 \times 60 + 9 \times 78) / 10\) | 76.2 |
+| Conventional | \((3.5 \times 98 + 6.5 \times 79) / 10\) | 85.7 |
+| This design | \((3.5 \times 98 + 5.5 \times 61 + 1 \times 60) / 10\) | 73.9 |
+
+With the CN credit method the conventional and design values are 82.4 and 66.7.
+
+!!! caution "Caution: open questions on curve numbers"
+
+    - The committee has not chosen between the two soil restoration methods
+      ([C-063](../reference/contradictions.md#c-063)).
+    - The guided tab models lots as separate roof, pavement and lawn parts, not with the TR-55 lot CN. Unrestored lawn
+      is "poor" (default method), so the result is a little higher than the TR-55 lot table, which assumes good lawn.
+    - The disconnection CN adjustment on [Impervious area disconnection](../site-design/disconnection.md#curve-number-for-larger-storms)
+      (TR-55 Figure 2-4) is not applied. Disconnection changes the WQv and Rev only.
+    - The pre-development CN is the land cover entered. The calculator does not apply the natural-condition CN cap
+      ({{ v('natural_cn_max') }}) used for allowable release rates.
+
+## Runoff depth and volume { #runoff }
+
+NRCS runoff equation (TR-55 Chapter 2; [Curve number and TR-55](../hydrology/curve-number-tr55.md)):
+
+\[ S = \frac{1000}{CN} - 10 \qquad I_a = {{ v('ia_ratio', 'value') }}\,S \qquad Q = \frac{(P - I_a)^2}{P - I_a + S} \ \text{ for } P > I_a,\ \text{else } 0 \]
+
+\[ V\ (\text{cf}) = Q \times A \times 3{,}630 \]
+
+| Variable | Meaning | Units |
+| --- | --- | --- |
+| \(S\) | potential maximum retention | in |
+| \(I_a\) | initial abstraction | in |
+| \(P\) | storm depth | in |
+| \(Q\) | runoff depth | in |
+| \(A\) | scenario area | ac |
+| 3,630 | cubic feet in 1 in over 1 ac | cf/(ac·in) |
+
+The CN is the composite for the whole scenario (not run part by part).
+
+Example (this design, 1-year): \(S = 1000/73.85 - 10 = 3.54\) in; \(I_a = 0.71\) in;
+\(Q = (2.64 - 0.71)^2 / (2.64 - 0.71 + 3.54) = 0.68\) in; \(V = 0.68 \times 10 \times 3{,}630 = 24{,}800\) cf.
+
+| Scenario | 1-yr runoff | 10-yr runoff | 100-yr runoff |
+| --- | --: | --: | --: |
+| Existing | 0.79 in, 28,700 cf | 2.15 in, 77,900 cf | 4.57 in, 166,100 cf |
+| Conventional | 1.33 in, 48,500 cf | 2.97 in, 107,800 cf | 5.64 in, 204,900 cf |
+| This design | 0.68 in, 24,800 cf | 1.96 in, 71,200 cf | 4.32 in, 156,600 cf |
+
+## Time of concentration { #time-of-concentration }
+
+Time of concentration (Tc) is entered for today and after development. "Help me calculate this" adds up the
+travel times along the longest flow path with the NRCS velocity method (TR-55 Chapter 3;
+[Time of concentration](../hydrology/time-of-concentration.md)).
+
+**Sheet flow:**
+
+\[ T_t = \frac{0.007\,(n L)^{0.8}}{P_2^{0.5}\, s^{0.4}} \]
+
+**Shallow concentrated flow:**
+
+\[ V = 16.135\, s^{0.5} \ \text{(unpaved)} \qquad V = 20.328\, s^{0.5} \ \text{(paved)} \qquad T_t = \frac{L}{3600\, V} \]
+
+**Channel or pipe flow (Manning):**
+
+\[ V = \frac{1.49}{n}\, R^{2/3}\, s^{0.5} \qquad T_t = \frac{L}{3600\, V} \]
+
+\[ T_c = \sum T_t \ge 0.1 \text{ hr (6 min)} \]
+
+| Variable | Meaning | Units |
+| --- | --- | --- |
+| \(T_t\) | travel time of the segment | hr |
+| \(n\) | Manning's roughness (sheet flow: TR-55 Table 3-1, e.g. dense grass 0.24) | |
+| \(L\) | segment length | ft |
+| \(P_2\) | 2-year, 24-hour rainfall | in |
+| \(s\) | slope | ft/ft |
+| \(V\) | velocity | ft/s |
+| \(R\) | hydraulic radius (pipe flowing full: diameter ÷ 4) | ft |
+
+**Sheet flow length limit.** The guided walk-through limits sheet flow to {{ v('sheet_flow_max_ft') }} and counts
+any longer sheet flow as unpaved shallow concentrated flow. The Advanced tab's Tc helper limits it to 300 ft (the
+TR-55 limit).
+
+Example (hand): 100 ft of sheet flow over dense grass (\(n = 0.24\)) at 2% with \(P_2 = 3.06\) in:
+\(T_t = 0.007 (0.24 \times 100)^{0.8} / (3.06^{0.5} \times 0.02^{0.4}) = 0.243\) hr = 14.6 min. Then 400 ft of
+unpaved shallow flow at 2%: \(V = 16.135 \times 0.02^{0.5} = 2.28\) ft/s, \(T_t = 2.9\) min. Then 300 ft of
+pipe (\(n = 0.013\), \(R = 0.25\) ft, 1%): \(V = 4.55\) ft/s, \(T_t = 1.1\) min. \(T_c = 18.6\) min.
+If the first 300 ft were sheet flow, the Advanced helper would give 35.1 min for it; the guided walk-through gives
+14.6 min for 100 ft plus 1.5 min for the other 200 ft as shallow flow.
+
+!!! caution "Caution: limits that differ"
+
+    - Sheet flow: {{ v('sheet_flow_max_ft') }} in the guided walk-through (register, *proposed*) and 300 ft on the
+      Advanced tab (TR-55). The legacy 2.03 text and the Engineering Technical Documents differ as well.
+    - Minimum Tc: the calculator uses 0.1 hr (6 min), as in 2.03. The register value is {{ v('tc_min_min') }}
+      ([C-011](../reference/contradictions.md#c-011)).
+
+## Peak flow { #peak-flow }
+
+Peak flows come from the SCS dimensionless unit hydrograph, convolved with the runoff from each time step of the
+24-hour storm (NRCS NEH 630 Ch. 16; TR-55 Chapter 4 is kept only as a fallback).
+
+\[ D = \min\big(2,\ \max(1,\ \lfloor 0.29\, T_c \rfloor)\big) \text{ min} \qquad T_p = \frac{D}{2} + 0.6\, T_c \qquad q_p = \frac{ {{ v('peak_rate_factor', 'value') }}\, A_m}{T_p} \]
+
+1. Spread the 24-hour depth over time with the chosen storm shape (cumulative fraction at each step).
+2. Find the cumulative runoff \(Q\) at each step with the runoff equation above; the increment is that step's
+   excess rainfall.
+3. Build the unit hydrograph (peak \(q_p\) for 1 in of runoff, shape from the SCS dimensionless table).
+4. Add up excess × unit hydrograph for every step (convolution). The peak flow is the largest ordinate.
+
+| Variable | Meaning | Units |
+| --- | --- | --- |
+| \(D\) | time step | min (converted to hr in \(T_p\)) |
+| \(T_c\) | time of concentration (in the \(D\) formula, in minutes) | hr |
+| \(T_p\) | time to peak of the unit hydrograph | hr |
+| \(A_m\) | area | sq mi (ac ÷ 640) |
+| {{ v('peak_rate_factor', 'value') }} | peak rate factor | |
+| \(q_p\) | unit hydrograph peak | cfs per in of runoff |
+
+Example (10-acre, Type II):
+
+| Scenario | Tc | 1-yr peak | 10-yr peak | 100-yr peak |
+| --- | --: | --: | --: | --: |
+| Existing | 30 min | 6.4 cfs | 18.6 cfs | 39.7 cfs |
+| Conventional | 15 min | 15.8 cfs | 34.4 cfs | 63.2 cfs |
+| This design | 15 min | 7.6 cfs | 23.3 cfs | 50.8 cfs |
+
+For this design, \(D = 2\) min, \(T_p = 1/60 + 0.6 \times 0.25 = 0.167\) hr and
+\(q_p = 484 \times 0.0156 / 0.167 = 45\) cfs per inch.
+
+!!! caution "Caution: time step"
+
+    [Estimating detention storage](../detention/storage-estimating.md#procedure) asks for a
+    {{ v('time_step_small_min') }} time step for small subareas. The calculator uses 2 min whenever Tc is 7 min or
+    more, and 1 min only for shorter Tc. Peaks for very small sites can be slightly low.
+
+## Detention storage estimate { #detention }
+
+For each storm, the storage needed to bring the post-development peak down to the pre-development peak, from the
+TR-55 Chapter 6 storage curve ([Estimating detention storage](../detention/storage-estimating.md#procedure)):
+
+\[ r = \frac{q_o}{q_i} \ (\text{limited to } 0 \text{ to } 0.9) \qquad \frac{V_s}{V_r} = C_0 + C_1 r + C_2 r^2 + C_3 r^3 \]
+
+\[ V_{storage} = \text{round}_{100}\big(\tfrac{V_s}{V_r} \times V_r \times SF - V_{trees}\big) \]
+
+| Variable | Meaning | Value or units |
+| --- | --- | --- |
+| \(q_o\) | allowed outflow: pre-development peak for the same storm | cfs |
+| \(q_i\) | post-development peak | cfs |
+| \(V_r\) | post-development runoff volume | cf |
+| \(C_0 \ldots C_3\), Type II, III, MSE3, MSE4 | {{ v('db_vsvr_a', 'value') }}, −{{ v('db_vsvr_b', 'value') }}, {{ v('db_vsvr_c', 'value') }}, −{{ v('db_vsvr_d', 'value') }} | register (9.02) |
+| \(C_0 \ldots C_3\), Type I and IA | 0.660, −1.76, 1.96, −0.730 | TR-55 Chapter 6 |
+| \(SF\) | safety factor | {{ v('detention_storage_fs') }} |
+| \(V_{trees}\) | tree credit | cf |
+
+No storage is needed when \(q_i \le q_o\). MSE3 and MSE4 have no published coefficients, so they use the Type II set.
+
+Example (this design, 10-year): \(r = 18.57 / 23.26 = 0.80\);
+\(V_s/V_r = 0.683 - 1.43(0.80) + 1.64(0.80)^2 - 0.804(0.80)^3 = 0.177\);
+\(0.177 \times 71{,}200 = 12{,}600\) cf; \(\times 1.15 = 14{,}500\) cf. Conventional: \(r = 0.54\), 32,600 cf.
+
+!!! caution "Caution: detention estimate"
+
+    - **0.683 or 0.682.** TR-55 Chapter 6 gives 0.682 for the constant. The register (from 9.02) gives
+      {{ v('db_vsvr_a', 'value') }}, and the calculator loads it from the register. The Validation tests pin the
+      TR-55 value. The difference is about 0.1% of the runoff volume (80 cf in the example above).
+    - **Release rate.** The calculator matches each storm's pre-development peak, using the land cover entered for
+      today. The manual's basis for allowable release rates is {{ v('release_rate_basis') }}
+      ([Allowable release rates](../hydrology/unified-sizing-criteria.md#allowable-release-rates)). Check the local
+      rule.
+    - **Trees.** Subtracting the tree credit from detention storage is an ISWEP calculator method; no manual section
+      gives it.
+    - The safety factor is under committee review ([C-024](../reference/contradictions.md#c-024)).
+
+## Recharge and water quality volumes { #recharge-and-water-quality-volumes }
+
+**Effective impervious percentage** ([Water quality volume](../hydrology/water-quality-volume.md#calculating-the-wqv), 3.01).
+Developed open space (lawn) without at least {{ v('sqr_min_depth_in') }} of restored soil counts as
+{{ v('unrestored_open_space_impervious_pct') }} impervious. Natural cover and restored lawn count as pervious.
+
+\[ I = \frac{100 \times \big(A_{imp} + \tfrac{ {{ v('unrestored_open_space_impervious_pct', 'value') }} }{100}\, A_{unrestored}\big)}{A} \qquad R_v = {{ v('rv_intercept', 'value') }} + {{ v('rv_slope', 'value') }}\, I \]
+
+**Water quality volume:**
+
+\[ WQv\ (\text{cf}) = R_v \times P_{WQ} \times A \times 3{,}630 \qquad P_{WQ} = {{ v('wq_rainfall_in', 'value') }} \text{ in} \]
+
+**Recharge volume (default: ISWMM 3.01,
+[Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md#recharge-volume-rev-runoff-reduction)):**
+
+\[ Rev\ (\text{cf}) = {{ v('rev_impervious_factor', 'value') }} \times \frac{I}{100} \times A \times 43{,}560 \times \frac{d}{12} \]
+
+with \(d\) = {{ v('rev_depth_in') }} (manual default) or {{ v('usc_rev_local_depth_in') }} (local option on the
+Advanced tab). If the volume kept on site (soaked in or reused) is at least the Rev, the WQv for that area is met.
+
+| Method (Advanced tab) | Recharge | Volume that meets the WQv when kept |
+| --- | --- | --- |
+| Default: ISWMM 3.01 | Rev as above | Rev |
+| Alternative: calculator's original method | \(R_v \times 0.5 \text{ in} \times A \times 3{,}630\) | runoff reduction volume RRv \(= R_v \times 1.0 \text{ in} \times A \times 3{,}630\) |
+
+Example (10-acre):
+
+| | Conventional | This design |
+| --- | --: | --: |
+| Effective impervious | \(3.5 + 0.5 \times 6.5 = 6.75\) ac, 67.5% | 3.5 ac, 35% |
+| \(R_v\) | 0.6575 | 0.365 |
+| WQv | \(0.6575 \times 1.25 \times 10 \times 3{,}630 = 29{,}834\) cf | 16,562 cf |
+| Rev | \(0.95 \times 0.675 \times 10 \times 43{,}560 / 12 = 23{,}277\) cf | 12,070 cf |
+
+**Water quality peak flow** (Results tab;
+[Adjusted curve number](../hydrology/water-quality-volume.md#adjusted-curve-number-and-wqv-peak-flow)). The
+calculator back-calculates a CN from the WQv runoff depth \(Q_a = P_{WQ} \times R_v\) (Pitt, 1994):
+
+\[ CN_{adj} = \frac{1000}{10 + 5P + 10Q_a - 10\sqrt{Q_a^2 + 1.25\, Q_a P}} \]
+
+and runs the unit hydrograph above with that CN, the scenario Tc and the {{ v('wq_rainfall_in') }} storm. It is a
+gross value (no credits). This design: \(Q_a = 0.456\) in, \(CN_{adj} = 89.2\), peak 5.4 cfs.
+
+!!! caution "Caution: recharge and water quality volumes"
+
+    - The Rev factor and depths are under committee review ([C-008](../reference/contradictions.md#c-008)).
+    - The manual runs the adjusted CN with the TR-55 peak discharge method. The calculator uses the unit hydrograph
+      and the storm shape chosen, which can give a somewhat different peak.
+
+## Soil storage credit { #soil-storage-credit }
+
+Restored topsoil holds water. The first {{ v('wq_rainfall_in') }} is used by rain falling on it; storage beyond that
+can hold runoff from roofs and pavement that sheet-flows across it
+([7.03 Part G](../site-design/soil-quality-restoration.md#soil-storage-credit-for-adjacent-impervious-area)).
+
+\[ S_{soil} = c \times d \qquad E = \max(0,\ S_{soil} - {{ v('wq_rainfall_in', 'value') }}) \]
+
+\[ A_{imp,max}\ (\text{sf}) = A_{restored} \times \frac{E}{ {{ v('sqr_adjacent_divisor_in', 'value') }} } \qquad V_{soil}\ (\text{cf}) = \frac{A_{restored} \times E}{12} \]
+
+| Variable | Meaning | Units |
+| --- | --- | --- |
+| \(c\) | storage per inch of soil, by texture and organic matter (table below) | in/in |
+| \(d\) | restoration depth: 4 in for "4 to 8 in", 8 in for "8 in or more" | in |
+| \(E\) | excess storage | in |
+| \(A_{restored}\) | restored lawn that receives the runoff | sf |
+| {{ v('sqr_adjacent_divisor_in') }} | runoff from impervious surface in the WQv storm (\(0.95 \times 1.25\)) | in |
+
+Storage per inch (silt loam, 7.03 Table C5-S6-6; the Assumptions tab also offers silty clay loam):
+
+| Organic matter | 1% | 2% | 3% | 4% | 5% | 6% | 7% | 8% |
+| --- | --: | --: | --: | --: | --: | --: | --: | --: |
+| Silt loam (in/in) | {{ v('sqr_avail_water_1pct_in_per_in', 'value') }} | 0.17 | 0.20 | 0.24 | 0.28 | 0.31 | 0.35 | {{ v('sqr_avail_water_8pct_in_per_in', 'value') }} |
+| Silty clay loam (in/in) | 0.09 | 0.12 | 0.15 | 0.18 | 0.20 | 0.23 | 0.26 | 0.287 |
+
+A 4 in depth never has excess storage, so it earns no soil storage credit (it still makes lawn count as pervious).
+
+**Soil storage method (Advanced tab).**
+
+| Default: routed ([disconnection](../site-design/disconnection.md#what-it-earns), *proposed*) | Alternative: all surplus storage (ISWEP calculator) |
+| --- | --- |
+| Excess storage counts only for roofs and pavement entered as disconnected onto it, up to the WQv of that area (see [Disconnection](#disconnection)) | Excess storage in every restored area counts, as if roofs drained onto all of it: \(V = E \times A_{restored,pervious} \times 3{,}630\) (ac) |
+
+Example (10-acre): \(S_{soil} = 0.28 \times 8 = 2.24\) in; \(E = 0.99\) in; the 2.0 ac receiving lawn can take
+\(87{,}120 \times 0.99 / 1.1875 = 72{,}600\) sf of roofs and holds \(87{,}120 \times 0.99 / 12 = 7{,}190\) cf.
+
+!!! caution "Caution: rounding of soil storage"
+
+    The calculator multiplies the rounded per-inch value by the depth (\(0.28 \times 8 = 2.24\) in). The manual's
+    Table 2 on [Soil quality restoration](../site-design/soil-quality-restoration.md#soil-storage-credit-for-adjacent-impervious-area)
+    prints profile totals from unrounded values (2.22 in), so excess storage differs by up to 0.02 in.
+
+## Disconnection { #disconnection }
+
+Roofs and drives, walks and parking disconnected onto restored lawn (*proposed*,
+[Impervious area disconnection](../site-design/disconnection.md#what-it-earns)) are credited with the soil storage of
+the receiving lawn, only when "the layout meets the limits" is ticked:
+
+\[ WQv_{disc} = 0.95 \times 1.25 \times \frac{A_{disc}}{12} \qquad Rev_{disc} = 0.95 \times A_{disc} \times \frac{d}{12} \]
+
+\[ WQv_{held} = \min(WQv_{disc},\ V_{soil}) \qquad Rev_{held} = \min(WQv_{held},\ Rev_{disc}) \]
+
+with \(A_{disc}\) in sf. Disconnected roofs cannot be more than the area's roofs, and disconnected pavement cannot be
+more than its drives, walks and parking. Streets drain to the storm sewer and cannot be disconnected unless they have
+no curb and drain to swales.
+
+Limits shown in step 4 (all *proposed*): receiving slope {{ v('sqr_adjacent_max_slope_pct') }} or less; no more than
+{{ v('sd_disc_roof_max_sf_per_downspout') }} of roof per downspout, released at least
+{{ v('sd_disc_foundation_offset_ft') }} from the foundation, with at least {{ v('sd_disc_min_flow_length_ft') }} of
+pervious flow path. The calculator does not check them; the user ticks the box.
+
+Example (10-acre): 1.2 ac = 52,272 sf of roofs onto 2.0 ac. \(WQv_{disc} = 5{,}173\) cf, less than the 7,190 cf the
+lawn holds, so all of it is held. \(Rev_{held} = 0.95 \times 52{,}272 / 12 = 4{,}138\) cf. WQv left for practices:
+\(16{,}562 - 5{,}173 = 11{,}389\) cf. Rev left: \(12{,}070 - 4{,}138 = 7{,}932\) cf.
+
+**Walk-through estimate ("Help me calculate this", step 4).**
+
+\[ A_{roof} = N \times R \times \frac{p}{100} \qquad N_{ds} = N \times n_{ds} \times \frac{p}{100} \qquad A_{receiving} = L_{path} \times w \times N_{ds} \]
+
+with \(N\) buildings (filled from the lots in step 1), \(R\) roof area per building, \(p\) share of downspouts to
+lawn, \(n_{ds}\) downspouts per building, \(L_{path}\) flow path and \(w\) spread width. Paved areas add count ×
+area each. The receiving area is capped at the restored lawn. Example (hand, matches a Validation test): 20 houses
+× 2,200 sf × 50% = 22,000 sf of roof; 20 × 4 × 50% = 40 downspouts; 25 ft × 10 ft × 40 = 10,000 sf of receiving
+lawn.
+
+## Trees { #trees }
+
+**Default: canopy interception** (IDALS; 7.04 appendix A;
+[Tree canopy interception credit](../filtration/planters-tree-trenches.md#tree-canopy-interception-credit)):
+
+\[ V_{tree}\ (\text{cf}) = \frac{I_c}{12} \times A_{canopy} \]
+
+| Variable | Value |
+| --- | --- |
+| \(I_c\), deciduous | {{ v('tree_ic_deciduous_in') }} |
+| \(I_c\), conifer | {{ v('tree_ic_conifer_in') }} |
+| \(A_{canopy}\) at maturity | small {{ v('tree_canopy_small_sf') }}, medium {{ v('rp_tree_canopy_medium_sf') }}, medium-large {{ v('rp_tree_canopy_mlarge_sf') }}, large {{ v('tree_canopy_large_sf') }} |
+
+Only trees within {{ v('tree_credit_max_distance_ft') }} of roofs or pavement, with enough soil volume, qualify. The
+calculator does not check this; count only qualifying trees.
+
+**Alternative: flat credit per tree** (ISWEP calculator, *proposed*): {{ v('sd_tree_flat_deciduous_cf') }} per new
+deciduous tree and {{ v('sd_tree_flat_evergreen_cf') }} per new evergreen, any size, anywhere on the site.
+
+**Preserved trees** (both methods, *proposed*): {{ v('sd_tree_flat_preserved_cf') }} per tree outside the kept
+woods.
+
+The tree credit counts toward the WQv and the Rev, and is subtracted from the detention storage estimate.
+
+Example (hand): 10 medium deciduous trees and 4 medium conifers, plus 6 preserved trees. Canopy method:
+\(10 \times 0.14/12 \times 490 + 4 \times 0.40/12 \times 490 = 57.2 + 65.3 = 122.5\) cf, plus \(6 \times 20 = 120\)
+cf = 243 cf. Flat method: \(10 \times 10 + 4 \times 20 + 120 = 300\) cf.
+
+!!! caution "Caution: trees"
+
+    [Tree planting and preservation](../site-design/trees.md#preserved-trees-proposed) offers two options for preserved
+    trees (flat, or the canopy method with the measured crown). The calculator uses the flat value under both tree
+    methods.
+
+## Rainwater reuse estimate { #rainwater-reuse }
+
+The tank is entered as a reuse practice that keeps its volume, draining the roof area entered. "Help me calculate
+this" estimates the volume:
+
+\[ V_{reuse} = \min\big(V_{tank},\ WQv_{roof},\ U \times t\big) \]
+
+\[ V_{tank} = \frac{\text{gal}}{7.48} \qquad WQv_{roof} = 0.95 \times 1.25 \times \frac{A_{roof}}{12} \qquad U\ (\text{cf/day}) = \frac{A_{irr} \times i / 12}{7} + \frac{\text{indoor gal/day}}{7.48} \]
+
+| Variable | Meaning | Default |
+| --- | --- | --- |
+| \(A_{roof}\) | roof draining to the tank | sf |
+| \(A_{irr}\) | area irrigated | sf |
+| \(i\) | irrigation | 1 in per week (assumed) |
+| \(t\) | days between storms for the tank to empty | 3 days (assumed) |
+
+Example (hand): 2,000 sf roof, 1,000 gal tank, 3,000 sf irrigated at 1 in per week. Tank 133.7 cf; roof WQv
+197.9 cf; use \(3{,}000 \times 1/12/7 \times 3 = 107\) cf. Credit 107 cf (use governs).
+
+!!! caution "Caution: rainwater reuse"
+
+    [Rainwater harvesting](../reuse/rainwater-harvesting.md#credit-toward-the-unified-sizing-criteria) credits reuse
+    from a daily simulation of at least {{ v('rp_rwh_credit_min_years') }} of rainfall. The calculator's estimate is a
+    single-storm simplification (*proposed*); the credit method is open
+    ([C-065](../reference/contradictions.md#c-065)).
+
+## Practices accounting { #practices }
+
+Each practice row has a type, the whole area draining to it (including areas that pass through upstream practices),
+the impervious share of that area, the volume it provides below its overflow, whether it keeps the water (soaks in or
+reuses it) and which practice it drains to. Practices are taken upstream first. For each practice \(i\):
+
+\[ WQv_i = R_v(I_i) \times {{ v('wq_rainfall_in', 'value') }} \times A_i \times 3{,}630 \qquad \text{remaining}_i = WQv_i - \text{treated upstream} \]
+
+\[ \text{credit}_i = \min(V_i,\ \text{remaining}_i) \qquad \text{pretreatment: credit}_i \le \tfrac{ {{ v('pretreat_credit_cap_pct_wqv', 'value') }} }{100}\, WQv_i \]
+
+- A practice that keeps water adds \(\min(V_i, \text{remaining}_i)\) to the volume kept toward the Rev.
+- If a practice that keeps water (with what is kept upstream) holds the full Rev of its area
+  (\(0.95 \times I_i/100 \times A_i \times 43{,}560 \times d/12\)), its credit is the whole remaining WQv.
+- A practice that treats less than {{ v('treatment_min_pct_wqv') }} of its WQv gets a note. It is still credited.
+- Pretreatment cap: 5.01 ([Pretreatment](../pretreatment/index.md#how-credit-works)); sections disagree
+  ([C-060](../reference/contradictions.md#c-060)).
+
+**Whole site.**
+
+\[ WQv_{soil+trees} = \min(V_{soil} + V_{trees},\ WQv) \qquad WQv_{practices} = \min\big(\textstyle\sum \text{credit}_i,\ WQv - WQv_{soil+trees}\big) \]
+
+\[ \text{kept} = Rev_{held} + V_{trees} + \textstyle\sum \text{kept}_i \qquad \text{if kept} \ge Rev:\ \text{WQv met} \]
+
+The WQv still to treat is what is left after soil, trees and practices, or zero when the Rev is kept.
+
+Example (hand, matches Validation tests): 1 ac of parking (100% impervious), WQv \(= 0.95 \times 1.25 \times 3{,}630
+= 4{,}311\) cf, Rev \(= 0.95 \times 43{,}560 / 12 = 3{,}449\) cf. A forebay (600 cf) drains to bioretention
+(3,000 cf, does not keep water). Forebay credit \(= \min(600, 0.10 \times 4{,}311) = 431\) cf. Bioretention
+credit \(= \min(3{,}000, 4{,}311 - 431) = 3{,}000\) cf (70% of its WQv). Still to treat: 880 cf. If the cell
+infiltrates 3,500 cf instead, it keeps more than the 3,449 cf Rev, so the WQv is met.
+
+**WQv by source** (step 5, an estimate). Because \(R_v = a + bI\), the WQv splits into a part for each impervious
+source and a part for the rest:
+
+\[ WQv_{source} = WQv \times \frac{100\, b\, A_{source}}{a A + 100\, b\, A_{eff}} \]
+
+where \(A_{eff}\) is the effective impervious area (ac); lawn and other pervious ground get the remainder. Sources:
+roofs (connected, disconnected), streets, drives, walks and parking (connected, disconnected), and impervious area
+not split by type. 10-acre example: \(a A + 100 b A_{eff} = 0.5 + 3.15 = 3.65\); disconnected roofs
+\(16{,}562 \times 1.08 / 3.65 = 4{,}900\) cf; other impervious area 9,393 cf; lawn and woods 2,269 cf.
+
+**Street runoff** (step 5). "Where does street runoff go?" adds a practice row for the right-of-way: area = street
+right-of-way, impervious share = paved street ÷ right-of-way (60% with the defaults), volume = the WQv of that area.
+
+!!! caution "Caution: minimum treatment"
+
+    [Credits for site design](../hydrology/credits.md) states that a practice must treat at least
+    {{ v('treatment_min_pct_wqv') }} of its WQv to earn any credit. The calculator still credits it and shows a note,
+    because the rule is under review ([C-062](../reference/contradictions.md#c-062)).
+
+## Pollutant loads { #pollutant-loads }
+
+Annual loads of total suspended solids (TSS), total phosphorus (TP) and total nitrogen (TN), for comparing scenarios.
+The calculator uses the Simple Method (Schueler, 1987) with a runoff ratio from each scenario's own 1-year CN runoff,
+so cover, soil restoration and trees change the result:
+
+\[ R_v = \frac{Q_{1yr} - V_{trees}/(3{,}630\,A)}{P_{1yr}} \qquad L\ (\text{lb/yr}) = 0.2266 \times P_{annual} \times P_j \times R_v \times C \times A \]
+
+| Variable | Meaning | Default |
+| --- | --- | --- |
+| \(P_{annual}\) | annual rainfall | 35.0 in (central Iowa, approximate) |
+| \(P_j\) | share of storms that make runoff | 0.9 |
+| \(C\) | event mean concentration | TSS 80 mg/L, TP 0.26 mg/L, TN 2.00 mg/L |
+| 0.2266 | unit conversion (in × mg/L × ac to lb) | |
+
+Example (this design): \(R_v = 0.682 / 2.64 = 0.258\); TSS \(= 0.2266 \times 35 \times 0.9 \times 0.258 \times 80
+\times 10 = 1{,}475\) lb/yr. Existing 1,710 lb/yr; conventional 2,887 lb/yr. TP: 5.6, 9.4 and 4.8 lb/yr.
+
+!!! caution "Caution: pollutant loads"
+
+    - The textbook Simple Method uses \(R_v = 0.05 + 0.009 I\). The calculator's runoff-based \(R_v\) is an ISWEP
+      calculator method; the textbook version is kept only for the Validation tests.
+    - The concentrations are typical mixed urban values with no Iowa data behind them yet.
+
+## Assumptions { #assumptions }
+
+Every assumed value and default, where it is set, and its status. "Manual value" means it is in the
+[design values register](../reference/design-values.md) and loads into the calculator from there. Assumptions tab
+groups are in quotes.
+
+| Value | Default | Where in the tool | Source | Status |
+| --- | --- | --- | --- | --- |
+| Water quality storm | {{ v('wq_rainfall_in') }} | "Unified Sizing & Topsoil (ISWMM)" | 3.01; 1.04 | Manual value |
+| \(R_v\) intercept and slope | {{ v('rv_intercept', 'value') }}, {{ v('rv_slope', 'value') }} | "Unified Sizing & Topsoil (ISWMM)" | 3.01 | Manual value |
+| Unrestored open space counted as impervious | {{ v('unrestored_open_space_impervious_pct') }} | "Water Quality" | 3.01; IDALS checklists | Manual value |
+| Restoration depth for open space to count as pervious | {{ v('sqr_min_depth_in') }} | fixed | 3.01; IDALS checklists | Manual value |
+| Rev factor | {{ v('rev_impervious_factor', 'value') }} | "Unified Sizing & Topsoil (ISWMM)" | 3.01 | Manual value (C-008) |
+| Rev depth, manual and local option | {{ v('rev_depth_in') }}; {{ v('usc_rev_local_depth_in') }} | Methods card (Advanced tab) | 3.01; 1.04 | Manual value (C-008) |
+| Original method depths: Rev, RRv | 0.5 in, 1.0 in | "Unified Sizing & Topsoil (ISWMM)" | ISWEP calculator | Alternative method |
+| Soil restoration CN method | TR-55 condition | Methods card | IDALS checklists; 7.03 | Manual value (C-063) |
+| CN credit, 4 to 8 in and 8 in or more | {{ v('sd_cn_credit_fair_pts', 'value') }} and {{ v('sd_cn_credit_good_pts', 'value') }} points | "Soil Quality Restoration" | ISWEP calculator | Proposed |
+| Lowest restored CN | 30 | "Soil Quality Restoration" | ISWEP calculator | Assumed (no Iowa data yet) |
+| Open space CN, HSG B: poor, fair, good | {{ v('sqr_cn_poor_hsg_b', 'value') }}, {{ v('sqr_cn_fair_hsg_b', 'value') }}, {{ v('sqr_cn_good_hsg_b', 'value') }} | fixed (TR-55) | TR-55 Table 2-2a | Manual value (C-063) |
+| Impervious % by development type | 65, 38, 30, 25, 20, 12, 85, 72 | "Jurisdiction Options" | TR-55 Table 2-2a | Manual value (TR-55) |
+| Soil texture | silt loam | "Unified Sizing & Topsoil (ISWMM)" | 7.03 Table C5-S6-6 | Manual value |
+| Organic matter | 4% (Assumptions tab); 5% in the 10-acre example | "Unified Sizing & Topsoil (ISWMM)"; step 3 | 7.03 | Assumed (no Iowa data yet) |
+| Storage per inch, silt loam 1% and 8% | {{ v('sqr_avail_water_1pct_in_per_in') }}; {{ v('sqr_avail_water_8pct_in_per_in') }} | "Unified Sizing & Topsoil (ISWMM)" | 7.03 Table C5-S6-6 | Manual value |
+| Rain reserved on restored soil | {{ v('wq_rainfall_in') }} | fixed | 7.03 | Manual value |
+| Impervious runoff depth in WQv storm | {{ v('sqr_adjacent_divisor_in') }} | fixed | 7.03 Table C5-S6-8 | Proposed |
+| Soil storage method | routed | Methods card | disconnection page | Proposed |
+| Tree method | canopy interception | Methods card | 7.04 | Manual value |
+| \(I_c\) deciduous, conifer | {{ v('tree_ic_deciduous_in') }}; {{ v('tree_ic_conifer_in') }} | "Newly Planted Trees" | 7.04 | Manual value |
+| Canopy area, small to large | {{ v('tree_canopy_small_sf') }}, {{ v('rp_tree_canopy_medium_sf') }}, {{ v('rp_tree_canopy_mlarge_sf') }}, {{ v('tree_canopy_large_sf') }} | "Newly Planted Trees" | 7.04 | Manual value |
+| Tree distance to roofs or pavement | {{ v('tree_credit_max_distance_ft') }} | not checked | 7.04 | Manual value |
+| Flat tree credit: deciduous, evergreen, preserved | {{ v('sd_tree_flat_deciduous_cf') }}, {{ v('sd_tree_flat_evergreen_cf') }}, {{ v('sd_tree_flat_preserved_cf') }} | "Newly Planted Trees" | ISWEP calculator | Proposed |
+| Pretreatment credit cap | {{ v('pretreat_credit_cap_pct_wqv') }} | Methods card | 5.01 | Manual value (C-060) |
+| Minimum treatment (note only) | {{ v('treatment_min_pct_wqv') }} | Methods card | 9.12; 7.04; IDALS spreadsheets | Manual value (C-062) |
+| Detention storage coefficients, Type II | {{ v('db_vsvr_a', 'value') }}, −{{ v('db_vsvr_b', 'value') }}, {{ v('db_vsvr_c', 'value') }}, −{{ v('db_vsvr_d', 'value') }} | "Detention Storage Coefficients" | 9.02; TR-55 Ch. 6 | Manual value |
+| Detention safety factor | {{ v('detention_storage_fs') }} | "Detention Storage Coefficients" | 9.02 | Manual value (C-024) |
+| Peak rate factor | {{ v('peak_rate_factor', 'value') }} | fixed | 2.06; NEH 630 | Manual value |
+| Minimum Tc | 0.1 hr (6 min) | fixed | 2.03 | Manual value (C-011) |
+| Sheet flow length, guided | {{ v('sheet_flow_max_ft') }} | fixed | 2.03; register | Proposed |
+| Storm shape | Type II | Advanced tab, Site Parameters | ISWMM | Manual value |
+| Rainfall factors | 1.0, 0%, 1.0 | "Rainfall Adjustment Factors" | none | Assumed (no change) |
+| Annual rainfall | 35.0 in | "Water Quality (pollutant loads)" | ISWEP calculator | Assumed (no Iowa data yet) |
+| \(P_j\) | 0.9 | "Water Quality (pollutant loads)" | Schueler (1987) | Assumed (no Iowa data yet) |
+| Event mean concentrations | TSS 80, TP 0.26, TN 2.00 mg/L | "Water Quality (pollutant loads)" | ISWEP calculator | Assumed (no Iowa data yet) |
+| TSS removal expected of WQv practices | {{ v('usc_tss_reduction_pct') }} | "Water Quality (pollutant loads)" | 3.01; 1.04 | Manual value (C-057) |
+| Roof area per house or lot | 2,200 sf | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
+| Downspouts per building | 4 | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
+| Share of downspouts to lawn | 50% | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
+| Spread width per downspout | 10 ft | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
+| Flow path across lawn | 25 ft | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
+| Street right-of-way share of lot land | 20% | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
+| Paved share of right-of-way | 60% | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
+| Days between storms (reuse) | 3 days | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
+| Irrigation from a tank | 1 in per week | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
+
+## Validation { #validation }
+
+The Validation tab ("Run Validation Tests") checks the calculator against:
+
+- TR-55 runoff, retention, initial abstraction and composite CN examples;
+- unit hydrograph peaks from a professional stormwater report, and the MSE3 and MSE4 storm shapes;
+- both soil restoration CN methods and the effective impervious rule;
+- the 3.01 WQv examples, the adjusted CN table, the Rev (manual and local depth) and "Rev kept, WQv met";
+- soil storage, disconnection (full and partial), the detention estimate (with TR-55 coefficients) and its safety
+  factor, and both tree methods;
+- practices and treatment trains (pretreatment cap, upstream credit), design values loaded from the register, and
+  the site design savings;
+- the 10-acre example (WQv, Rev, CN, runoff), development types and the lot split, the guided walk-throughs and the
+  WQv by source.
+
+On 2026-12-07 the result was **146/146 tests passed**.
+
+## Related pages { #related-pages }
+
+- [Site design and BMP calculator](bmp-calculator.md) and the [calculator itself](calculator-app/index.html)
+- [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md) and
+  [Water quality volume and small storms](../hydrology/water-quality-volume.md)
+- [Curve number and TR-55](../hydrology/curve-number-tr55.md),
+  [Time of concentration](../hydrology/time-of-concentration.md), [Iowa design rainfall](../hydrology/rainfall.md)
+- [Estimating detention storage](../detention/storage-estimating.md)
+- [Soil quality restoration](../site-design/soil-quality-restoration.md),
+  [Impervious area disconnection](../site-design/disconnection.md),
+  [Tree planting and preservation](../site-design/trees.md),
+  [Natural area preservation and restoration](../site-design/natural-areas.md),
+  [Rainwater harvesting](../reuse/rainwater-harvesting.md)
+- [Credits for site design](../hydrology/credits.md), [Design values register](../reference/design-values.md),
+  [Contradictions register](../reference/contradictions.md)

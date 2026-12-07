@@ -2,7 +2,8 @@
 
 | Date | Change |
 | --- | --- |
-| 2026-12-07 | Calculator: "Load example (3-acre site, every input filled)" button; help links shown as buttons; browsers now load the newest calculator files after each update. |
+| 2026-12-07 | New page: [Calculator methods and equations](../tools/calculator-methods.md), every equation, method and assumed value in the site design and BMP calculator, with sources, worked numbers and notes where the calculator and the manual differ. Linked from the calculator. The 3-acre example was removed from the calculator; the 10-acre example stays. |
+| 2026-12-07 | Calculator: help links shown as buttons; browsers now load the newest calculator files after each update. |
 | 2026-12-07 | Calculator: IDALS methods are the defaults (TR-55 condition for soil restoration, 7.04 canopy for trees), with the original calculator methods as options. "Help me choose" helpers for blank choices. Printable report and spreadsheet (CSV) download. Streets are split out of impervious area, cannot be credited through disconnection, and can be routed to a practice in Step 5. Short notes on street runoff added to the disconnection, better site design and conveyance pages. |
 | 2026-12-07 | Calculator guided mode opens blank (with Load example and Clear buttons). Lot types in Step 1 estimate lots and roof area, which Step 4 uses for disconnection. Step 3 trees are counted in addition to protected woods. Assumed values are listed on the Assumptions tab. |
 | 2026-12-07 | Calculator guided mode: optional "Help me calculate this" walk-throughs for time of concentration (Step 1), disconnected roofs and pavement, and rainwater reuse (Step 4). Typed values still work. |

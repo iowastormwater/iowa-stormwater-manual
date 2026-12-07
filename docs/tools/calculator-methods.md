@@ -4,12 +4,15 @@ This page lists the equations, methods and assumed values used by the
 [Site design and BMP calculator](bmp-calculator.md), with the source of each. It describes what the calculator code
 does (calculator version 2026-12-07). Where the code and a manual page differ, a Caution box says so.
 
-Worked numbers come from the 10-acre example ("Load example (10-acre site)" in the calculator, also on
-[Site design practices](../site-design/index.md#what-it-adds-up-to)): 10 ac on HSG B soil, farmed today
-(straight row crops, good condition) with 1 ac of woods in fair condition; after development, 3.5 ac of roofs and
-pavement, the woods kept, 5.5 ac of lawn restored to 8 in at 5% organic matter, and 1.2 ac of roofs disconnected
-onto 2.0 ac of that lawn. Times of concentration are 30 min today and 15 min after development. Rainfall is the
-calculator's built-in central Iowa set. Methods the example does not use have a short hand example.
+Worked numbers come from the 10-acre example ("Load example (10-acre site)" in the calculator), explained step by
+step on [Calculator worked example (10-acre site)](calculator-example.md). It is a farmed site in Polk County:
+"Homes", 9 ac of 1/4-acre lots on HSG B soil (straight row crops, good condition, today) with 0.6 ac of woods kept
+(fair, with timber stand improvement); and "Creek corridor", 1 ac on HSG C soil (pasture, good, today), not
+developed, with 0.25 ac of wetland and 0.45 ac of stream buffer kept. 4.5 ac of lawn is restored to 8 in at 5%
+organic matter, 0.7 ac is converted to prairie, 40 trees are planted and 6 kept, and 40,500 sf of roofs and drives
+is disconnected onto 1.24 ac of restored lawn. Four homes have rain tanks (160 cf). Street runoff goes to curb-cut
+bioretention, and a rain garden takes part of the lots. Times of concentration are 29.3 min today and 14.6 min after
+development. Methods the example does not use have a short hand example.
 
 ## How the calculator works { #how-the-calculator-works }
 
@@ -47,8 +50,8 @@ Rainfall factors (Assumptions tab, all off by default) change each storm depth:
     The calculator's built-in central Iowa set is not the same as the register's central Iowa values
     (1-yr {{ v('rainfall_24hr_1yr_central_in') }}, 2-yr {{ v('rainfall_24hr_2yr_central_in') }}, 10-yr
     {{ v('rainfall_24hr_10yr_central_in') }}, 100-yr {{ v('rainfall_24hr_100yr_central_in') }} on
-    [Iowa design rainfall](../hydrology/rainfall.md)). Choose the county for a real site. The 10-acre example uses the
-    built-in set so its numbers match the Site design practices page.
+    [Iowa design rainfall](../hydrology/rainfall.md)). Choose the county for a real site, as the 10-acre example does
+    (Polk County: 1-yr 2.66 in, 2-yr 3.05 in, 10-yr 4.36 in, 100-yr 6.89 in).
 
 ## Site areas and impervious area { #site-areas }
 
@@ -89,7 +92,10 @@ Example (hand, matches a Validation test): 10 ac of 1/4-acre lots, nothing kept.
 ac; right-of-way 2.0 ac; lots \(= 8.0 / 0.25 = 32\); roofs \(= 32 \times 2{,}200 / 43{,}560 = 1.62\) ac; streets
 \(= 2.0 \times 0.60 = 1.20\) ac; drives, walks and parking \(= 3.80 - 1.62 - 1.20 = 0.98\) ac.
 
-The 10-acre example has the impervious area typed in (3.5 ac), so it has no lot split.
+10-acre example, Homes: 9 ac less 0.6 ac of woods kept = 8.40 ac developed. \(A_{imp} = 0.38 \times 8.40 = 3.19\)
+ac; right-of-way 1.68 ac; lots \(= 6.72 / 0.25 = 26.9\), rounded to 27; roofs \(= 27 \times 2{,}200 / 43{,}560 = 1.36\)
+ac; streets \(= 1.68 \times 0.60 = 1.01\) ac; drives, walks and parking 0.82 ac; lawn and open space
+\(8.40 - 3.19 - 0.40 = 4.81\) ac after 0.4 ac of prairie conversion.
 
 ## Curve numbers { #curve-numbers }
 
@@ -125,11 +131,13 @@ Example (10-acre, default method):
 
 | Scenario | Calculation | CN |
 | --- | --- | --: |
-| Existing | \((1 \times 60 + 9 \times 78) / 10\) | 76.2 |
-| Conventional | \((3.5 \times 98 + 6.5 \times 79) / 10\) | 85.7 |
-| This design | \((3.5 \times 98 + 5.5 \times 61 + 1 \times 60) / 10\) | 73.9 |
+| Existing | \((0.6 \times 60 + 8.4 \times 78 + 0.7 \times 71 + 0.3 \times 74) / 10\) | 76.3 |
+| Conventional | \((3.19 \times 98 + 5.81 \times 79 + 0.7 \times 71 + 0.3 \times 74) / 10\) | 84.4 |
+| This design | \((3.19 \times 98 + 4.5 \times 61 + 0.31 \times 79 + 0.4 \times 58 + 0.6 \times 55 + 1.0 \times 71) / 10\) | 73.9 |
 
-With the CN credit method the conventional and design values are 82.4 and 66.7.
+Woods fair 60 today and good 55 after timber stand improvement; HSG C meadow (wetland, buffer, prairie) 71 and good
+pasture 74; HSG B meadow (prairie) 58. With the CN credit method the conventional and design values are 81.5 and
+67.9.
 
 !!! caution "Caution: open questions on curve numbers"
 
@@ -161,14 +169,14 @@ NRCS runoff equation (TR-55 Chapter 2; [Curve number and TR-55](../hydrology/cur
 
 The CN is the composite for the whole scenario (not run part by part).
 
-Example (this design, 1-year): \(S = 1000/73.85 - 10 = 3.54\) in; \(I_a = 0.71\) in;
-\(Q = (2.64 - 0.71)^2 / (2.64 - 0.71 + 3.54) = 0.68\) in; \(V = 0.68 \times 10 \times 3{,}630 = 24{,}800\) cf.
+Example (this design, 1-year): \(S = 1000/73.88 - 10 = 3.54\) in; \(I_a = 0.71\) in;
+\(Q = (2.66 - 0.71)^2 / (2.66 - 0.71 + 3.54) = 0.70\) in; \(V = 0.695 \times 10 \times 3{,}630 = 25{,}200\) cf.
 
 | Scenario | 1-yr runoff | 10-yr runoff | 100-yr runoff |
 | --- | --: | --: | --: |
-| Existing | 0.79 in, 28,700 cf | 2.15 in, 77,900 cf | 4.57 in, 166,100 cf |
-| Conventional | 1.33 in, 48,500 cf | 2.97 in, 107,800 cf | 5.64 in, 204,900 cf |
-| This design | 0.68 in, 24,800 cf | 1.96 in, 71,200 cf | 4.32 in, 156,600 cf |
+| Existing | 0.81 in, 29,300 cf | 2.04 in, 74,200 cf | 4.19 in, 152,200 cf |
+| Conventional | 1.26 in, 45,900 cf | 2.72 in, 98,800 cf | 5.08 in, 184,200 cf |
+| This design | 0.70 in, 25,200 cf | 1.86 in, 67,400 cf | 3.93 in, 142,800 cf |
 
 ## Time of concentration { #time-of-concentration }
 
@@ -211,6 +219,11 @@ pipe (\(n = 0.013\), \(R = 0.25\) ft, 1%): \(V = 4.55\) ft/s, \(T_t = 1.1\) min.
 If the first 300 ft were sheet flow, the Advanced helper would give 35.1 min for it; the guided walk-through gives
 14.6 min for 100 ft plus 1.5 min for the other 200 ft as shallow flow.
 
+10-acre example (Polk County, \(P_2 = 3.05\) in): today 100 ft of sheet flow over crop residue (\(n = 0.17\), 1.5%)
+12.4 min, 900 ft of unpaved shallow flow at 1% 9.3 min and 600 ft of grassed waterway (\(n = 0.05\), \(R = 0.5\) ft,
+0.5%) 7.5 min, \(T_c = 29.3\) min. After development 60 ft of lawn (\(n = 0.24\), 2%) 9.7 min, 350 ft of gutter at
+1.5% 2.3 min and 900 ft of 18 in pipe at 1% 2.5 min, \(T_c = 14.6\) min.
+
 !!! caution "Caution: limits that differ"
 
     - Sheet flow: {{ v('sheet_flow_max_ft') }} in the guided walk-through (register, *proposed*) and 300 ft on the
@@ -244,12 +257,12 @@ Example (10-acre, Type II):
 
 | Scenario | Tc | 1-yr peak | 10-yr peak | 100-yr peak |
 | --- | --: | --: | --: | --: |
-| Existing | 30 min | 6.4 cfs | 18.6 cfs | 39.7 cfs |
-| Conventional | 15 min | 15.8 cfs | 34.4 cfs | 63.2 cfs |
-| This design | 15 min | 7.6 cfs | 23.3 cfs | 50.8 cfs |
+| Existing | 29.3 min | 6.7 cfs | 17.9 cfs | 36.8 cfs |
+| Conventional | 14.6 min | 15.1 cfs | 32.0 cfs | 57.9 cfs |
+| This design | 14.6 min | 7.9 cfs | 22.2 cfs | 46.7 cfs |
 
-For this design, \(D = 2\) min, \(T_p = 1/60 + 0.6 \times 0.25 = 0.167\) hr and
-\(q_p = 484 \times 0.0156 / 0.167 = 45\) cfs per inch.
+For this design, \(D = 2\) min, \(T_p = 1/60 + 0.6 \times 0.243 = 0.163\) hr and
+\(q_p = 484 \times 0.0156 / 0.163 = 46.5\) cfs per inch.
 
 !!! caution "Caution: time step"
 
@@ -278,9 +291,10 @@ TR-55 Chapter 6 storage curve ([Estimating detention storage](../detention/stora
 
 No storage is needed when \(q_i \le q_o\). MSE3 and MSE4 have no published coefficients, so they use the Type II set.
 
-Example (this design, 10-year): \(r = 18.57 / 23.26 = 0.80\);
-\(V_s/V_r = 0.683 - 1.43(0.80) + 1.64(0.80)^2 - 0.804(0.80)^3 = 0.177\);
-\(0.177 \times 71{,}200 = 12{,}600\) cf; \(\times 1.15 = 14{,}500\) cf. Conventional: \(r = 0.54\), 32,600 cf.
+Example (this design, 10-year): \(r = 17.91 / 22.19 = 0.81\);
+\(V_s/V_r = 0.683 - 1.43(0.807) + 1.64(0.807)^2 - 0.804(0.807)^3 = 0.174\);
+\(0.174 \times 67{,}400 = 11{,}760\) cf; \(\times 1.15 = 13{,}520\) cf; less 493 cf of tree credit, rounded: 13,000 cf.
+Conventional: \(r = 0.56\), 29,000 cf.
 
 !!! caution "Caution: detention estimate"
 
@@ -324,10 +338,13 @@ Example (10-acre):
 
 | | Conventional | This design |
 | --- | --: | --: |
-| Effective impervious | \(3.5 + 0.5 \times 6.5 = 6.75\) ac, 67.5% | 3.5 ac, 35% |
-| \(R_v\) | 0.6575 | 0.365 |
-| WQv | \(0.6575 \times 1.25 \times 10 \times 3{,}630 = 29{,}834\) cf | 16,562 cf |
-| Rev | \(0.95 \times 0.675 \times 10 \times 43{,}560 / 12 = 23{,}277\) cf | 12,070 cf |
+| Effective impervious | \(3.19 + 0.5 \times 5.81 = 6.10\) ac, 61.0% | \(3.19 + 0.5 \times 0.31 = 3.35\) ac, 33.5% |
+| \(R_v\) | 0.599 | 0.351 |
+| WQv | \(0.599 \times 1.25 \times 10 \times 3{,}630 = 27{,}163\) cf | 15,933 cf |
+| Rev | \(0.95 \times 0.610 \times 10 \times 43{,}560 / 12 = 21{,}022\) cf | 11,539 cf |
+
+The creek corridor (1 ac) counts as pervious in both. Unrestored lawn: all 5.81 ac conventional, 0.31 ac in this
+design.
 
 **Water quality peak flow** (Results tab;
 [Adjusted curve number](../hydrology/water-quality-volume.md#adjusted-curve-number-and-wqv-peak-flow)). The
@@ -336,7 +353,7 @@ calculator back-calculates a CN from the WQv runoff depth \(Q_a = P_{WQ} \times 
 \[ CN_{adj} = \frac{1000}{10 + 5P + 10Q_a - 10\sqrt{Q_a^2 + 1.25\, Q_a P}} \]
 
 and runs the unit hydrograph above with that CN, the scenario Tc and the {{ v('wq_rainfall_in') }} storm. It is a
-gross value (no credits). This design: \(Q_a = 0.456\) in, \(CN_{adj} = 89.2\), peak 5.4 cfs.
+gross value (no credits). This design: \(Q_a = 0.439\) in, \(CN_{adj} = 88.8\), peak 5.2 cfs.
 
 !!! caution "Caution: recharge and water quality volumes"
 
@@ -377,8 +394,8 @@ A 4 in depth never has excess storage, so it earns no soil storage credit (it st
 | --- | --- |
 | Excess storage counts only for roofs and pavement entered as disconnected onto it, up to the WQv of that area (see [Disconnection](#disconnection)) | Excess storage in every restored area counts, as if roofs drained onto all of it: \(V = E \times A_{restored,pervious} \times 3{,}630\) (ac) |
 
-Example (10-acre): \(S_{soil} = 0.28 \times 8 = 2.24\) in; \(E = 0.99\) in; the 2.0 ac receiving lawn can take
-\(87{,}120 \times 0.99 / 1.1875 = 72{,}600\) sf of roofs and holds \(87{,}120 \times 0.99 / 12 = 7{,}190\) cf.
+Example (10-acre): \(S_{soil} = 0.28 \times 8 = 2.24\) in; \(E = 0.99\) in; the 1.24 ac receiving lawn can take
+\(54{,}014 \times 0.99 / 1.1875 = 45{,}031\) sf of roofs and pavement and holds \(54{,}014 \times 0.99 / 12 = 4{,}456\) cf.
 
 !!! caution "Caution: rounding of soil storage"
 
@@ -405,9 +422,10 @@ Limits shown in step 4 (all *proposed*): receiving slope {{ v('sqr_adjacent_max_
 {{ v('sd_disc_foundation_offset_ft') }} from the foundation, with at least {{ v('sd_disc_min_flow_length_ft') }} of
 pervious flow path. The calculator does not check them; the user ticks the box.
 
-Example (10-acre): 1.2 ac = 52,272 sf of roofs onto 2.0 ac. \(WQv_{disc} = 5{,}173\) cf, less than the 7,190 cf the
-lawn holds, so all of it is held. \(Rev_{held} = 0.95 \times 52{,}272 / 12 = 4{,}138\) cf. WQv left for practices:
-\(16{,}562 - 5{,}173 = 11{,}389\) cf. Rev left: \(12{,}070 - 4{,}138 = 7{,}932\) cf.
+Example (10-acre): 29,700 sf of roofs and 10,800 sf of drives, 40,500 sf in all, onto 1.24 ac.
+\(WQv_{disc} = 0.95 \times 1.25 \times 40{,}500 / 12 = 4{,}008\) cf, less than the 4,456 cf the lawn holds, so all of it
+is held. \(Rev_{held} = 0.95 \times 40{,}500 / 12 = 3{,}206\) cf. With the 493 cf tree credit, WQv left for practices:
+\(15{,}933 - 4{,}008 - 493 = 11{,}432\) cf. Rev left: \(11{,}539 - 3{,}206 - 493 = 7{,}839\) cf.
 
 **Walk-through estimate ("Help me calculate this", step 4).**
 
@@ -417,7 +435,8 @@ with \(N\) buildings (filled from the lots in step 1), \(R\) roof area per build
 lawn, \(n_{ds}\) downspouts per building, \(L_{path}\) flow path and \(w\) spread width. Paved areas add count ×
 area each. The receiving area is capped at the restored lawn. Example (hand, matches a Validation test): 20 houses
 × 2,200 sf × 50% = 22,000 sf of roof; 20 × 4 × 50% = 40 downspouts; 25 ft × 10 ft × 40 = 10,000 sf of receiving
-lawn.
+lawn. 10-acre example: 27 lots × 2,200 sf × 50% = 29,700 sf; 27 driveways × 400 sf = 10,800 sf; 54 downspouts ×
+50 ft × 20 ft = 54,000 sf = 1.24 ac.
 
 ## Trees { #trees }
 
@@ -445,7 +464,9 @@ The tree credit counts toward the WQv and the Rev, and is subtracted from the de
 
 Example (hand): 10 medium deciduous trees and 4 medium conifers, plus 6 preserved trees. Canopy method:
 \(10 \times 0.14/12 \times 490 + 4 \times 0.40/12 \times 490 = 57.2 + 65.3 = 122.5\) cf, plus \(6 \times 20 = 120\)
-cf = 243 cf. Flat method: \(10 \times 10 + 4 \times 20 + 120 = 300\) cf.
+cf = 243 cf. Flat method: \(10 \times 10 + 4 \times 20 + 120 = 300\) cf. 10-acre example (canopy method): 30
+medium-large deciduous \(30 \times 0.14/12 \times 600 = 210\) cf, 10 medium evergreens 163 cf, 6 kept trees 120 cf;
+493 cf.
 
 !!! caution "Caution: trees"
 
@@ -470,7 +491,9 @@ this" estimates the volume:
 | \(t\) | days between storms for the tank to empty | 3 days (assumed) |
 
 Example (hand): 2,000 sf roof, 1,000 gal tank, 3,000 sf irrigated at 1 in per week. Tank 133.7 cf; roof WQv
-197.9 cf; use \(3{,}000 \times 1/12/7 \times 3 = 107\) cf. Credit 107 cf (use governs).
+197.9 cf; use \(3{,}000 \times 1/12/7 \times 3 = 107\) cf. Credit 107 cf (use governs). 10-acre example: 4,400 sf of
+roof, 1,200 gal of tanks (160 cf), 6,000 sf irrigated at 1 in per week (214 cf in 3 days), roof WQv 435 cf; credit
+160 cf (tank governs).
 
 !!! caution "Caution: rainwater reuse"
 
@@ -517,11 +540,13 @@ source and a part for the rest:
 
 where \(A_{eff}\) is the effective impervious area (ac); lawn and other pervious ground get the remainder. Sources:
 roofs (connected, disconnected), streets, drives, walks and parking (connected, disconnected), and impervious area
-not split by type. 10-acre example: \(a A + 100 b A_{eff} = 0.5 + 3.15 = 3.65\); disconnected roofs
-\(16{,}562 \times 1.08 / 3.65 = 4{,}900\) cf; other impervious area 9,393 cf; lawn and woods 2,269 cf.
+not split by type. 10-acre example: \(a A + 100 b A_{eff} = 0.5 + 0.9 \times 3.35 = 3.51\); streets
+\(15{,}933 \times 0.9 \times 1.01 / 3.51 = 4{,}116\) cf; connected roofs and disconnected roofs 2,784 cf each; drives,
+walks and parking 2,338 cf connected and 1,013 cf disconnected; lawn and other pervious ground 2,898 cf.
 
 **Street runoff** (step 5). "Where does street runoff go?" adds a practice row for the right-of-way: area = street
 right-of-way, impervious share = paved street ÷ right-of-way (60% with the defaults), volume = the WQv of that area.
+10-acre example: 1.68 ac at 60%, \(R_v = 0.59\), \(0.59 \times 1.25 \times 1.68 \times 3{,}630 = 4{,}498\) cf.
 
 !!! caution "Caution: minimum treatment"
 
@@ -544,8 +569,9 @@ so cover, soil restoration and trees change the result:
 | \(C\) | event mean concentration | TSS 80 mg/L, TP 0.26 mg/L, TN 2.00 mg/L |
 | 0.2266 | unit conversion (in × mg/L × ac to lb) | |
 
-Example (this design): \(R_v = 0.682 / 2.64 = 0.258\); TSS \(= 0.2266 \times 35 \times 0.9 \times 0.258 \times 80
-\times 10 = 1{,}475\) lb/yr. Existing 1,710 lb/yr; conventional 2,887 lb/yr. TP: 5.6, 9.4 and 4.8 lb/yr.
+Example (this design): \(R_v = (0.695 - 493/36{,}300) / 2.66 = 0.256\); TSS \(= 0.2266 \times 35 \times 0.9 \times
+0.256 \times 80 \times 10 = 1{,}463\) lb/yr. Existing 1,735 lb/yr; conventional 2,715 lb/yr. TP: 5.6, 8.8 and
+4.8 lb/yr.
 
 !!! caution "Caution: pollutant loads"
 
@@ -619,10 +645,11 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
   factor, and both tree methods;
 - practices and treatment trains (pretreatment cap, upstream credit), design values loaded from the register, and
   the site design savings;
-- the 10-acre example (WQv, Rev, CN, runoff), development types and the lot split, the guided walk-throughs and the
-  WQv by source.
+- the earlier 10-acre example kept as a fixed case (WQv, Rev, CN, runoff), development types and the lot split, the
+  guided walk-throughs and the WQv by source;
+- the 10-acre example as loaded (WQv, the walk-throughs and street practice it fills, no warnings), and Clear.
 
-On 2026-12-07 the result was **146/146 tests passed**.
+On 2026-12-07 the result was **151/151 tests passed**.
 
 ## Related pages { #related-pages }
 

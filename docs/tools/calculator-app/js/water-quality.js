@@ -368,7 +368,8 @@ TR55.WQ.practiceAccounting = function (practices, siteImpPct) {
       index: i, row: rowNo(i), type: p.type, label: t.label, url: t.url, pretreatment: !!t.pretreatment,
       area: area, impPct: imp, volume: Math.max(0, p.volume || 0), retains: !!p.retains,
       drainsTo: down[i], wqv: TR55.WQ.wqvCf(area, imp), target: TR55.WQ.retentionTargetCf(area, imp),
-      upstreamTreated: 0, upstreamRetained: 0, upstreamArea: 0
+      upstreamTreated: 0, upstreamRetained: 0, upstreamArea: 0,
+      guidedReuse: !!p.guidedReuse   // the guided tab's rainwater reuse row (not a Practices table row)
     };
   });
 

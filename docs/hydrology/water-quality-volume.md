@@ -35,7 +35,7 @@ Try the [WQv calculator](../tools/wqv-calculator.md).
 
     Restoring soil, keeping existing woods and disconnecting roofs reduce these volumes. In the 10-acre residential
     [example](../site-design/index.md#what-it-adds-up-to), they cut the WQv left for downstream
-    practices by 62% and the Rev by 66%. Try your own site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
+    practices by 58% and the Rev by 63% ([step by step](../tools/calculator-example.md)). Try your own site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
 
 ## The water quality storm
 

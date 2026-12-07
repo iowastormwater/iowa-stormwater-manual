@@ -2,6 +2,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | New page: [Calculator worked example (10-acre site)](../tools/calculator-example.md), the calculator's example step by step with what each result means. The example is now a farmed 10-acre site in Polk County with 1/4-acre lots and a creek corridor, and "Load example" fills every step, including the time of concentration, disconnection and reuse walk-throughs and the street practice. Pages that quoted the earlier example's numbers were updated. |
 | 2026-12-07 | New page: [Calculator methods and equations](../tools/calculator-methods.md), every equation, method and assumed value in the site design and BMP calculator, with sources, worked numbers and notes where the calculator and the manual differ. Linked from the calculator. The 3-acre example was removed from the calculator; the 10-acre example stays. |
 | 2026-12-07 | Calculator: help links shown as buttons; browsers now load the newest calculator files after each update. |
 | 2026-12-07 | Calculator: IDALS methods are the defaults (TR-55 condition for soil restoration, 7.04 canopy for trees), with the original calculator methods as options. "Help me choose" helpers for blank choices. Printable report and spreadsheet (CSV) download. Streets are split out of impervious area, cannot be credited through disconnection, and can be routed to a practice in Step 5. Short notes on street runoff added to the disconnection, better site design and conveyance pages. |

@@ -216,7 +216,7 @@ Following the lead's feedback of 2026-12-07.
   cover today and development type start at "Choose…". Land cover today has no default or recommendation (local rules
   set the pre-development condition). The tally shows "Enter the site area to start." (then "Choose a development
   type") until there is enough input; the summary, Print and Open in advanced view wait for soil group, land cover and
-  times of concentration. **Load example (10-acre site)** fills the example on Site design practices (`G.EXAMPLE`);
+  times of concentration. **Load example (10-acre site)** fills the example (`G.EXAMPLE`; changed later, see the last section);
   **Clear** empties the form. `G.fill` / `G.formState` read and write the whole guided form.
 - **Assumed values (no Iowa data yet)** on the Assumptions tab (`CONFIG.assumed`): roof area per house or lot 2,200 sf,
   4 downspouts, 50% to lawn, 10 ft spread width, 25 ft flow path, 3 days between storms, 1 in per week irrigation. The
@@ -267,3 +267,39 @@ Following the lead's decisions of 2026-12-07.
   until "Use this"; the development type helper; WQv by source adds up; street runoff to bioretention adds a row for
   the right-of-way and its volume is credited; "Not treated" removes it.
 - Script and CSS tags in index.html carry a `?v=` version so browsers load new files after an update; change it on each release.
+
+## Worked example that fills every step (2026-12-07)
+
+Following the lead's request of 2026-12-07 ("fill every step and have a page that explains the example and its
+outputs").
+
+- **`G.EXAMPLE`** is now a farmed 10-acre site in Polk County: "Homes", 9 ac of 1/4-acre lots on HSG B (crops today)
+  with 0.6 ac of woods kept (fair, timber stand improvement), and "Creek corridor", 1 ac on HSG C (pasture today), not
+  developed, with 0.25 ac of wetland, 0.45 ac of stream buffer and 0.3 ac converted to prairie. 4.5 ac of lawn
+  restored (8 in, 5% organic matter), 0.4 ac of prairie in a common area, 30 medium-large deciduous and 10 medium
+  evergreen trees, 6 trees kept. The earlier single-area example is kept in the tests as `TR55.UI.FIXED_CASE`.
+- **`G.loadExample`** fills the form with `G.fill`, then drives the walk-throughs the way a user would: it fills both
+  Tc walk-throughs and clicks **Use this Tc** (29.3 and 14.6 min), fills the disconnection walk-through (27 lots from
+  step 1, 4 downspouts, 50% to lawn, 27 driveways × 400 sf, 50 ft path, 20 ft width, limits ticked) and clicks **Use
+  this estimate** (29,700 + 10,800 sf onto 1.24 ac), fills the reuse walk-through (4,400 sf, 1,200 gal, 6,000 sf at
+  1 in per week) and clicks it (160 cf), chooses curb-cut bioretention for street runoff and uses the street WQv as
+  its volume (4,498 cf), and adds a rain garden (1 ac, 30%, 800 cf). It also answers the "Help me choose" helpers
+  (`G.answerHelpers`; left closed). The development type helper is left blank: its lot rule (developed area ÷ lots,
+  streets included) suggests 1/3-acre lots for 27 lots on 8.4 ac, while the lot count in step 1 takes the street
+  right-of-way out first.
+- Results (default methods): WQv 27,163 cf conventional, 15,933 cf this design; 11,432 cf left after site design;
+  5,974 cf still to treat; Rev to keep 7,839 cf after site design, 6,879 cf after practices; curve numbers 76.3, 84.4,
+  73.9; 10-year detention 29,000 and 13,000 cf. Every step and result is explained on the manual page
+  `docs/tools/calculator-example.md` (Calculator worked example, `tools/calculator-example/`), linked beside the Load
+  example button.
+- **Clear** (`G.fill` with `resetWalks`) now also resets the Tc walk-throughs (`G.resetTcWalks`), the driveway area,
+  the helper answers (`G.resetHelpers`) and closes the walk-throughs. `G.fill` and `G.formState` include the tree
+  sizes.
+- **Fix:** the accounting rows now carry `guidedReuse`, so the guided reuse row is no longer counted as practice row 1:
+  the street practice's "Credited" line, the practice note numbering and the summary list were off by one when reuse
+  was entered.
+- Layout: wider area-name column; shorter sheet flow surface labels; the "Streets have no curb" checkbox lines up;
+  wider "Drains to" column in the guided Practices table.
+- **Validation: 151 tests.** Load example tests now check the new numbers under the default methods, the boxes the
+  walk-throughs fill, the street row, no warnings and no "Choose…" in any step, and Clear. The curve number and
+  spreadsheet tests use the fixed case.

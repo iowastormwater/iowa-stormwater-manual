@@ -100,8 +100,10 @@
         'Without a plan, the 1/8-acre type (65% impervious) is the closest.'] };
     if (fixed[a.build]) return { value: fixed[a.build][0], text: fixed[a.build][1] };
     if (!(a.lots > 0) || !(a.ac > 0)) return null;
-    var avg = a.ac / a.lots;
-    var t = 'Average lot ' + f(avg, 2) + ' ac (' + f(a.ac, 2) + ' ac &divide; ' + f(a.lots) + ' lots). ';
+    // Same basis as the calculator's lot count: area less the street right-of-way share, divided by lots.
+    var sp = (TR55.Guided && TR55.Guided.assumed) ? TR55.Guided.assumed('streetSharePct') : 20;
+    var avg = a.ac * (1 - sp / 100) / a.lots;
+    var t = 'Average lot ' + f(avg, 2) + ' ac (' + f(a.ac, 2) + ' ac less ' + f(sp) + '% for streets, &divide; ' + f(a.lots) + ' lots). ';
     if (avg < 1 / 8 * 0.8) return { value: 'manual', text: t + 'Smaller than the smallest TR-55 lot type (1/8 ac). Enter the impervious area yourself, ' +
       'or use the 1/8-acre type (65%) for a first look.' };
     var best = LOTS[0];
@@ -169,8 +171,8 @@
       radios('gd-hc-dev-b', [['houses', 'Houses on their own lots'], ['attached', 'Townhomes or apartments'],
         ['commercial', 'Shops, offices, schools or churches'], ['industrial', 'Warehouses or plants'],
         ['plan', 'I have a site plan with the impervious area measured'], ['none', 'Nothing: this area stays as it is']], 'What will be built?') +
-      '<div id="gd-hc-dev-lots" hidden><p class="hint">TR-55 lot types are average lot sizes for the whole development: the area for the ' +
-        'houses, including the streets that serve them, divided by the number of lots. Leave out natural areas you keep and outlots for ponds.</p>' +
+      '<div id="gd-hc-dev-lots" hidden><p class="hint">Enter the area for the houses and the streets that serve them, and the number of lots. ' +
+        'The calculator sets aside the street right-of-way share (Assumptions tab) and divides the rest by the lots. Leave out natural areas you keep and outlots for ponds.</p>' +
         '<div class="gd-help-grid gd-al">' +
         '<div class="form-group"><label for="gd-hc-dev-n">Number of lots</label><input type="number" id="gd-hc-dev-n" min="0" step="1"></div>' +
         '<div class="form-group"><label for="gd-hc-dev-ac">Area for the houses and their streets (ac)</label><input type="number" id="gd-hc-dev-ac" min="0" step="0.1"></div>' +
@@ -321,6 +323,30 @@
       } else {
         $('gd-hc-' + k + '-use').addEventListener('click', function () { G.useHelper(k); });
       }
+    });
+  };
+
+  /** Answer helper questions ([[radio group, value], ...]), as a user would; each helper's suggestion updates. Used by Load example. */
+  G.answerHelpers = function (list) {
+    (list || []).forEach(function (x) {
+      var r = document.querySelector('input[name="' + x[0] + '"][value="' + x[1] + '"]');
+      if (!r) return;
+      r.checked = true;
+      r.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+  };
+
+  /** Clear every helper: answers, suggestions, messages, and close them. Used by Load example and Clear. */
+  G.resetHelpers = function () {
+    document.querySelectorAll('#tab-guided .gd-choose input[type=radio]').forEach(function (r) { r.checked = false; });
+    ['gd-hc-dev-n', 'gd-hc-dev-ac'].forEach(function (id) { var el = $(id); if (el) { el.value = ''; delete el.dataset.user; } });
+    Object.keys(HELPERS).forEach(function (k) {
+      var box = $('gd-hc-' + k + '-box');
+      if (!box) return;
+      box.open = false;
+      showHelper(k);
+      var m = $('gd-hc-' + k + '-msg');
+      if (m) m.textContent = '';
     });
   };
 

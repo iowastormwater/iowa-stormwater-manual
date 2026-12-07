@@ -1,0 +1,285 @@
+---
+title: Calculator worked example (10-acre site)
+description: The 10-acre example in the site design and BMP calculator, step by step, with what was entered, what the calculator shows and what each result means.
+---
+
+# Calculator worked example (10-acre site)
+
+This page follows the 10-acre example in the [Site design and BMP calculator](bmp-calculator.md) through each step of
+the Guided design tab. For each step it lists what was entered and why, what the calculator shows, and where the
+method is explained on [Calculator methods and equations](calculator-methods.md). Open the calculator and click
+**Load example (10-acre site)** to follow along. The example fills every step and runs each "Help me calculate this"
+walk-through and its button, as a user would. **Clear** empties the form.
+
+[Open the calculator :material-open-in-new:](calculator-app/index.html){ .md-button .md-button--primary target="_blank" }
+
+The numbers below come from the calculator (version 2026-12-07) with its default methods and assumed values. If a
+method or an assumed value on the Assumptions tab is changed, the numbers change too.
+
+## The site
+
+A 10-acre farm field at the edge of a town in Polk County, planned for houses on 1/4-acre lots. Most of the site is
+loam (soil group B) in row crops. A 0.6-acre woodlot stands at one corner. A creek crosses the low end, with about
+1 acre of pasture and wet ground along it on heavier soil (soil group C). The plan keeps the woodlot and the creek
+corridor, restores the lawns, plants street trees, sends back-yard downspouts and driveways across lawn, and treats
+street runoff in curb-cut bioretention.
+
+## Step 1. Site { #step-1-site }
+
+| Entry | Homes | Creek corridor | Why |
+| --- | --- | --- | --- |
+| Area | 9 ac | 1 ac | The two parts differ in soil, cover today and use |
+| Soil group | B | C | NRCS Web Soil Survey |
+| Land cover today | Cultivated, straight row, good | Pasture, good | Row crops with residue left; lightly grazed pasture |
+| Development type | Residential, 1/4-acre lots (38%) | Not developed (kept as is) | The creek corridor is not built on |
+
+County: Polk (24-hour rainfall 1-yr 2.66 in, 2-yr 3.05 in, 10-yr 4.36 in, 100-yr 6.89 in). Roof area per lot:
+2,200 sf (the assumed value).
+
+**Time of concentration.** Both boxes were filled by "Help me calculate this" and **Use this Tc**:
+
+| Flow segment | Today (farm field) | After development |
+| --- | --- | --- |
+| Sheet flow | 100 ft over crop residue (n = 0.17) at 1.5%: 12.4 min | 60 ft over lawn (n = 0.24) at 2%: 9.7 min |
+| Shallow concentrated flow | 900 ft unpaved at 1%: 9.3 min | 350 ft of street gutter (paved) at 1.5%: 2.3 min |
+| Channel or pipe flow | 600 ft of grassed waterway at 0.5% (n = 0.05, R = 0.5 ft): 7.5 min | 900 ft of 18 in pipe at 1% (n = 0.013, R = 0.375 ft): 2.5 min |
+| **Time of concentration** | **29.3 min** | **14.6 min** |
+
+Sheet flow is limited to {{ v('sheet_flow_max_ft') }} and uses the 2-year rainfall (3.05 in).
+
+**What the calculator shows.** For Homes: 38% × 8.40 ac developed (9 ac less the 0.6 ac of woods kept in step 2)
+= 3.19 ac of impervious area. About 27 lots: 8.40 ac less 20% for street right-of-way, divided by 1/4 ac. Roofs about
+1.36 ac (27 × 2,200 sf), streets 1.01 ac (60% of the 1.68 ac right-of-way), drives, walks and parking 0.82 ac. The
+creek corridor is the same in all three scenarios. Site total: 3.19 ac impervious (32%).
+
+With only step 1 filled, the tally would show 27,629 cf of water quality volume (WQv) to treat and 21,415 cf of
+recharge volume (Rev) to keep, the same as conventional development.
+
+[How this is calculated: site areas](calculator-methods.md#site-areas) ·
+[time of concentration](calculator-methods.md#time-of-concentration)
+
+## Step 2. Protect what's there { #step-2-protect }
+
+| Entry | Value | Why |
+| --- | --- | --- |
+| Woods kept (Homes) | 0.6 ac | The woodlot is fenced before grading and held in an outlot |
+| Wetland kept (Creek corridor) | 0.25 ac | Wet ground along the creek |
+| Stream buffer kept (Creek corridor) | 0.45 ac | Buffer along both banks |
+| Woods condition today | Fair | Grazed in the past; some leaf litter |
+| Timber stand improvement | Yes | Removing honeysuckle and buckthorn and replanting moves the woods toward good condition |
+
+Each kept area is at least {{ v('sd_na_min_area_ac') }} and {{ v('sd_na_min_width_ft') }} wide, the proposed minimum
+for credit.
+
+**What the calculator shows.** Kept out of grading: 1.30 ac. Developed area: 8.40 ac (3.19 ac impervious, 5.21 ac of
+lawn and open space). Keeping these areas out of grading lowers the WQv by about 1,691 cf and the Rev by about
+1,428 cf compared with grading them to lawn. Part of that drop comes from fewer lots: the lot percentage applies only
+to the land that is developed.
+
+Natural areas count as 0% impervious. In the conventional comparison the woods are graded to lawn. The wetland and
+buffer are in the creek corridor, which is not developed, so they are the same in all three scenarios.
+
+With steps 1 and 2 filled, the tally would show 25,938 cf to treat (conventional 27,163 cf) and 19,988 cf of Rev to
+keep (conventional 21,022 cf).
+
+[How this is calculated: curve numbers for woods and meadow](calculator-methods.md#curve-numbers) ·
+[effective impervious area](calculator-methods.md#recharge-and-water-quality-volumes)
+
+## Step 3. Restore { #step-3-restore }
+
+| Entry | Value | Why |
+| --- | --- | --- |
+| Lawn restored (Homes) | 4.5 of 4.81 ac | All lawn except the strips beside foundations and walks that cannot be loosened |
+| Restored topsoil depth | {{ v('sqr_target_depth_in') }} or more | Topsoil stockpiled during grading and put back on loosened subsoil |
+| Organic matter | 5% | Compost mixed into the topsoil |
+| Converted to native prairie | 0.4 ac (Homes), 0.3 ac (Creek corridor) | A common area in Homes; the rest of the creek pasture |
+| New deciduous trees | 30, medium-large | One street tree per lot, plus three at the common area |
+| New evergreen trees | 10, medium | Along the north edge, near the street |
+| Existing trees kept outside the woods | 6 | Fence-line trees left in back yards |
+
+Trees are counted only where the trunk is within {{ v('tree_credit_max_distance_ft') }} of roofs or pavement (7.04
+canopy method).
+
+**What the calculator shows.** Restored lawn counts as pervious instead of
+{{ v('unrestored_open_space_impervious_pct') }} impervious. Its topsoil stores 2.24 in ({{ v('sd_sqr_awc_5pct_in_per_in') }} of soil at 5%
+organic matter), 0.99 in more than the {{ v('wq_rainfall_in') }} that falls on it, so it can take runoff from roofs
+and pavement in step 4. With steps 2 and 3, the WQv is 11,230 cf (41%) lower than conventional development.
+
+Tree credit: 30 × {{ v('tree_ic_deciduous_in') }} ÷ 12 × {{ v('rp_tree_canopy_mlarge_sf') }} = 210 cf for the deciduous
+trees, 10 × {{ v('tree_ic_conifer_in') }} ÷ 12 × {{ v('rp_tree_canopy_medium_sf') }} = 163 cf for the evergreens, and 6 × {{ v('sd_tree_flat_preserved_cf') }} = 120 cf for the trees kept, 493 cf in all.
+
+With steps 1 to 3 filled, the tally would show 15,440 cf to treat and 11,045 cf of Rev to keep.
+
+[How this is calculated: effective impervious area](calculator-methods.md#recharge-and-water-quality-volumes) ·
+[soil storage](calculator-methods.md#soil-storage-credit) · [trees](calculator-methods.md#trees)
+
+## Step 4. Reduce { #step-4-reduce }
+
+**Disconnection.** The walk-through was filled and **Use this estimate** set the boxes:
+
+| Walk-through entry | Value | Why |
+| --- | --- | --- |
+| Buildings or lots | 27 | Filled from step 1 |
+| Roof area per building | 2,200 sf | Filled from step 1 |
+| Downspouts per building | 4 | Assumed value |
+| Downspouts pointed to lawn | 50% | The two back-yard downspouts |
+| Driveways that drain to lawn | 27 × 400 sf | The part of each driveway that slopes to the side yard |
+| Flow path length | 50 ft | Splash block to the back lot line |
+| Width per downspout | 20 ft | Water spreads across the back yard |
+| Limits | All four ticked | Released {{ v('sd_disc_foundation_offset_ft') }} from the foundation; slopes {{ v('sqr_adjacent_max_slope_pct') }} or less; no crossing of walks or drives; driveway edges meet the strip limits |
+
+The walk-through checks two limits from the numbers: 550 sf of roof per downspout (at most
+{{ v('sd_disc_roof_max_sf_per_downspout') }}) and a 50 ft flow path (at least {{ v('sd_disc_min_flow_length_ft') }}).
+It fills 29,700 sf of roofs (27 × 2,200 sf × 50%), 10,800 sf of drives, and 1.24 ac of receiving lawn
+(50 ft × 20 ft × 54 downspouts), and ticks "The layout meets these limits". The lawn strips beside the driveways are
+not added to the 1.24 ac; the downspout paths alone hold all of it.
+
+**What the calculator shows.** 1.24 ac of lawn with 0.99 in of spare storage can take up to 45,031 sf of roofs and
+pavement. The 40,500 sf is within that, so its WQv (4,008 cf) and Rev (3,206 cf) are held in the soil. Roofs still
+connected: 0.68 ac.
+
+**Rainwater reuse.** Four homes have a 300-gallon tank on the front downspouts and water their gardens from it:
+
+| Walk-through entry | Value |
+| --- | --- |
+| Roof area draining to the tanks | 4,400 sf (4 × 1,100 sf) |
+| Tank size | 1,200 gal (4 × 300 gal) |
+| Area irrigated | 6,000 sf at 1 in per week |
+| Indoor use | none |
+| Days between storms | 3 (assumed value) |
+
+**Use this estimate** fills 160 cf from 4,400 sf. The tanks hold 160 cf, the roof's WQv is 435 cf, and 3 days of
+watering use 214 cf; the tank size governs. The tanks take the front-yard downspouts, so they do not share roof with
+the disconnected back-yard downspouts.
+
+With steps 1 to 4 filled, the tally shows 11,272 cf to treat and 7,679 cf of Rev to keep. The reuse volume counts as a
+practice that keeps water.
+
+[How this is calculated: disconnection](calculator-methods.md#disconnection) ·
+[rainwater reuse](calculator-methods.md#rainwater-reuse)
+
+## Step 5. Treat what's left { #step-5-treat }
+
+After site design, practices must treat 11,432 cf of WQv and keep 7,839 cf of Rev.
+
+**Where the WQv comes from** (this design, an estimate):
+
+| Source | Area (ac) | WQv (cf) |
+| --- | --: | --: |
+| Roofs, connected | 0.68 | 2,784 |
+| Roofs, disconnected onto restored lawn | 0.68 | 2,784 |
+| Streets | 1.01 | 4,116 |
+| Drives, walks and parking, connected | 0.57 | 2,338 |
+| Drives, walks and parking, disconnected | 0.25 | 1,013 |
+| Lawn and other pervious ground | 6.81 | 2,898 |
+| **Total** | **10.00** | **15,933** |
+
+Streets make about 4,116 cf (26%) of the WQv. Street runoff goes to the storm sewer, so a practice that receives it
+must treat it.
+
+| Entry | Value | Why |
+| --- | --- | --- |
+| Street runoff goes to | Curb-cut bioretention or tree trenches along the street | Cells in the terrace at curb cuts, with a sump ahead of each for winter sand |
+| Practice 1: bioretention | 1.68 ac at 60% impervious, 4,498 cf, does not keep water | Added by the street choice. "Use 4,498 cf as the volume" set the volume to the WQv of the right-of-way |
+| Practice 2: rain garden | 1.0 ac at 30% impervious, 800 cf, keeps water | In the common area; takes front yards and front roofs of nearby lots |
+
+The street practice's own WQv (4,498 cf) is larger than the streets' share above (4,116 cf). The practice drains the
+whole right-of-way, grass terrace included, and its WQv uses the runoff coefficient of that area. The rain garden
+provides 55% of its 1,452 cf WQv, more than the {{ v('treatment_min_pct_wqv') }} minimum, so no note appears.
+
+**What the calculator shows.** Practices treat 5,458 cf (160 cf of reuse, 4,498 cf of bioretention, 800 cf of rain
+garden) and keep 960 cf toward the Rev. Still to treat: 5,974 cf. The rough sizes for the rest are about 3,983 sf of
+bioretention or 4,979 sf of infiltration trench. The tally reads 5,974 cf still to treat (conventional 27,163 cf) and
+6,879 cf of Rev still to keep (conventional 21,022 cf). Site design handles 58% of the conventional WQv and
+practices 20%.
+
+[How this is calculated: practices accounting and WQv by source](calculator-methods.md#practices)
+
+## Results { #results }
+
+The Summary step compares three scenarios. Existing is the site today. Conventional is the same 27 lots with the
+woods graded to lawn, no soil restoration, trees, disconnection or reuse. This design is the plan above. The creek
+corridor is the same in all three.
+
+| Result | Existing | Conventional | This design |
+| --- | --: | --: | --: |
+| Water quality volume (WQv) | | 27,163 cf | 15,933 cf |
+| Recharge volume (Rev) | | 21,022 cf | 11,539 cf |
+| Volume practices must treat | | 27,163 cf | 11,432 cf |
+| Recharge volume practices must keep | | 21,022 cf | 7,839 cf |
+| Still to treat after practices | | 27,163 cf | 5,974 cf |
+| Curve number | 76.3 | 84.4 | 73.9 |
+| 1-year runoff volume (2.66 in of rain) | 29,344 cf | 45,902 cf | 25,233 cf |
+| 1-year peak flow | 6.7 cfs | 15.1 cfs | 7.9 cfs |
+| 10-year runoff volume (4.36 in of rain) | 74,159 cf | 98,845 cf | 67,397 cf |
+| 10-year peak flow | 17.9 cfs | 32.0 cfs | 22.2 cfs |
+| Detention storage, 10-year | | 29,000 cf | 13,000 cf |
+| Detention storage, 100-year | | 48,700 cf | 29,200 cf |
+
+**Water quality volume.** Runoff from the {{ v('wq_rainfall_in') }} storm that practices must capture and treat. Conventional
+development counts the 5.81 ac of compacted lawn as half impervious, so its effective impervious cover is 61%. This
+design restores most of the lawn and keeps the woods, so its effective impervious cover is 33% and its WQv is 41%
+lower. [Method](calculator-methods.md#recharge-and-water-quality-volumes)
+
+**Recharge volume.** The part of the WQv to soak in or reuse on site: {{ v('rev_impervious_factor', 'value') }} × effective impervious
+area × {{ v('rev_depth_in') }}. It
+drops 45% for the same reason as the WQv. [Method](calculator-methods.md#recharge-and-water-quality-volumes)
+
+**Volume practices must treat.** The WQv less what the restored soil holds from the disconnected roofs and drives
+(4,008 cf) and the tree credit (493 cf). Site design cut it from 27,163 cf to 11,432 cf (58%).
+[Method](calculator-methods.md#practices)
+
+**Recharge volume practices must keep.** The Rev less the Rev held in the soil (3,206 cf) and the tree credit
+(493 cf). If practices kept all of it, the WQv would be met too.
+
+**Still to treat after practices.** What is left after the reuse tanks, the street bioretention and the rain garden:
+5,974 cf. The design still needs about that much more treatment, for example a larger rain garden or a second
+bioretention cell. Conventional has no practices entered, so its row repeats its WQv.
+
+**Curve number.** For storms larger than the WQv. Today the site is crops (78) with woods (60) and creek meadow and
+pasture (71 and 74 on soil group C): 76.3. Conventional development adds 3.19 ac of roofs and pavement (98) and
+compacted lawn ("poor", 79): 84.4. This design has restored lawn ("good", 61), prairie (58), woods in good condition
+after timber stand improvement (55) and the creek corridor: 73.9, below today's value.
+[Method](calculator-methods.md#curve-numbers)
+
+**1- and 10-year runoff.** The NRCS runoff equation with each scenario's curve number. This design makes less runoff
+than the farm field today in both storms, and about a third less than conventional development in the 10-year storm.
+[Method](calculator-methods.md#runoff)
+
+**1- and 10-year peak flow.** From the SCS unit hydrograph with the times of concentration from step 1. After
+development, water reaches the outlet in 14.6 min instead of 29.3 min, so the peak of this design is still above
+today's (22.2 cfs against 17.9 cfs in the 10-year storm) even though its runoff volume is lower.
+[Method](calculator-methods.md#peak-flow)
+
+**Detention storage.** A TR-55 Chapter 6 screening estimate of the storage needed to bring each peak back to
+today's peak, times the safety factor ({{ v('detention_storage_fs') }}), less the tree credit. For the 10-year storm:
+outflow ÷ inflow = 17.9 ÷ 22.2 = 0.81, storage ÷ runoff = 0.17, 0.17 × 67,397 cf × 1.15 − 493 cf ≈ 13,000 cf.
+Conventional development would need 29,000 cf. The 100-year estimate is 29,200 cf against 48,700 cf.
+[Method](calculator-methods.md#detention)
+
+## What the report and spreadsheet contain { #report-and-spreadsheet }
+
+**Print report** and **Download spreadsheet (CSV)** on the Summary step hold the same content, for a reviewer:
+
+- project name, date and calculator version;
+- rainfall for Polk County and the two times of concentration;
+- the site areas table: area, soil group, land cover today, development type, impervious area, roofs, streets,
+  drives, lots, lawn, natural areas kept, restored area and prairie conversion for Homes and Creek corridor;
+- site design measures: natural areas and woods condition, restoration depth and organic matter, trees and their
+  credit, disconnection with the WQv held in the soil, rainwater reuse, and the street right-of-way and where its
+  runoff goes;
+- the practices table with the volume credited to each;
+- methods in use and assumed values, each marked default or changed. The walk-through entries typed for this site
+  (50 ft flow path, 20 ft width) are not assumed values, so the list still shows the defaults (25 ft, 10 ft);
+- the results table above and the WQv by source;
+- warnings (none for this example).
+
+## Related pages { #related-pages }
+
+- [Site design and BMP calculator](bmp-calculator.md)
+- [Calculator methods and equations](calculator-methods.md)
+- [Site design practices](../site-design/index.md)
+- [Credits for site design](../hydrology/credits.md)
+- [Water quality volume](../hydrology/water-quality-volume.md) and
+  [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
+- [Iowa design rainfall lookup](rainfall.md)

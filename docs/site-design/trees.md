@@ -158,8 +158,8 @@ Twenty medium deciduous street trees and ten medium conifers along a parking lot
 The committee needs to choose one method, or keep 7.04's method next to pavement and use the flat credit elsewhere.
 Until then the [calculator](../tools/bmp-calculator.md) uses the 7.04 canopy method by default and offers the flat
 credit as an option.
-Either way the WQv credit for trees is modest: on the 10-acre example on [Site design practices](index.md), 30 trees
-cover about 2% of the site's WQv. Most of their stormwater benefit comes from the soil they need and, over time, from
+Either way the WQv credit for trees is small: on the 10-acre example on [Site design practices](index.md), 40 new
+trees and 6 kept trees earn 493 cf, about 3% of the site's WQv. Most of their stormwater benefit comes from the soil they need and, over time, from
 woods. The Minnesota Stormwater Manual credits trees through the pervious area under the canopy, soil storage and
 evapotranspiration; the committee may want to consider that approach later.
 

@@ -208,6 +208,7 @@ nav:
       - tools/index.md
       - Site design and BMP calculator: tools/bmp-calculator.md
       - Calculator methods and equations: tools/calculator-methods.md
+      - Calculator worked example (10-acre site): tools/calculator-example.md
       - Iowa design rainfall lookup: tools/rainfall.md
       - WQv calculator (demo): tools/wqv-calculator.md
   - Reference:

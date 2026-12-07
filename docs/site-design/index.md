@@ -26,67 +26,32 @@ Table 1. Site design practices and the credit each earns.
 
 ## Example: a 10-acre residential site { #what-it-adds-up-to }
 
-HSG B soil, central Iowa. 3.5 acres (35%) will be roofs, streets and drives; 6.5 acres
-are lawns and open space, including 1 acre of existing woods. Two layouts:
+A farmed 10-acre site in Polk County becomes 27 houses on 1/4-acre lots (9 ac, soil group B). A 0.6-acre woodlot and
+a 1-acre creek corridor (soil group C, pasture today) stay out of grading. Conventional development grades the woods
+to lawn and leaves the lawns compacted. The site design:
 
-- **Conventional:** the woods are cleared and graded with the rest; topsoil is stripped and not replaced (less than
-  {{ v('sqr_min_depth_in') }} on the lawns).
-- **Site design:** the 1-acre woods is preserved (fenced during construction, held in an outlot); the other 5.5 acres
-  get {{ v('sqr_target_depth_in') }} of restored topsoil at 5% organic matter. Then 1.2 acres of roofs are disconnected
-  onto 2.0 acres of that restored lawn, as sheet flow on slopes under {{ v('sqr_adjacent_max_slope_pct') }}.
+- keeps the woodlot (with timber stand improvement), the wetland and the stream buffer;
+- restores 4.5 ac of lawn with {{ v('sqr_target_depth_in') }} of topsoil at 5% organic matter, converts 0.7 ac to
+  prairie, and plants 40 trees near streets and drives;
+- sends back-yard downspouts and part of each driveway across restored lawn (40,500 sf onto 1.24 ac), and collects
+  roof water from four homes in 300-gallon tanks for garden watering.
 
-**Water quality volume** ([method](../hydrology/water-quality-volume.md))
+| | Conventional | Site design | Change |
+| --- | --: | --: | --: |
+| Effective impervious cover | 61% | 33% | |
+| Water quality volume (WQv) | 27,163 cf | 15,933 cf | 41% less |
+| WQv left for practices after site design | 27,163 cf | 11,432 cf | **58% less** |
+| Recharge volume (Rev) left for practices | 21,022 cf | 7,839 cf | **63% less** |
+| Curve number (today: 76.3) | 84.4 | 73.9 | 10.5 points |
+| 10-year runoff, 4.36 in of rain | 98,845 cf | 67,397 cf | 32% less |
+| 10-year detention storage estimate | 29,000 cf | 13,000 cf | 55% less |
 
-| | Conventional | Site design |
-| --- | --- | --- |
-| Effective impervious, \(I\) | \(35 + 65 \times 0.50 = 67.5\%\) | 35% (restored and preserved open space counts as pervious) |
-| \(R_v = 0.05 + 0.009\,I\) | 0.6575 | 0.365 |
-| WQv \(= 43{,}560 \times 1.25 \times R_v \times 10 / 12\) | **29,834 cf** | **16,562 cf** (44% less) |
-
-**Roof disconnection** ([soil storage credit](soil-quality-restoration.md#soil-storage-credit-for-adjacent-impervious-area))
-
-| Step | Calculation | Result |
-| --- | --- | --- |
-| Excess storage in the restored lawn | \(0.28 \text{ in/in} \times 8 \text{ in} - 1.25 \text{ in}\) | 0.97 in |
-| Roof area 2.0 ac of lawn can treat | \(2.0 \text{ ac} \times 0.97 / 1.1875\) | 1.63 ac, more than the 1.2 ac of roofs |
-| Roof WQv held in the soil | \(1.2 \times 43{,}560 \text{ sf} \times 1.1875 \text{ in} / 12\) | 5,173 cf |
-| Roof Rev held in the soil | \(0.95 \times 1.2 \times 43{,}560 \text{ sf} \times 1 \text{ in} / 12\) | 4,138 cf |
-
-**What is left for downstream practices**
-
-| | Conventional | Site design with roof disconnection | Change |
-| --- | --- | --- | --- |
-| Rev required \(= 0.95 \times\) effective impervious area \(\times\) 1 in | \(0.95 \times 6.75 \text{ ac} \times 43{,}560 / 12 = 23{,}277\) cf | \(0.95 \times 3.5 \text{ ac} \times 43{,}560 / 12 = 12{,}070\) cf | 48% less |
-| Rev still to be retained downstream | 23,277 cf | \(12{,}070 - 4{,}138 = 7{,}932\) cf | **66% less** |
-| WQv still to be treated downstream | 29,834 cf | \(16{,}562 - 5{,}173 = 11{,}389\) cf | **62% less** |
-| Composite curve number (TR-55 condition method) | \((3.5 \times 98 + 6.5 \times 79) / 10 = 86\) | \((3.5 \times 98 + 5.5 \times 61 + 1.0 \times 60) / 10 = 74\) | 12 points |
-| 1-year, 24-hour runoff ({{ v('rainfall_24hr_1yr_central_in') }}) | 1.38 in, 50,200 cf | 0.71 in, 25,600 cf | about half |
-| 10-year, 24-hour runoff ({{ v('rainfall_24hr_10yr_central_in') }}) | 2.97 in, 107,700 cf | 1.94 in, 70,500 cf | about a third less |
-
-The downstream bioretention (or other water quality practice) shrinks from 29,834 cf to 11,389 cf, or 18,445 cf less
-to build and maintain. At roughly 1.5 ft of effective storage depth (ponding plus water held in the
-media and stone), that is about 12,000 sf, or 0.28 acre, of bioretention. If the remaining 7,932 cf of Rev is retained
-by infiltrating practices, the site's whole WQv is met.
-
-??? info "Assumptions and checks"
-
-    - WQv and Rev use the manual's current equations and the {{ v('unrestored_open_space_impervious_pct') }} open-space
-      rule. Roofs: their WQv is \(R_v = 0.95\) over 1.2 ac; the small WQv from rain on the receiving lawn itself
-      (0.05 × 2.0 ac) is held by the first {{ v('wq_rainfall_in') }} of its own storage and is left in the site total,
-      so the result is slightly conservative.
-    - Soil storage: 7.03 Table C5-S6-6, 5% organic matter = {{ v('sd_sqr_awc_5pct_in_per_in') }} of soil. Soil storage
-      held for 2.0 ac: \(2.0 \times 43{,}560 \times 0.97 / 12 = 7{,}042\) cf, more than the roof WQv of 5,173 cf.
-    - Curve numbers: impervious {{ v('cn_impervious', 'value') }}; unrestored open space "poor"
-      ({{ v('sqr_cn_poor_hsg_b', 'value') }}); open space with {{ v('sqr_target_depth_in') }} restored "good"
-      ({{ v('sqr_cn_good_hsg_b', 'value') }}); preserved woods "fair" ({{ v('sd_cn_woods_fair_hsg_b', 'value') }}).
-      Composite CNs 85.7 and 73.9, rounded. With timber stand improvement moving the woods to "good"
-      ({{ v('sd_cn_woods_good_hsg_b', 'value') }}), the composite is 73.4. The curve-number method for restored soil is
-      an open issue ([C-063](../reference/contradictions.md#c-063)). The calculator uses this method by default; its
-      alternative, the curve number credit from the ISWEP calculator, gives 82.4 and 66.7.
-    - Runoff depths: NRCS runoff equation with \(I_a = 0.2S\); volumes over 10 ac. Peak flows and detention need the
-      full TR-55 analysis.
-    - The bioretention footprint uses an assumed 1.5 ft storage depth for illustration only; size the actual practice
-      on its own page.
+Restored lawn counts as pervious instead of {{ v('unrestored_open_space_impervious_pct') }} impervious, and its spare
+soil storage holds the WQv of the disconnected roofs and drives (4,008 cf); the trees earn 493 cf. Street runoff
+still needs a practice. The tanks, curb-cut bioretention along the streets and a rain garden treat 5,458 cf, leaving
+5,974 cf. Each step, input and result is
+explained on [Calculator worked example (10-acre site)](../tools/calculator-example.md). In the calculator, click
+"Load example (10-acre site)".
 
 Try your own site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
 

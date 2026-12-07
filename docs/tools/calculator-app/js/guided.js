@@ -200,15 +200,35 @@ TR55.Guided = {
   // -------------------------------------------------------------------------
   // Blank start, example and clear
   // -------------------------------------------------------------------------
-  // The 10-acre example on Site design practices (docs/site-design/index.md): HSG B, central Iowa,
-  // 3.5 ac of roofs, streets and drives, 1 ac of woods kept (fair), 5.5 ac of lawn restored 8 in at
-  // 5% organic matter, 1.2 ac of roofs disconnected onto 2.0 ac of it. The land cover today and the
-  // times of concentration are filled for the example only.
+  // The 10-acre example, explained step by step on Calculator worked example (docs/tools/calculator-example.md;
+  // summary on docs/site-design/index.md). A farmed 10-acre site in Polk County: 9 ac of 1/4-acre lots on HSG B
+  // with a 0.6 ac woodlot kept, and 1 ac of creek corridor on HSG C (pasture today) left natural. Load example
+  // fills the boxes below, then drives the walk-throughs the way a user would: it fills each walk-through and
+  // clicks its button (Use this Tc, Use this estimate), chooses where street runoff goes and uses the street WQv,
+  // and adds one more practice. The "Help me choose" answers are filled too (left closed).
   G.EXAMPLE = {
-    name: 'Example: 10-acre residential site', county: '__builtin',
-    areas: [{ area: 10, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 3.5, woodsAc: 1, sqrAc: 5.5 }],
-    tcPre: 30, tcPost: 15, woodsCond: 'Fair', tsi: false, sqrDepth: '8+ in', om: 5,
-    discRoofSf: 1.2 * 43560, discRecvAc: 2, discOk: true
+    name: 'Example: 10-acre residential site', county: 'Polk',
+    areas: [
+      { name: 'Homes', area: 9, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'Residential 1/4 acre (38% imp)',
+        woodsAc: 0.6, sqrAc: 4.5, prairieConvAc: 0.4 },
+      { name: 'Creek corridor', area: 1, hsg: 'C', existing: 'Pasture — Good', dev: 'none',
+        wetlandAc: 0.25, bufferAc: 0.45, prairieConvAc: 0.3 }
+    ],
+    woodsCond: 'Fair', tsi: true, sqrDepth: '8+ in', om: 5,
+    newDecid: 30, newEver: 10, sizeDecid: 'mlarge', sizeEver: 'medium', preservedTrees: 6,
+    discArea: 0, streetDest: 'curbcut',
+    // Walk-through inputs (ids without the gd-tcw-pre-, gd-tcw-post-, gd-de- and gd-re- prefixes).
+    walks: {
+      tcPre: { sn: '0.17', sl: 100, ss: 1.5, hp: '0', hl: 900, hs: 1, cl: 600, cs: 0.5, cn: 0.05, cr: 0.5 },
+      tcPost: { sn: '0.24', sl: 60, ss: 2, hp: '1', hl: 350, hs: 1.5, cl: 900, cs: 1, cn: 0.013, cr: 0.375 },
+      disc: { ds: 4, pct: 50, pn: 27, pa: 400, len: 50, w: 20 },
+      reuse: { roof: 4400, tank: 1200, irr: 6000, irrin: 1, indoor: 0, days: 3 }
+    },
+    // "Help me choose" answers: [radio group, value].
+    helpers: [['gd-hc-hsg-g', 'B'], ['gd-hc-cover-u', 'crops'], ['gd-hc-cover-cc', 'good'], ['gd-hc-woods-l', 'fair'],
+      ['gd-hc-depth-w', 'deep'], ['gd-hc-tree-s', 'mlarge']],
+    // Added after the street practice: a rain garden in the common area.
+    morePractices: [{ type: 'rain-garden', area: 1, impPct: 30, volume: 800, retains: true }]
   };
 
   var setBox = function (id, v) { var el = $(id); if (el) el.value = v > 0 ? +(+v).toFixed(4) : ''; };
@@ -239,6 +259,8 @@ TR55.Guided = {
       if (!opts.quiet) TR55.UI.buildAssumptionsPanel();
     }
     setBox('gd-tree-decid', o.newDecid); setBox('gd-tree-ever', o.newEver); setBox('gd-tree-pres', o.preservedTrees);
+    $('gd-tree-decid-size').value = o.sizeDecid || 'medium';
+    $('gd-tree-ever-size').value = o.sizeEver || 'medium';
     setBox('gd-disc-sf', o.discRoofSf); setBox('gd-disc-pave', o.discPavedSf); setBox('gd-disc-recv', o.discRecvAc);
     $('gd-disc-ok').checked = o.discOk !== false;
     $('gd-disc-streets').checked = !!o.streetsToSwale;
@@ -258,6 +280,10 @@ TR55.Guided = {
       ['gd-de-c1', 'gd-de-c2', 'gd-de-c3', 'gd-de-c4'].forEach(function (id) { $(id).checked = false; });
       ['gd-de-msg', 'gd-re-msg', 'gd-tcw-pre-msg', 'gd-tcw-post-msg'].forEach(function (id) { $(id).textContent = ''; });
       G._deOpened = false;
+      G.resetTcWalks();
+      $('gd-de-pa').value = 400;
+      ['gd-tcw-pre-box', 'gd-tcw-post-box', 'gd-de-box', 'gd-re-box'].forEach(function (id) { $(id).open = false; });
+      if (G.resetHelpers) G.resetHelpers();
     }
     G.go(0, false);
   };
@@ -266,7 +292,7 @@ TR55.Guided = {
   G.formState = function () {
     var inp = G.read();
     var o = {};
-    ['name', 'tcPre', 'tcPost', 'woodsCond', 'tsi', 'sqrDepth', 'newDecid', 'newEver', 'preservedTrees', 'discArea',
+    ['name', 'tcPre', 'tcPost', 'woodsCond', 'tsi', 'sqrDepth', 'newDecid', 'newEver', 'sizeDecid', 'sizeEver', 'preservedTrees', 'discArea',
       'discRoofSf', 'discPavedSf', 'discRecvAc', 'discOk', 'streetsToSwale', 'rwhCf', 'rwhRoofSf'].forEach(function (k) { o[k] = inp[k]; });
     o.areas = G.readAreas().map(function (a, i) {
       a.hsg = aEl(i, 'hsg').value; a.existing = aEl(i, 'existing').value; a.dev = aEl(i, 'dev').value;
@@ -285,7 +311,46 @@ TR55.Guided = {
     return o;
   };
 
-  G.loadExample = function (opts) { G.fill(G.EXAMPLE, { resetWalks: true, quiet: opts && opts.quiet }); };
+  // Type into a box or choose in a select the way a user would (the page updates as it does for typing).
+  var put = function (id, v) {
+    var el = $(id);
+    if (!el) return;
+    el.value = v;
+    el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true }));
+  };
+
+  /** Load the 10-acre example: fill the form, then run each walk-through and street choice as a user would. */
+  G.loadExample = function (opts) {
+    var E = G.EXAMPLE, W = E.walks;
+    var base = {};
+    for (var k in E) if (['walks', 'helpers', 'morePractices', 'streetDest'].indexOf(k) < 0) base[k] = E[k];
+    G.fill(base, { resetWalks: true, quiet: opts && opts.quiet });
+    // Step 1: both time of concentration walk-throughs, then "Use this Tc".
+    [['pre', W.tcPre], ['post', W.tcPost]].forEach(function (x) {
+      for (var id in x[1]) put('gd-tcw-' + x[0] + '-' + id, x[1][id]);
+      $('gd-tcw-' + x[0] + '-box').open = true;
+      G.useTcWalk(x[0]);
+    });
+    // Step 4: disconnection (buildings and roof area per building come from step 1), limits checked, "Use this estimate".
+    for (var d in W.disc) put('gd-de-' + d, W.disc[d]);
+    ['gd-de-c1', 'gd-de-c2', 'gd-de-c3', 'gd-de-c4'].forEach(function (id) { $(id).checked = true; });
+    G.update();
+    $('gd-de-box').open = true;
+    G.useDiscHelp();
+    // Step 4: rainwater reuse, "Use this estimate".
+    for (var r in W.reuse) put('gd-re-' + r, W.reuse[r]);
+    $('gd-re-box').open = true;
+    G.useReuseHelp();
+    // Step 5: street runoff to curb-cut bioretention sized with the street WQv, then one more practice.
+    $('gd-street-dest').value = E.streetDest;
+    G.setStreetDest(E.streetDest);
+    G.useStreetVolume();
+    (E.morePractices || []).forEach(function (p) { TR55.UI.addPractice('gd', p); });
+    TR55.UI.refreshPracticeRows('gd');
+    // "Help me choose" answers (closed; open one to see the suggestion).
+    if (G.answerHelpers) G.answerHelpers(E.helpers);
+    G.go(0, false);
+  };
   G.clear = function () { G.fill({}, { resetWalks: true }); };
 
   // -------------------------------------------------------------------------
@@ -862,7 +927,9 @@ TR55.Guided = {
     var nOpts = '';
     for (var s in TR55.SHEET_FLOW_N) {
       var def = today ? 'Cultivated: residue cover ≤20%' : 'Grass: short grass prairie';
-      nOpts += '<option value="' + TR55.SHEET_FLOW_N[s] + '"' + (s === def ? ' selected' : '') + '>' + s + ' (n = ' + TR55.SHEET_FLOW_N[s] + ')</option>';
+      // Shorter labels so the chosen surface fits the box.
+      var lbl = s.replace('residue cover', 'residue').replace('Smooth surfaces', 'Smooth');
+      nOpts += '<option value="' + TR55.SHEET_FLOW_N[s] + '"' + (s === def ? ' selected' : '') + '>' + lbl + ' (n = ' + TR55.SHEET_FLOW_N[s] + ')</option>';
     }
     return '<details class="gd-help" id="' + p + 'box">' + helpSummary(today ? 'time of concentration today' : 'time of concentration after development') +
       '<div class="gd-help-body">' +
@@ -1077,6 +1144,19 @@ TR55.Guided = {
     fill('gd-rwh-roof', Math.round(ro.roofSf));
     fill('gd-rwh-cf', Math.round(re.cf));
     $('gd-re-msg').textContent = 'Filled in ' + f(re.cf) + ' cf and ' + f(ro.roofSf) + ' sf.';
+  };
+
+  /** Put both time of concentration walk-throughs back to their starting values. */
+  G.resetTcWalks = function () {
+    ['pre', 'post'].forEach(function (k) {
+      var p = 'gd-tcw-' + k + '-', today = k === 'pre';
+      if (!$(p + 'sn')) return;
+      $(p + 'sn').value = String(TR55.SHEET_FLOW_N[today ? 'Cultivated: residue cover ≤20%' : 'Grass: short grass prairie']);
+      $(p + 'hp').value = today ? '0' : '1';
+      ['sl', 'ss', 'hl', 'hs', 'cl', 'cs'].forEach(function (x) { $(p + x).value = ''; });
+      $(p + 'cn').value = today ? 0.05 : 0.013;
+      $(p + 'cr').value = today ? 0.5 : 0.25;
+    });
   };
 
   G.initWalks = function () {

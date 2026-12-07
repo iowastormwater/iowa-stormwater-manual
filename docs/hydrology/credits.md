@@ -102,7 +102,8 @@ credited areas; and all assume unfrozen ground, so overflows must work in a thaw
 
 ## Related pages
 
-- [Site design practices](../site-design/index.md), with a worked 10-acre example
+- [Site design practices](../site-design/index.md), with a 10-acre example, and the
+  [calculator worked example](../tools/calculator-example.md) that explains it step by step
 - [Soil quality restoration](../site-design/soil-quality-restoration.md)
 - [Natural area preservation and restoration](../site-design/natural-areas.md)
 - [Tree planting and preservation](../site-design/trees.md)

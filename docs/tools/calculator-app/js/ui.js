@@ -2716,9 +2716,9 @@ TR55.UI.guidedValidation = function (check, results, C) {
 
   if (!G || !G.compute) return;
 
-  // Worked example, Site design practices page: 10 ac, HSG B, 3.5 ac roofs and pavement, 1 ac woods
-  // kept (fair), 5.5 ac lawn restored 8 in at 5% OM, 1.2 ac of roofs onto 2.0 ac of it. TR-55
-  // condition curve numbers, central Iowa 24-hour rainfall from the register.
+  // Fixed case (the earlier 10-acre example, kept as a method check): 10 ac, HSG B, 3.5 ac roofs and
+  // pavement, 1 ac woods kept (fair), 5.5 ac lawn restored 8 in at 5% OM, 1.2 ac of roofs onto 2.0 ac
+  // of it. TR-55 condition curve numbers, central Iowa 24-hour rainfall from the register.
   var P1 = reg('rainfall_24hr_1yr_central_in', 2.67), P10 = reg('rainfall_24hr_10yr_central_in', 4.46);
   var we = { name: '', area: 10, hsg: 'B', existing: 'Cultivated — Straight row, good', impAc: 3.5, tcPre: 30, tcPost: 15,
     woodsAc: 1, woodsCond: 'Fair', tsi: false, prairieAc: 0, wetlandAc: 0, bufferAc: 0,
@@ -2727,35 +2727,35 @@ TR55.UI.guidedValidation = function (check, results, C) {
     rainfall: { '1-yr': P1, '10-yr': P10 }, stormType: 'II' };
   var run = G.compute(we);
   var cv = run.entries[1], ds = run.entries[2];
-  check('Worked example: conventional WQv = 29,834 cf', cv.acct.wqvRequired, 29834, 0.01);
-  check('Worked example: site design WQv = 16,562 cf (44% less)', ds.acct.wqvRequired, 16562, 0.01);
-  check('Worked example: conventional Rev = 23,277 cf', cv.acct.revRequired, 23277, 0.01);
-  check('Worked example: site design Rev = 12,070 cf', ds.acct.revRequired, 12070, 0.01);
-  check('Worked example: roof WQv held in the restored lawn = 5,173 cf', ds.soilCredit.disc.heldWqvCf, 5173, 0.01);
-  check('Worked example: roof Rev held in the restored lawn = 4,138 cf', ds.soilCredit.disc.heldRevCf, 4138, 0.01);
-  check('Worked example: WQv left for practices = 16,562 − 5,173 = 11,389 cf', ds.savings.practiceNeedWith, 11389, 0.01);
-  check('Worked example: Rev left to retain downstream = 12,070 − 4,138 = 7,932 cf',
+  check('Fixed case: conventional WQv = 29,834 cf', cv.acct.wqvRequired, 29834, 0.01);
+  check('Fixed case: site design WQv = 16,562 cf (44% less)', ds.acct.wqvRequired, 16562, 0.01);
+  check('Fixed case: conventional Rev = 23,277 cf', cv.acct.revRequired, 23277, 0.01);
+  check('Fixed case: site design Rev = 12,070 cf', ds.acct.revRequired, 12070, 0.01);
+  check('Fixed case: roof WQv held in the restored lawn = 5,173 cf', ds.soilCredit.disc.heldWqvCf, 5173, 0.01);
+  check('Fixed case: roof Rev held in the restored lawn = 4,138 cf', ds.soilCredit.disc.heldRevCf, 4138, 0.01);
+  check('Fixed case: WQv left for practices = 16,562 − 5,173 = 11,389 cf', ds.savings.practiceNeedWith, 11389, 0.01);
+  check('Fixed case: Rev left to retain downstream = 12,070 − 4,138 = 7,932 cf',
     ds.savings.withSD.revRequired - ds.savings.withSD.retainedCf, 7932, 0.01);
-  check('Worked example: practices shrink by 29,834 − 11,389 = 18,445 cf (62%)',
+  check('Fixed case: practices shrink by 29,834 − 11,389 = 18,445 cf (62%)',
     cv.savings.practiceNeedWith - ds.savings.practiceNeedWith, 18445, 0.01);
-  check('Worked example: composite curve number, conventional 85.7', cv.res.CN, 85.65, 0.01);
-  check('Worked example: composite curve number, site design 73.9', ds.res.CN, 73.85, 0.01);
-  check('Worked example: 10-yr runoff, site design ≈ 70,500 cf', ds.res.periods['10-yr'].vol.cubicFeet, 70500, 0.01);
-  check('Worked example: 1-yr runoff, site design ≈ 25,600 cf', ds.res.periods['1-yr'].vol.cubicFeet, 25600, 0.01);
-  // The page rounds the conventional curve number (85.65) to 86 before the runoff equation. At 86 the
-  // engine reproduces the page; the calculator itself uses 85.65 unrounded, which is 1.1% (10-yr) and
+  check('Fixed case: composite curve number, conventional 85.7', cv.res.CN, 85.65, 0.01);
+  check('Fixed case: composite curve number, site design 73.9', ds.res.CN, 73.85, 0.01);
+  check('Fixed case: 10-yr runoff, site design ≈ 70,500 cf', ds.res.periods['10-yr'].vol.cubicFeet, 70500, 0.01);
+  check('Fixed case: 1-yr runoff, site design ≈ 25,600 cf', ds.res.periods['1-yr'].vol.cubicFeet, 25600, 0.01);
+  // A hand calculation that rounds the conventional curve number (85.65) to 86 gets these; at 86 the
+  // engine reproduces it; the calculator itself uses 85.65 unrounded, which is 1.1% (10-yr) and
   // 1.7% (1-yr) lower, so those two are checked within 2%.
   var cnR = Math.round(cv.res.CN);
-  check('Worked example: 1-yr runoff, conventional, at the page\'s rounded CN 86 = 50,200 cf',
+  check('Fixed case: 1-yr runoff, conventional, at the CN rounded to 86 = 50,200 cf',
     TR55.Engine.runoffDepth(P1, cnR) * 10 * 3630, 50200, 0.01);
-  check('Worked example: 10-yr runoff, conventional, at the page\'s rounded CN 86 = 107,700 cf',
+  check('Fixed case: 10-yr runoff, conventional, at the CN rounded to 86 = 107,700 cf',
     TR55.Engine.runoffDepth(P10, cnR) * 10 * 3630, 107700, 0.01);
-  check('Worked example: 1-yr runoff, conventional, unrounded CN 85.65 ≈ 50,200 cf within 2%',
+  check('Fixed case: 1-yr runoff, conventional, unrounded CN 85.65 ≈ 50,200 cf within 2%',
     cv.res.periods['1-yr'].vol.cubicFeet, 50200, 0.02);
-  check('Worked example: 10-yr runoff, conventional, unrounded CN 85.65 ≈ 107,700 cf within 2%',
+  check('Fixed case: 10-yr runoff, conventional, unrounded CN 85.65 ≈ 107,700 cf within 2%',
     cv.res.periods['10-yr'].vol.cubicFeet, 107700, 0.02);
   we.tsi = true;
-  check('Worked example with timber stand improvement (woods good): composite curve number 73.4',
+  check('Fixed case with timber stand improvement (woods good): composite curve number 73.4',
     G.compute(we).entries[2].res.CN, 73.4, 0.002);
 
   // Guided = advanced for the same inputs: load the guided answers into the scenario cards,
@@ -3018,6 +3018,14 @@ TR55.UI.guidedWalkValidation = function (check, results, C) {
   TR55.UI.guidedLinkValidation(check, results, C);
 };
 
+// The earlier 10-acre example as guided inputs (G.fill shape): a fixed case for the curve number and spreadsheet tests.
+TR55.UI.FIXED_CASE = {
+  name: 'Fixed case: earlier 10-acre example', county: '__builtin',
+  areas: [{ area: 10, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 3.5, woodsAc: 1, sqrAc: 5.5 }],
+  tcPre: 30, tcPost: 15, woodsCond: 'Fair', tsi: false, sqrDepth: '8+ in', om: 5,
+  discRoofSf: 1.2 * 43560, discRecvAc: 2, discOk: true
+};
+
 // Walk-through boxes and their "user edited" flags, saved and restored around page tests.
 TR55.UI.saveGuidedWalks = function () {
   var out = [];
@@ -3122,14 +3130,55 @@ TR55.UI.guidedLinkValidation = function (check, results, C) {
     results.push({ name: 'Step 4 prefill: a number the user typed (25) is kept when step 1 changes; emptying the box follows step 1 again (32)',
       pass: kept && $('gd-de-n').value === '32', actual: parseFloat($('gd-de-n').value), expected: 32 });
 
-    // Load example reproduces the worked example on Site design practices.
-    G.loadExample({ quiet: true });
-    var acc = G._last.acc;
-    check('Load example: conventional WQv = 29,834 cf', acc.conv.acct.wqvRequired, 29834, 0.01);
-    check('Load example: site design WQv = 16,562 cf', acc.design.acct.wqvRequired, 16562, 0.01);
-    check('Load example: left for practices = 11,389 cf', acc.design.savings.practiceNeedWith, 11389, 0.01);
-    results.push({ name: 'Load example: the tally shows 11,389 cf still to treat',
-      pass: $('gd-t-wqv').textContent === '11,389 cf', actual: parseFloat($('gd-t-wqv').textContent.replace(/,/g, '')), expected: 11389 });
+    // Load example (the 10-acre example on Calculator worked example), under the default methods. It fills every
+    // step and runs the walk-throughs: Tc boxes, disconnection and reuse boxes come from "Use this ..."; the street
+    // row's volume is the street WQv.
+    var bas0 = C.jurisdiction.openSpaceConditionBasis, trm0 = C.methods.treeMethod;
+    C.jurisdiction.openSpaceConditionBasis = TR55.DEFAULT_METHODS.soilBasis; C.methods.treeMethod = TR55.DEFAULT_METHODS.treeMethod;
+    try {
+      G.loadExample({ quiet: true });
+      var acc = G._last.acc;
+      check('Load example: conventional WQv = 27,163 cf', acc.conv.acct.wqvRequired, 27163, 0.001);
+      check('Load example: this design WQv = 15,933 cf', acc.design.acct.wqvRequired, 15933, 0.001);
+      check('Load example: left for practices after site design = 11,432 cf', acc.design.savings.practiceNeedWith, 11432, 0.001);
+      check('Load example: soil holds 4,008 cf of the 40,500 sf disconnected', acc.design.soil.disc.heldWqvCf, 4008, 0.001);
+      results.push({ name: 'Load example: the tally shows 5,974 cf still to treat and 6,879 cf of recharge volume still to keep',
+        pass: $('gd-t-wqv').textContent === '5,974 cf' && $('gd-t-rev').textContent === '6,879 cf',
+        actual: parseFloat($('gd-t-wqv').textContent.replace(/,/g, '')), expected: 5974 });
+      var tcPre = +Math.max(6, G.tcWalk(G.readTcWalk('pre'), G._last.inp.rainfall['2-yr']).sumMin).toFixed(1);
+      var tcPost = +Math.max(6, G.tcWalk(G.readTcWalk('post'), G._last.inp.rainfall['2-yr']).sumMin).toFixed(1);
+      results.push({ name: 'Load example: Tc boxes come from the walk-throughs (' + tcPre + ' and ' + tcPost + ' min); disconnection 29,700 sf of roofs, ' +
+        '10,800 sf of drives onto 1.24 ac with the limits ticked; reuse 160 cf from 4,400 sf',
+        pass: parseFloat($('gd-tc-pre').value) === tcPre && parseFloat($('gd-tc-post').value) === tcPost && tcPre > tcPost &&
+          $('gd-disc-sf').value === '29700' && $('gd-disc-pave').value === '10800' && $('gd-disc-recv').value === '1.24' && $('gd-disc-ok').checked &&
+          $('gd-rwh-cf').value === '160' && $('gd-rwh-roof').value === '4400', actual: parseFloat($('gd-tc-pre').value), expected: tcPre });
+      var st = G.streetRow();
+      var stVol = Math.round(TR55.WQ.wqvCf(1.68, 60));
+      results.push({ name: 'Load example: street runoff to curb-cut bioretention, volume = street WQv (' + TR55.UI.formatNum(stVol) + ' cf), plus a rain garden',
+        pass: $('gd-street-dest').value === 'curbcut' && !!st && st.querySelector('.pr-type').value === 'bioretention' &&
+          parseFloat(st.querySelector('.pr-vol').value) === stVol && document.querySelectorAll('#practices-gd tbody tr').length === 2,
+        actual: st ? parseFloat(st.querySelector('.pr-vol').value) : 0, expected: stVol });
+      var warnsShown = [], chooseLeft = [];
+      for (var sIx = 0; sIx < G.STEPS.length; sIx++) {
+        G.go(sIx, false);
+        document.querySelectorAll('#tab-guided .gd-step[data-step="' + sIx + '"] .practice-warn').forEach(function (w) { if (w.offsetParent) warnsShown.push(w.textContent); });
+        document.querySelectorAll('#tab-guided .gd-step[data-step="' + sIx + '"] select').forEach(function (sl) { if (sl.offsetParent && sl.selectedIndex >= 0 && /^Choose/.test(sl.options[sl.selectedIndex].textContent)) chooseLeft.push(sl.id || sl.dataset.k); });
+      }
+      results.push({ name: 'Load example: no warnings in any step and no "Choose…" left' + (warnsShown.length ? ' (' + warnsShown[0] + ')' : '') +
+        (chooseLeft.length ? ' (not chosen: ' + chooseLeft.join(', ') + ')' : ''), pass: !warnsShown.length && !chooseLeft.length,
+        actual: warnsShown.length + chooseLeft.length, expected: 0 });
+      // Clear empties what the example filled, walk-throughs and helper answers included.
+      G.clear();
+      var leftover = ['gd-tcw-pre-sl', 'gd-tcw-post-cl', 'gd-tc-pre', 'gd-disc-sf', 'gd-rwh-cf', 'gd-re-tank', 'gd-street-dest']
+        .filter(function (id) { return $(id).value !== ''; });
+      var radiosOn = document.querySelectorAll('#tab-guided .gd-choose input[type=radio]:checked').length;
+      results.push({ name: 'Clear after Load example: walk-throughs, street choice, practices and helper answers emptied' +
+        (leftover.length ? ' (still filled: ' + leftover.join(', ') + ')' : ''),
+        pass: !leftover.length && !radiosOn && !document.querySelectorAll('#practices-gd tbody tr').length && !$('gd-tcw-pre-box').open,
+        actual: leftover.length + radiosOn, expected: 0 });
+    } finally {
+      C.jurisdiction.openSpaceConditionBasis = bas0; C.methods.treeMethod = trm0;
+    }
   } finally {
     G.fill(form0, { quiet: true });
     TR55.UI.restoreGuidedWalks(walk0);
@@ -3154,17 +3203,17 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
   var basis0 = C.jurisdiction.openSpaceConditionBasis, tree0 = C.methods.treeMethod, roof0 = C.assumed.roofSf;
   var box = function (k) { return document.querySelector('#tab-guided [data-a="0"][data-k="' + k + '"]'); };
   try {
-    // Load example under the default (IDALS) methods: the page's curve numbers 85.7 and 73.9.
+    // Fixed case (the earlier 10-acre example) under the default (IDALS) methods: curve numbers 85.7 and 73.9.
     C.jurisdiction.openSpaceConditionBasis = D.soilBasis; C.methods.treeMethod = D.treeMethod;
-    G.loadExample({ quiet: true });
+    G.fill(TR55.UI.FIXED_CASE, { resetWalks: true, quiet: true });
     var run = G.compute(G.read());
-    check('Default methods, Load example: curve numbers 85.7 conventional and 73.9 this design (as on the page)',
+    check('Default methods, fixed case: curve numbers 85.7 conventional and 73.9 this design',
       run.entries[1].res.CN + run.entries[2].res.CN, 85.65 + 73.85, 1e-9);
     // ISWEP methods reproduce the earlier defaults: lawn one soil group worse (C, 74) and restored lawn 61 − 13 = 48.
     C.jurisdiction.openSpaceConditionBasis = 'credit'; C.methods.treeMethod = 'flat';
     var runI = G.compute(G.read());
-    check('ISWEP methods, Load example: conventional curve number (3.5 × 98 + 6.5 × 74) / 10 = 82.4', runI.entries[1].res.CN, 82.4, 1e-9);
-    check('ISWEP methods, Load example: this design (3.5 × 98 + 5.5 × 48 + 1 × 60) / 10 = 66.7', runI.entries[2].res.CN, 66.7, 1e-9);
+    check('ISWEP methods, fixed case: conventional curve number (3.5 × 98 + 6.5 × 74) / 10 = 82.4', runI.entries[1].res.CN, 82.4, 1e-9);
+    check('ISWEP methods, fixed case: this design (3.5 × 98 + 5.5 × 48 + 1 × 60) / 10 = 66.7', runI.entries[2].res.CN, 66.7, 1e-9);
     check('ISWEP flat tree credit: 4 deciduous + 2 evergreen = 80 cf',
       TR55.Canopy.scenarioTreeCredit({ newDeciduous: 4, newEvergreen: 2 }), 80, 1e-12);
     C.methods.treeMethod = 'canopy';
@@ -3172,11 +3221,11 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
       TR55.Canopy.scenarioTreeCredit({ newDeciduous: 10, sizeDeciduous: 'medium' }), 10 * 0.14 / 12 * 490, 1e-9);
     C.jurisdiction.openSpaceConditionBasis = D.soilBasis;
 
-    // Spreadsheet: every section and the worked example's WQv.
+    // Spreadsheet: every section and the fixed case's WQv.
     var csv = G.csv();
     var secs = ['Project', 'Rainfall', 'Site areas', 'Site design measures', 'Practices', 'Methods and assumptions', 'Results'];
     var missing = secs.filter(function (t) { return csv.split('\r\n').indexOf(t) < 0; });
-    results.push({ name: 'Spreadsheet (CSV) has each section (' + secs.join(', ') + ') and the worked example WQv 29834 and 16562 cf' +
+    results.push({ name: 'Spreadsheet (CSV) has each section (' + secs.join(', ') + ') and the fixed case WQv 29834 and 16562 cf' +
       (missing.length ? ' (missing: ' + missing.join(', ') + ')' : ''),
       pass: !missing.length && /Water quality volume \(WQv\),cf,,29834,16562/.test(csv), actual: missing.length, expected: 0 });
 

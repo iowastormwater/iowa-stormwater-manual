@@ -16,7 +16,9 @@ with credit for soil restoration, natural areas, trees and stormwater practices 
 
 The calculator opens on the Guided design tab with an empty form. A bar at the top shows the water
 quality volume (WQv) and recharge volume (Rev) left to treat, compared with conventional development.
-"Load example (10-acre site)" fills the example below. "Clear" empties the form.
+"Load example (10-acre site)" fills every step with a farmed 10-acre site in Polk County, including the
+walk-throughs and the street practice. [Calculator worked example (10-acre site)](calculator-example.md) explains
+each step and result. "Clear" empties the form.
 
 1. **Site:** county (sets rainfall), times of concentration, and the site areas. Each area has its
    own size, soil group, existing land cover, development type, and impervious area (roofs, streets,
@@ -67,9 +69,9 @@ quality volume (WQv) and recharge volume (Rev) left to treat, compared with conv
 
 "Conventional" is the same development with natural areas graded to lawn and no soil restoration,
 trees, disconnection or reuse. Each site area keeps its soil group in all three scenarios. The guided
-and advanced views use the same calculations and method settings. For the 10-acre example on
-[Site design practices](../site-design/index.md#what-it-adds-up-to), the WQv is 29,834 cf
-conventional and 16,562 cf with site design, leaving 11,389 cf for practices.
+and advanced views use the same calculations and method settings. For the 10-acre example, the WQv is 27,163 cf
+conventional and 15,933 cf with site design, leaving 11,432 cf for practices after site design and 5,974 cf after
+the practices entered ([worked example](calculator-example.md)).
 
 ## Advanced view
 

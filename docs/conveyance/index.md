@@ -57,6 +57,9 @@ agencies choose a conveyance practice.
       [open channel](open-channels.md). *(proposed addition)*
     - :material-snowflake: **Winter:** roadside conveyance is where plowed snow, sand and salt end
       up. *(proposed addition)*
+    - Streets without curb that drain to swales or bioswales are one of the few ways to treat street
+      runoff before it reaches a storm sewer; say when this layout fits (street type, traffic,
+      driveway crossings, snow storage). *(proposed addition)*
     - Native vegetation from the [plant database](../planning/vegetation.md).
 
 ## Related pages

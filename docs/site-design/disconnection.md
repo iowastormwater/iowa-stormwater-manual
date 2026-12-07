@@ -49,6 +49,11 @@ Disconnection costs little but works only if the receiving ground can take the w
 - **Small lots** where the receiving area is too short or slopes toward a building or a neighbor.
 - **Hotspots** (fueling, outdoor storage, heavy truck traffic): the runoff needs treatment first. See
   [Groundwater protection](../planning/principles/groundwater.md).
+- **Curbed streets.** Runoff from a curbed street goes to inlets and the storm sewer, so it cannot be disconnected.
+  Treat it in practices that take street drainage: curb-cut [bioretention](../filtration/bioretention.md),
+  [planters and tree trenches](../filtration/planters-tree-trenches.md), or a pond or wetland downstream. Streets
+  without curb that drain to [grass swales](../pretreatment/grass-swales.md) or [bioswales](../conveyance/bioswales.md)
+  are the exception. *(proposed addition)*
 - **Very slow soils** (HSG D) and areas with a high water table: the restored topsoil still stores water, but expect
   soggy lawns if it is overloaded.
 

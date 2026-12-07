@@ -109,6 +109,11 @@ soil is exposed.
 Lay out the site with fewer and smaller driveways, parking areas and streets, and more open space. Where paving cannot
 be avoided, consider [permeable pavement](../infiltration/permeable-pavement.md).
 
+Curbed streets carry their runoff straight to the storm sewer, and lot-level measures such as
+[disconnection](../site-design/disconnection.md) do not reach it. Plan where street runoff will be treated early:
+curb-cut bioretention or tree trenches along the street, swales where streets have no curb, or a pond or wetland
+downstream. *(proposed addition)*
+
 - :material-snowflake: **Winter:** Every square foot of pavement left out is a square foot that does not need plowing
   or salting. Plan snow storage areas in the concept layout: on pervious ground that can take salty meltwater, away
   from stormwater practices, wells, streams and buffers. Narrower streets and smaller lots also cut salt use. See

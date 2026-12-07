@@ -102,3 +102,19 @@ Section numbers in brackets are the original ISWMM sections.
 72. ~~**Reviewable output**~~ *Answered 2026-12-07: printable report and a spreadsheet (CSV/Excel) export; no save/reopen file yet.* (developers submit, cities and IDALS review): which of these should the report include? (a) save and reopen a project file so a reviewer can load the exact inputs; (b) a printable report listing every input, assumption, method choice and "proposed" credit, with the calculator version and date; (c) for IDALS grants, measures such as cost per cubic foot treated and annual pollutant load reduced. *Default: (a) and (b) next; (c) after IDALS says what it scores.*
 73. ~~**Streets in NRCS lot types:**~~ *Answered 2026-12-07: OK for now; label clearly as assumptions that can be changed.* TR-55 doesn't say whether its residential percentages include streets; the usual reading is that they include local streets and walks. The calculator assumes 20% of developed land is street right-of-way, 60% of it paved, to split impervious area into roofs, streets, and drives, walks and parking. Reasonable? Any Iowa subdivision data? *Default: as stated; editable on the Assumptions tab.*
 74. ~~**Street runoff:**~~ *Answered 2026-12-07: yes, work it in lightly.* streets drain straight to the storm sewer, so the calculator never credits them through disconnection onto lawn (unless the user marks the streets as curbless with swales) and shows how much of the remaining WQv comes from streets. Should the manual say more about treating street runoff (curb-cut bioretention, tree trenches, swales, end-of-pipe practices)? *Default: yes, on the site design and conveyance pages.*
+
+### Calculator vs manual differences (added 2026-12-07)
+75. The [methods page](../tools/calculator-methods.md) flags where the calculator differs from the manual. Which should the calculator change to match the manual? *Default: fix 1-4 and 8 to match the manual; leave the rest as flagged until the committee decides.*
+    1. Built-in "central Iowa" rainfall differs from the design values register (county values from NOAA Atlas 14 already match).
+    2. Time of concentration: sheet flow limit 100 ft in the guided mode, 300 ft in the advanced tab; minimum Tc 6 min vs 5 min in the register (C-011).
+    3. Hydrograph time step 2 min; the manual asks for 1 min.
+    4. Detention coefficient 0.683 (register) vs 0.682 (TR-55) (question 54).
+    5. Detention is sized to match the pre-development peak, not a release-rate rule; no cap on the pre-development curve number. (Release rates are a "strongly recommended" item; keep as a user choice?)
+    6. The tree credit is also subtracted from detention storage.
+    7. TR-55's curve number adjustment for disconnected impervious area is not applied.
+    8. Soil storage 2.24 in in the calculator vs 2.22 in on the manual page (rounding of the table).
+    9. Preserved trees get a flat credit under both tree methods (7.04 has no preserved-tree rule).
+    10. Rainwater reuse is a one-storm estimate, not a daily water balance (C-065).
+    11. Practices treating under 30% of their WQv are still credited, with a note (C-062).
+    12. Pollutant loads use a runoff-based Rv.
+    13. The water quality peak flow uses the unit hydrograph, not the TR-55 graphical method.

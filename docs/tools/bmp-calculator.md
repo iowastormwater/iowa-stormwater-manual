@@ -19,22 +19,29 @@ quality volume (WQv) and recharge volume (Rev) left to treat, compared with conv
 "Load example (10-acre site)" fills the example below; "Clear" empties the form.
 
 1. **Site:** county (sets rainfall), times of concentration, and the site areas. Each area has its
-   own size, soil group, existing land cover, development type, and roofs and pavement. Add an area
+   own size, soil group, existing land cover, development type, and impervious area (roofs, streets,
+   drives, walks and parking). Add an area
    where the soil group, land cover or type of development changes. A development type (residential
-   lots from 1/8 to 2 acres, commercial, industrial) fills in roofs and pavement from the NRCS TR-55
-   impervious percentage, which can be changed on the Assumptions tab. You can also enter roofs and
-   pavement directly, or leave an area undeveloped. Residential lots are split into roofs (number of
-   lots × roof area per lot; TR-55 lot sizes are averages) and streets, drives and walks; for other
-   areas you can enter the roofs. Land cover today has no default: local rules set the
-   pre-development condition. Under each time of concentration box, "Help me
+   lots from 1/8 to 2 acres, commercial, industrial) fills in the impervious area from the NRCS TR-55
+   impervious percentage, which can be changed on the Assumptions tab. You can also enter the
+   impervious area directly, or leave an area undeveloped. TR-55 does not say whether its lot
+   percentages include streets; they are commonly read to include local streets and walks. The
+   calculator sets aside an assumed 20% of a lot area as street right-of-way, 60% of it paved; lots =
+   the rest ÷ lot size; roofs = lots × roof area per lot; the rest of the impervious area is drives,
+   walks and parking. For other areas you can enter the roofs. Land cover today has no default: local
+   rules set the pre-development condition. "Help me choose" under the soil group, land cover and
+   development type hints asks a few questions and suggests a choice; it sets the box only when you
+   click "Use this". Under each time of concentration box, "Help me
    calculate this" adds up sheet, shallow concentrated and channel or pipe flow with the TR-55 method
    ([time of concentration](../hydrology/time-of-concentration.md)) and fills the box.
 2. **Protect:** woods, prairie, wetland and stream buffer kept out of grading, and timber stand
-   improvement ([natural areas](../site-design/natural-areas.md), *proposed*).
+   improvement ([natural areas](../site-design/natural-areas.md), *proposed*). "Help me choose"
+   describes poor, fair and good woods in field terms.
 3. **Restore:** [soil quality restoration](../site-design/soil-quality-restoration.md) area and depth,
    prairie conversion, and new and preserved [trees](../site-design/trees.md) outside the protected
-   woods, in addition to the woods credit.
-4. **Reduce:** roofs and pavement [disconnected](../site-design/disconnection.md) onto restored lawn
+   woods, in addition to the woods credit. "Help me choose" helpers explain the restoration depths and
+   the tree size classes (mature height, canopy area, example species).
+4. **Reduce:** roofs, drives, walks and parking [disconnected](../site-design/disconnection.md) onto restored lawn
    (*proposed*; credited only within the limits shown), and rainwater reuse. The number of lots and
    roof area from step 1 fill the walk-through, and disconnected roofs cannot exceed the area's roofs.
    Each can be typed in, or
@@ -44,10 +51,19 @@ quality volume (WQv) and recharge volume (Rev) left to treat, compared with conv
    is open, C-065). The walk-through starting values (roof area, downspouts, share to lawn, spread
    width, flow path, days between storms, irrigation) are assumptions with no Iowa data yet, listed on
    the Assumptions tab.
-5. **Treat what's left:** remaining WQv and Rev, approximate practice sizes, and the practices table.
+5. **Treat what's left:** remaining WQv and Rev, the WQv by source (roofs, streets, drives, walks and
+   parking, lawn), approximate practice sizes, and the practices table. Street runoff goes straight to
+   the storm sewer, so streets cannot be disconnected onto lawn (unless they have no curb and drain to
+   swales); "Where does street runoff go?" adds a practice row for the street drainage (curb-cut
+   bioretention or tree trenches, a downstream basin, or swales) or records that it is not treated
+   on site.
 6. **Summary:** existing, conventional and proposed design compared for WQv, Rev, practice volume,
-   curve number, 1- and 10-year runoff and peak flow, and detention storage. Print it or open it in
-   the advanced view.
+   curve number, 1- and 10-year runoff and peak flow, and detention storage. **Print report** gives a
+   reviewer report (project, date, calculator version, rainfall, site areas, site design measures,
+   practices, methods with defaults marked, assumed and changed values, results, WQv by source and
+   warnings) on 2 to 3 pages. **Download spreadsheet (CSV)** saves the same content for Excel. There
+   is no save-and-reopen yet. The report and spreadsheet come from the guided tab only. **Open in
+   advanced view** loads the three scenarios into the scenario cards.
 
 "Conventional" is the same development with natural areas graded to lawn and no soil restoration,
 trees, disconnection or reuse. Each site area keeps its soil group in all three scenarios. The guided
@@ -69,14 +85,16 @@ conventional and 16,562 cf with site design, leaving 11,389 cf for practices.
 
 ## Method choices and defaults
 
-Defaults follow the manual. Each setting is on the Advanced tab and applies to both views.
+Defaults follow the IDALS design checklists and the manual. The alternative is the method of the ISWEP
+Stormwater BMP Comparison Calculator this tool started from. Each setting is on the Advanced tab and
+applies to both views; the report marks any choice changed from the default.
 
-| Choice | Default | Alternative |
+| Choice | Default (IDALS / ISWMM) | Alternative (ISWEP calculator) |
 | --- | --- | --- |
 | Recharge and water quality volume | **ISWMM 3.01:** Rev = {{ v('rev_impervious_factor', 'value') }} × impervious area × {{ v('rev_depth_in') }}. Open space without {{ v('sqr_min_depth_in') }} of restored soil counts as {{ v('unrestored_open_space_impervious_pct') }} impervious. If the full Rev is kept on site, the WQv for that area is met. A local {{ v('usc_rev_local_depth_in') }} depth can be chosen. | The calculator's original method: Rev 0.5 in and runoff reduction volume (RRv) 1.0 in, both from the runoff coefficient Rv; keeping the RRv meets the WQv. |
-| Soil restoration curve numbers | **Curve number credit:** 8 or 13 points off the lawn part of the cover for 4–8 in or 8 in or more of restored soil. | **TR-55 condition**, as in the IDALS design checklists: lawns, and the lawn part of a lot, are poor, fair or good open space depending on restoration depth. |
+| Soil restoration curve numbers | **TR-55 condition** (IDALS design checklists; [7.03](../site-design/soil-quality-restoration.md#curve-number-reduction)): lawns, and the lawn part of a lot, are poor, fair or good open space for no restoration, 4–8 in, or 8 in or more. | **Curve number credit** (ISWEP Stormwater BMP Comparison Calculator): 8 or 13 points off the lawn part of the TR-55 cover; unrestored lawn one soil group worse. Gives lower curve numbers. |
 | Soil storage credit | **Routed:** surplus storage in restored soil (beyond {{ v('wq_rainfall_in') }}) is credited only for roofs and pavement that drain across it, up to what it holds ([disconnection](../site-design/disconnection.md#what-it-earns), *proposed*). | **All surplus storage:** every restored area's surplus counts, as if roofs drained onto all of it (the calculator's original method). |
-| Tree credit | **Flat volume:** 10 cf per new deciduous tree, 20 cf per evergreen. | **Canopy interception** ([Section 8.4](../filtration/planters-tree-trenches.md#tree-canopy-interception-credit), from 7.04): interception depth ({{ v('tree_ic_deciduous_in') }} deciduous, {{ v('tree_ic_conifer_in') }} conifer) × mature canopy area ({{ v('tree_canopy_small_sf') }} to {{ v('tree_canopy_large_sf') }}). |
+| Tree credit | **Canopy interception** (IDALS; 7.04, [Section 8.4](../filtration/planters-tree-trenches.md#tree-canopy-interception-credit)): interception depth ({{ v('tree_ic_deciduous_in') }} deciduous, {{ v('tree_ic_conifer_in') }} conifer) × mature canopy area ({{ v('tree_canopy_small_sf') }} to {{ v('tree_canopy_large_sf') }}), for trees within {{ v('tree_credit_max_distance_ft') }} of roofs or pavement. | **Flat credit per tree** (ISWEP Stormwater BMP Comparison Calculator): {{ v('sd_tree_flat_deciduous_cf') }} per new deciduous tree, {{ v('sd_tree_flat_evergreen_cf') }} per evergreen, any size, anywhere on the site. |
 
 ## How it accounts for the water quality volume
 

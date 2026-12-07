@@ -70,6 +70,13 @@
       <button type="button" class="btn btn-sm btn-outline" id="gd-clear">Clear</button>
       <span class="hint">The example is the one on <a href="../../site-design/#what-it-adds-up-to" target="_top">Site design practices</a>.</span>
     </div>
+    <details class="gd-help gd-what"><summary>What do the two volumes mean?</summary><div class="gd-help-body">
+      <p><strong>Water quality volume (WQv):</strong> runoff from the 1.25 in storm. About 90% of rain events are this size or
+        smaller. Practices capture and treat it to remove pollutants.</p>
+      <p><strong>Recharge volume (Rev):</strong> the part of that runoff to keep on site by soaking it in or reusing it, so it feeds
+        groundwater and streams instead of running off. Keeping all of it also meets the WQv.</p>
+      <p><strong>Time of concentration:</strong> how long water takes to flow from the farthest point of the site to the outlet.
+        Shorter times give higher peak flows.</p></div></details>
   </div>
 
   <div class="gd-tally" id="gd-tally">
@@ -121,7 +128,7 @@
           <th scope="col" class="gda-c-hsg">Soil group (HSG)</th>
           <th scope="col">Land cover today</th>
           <th scope="col">Development type</th>
-          <th scope="col" class="gda-c-imp">Roofs and pavement (ac)</th>
+          <th scope="col" class="gda-c-imp">Impervious area (ac)</th>
           <th scope="col" class="gda-c-rm"><span class="sr-only">Remove</span></th>
         </tr></thead>
         <tbody id="gd-areas-body"></tbody>
@@ -133,13 +140,17 @@
       <input type="number" id="gd-roof-lot" min="0" step="50">
       <div class="hint">Splits residential lots into roofs and streets, drives and walks. Assumed value, no Iowa data yet (Assumptions tab).</div></div>
     <ul class="gd-hints">
-      <li><strong>Soil group:</strong> from the NRCS Web Soil Survey.</li>
+      <li><strong>Soil group:</strong> from the NRCS Web Soil Survey. <div id="gd-hc-hsg-wrap"></div></li>
       <li><strong>Land cover today:</strong> the pre-development condition that detention is sized to. Local rules set it; check
-        with the city or county. Natural areas you keep are entered in step 2.</li>
-      <li><strong>Development type:</strong> sets roofs and pavement from the NRCS TR-55 percentage for that type, applied to the
+        with the city or county. Natural areas you keep are entered in step 2. <div id="gd-hc-cover-wrap"></div></li>
+      <li><strong>Development type:</strong> sets the impervious area from the NRCS TR-55 percentage for that type, applied to the
         developed part of the area. For residential lots, the number of lots and the roofs are estimated from the lot size.
-        For other areas you can enter the roofs. Typing a number switches the row to &ldquo;Enter myself&rdquo;. The rest of the developed part is
-        lawn. Lawn that is not restored is treated as compacted, so its curve number is a bit higher than the TR-55 lot table.</li>
+        For other areas you can enter the roofs. Typing a number switches the row to &ldquo;Enter impervious area myself&rdquo;. The rest of the developed part is
+        lawn. Lawn that is not restored is treated as compacted, so its curve number is higher than the TR-55 lot table.
+        TR-55 does not say whether its lot percentages include streets; they are commonly read to include local streets and walks,
+        so part of each lot area is set aside as street right-of-way (Assumptions tab).
+        <div id="gd-hc-dev-wrap"></div></li>
+      <li><strong>Impervious area:</strong> roofs, streets, drives, walks and parking.</li>
     </ul>
     <div class="gd-tc-row">
       <div class="gd-tc-col"><div class="form-group"><label for="gd-tc-pre">Time of concentration today (min)</label>
@@ -169,6 +180,7 @@
       <div class="form-group gd-check"><label class="check-label" for="gd-tsi"><input type="checkbox" id="gd-tsi">
         Timber stand improvement will be done</label><div class="hint" id="gd-tsi-hint"></div></div>
     </div>
+    <div id="gd-hc-woods-wrap"></div>
     <p class="gd-conditions" id="gd-na-conditions"></p>
     <div id="gd-s2-live"></div>
   </section>
@@ -190,6 +202,7 @@
         <select id="gd-om"></select><div class="hint">Sets soil storage (7.03 Table C5-S6-6). Also set on the Assumptions tab.</div></div>
     </div>
     </div>
+    <div id="gd-hc-depth-wrap"></div>
     <div id="gd-s3-live"></div>
     <h4 style="margin-top:14px">Trees</h4>
     <p class="gd-lede">Trees in lawns, along streets and in parking lots earn this credit in addition to the woods credit; trees
@@ -208,6 +221,7 @@
         <input type="number" id="gd-tree-pres" min="0" step="1"></div>
     </div>
     <p class="hint" id="gd-tree-hint"></p>
+    <div class="gd-tree-size" id="gd-hc-tree-wrap" hidden></div>
   </section>
 
   <!-- Step 4 -->
@@ -225,8 +239,12 @@
         <select id="gd-disc-area"></select><div class="hint">The area whose restored lawn takes the runoff.</div></div>
       <div class="form-group"><label for="gd-disc-sf">Roofs draining onto restored lawn (sf)</label>
         <input type="number" id="gd-disc-sf" min="0" step="100"><div class="hint" id="gd-disc-ac"></div></div>
-      <div class="form-group"><label for="gd-disc-pave">Driveways, walks and parking edges draining onto restored lawn (sf)</label>
-        <input type="number" id="gd-disc-pave" min="0" step="100"><div class="hint" id="gd-disc-pave-ac"></div></div>
+      <div class="form-group"><label for="gd-disc-pave">Drives, walks and parking draining onto restored lawn (sf)</label>
+        <input type="number" id="gd-disc-pave" min="0" step="100"><div class="hint">Not streets: street runoff goes to the storm sewer.
+        <span id="gd-disc-pave-ac"></span></div>
+        <label class="check-label" for="gd-disc-streets"><input type="checkbox" id="gd-disc-streets"> Streets have no curb and drain to grass
+          swales or bioswales</label><div class="hint">Then streets may be counted here too.
+          <a href="../../conveyance/bioswales/" target="_top">Bioswales</a> &middot; <a href="../../pretreatment/grass-swales/" target="_top">Grass swales</a></div></div>
       <div class="form-group"><label for="gd-disc-recv">Restored lawn that runoff crosses (ac)</label>
         <input type="number" id="gd-disc-recv" min="0" step="0.1"><div class="hint">Only the area sheet flow crosses, within the restored lawn in step 3. <span id="gd-disc-avail"></span></div></div>
     </div>
@@ -253,6 +271,20 @@
   <section class="card gd-step" data-step="4" aria-labelledby="gd-h-4" hidden>
     <h3 id="gd-h-4" tabindex="-1">Step 5. Treat what&rsquo;s left</h3>
     <p class="gd-live" id="gd-s5-left"></p>
+    <details class="gd-details" id="gd-wq-src-box"><summary>Where the water quality volume comes from</summary>
+      <div id="gd-wq-src"></div></details>
+    <div class="gd-streets" id="gd-street-wrap" hidden>
+      <h4>Where does street runoff go?</h4>
+      <p class="gd-live" id="gd-street-line"></p>
+      <div class="form-group" style="max-width:520px"><label for="gd-street-dest">Street runoff goes to</label>
+        <select id="gd-street-dest"><option value="">Choose&hellip;</option>
+          <option value="curbcut">Curb-cut bioretention or tree trenches along the street</option>
+          <option value="basin">A downstream basin (wet pond, wetland or extended detention)</option>
+          <option value="swale">Grass swales or bioswales (no curb)</option>
+          <option value="none">Not treated on this site</option></select>
+        <div class="hint">Choosing a practice adds a row to the Practices table for the street drainage. Edit or remove it there.</div></div>
+      <div id="gd-street-out"></div>
+    </div>
     <p class="gd-suggest"><span id="gd-suggest"></span>
       <button type="button" class="btn btn-sm btn-outline" id="gd-add-suggested">Add bioretention sized for what is left</button></p>
     <details class="gd-details"><summary>How the practices table works</summary>
@@ -267,9 +299,11 @@
     <h3 id="gd-h-5" tabindex="-1">Step 6. Summary: conventional vs this design</h3>
     <div id="gd-summary"></div>
     <div class="gd-actions">
-      <button type="button" class="btn btn-primary" id="gd-print">Print summary</button>
+      <button type="button" class="btn btn-primary" id="gd-print">Print report</button>
+      <button type="button" class="btn btn-outline" id="gd-csv">Download spreadsheet (CSV)</button>
       <button type="button" class="btn btn-outline" id="gd-open-adv">Open in advanced view</button>
-      <span class="hint">Advanced view loads Pre-Development = existing, Scenario 1 = conventional, Scenario 2 = this design.</span>
+      <span class="hint">The report lists the inputs, methods, changed values, results and warnings for a reviewer.
+        Advanced view loads Pre-Development = existing, Scenario 1 = conventional, Scenario 2 = this design.</span>
     </div>
   </section>
 
@@ -290,7 +324,8 @@
   <div class="card guidance-card">
     <h3>Advanced: build the scenarios yourself</h3>
     <p style="margin-bottom:8px">New to the calculator? Start on the <strong>Guided design</strong> tab, which builds these three
-      scenarios for you and can load them here with &ldquo;Open in advanced view&rdquo;.</p>
+      scenarios for you and can load them here with &ldquo;Open in advanced view&rdquo;. The printable report and the
+      spreadsheet (CSV) are on the Guided design tab, step 6; this tab does not produce them.</p>
     <ol style="margin:0 0 0 18px;line-height:1.7">
       <li>Choose the methods below (the defaults follow the manual), then pick your county to fill the 24-hour rainfall depths. Each sub-area has its own hydrologic soil group.</li>
       <li>Define the Pre-Development scenario. This is the target everything is compared to.</li>
@@ -496,10 +531,10 @@
     <p style="margin:0">&#9888; <strong>This tab is a reference estimator and does not change your scenario results.</strong>
       It lets you compare published tree-credit methods on their own. In <strong>Calculate &amp; Compare</strong>,
       newly planted trees are credited only through the <strong>New Deciduous / New Evergreen</strong> counts on
-      each post-development scenario, using the tree method chosen on the Site &amp; Scenarios tab: a flat volume
-      per tree (<strong><span id="canopy-decid-cf">10</span> cu ft</strong> deciduous,
-      <strong><span id="canopy-ever-cf">20</span> cu ft</strong> evergreen) or the manual&rsquo;s canopy
-      interception method (<a href="../../filtration/planters-tree-trenches/#tree-canopy-interception-credit" target="_top">Section 8.4</a>).
+      each post-development scenario, using the tree method chosen on the Methods card: the manual&rsquo;s canopy
+      interception method (default: IDALS / ISWMM 7.04, <a href="../../filtration/planters-tree-trenches/#tree-canopy-interception-credit" target="_top">Section 8.4</a>)
+      or the ISWEP calculator&rsquo;s flat volume per tree (<strong><span id="canopy-decid-cf">10</span> cu ft</strong> deciduous,
+      <strong><span id="canopy-ever-cf">20</span> cu ft</strong> evergreen).
       That volume counts toward the recharge and water quality volumes and lowers the required detention storage
       and the pollutant load; <strong>peak flow is left unchanged</strong>.</p>
   </div>
@@ -610,6 +645,7 @@
 </footer>
 
 <!-- Scripts -->
+<div id="gd-report" class="gd-report" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script src="js/tr55-data.js"></script>
 <script src="js/manual-values.js"></script>
@@ -621,6 +657,8 @@
 <script src="js/canopy-credit.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/guided.js"></script>
+<script src="js/guided-help.js"></script>
+<script src="js/guided-report.js"></script>
 <script src="js/main.js"></script>
 
 <!-- Populate reference tables on load -->

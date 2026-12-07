@@ -21,9 +21,9 @@ development, and updates as each input changes.
 1. **Site:** name, county (fills the 24-hour rainfall), times of concentration (site-wide: one outlet; each box has an
    optional "Help me calculate this" walk-through, below), and a
    **site areas** table (one row by default; "Add an area" for more, up to 8). Each site area has a name, area, soil
-   group, land cover today, **development type** and roofs and pavement (ac). Development types are "Enter roofs and
-   pavement myself", the eight NRCS TR-55 types (residential 1/8, 1/4, 1/3, 1/2, 1 and 2 ac lots, commercial,
-   industrial) and "Not developed (kept as is)". A TR-55 type fills roofs and pavement = its impervious % (Assumptions
+   group, land cover today, **development type** and impervious area (ac). Development types are "Enter impervious area
+   myself", the eight NRCS TR-55 types (residential 1/8, 1/4, 1/3, 1/2, 1 and 2 ac lots, commercial,
+   industrial) and "Not developed (kept as is)". A TR-55 type fills impervious area = its impervious % (Assumptions
    tab, `CONFIG.jurisdiction.imperviousPct`, read with `TR55.imperviousFor`) × the area's developed part (area minus
    natural areas kept in it); typing in the box switches the row to "Enter myself". The rest of the developed part is
    modeled as lawn (separate sub-areas, so soil restoration is credited); TR-55's lot curve numbers assume lawns in
@@ -35,13 +35,13 @@ development, and updates as each input changes.
    are modeled as meadow.
 3. **Restore:** lawn restored and turf or cropland converted to prairie, per site area; restoration depth, organic
    matter (shared with the Assumptions tab) and new and preserved trees are site-wide.
-4. **Reduce:** roofs and pavement disconnected onto restored lawn in a chosen site area (proposed; credited only when
+4. **Reduce:** roofs and drives, walks and parking (streets only when they drain to swales) disconnected onto restored lawn in a chosen site area (proposed; credited only when
    the limits box is ticked, and only what the lawn's surplus storage holds), rainwater reuse (counted as a reuse
    practice). Both have an optional "Help me calculate this" walk-through (below).
 5. **Treat what's left:** the remaining WQv and Rev, rough practice sizes, and the same Practices table as the
    scenario cards.
 6. **Summary:** existing, conventional and this design side by side (WQv, Rev, practice volume, curve number, 1- and
-   10-year runoff and peak, detention estimate), a one-line result, Print, and **Open in advanced view**, which writes
+   10-year runoff and peak, detention estimate), a one-line result, **Print report**, **Download spreadsheet (CSV)** and **Open in advanced view**, which writes
    the three scenarios into the scenario cards (Pre-Development = existing, Scenario 1 = conventional, Scenario 2 =
    this design).
 
@@ -50,7 +50,7 @@ through `TR55.Engine.calculateScenario`, `TR55.UI.applyRainfallFactors`, `TR55.U
 `TR55.WQ.scenarioAccounting`) and `TR55.UI.detentionCf`, the same functions as Calculate & Compare. It follows the
 Methods card. Each site area adds its own sub-areas with its own soil group (`G.landUse` splits each area,
 `G.build` assembles the scenarios; `G.normalize` also accepts the older single-area input). "Conventional" is the same
-development with each area's natural areas graded to lawn, the same roofs and pavement, no soil restoration, trees,
+development with each area's natural areas graded to lawn, the same impervious area, no soil restoration, trees,
 disconnection or reuse. Lawn that is not restored is treated as compacted: one soil group worse under the curve number
 credit method, "poor" under the TR-55 condition method.
 
@@ -83,7 +83,9 @@ Plain JavaScript (ES5), loaded in this order. Each file adds to one shared objec
 | `js/detention.js` | TR-55 Chapter 6 detention storage screening |
 | `js/canopy-credit.js` | Tree credit estimators: flat volume and the ISWMM 7.04 canopy interception method |
 | `js/ui.js` | Builds the page, reads inputs, renders results and charts, Assumptions panel, validation tests |
-| `js/guided.js` | Guided design tab: stepper, running tally, summary, print, and reading/writing the scenario cards |
+| `js/guided.js` | Guided design tab: stepper, running tally, summary, streets and WQv by source, and reading/writing the scenario cards |
+| `js/guided-help.js` | Guided design "Help me choose" helpers (soil group, land cover, development type, woods condition, restoration depth, tree size) |
+| `js/guided-report.js` | Guided design reviewer report (print) and spreadsheet (CSV), method and assumption lists |
 | `js/main.js` | Startup and the Calculate button |
 | `css/style.css` | Styling (manual's DNR look: header, hero band, pill tabs, cards) |
 | `img/` | ISWEP logo used in the footer credit |
@@ -223,3 +225,43 @@ Following the lead's feedback of 2026-12-07.
   filled boxes, prompt, no NaN in steps or summary; prompt kept until a development type is chosen); step 4 prefill
   (40 then 20 lots) and the user-edited override; Load example (WQv 29,834 → 16,562 cf; 11,389 cf left; tally). The
   "Use this estimate" tests now load the example first instead of relying on page defaults.
+
+## IDALS defaults, helpers, streets, report and spreadsheet (2026-12-07)
+
+Following the lead's decisions of 2026-12-07.
+
+- **Default methods** (`TR55.CONFIG`, `TR55.DEFAULT_METHODS`): soil restoration curve numbers use the TR-55 condition
+  method (IDALS design checklists; 7.03: lawn is poor / fair / good open space for none / 4–8 in / 8 in or more), and
+  trees use the 7.04 canopy interception method (Ic × mature canopy area, trees within `tree_credit_max_distance_ft` of
+  roofs or pavement). The ISWEP calculator's methods (curve number credit 8 / 13 points; flat 10 / 20 cf per tree) stay
+  as the second option. The Methods card lists the default first, labeled "(default: IDALS / ISWMM ...)", with the
+  source of the alternative. The 10-acre worked example is unchanged (WQv 29,834 → 16,562 cf; 11,389 cf left; curve
+  numbers 85.7 and 73.9, which the page already used). With the ISWEP methods the example's curve numbers are 82.4 and 66.7.
+- **Version:** `TR55.VERSION` in `js/tr55-data.js` (2026-12-07), printed on the report and in the spreadsheet.
+- **Help me choose** (`js/guided-help.js`): collapsed helpers under the soil group, land cover today and development
+  type hints (step 1), woods condition (step 2), restoration depth and tree size (step 3). Each asks a few questions and
+  sets the input only when the user clicks "Use this". The land cover helper states that local rules set the
+  pre-development condition and recommends no condition. A collapsed "What do the two volumes mean?" explains WQv, Rev
+  and time of concentration.
+- **Impervious area:** the step 1 column and the "Enter impervious area myself" option replace "roofs and pavement".
+- **Streets:** TR-55 does not say whether its lot percentages include streets. For residential lot types an assumed
+  20% of the developed land is street right-of-way (`CONFIG.assumed.streetSharePct`) and 60% of it is paved
+  (`streetPavedPct`); lots = developed area × (1 − 20%) ÷ lot size; roofs = lots × roof area; streets = right-of-way ×
+  60% (capped by the impervious area); the rest is drives, walks and parking. Total impervious stays TR-55 % ×
+  developed area. Pavement disconnection (step 4) counts drives, walks and parking only, unless "Streets have no curb and
+  drain to grass swales or bioswales" is ticked. Step 5 shows the WQv by source (`G.wqvBySource`, an estimate: the WQv
+  split by each source's share of a × area + b × 100 × effective impervious acres) and asks where street runoff goes; a
+  choice adds a Practices row for the street right-of-way (`G.setStreetDest`), with a helper that fills the street WQv
+  as its volume.
+- **Report and spreadsheet** (`js/guided-report.js`, step 6): **Print report** fills `#gd-report` and prints only it
+  (project, date, version, rainfall, results, WQv by source, site areas, site design measures, practices, methods with
+  default/changed, assumed values and every value changed from the register or the defaults, warnings; 2 pages for a
+  typical site). **Download spreadsheet (CSV)** has the same sections, UTF-8 with a byte order mark for Excel. Guided tab
+  only; there is no save-and-reopen.
+- **Validation: 146 tests.** Pinned the ISWEP method in the three original soil restoration tests; lot tests updated
+  for the street share (10 ac of 1/4-acre lots = 32 lots, 1.62 ac roofs, 1.2 ac streets, 0.98 ac drives, walks and
+  parking). New: default methods are the IDALS ones and listed first; Load example curve numbers under the defaults and
+  under the ISWEP methods (82.4, 66.7); flat and canopy tree credits; pavement disconnection excludes streets unless the
+  box is ticked; CSV sections and WQv; a changed assumed value reported as changed; helpers leave the selects alone
+  until "Use this"; the development type helper; WQv by source adds up; street runoff to bioretention adds a row for
+  the right-of-way and its volume is credited; "Not treated" removes it.

@@ -451,7 +451,8 @@ met.
 
 Restored soil also makes less runoff in large storms. Two methods are in use, and **the committee has not chosen
 between them** ([C-063](../reference/contradictions.md#c-063)). Both are spreadsheet or calculator rules, not stated in
-a current chapter, so both are proposed here.
+a current chapter, so both are proposed here. The [calculator](../tools/bmp-calculator.md) uses Method A by default,
+to match the IDALS checklists, and offers Method B as an option.
 
 **Method A: TR-55 condition by restoration depth** (7.03 Part H; IDALS checklists). Model open space with the TR-55
 "open space" curve number for the condition that matches the verified restoration:

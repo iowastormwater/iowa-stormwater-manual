@@ -12,6 +12,7 @@ TR55.UI.DEV_TYPES = ['Residential 1/8 acre (65% imp)', 'Residential 1/4 acre (38
 TR55.UI.ASSUMED = [['roofSf', 'Roof area per house or lot (sf)', '50'], ['downspouts', 'Downspouts per building', '1'],
   ['pctToLawn', 'Downspouts sent to lawn (%)', '5'], ['spreadWidthFt', 'Spread width per downspout (ft)', '1'],
   ['flowPathFt', 'Flow path across the lawn (ft)', '1'], ['reuseDays', 'Days between storms (rainwater tank)', '1'],
+  ['streetSharePct', 'Share of developed land in streets and right-of-way (%)', '1'], ['streetPavedPct', 'Share of street right-of-way paved (%)', '1'],
   ['irrigationInWk', 'Irrigation from a tank (in per week)', '0.1']];
 TR55.UI.devTypeLabel = function (k) {
   return k.replace(/ \(\d+% imp\)$/, '').replace(/^Residential (.*) acre$/, 'Residential, $1-acre lots')
@@ -320,70 +321,77 @@ TR55.UI.buildMethodsCard = function () {
   var sf = tp.canopySf;
   var bigD = tp.deciduousIcIn / 12 * sf.large, bigC = tp.coniferIcIn / 12 * sf.large;
 
+  var dist = TR55.Manual.valueText('tree_credit_max_distance_ft', 20, 'ft');
+  var ISWEP = '<a href="../../tools/bmp-calculator/#credits" target="_top">ISWEP Stormwater BMP Comparison Calculator</a>';
+
   var html = '<div class="card"><h3>Methods</h3>' +
-    '<p class="hint" style="margin:-4px 0 12px">The defaults follow the manual. Each choice changes how results are ' +
-    'computed. The other option is kept so you can compare with earlier runs or a local rule. Methods and values are ' +
-    'listed on the Assumptions &amp; Settings tab.</p><div class="methods-grid">';
+    '<p class="hint" style="margin:-4px 0 12px">Each box lists the default first: the IDALS design checklists and the ' +
+    'manual (ISWMM). The second option is the method of the ISWEP Stormwater BMP Comparison Calculator this tool ' +
+    'started from, kept for comparison with earlier runs or a local rule. Values are on the Assumptions &amp; Settings tab.</p>' +
+    '<div class="methods-grid">';
 
   // 1. Recharge volume / which volume meets the WQv
   html += '<div class="method-box"><h4>Recharge and water quality volume</h4>' +
     '<label class="method-opt"><input type="radio" name="m-volume" value="iswmm"' + ck(m.volumeRule, 'iswmm') + '>' +
-      '<span>ISWMM Section 3.01 <span class="method-default">(default)</span></span></label>' +
+      '<span>ISWMM Section 3.01 <span class="method-default">(default: ISWMM 3.01)</span></span></label>' +
     '<div class="method-sub"><select id="m-revdepth">' +
       '<option value="manual"' + (m.revDepthOption !== 'local' ? ' selected' : '') + '>Recharge depth ' + us.revDepthIswmm + ' in (manual default)</option>' +
       '<option value="local"' + (m.revDepthOption === 'local' ? ' selected' : '') + '>Recharge depth ' + us.revDepthLocal + ' in (local option)</option>' +
     '</select></div>' +
     '<label class="method-opt"><input type="radio" name="m-volume" value="original"' + ck(m.volumeRule, 'original') + '>' +
-      '<span>Calculator&rsquo;s original method (Rev ' + us.revDepth + ' in, RRv ' + us.rrvDepth + ' in)</span></label>' +
+      '<span>Rev ' + us.revDepth + ' in and RRv ' + us.rrvDepth + ' in (ISWEP calculator)</span></label>' +
     '<p><strong>ISWMM 3.01:</strong> the site should keep (soak in, reuse, or hold in restored soil and trees) the ' +
       'recharge volume, Rev = ' + us.revImperviousFactor + ' &times; impervious area &times; ' + us.revDepthIswmm +
       ' in. Lawns and other developed open space without at least ' + wq.sqrMinDepthIn + ' in of restored soil count as ' +
-      wq.unrestoredOpenSpacePct + '% impervious. <strong>If the full Rev is kept, the water quality volume for that area is ' +
-      'met.</strong> A local program may use ' + us.revDepthLocal + ' in instead. ' +
-      '<strong>Original method:</strong> both volumes use the runoff coefficient Rv, and the water quality volume is met ' +
+      wq.unrestoredOpenSpacePct + '% impervious. If the full Rev is kept, the water quality volume for that area is ' +
+      'met. A local program may use ' + us.revDepthLocal + ' in instead. ' +
+      '<strong>ISWEP calculator:</strong> both volumes use the runoff coefficient Rv, and the water quality volume is met ' +
       'only when the kept volume reaches the ' + us.rrvDepth + ' in runoff reduction volume (RRv).</p></div>';
 
   // 2. Soil restoration curve numbers
   html += '<div class="method-box"><h4>Soil restoration curve numbers</h4>' +
-    '<label class="method-opt"><input type="radio" name="m-soil" value="credit"' + ck(basis, 'credit') + '>' +
-      '<span>Curve number credit <span class="method-default">(default)</span></span></label>' +
     '<label class="method-opt"><input type="radio" name="m-soil" value="condition"' + ck(basis, 'condition') + '>' +
-      '<span>TR-55 condition (poor / fair / good)</span></label>' +
-    '<p><strong>Curve number credit</strong> (the calculator&rsquo;s method): start from the textbook curve number for the ' +
-      'cover and take ' + sr['4-8 in'] + ' points (4&ndash;8 in of restored soil) or ' + sr['8+ in'] + ' points (8 in or ' +
-      'more) off its lawn (pervious) part. <strong>TR-55 condition</strong> (as in the IDALS design checklists and ' +
-      'spreadsheets): treat lawns, and the lawn part of a developed lot, as poor (no restoration), fair (4&ndash;8 in) or good (8 in ' +
-      'or more) open space, then combine it with the paved part. It assumes graded soil is poor unless restored, so ' +
-      'unrestored lots get higher curve numbers. Both change runoff and peak flow, not the water quality volume.</p></div>';
+      '<span>TR-55 condition: poor / fair / good open space <span class="method-default">(default: IDALS / ISWMM 7.03)</span></span></label>' +
+    '<label class="method-opt"><input type="radio" name="m-soil" value="credit"' + ck(basis, 'credit') + '>' +
+      '<span>Curve number credit (ISWEP calculator)</span></label>' +
+    '<p><strong>TR-55 condition</strong> (IDALS design checklists; ' +
+      '<a href="../../site-design/soil-quality-restoration/#curve-number-reduction" target="_top">7.03</a>): lawns, and the ' +
+      'lawn part of a developed lot, are poor open space with no restoration, fair with 4&ndash;8 in and good with 8 in or ' +
+      'more, combined with the paved part. Unrestored graded soil counts as poor, so unrestored lots get higher curve ' +
+      'numbers than the TR-55 lot table. <strong>Curve number credit</strong> (from the ' + ISWEP + '): starts from the ' +
+      'TR-55 curve number for the cover and takes ' + sr['4-8 in'] + ' points (4&ndash;8 in) or ' + sr['8+ in'] +
+      ' points (8 in or more) off its lawn part; unrestored lawn is moved one soil group worse. It gives lower curve ' +
+      'numbers. Both change runoff and peak flow, not the water quality volume.</p></div>';
 
   // 3. Tree credit
   html += '<div class="method-box"><h4>Tree credit</h4>' +
-    '<label class="method-opt"><input type="radio" name="m-tree" value="flat"' + ck(m.treeMethod, 'flat') + '>' +
-      '<span>Flat volume per tree <span class="method-default">(default)</span></span></label>' +
     '<label class="method-opt"><input type="radio" name="m-tree" value="canopy"' + ck(m.treeMethod, 'canopy') + '>' +
-      '<span>ISWMM 7.04 canopy interception</span></label>' +
-    '<p><strong>Flat volume</strong> (the calculator&rsquo;s method): each new tree is credited ' + tp.deciduousVolumeCf +
-      ' cf (deciduous) or ' + tp.evergreenVolumeCf + ' cf (evergreen). <strong>Canopy interception</strong> ' +
-      '(<a href="../../filtration/planters-tree-trenches/#tree-canopy-interception-credit" target="_top">manual Section 8.4</a>, ' +
-      'from 7.04): credit = interception depth &times; mature canopy area, with ' + tp.deciduousIcIn + ' in for deciduous and ' +
-      tp.coniferIcIn + ' in for conifers, and canopy area set by mature size from the manual&rsquo;s species list (small ' +
-      f(sf.small, 0) + ' sf to large ' + f(sf.large, 0) + ' sf). A large deciduous tree earns about ' + f(bigD, 0) +
-      ' cf and a large conifer about ' + f(bigC, 0) + ' cf. Only trees within 20 ft of pavement or roofs, with enough ' +
-      'soil, qualify.</p></div>';
+      '<span>Canopy interception <span class="method-default">(default: IDALS / ISWMM 7.04)</span></span></label>' +
+    '<label class="method-opt"><input type="radio" name="m-tree" value="flat"' + ck(m.treeMethod, 'flat') + '>' +
+      '<span>Flat credit per tree (ISWEP calculator)</span></label>' +
+    '<p><strong>Canopy interception</strong> (7.04 appendix A; ' +
+      '<a href="../../filtration/planters-tree-trenches/#tree-canopy-interception-credit" target="_top">manual Section 8.4</a>): ' +
+      'credit = interception depth &times; mature canopy area, with ' + tp.deciduousIcIn + ' in for deciduous trees and ' +
+      tp.coniferIcIn + ' in for conifers, and canopy area by mature size (small ' + f(sf.small, 0) + ' sf to large ' +
+      f(sf.large, 0) + ' sf). A large deciduous tree earns about ' + f(bigD, 0) + ' cf and a large conifer about ' +
+      f(bigC, 0) + ' cf. Only trees within ' + dist + ' of roofs or pavement, with enough soil, count. ' +
+      '<strong>Flat credit</strong> (from the ' + ISWEP + '): ' + tp.deciduousVolumeCf + ' cf per new deciduous tree and ' +
+      tp.evergreenVolumeCf + ' cf per evergreen, any size, anywhere on the site. Preserved trees earn ' +
+      tp.preservedVolumeCf + ' cf each under either method (proposed).</p></div>';
 
   // 4. Soil storage credit
   var sc = m.soilStorageCredit || 'routed';
   html += '<div class="method-box"><h4>Soil storage credit</h4>' +
     '<label class="method-opt"><input type="radio" name="m-soilcredit" value="routed"' + ck(sc, 'routed') + '>' +
-      '<span>Only for roofs and pavement routed onto restored soil <span class="method-default">(default)</span></span></label>' +
+      '<span>Only for roofs and pavement routed onto restored soil <span class="method-default">(default: ISWMM 7.03)</span></span></label>' +
     '<label class="method-opt"><input type="radio" name="m-soilcredit" value="all"' + ck(sc, 'all') + '>' +
-      '<span>All surplus storage on the site (calculator&rsquo;s original)</span></label>' +
+      '<span>All surplus storage on the site (ISWEP calculator)</span></label>' +
     '<p><strong>Routed</strong> (manual <a href="../../site-design/soil-quality-restoration/#soil-storage-credit-for-adjacent-impervious-area" target="_top">7.03 soil storage credit</a>; ' +
       '<a href="../../site-design/disconnection/" target="_top">disconnection method</a> <span class="proposed-tag">proposed</span>): ' +
       'restored topsoil holds water beyond the ' + c.topsoil.directRainfallInches + ' in that falls on it. That surplus is ' +
       'credited only for roofs and pavement that drain across it as sheet flow; enter them under Site design credits on ' +
       'each scenario. Surplus storage in one place cannot offset runoff that leaves the site elsewhere. ' +
-      '<strong>All surplus storage:</strong> every restored sub-area&rsquo;s surplus counts, as if roofs and pavement drain ' +
+      '<strong>ISWEP calculator:</strong> every restored sub-area&rsquo;s surplus counts, as if roofs and pavement drain ' +
       'onto all of it.</p></div>';
 
   html += '</div>';
@@ -432,8 +440,8 @@ TR55.UI.refreshMethodText = function () {
   var treeHint = canopy
     ? 'ISWMM 7.04 canopy interception: each tree earns its interception depth (' + tp.deciduousIcIn + ' in deciduous, ' +
       tp.coniferIcIn + ' in conifer) &times; mature canopy area. Pick the size class from the manual&rsquo;s species list. ' +
-      'Count only trees within 20 ft of pavement or roofs that have enough soil.'
-    : 'Flat volume: ' + tp.deciduousVolumeCf + ' cf per deciduous tree, ' + tp.evergreenVolumeCf + ' cf per evergreen. ';
+      'Count only trees within ' + TR55.Manual.valueText('tree_credit_max_distance_ft', 20, 'ft') + ' of pavement or roofs that have enough soil.'
+    : 'Flat credit (ISWEP calculator): ' + tp.deciduousVolumeCf + ' cf per deciduous tree, ' + tp.evergreenVolumeCf + ' cf per evergreen. ';
   treeHint += ' The tree volume counts toward the recharge and water quality volumes and lowers detention storage and ' +
     'pollutant load; peak flow is left unchanged.';
   document.querySelectorAll('.tree-hint').forEach(function (h) { h.innerHTML = treeHint; });
@@ -449,7 +457,9 @@ TR55.UI.refreshMethodText = function () {
     '<strong>Pretreatment</strong> practices are credited at most ' + m.pretreatCapPct + '% of the WQv of their area. ' +
     'This replaces the old &ldquo;pretreatment credit %&rdquo; box: add a pretreatment row instead. ' +
     'Set <strong>Retains volume</strong> to Yes when the practice soaks the water into the ground or reuses it; that volume ' +
-    'also counts toward the recharge volume, and a practice that keeps ' + target + ' of its area meets the WQv of that area.';
+    'also counts toward the recharge volume, and a practice that keeps ' + target + ' of its area meets the WQv of that area. ' +
+    'Practices that receive street runoff need pretreatment for winter sand and salt (' +
+    '<a href="../../planning/principles/winter/" target="_top">winter operations and low-salt design</a>).';
   document.querySelectorAll('.practices-hint').forEach(function (h) { h.innerHTML = pHint; });
 
   var dHint = (m.soilStorageCredit === 'all')
@@ -1974,10 +1984,11 @@ TR55.UI.buildAssumptionsPanel = function () {
 
   // Soil restoration
   html += '<div class="card"><h3>Soil Quality Restoration</h3>' +
-    '<p class="hint" style="margin-bottom:10px">Topsoil amendment or decompaction, applied as a ' +
-    'curve-number credit on the pervious (open-space) portion of a cover and scaled by that cover’s ' +
-    'pervious fraction (impervious area earns none). The textbook cover CN is the baseline, and ' +
-    'restoration only lowers it. With the defaults, a 1/4-acre lot on HSG B reads 75 / 70 / 67.</p>' +
+    '<p class="hint" style="margin-bottom:10px">These credits are used only by the curve number credit method ' +
+    '(ISWEP calculator), the alternative on the Methods card: a credit on the pervious (open-space) part of a cover, ' +
+    'scaled by its pervious fraction, so a 1/4-acre lot on HSG B reads 75 / 70 / 67. The default TR-55 condition ' +
+    'method (IDALS / ISWMM 7.03) uses poor, fair and good open space curve numbers instead (86 / 80 / 75 for the ' +
+    'same lot).</p>' +
     '<div class="form-row">' +
     '<div class="form-group"><label>4–8 in: pervious CN credit</label>' + num('cfg-sr-mod', sr.perviousCnCredit['4-8 in'], '1') + '</div>' +
     '<div class="form-group"><label>≥8 in: pervious CN credit</label>' + num('cfg-sr-high', sr.perviousCnCredit['8+ in'], '1') + '</div>' +
@@ -2004,14 +2015,15 @@ TR55.UI.buildAssumptionsPanel = function () {
   // Newly planted trees
   html += '<div class="card"><h3>Newly Planted Trees</h3>' +
     '<p class="hint" style="margin-bottom:10px">Retained runoff volume per new tree. It counts toward ' +
-    'the detention storage requirement and the water-quality load; peak flow is unchanged.</p>' +
+    'the water quality and recharge volumes, the detention storage and the pollutant load; peak flow is unchanged. ' +
+    'Flat credit per tree (ISWEP calculator, the alternative method):</p>' +
     '<div class="form-row">' +
     '<div class="form-group"><label>Deciduous (cf/tree)</label>' + num('cfg-tp-decid', tp.deciduousVolumeCf, '1') + '</div>' +
     '<div class="form-group"><label>Evergreen (cf/tree)</label>' + num('cfg-tp-ever', tp.evergreenVolumeCf, '1') + '</div>' +
     '</div>' +
-    '<h4 style="margin-top:8px">ISWMM 7.04 canopy interception method</h4>' +
-    '<p class="hint" style="margin-bottom:6px">Credit per tree = interception depth &divide; 12 &times; canopy area. ' +
-    'Used when &ldquo;ISWMM 7.04 canopy interception&rdquo; is chosen on the Site &amp; Scenarios tab.</p>' +
+    '<h4 style="margin-top:8px">Canopy interception method (default: IDALS / ISWMM 7.04)</h4>' +
+    '<p class="hint" style="margin-bottom:6px">Credit per tree = interception depth &divide; 12 &times; mature canopy area, ' +
+    'for trees within ' + TR55.Manual.valueText('tree_credit_max_distance_ft', 20, 'ft') + ' of roofs or pavement.</p>' +
     '<div class="form-row">' +
     '<div class="form-group"><label>Deciduous interception (in)</label>' + num('cfg-tp-icd', tp.deciduousIcIn, '0.01') + '</div>' +
     '<div class="form-group"><label>Conifer interception (in)</label>' + num('cfg-tp-icc', tp.coniferIcIn, '0.01') + '</div>' +
@@ -2020,7 +2032,7 @@ TR55.UI.buildAssumptionsPanel = function () {
     '<div class="form-group"><label>Canopy, medium-large (sf)</label>' + num('cfg-tp-cml', tp.canopySf.mlarge, '10') + '</div>' +
     '<div class="form-group"><label>Canopy, large (sf)</label>' + num('cfg-tp-cl', tp.canopySf.large, '10') + '</div>' +
     '</div>' +
-    cite('Sources — Flat volume: the calculator&rsquo;s original simplified per-tree value. Canopy interception: ' +
+    cite('Sources — Flat volume: ISWEP Stormwater BMP Comparison Calculator. Canopy interception: ' +
       'ISWMM 7.04 appendix A (2024), adapted from the Minnesota Stormwater Manual.') +
     '</div>';
 
@@ -2096,7 +2108,7 @@ TR55.UI.buildAssumptionsPanel = function () {
 
   // Jurisdiction options
   html += '<div class="card"><h3>Jurisdiction Options</h3>' +
-    '<p class="hint" style="margin-bottom:10px">Defaults reproduce the standard NRCS / credit behavior. ' +
+    '<p class="hint" style="margin-bottom:10px">Defaults are the NRCS TR-55 values. ' +
     'Adjust to match a local manual.</p>' +
     '<h4>Impervious area by development type (%)</h4>' +
     '<p class="hint" style="margin-bottom:6px">NRCS TR-55 values by default. Used in the water quality and recharge ' +
@@ -2106,8 +2118,8 @@ TR55.UI.buildAssumptionsPanel = function () {
         num('cfg-imp-' + i, j.imperviousPct[k], '1') + '</div>';
     }).join('') +
     '</div>' +
-    '<p class="hint" style="margin-top:8px">The soil-restoration curve-number method (curve number credit or TR-55 ' +
-    'condition) is chosen on the Site &amp; Scenarios tab.</p>' +
+    '<p class="hint" style="margin-top:8px">The soil-restoration curve-number method (TR-55 condition, the default, or ' +
+    'curve number credit) is chosen on the Methods card.</p>' +
     cite('Sources — Impervious %: NRCS TR-55 cover descriptions. Condition basis: ISWMM Ch. 5-S6, ' +
       'Section H (p. 15).') +
     '</div>';
@@ -2115,8 +2127,10 @@ TR55.UI.buildAssumptionsPanel = function () {
   // Assumed values for the guided walk-throughs (no Iowa data yet)
   var as = c.assumed || {};
   html += '<div class="card"><h3>Assumed values (no Iowa data yet)</h3>' +
-    '<p class="hint" style="margin-bottom:10px">Starting values for the Guided design tab: the roof area per lot that splits ' +
-    'residential lots into roofs and streets, drives and walks, and the disconnection and rainwater reuse walk-throughs. ' +
+    '<p class="hint" style="margin-bottom:10px">Starting values for the Guided design tab: the street right-of-way and roof area ' +
+    'per lot that split residential lots into roofs, streets, and drives, walks and parking (TR-55 does not say whether its lot ' +
+    'percentages include streets; they are commonly read to include local streets and walks), and the disconnection and ' +
+    'rainwater reuse walk-throughs. ' +
     'Each can also be changed in the walk-through.</p><div class="form-row">' +
     TR55.UI.ASSUMED.map(function (x) {
       return '<div class="form-group"><label for="cfg-as-' + x[0] + '">' + x[1] + '</label>' + num('cfg-as-' + x[0], as[x[0]], x[2]) + '</div>';
@@ -2418,14 +2432,18 @@ TR55.UI.runValidation = function () {
   }
 
   // BMP: Soil Quality Restoration — pervious CN credit scaled by pervious fraction
-  check('SQR Open space Good B, ≥8in (100% pervious): 61 −13 → 48',
+  // (ISWEP curve number credit method, pinned; the default is the TR-55 condition method).
+  var _basis0 = TR55.CONFIG.jurisdiction.openSpaceConditionBasis;
+  TR55.CONFIG.jurisdiction.openSpaceConditionBasis = 'credit';
+  check('SQR, curve number credit (ISWEP): Open space Good B, ≥8in (100% pervious): 61 −13 → 48',
     TR55.BMP.subareaCN('Open space — Good (grass >75%)', 'B', '8+ in').cn, 48, 0.001);
-  check('SQR Residential 1/4ac B, 4–8in: 75 → 70',
+  check('SQR, curve number credit (ISWEP): Residential 1/4ac B, 4–8in: 75 → 70',
     TR55.BMP.subareaCN('Residential 1/4 acre (38% imp)', 'B', '4-8 in').cn, 70, 0.001);
-  check('SQR Residential 1/4ac B, ≥8in: 75 → 67',
+  check('SQR, curve number credit (ISWEP): Residential 1/4ac B, ≥8in: 75 → 67',
     TR55.BMP.subareaCN('Residential 1/4 acre (38% imp)', 'B', '8+ in').cn, 67, 0.001);
   check('SQR not applied to impervious (CN stays 98)',
     TR55.BMP.subareaCN('Impervious (paved, roofs)', 'B', '8+ in').cn, 98, 0.001);
+  TR55.CONFIG.jurisdiction.openSpaceConditionBasis = _basis0;
 
   // Jurisdiction: condition-basis CN model and impervious override default
   var _basis = TR55.CONFIG.jurisdiction.openSpaceConditionBasis;
@@ -2664,6 +2682,7 @@ TR55.UI.guidedValidation = function (check, results, C) {
   C.topsoil.somPercent = 5; C.topsoil.capacityPerInch['Silt loam'][5] = 0.28;
   C.topsoil.sqrDepthInches = { 'None': 0, '4-8 in': 4, '8+ in': 8 }; C.topsoil.adjacentDivisorIn = 1.1875;
   C.methods.soilStorageCredit = 'routed'; C.methods.treeMethod = 'flat';
+  C.assumed.streetSharePct = 20; C.assumed.streetPavedPct = 60;
   C.treePlanting.deciduousVolumeCf = 10; C.treePlanting.evergreenVolumeCf = 20; C.treePlanting.preservedVolumeCf = 20;
   C.rainfall.climateFactor = 1; C.rainfall.proposedFactor = 1;
   TR55.RETURN_PERIODS.forEach(function (rp) { C.rainfall.climateUpliftPct[rp] = 0; });
@@ -3034,25 +3053,35 @@ TR55.UI.guidedLinkValidation = function (check, results, C) {
     return o;
   };
 
-  // 10 ac of 1/4-acre lots: 10 ÷ 0.25 = 40 lots; roofs 40 × 2,200 sf = 88,000 sf = 2.02 ac;
-  // streets, drives and walks 3.80 − 2.02 = 1.78 ac.
+  // 10 ac of 1/4-acre lots, 20% street right-of-way: (10 − 2) ÷ 0.25 = 32 lots; roofs 32 × 2,200 sf = 70,400 sf = 1.62 ac;
+  // streets 2 ac × 60% = 1.2 ac; drives, walks and parking 3.80 − 1.62 − 1.20 = 0.98 ac.
   var L1 = G.landUse(site([G.newArea({ area: 10, hsg: 'B', dev: LOT })])).areas[0];
-  check('Lots: 10 ac of 1/4-acre lots = 40 lots', L1.lots, 40, 1e-12);
-  check('Lots: roofs 40 × 2,200 sf = 2.02 ac', L1.roofs, 88000 / 43560, 1e-9);
-  check('Lots: streets, drives and walks 3.80 − 2.02 = 1.78 ac', L1.streets, 3.8 - 88000 / 43560, 1e-9);
+  check('Lots: 10 ac of 1/4-acre lots with 20% street right-of-way = 32 lots', L1.lots, 32, 1e-12);
+  check('Lots: roofs 32 × 2,200 sf = 1.62 ac', L1.roofs, 70400 / 43560, 1e-9);
+  check('Lots: streets = 2 ac right-of-way × 60% paved = 1.2 ac', L1.streets, 1.2, 1e-9);
+  check('Lots: drives, walks and parking 3.80 − 1.62 − 1.20 = 0.98 ac; total impervious stays 3.8 ac', L1.drives + L1.roofs + L1.streets, 3.8, 1e-9);
+  check('Lots: drives, walks and parking = 0.98 ac', L1.drives, 3.8 - 70400 / 43560 - 1.2, 1e-9);
   var Lc = G.landUse(site([G.newArea({ area: 10, hsg: 'B', dev: 'Commercial (85% imp)', roofAc: 3 })])).areas[0];
-  results.push({ name: 'Commercial area with 3 ac of roofs entered: 8.5 ac roofs and pavement = 3 ac roofs + 5.5 ac other pavement',
-    pass: Lc.lots === null && Math.abs(Lc.roofs - 3) < 1e-12 && Math.abs(Lc.streets - 5.5) < 1e-9, actual: Lc.streets, expected: 5.5 });
+  results.push({ name: 'Commercial area with 3 ac of roofs entered: 8.5 ac impervious = 3 ac roofs + 5.5 ac drives, walks and parking (no streets)',
+    pass: Lc.lots === null && Math.abs(Lc.roofs - 3) < 1e-12 && Math.abs(Lc.drives - 5.5) < 1e-9 && Lc.streets === 0, actual: Lc.drives, expected: 5.5 });
 
-  // Disconnection cap: 100,000 sf of roofs entered on the 88,000 sf of roofs in the area.
+  // Disconnection cap: 100,000 sf of roofs entered on the 70,400 sf of roofs in the area.
   var Ld = G.landUse(site([G.newArea({ area: 10, hsg: 'B', dev: LOT, sqrAc: 5 })], { discRoofSf: 100000, discRecvAc: 2 }));
-  results.push({ name: 'Disconnection capped at the area\'s roofs: 100,000 sf entered, 88,000 sf used, with a warning',
-    pass: Math.abs(Ld.discImpSf - 88000) < 1e-6 && Ld.warn.some(function (w) { return /Disconnected roofs/.test(w); }),
-    actual: Ld.discImpSf, expected: 88000 });
+  results.push({ name: 'Disconnection capped at the area\'s roofs: 100,000 sf entered, 70,400 sf used, with a warning',
+    pass: Math.abs(Ld.discImpSf - 70400) < 1e-6 && Ld.warn.some(function (w) { return /Disconnected roofs/.test(w); }),
+    actual: Ld.discImpSf, expected: 70400 });
   var dCap = G.discEstimate({ buildings: 50, roofSf: 2200, downspouts: 4, pctToLawn: 100, paved: 0, pavedSf: 0, pathFt: 25, widthFt: 10,
     restoredAc: 5, roofCapSf: 88000 });
   results.push({ name: 'Disconnection walk-through capped at the area\'s roofs: 50 × 2,200 sf = 110,000 sf, 88,000 sf used',
     pass: dCap.roofCapped && Math.abs(dCap.roofSf - 88000) < 1e-9, actual: dCap.roofSf, expected: 88000 });
+  // Pavement disconnection: drives, walks and parking only (0.98 ac = 42,856 sf), unless streets drain to swales.
+  var drSf = (3.8 - 70400 / 43560 - 1.2) * 43560;
+  var Lp = G.landUse(site([G.newArea({ area: 10, hsg: 'B', dev: LOT, sqrAc: 5 })], { discPavedSf: 80000, discRecvAc: 3 }));
+  var Lp2 = G.landUse(site([G.newArea({ area: 10, hsg: 'B', dev: LOT, sqrAc: 5 })], { discPavedSf: 80000, discRecvAc: 3, streetsToSwale: true }));
+  results.push({ name: 'Pavement disconnection excludes streets: 80,000 sf entered, ' + TR55.UI.formatNum(drSf) + ' sf of drives, walks and parking used; ' +
+    'with "streets drain to swales" ticked, 80,000 sf (within drives + 52,272 sf of streets)',
+    pass: Math.abs(Lp.discImpSf - drSf) < 1e-6 && Lp.warn.some(function (w) { return /Streets drain to the storm sewer/.test(w); }) &&
+      Math.abs(Lp2.discImpSf - 80000) < 1e-6, actual: Lp.discImpSf, expected: drSf });
 
   if (!G._ready || !$('gd-example')) return;
   var form0 = G.formState(), walk0 = TR55.UI.saveGuidedWalks(), step0 = G.step;
@@ -3080,18 +3109,18 @@ TR55.UI.guidedLinkValidation = function (check, results, C) {
     // Step 4 prefill from step 1: 10 ac of 1/4-acre lots → 40 buildings of 2,200 sf.
     box('dev').value = LOT; box('dev').dispatchEvent(new Event('change', { bubbles: true }));
     type($('gd-roof-lot'), 2200);
-    var pre1 = $('gd-de-n').value === '40' && $('gd-de-roof').value === '2200' &&
-      /about 40 lots, 2\.02 ac of roofs and 1\.78 ac of streets/.test($('gd-disc-from1').textContent);
+    var pre1 = $('gd-de-n').value === '32' && $('gd-de-roof').value === '2200' &&
+      /about 32 lots, 1\.62 ac of roofs, 1\.20 ac of streets and 0\.98 ac of drives/.test($('gd-disc-from1').textContent);
     type(box('area'), 5);
-    var pre2 = $('gd-de-n').value === '20';
-    results.push({ name: 'Step 4 prefill from step 1: 40 lots × 2,200 sf, and 20 lots when the area changes to 5 ac',
-      pass: pre1 && pre2, actual: parseFloat($('gd-de-n').value), expected: 20 });
+    var pre2 = $('gd-de-n').value === '16';
+    results.push({ name: 'Step 4 prefill from step 1: 32 lots × 2,200 sf (20% streets), and 16 lots when the area changes to 5 ac',
+      pass: pre1 && pre2, actual: parseFloat($('gd-de-n').value), expected: 16 });
     type($('gd-de-n'), 25);
     type(box('area'), 10);
     var kept = $('gd-de-n').value === '25';
     type($('gd-de-n'), '');
-    results.push({ name: 'Step 4 prefill: a number the user typed (25) is kept when step 1 changes; emptying the box follows step 1 again (40)',
-      pass: kept && $('gd-de-n').value === '40', actual: parseFloat($('gd-de-n').value), expected: 40 });
+    results.push({ name: 'Step 4 prefill: a number the user typed (25) is kept when step 1 changes; emptying the box follows step 1 again (32)',
+      pass: kept && $('gd-de-n').value === '32', actual: parseFloat($('gd-de-n').value), expected: 32 });
 
     // Load example reproduces the worked example on Site design practices.
     G.loadExample({ quiet: true });
@@ -3102,6 +3131,109 @@ TR55.UI.guidedLinkValidation = function (check, results, C) {
     results.push({ name: 'Load example: the tally shows 11,389 cf still to treat',
       pass: $('gd-t-wqv').textContent === '11,389 cf', actual: parseFloat($('gd-t-wqv').textContent.replace(/,/g, '')), expected: 11389 });
   } finally {
+    G.fill(form0, { quiet: true });
+    TR55.UI.restoreGuidedWalks(walk0);
+    G.go(step0, false);
+  }
+  TR55.UI.guidedReportValidation(check, results, C);
+};
+
+// Tests for the 2026-12-07 round: default methods, helpers, streets, report and spreadsheet.
+TR55.UI.guidedReportValidation = function (check, results, C) {
+  var G = TR55.Guided;
+  var $ = function (id) { return document.getElementById(id); };
+  var D = TR55.DEFAULT_METHODS;
+  var mFirst = function (name) { var r = document.querySelector('#methods-container input[name="' + name + '"]'); return r ? r.value : ''; };
+  var mLabel = function (name) { var r = document.querySelector('#methods-container input[name="' + name + '"]'); return r ? r.parentNode.textContent : ''; };
+  results.push({ name: 'Default methods are the IDALS ones: TR-55 condition curve numbers and the 7.04 canopy tree credit, listed first and labeled default',
+    pass: D.soilBasis === 'condition' && D.treeMethod === 'canopy' && mFirst('m-soil') === 'condition' && mFirst('m-tree') === 'canopy' &&
+      /default: IDALS/.test(mLabel('m-soil')) && /default: IDALS/.test(mLabel('m-tree')), actual: 0, expected: 0 });
+
+  if (!G || !G._ready || !$('gd-example')) return;
+  var form0 = G.formState(), walk0 = TR55.UI.saveGuidedWalks(), step0 = G.step;
+  var basis0 = C.jurisdiction.openSpaceConditionBasis, tree0 = C.methods.treeMethod, roof0 = C.assumed.roofSf;
+  var box = function (k) { return document.querySelector('#tab-guided [data-a="0"][data-k="' + k + '"]'); };
+  try {
+    // Load example under the default (IDALS) methods: the page's curve numbers 85.7 and 73.9.
+    C.jurisdiction.openSpaceConditionBasis = D.soilBasis; C.methods.treeMethod = D.treeMethod;
+    G.loadExample({ quiet: true });
+    var run = G.compute(G.read());
+    check('Default methods, Load example: curve numbers 85.7 conventional and 73.9 this design (as on the page)',
+      run.entries[1].res.CN + run.entries[2].res.CN, 85.65 + 73.85, 1e-9);
+    // ISWEP methods reproduce the earlier defaults: lawn one soil group worse (C, 74) and restored lawn 61 − 13 = 48.
+    C.jurisdiction.openSpaceConditionBasis = 'credit'; C.methods.treeMethod = 'flat';
+    var runI = G.compute(G.read());
+    check('ISWEP methods, Load example: conventional curve number (3.5 × 98 + 6.5 × 74) / 10 = 82.4', runI.entries[1].res.CN, 82.4, 1e-9);
+    check('ISWEP methods, Load example: this design (3.5 × 98 + 5.5 × 48 + 1 × 60) / 10 = 66.7', runI.entries[2].res.CN, 66.7, 1e-9);
+    check('ISWEP flat tree credit: 4 deciduous + 2 evergreen = 80 cf',
+      TR55.Canopy.scenarioTreeCredit({ newDeciduous: 4, newEvergreen: 2 }), 80, 1e-12);
+    C.methods.treeMethod = 'canopy';
+    check('Default 7.04 canopy credit: 10 medium deciduous = 10 × 0.14/12 × 490 = 57.2 cf',
+      TR55.Canopy.scenarioTreeCredit({ newDeciduous: 10, sizeDeciduous: 'medium' }), 10 * 0.14 / 12 * 490, 1e-9);
+    C.jurisdiction.openSpaceConditionBasis = D.soilBasis;
+
+    // Spreadsheet: every section and the worked example's WQv.
+    var csv = G.csv();
+    var secs = ['Project', 'Rainfall', 'Site areas', 'Site design measures', 'Practices', 'Methods and assumptions', 'Results'];
+    var missing = secs.filter(function (t) { return csv.split('\r\n').indexOf(t) < 0; });
+    results.push({ name: 'Spreadsheet (CSV) has each section (' + secs.join(', ') + ') and the worked example WQv 29834 and 16562 cf' +
+      (missing.length ? ' (missing: ' + missing.join(', ') + ')' : ''),
+      pass: !missing.length && /Water quality volume \(WQv\),cf,,29834,16562/.test(csv), actual: missing.length, expected: 0 });
+
+    // Report: a changed assumed value is listed as changed.
+    C.assumed.roofSf = 2500;
+    var rep = G.reportData();
+    var row = rep.assumptions.filter(function (x) { return /Roof area per house/.test(x.name); })[0];
+    var html = G.reportHtml(rep);
+    results.push({ name: 'Report lists a changed assumed value (roof area per house 2,500 sf) as changed',
+      pass: !!row && row.status === 'changed' && row.value === 2500 && /Roof area per house or lot \(sf\)<\/th><td>2,500<\/td><td>2,200<\/td><td[^>]*>[^<]*<\/td><td class="l"><strong class="rp-chg">changed/.test(html),
+      actual: row ? row.value : 0, expected: 2500 });
+    C.assumed.roofSf = roof0;
+
+    // Helpers: answering does not change the select; "Use this" does.
+    var pick = function (name, v) {
+      var r = document.querySelector('input[name="' + name + '"][value="' + v + '"]');
+      r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+    G.clear();
+    $('gd-hc-hsg-box').open = true; $('gd-hc-cover-box').open = true; $('gd-hc-woods-box').open = true;
+    pick('gd-hc-hsg-g', 'B/D'); pick('gd-hc-hsg-d', 'no');
+    pick('gd-hc-cover-u', 'pasture'); pick('gd-hc-cover-cp', 'fair');
+    var woods0 = $('gd-woods-cond').value;
+    pick('gd-hc-woods-l', 'good');
+    var before = box('hsg').value === '' && box('existing').value === '' && $('gd-woods-cond').value === woods0;
+    $('gd-hc-hsg-use').click(); $('gd-hc-cover-use').click(); $('gd-hc-woods-use').click();
+    results.push({ name: 'Help me choose: answers leave the selects unchanged; "Use this" sets soil group D (B/D, not drained), Pasture — Fair, woods Good',
+      pass: before && box('hsg').value === 'D' && box('existing').value === 'Pasture — Fair' && $('gd-woods-cond').value === 'Good',
+      actual: before ? 1 : 0, expected: 1 });
+    var dv = G.devChoice({ build: 'houses', lots: 30, ac: 8 });
+    results.push({ name: 'Help me choose development type: 30 lots on 8 ac (0.27 ac average) = 1/4-acre lots',
+      pass: dv && dv.value === 'Residential 1/4 acre (38% imp)', actual: 0, expected: 0 });
+
+    // Streets: WQv by source adds up, and the street choice adds a practice row that the accounting credits.
+    G.fill({ county: '__builtin', areas: [{ area: 10, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'Residential 1/4 acre (38% imp)', sqrAc: 3 }],
+      tcPre: 30, tcPost: 15, sqrDepth: '8+ in', discRoofSf: 20000, discPavedSf: 5000, discRecvAc: 1.5, roofSfPerLot: 2200, roofLotUser: true }, { resetWalks: true });
+    var src = G.wqvBySource(G._last.acc);
+    var sum = src.rows.reduce(function (t, x) { return t + x.cf; }, 0);
+    check('WQv by source (roofs, streets, drives, lawn, disconnected) adds up to the WQv', sum, src.total, 1e-9);
+    var before2 = G._last.acc.design.acct.stillNeeded;
+    $('gd-street-dest').value = 'curbcut'; $('gd-street-dest').dispatchEvent(new Event('change', { bubbles: true }));
+    var tr = G.streetRow();
+    var rowOk = !!tr && tr.querySelector('.pr-type').value === 'bioretention' && Math.abs(parseFloat(tr.querySelector('.pr-area').value) - 2) < 1e-9;
+    G.useStreetVolume();
+    var sw = TR55.WQ.wqvCf(2, 60);
+    var pr = G._last.acc.design.acct.practices.filter(function (r) { return r.type === 'bioretention'; })[0];
+    results.push({ name: 'Street runoff to curb-cut bioretention: adds a row draining the 2 ac street right-of-way (60% paved); its volume (' +
+      TR55.UI.formatNum(sw, 0) + ' cf) is credited and the WQv still to treat drops by that much',
+      pass: rowOk && !!pr && Math.abs(pr.treated - sw) < 1 && Math.abs(before2 - G._last.acc.design.acct.stillNeeded - sw) < 1,
+      actual: pr ? pr.treated : 0, expected: sw });
+    $('gd-street-dest').value = 'none'; $('gd-street-dest').dispatchEvent(new Event('change', { bubbles: true }));
+    results.push({ name: 'Street runoff "Not treated on this site" removes the street row and says the street WQv stays in the total',
+      pass: !G.streetRow() && /not treated on this site/.test($('gd-street-out').textContent), actual: 0, expected: 0 });
+  } finally {
+    C.jurisdiction.openSpaceConditionBasis = basis0; C.methods.treeMethod = tree0; C.assumed.roofSf = roof0;
+    ['hsg', 'cover', 'woods'].forEach(function (k) { $('gd-hc-' + k + '-box').open = false; $('gd-hc-' + k + '-msg').textContent = ''; });
+    document.querySelectorAll('#tab-guided .gd-choose input[type=radio]').forEach(function (r) { r.checked = false; });
     G.fill(form0, { quiet: true });
     TR55.UI.restoreGuidedWalks(walk0);
     G.go(step0, false);

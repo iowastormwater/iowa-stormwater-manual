@@ -1,0 +1,426 @@
+/**
+ * Guided design: reviewer report (print) and spreadsheet export (CSV).
+ *
+ * Both come from one data object, G.reportData(), built from the guided
+ * answers, the same run as the Summary (G.compute), the method choices and
+ * every assumed or changed value. G.print fills #gd-report and prints it;
+ * G.csv returns the spreadsheet text and G.downloadCsv saves it.
+ * Loaded after guided.js.
+ */
+(function () {
+  'use strict';
+  var G = TR55.Guided;
+  var $ = function (id) { return document.getElementById(id); };
+  var f = function (n, d) { return TR55.UI.formatNum(n, d || 0); };
+  var esc = function (t) { return String(t === undefined || t === null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+  var strip = function (h) { var d = document.createElement('div'); d.innerHTML = h; return (d.textContent || '').replace(/\s+/g, ' ').trim(); };
+  var round = function (v, d) { var p = Math.pow(10, d || 0); return Math.round(v * p) / p; };
+
+  // ---------------------------------------------------------------------------
+  // Method choices, marked default or changed
+  // ---------------------------------------------------------------------------
+  /** The method choices in use: [{ name, choice, short, isDefault, source }]. */
+  G.methodList = function () {
+    var c = TR55.CONFIG, m = c.methods, D = TR55.DEFAULT_METHODS || {};
+    var base = TR55.UI._defaultConfig || c;
+    var original = m.volumeRule === 'original', local = m.revDepthOption === 'local';
+    var cond = (c.jurisdiction.openSpaceConditionBasis || 'credit') === 'condition';
+    var canopy = m.treeMethod === 'canopy', routed = (m.soilStorageCredit || 'routed') !== 'all';
+    var sr = c.soilRestoration.perviousCnCredit;
+    return [
+      { name: 'Recharge and water quality volume', isDefault: m.volumeRule === D.volumeRule && m.revDepthOption === D.revDepthOption,
+        choice: original ? 'Rev ' + c.unifiedSizing.revDepth + ' in and RRv ' + c.unifiedSizing.rrvDepth + ' in, both from Rv (ISWEP calculator)'
+          : 'ISWMM 3.01: Rev = ' + c.unifiedSizing.revImperviousFactor + ' × impervious area × ' + TR55.WQ.iswmmRevDepth() + ' in' + (local ? ' (local option)' : ''),
+        short: original ? 'Rev and RRv from Rv (ISWEP calculator)' : 'ISWMM 3.01 volumes (Rev ' + TR55.WQ.iswmmRevDepth() + ' in)',
+        source: original ? 'ISWEP Stormwater BMP Comparison Calculator' : 'ISWMM 3.01' },
+      { name: 'Soil restoration curve numbers', isDefault: (cond ? 'condition' : 'credit') === D.soilBasis,
+        choice: cond ? 'TR-55 condition: lawn is poor / fair / good open space by restoration depth (none / 4–8 in / 8 in or more)'
+          : 'Curve number credit: ' + sr['4-8 in'] + ' / ' + sr['8+ in'] + ' points off the lawn part; unrestored lawn one soil group worse',
+        short: cond ? 'TR-55 condition curve numbers' : 'curve number credit (ISWEP calculator)',
+        source: cond ? 'IDALS design checklists; ISWMM 7.03' : 'ISWEP Stormwater BMP Comparison Calculator' },
+      { name: 'Tree credit', isDefault: m.treeMethod === D.treeMethod,
+        choice: canopy ? 'Canopy interception: Ic × mature canopy area, trees within ' + TR55.Manual.valueText('tree_credit_max_distance_ft', 20, 'ft') + ' of roofs or pavement'
+          : 'Flat credit: ' + c.treePlanting.deciduousVolumeCf + ' cf per deciduous tree, ' + c.treePlanting.evergreenVolumeCf + ' cf per evergreen',
+        short: canopy ? '7.04 canopy tree credit' : 'flat tree credit (ISWEP calculator)',
+        source: canopy ? 'IDALS; ISWMM 7.04 appendix A' : 'ISWEP Stormwater BMP Comparison Calculator' },
+      { name: 'Soil storage credit', isDefault: (routed ? 'routed' : 'all') === D.soilStorageCredit,
+        choice: routed ? 'Only for roofs and pavement routed onto restored soil' : 'All surplus storage in restored soil on the site',
+        short: routed ? 'soil storage credited only where runoff is routed onto it' : 'all surplus soil storage credited (ISWEP calculator)',
+        source: routed ? 'ISWMM 7.03; disconnection method (proposed)' : 'ISWEP Stormwater BMP Comparison Calculator' },
+      { name: 'Pretreatment credit cap', isDefault: m.pretreatCapPct === base.methods.pretreatCapPct,
+        choice: m.pretreatCapPct + '% of the WQv of its area', short: 'pretreatment cap ' + m.pretreatCapPct + '%', source: 'ISWMM 5.01 (C-060 open)' }
+    ];
+  };
+
+  // ---------------------------------------------------------------------------
+  // Assumed values and values changed from the register or the defaults
+  // ---------------------------------------------------------------------------
+  // Paths reported elsewhere in the report (methods, organic matter) or not used by the guided mode.
+  var SKIP = /^(methods\.(volumeRule|revDepthOption|treeMethod|soilStorageCredit)|jurisdiction\.openSpaceConditionBasis|topsoil\.somPercent|assumed\.)/;
+  var LABELS = {
+    'soilRestoration.perviousCnCredit.4-8 in': 'Curve number credit, 4–8 in (points)',
+    'soilRestoration.perviousCnCredit.8+ in': 'Curve number credit, 8 in or more (points)',
+    'soilRestoration.minCN': 'Lowest curve number after restoration',
+    'methods.pretreatCapPct': 'Pretreatment credit cap (% of its WQv)',
+    'methods.minTreatmentPct': 'Minimum share of its WQv a practice should treat (%)',
+    'topsoil.texture': 'Restored topsoil texture',
+    'unifiedSizing.revDepth': 'Recharge depth, ISWEP method (in)',
+    'unifiedSizing.rrvDepth': 'Runoff reduction depth, ISWEP method (in)',
+    'rainfall.climateFactor': 'Rainfall multiplier, all scenarios',
+    'rainfall.proposedFactor': 'Rainfall multiplier, after development'
+  };
+  function flatten(o, pre, out) {
+    for (var k in o) {
+      var p = pre ? pre + '.' + k : k, v = o[k];
+      if (v !== null && typeof v === 'object') flatten(v, p, out);
+      else out[p] = v;
+    }
+    return out;
+  }
+  function labelFor(path) {
+    if (LABELS[path]) return LABELS[path];
+    var hit = null;
+    (TR55.Manual.MAP || []).forEach(function (m) {
+      (m.paths || []).forEach(function (pp) { if (pp.join('.') === path) hit = m.use; });
+    });
+    if (hit) return hit;
+    var imp = /^jurisdiction\.imperviousPct\.(.*)$/.exec(path);
+    if (imp) return 'Impervious %: ' + TR55.UI.devTypeLabel(imp[1]);
+    var up = /^rainfall\.climateUpliftPct\.(.*)$/.exec(path);
+    if (up) return 'Climate uplift, ' + up[1] + ' (%)';
+    return path;
+  }
+  function fromRegister(path) {
+    var a = TR55.Manual.applied || {}, hit = false;
+    (TR55.Manual.MAP || []).forEach(function (m) {
+      if (!a[m.id]) return;
+      (m.paths || []).forEach(function (pp) { if (pp.join('.') === path) hit = true; });
+    });
+    return hit;
+  }
+
+  /**
+   * Assumed values (always listed) and every other value that differs from the
+   * design values register or the calculator's defaults.
+   * [{ name, value, base, status: 'default' | 'changed', source }]
+   */
+  G.assumptionList = function (inp) {
+    var c = TR55.CONFIG, base = TR55.UI._defaultConfig || c, out = [];
+    var asNow = c.assumed || {}, asBase = base.assumed || {};
+    (TR55.UI.ASSUMED || []).forEach(function (x) {
+      var v = asNow[x[0]], b = asBase[x[0]] !== undefined ? asBase[x[0]] : G.ASSUMED_DEFAULTS[x[0]];
+      out.push({ name: x[1], value: v, base: b, status: +v === +b ? 'default' : 'changed', source: 'Assumed (no Iowa data yet)' });
+    });
+    if (inp && $('gd-roof-lot') && $('gd-roof-lot').dataset.user === '1' && inp.areas.some(function (a) { return !!G.LOT_AC[a.dev]; })) {
+      out.push({ name: 'Roof area per lot, typed in step 1 (sf)', value: inp.roofSfPerLot, base: asNow.roofSf, status: 'changed', source: 'Step 1' });
+    }
+    var now = flatten(c, '', {}), was = flatten(base, '', {});
+    Object.keys(now).forEach(function (p) {
+      if (SKIP.test(p) || was[p] === undefined || now[p] === was[p]) return;
+      out.push({ name: labelFor(p), value: now[p], base: was[p], status: 'changed',
+        source: fromRegister(p) ? 'Design values register' : 'Calculator default' });
+    });
+    return out;
+  };
+
+  // ---------------------------------------------------------------------------
+  // Results rows (shared with the Summary)
+  // ---------------------------------------------------------------------------
+  /** Rows for the results table: { group } or { label, note, e, c, d, dec, unit }. */
+  G.summaryRows = function (out) {
+    var pre = out.entries[0], conv = out.entries[1], des = out.entries[2];
+    var cA = conv.acct, dA = des.acct;
+    var needC = conv.savings.practiceNeedWith, needD = des.savings.practiceNeedWith;
+    var revC = Math.max(0, cA.revRequired - cA.retainedCf);
+    var revD = Math.max(0, des.savings.withSD.revRequired - des.savings.withSD.retainedCf);
+    var per = function (e, rp, k) { var p = e.res.periods[rp]; return p ? (k === 'vol' ? p.vol.cubicFeet : p[k]) : null; };
+    var det = function (e, rp) { return TR55.UI.detentionCf(e, pre.res.periods[rp], rp); };
+    var rows = [];
+    var row = function (label, e, c, d, dec, unit, note) { rows.push({ label: label, e: e, c: c, d: d, dec: dec, unit: unit, note: note || '' }); };
+    rows.push({ group: 'Small storms: water quality and recharge' });
+    row('Water quality volume (WQv)', null, cA.wqvRequired, dA.wqvRequired, 0, 'cf', f(cA.effImpPct) + '% vs ' + f(dA.effImpPct) + '% effective impervious');
+    row('Recharge volume (Rev)', null, cA.revRequired, dA.revRequired, 0, 'cf');
+    row('Volume practices must treat', null, needC, needD, 0, 'cf', 'WQv left after site design');
+    row('Recharge volume practices must keep', null, revC, revD, 0, 'cf');
+    if (dA.practices.length) row('Still to treat after your practices', null, needC, dA.stillNeeded, 0, 'cf', 'conventional has no practices entered');
+    rows.push({ group: 'Larger storms: runoff and peak flow' });
+    row('Curve number', pre.res.CN, conv.res.CN, des.res.CN, 1, '');
+    row('1-year runoff volume', per(pre, '1-yr', 'vol'), per(conv, '1-yr', 'vol'), per(des, '1-yr', 'vol'), 0, 'cf', f(per(conv, '1-yr', 'P'), 2) + ' in of rain');
+    row('1-year peak flow', per(pre, '1-yr', 'qp'), per(conv, '1-yr', 'qp'), per(des, '1-yr', 'qp'), 1, 'cfs');
+    row('10-year runoff volume', per(pre, '10-yr', 'vol'), per(conv, '10-yr', 'vol'), per(des, '10-yr', 'vol'), 0, 'cf', f(per(conv, '10-yr', 'P'), 2) + ' in of rain');
+    row('10-year peak flow', per(pre, '10-yr', 'qp'), per(conv, '10-yr', 'qp'), per(des, '10-yr', 'qp'), 1, 'cfs');
+    row('Detention storage to hold the 10-year peak to existing', null, det(conv, '10-yr'), det(des, '10-yr'), 0, 'cf', 'screening estimate (TR-55 Ch. 6)');
+    if (pre.res.periods['100-yr']) row('Detention storage, 100-year', null, det(conv, '100-yr'), det(des, '100-yr'), 0, 'cf');
+    return rows;
+  };
+
+  // ---------------------------------------------------------------------------
+  // Report data
+  // ---------------------------------------------------------------------------
+  function today() {
+    var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  /** Everything the report and the spreadsheet show, or null while step 1 is incomplete. */
+  G.reportData = function (inp) {
+    inp = inp || G.read();
+    var miss = G.missing(inp).summary;
+    if (miss.length) return null;
+    var out = G.compute(inp);
+    var pre = out.entries[0], conv = out.entries[1], des = out.entries[2];
+    if (!pre.res || !conv.res || !des.res) return null;
+    var L = out.built.land, c = TR55.CONFIG, tp = c.treePlanting;
+    var multi = inp.areas.length > 1;
+    var cSel = $('gd-county');
+    var D = {
+      project: { name: inp.name || '', date: today(), version: TR55.VERSION || '',
+        county: cSel ? cSel.options[cSel.selectedIndex].textContent : '', storm: inp.stormType },
+      rainfall: TR55.RETURN_PERIODS.filter(function (rp) { return inp.rainfall[rp] !== undefined && inp.rainfall[rp] !== ''; })
+        .map(function (rp) { return { rp: rp, depth: +inp.rainfall[rp] }; }),
+      areas: [], measures: [], practices: [], warnings: [],
+      methods: G.methodList(), assumptions: G.assumptionList(inp), results: G.summaryRows(out),
+      tc: { pre: inp.tcPre, post: inp.tcPost }
+    };
+    inp.areas.forEach(function (a, i) {
+      var la = L.areas[i];
+      D.areas.push({ name: G.areaLabel(a, i), area: a.area, hsg: a.hsg, existing: a.existing,
+        dev: a.dev === 'none' ? 'Not developed (kept as is)' : a.dev === 'manual' ? 'Impervious area entered' : TR55.UI.devTypeLabel(a.dev) + ' (' + la.pct + '% impervious)',
+        imp: la.imp, roofs: la.roofs, streets: la.streets, drives: la.drives, lots: la.lots, lawn: la.lawn,
+        woods: a.woodsAc, prairie: a.prairieAc, wetland: a.wetlandAc, buffer: a.bufferAc, restored: la.sqr, prairieConv: la.pc });
+    });
+    var m = function (group, item, value, unit, note) { D.measures.push({ group: group, item: item, value: value, unit: unit || '', note: note || '' }); };
+    var P = 'proposed';
+    if (L.protectedAc > 0) {
+      m('Natural areas kept', 'Woods kept', inp.woodsAc, 'ac', P);
+      if (inp.woodsAc > 0) m('Natural areas kept', 'Woods condition', inp.woodsCond + (inp.tsi ? ', good after timber stand improvement' : ''), '', inp.tsi ? P : '');
+      if (inp.prairieAc) m('Natural areas kept', 'Prairie or meadow kept', inp.prairieAc, 'ac', P);
+      if (inp.wetlandAc) m('Natural areas kept', 'Wetland kept', inp.wetlandAc, 'ac', P);
+      if (inp.bufferAc) m('Natural areas kept', 'Stream buffer kept', inp.bufferAc, 'ac', P);
+    }
+    m('Soil quality restoration', 'Lawn and open space restored', L.sqr, 'ac', 'of ' + f(L.lawn, 2) + ' ac of lawn');
+    m('Soil quality restoration', 'Restored topsoil depth', TR55.UI.RESTORE_LABEL[inp.sqrDepth] || inp.sqrDepth, '');
+    m('Soil quality restoration', 'Organic matter of restored topsoil', c.topsoil.somPercent, '%');
+    if (L.pc > 0) m('Soil quality restoration', 'Converted to native prairie', L.pc, 'ac', P);
+    if (inp.newDecid || inp.newEver || inp.preservedTrees) {
+      var canopy = c.methods.treeMethod === 'canopy';
+      var sz = function (k) { var z = TR55.TREE_SIZES.filter(function (t) { return t.key === k; })[0]; return z ? z.label.toLowerCase() : k; };
+      m('Trees', 'New deciduous trees', inp.newDecid, '', canopy ? sz(inp.sizeDecid) + ' (' + f(tp.canopySf[inp.sizeDecid]) + ' sf canopy)' : 'flat credit, ' + P);
+      m('Trees', 'New evergreen trees', inp.newEver, '', canopy ? sz(inp.sizeEver) + ' (' + f(tp.canopySf[inp.sizeEver]) + ' sf canopy)' : 'flat credit, ' + P);
+      m('Trees', 'Existing trees kept', inp.preservedTrees, '', tp.preservedVolumeCf + ' cf each, ' + P);
+      m('Trees', 'Tree credit', round(des.treeCreditCf || 0), 'cf', canopy ? 'trees within ' + TR55.Manual.valueText('tree_credit_max_distance_ft', 20, 'ft') + ' of roofs or pavement' : '');
+    }
+    var dsc = des.soilCredit && des.soilCredit.disc;
+    if (inp.discSf > 0) {
+      m('Disconnection', 'Roofs onto restored lawn', inp.discRoofSf, 'sf', P);
+      m('Disconnection', 'Drives, walks and parking onto restored lawn', inp.discPavedSf, 'sf', P);
+      m('Disconnection', 'Restored lawn the runoff crosses', inp.discRecvAc, 'ac', multi ? G.areaLabel(inp.areas[inp.discArea], inp.discArea) : '');
+      m('Disconnection', 'Layout meets the limits', inp.discOk ? 'yes' : 'no', '');
+      if (dsc) m('Disconnection', 'WQv held in the soil', round(dsc.heldWqvCf), 'cf', dsc.meetsLimits ? '' : 'not credited');
+    }
+    if (inp.rwhCf > 0) {
+      m('Rainwater reuse', 'Volume used between storms', inp.rwhCf, 'cf', 'counted as a reuse practice; credit method open (C-065)');
+      m('Rainwater reuse', 'Roof draining to the tank', inp.rwhRoofSf, 'sf');
+    }
+    des.acct.practices.forEach(function (r) {
+      if (r.guidedReuse) return;
+      D.practices.push({ type: r.label, area: r.area, impPct: r.impPct, volume: r.volume, credited: r.treated,
+        retains: r.retains ? 'yes' : 'no', note: [r.capped ? 'pretreatment cap' : '', r.belowMin ? 'below ' + c.methods.minTreatmentPct + '% of its WQv' : ''].filter(Boolean).join('; ') });
+    });
+    L.warn.forEach(function (w) { D.warnings.push(strip(w)); });
+    (des.acct.warnings || []).forEach(function (w) { D.warnings.push(strip(w)); });
+    D.practices.forEach(function (p, i) { if (p.note) D.warnings.push('Practice ' + (i + 1) + ' (' + p.type + '): ' + p.note + '.'); });
+    if (dsc && !dsc.meetsLimits) D.warnings.push('Disconnection not credited: the layout limits are not confirmed.');
+    D.sources = G.wqvBySource({ built: out.built, design: { acct: des.acct } });
+    var sd = $('gd-street-dest');
+    if (D.sources.rowAc > 0) {
+      m('Streets', 'Street right-of-way', D.sources.rowAc, 'ac', inp.streetSharePct + '% of residential lot areas (assumed)');
+      m('Streets', 'Street pavement', D.sources.streetPaveAc, 'ac', inp.streetPavedPct + '% of the right-of-way (assumed)');
+      m('Streets', 'Street runoff goes to', sd && sd.value ? sd.options[sd.selectedIndex].textContent : 'not chosen', '');
+      if (sd && sd.value === 'none') D.warnings.push('Street runoff is not treated on this site; its WQv stays in the total still to treat.');
+    }
+    var needC = conv.savings.practiceNeedWith, needD = des.savings.practiceNeedWith;
+    D.headline = { wqvConv: conv.acct.wqvRequired, wqvDesign: des.acct.wqvRequired, needConv: needC, needDesign: needD,
+      savedPct: needC > 0 ? (needC - needD) / needC * 100 : 0 };
+    return D;
+  };
+
+  // ---------------------------------------------------------------------------
+  // Printed report
+  // ---------------------------------------------------------------------------
+  var num = function (v, d) { return v === null || v === undefined || v === '' ? '—' : (typeof v === 'number' ? f(v, d) : esc(v)); };
+
+  G.reportHtml = function (D) {
+    var p = D.project;
+    var h = '<header class="rp-head"><div><h1>Site design report</h1><div class="rp-sub">Iowa Stormwater Management Manual: ' +
+      'Site design and BMP calculator, version ' + esc(p.version) + '</div></div>' +
+      '<table class="rp-kv"><tr><th>Project</th><td>' + (p.name ? esc(p.name) : '<span class="rp-blank">not named</span>') + '</td></tr>' +
+      '<tr><th>Date</th><td>' + p.date + '</td></tr><tr><th>Rainfall</th><td>' + esc(p.county) + '; storm type ' + esc(p.storm) + '</td></tr></table></header>';
+    h += '<p class="rp-note">Screening estimate for comparing site designs; not a routed design. Credits marked ' +
+      '<em>proposed</em> are drafts for committee review. Methods and values: see the tables below.</p>';
+    h += '<p class="rp-lead">Water quality volume: ' + f(D.headline.wqvConv) + ' cf conventional, ' + f(D.headline.wqvDesign) +
+      ' cf this design. Left for practices after site design: ' + f(D.headline.needDesign) + ' cf (' + f(D.headline.savedPct) +
+      '% less than conventional).</p>';
+
+    // Results
+    h += '<h2>Results</h2><table class="rp-t"><thead><tr><th class="l">Result</th><th>Existing</th><th>Conventional</th><th>This design</th></tr></thead><tbody>';
+    D.results.forEach(function (r) {
+      if (r.group) { h += '<tr class="rp-g"><th colspan="4" class="l">' + esc(r.group) + '</th></tr>'; return; }
+      var u = r.unit ? ' ' + r.unit : '';
+      var cell = function (v) { return v === null ? '—' : f(v, r.dec) + u; };
+      h += '<tr><th class="l">' + esc(r.label) + (r.note ? ' <span class="rp-n">(' + esc(r.note) + ')</span>' : '') + '</th><td>' +
+        cell(r.e) + '</td><td>' + cell(r.c) + '</td><td><strong>' + cell(r.d) + '</strong></td></tr>';
+    });
+    h += '</tbody></table>';
+
+    // WQv by source
+    h += '<h2>Water quality volume by source (this design, estimate)</h2><table class="rp-t"><thead><tr><th class="l">Source</th><th>Area (ac)</th><th>WQv (cf)</th><th>Share</th></tr></thead><tbody>' +
+      D.sources.rows.filter(function (x) { return x.ac > 1e-9 || x.key === 'pervious'; }).map(function (x) {
+        return '<tr><th class="l">' + esc(x.label) + '</th><td>' + f(x.ac, 2) + '</td><td>' + f(x.cf) + '</td><td>' + f(D.sources.total > 0 ? x.cf / D.sources.total * 100 : 0) + '%</td></tr>';
+      }).join('') + '</tbody></table>';
+
+    // Site
+    h += '<h2>Site</h2><p class="rp-p">24-hour rainfall (in): ' + D.rainfall.map(function (r) { return r.rp + ' ' + f(r.depth, 2); }).join(', ') +
+      '. Time of concentration: ' + f(D.tc.pre, 1) + ' min today, ' + f(D.tc.post, 1) + ' min after development.</p>';
+    h += '<table class="rp-t"><thead><tr><th class="l">Site area</th><th>Area (ac)</th><th>Soil group</th><th class="l">Land cover today</th>' +
+      '<th class="l">Development type</th><th>Impervious area (ac)</th><th>Roofs (ac)</th><th>Streets (ac)</th><th>Drives, walks, parking (ac)</th><th>Natural areas kept (ac)</th><th>Restored (ac)</th></tr></thead><tbody>';
+    D.areas.forEach(function (a) {
+      var nat = (a.woods || 0) + (a.prairie || 0) + (a.wetland || 0) + (a.buffer || 0);
+      h += '<tr><th class="l">' + esc(a.name) + '</th><td>' + f(a.area, 2) + '</td><td>' + esc(a.hsg) + '</td><td class="l">' + esc(a.existing) +
+        '</td><td class="l">' + esc(a.dev) + (a.lots ? ', about ' + f(a.lots) + ' lots' : '') + '</td><td>' + f(a.imp, 2) + '</td><td>' +
+        (a.roofs === null ? '—' : f(a.roofs, 2)) + '</td><td>' + (a.streets === null ? '—' : f(a.streets, 2)) + '</td><td>' +
+        (a.drives === null ? '—' : f(a.drives, 2)) + '</td><td>' + f(nat, 2) + '</td><td>' + f(a.restored, 2) + '</td></tr>';
+    });
+    h += '</tbody></table>';
+
+    // Site design measures
+    h += '<h2>Site design measures</h2><table class="rp-t"><tbody>';
+    var g0 = '';
+    D.measures.forEach(function (x) {
+      if (x.group !== g0) { h += '<tr class="rp-g"><th colspan="3" class="l">' + esc(x.group) + '</th></tr>'; g0 = x.group; }
+      h += '<tr><th class="l">' + esc(x.item) + '</th><td>' + num(x.value, typeof x.value === 'number' && x.value % 1 ? 2 : 0) + (x.unit ? (x.unit === '%' ? '' : ' ') + x.unit : '') +
+        '</td><td class="l rp-n">' + (x.note === 'proposed' ? '<em>proposed</em>' : esc(x.note).replace(/proposed/, '<em>proposed</em>')) + '</td></tr>';
+    });
+    h += '</tbody></table>';
+
+    // Practices
+    h += '<h2>Practices</h2>';
+    if (D.practices.length) {
+      h += '<table class="rp-t"><thead><tr><th class="l">#</th><th class="l">Practice</th><th>Area (ac)</th><th>Impervious</th><th>Volume provided (cf)</th>' +
+        '<th>Credited (cf)</th><th>Retains</th></tr></thead><tbody>';
+      D.practices.forEach(function (r, i) {
+        h += '<tr><td class="l">' + (i + 1) + '</td><td class="l">' + esc(r.type) + '</td><td>' + f(r.area, 2) + '</td><td>' + f(r.impPct) + '%</td><td>' +
+          f(r.volume) + '</td><td>' + f(r.credited) + '</td><td>' + r.retains + '</td></tr>';
+      });
+      h += '</tbody></table>';
+    } else h += '<p class="rp-p">None entered.</p>';
+
+    // Methods and assumptions
+    h += '<h2>Methods</h2><table class="rp-t"><thead><tr><th class="l">Choice</th><th class="l">In use</th><th class="l">Source</th><th class="l">Status</th></tr></thead><tbody>';
+    D.methods.forEach(function (x) {
+      h += '<tr><th class="l">' + esc(x.name) + '</th><td class="l">' + esc(x.choice) + '</td><td class="l rp-n">' + esc(x.source) + '</td><td class="l">' +
+        (x.isDefault ? 'default' : '<strong class="rp-chg">changed</strong>') + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    h += '<h2>Assumed and changed values</h2><table class="rp-t"><thead><tr><th class="l">Value</th><th>In use</th><th>Default</th><th class="l">Source</th><th class="l">Status</th></tr></thead><tbody>';
+    D.assumptions.forEach(function (x) {
+      h += '<tr><th class="l">' + esc(x.name) + '</th><td>' + num(x.value, typeof x.value === 'number' && x.value % 1 ? 3 : 0) + '</td><td>' +
+        num(x.base, typeof x.base === 'number' && x.base % 1 ? 3 : 0) + '</td><td class="l rp-n">' + esc(x.source) + '</td><td class="l">' +
+        (x.status === 'changed' ? '<strong class="rp-chg">changed</strong>' : 'default') + '</td></tr>';
+    });
+    h += '</tbody></table><p class="rp-note">All other values are from the manual&rsquo;s design values register' +
+      (TR55.Manual.loaded ? '' : ' (not loaded: the calculator&rsquo;s built-in values were used)') + '.</p>';
+
+    h += '<h2>Warnings</h2>' + (D.warnings.length ? '<ul class="rp-w">' + D.warnings.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>'
+      : '<p class="rp-p">None.</p>');
+    return h;
+  };
+
+  // ---------------------------------------------------------------------------
+  // Spreadsheet (CSV)
+  // ---------------------------------------------------------------------------
+  function cell(v) {
+    if (v === null || v === undefined) return '';
+    var s = typeof v === 'number' ? String(v) : String(v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
+  /** The report as CSV text (without the byte order mark). */
+  G.csvText = function (D) {
+    var rows = [];
+    var sec = function (t) { if (rows.length) rows.push([]); rows.push([t]); };
+    var p = D.project;
+    sec('Project');
+    rows.push(['Project name', p.name], ['Date', p.date], ['Calculator version', p.version],
+      ['Calculator', 'Iowa Stormwater Management Manual, Site design and BMP calculator'],
+      ['Note', 'Screening estimate, not a routed design. Credits marked proposed are drafts for committee review.']);
+    sec('Rainfall');
+    rows.push(['County', p.county], ['Storm type', p.storm], ['Storm', '24-hour depth (in)']);
+    D.rainfall.forEach(function (r) { rows.push([r.rp, round(r.depth, 3)]); });
+    rows.push(['Time of concentration today (min)', D.tc.pre], ['Time of concentration after development (min)', D.tc.post]);
+    sec('Site areas');
+    rows.push(['Site area', 'Area (ac)', 'Soil group', 'Land cover today', 'Development type', 'Impervious area (ac)', 'Roofs (ac)', 'Streets (ac)', 'Drives, walks and parking (ac)', 'Lots',
+      'Lawn and open space (ac)', 'Woods kept (ac)', 'Prairie kept (ac)', 'Wetland kept (ac)', 'Stream buffer kept (ac)', 'Restored (ac)', 'Converted to prairie (ac)']);
+    D.areas.forEach(function (a) {
+      rows.push([a.name, round(a.area, 3), a.hsg, a.existing, a.dev, round(a.imp, 3), a.roofs === null ? '' : round(a.roofs, 3), a.streets === null ? '' : round(a.streets, 3), a.drives === null ? '' : round(a.drives, 3), a.lots === null ? '' : a.lots,
+        round(a.lawn, 3), round(a.woods, 3), round(a.prairie, 3), round(a.wetland, 3), round(a.buffer, 3), round(a.restored, 3), round(a.prairieConv, 3)]);
+    });
+    sec('Site design measures');
+    rows.push(['Measure', 'Item', 'Value', 'Unit', 'Note']);
+    D.measures.forEach(function (x) { rows.push([x.group, x.item, typeof x.value === 'number' ? round(x.value, 3) : x.value, x.unit, x.note]); });
+    sec('Practices');
+    rows.push(['#', 'Practice', 'Area (ac)', 'Impervious (%)', 'Volume provided (cf)', 'Credited (cf)', 'Retains', 'Note']);
+    D.practices.forEach(function (r, i) { rows.push([i + 1, r.type, round(r.area, 3), round(r.impPct, 1), round(r.volume), round(r.credited), r.retains, r.note]); });
+    if (!D.practices.length) rows.push(['', 'None entered']);
+    sec('Methods and assumptions');
+    rows.push(['Item', 'In use', 'Default', 'Status', 'Source']);
+    D.methods.forEach(function (x) { rows.push(['Method: ' + x.name, x.choice, '', x.isDefault ? 'default' : 'changed', x.source]); });
+    D.assumptions.forEach(function (x) { rows.push([x.name, x.value, x.base, x.status, x.source]); });
+    sec('Results');
+    rows.push(['Result', 'Unit', 'Existing', 'Conventional', 'This design', 'Note']);
+    D.results.forEach(function (r) {
+      if (r.group) { rows.push([r.group]); return; }
+      var v = function (x) { return x === null || x === undefined ? '' : round(x, r.dec); };
+      rows.push([r.label, r.unit, v(r.e), v(r.c), v(r.d), r.note]);
+    });
+    sec('WQv by source (this design, estimate)');
+    rows.push(['Source', 'Area (ac)', 'WQv (cf)']);
+    D.sources.rows.forEach(function (x) { rows.push([x.label, round(x.ac, 3), round(x.cf)]); });
+    rows.push(['Total', '', round(D.sources.total)]);
+    sec('Warnings');
+    if (D.warnings.length) D.warnings.forEach(function (w) { rows.push([w]); }); else rows.push(['None']);
+    return rows.map(function (r) { return r.map(cell).join(','); }).join('\r\n') + '\r\n';
+  };
+
+  G.csv = function () { var D = G.reportData(); return D ? G.csvText(D) : ''; };
+
+  G.downloadCsv = function () {
+    var D = G.reportData();
+    if (!D) return;
+    var blob = new Blob(['﻿' + G.csvText(D)], { type: 'text/csv;charset=utf-8' });
+    var slug = (D.project.name || 'site-design').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site-design';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = slug + '-' + D.project.date + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  };
+
+  /** Fill the report element (used by print and for checking it on screen). */
+  G.buildReport = function () {
+    var D = G.reportData(), el = $('gd-report');
+    if (!D || !el) return null;
+    el.innerHTML = G.reportHtml(D);
+    return D;
+  };
+
+  G.print = function () {
+    if (!G.buildReport()) return;
+    document.body.classList.add('printing-report');
+    var done = function () { document.body.classList.remove('printing-report'); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done);
+    window.print();
+    setTimeout(done, 1000);
+  };
+})();

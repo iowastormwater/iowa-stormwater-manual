@@ -81,8 +81,8 @@ by infiltrating practices, the site's whole WQv is met.
       ({{ v('sqr_cn_good_hsg_b', 'value') }}); preserved woods "fair" ({{ v('sd_cn_woods_fair_hsg_b', 'value') }}).
       Composite CNs 85.7 and 73.9, rounded. With timber stand improvement moving the woods to "good"
       ({{ v('sd_cn_woods_good_hsg_b', 'value') }}), the composite is 73.4. The curve-number method for restored soil is
-      an open issue ([C-063](../reference/contradictions.md#c-063)); the calculator's alternative method gives
-      somewhat lower values.
+      an open issue ([C-063](../reference/contradictions.md#c-063)). The calculator uses this method by default; its
+      alternative, the curve number credit from the ISWEP calculator, gives 82.4 and 66.7.
     - Runoff depths: NRCS runoff equation with \(I_a = 0.2S\); volumes over 10 ac. Peak flows and detention need the
       full TR-55 analysis.
     - The bioretention footprint uses an assumed 1.5 ft storage depth for illustration only; size the actual practice

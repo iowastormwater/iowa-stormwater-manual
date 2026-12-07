@@ -4,6 +4,10 @@
  */
 window.TR55 = window.TR55 || {};
 
+// Calculator version, shown on the printed report and in the spreadsheet export.
+// Change it here when the methods or defaults change.
+TR55.VERSION = '2026-12-07';
+
 // ---------------------------------------------------------------------------
 // Curve Number Tables (TR-55 Table 2-2)
 // ---------------------------------------------------------------------------
@@ -319,9 +323,11 @@ TR55.CONFIG = {
     //              both Rv-based; retaining the RRv meets the WQv.
     volumeRule: 'iswmm',
     revDepthOption: 'manual',   // 'manual' (1 in) or 'local' (0.5 in) - ISWMM method only
-    // 'flat'   = flat retained volume per new tree (calculator's original)
-    // 'canopy' = ISWMM 7.04 canopy interception: Ic/12 x canopy area
-    treeMethod: 'flat',
+    // 'canopy' = ISWMM 7.04 canopy interception: Ic/12 x mature canopy area, for
+    //            trees within the 7.04 distance of impervious surface (default:
+    //            IDALS / ISWMM 7.04; lead's decision 2026-12-07)
+    // 'flat'   = flat volume per tree (ISWEP Stormwater BMP Comparison Calculator)
+    treeMethod: 'canopy',
     // Soil storage credit (surplus storage in restored topsoil):
     // 'routed' = only for roofs/pavement routed onto the restored soil
     //            (ISWMM 7.03; disconnection method proposed) (default)
@@ -368,7 +374,9 @@ TR55.CONFIG = {
     spreadWidthFt: 10,     // width the water spreads per downspout (ft)
     flowPathFt: 25,        // flow path across the lawn (ft)
     reuseDays: 3,          // days between storms for a rainwater tank to empty
-    irrigationInWk: 1      // irrigation from a rainwater tank (in per week)
+    irrigationInWk: 1,     // irrigation from a rainwater tank (in per week)
+    streetSharePct: 20,    // share of developed land in street right-of-way, NRCS residential lot types (%)
+    streetPavedPct: 60     // share of the street right-of-way that is paved (%)
   },
 
   // --- Jurisdiction options (defaults reproduce current behavior) ----------
@@ -387,11 +395,13 @@ TR55.CONFIG = {
       'Industrial (72% imp)': 72
     },
     // Soil-restoration curve-number model:
-    //   'credit'    = textbook cover CN minus a pervious CN credit (default)
-    //   'condition' = developed/lot pervious soil set by condition:
-    //                 Poor (None) / Fair (4-8") / Good (8+"), recombined with
-    //                 impervious; matches manuals that default open space to poor.
-    openSpaceConditionBasis: 'credit'
+    //   'condition' = lawns and the lawn part of developed lots are TR-55 open
+    //                 space in Poor (None) / Fair (4-8") / Good (8+") condition,
+    //                 recombined with impervious (default: IDALS design
+    //                 checklists and ISWMM 7.03; lead's decision 2026-12-07)
+    //   'credit'    = textbook cover CN minus a pervious CN credit of 8 / 13
+    //                 points (ISWEP Stormwater BMP Comparison Calculator)
+    openSpaceConditionBasis: 'condition'
   },
 
   // --- Rainfall adjustment factors (default = no change) -------------------
@@ -552,4 +562,14 @@ TR55.imperviousFor = function (cover) {
   if (j && j.imperviousPct && j.imperviousPct[cover] !== undefined) return j.imperviousPct[cover];
   var f = TR55.IMPERVIOUS_FRACTION[cover];
   return f === undefined ? 0 : f;
+};
+
+// Default method choices (IDALS / ISWMM), kept for the report and the Methods card,
+// which mark any choice that differs from these as changed.
+TR55.DEFAULT_METHODS = {
+  volumeRule: TR55.CONFIG.methods.volumeRule,
+  revDepthOption: TR55.CONFIG.methods.revDepthOption,
+  soilBasis: TR55.CONFIG.jurisdiction.openSpaceConditionBasis,
+  treeMethod: TR55.CONFIG.methods.treeMethod,
+  soilStorageCredit: TR55.CONFIG.methods.soilStorageCredit
 };

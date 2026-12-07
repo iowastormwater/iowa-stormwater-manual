@@ -76,3 +76,5 @@ The decisions table lives on the site: `docs/review/decisions.md` (Draft Review 
 ### 2026-12-07
 
 - Calculator guided mode: optional walk-throughs for Tc (Step 1, uses the manual's 100 ft sheet flow limit), disconnection and rainwater reuse (Step 4); manual entry stays the default. Validation 116/116. Questions 67-69.
+- Lead decisions: calculator is a scenario starting point that developers may submit and cities/IDALS (grants) may review; jurisdiction presets and GIS later. Pre-development condition left to the user (no default). Defaults = IDALS methods (TR-55 condition SQR, 7.04 canopy trees); original methods as options. Printable report + CSV, no save file yet. Assumed values (roof size, downspouts, 20% street right-of-way, 60% paved, 3-day reuse drawdown) listed on the Assumptions tab. Streets go straight to the sewer: no disconnection credit; Step 5 routes street runoff to a practice. Validation 146/146. Version string TR55.VERSION.
+- Questions 70-74 added (jurisdiction presets, next review step, reviewable output, streets). Next: lead to decide next review step (Q71); jurisdiction presets plan; Atlas 15.

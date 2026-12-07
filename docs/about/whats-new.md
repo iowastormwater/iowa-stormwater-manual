@@ -2,6 +2,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-07 | Calculator: IDALS methods are the defaults (TR-55 condition for soil restoration, 7.04 canopy for trees), with the original calculator methods as options. "Help me choose" helpers for blank choices. Printable report and spreadsheet (CSV) download. Streets are split out of impervious area, cannot be credited through disconnection, and can be routed to a practice in Step 5. Short notes on street runoff added to the disconnection, better site design and conveyance pages. |
 | 2026-12-07 | Calculator guided mode opens blank (with Load example and Clear buttons). Lot types in Step 1 estimate lots and roof area, which Step 4 uses for disconnection. Step 3 trees are counted in addition to protected woods. Assumed values are listed on the Assumptions tab. |
 | 2026-12-07 | Calculator guided mode: optional "Help me calculate this" walk-throughs for time of concentration (Step 1), disconnected roofs and pavement, and rainwater reuse (Step 4). Typed values still work. |
 | 2026-12-03 | Editing pass across the site for plainer, shorter wording. Outline pages use one heading, "What the current text says", for the summary of the current text. |

@@ -129,17 +129,20 @@ TR55.Guided = {
     });
     $('gd-add-practice').addEventListener('click', function () { TR55.UI.addPractice('gd'); G.update(); });
     $('gd-add-suggested').addEventListener('click', G.addSuggested);
+    $('gd-street-dest').addEventListener('change', function (ev) { ev.stopPropagation(); G.setStreetDest($('gd-street-dest').value); });
     $('gd-change-methods').addEventListener('click', function () {
       document.querySelector('[data-tab="tab-input"]').click();
       var mc = $('methods-container');
       if (mc) mc.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
-    $('gd-print').addEventListener('click', G.print);
+    $('gd-print').addEventListener('click', function () { G.print(); });
+    $('gd-csv').addEventListener('click', function () { G.downloadCsv(); });
     $('gd-open-adv').addEventListener('click', G.openAdvanced);
     $('gd-example').addEventListener('click', function () { G.loadExample(); });
     $('gd-clear').addEventListener('click', function () { G.clear(); });
 
     G.initWalks();
+    if (G.initHelpers) G.initHelpers();
     // Boxes filled from step 1 (walk-through buildings and roof area per building) keep
     // following step 1 until the user types in them; emptying a box hands it back.
     G.PREFILL_IDS.forEach(function (id) {
@@ -234,13 +237,15 @@ TR55.Guided = {
     setBox('gd-tree-decid', o.newDecid); setBox('gd-tree-ever', o.newEver); setBox('gd-tree-pres', o.preservedTrees);
     setBox('gd-disc-sf', o.discRoofSf); setBox('gd-disc-pave', o.discPavedSf); setBox('gd-disc-recv', o.discRecvAc);
     $('gd-disc-ok').checked = o.discOk !== false;
+    $('gd-disc-streets').checked = !!o.streetsToSwale;
+    $('gd-street-dest').value = o.streetDest || '';
     setBox('gd-rwh-cf', o.rwhCf); setBox('gd-rwh-roof', o.rwhRoofSf);
     setBox('gd-roof-lot', o.roofSfPerLot);
     if (o.roofLotUser) $('gd-roof-lot').dataset.user = '1'; else delete $('gd-roof-lot').dataset.user;
     var tb = document.querySelector('#practices-gd tbody');
     if (tb) {
       tb.innerHTML = '';
-      (o.practices || []).forEach(function (p) { TR55.UI.addPractice('gd', p); });
+      (o.practices || []).forEach(function (p) { var tr = TR55.UI.addPractice('gd', p); if (tr && p.street) tr.dataset.street = '1'; });
       TR55.UI.refreshPracticeRows('gd');
     }
     if (opts.resetWalks) {
@@ -258,19 +263,20 @@ TR55.Guided = {
     var inp = G.read();
     var o = {};
     ['name', 'tcPre', 'tcPost', 'woodsCond', 'tsi', 'sqrDepth', 'newDecid', 'newEver', 'preservedTrees', 'discArea',
-      'discRoofSf', 'discPavedSf', 'discRecvAc', 'discOk', 'rwhCf', 'rwhRoofSf'].forEach(function (k) { o[k] = inp[k]; });
+      'discRoofSf', 'discPavedSf', 'discRecvAc', 'discOk', 'streetsToSwale', 'rwhCf', 'rwhRoofSf'].forEach(function (k) { o[k] = inp[k]; });
     o.areas = G.readAreas().map(function (a, i) {
       a.hsg = aEl(i, 'hsg').value; a.existing = aEl(i, 'existing').value; a.dev = aEl(i, 'dev').value;
       return a;
     });
     o.county = $('gd-county').value;
+    o.streetDest = $('gd-street-dest').value;
     o.om = parseInt($('gd-om').value, 10);
     o.roofLotUser = $('gd-roof-lot').dataset.user === '1';
     o.roofSfPerLot = o.roofLotUser ? num('gd-roof-lot') : 0;
     o.practices = Array.prototype.map.call(document.querySelectorAll('#practices-gd tbody tr'), function (tr) {
       return { type: tr.querySelector('.pr-type').value, area: tr.querySelector('.pr-area').value,
                impPct: tr.querySelector('.pr-imp').value === '' ? null : tr.querySelector('.pr-imp').value,
-               volume: tr.querySelector('.pr-vol').value, retains: tr.querySelector('.pr-retains').value === 'yes' };
+               volume: tr.querySelector('.pr-vol').value, retains: tr.querySelector('.pr-retains').value === 'yes', street: tr.dataset.street === '1' };
     });
     return o;
   };
@@ -318,7 +324,7 @@ TR55.Guided = {
   var choose = function (sel) { return sel ? '' : '<option value="" selected>Choose&hellip;</option>'; };
 
   function devOptions(sel) {
-    var o = choose(sel) + '<option value="manual"' + (sel === 'manual' ? ' selected' : '') + '>Enter roofs and pavement myself</option>';
+    var o = choose(sel) + '<option value="manual"' + (sel === 'manual' ? ' selected' : '') + '>Enter impervious area myself</option>';
     TR55.UI.DEV_TYPES.forEach(function (k) {
       o += '<option value="' + esc(k) + '"' + (sel === k ? ' selected' : '') + '>' + TR55.UI.devTypeLabel(k) + ' (' + G.devPct(k) + '%)</option>';
     });
@@ -364,7 +370,7 @@ TR55.Guided = {
         '<td><select data-a="' + i + '" data-k="existing" aria-label="' + nm + ': land cover today">' + choose(a.existing) + natural.map(function (c) {
           return '<option value="' + c + '"' + (c === a.existing ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></td>' +
         '<td><select data-a="' + i + '" data-k="dev" aria-label="' + nm + ': development type">' + devOptions(a.dev) + '</select></td>' +
-        '<td class="gda-c-imp">' + numIn(i, 'impAc', a.impAc, nm + ': roofs and pavement (ac)') + '</td>' +
+        '<td class="gda-c-imp">' + numIn(i, 'impAc', a.impAc, nm + ': impervious area (ac)') + '</td>' +
         '<td class="gda-c-rm"><button type="button" class="btn btn-sm btn-outline gd-rm-area" data-a="' + i + '" aria-label="Remove ' + nm +
           '">Remove</button></td></tr>' +
         '<tr class="gda-hint-row"><td colspan="7" class="hint"><span class="gda-imp-hint" data-a="' + i + '"></span>' +
@@ -419,7 +425,7 @@ TR55.Guided = {
         return '<td class="gda-out" data-a="' + i + '" data-out="lawn"></td>' +
           '<td><div class="gd-inline">' + numIn(i, 'sqrAc', a.sqrAc, lbl(i, 'lawn and open space restored (ac)')) + allBtn(i) + '</div></td>' +
           '<td>' + numIn(i, 'prairieConvAc', a.prairieConvAc, lbl(i, 'converted to native prairie (ac)')) + '</td>';
-      }) + '<p class="hint">Lawn and open space = the developed part minus roofs and pavement. The rest of the lawn is left as graded. ' +
+      }) + '<p class="hint">Lawn and open space = the developed part minus the impervious area. The rest of the lawn is left as graded. ' +
         'Prairie conversion: p' + pcHint.slice(1) + '</p>';
     }
 
@@ -454,6 +460,7 @@ TR55.Guided = {
       discPavedSf: num('gd-disc-pave'),
       discRecvAc: num('gd-disc-recv'),
       discOk: $('gd-disc-ok').checked,
+      streetsToSwale: $('gd-disc-streets').checked,
       rwhCf: num('gd-rwh-cf'),
       rwhRoofSf: num('gd-rwh-roof'),
       practices: TR55.UI.readPractices('gd'),
@@ -485,6 +492,9 @@ TR55.Guided = {
     o.hsg = o.areas[0].hsg;
     o.existing = o.areas[0].existing;
     o.roofSfPerLot = inp.roofSfPerLot > 0 ? inp.roofSfPerLot : G.roofDefault();
+    o.streetSharePct = inp.streetSharePct >= 0 ? inp.streetSharePct : G.assumed('streetSharePct');
+    o.streetPavedPct = inp.streetPavedPct >= 0 ? inp.streetPavedPct : G.assumed('streetPavedPct');
+    o.streetsToSwale = !!inp.streetsToSwale;
     // Disconnection: roofs and pavement entered separately (the page), or one total (discSf, older input).
     o.discSplit = inp.discSplit !== undefined ? inp.discSplit : inp.discRoofSf !== undefined || inp.discPavedSf !== undefined;
     o.discRoofSf = o.discSplit ? inp.discRoofSf || 0 : 0;
@@ -517,16 +527,23 @@ TR55.Guided = {
       var pct = G.devPct(a.dev);
       var impIn = !developed ? 0 : (pct !== null ? pct / 100 * D : a.impAc);
       var imp = Math.min(impIn, D);
-      if (impIn > D + 1e-9) warn.push(pre + 'Roofs and pavement (' + f(impIn, 2) + ' ac) do not fit in the developed area (' +
+      if (impIn > D + 1e-9) warn.push(pre + 'Impervious area (' + f(impIn, 2) + ' ac) does not fit in the developed area (' +
         f(D, 2) + ' ac); only ' + f(imp, 2) + ' ac is used.');
-      // Roofs vs streets, drives and walks: residential lots from the lot count, other areas when roofs are entered.
+      // Roofs, streets and drives/walks/parking. Residential lots: the street right-of-way takes an assumed
+      // share of the developed land; lots = the rest ÷ lot size; roofs = lots × roof area; street pavement =
+      // right-of-way × an assumed paved share; the rest of the impervious area is drives, walks and parking.
+      // Other areas: roofs when entered; their other pavement counts as drives, walks and parking (no public streets).
       var lotAc = developed ? G.LOT_AC[a.dev] : undefined;
-      var lots = lotAc ? Math.round(D / lotAc) : null;
-      var roofs = null;
-      if (lots !== null) roofs = Math.min(imp, lots * inp.roofSfPerLot / 43560);
-      else if (developed && a.roofAc > 0) {
+      var rowAc = lotAc ? D * inp.streetSharePct / 100 : 0;
+      var lots = lotAc ? Math.round((D - rowAc) / lotAc) : null;
+      var roofs = null, streets = null;
+      if (lots !== null) {
+        roofs = Math.min(imp, lots * inp.roofSfPerLot / 43560);
+        streets = Math.min(rowAc * inp.streetPavedPct / 100, imp - roofs);
+      } else if (developed && a.roofAc > 0) {
         roofs = Math.min(a.roofAc, imp);
-        if (a.roofAc > imp + 1e-9) warn.push(pre + 'Roofs (' + f(a.roofAc, 2) + ' ac) are more than the roofs and pavement (' +
+        streets = 0;
+        if (a.roofAc > imp + 1e-9) warn.push(pre + 'Roofs (' + f(a.roofAc, 2) + ' ac) are more than the impervious area (' +
           f(imp, 2) + ' ac); ' + f(roofs, 2) + ' ac is used.');
       }
       var openDev = D - imp;
@@ -539,7 +556,8 @@ TR55.Guided = {
       if (inp.sqrDepth !== 'None' && a.sqrAc > lawn + 1e-9) warn.push(pre + 'Restored area is larger than the lawn and open space (' +
         f(lawn, 2) + ' ac); ' + f(sqr, 2) + ' ac is used.');
       var la = { A: A, protectedAc: prot, rest: rest, developed: developed, D: D, pct: pct, impIn: impIn, imp: imp,
-                 lots: lots, lotAc: lotAc || null, roofs: roofs, streets: roofs === null ? null : imp - roofs,
+                 lots: lots, lotAc: lotAc || null, roofs: roofs, rowAc: rowAc, streets: streets,
+                 drives: roofs === null ? null : imp - roofs - streets, otherPave: roofs === null ? null : imp - roofs,
                  openDev: openDev, pc: pc, lawn: lawn, sqr: sqr, asIs: developed ? 0 : rest - pc };
       T.areas.push(la);
       ['A', 'protectedAc', 'D', 'imp', 'openDev', 'pc', 'lawn', 'sqr'].forEach(function (k) { T[k] += la[k]; });
@@ -557,16 +575,19 @@ TR55.Guided = {
         f(dA.roofs * 43560) + ' sf is used.');
       dRoof = dA.roofs * 43560;
     }
-    if (inp.discSplit && dA.streets !== null && dPave > dA.streets * 43560 + 1) {
-      warn.push(dPre + 'Disconnected pavement (' + f(dPave) + ' sf) is more than the streets, drives and walks ' + where + ' (' +
-        f(dA.streets * 43560) + ' sf); ' + f(dA.streets * 43560) + ' sf is used.');
-      dPave = dA.streets * 43560;
+    // Street runoff goes to the storm sewer: only drives, walks and parking can be disconnected onto lawn,
+    // unless the streets have no curb and drain to swales.
+    var paveCap = dA.drives === null ? null : (dA.drives + (inp.streetsToSwale ? dA.streets : 0)) * 43560;
+    if (inp.discSplit && paveCap !== null && dPave > paveCap + 1) {
+      warn.push(dPre + 'Disconnected pavement (' + f(dPave) + ' sf) is more than the ' + (inp.streetsToSwale ? 'streets, drives, walks and parking ' : 'drives, walks and parking ') +
+        where + ' (' + f(paveCap) + ' sf); ' + f(paveCap) + ' sf is used.' + (inp.streetsToSwale ? '' : ' Streets drain to the storm sewer and are not counted here.'));
+      dPave = paveCap;
     }
     var discIn = inp.discSplit ? dRoof + dPave : inp.discSf;
     var discImpSf = Math.min(discIn, dA.imp * 43560);
     if (discIn > dA.imp * 43560 + 1) warn.push(multi
-      ? dPre + 'Disconnected roofs and pavement are more than the roofs and pavement in this area.'
-      : 'Disconnected roofs and pavement are more than the total roofs and pavement.');
+      ? dPre + 'Disconnected roofs and pavement are more than the impervious area in this area.'
+      : 'Disconnected roofs and pavement are more than the total impervious area.');
     if (inp.rwhCf > 0 && !(inp.rwhRoofSf > 0)) warn.push('Enter the roof area that drains to the rainwater tank, or the reuse volume is not counted.');
     // Reuse roof and disconnected roofs must not overlap: checked against the roofs when every developed area has them.
     var roofsKnown = T.areas.every(function (la) { return !(la.imp > 0) || la.roofs !== null; });
@@ -576,11 +597,13 @@ TR55.Guided = {
       if (inp.rwhRoofSf + discRoofUsed > siteRoofSf + 1) warn.push('Roof draining to the tank plus disconnected roofs (' +
         f(inp.rwhRoofSf + discRoofUsed) + ' sf) is more than the roofs on the site (' + f(siteRoofSf) + ' sf); do not count the same roof twice.');
     } else if (inp.rwhRoofSf + discImpSf > T.imp * 43560 + 1) {
-      warn.push('Roof draining to the tank plus disconnected area is more than the total roofs and pavement; do not count the same roof twice.');
+      warn.push('Roof draining to the tank plus disconnected area is more than the total impervious area; do not count the same roof twice.');
     }
     T.recv = recv;
     T.discImpSf = discImpSf;
     T.discRoofSf = discRoofUsed;
+    T.discPaveSf = Math.max(0, discImpSf - discRoofUsed);
+    T.streetsToSwale = inp.streetsToSwale;
     T.roofsKnown = roofsKnown;
     T.roofSf = siteRoofSf;
     return T;
@@ -727,7 +750,8 @@ TR55.Guided = {
   };
   G.TC_MIN = 6;
   /** Assumed value from the Assumptions tab (CONFIG.assumed), with the built-in default. */
-  G.ASSUMED_DEFAULTS = { roofSf: 2200, downspouts: 4, pctToLawn: 50, spreadWidthFt: 10, flowPathFt: 25, reuseDays: 3, irrigationInWk: 1 };
+  G.ASSUMED_DEFAULTS = { roofSf: 2200, downspouts: 4, pctToLawn: 50, spreadWidthFt: 10, flowPathFt: 25, reuseDays: 3, irrigationInWk: 1,
+    streetSharePct: 20, streetPavedPct: 60 };
   G.assumed = function (k) {
     var a = TR55.CONFIG.assumed, v = a ? parseFloat(a[k]) : NaN;
     return isFinite(v) && v >= 0 ? v : G.ASSUMED_DEFAULTS[k];
@@ -936,7 +960,7 @@ TR55.Guided = {
              paved: val('gd-de-pn'), pavedSf: val('gd-de-pa'), pathFt: val('gd-de-len'), widthFt: val('gd-de-w'),
              restoredAc: dA ? dA.sqr : 0,
              roofCapSf: dA && dA.roofs !== null ? dA.roofs * 43560 : null,
-             pavedCapSf: dA && dA.streets !== null ? dA.streets * 43560 : null };
+             pavedCapSf: dA && dA.drives !== null ? (dA.drives + (inp.streetsToSwale ? dA.streets : 0)) * 43560 : null };
   };
 
   G.readReuseHelp = function () {
@@ -981,7 +1005,7 @@ TR55.Guided = {
         html += '<p>Disconnected: ' + (d.roofSf > 0 ? f(o.buildings) + ' &times; ' + f(o.roofSf) + ' sf &times; ' + f(o.pctToLawn) + '% = ' + f(d.roofRawSf) + ' sf of roof' +
             (d.roofCapped ? ', more than the ' + f(o.roofCapSf) + ' sf of roofs' + where + ', so ' + f(d.roofSf) + ' sf is used' : '') : '') +
           (d.roofSf > 0 && d.pavedSf > 0 ? ' + ' : '') + (d.pavedSf > 0 ? f(o.paved) + ' &times; ' + f(o.pavedSf) + ' sf = ' + f(d.pavedRawSf) + ' sf of pavement' +
-            (d.pavedCapped ? ', more than the ' + f(o.pavedCapSf) + ' sf of streets, drives and walks' + where + ', so ' + f(d.pavedSf) + ' sf is used' : '') : '') +
+            (d.pavedCapped ? ', more than the ' + f(o.pavedCapSf) + ' sf of ' + (inp.streetsToSwale ? 'streets, drives, walks and parking' : 'drives, walks and parking') + where + ', so ' + f(d.pavedSf) + ' sf is used' : '') : '') +
           '. Total <strong>' + f(d.sf) + ' sf</strong>.</p>';
         if (d.downspouts > 0) {
           html += '<p>Receiving lawn: ' + f(o.pathFt) + ' ft &times; ' + f(o.widthFt) + ' ft &times; ' + f(d.downspouts, d.downspouts % 1 ? 1 : 0) +
@@ -1120,23 +1144,32 @@ TR55.Guided = {
     renderStep4(inp, a);
     renderStep5(inp, a);
     renderWalks(inp);
+    if (G.refreshHelpers) G.refreshHelpers(inp);
     if (G.step === G.STEPS.length - 1) renderSummary(inp);
   };
 
   function renderMethods() {
     var c = TR55.CONFIG, m = c.methods;
-    var vol = m.volumeRule === 'original' ? 'calculator’s original volume method'
-      : 'ISWMM 3.01 (Rev ' + TR55.WQ.iswmmRevDepth() + ' in)';
-    var soil = c.jurisdiction.openSpaceConditionBasis === 'condition' ? 'TR-55 condition curve numbers' : 'curve number credit for soil restoration';
-    var tree = m.treeMethod === 'canopy' ? '7.04 canopy tree credit' : 'flat tree credit';
-    var store = (m.soilStorageCredit || 'routed') === 'all' ? 'all surplus soil storage credited' : 'soil storage credited only where runoff is routed onto it';
-    $('gd-methods').textContent = vol + '; ' + soil + '; ' + tree + '; ' + store + '.';
+    $('gd-methods').textContent = G.methodList().slice(0, 4).map(function (x) {
+      return x.short + (x.isDefault ? ' (default)' : ' (changed from the default)');
+    }).join('; ') + '.';
     var canopy = m.treeMethod === 'canopy';
+    var csf = c.treePlanting.canopySf;
+    ['gd-tree-decid-size', 'gd-tree-ever-size'].forEach(function (id) {
+      Array.prototype.forEach.call($(id).options, function (o) {
+        var z = TR55.TREE_SIZES.filter(function (t) { return t.key === o.value; })[0];
+        var t = z ? z.label + ' (' + f(csf[z.key]) + ' sf canopy)' : o.textContent;
+        if (o.textContent !== t) o.textContent = t;
+      });
+    });
+    var sig = JSON.stringify(csf);
+    if (G._treeSig !== sig) { G._treeSig = sig; if (G.refreshTreeHelper && G._treeSigSet) G.refreshTreeHelper(); G._treeSigSet = true; }
     document.querySelectorAll('#tab-guided .gd-tree-size').forEach(function (g) { g.hidden = !canopy; });
     var tp = c.treePlanting;
     $('gd-tree-hint').innerHTML = (canopy
-      ? '7.04 canopy method: ' + tp.deciduousIcIn + ' in (deciduous) or ' + tp.coniferIcIn + ' in (conifer) &times; mature canopy area. Count only trees within 20 ft of roofs or pavement.'
-      : 'Flat credit ' + PROPOSED + ': ' + tp.deciduousVolumeCf + ' cf per deciduous, ' + tp.evergreenVolumeCf + ' cf per evergreen.') +
+      ? '7.04 canopy method (default): ' + tp.deciduousIcIn + ' in (deciduous) or ' + tp.coniferIcIn + ' in (conifer) &times; mature canopy area. ' +
+        'Count only trees whose trunk is within ' + TR55.Manual.valueText('tree_credit_max_distance_ft', 20, 'ft') + ' of roofs or pavement.'
+      : 'Flat credit (ISWEP calculator) ' + PROPOSED + ': ' + tp.deciduousVolumeCf + ' cf per deciduous, ' + tp.evergreenVolumeCf + ' cf per evergreen, any size.') +
       ' Existing trees kept: ' + tp.preservedVolumeCf + ' cf each ' + PROPOSED + '. ' +
       link('../../site-design/trees/#what-it-earns', 'Tree credits');
   }
@@ -1201,12 +1234,13 @@ TR55.Guided = {
           ' &times; ' + f(la.D, 2) + ' ac developed' + (la.protectedAc > 0 ? ' (area minus ' + f(la.protectedAc, 2) + ' ac of natural areas kept)' : '') +
           ' = ' + f(la.impIn, 2) + ' ac. Change the percentage on the Assumptions tab.';
         if (la.lots !== null && la.D > 0) {
-          t += '<br>About ' + f(la.lots) + ' lots (' + f(la.D, 2) + ' ac &divide; ' + G.lotLabel(ar.dev) +
-            '; TR-55 lot sizes are average lot sizes). Roofs about ' + f(la.roofs, 2) + ' ac (' + f(la.lots) + ' &times; ' +
-            f(inp.roofSfPerLot) + ' sf); streets, drives and walks ' + f(la.streets, 2) + ' ac.';
+          t += '<br>About ' + f(la.lots) + ' lots of ' + G.lotLabel(ar.dev) + '. Roofs about ' + f(la.roofs, 2) + ' ac (' + f(la.lots) + ' &times; ' +
+            f(inp.roofSfPerLot) + ' sf), streets ' + f(la.streets, 2) + ' ac, drives, walks and parking ' + f(la.drives, 2) + ' ac.' +
+            ' Lots = ' + f(la.D, 2) + ' ac less ' + f(inp.streetSharePct) + '% for street right-of-way, &divide; lot size; streets = ' +
+            f(inp.streetPavedPct) + '% of the right-of-way paved (assumed values).';
         }
       } else if (ar.dev === '' && ar.area > 0) {
-        t = 'Choose a development type, or type the roofs and pavement.';
+        t = 'Choose a development type, or type the impervious area.';
       } else if (ar.area > 0 && ar.impAc > 0) {
         t = '= ' + f(ar.impAc / ar.area * 100, 0) + '% of the area' +
           (la.D > 0 && la.D < ar.area ? ', ' + f(la.imp / la.D * 100, 0) + '% of the developed part' : '') + ' (' + f(ar.impAc * 43560) + ' sf).';
@@ -1217,7 +1251,7 @@ TR55.Guided = {
       if (rw) {
         rw.hidden = !(ar.area > 0) || ar.dev === 'none' || ar.dev === '' || la.lots !== null;
         var ro = rw.querySelector('.gda-roof-out');
-        ro.textContent = la.roofs !== null && la.lots === null ? 'Other pavement (streets, drives, walks, parking): ' + f(la.streets, 2) + ' ac.' : '';
+        ro.textContent = la.roofs !== null && la.lots === null ? 'Other pavement (drives, walks, parking): ' + f(la.drives, 2) + ' ac.' : '';
       }
       // Area names appear in steps 2 and 3.
       document.querySelectorAll('#tab-guided .gda-label[data-a="' + i + '"]').forEach(function (s) { s.textContent = G.areaLabel(ar, i); });
@@ -1225,7 +1259,7 @@ TR55.Guided = {
     var anyLots = inp.areas.some(function (ar) { return !!G.LOT_AC[ar.dev]; });
     $('gd-roof-lot-wrap').hidden = !anyLots;
     $('gd-area-total').textContent = multi
-      ? 'Site total: ' + f(L.A, 2) + ' ac; roofs and pavement ' + f(L.imp, 2) + ' ac' + (L.A > 0 ? ' (' + f(L.imp / L.A * 100) + '%)' : '') + '.'
+      ? 'Site total: ' + f(L.A, 2) + ' ac; impervious area ' + f(L.imp, 2) + ' ac' + (L.A > 0 ? ' (' + f(L.imp / L.A * 100) + '%)' : '') + '.'
       : '';
     Array.prototype.forEach.call($('gd-disc-area').options, function (o, i) {
       if (inp.areas[i]) o.textContent = G.areaLabel(inp.areas[i], i);
@@ -1247,7 +1281,7 @@ TR55.Guided = {
     var ok = !G._last.miss.tally.length;
     if (ok) {
       html += '<p class="gd-live">Kept out of grading: <strong>' + f(kept, 2) + ' ac</strong>. Developed area: <strong>' +
-        f(L.D, 2) + ' ac</strong> (roofs and pavement ' + f(L.imp, 2) + ' ac, lawn and open space ' + f(L.openDev, 2) + ' ac).';
+        f(L.D, 2) + ' ac</strong> (impervious area ' + f(L.imp, 2) + ' ac, lawn and open space ' + f(L.openDev, 2) + ' ac).';
       if (kept > 0) {
         // What keeping them is worth: the same plan with these acres graded to unrestored lawn.
         var g = {}; for (var k in inp) g[k] = inp[k];
@@ -1334,11 +1368,11 @@ TR55.Guided = {
       var single = inp.areas.length === 1;
       var discRoofAc = L.discRoofSf / 43560, rwhAc = single ? inp.rwhRoofSf / 43560 : 0;
       if (dA.roofs !== null) {
-        info = nmA + ': ' + (dA.lots !== null ? 'about ' + f(dA.lots) + ' lots, ' : '') + f(dA.roofs, 2) + ' ac of roofs and ' + f(dA.streets, 2) +
-          ' ac of streets, drives and walks. Roofs still connected: ' + f(Math.max(0, dA.roofs - discRoofAc - rwhAc), 2) + ' ac' +
+        info = nmA + ': ' + (dA.lots !== null ? 'about ' + f(dA.lots) + ' lots, ' : '') + f(dA.roofs, 2) + ' ac of roofs, ' + f(dA.streets, 2) +
+          ' ac of streets and ' + f(dA.drives, 2) + ' ac of drives, walks and parking. Roofs still connected: ' + f(Math.max(0, dA.roofs - discRoofAc - rwhAc), 2) + ' ac' +
           (rwhAc > 0 ? ' (after disconnection and the roof to the tank)' : '') + '.';
       } else {
-        info = nmA + ': ' + f(dA.imp, 2) + ' ac of roofs and pavement (roofs not split out in step 1). Still connected: ' +
+        info = nmA + ': ' + f(dA.imp, 2) + ' ac of impervious area (roofs not split out in step 1). Still connected: ' +
           f(Math.max(0, dA.imp - L.discImpSf / 43560 - rwhAc), 2) + ' ac.';
       }
     }
@@ -1409,6 +1443,128 @@ TR55.Guided = {
     }
     html += warnHtml(des.warnings);
     $('gd-prac-result').innerHTML = html;
+    renderSources(inp, a);
+  }
+
+  /**
+   * This design's WQv by source (an estimate). WQv = Rv × depth × area with Rv = a + b × I, which is
+   * a × area + b × 100 × (effective impervious acres), so each impervious source gets b × 100 × its acres
+   * and lawn and other pervious ground gets the rest; the parts are scaled to the accounting's WQv.
+   * Returns [{ key, label, ac, cf }] and the total.
+   */
+  G.wqvBySource = function (acc) {
+    var L = acc.built.land, a = acc.design.acct, wq = TR55.CONFIG.waterQuality;
+    var A = L.A, effAc = (a.effImpPct || 0) / 100 * A;
+    var roofs = 0, streets = 0, drives = 0, unsplit = 0;
+    L.areas.forEach(function (la) {
+      if (la.roofs === null) unsplit += la.imp;
+      else { roofs += la.roofs; streets += la.streets || 0; drives += la.drives || 0; }
+    });
+    var take = function (want, from) { var t = Math.min(want, from.v); from.v -= t; return t; };
+    var R0 = { v: roofs }, D0 = { v: drives + (L.streetsToSwale ? streets : 0) }, U0 = { v: unsplit };
+    var rD = L.discRoofSf / 43560, pD = L.discPaveSf / 43560;
+    var rDisc = take(rD, R0); rDisc += take(rD - rDisc, U0);
+    var pDisc = take(pD, D0); pDisc += take(pD - pDisc, U0);
+    var stConn = L.streetsToSwale ? Math.max(0, streets - Math.max(0, pDisc - drives)) : streets;
+    var drConn = Math.max(0, drives - Math.min(pDisc, drives));
+    var src = [
+      { key: 'roofs', label: 'Roofs, connected', ac: R0.v },
+      { key: 'roofsDisc', label: 'Roofs, disconnected onto restored lawn', ac: rDisc },
+      { key: 'streets', label: 'Streets', ac: stConn },
+      { key: 'drives', label: 'Drives, walks and parking, connected', ac: drConn },
+      { key: 'drivesDisc', label: 'Drives, walks and parking (or streets to swales), disconnected', ac: pDisc },
+      { key: 'unsplit', label: 'Impervious area not split by type', ac: U0.v }
+    ];
+    var wImp = function (ac) { return wq.rvSlope * 100 * ac; };
+    var W = wq.rvIntercept * A + wq.rvSlope * 100 * effAc;
+    var total = a.wqvRequired;
+    var impAc = src.reduce(function (t, x) { return t + x.ac; }, 0);
+    src.forEach(function (x) { x.cf = W > 0 ? total * wImp(x.ac) / W : 0; });
+    src.push({ key: 'pervious', label: 'Lawn and other pervious ground', ac: Math.max(0, A - impAc),
+      cf: W > 0 ? total * (wq.rvIntercept * A + wq.rvSlope * 100 * Math.max(0, effAc - impAc)) / W : 0 });
+    return { rows: src, total: total, streetsCf: src[2].cf, streetsAc: stConn, rowAc: L.areas.reduce(function (t, la) { return t + (la.rowAc || 0); }, 0),
+      streetPaveAc: streets };
+  };
+
+  // Street runoff: practice types for each choice in step 5.
+  G.STREET_DEST = { curbcut: 'bioretention', basin: 'wet-pond', swale: 'bioswale' };
+  G.streetRow = function () { return document.querySelector('#practices-gd tbody tr[data-street="1"]'); };
+
+  /** Add, change or remove the Practices row for street drainage (step 5 choice). */
+  G.setStreetDest = function (v) {
+    var tr = G.streetRow();
+    var src = G.wqvBySource(G._last.acc);
+    if (v === 'none' || v === '') {
+      if (v === 'none' && tr) { tr.remove(); TR55.UI.refreshPracticeRows('gd'); }
+    } else if (G.STREET_DEST[v] && src.rowAc > 0) {
+      if (tr) {
+        var sel = tr.querySelector('.pr-type');
+        sel.value = G.STREET_DEST[v];
+        sel.dispatchEvent(new Event('change'));
+      } else {
+        tr = TR55.UI.addPractice('gd', { type: G.STREET_DEST[v], area: +src.rowAc.toFixed(2),
+          impPct: Math.round(src.streetPaveAc / src.rowAc * 100), retains: false });
+        if (tr) { tr.dataset.street = '1'; TR55.UI.refreshPracticeRows('gd'); }
+      }
+    }
+    G.update();
+  };
+
+  /** Fill the street practice's volume with the WQv of the street drainage. */
+  G.useStreetVolume = function () {
+    var tr = G.streetRow();
+    if (!tr) return;
+    var area = parseFloat(tr.querySelector('.pr-area').value) || 0, imp = parseFloat(tr.querySelector('.pr-imp').value) || 0;
+    tr.querySelector('.pr-vol').value = Math.round(TR55.WQ.wqvCf(area, imp));
+    G.update();
+  };
+
+  function renderSources(inp, a) {
+    var ok = !G._last.miss.tally.length;
+    $('gd-wq-src-box').hidden = !ok;
+    $('gd-street-wrap').hidden = true;
+    if (!ok) return;
+    var S = G.wqvBySource(a);
+    $('gd-wq-src').innerHTML = '<table class="gd-wqsrc"><thead><tr><th class="td-left">Source (this design)</th><th>Area (ac)</th><th>WQv (cf)</th><th>Share</th></tr></thead><tbody>' +
+      S.rows.filter(function (x) { return x.ac > 1e-9 || x.key === 'pervious'; }).map(function (x) {
+        return '<tr><td class="td-left">' + x.label + '</td><td>' + f(x.ac, 2) + '</td><td>' + f(x.cf) + '</td><td>' + f(S.total > 0 ? x.cf / S.total * 100 : 0) + '%</td></tr>';
+      }).join('') + '<tr class="tot"><th class="td-left">Total</th><td>' + f(a.built.land.A, 2) + '</td><td>' + f(S.total) + '</td><td>100%</td></tr></tbody></table>' +
+      '<p class="hint">Estimate: the WQv split by each source&rsquo;s share of the runoff coefficient. Disconnected roofs and pavement are held in the ' +
+      'restored soil (step 4).</p>';
+    if (!(S.rowAc > 0)) return;
+    $('gd-street-wrap').hidden = false;
+    var des = a.design.acct, tr = G.streetRow(), credited = 0;
+    if (tr) {
+      var n = Array.prototype.indexOf.call(tr.parentNode.children, tr) + 1 + des.practices.filter(function (r) { return r.guidedReuse; }).length;
+      des.practices.forEach(function (r) { if (r.row === n) credited = r.treated; });
+    }
+    var left = Math.min(des.stillNeeded, Math.max(0, S.streetsCf - credited));
+    $('gd-street-line').innerHTML = 'Streets make about <strong>' + f(S.streetsCf) + ' cf</strong> (' + f(S.total > 0 ? S.streetsCf / S.total * 100 : 0) +
+      '%) of this design&rsquo;s WQv. Street runoff goes straight to the storm sewer, so practices that receive street drainage must treat it: ' +
+      'curb-cut bioretention, tree trenches, permeable pavement, swales, or a pond or wetland downstream.' +
+      (left > 0.5 ? ' About <strong>' + f(left) + ' cf</strong> of the WQv still to treat is street runoff.' : '');
+    var v = $('gd-street-dest').value, html = '';
+    if (v === 'none') {
+      html = '<p class="practice-warn">Street runoff is not treated on this site: its ' + f(S.streetsCf) + ' cf stays in the WQv still to treat.</p>';
+    } else if (v && tr) {
+      var area = parseFloat(tr.querySelector('.pr-area').value) || 0, imp = parseFloat(tr.querySelector('.pr-imp').value) || 0;
+      var sw = TR55.WQ.wqvCf(area, imp);
+      html = '<p class="gd-live">Practice row ' + (Array.prototype.indexOf.call(tr.parentNode.children, tr) + 1) + ' takes the street drainage: ' +
+        f(area, 2) + ' ac of right-of-way, ' + f(imp) + '% paved. Credited: <strong>' + f(credited) + ' cf</strong>.</p>' +
+        '<details class="gd-help"><summary>Help me calculate this<span class="sr-only"> (street practice volume)</span></summary><div class="gd-help-body">' +
+        '<p>The WQv of the street drainage is ' + f(sw) + ' cf (' + f(area, 2) + ' ac at ' + f(imp) + '% impervious). A practice that provides at least ' +
+        'this volume below its overflow treats all of it.</p>' +
+        '<button type="button" class="btn btn-sm btn-outline" id="gd-street-vol">Use ' + f(sw) + ' cf as the volume</button></div></details>' +
+        '<p class="hint">Add pretreatment (a forebay, sump or grass strip) ahead of it for winter sand and salt. ' +
+        '<a href="../../planning/principles/winter/" target="_top">Winter operations and low-salt design</a> &middot; ' +
+        '<a href="../../pretreatment/" target="_top">Pretreatment</a></p>';
+    } else if (v) {
+      html = '<p class="hint">The street row was removed from the Practices table. Choose again to add it back.</p>';
+    }
+    var wasOpen = !!document.querySelector('#gd-street-out details[open]');
+    $('gd-street-out').innerHTML = html;
+    if (wasOpen && document.querySelector('#gd-street-out details')) document.querySelector('#gd-street-out details').open = true;
+    if ($('gd-street-vol')) $('gd-street-vol').addEventListener('click', G.useStreetVolume);
   }
 
   // Add a bioretention row sized for what is left, draining the developed area.
@@ -1433,6 +1589,7 @@ TR55.Guided = {
     var miss = G.missing(inp).summary;
     $('gd-open-adv').disabled = !!miss.length;
     $('gd-print').disabled = !!miss.length;
+    $('gd-csv').disabled = !!miss.length;
     if (miss.length) {
       box.innerHTML = '<p class="practice-warn">To see the summary, enter in step 1: ' + miss.join(', ') + '.</p>';
       G._lastRun = null;
@@ -1459,39 +1616,20 @@ TR55.Guided = {
     }
 
     var rows = [];
-    var row = function (label, e, c, d, dec, unit, lowerIsBetter, note) {
-      var ch = '';
+    G.summaryRows(out).forEach(function (r) {
+      if (r.group) { rows.push('<tr class="gd-group"><th colspan="5" class="td-left">' + r.group + '</th></tr>'); return; }
+      var unit = r.unit ? ' ' + r.unit : '', c = r.c, d = r.d, ch = '';
       if (c !== null && d !== null && isFinite(c) && isFinite(d)) {
         var diff = d - c;
         var p = c !== 0 ? diff / c * 100 : 0;
-        var good = lowerIsBetter ? diff < 0 : diff > 0;
-        ch = Math.abs(diff) < Math.pow(10, -dec) / 2 ? '<span class="hint">same</span>'
-          : '<span class="' + (good ? 'row-diff' : 'row-diff-neg') + '">' + (diff > 0 ? '+' : '−') + f(Math.abs(diff), dec) + unit +
+        ch = Math.abs(diff) < Math.pow(10, -r.dec) / 2 ? '<span class="hint">same</span>'
+          : '<span class="' + (diff < 0 ? 'row-diff' : 'row-diff-neg') + '">' + (diff > 0 ? '+' : '−') + f(Math.abs(diff), r.dec) + unit +
             (c !== 0 ? ' (' + (p > 0 ? '+' : '−') + f(Math.abs(p)) + '%)' : '') + '</span>';
       }
-      var cell = function (v) { return v === null ? '<span class="hint">—</span>' : f(v, dec) + unit; };
-      rows.push('<tr><th scope="row" class="td-left">' + label + (note ? '<div class="hint">' + note + '</div>' : '') + '</th>' +
-        '<td>' + cell(e) + '</td><td>' + cell(c) + '</td><td><strong>' + cell(d) + '</strong></td><td>' + ch + '</td></tr>');
-    };
-    var per = function (e, rp, k) { var p = e.res.periods[rp]; return p ? (k === 'vol' ? p.vol.cubicFeet : p[k]) : null; };
-    var det = function (e, rp) { return TR55.UI.detentionCf(e, pre.res.periods[rp], rp); };
-
-    rows.push('<tr class="gd-group"><th colspan="5" class="td-left">Small storms: water quality and recharge</th></tr>');
-    row('Water quality volume (WQv)', null, cA.wqvRequired, dA.wqvRequired, 0, ' cf', true, f(cA.effImpPct) + '% vs ' + f(dA.effImpPct) + '% effective impervious');
-    row('Recharge volume (Rev)', null, cA.revRequired, dA.revRequired, 0, ' cf', true);
-    row('Volume practices must treat', null, needC, needD, 0, ' cf', true, 'WQv left after site design');
-    row('Recharge volume practices must keep', null, revC, revD, 0, ' cf', true);
-    if (dA.practices.length) row('Still to treat after your practices', null, needC, dA.stillNeeded, 0, ' cf', true, 'conventional has no practices entered');
-    rows.push('<tr class="gd-group"><th colspan="5" class="td-left">Larger storms: runoff and peak flow</th></tr>');
-    row('Curve number', pre.res.CN, conv.res.CN, des.res.CN, 1, '', true);
-    row('1-year runoff volume', per(pre, '1-yr', 'vol'), per(conv, '1-yr', 'vol'), per(des, '1-yr', 'vol'), 0, ' cf', true,
-      f(per(conv, '1-yr', 'P'), 2) + ' in of rain');
-    row('1-year peak flow', per(pre, '1-yr', 'qp'), per(conv, '1-yr', 'qp'), per(des, '1-yr', 'qp'), 1, ' cfs', true);
-    row('10-year runoff volume', per(pre, '10-yr', 'vol'), per(conv, '10-yr', 'vol'), per(des, '10-yr', 'vol'), 0, ' cf', true,
-      f(per(conv, '10-yr', 'P'), 2) + ' in of rain');
-    row('10-year peak flow', per(pre, '10-yr', 'qp'), per(conv, '10-yr', 'qp'), per(des, '10-yr', 'qp'), 1, ' cfs', true);
-    row('Detention storage to hold the 10-year peak to existing', null, det(conv, '10-yr'), det(des, '10-yr'), 0, ' cf', true, 'screening estimate (TR-55 Ch. 6)');
-    if (pre.res.periods['100-yr']) row('Detention storage, 100-year', null, det(conv, '100-yr'), det(des, '100-yr'), 0, ' cf', true);
+      var cell = function (v) { return v === null ? '<span class="hint">—</span>' : f(v, r.dec) + unit; };
+      rows.push('<tr><th scope="row" class="td-left">' + r.label + (r.note ? '<div class="hint">' + r.note + '</div>' : '') + '</th>' +
+        '<td>' + cell(r.e) + '</td><td>' + cell(c) + '</td><td><strong>' + cell(d) + '</strong></td><td>' + ch + '</td></tr>');
+    });
 
     var bar = function (label, c, d, unit) {
       var mx = Math.max(c, d, 1);
@@ -1507,7 +1645,7 @@ TR55.Guided = {
     var devText = function (ar, la) {
       if (ar.dev === 'none') return 'not developed (kept as is)';
       return (la.pct !== null ? TR55.UI.devTypeLabel(ar.dev).replace(/^Residential, /, 'residential, ') + ' (' + la.pct + '% impervious), ' : '') +
-        'roofs and pavement ' + f(la.imp, 2) + ' ac';
+        'impervious area ' + f(la.imp, 2) + ' ac';
     };
     var keptText = function (o) {
       return [o.woodsAc ? f(o.woodsAc, 2) + ' ac woods' + (multi ? '' : ' (' + inp.woodsCond.toLowerCase() + (inp.tsi ? ', good after timber stand improvement' : '') + ')') : '',
@@ -1517,12 +1655,12 @@ TR55.Guided = {
     if (!multi) {
       var a0 = inp.areas[0], l0 = L.areas[0];
       add('Site: ' + f(inp.area, 2) + ' ac, soil group ' + inp.hsg + '; land cover today: ' + inp.existing + '; ' +
-        (a0.dev === 'manual' ? 'roofs and pavement ' + f(L.imp, 2) + ' ac (' + f(L.imp / inp.area * 100) + '%)' : devText(a0, l0) + ' (' + f(L.imp / inp.area * 100) + '% of the site)') + '.');
+        (a0.dev === 'manual' ? 'impervious area ' + f(L.imp, 2) + ' ac (' + f(L.imp / inp.area * 100) + '%)' : devText(a0, l0) + ' (' + f(L.imp / inp.area * 100) + '% of the site)') + '.');
       if (L.protectedAc > 0) add('Kept out of grading ' + PROPOSED + ': ' + keptText(inp) + '.');
       if (L.sqr > 0) add('Soil quality restoration: ' + f(L.sqr, 2) + ' ac at ' + TR55.UI.RESTORE_LABEL[inp.sqrDepth] + ', ' + TR55.CONFIG.topsoil.somPercent + '% organic matter.');
       if (L.pc > 0) add('Converted to native prairie: ' + f(L.pc, 2) + ' ac.');
     } else {
-      add('Site: ' + f(inp.area, 2) + ' ac in ' + inp.areas.length + ' areas; roofs and pavement ' + f(L.imp, 2) + ' ac (' + f(L.imp / inp.area * 100) + '%).');
+      add('Site: ' + f(inp.area, 2) + ' ac in ' + inp.areas.length + ' areas; impervious area ' + f(L.imp, 2) + ' ac (' + f(L.imp / inp.area * 100) + '%).');
       inp.areas.forEach(function (ar, i) {
         var la = L.areas[i];
         var parts = [f(ar.area, 2) + ' ac, soil group ' + ar.hsg + ', today ' + ar.existing.toLowerCase(), devText(ar, la)];
@@ -1697,11 +1835,4 @@ TR55.Guided = {
     }
   };
 
-  G.print = function () {
-    document.body.classList.add('printing-guided');
-    var done = function () { document.body.classList.remove('printing-guided'); window.removeEventListener('afterprint', done); };
-    window.addEventListener('afterprint', done);
-    window.print();
-    setTimeout(done, 1000);
-  };
 })();

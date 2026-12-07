@@ -5,6 +5,8 @@ Decisions made by the project lead so far, newest first. Open choices are on
 
 | Date | Decision | Where it shows on the site |
 | --- | --- | --- |
+| 2026-12-07 | Calculator defaults follow the manual and IDALS: TR-55 poor / fair / good open space for soil restoration curve numbers, and the 7.04 canopy method for trees. The calculator's original methods stay as options. | [Site design and BMP calculator](../tools/bmp-calculator.md) |
+| 2026-12-07 | Make the calculator easy for anyone: where a value has no default, offer an optional "help me choose" walk-through; add small optional helpers throughout. | Calculator |
 | 2026-12-07 | Calculator purpose: a starting point to explore scenarios early in site planning. Cities may ask developers to run it and review the output, and IDALS may use it to evaluate projects and grant viability, so results must be reviewable. Later: jurisdiction presets (pick a city or county to load its requirements) and GIS. | [Site design and BMP calculator](../tools/bmp-calculator.md) |
 | 2026-12-07 | Pre-development condition and other regulatory targets are site- and jurisdiction-dependent: the user chooses them; the tool sets no default and makes no recommendation. | Calculator, guided mode |
 | 2026-12-07 | Values with no Iowa data (house roof size, downspouts, reuse drawdown and similar) use stated assumptions, listed on the calculator's Assumptions tab, with a manual override. | Calculator, Assumptions tab |

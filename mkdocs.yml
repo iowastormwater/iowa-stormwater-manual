@@ -52,11 +52,13 @@ theme:
 
 extra_css:
   - assets/stylesheets/iswmm.css
+  - assets/stylesheets/lifecycle-cost.css
 extra_javascript:
   - assets/javascripts/mathjax-config.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
   - assets/javascripts/calculators.js
   - assets/javascripts/rainfall.js
+  - assets/javascripts/lifecycle-cost.js
 
 plugins:
   - search

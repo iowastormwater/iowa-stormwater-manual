@@ -1,0 +1,8 @@
+/* Life-cycle cost calculator (docs/planning/principles/cost.md). */
+.md-typeset .lcc .lcc-size-row { display: flex; gap: 0.5em; flex-wrap: wrap; }
+.md-typeset .lcc .lcc-size-row input { max-width: 10em; }
+.md-typeset .lcc .lcc-size-row select { max-width: 14em; }
+.md-typeset .lcc table.lcc-table { margin: 0 0 0.6em; font-size: 0.85em; }
+.md-typeset .lcc table.lcc-table td:last-child { text-align: right; white-space: nowrap; }
+.md-typeset .lcc table.lcc-table tr.lcc-total td { font-weight: 700; }
+.md-typeset .lcc .calc-out p { margin: 0.4em 0 0; }

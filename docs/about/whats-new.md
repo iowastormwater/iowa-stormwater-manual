@@ -2,6 +2,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-10 | [Cost and life-cycle](../planning/principles/cost.md): published cost ranges by practice (each with its source and dollar year) and a life-cycle cost calculator with editable design life and discount rate. [Rain gardens](../filtration/rain-gardens.md): a simple homeowner soil test and guidance for small voluntary projects. |
 | 2026-12-10 | New page: [Planning a green infrastructure program for a city or county](../stormwater-in-iowa/city-gi-program.md): plans and codes, ranking sites, street reconstruction, low-salt streets, design guidance, plants, maintenance capacity and tracking. |
 | 2026-12-10 | New page: [For HOA boards and property owners](../planning/hoa-guide.md), adapted from the ISWEP HOA toolkit: practices built under city rules versus voluntary additions, inspection calendar, budget, winter. Regulations page: what city MS4 programs cover. Stormwater management plan: what the city needs after construction (practice inventory, as-builts). |
 | 2026-12-10 | New tool: [Topsoil management plan](../tools/topsoil-management-plan.md) (guidance, printable form, Word download), updated from the ISWEP 2024 guidance. Soil quality restoration: Method 8 field checks, homeowner steps and common problems from Polk County's handbook. |

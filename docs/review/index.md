@@ -86,6 +86,7 @@ Each page lists its open review items at the bottom. All of them are in the
 - [Project status dashboard](../reference/status-dashboard.md): the status of every page.
 - [Items for committee review](committee-review.md): proposed additions, credit methods and design values.
 - [Structure changes](structure-changes.md): pages moved, merged or retired, and why.
+- [Old-to-new section numbers](section-numbers.md): where each section of the PDF manual now lives.
 
 ## How to comment
 

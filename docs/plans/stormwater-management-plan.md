@@ -606,7 +606,7 @@ The template follows the outline above, part for part. Its conventions:
 !!! note cr "Voluntary practices"
     A practice an HOA or homeowner adds voluntarily on land that is already built out, such as a rain garden in a
     common area, generally has no regulatory requirement and needs no stormwater management plan. See
-    [For HOA boards and property owners](../planning/hoa-guide.md#required-practices-and-voluntary-additions).
+    [For HOA boards and property owners](../stormwater-in-iowa/hoa-guide.md#required-practices-and-voluntary-additions).
 
 !!! question "For the committee"
 

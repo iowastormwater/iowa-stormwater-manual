@@ -134,7 +134,7 @@ Best-practice starting points, based on other states' manuals:
     If your downspouts empty onto the lawn, that is part of the neighborhood's stormwater system. Keep the extensions on,
     keep the lawn healthy, and check the HOA rules before adding a patio or connecting downspouts to a pipe. The
     disconnection, and the duty to keep it, should be written into the HOA documents or a recorded agreement.
-    See [For HOA boards and property owners](../planning/hoa-guide.md).
+    See [For HOA boards and property owners](../stormwater-in-iowa/hoa-guide.md).
 
 ## Cost
 

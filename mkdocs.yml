@@ -75,6 +75,8 @@ plugins:
         practices/index.md: planning/choosing-practices.md
         planning/soil-health.md: planning/principles/soil-health.md
         hydrology/alternative-approaches.md: stormwater-in-iowa/alternative-approaches.md
+        planning/hoa-guide.md: stormwater-in-iowa/hoa-guide.md
+        reference/section-numbers.md: review/section-numbers.md
 
 validation:
   anchors: warn
@@ -134,7 +136,7 @@ nav:
           - Local ordinances and policies: stormwater-in-iowa/jurisdictions.md
           - Alternative compliance approaches: stormwater-in-iowa/alternative-approaches.md
           - Green infrastructure programs: stormwater-in-iowa/city-gi-program.md
-      - For HOA boards and property owners: planning/hoa-guide.md
+      - For HOA boards and property owners: stormwater-in-iowa/hoa-guide.md
   - Planning & Site Design:
       - planning/index.md
       - Better site design and natural areas: planning/better-site-design.md
@@ -237,7 +239,6 @@ nav:
       - Glossary: reference/glossary.md
       - Design values: reference/design-values.md
       - References: reference/references.md
-      - Old-to-new section numbers: reference/section-numbers.md
       - Original PDFs: reference/original-pdfs.md
   - Draft Review:
       - review/index.md
@@ -245,5 +246,6 @@ nav:
       - Decisions made: review/decisions.md
       - Items for committee review: review/committee-review.md
       - Structure changes: review/structure-changes.md
+      - Old-to-new section numbers: review/section-numbers.md
       - Contradictions register: reference/contradictions.md
       - Project status dashboard: reference/status-dashboard.md

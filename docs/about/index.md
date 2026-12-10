@@ -59,8 +59,7 @@ programs require it. See [Legal status](legal-status.md).
   additions that are not in the original manual, proposed credit methods and thresholds, and proposed design values.
   The [list of items for committee review](../review/committee-review.md) collects them. Winter and low-salt items
   are marked with :material-snowflake:.
-- **Original PDFs.** Every original DNR file is listed on [Original PDFs](../reference/original-pdfs.md), and the
-  [section number lookup](../reference/section-numbers.md) finds the new page for an old section number.
+- **Original PDFs.** Every original DNR file is listed on [Original PDFs](../reference/original-pdfs.md).
 - **Search.** Use the search box at the top of every page.
 - **Suggest an edit.** Select the pencil icon at the top right of a page. It opens the page's text on GitHub, where
   you can propose a change (a free GitHub account is needed). The project team reviews every suggestion.

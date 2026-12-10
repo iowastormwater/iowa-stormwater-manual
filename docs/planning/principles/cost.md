@@ -285,7 +285,7 @@ happens at year 0. Annual costs and savings happen at the end of each year.
 The developer usually pays for construction. The owner, HOA or city pays for maintenance and rebuilding for the rest
 of the practice's life, which is most of the life-cycle cost for many practices. A maintenance agreement, reserve fund
 or stormwater utility fee should cover the equivalent annual cost from the calculator. See
-[Maintenance and ownership](maintenance.md) and, for HOAs, [For HOA boards and property owners](../hoa-guide.md).
+[Maintenance and ownership](maintenance.md) and, for HOAs, [For HOA boards and property owners](../../stormwater-in-iowa/hoa-guide.md).
 
 </div>
 
@@ -349,4 +349,4 @@ or stormwater utility fee should cover the equivalent annual cost from the calcu
 - [Soil health and soil quality restoration](soil-health.md)
 - [Native landscaping and vegetation](../vegetation.md)
 - [Winter operations and low-salt design](winter.md)
-- [For HOA boards and property owners](../hoa-guide.md)
+- [For HOA boards and property owners](../../stormwater-in-iowa/hoa-guide.md)

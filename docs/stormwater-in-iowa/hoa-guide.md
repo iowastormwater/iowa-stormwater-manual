@@ -14,7 +14,7 @@ them.
 !!! info cr "New section"
     The original manual has no guidance written for HOA boards or property owners. This page is adapted from
     material by the Iowa Stormwater Education Partnership (see [References](#references)) and links the practice pages
-    and [Maintenance and ownership](principles/maintenance.md). Where numbers differ, this page uses the manual's.
+    and [Maintenance and ownership](../planning/principles/maintenance.md). Where numbers differ, this page uses the manual's.
 
 <div class="cr" markdown>
 
@@ -69,7 +69,7 @@ owner's cost. Check with the city before planting, digging or regrading there.
 The transfer from developer to HOA often happens before all homes are built. Before or at the transfer:
 
 1. **Get the records.** Ask the developer and the city for:
-    - [Record drawings (as-builts)](principles/construction.md#record-drawings-as-builts) showing what was built,
+    - [Record drawings (as-builts)](../planning/principles/construction.md#record-drawings-as-builts) showing what was built,
       including the outlet structure and orifice plate.
     - The approved design plans and the project's [stormwater management plan](../plans/stormwater-management-plan.md).
     - Maintenance agreements, covenants and easements.
@@ -78,7 +78,7 @@ The transfer from developer to HOA often happens before all homes are built. Bef
    plate, planted areas and shoreline buffers, and any sediment or erosion. Write down and photograph what you find.
 3. **Watch during home building.** Grading and bare lots keep sending sediment to the basins until the neighborhood
    is built out and stabilized. Report sediment leaving building sites to the city. Ask who will clean the basins and
-   forebays once construction ends. See [Construction and protection](principles/construction.md).
+   forebays once construction ends. See [Construction and protection](../planning/principles/construction.md).
 4. **Keep the records with the HOA, not with a board member.** When boards turn over, the system's history is often
    lost. Keep a shared folder that each new board receives.
 
@@ -111,7 +111,7 @@ them and by when.
   where the plate is. A missing plate lets water out too fast; a clogged one holds it too long.
 - **Vegetation:** planned plants healthy; no trees on embankments; invasive plants not spreading.
 - **Water:** for wet ponds, level back to normal after storms; no paint-like scum, unusual color or odor.
-- **Safety features:** fencing, signs, grates and benches in place. See [Safety and access](principles/safety.md).
+- **Safety features:** fencing, signs, grates and benches in place. See [Safety and access](../planning/principles/safety.md).
 
 Overall rating: **good** (routine maintenance only), **monitor** (minor problems; inspect again within
 {{ v('hoa_recheck_months') }}), or **action needed** (maintenance or a professional evaluation).
@@ -127,7 +127,7 @@ Stormwater basins and ponds are working systems. They do not look like decorativ
 | | Suspected cyanobacteria (blue-green algae) bloom: bright green or blue-green water, a surface scum like spilled paint, a strong odor. Keep people and pets out of the water until it is checked. |
 
 Invasive plants common around Iowa ponds include purple loosestrife, reed canary grass, hybrid cattail and common
-reed (*Phragmites*). Remove them while patches are small. See [Native landscaping and vegetation](vegetation.md).
+reed (*Phragmites*). Remove them while patches are small. See [Native landscaping and vegetation](../planning/vegetation.md).
 
 **Before treating a pond with any chemical or dye,** talk to the Iowa DNR and a qualified aquatic management
 professional. Permits and a certified applicator may be required (Iowa NPDES General Permit No. 7 covers some
@@ -154,7 +154,7 @@ assessments.
 
 Timing and cost depend on the site, the design, how much construction is still going on upstream, and how well routine
 maintenance has been kept up. Budget more for the first {{ v('sh_establishment_years') }} after native plantings go
-in, when weed control matters most. See [Cost and life-cycle](principles/cost.md) for practice cost ranges as they are
+in, when weed control matters most. See [Cost and life-cycle](../planning/principles/cost.md) for practice cost ranges as they are
 added.
 
 Keep a record of every inspection, repair and cleanout. The records show the city that the system is maintained, help
@@ -174,7 +174,7 @@ Contact the city about:
 Cities with a municipal stormwater (MS4) permit must make sure stormwater practices built with new development keep
 working over the long term. Many keep an inventory of private practices, inspect them, and send a notice when
 maintenance is overdue. If the owner does not act, many city ordinances let the city do the work and bill the owner or
-add the cost to the property tax bill. See [MS4 programs](../stormwater-in-iowa/regulations.md#ms4-programs).
+add the cost to the property tax bill. See [MS4 programs](regulations.md#ms4-programs).
 
 ## Hiring contractors
 
@@ -196,14 +196,14 @@ Write these into landscape and snow contracts:
 - Fertilizer only where needed, phosphorus-free unless a soil test calls for it, never before rain or near the water.
 - No broad herbicide spraying in or next to practices. Spot treatment only.
 - For native areas, a crew with experience in native vegetation. See
-  [Maintenance and ownership](principles/maintenance.md).
+  [Maintenance and ownership](../planning/principles/maintenance.md).
 - :material-snowflake: The salt limits and snow storage areas below.
 
 ## Winter and low-salt practices
 
 Salt (chloride) washes off pavement in every thaw. It does not break down, builds up in ponds and groundwater, kills
 plants in rain gardens and swales, and damages concrete and permeable pavement. Many owners and contractors spread more than
-needed. See [Winter operations and low-salt design](principles/winter.md).
+needed. See [Winter operations and low-salt design](../planning/principles/winter.md).
 
 For HOA streets, drives, parking and sidewalks:
 
@@ -235,20 +235,20 @@ this list with residents:
 - Pick up pet waste.
 - Use pesticides and herbicides only where needed.
 - Water lawns only as needed, early in the morning, and adjust for rain.
-- Replace some lawn with [native plants](vegetation.md), which have deeper roots and need less water and fertilizer.
+- Replace some lawn with [native plants](../planning/vegetation.md), which have deeper roots and need less water and fertilizer.
   Keep beds edged and plantings back from sidewalks and driveways so they do not block sight lines.
 - Improve compacted soil with aeration and compost. See [Soil quality restoration](../site-design/soil-quality-restoration.md).
 - :material-snowflake: Shovel first and use salt sparingly, as above.
 
 ## Related pages
 
-- [Maintenance and ownership](principles/maintenance.md)
-- [Winter operations and low-salt design](principles/winter.md)
-- [Safety and access](principles/safety.md)
-- [Native landscaping and vegetation](vegetation.md)
+- [Maintenance and ownership](../planning/principles/maintenance.md)
+- [Winter operations and low-salt design](../planning/principles/winter.md)
+- [Safety and access](../planning/principles/safety.md)
+- [Native landscaping and vegetation](../planning/vegetation.md)
 - [Dry and extended dry detention](../detention/dry-detention.md)
 - [Wet ponds](../detention/wet-ponds.md)
-- [For local jurisdictions](../stormwater-in-iowa/jurisdictions.md)
+- [For local jurisdictions](jurisdictions.md)
 
 ## References
 

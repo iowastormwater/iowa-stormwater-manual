@@ -90,8 +90,8 @@ Click below to open the text of the original section.
     it may contain extraction errors. Tables, equations and figures do not convert well, and some
     table values and figure labels are left out on purpose (only text confirmed visible on the page
     is kept). Use the **PDF page** links to see the original page. Numbers here are not linked to the
-    [design values register](../reference/design-values.md), and contradictions in this text are
-    tracked in the [contradictions register](../reference/contradictions.md).
+    [design values register](design-values.md), and contradictions in this text are
+    tracked in the [contradictions register](contradictions.md).
 
 ??? quote "From 13 References (2009)"
 

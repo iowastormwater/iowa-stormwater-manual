@@ -29,7 +29,7 @@ Before you build:
   septic system.
 - Check HOA covenants, and ask the city before working in the street right-of-way (the strip between
   the sidewalk and the curb). Some cities offer cost-share for rain gardens; see the
-  [HOA guide](../planning/hoa-guide.md).
+  [HOA guide](../stormwater-in-iowa/hoa-guide.md).
 
 A rain garden that is part of a new development or redevelopment, or that a site plan counts toward
 the [Unified Sizing Criteria](../hydrology/water-quality-volume.md), is designed like
@@ -222,7 +222,7 @@ Legacy summary; the original manual has no rain garden design section.
 - [Biofiltration and filtration overview](index.md)
 - [Site evaluation and soil testing](../infiltration/site-evaluation.md)
 - [Native landscaping and vegetation](../planning/vegetation.md)
-- [HOA guide](../planning/hoa-guide.md)
+- [HOA guide](../stormwater-in-iowa/hoa-guide.md)
 - [Rainwater harvesting](../reuse/rainwater-harvesting.md) (rain barrels overflow to rain gardens)
 
 ## References

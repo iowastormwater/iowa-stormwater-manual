@@ -143,7 +143,6 @@ Guidance for planning, designing, building and maintaining stormwater practices 
 
 <div markdown>
 
-- [Old-to-new section numbers](reference/section-numbers.md): where each PDF section now lives
 - [Original PDFs](reference/original-pdfs.md)
 - [Legal status](about/legal-status.md): how the manual is used
 - [What's new](about/whats-new.md)

@@ -1,4 +1,4 @@
-# Proprietary filters
+# Manufactured filter systems (proprietary)
 
 Proprietary (manufactured) filters are factory-built units, such as cartridge filters in a vault,
 media filter bags and catch basin filters, that pass runoff through a filter media. This page is for

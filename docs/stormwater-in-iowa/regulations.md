@@ -120,7 +120,7 @@ position responsible, and how the city will judge whether it is working. Progres
 
 | MCM | What the program covers (federal rule, summarized) | Where this manual helps |
 | --- | --- | --- |
-| 1. Public education and outreach | Teach residents, businesses and others how stormwater affects local waters and what they can do to reduce pollution. | [Stormwater basics](index.md), [For HOA boards and property owners](../planning/hoa-guide.md) |
+| 1. Public education and outreach | Teach residents, businesses and others how stormwater affects local waters and what they can do to reduce pollution. | [Stormwater basics](index.md), [For HOA boards and property owners](hoa-guide.md) |
 | 2. Public involvement and participation | Follow public notice rules and give the public chances to take part in developing and carrying out the program. | [Measuring public participation](#measuring-public-participation-mcm-2) below |
 | 3. Illicit discharge detection and elimination | Map the storm sewer system and outfalls, prohibit non-stormwater discharges by ordinance, find and remove them, and inform employees, businesses and the public. | Not covered by the manual |
 | 4. Construction site runoff control | Require erosion and sediment control on sites disturbing 1 acre or more (or less, if part of a larger common plan), with plan review, inspection, enforcement and a way for the public to report problems. | [Construction and protection](../planning/principles/construction.md) |
@@ -138,7 +138,7 @@ maintenance all connect. For each step, the manual page to use:
 | Review plans | [Stormwater management plan](../plans/stormwater-management-plan.md) and [Design review checklists](../plans/checklists.md) |
 | Confirm what was built | [Record drawings (as-builts)](../planning/principles/construction.md#record-drawings-as-builts) and the [practice inventory sheet](../plans/stormwater-management-plan.md#what-the-city-needs-after-construction) in the project plan |
 | Keep practices working | [Maintenance and ownership](../planning/principles/maintenance.md) (agreements, maintenance plans, access) and each practice page's maintenance schedule |
-| Inspect and track | Each practice page's inspection checklist; [For HOA boards and property owners](../planning/hoa-guide.md) for owner inspections |
+| Inspect and track | Each practice page's inspection checklist; [For HOA boards and property owners](hoa-guide.md) for owner inspections |
 
 Thresholds: the federal post-construction measure covers sites that disturb 1 acre or more. A local threshold based on
 impervious area created, rather than area disturbed, may leave out some of those sites. See

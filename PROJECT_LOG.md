@@ -5,6 +5,18 @@ Updated at the end of every session.
 
 
 
+
+## Open tasks with the lead
+
+- **Winter operations and low-salt design (working session).** The winter page stays proposed content (outline) for
+  now. It is new material and needs a lot of committee input. Plan a working session where Claude asks the lead
+  questions and drafts from the answers; then the HOA, city and vegetation pages can shrink their winter sections to
+  links. (Lead, 2026-12-10)
+- **Jurisdiction presets in the calculator.** Show a city's code items as "City requirement (city, chapter)", separate
+  from the manual's guidance; nothing more for now. Prototype: Coralville Ch. 159. Developers report using soil quality
+  restoration because it is cheaper and reduces downstream practices; the tool should make that visible.
+  (Lead, 2026-12-10)
+
 ## 2026-12-10 (evening): lead's materials; more decisions
 
 - New pages: stormwater-in-iowa/city-gi-program.md (from the lead's city GI planning guide, city unnamed),

@@ -15,12 +15,12 @@ option is available, and how it works, depends on the city or county.
 
 !!! abstract "At a glance"
 
-    | Option | What it replaces or adds to | Who sets it up | Typical use |
-    | --- | --- | --- | --- |
-    | [Design storm of record](#design-storm-of-record) | Adds a local historical storm to the standard design storms | City or county, with its engineer | Flood control checks where a known storm caused damage |
-    | [City- or watershed-wide model](#city-or-watershed-wide-model) | Site-by-site downstream analysis | City or county keeps the model; developers plug in their site | Cities with a calibrated hydrologic and hydraulic model |
-    | [Regional facilities and fee in lieu](#regional-facilities-and-fee-in-lieu) | Some on-site practices | City or county builds and maintains the regional practice | Infill and redevelopment; subwatersheds with a planned regional basin |
-    | [Other approaches](#other-approaches) | Varies | City or county | Credit banking, off-site mitigation, stormwater utility credits |
+    | Option | How it differs from the standard approach | Role of the city or county | Role of the developer | Best suited to |
+    | --- | --- | --- | --- | --- |
+    | [Design storm of record](#design-storm-of-record) | Adds a local historical storm as an extra design check | Picks the storm and publishes its rainfall | Checks the site design against it | Areas where a known storm caused flood damage |
+    | [City- or watershed-wide model](#city-or-watershed-wide-model) | The city's model replaces each site's own downstream analysis | Builds and keeps the model current | Adds the site to the model, or uses its results | Cities with a calibrated hydrologic and hydraulic model |
+    | [Regional facilities and fee in lieu](#regional-facilities-and-fee-in-lieu) | A shared practice downstream replaces some on-site practices | Builds and maintains the regional practice | Pays a fee or a share of the cost | Infill and redevelopment; subwatersheds with a planned regional basin |
+    | [Other approaches](#other-approaches) | Varies | Sets the rules | Varies | Credit banking, off-site mitigation, stormwater utility credits |
 
 ## Design storm of record
 

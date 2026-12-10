@@ -1,0 +1,118 @@
+# Rain gardens (8.2): homeowner soil test. See data/README.md for the schema.
+# The original manual has no rain garden design section; these values are proposed (lead decision
+# 2026-12-10: a homeowner test is enough for residential rain gardens, using the best simple
+# research-backed test).
+- id: rg_test_holes_min
+  name: Number of test holes for a homeowner rain garden soil test
+  group: Rain gardens
+  value: 2
+  units: ''
+  status: proposed
+  applies_to: ['8.2']
+  source: 'Iowa Rain Garden Design and Installation Manual (ISWEP, 2008), p. 5 (one hole at the downslope side, one at the upslope edge); Welker et al. 2025 (rates vary across a garden)'
+  notes: Use the slower hole. Infiltration rates vary widely across a small area (Minnesota Stormwater Manual, Determining soil infiltration rates).
+
+- id: rg_test_holes_large
+  name: Number of test holes for a large (HOA or common-area) rain garden
+  group: Rain gardens
+  value: 3
+  units: ''
+  status: proposed
+  applies_to: ['8.2']
+  source: 'Minnesota Stormwater Manual, Determining soil infiltration rates (test counts step up at 1,000 sq ft); Welker et al. 2025 (six spot tests matched garden-wide rates for 670-4,600 sq ft gardens)'
+  notes: Applies above rg_test_large_area_sqft. Spread the holes across the garden.
+
+- id: rg_test_large_area_sqft
+  name: Rain garden area above which more test holes are used
+  group: Rain gardens
+  value: 1000
+  units: sq ft
+  status: proposed
+  applies_to: ['8.2']
+  source: 'Minnesota Stormwater Manual, Determining soil infiltration rates (smallest size class is under 1,000 sq ft)'
+
+- id: rg_test_hole_depth_in
+  name: Depth of a homeowner soil test hole, from the existing ground
+  group: Rain gardens
+  value: 18
+  units: in
+  status: proposed
+  applies_to: ['8.2']
+  source: 'Iowa Rain Garden Design and Installation Manual (ISWEP, 2008), p. 5 (about 1.5 ft deep)'
+  notes: Puts the bottom of the hole about 1 ft below the bottom of a typical 6- to 9-inch-deep garden, where a dense layer under the topsoil can control drain time (Asleson et al. 2009).
+
+- id: rg_test_hole_width_in
+  name: Width of a homeowner soil test hole
+  group: Rain gardens
+  value: 12
+  units: in
+  status: proposed
+  applies_to: ['8.2']
+  source: 'Iowa Rain Garden Design and Installation Guide, 3rd ed. (ISWEP, 2021); common extension practice (8 to 12 in)'
+  notes: A clamshell posthole digger hole (about 8 in) is also acceptable.
+
+- id: rg_test_water_depth_in
+  name: Depth of water poured into a homeowner soil test hole
+  group: Rain gardens
+  value: 12
+  units: in
+  status: proposed
+  applies_to: ['8.2']
+  source: 'Iowa Rain Garden Design and Installation Manual (ISWEP, 2008), p. 5'
+
+- id: rg_presoak_max_hr
+  name: Longest time the presoak water may stand before the spot fails the homeowner soil test
+  group: Rain gardens
+  value: 24
+  units: hr
+  status: proposed
+  applies_to: ['8.2']
+  source: 'Iowa Rain Garden Design and Installation Manual (ISWEP, 2008), p. 5; Iowa Rain Garden Design and Installation Guide, 3rd ed. (ISWEP, 2021)'
+  notes: 12 in of water still standing after 24 hr means the rate is under 0.5 in/hr.
+
+- id: rg_test_rate_min_in_hr
+  name: Minimum measured rate for a basic homeowner rain garden
+  group: Rain gardens
+  value: 0.5
+  units: in/hr
+  status: proposed
+  applies_to: ['8.2']
+  source: 'Iowa Rain Garden Design and Installation Manual (ISWEP, 2008), p. 4-5; Iowa Rain Garden Design and Installation Guide, 3rd ed. (ISWEP, 2021)'
+  notes: Measured with the homeowner hole test, not divided by infil_safety_factor; the Iowa guide sizing holds the whole 1.25-inch runoff volume at once, which gives its own margin. Engineered practices use the Site evaluation method.
+
+- id: rg_test_rate_good_in_hr
+  name: Measured rate at or above which a rain garden can use the smaller size
+  group: Rain gardens
+  value: 1
+  units: in/hr
+  status: proposed
+  applies_to: ['8.2']
+  source: 'Iowa Rain Garden Design and Installation Manual (ISWEP, 2008), p. 4-5 and sizing steps; Iowa Rain Garden Design and Installation Guide, 3rd ed. (ISWEP, 2021)'
+
+- id: rg_test_rate_shallow_in_hr
+  name: Lowest measured rate for a shallow homeowner rain garden
+  group: Rain gardens
+  value: 0.25
+  units: in/hr
+  status: proposed
+  applies_to: ['8.2']
+  source: 'Missouri Botanical Garden Rainscaping Guide (0.25 in/hr floor); set so rg_shallow_ponding_max_in drains in about 24 hr'
+  notes: New; not in the Iowa guide, which sets 0.5 in/hr as its minimum.
+
+- id: rg_shallow_ponding_max_in
+  name: Maximum ponding depth for a shallow rain garden on slow soil
+  group: Rain gardens
+  value: 6
+  units: in
+  status: proposed
+  applies_to: ['8.2']
+  source: 'Calculated: 0.25 in/hr x 24 hr; 6 in is the shallowest depth in the Iowa guide sizing steps (ISWEP, 2008)'
+
+- id: rg_test_rate_fast_in_hr
+  name: Measured rate above which rain garden soil should be amended with compost
+  group: Rain gardens
+  value: 8
+  units: in/hr
+  status: proposed
+  applies_to: ['8.2']
+  source: 'Minnesota Stormwater Manual, Determining soil infiltration rates (soils over 8.3 in/hr not used for infiltration unless amended); Iowa Rain Garden Design and Installation Manual (ISWEP, 2008), p. 4 (amend loamy sand or sand with compost)'

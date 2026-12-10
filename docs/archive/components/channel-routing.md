@@ -1,15 +1,19 @@
 # Channel routing
 
+!!! info "Retired page"
+    Retired from the menu on 2026-12-10. A corrected short method now lives on [Downstream hydrologic assessment](../../hydrology/downstream-assessment.md#channel-routing), and the software on [Modeling software](../../hydrology/modeling-software.md). Kept here for the committee's review; it can be restored.
+    See [Structure changes](../../review/structure-changes.md).
+
 Channel routing tracks how a flood peak gets lower and later as it moves down a channel. Designers
 need it when modeling flows downstream of a site, for example in a
-[downstream assessment](../hydrology/downstream-assessment.md); this page is a reference for them and
+[downstream assessment](../../hydrology/downstream-assessment.md); this page is a reference for them and
 the reviewers who check their models.
 
 !!! warning "Not yet updated"
     This section still relies on the old text (old Chapter 3 Section 10, re-issued 2023 with no
     content changes). The proposed outline below shows what the updated section will cover. Where
     the old text conflicts with a current chapter, the current chapter governs. Several equations in
-    the old text are printed wrong (C-074). Storage routing is on [Storage routing](storage-routing.md).
+    the old text are printed wrong (C-074). Storage routing is on [Storage routing](../../components/storage-routing.md).
 
 ## Proposed outline
 
@@ -30,7 +34,7 @@ the reviewers who check their models.
   to peak divided by 5 (old text).
 - Muskingum-Cunge parameters: K = L / (m V0) and x = 0.5 [1 - Q0 / (T0 S0 m V0 L)] (old text).
 - Route downstream to the point where the site is {{ v('downstream_ten_pct') }} of the drainage area
-  ([Downstream assessment](../hydrology/downstream-assessment.md)).
+  ([Downstream assessment](../../hydrology/downstream-assessment.md)).
 - The old detention design procedure in the same section (2- and 10-year predevelopment peaks,
   "usually the Q5") is replaced by the current Unified Sizing Criteria (C-007).
 
@@ -38,16 +42,16 @@ the reviewers who check their models.
 
 - Fix the equation errors and rebuild the worked example (C-074).
 - Remove the superseded detention procedure; move the 10% check to
-  [Downstream assessment](../hydrology/downstream-assessment.md).
+  [Downstream assessment](../../hydrology/downstream-assessment.md).
 - Decide whether this page stays under shared components or moves to conveyance (the old 9.06 has
   no current document).
 - Add the calculator.
 
 ??? info "Detailed notes for the writers"
-    - Software: link [Modeling software](../hydrology/modeling-software.md). Calculator: see
-      [Tools](../tools/index.md).
+    - Software: link [Modeling software](../../hydrology/modeling-software.md). Calculator: see
+      [Tools](../../tools/index.md).
     - Storage routing, stage-storage, stage-discharge and the detention procedure from the same old
-      section now live on [Storage routing](storage-routing.md), [Outlet structures](outlets.md) and
+      section now live on [Storage routing](../../components/storage-routing.md), [Outlet structures](../../components/outlets.md) and
       the current detention pages.
     - <span class="cr">:material-snowflake: **Winter:** rain-on-snow note.</span>
     - **Corrections (C-074, superseded):** (I2 + I2) should be (I1 + I2); garbled Muskingum
@@ -59,10 +63,10 @@ the reviewers who check their models.
 
 ## Related pages
 
-- [Storage routing](storage-routing.md)
-- [Downstream assessment](../hydrology/downstream-assessment.md)
+- [Storage routing](../../components/storage-routing.md)
+- [Downstream assessment](../../hydrology/downstream-assessment.md)
 - [Hydrographs](../hydrology/hydrographs.md)
-- [Hydraulics basics](hydraulics.md)
+- [Hydraulics basics](../../components/hydraulics.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 
@@ -76,8 +80,8 @@ Click below to open the text of the original section.
     it may contain extraction errors. Tables, equations and figures do not convert well, and some
     table values and figure labels are left out on purpose (only text confirmed visible on the page
     is kept). Use the **PDF page** links to see the original page. Numbers here are not linked to the
-    [design values register](../reference/design-values.md), and contradictions in this text are
-    tracked in the [contradictions register](../reference/contradictions.md).
+    [design values register](../../reference/design-values.md), and contradictions in this text are
+    tracked in the [contradictions register](../../reference/contradictions.md).
 
 ??? quote "From Old Ch 3 Sec 10 Channel and Reservoir Routing (2009 text)"
 

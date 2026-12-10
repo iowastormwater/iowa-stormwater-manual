@@ -29,5 +29,6 @@ These need a decision by the full committee before the manual is final.
 | --- | --- | --- |
 | Rain garden soil test safety factor | Should the homeowner soil test rate be divided by a safety factor before sizing? The page follows the Iowa rain garden guide, which does not divide it. Small test holes tend to read faster than the soil under a whole garden. | [Rain gardens](../filtration/rain-gardens.md#simple-soil-test) |
 | Shallow rain gardens on slow soils | Should shallow rain gardens be allowed on soils that drain 0.25 to 0.5 in/hr? The page follows the Iowa guide minimum of 0.5 in/hr. | [Rain gardens](../filtration/rain-gardens.md#simple-soil-test) |
+| Channel design defers to SUDAS | Should this manual leave conventional open channels, roadside ditches, storm sewers and culverts to the SUDAS Design Manual, and keep only vegetated conveyance, lining stability and outfalls? The 2009 channel types and drop structures (old Chapter 15 Section 1) were not carried forward. | [Conveyance overview](../conveyance/index.md#where-sudas-governs) |
 
 {{ committee_review_register() }}

@@ -143,7 +143,7 @@ Every equation, method and assumed value, with its source and a worked example, 
   Assumptions tab lists them and flags those under committee review. A change to the register
   updates both the text and the calculator.
 - **Rainfall:** pick a county to fill the 24-hour depths from NOAA Atlas 14, the same data as the
-  [Iowa design rainfall lookup](rainfall.md). Depths can still be typed in by hand.
+  [Iowa design rainfall lookup](../hydrology/rainfall.md#rainfall-lookup). Depths can still be typed in by hand.
 - Assumptions can be changed on the Assumptions tab, which also has a worked example. The Validation
   tab checks the calculations against published examples and hand calculations.
 

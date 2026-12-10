@@ -237,7 +237,7 @@ See [Cost and life-cycle](principles/cost.md).
 - [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
 - [Soil quality restoration](../site-design/soil-quality-restoration.md)
 - [Credits for site design](../hydrology/credits.md)
-- [Low impact development hydrology](../hydrology/lid-hydrology.md) (legacy)
+- [Curve number and TR-55](../hydrology/curve-number-tr55.md)
 - [Choosing practices](choosing-practices.md)
 - [Native landscaping and vegetation](vegetation.md)
 - [For local jurisdictions](../stormwater-in-iowa/jurisdictions.md)

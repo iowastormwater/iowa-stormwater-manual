@@ -1,5 +1,9 @@
 # Low impact development hydrology
 
+!!! info "Retired page"
+    Retired from the menu on 2026-12-10. Its content now lives on [Credits for site design](../../hydrology/credits.md), [Curve number and TR-55](../../hydrology/curve-number-tr55.md) and [Site planning and better site design](../../planning/better-site-design.md). Kept here for the committee's review; it can be restored.
+    See [Structure changes](../../review/structure-changes.md).
+
 Low impact development (LID) means designing a site so it behaves more like the land did before it
 was built on: soaking up, slowing and spreading runoff close to where rain falls. Designers and
 planners use this page at the layout stage; councils use it to see why site design matters.
@@ -8,7 +12,7 @@ planners use this page at the layout stage; councils use it to see why site desi
     This section still relies on the old text (2.07; based on 1999-2000 Maryland and EPA guidance,
     re-issued 2023 without content changes). The proposed outline below shows what the updated
     section will cover. Where the old text conflicts with a current chapter, the current chapter
-    governs. The [Unified Sizing Criteria](unified-sizing-criteria.md) now do most of what this
+    governs. The [Unified Sizing Criteria](../../hydrology/unified-sizing-criteria.md) now do most of what this
     procedure set out to do.
 
 ## Proposed outline
@@ -37,14 +41,14 @@ planners use this page at the layout stage; councils use it to see why site desi
 - Replaced by a current chapter: Bulletin 71 rainfall (central Iowa 2-year 2.91 in) is replaced by
   NOAA Atlas 14 ({{ v('rainfall_24hr_2yr_central_in') }}).
 - Replaced by a current chapter: "6 in is the recommended maximum depth for bioretention"; ponding
-  depths are set on the [bioretention](../filtration/bioretention.md) page (open contradiction).
+  depths are set on the [bioretention](../../filtration/bioretention.md) page (open contradiction).
 
 ## Main updates needed
 
 - Medium-high priority: it conflicts with 3.01 on recharge, overbank control and rainfall, and it is
   the natural source for the credit methods the lead wants.
-- Shrink to a short concepts page; move methods to [curve number and TR-55](curve-number-tr55.md)
-  and credits to [credits](credits.md).
+- Shrink to a short concepts page; move methods to [curve number and TR-55](../../hydrology/curve-number-tr55.md)
+  and credits to [credits](../../hydrology/credits.md).
 - Retire the Prince George's County chart procedure and the "LID design storm".
 - Add tree, timber stand improvement and natural area credits (the lead's request).
 - Add winter limits.
@@ -55,7 +59,7 @@ planners use this page at the layout stage; councils use it to see why site desi
     - The Prince George's County chart procedure: only two charts are reproduced and the full set is
       not in the manual. Practice storage came from the charts; practice area = storage depth times
       site area divided by a 6-in practice depth. Replace with direct calculation in the
-      [credits](credits.md) calculator.
+      [credits](../../hydrology/credits.md) calculator.
     - The "LID design storm": the larger of 1.5 times the rainfall at which meadow runoff begins and
       the 1-year, 24-hour storm (example: CN 62 gives 1.22 in times 1.5 = 1.83 in). Retire unless the
       committee wants it.
@@ -64,12 +68,12 @@ planners use this page at the layout stage; councils use it to see why site desi
 
     - Trees and woods today get credit only through the woods CN. Credits to add: SQR, preserved
       natural areas, trees, disconnection, conservation design. Link
-      [soil health](../planning/principles/soil-health.md) and [better site design](../planning/better-site-design.md).
+      [soil health](../../planning/principles/soil-health.md) and [better site design](../../planning/better-site-design.md).
 
     <span class="cr">**Winter** :material-snowflake:</span>
 
     - Disconnected impervious areas and small infiltrating practices freeze; credits assume unfrozen
-      soil. Link [winter](../planning/principles/winter.md).
+      soil. Link [winter](../../planning/principles/winter.md).
 
     **Errors** (superseded on conversion)
 
@@ -80,11 +84,11 @@ planners use this page at the layout stage; councils use it to see why site desi
 
 ## Related pages
 
-- [Credits for site design](credits.md)
-- [Curve number and TR-55](curve-number-tr55.md)
-- [Site planning and better site design](../planning/better-site-design.md)
-- [Soil quality restoration](../site-design/soil-quality-restoration.md)
-- [Unified Sizing Criteria](unified-sizing-criteria.md)
+- [Credits for site design](../../hydrology/credits.md)
+- [Curve number and TR-55](../../hydrology/curve-number-tr55.md)
+- [Site planning and better site design](../../planning/better-site-design.md)
+- [Soil quality restoration](../../site-design/soil-quality-restoration.md)
+- [Unified Sizing Criteria](../../hydrology/unified-sizing-criteria.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 
@@ -98,8 +102,8 @@ Click below to open the text of the original section.
     it may contain extraction errors. Tables, equations and figures do not convert well, and some
     table values and figure labels are left out on purpose (only text confirmed visible on the page
     is kept). Use the **PDF page** links to see the original page. Numbers here are not linked to the
-    [design values register](../reference/design-values.md), and contradictions in this text are
-    tracked in the [contradictions register](../reference/contradictions.md).
+    [design values register](../../reference/design-values.md), and contradictions in this text are
+    tracked in the [contradictions register](../../reference/contradictions.md).
 
 ??? quote "From 2.07 LID Hydrology (2009 text)"
 

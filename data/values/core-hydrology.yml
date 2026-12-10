@@ -235,7 +235,7 @@
   value: 484
   units: ''
   status: proposed
-  applies_to: ['4.9', '11.5']
+  applies_to: ['4.13', '11.5']
   source: 2.06; 2.05 (WinTR-55); Engineering Technical Documents
   notes: Stated only in legacy sections and the template.
 
@@ -399,3 +399,63 @@
   applies_to: ['4.4']
   source: 2.02 (Ames)
   notes: Legacy only; 3.02 uses 0.57 in. See C-051.
+
+- id: rain_return_storm_sewer_yr
+  name: Typical design return period for storm sewers (inlets and pipes)
+  group: Design rainfall
+  value: 2 to 10 (5 most common)
+  units: yr
+  status: proposed
+  applies_to: ['4.2']
+  source: 2.02 (legacy), typical Iowa practice
+  notes: Kept from 2.02 pending committee review. SUDAS and local codes set the storm for storm sewers.
+
+- id: rain_return_culvert_yr
+  name: Typical design return period for culverts
+  group: Design rainfall
+  value: 25 to 50
+  units: yr
+  status: proposed
+  applies_to: ['4.2']
+  source: 2.02 (legacy), depending on the road's type and level of service
+  notes: Kept from 2.02 pending committee review. SUDAS, Iowa DOT and local codes govern.
+
+- id: rain_min_duration_min
+  name: Minimum rainfall duration for storm sewer design
+  group: Design rainfall
+  value: 5
+  units: min
+  status: proposed
+  applies_to: ['4.2', '4.7']
+  source: 2.02 (legacy)
+  notes: Kept from 2.02 pending committee review.
+
+- id: continuous_sim_area_sqmi
+  name: Drainage area above which continuous simulation is recommended
+  group: Design rainfall
+  value: 1
+  units: sq mi
+  status: proposed
+  applies_to: ['4.2', '4.13']
+  source: 2.02 (legacy)
+  notes: Also recommended for regional detention. Kept from 2.02 pending committee review.
+
+- id: uh_dt_tp_ratio
+  name: Ratio of hydrograph time step to unit hydrograph time to peak (check)
+  group: Hydrographs
+  value: 0.2 to 0.25
+  units: ''
+  status: proposed
+  applies_to: ['4.13']
+  source: 2.06 (legacy)
+  notes: Kept from 2.06 as a reviewer check pending committee review. The required time steps are time_step_small_min and time_step_large_min.
+
+- id: channel_routing_dt_max_tp
+  name: Maximum time step for Muskingum channel routing, as a share of the inflow time to peak
+  group: Hydrographs
+  value: 0.2
+  units: × time to peak
+  status: proposed
+  applies_to: ['4.12']
+  source: Old Ch. 3 Sec. 10 / 9.06 (legacy, re-issued 2023)
+  notes: Kept from the retired channel routing page pending committee review.

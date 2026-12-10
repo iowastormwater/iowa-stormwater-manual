@@ -89,7 +89,7 @@ never used to size storage.
 - [Time of concentration](time-of-concentration.md)
 - [Iowa design rainfall](rainfall.md)
 - [Hydrology overview and method selection](index.md)
-- [Open channels](../conveyance/open-channels.md)
+- [Conveyance overview](../conveyance/index.md#where-sudas-governs)
 - [Hydraulics](../components/hydraulics.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->

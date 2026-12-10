@@ -28,7 +28,7 @@ check that the right method was used.
 | Water quality volume (WQv) and recharge (Rev) | Small storm hydrology, Rv | [Water quality volume](water-quality-volume.md) |
 | Peak flow for small conveyance (pipes, inlets, culverts) | Rational method, area up to {{ v('rational_max_area_ac') }} | [Rational method](rational-method.md) |
 | Runoff volume and peak for larger storms | NRCS curve number and TR-55 | [Curve number and TR-55](curve-number-tr55.md) |
-| Hydrographs for detention, CPv, Qp, Qf | NRCS unit hydrograph in modeling software | [Runoff hydrographs](hydrographs.md), [Modeling software](modeling-software.md) |
+| Hydrographs for detention, CPv, Qp, Qf | NRCS unit hydrograph in modeling software | [Modeling software](modeling-software.md#how-models-build-a-hydrograph) |
 | Storage design | Never the Rational or Modified Rational method | [Estimating detention storage](../detention/storage-estimating.md) |
 | Large or complex systems, regional detention | Continuous simulation (SWMM, HEC-HMS) | [Modeling software](modeling-software.md) |
 | <span class="cr">Ungaged streams, larger watersheds</span> | <span class="cr">USGS regression equations and StreamStats</span> | Not yet covered |

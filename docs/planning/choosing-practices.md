@@ -15,7 +15,7 @@ selection tool will go here.
   downstream.
 - [Pretreatment](../pretreatment/index.md): grass swales, filter strips, forebays, hydrodynamic separators and catch
   basin sumps.
-- [Conveyance](../conveyance/index.md): regenerative conveyance, bioswales and open channels.
+- [Conveyance](../conveyance/index.md): regenerative conveyance and bioswales; conventional channels follow SUDAS.
 - [Infiltration](../infiltration/index.md): trenches, basins and permeable pavement.
 - [Biofiltration and filtration](../filtration/index.md): rain gardens, bioretention, planters and tree trenches, sand
   and media filters, and manufactured filter systems.

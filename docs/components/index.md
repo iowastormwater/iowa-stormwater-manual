@@ -24,7 +24,6 @@ is for designers and plan reviewers.
 - [Outlet structures](outlets.md): Multi-stage outlets, orifices, weirs, risers, trash racks and overflows.
 - [Flow splitters and diversions](flow-splitters.md): Sending the WQv to an offline practice and bypassing larger flows.
 - [Storage routing](storage-routing.md): Routing hydrographs through storage for final detention design.
-- [Channel routing](channel-routing.md): Routing flows through channels (Muskingum-Cunge). No current source exists.
 - [Water balance](water-balance.md): Checking that wet ponds, wetlands and cisterns keep enough water.
 - [Underdrains, aggregates and media](underdrains-media.md): Underdrains, internal water storage, aggregate gradations and engineered soil media, stated once.
 - [Embankments, spillways and dam safety](embankments.md): Embankment design, auxiliary spillways and when a dam permit is needed.
@@ -37,8 +36,8 @@ is for designers and plan reviewers.
 
 ## Main updates needed
 
-- Finish the pages still marked not yet updated (hydraulics, flow splitters, channel routing, water
-  balance, underdrains and media).
+- Finish the pages still marked not yet updated (hydraulics, flow splitters, water balance,
+  underdrains and media).
 - Add the practice-to-component table.
 
 ## Related pages

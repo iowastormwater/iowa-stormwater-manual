@@ -5,7 +5,7 @@ the text, so a number is never entered in two places.
 
 | Tool | Status |
 | --- | --- |
-| [Iowa design rainfall lookup](rainfall.md) | Available (NOAA Atlas 14 by county) |
+| [Iowa design rainfall lookup](../hydrology/rainfall.md#rainfall-lookup) | Available (NOAA Atlas 14 by county) |
 | Unified Sizing Criteria suite (Rev, WQv, CPv, allowable release) | Planned |
 | [Topsoil management plan](topsoil-management-plan.md) | Available: guidance, printable form and Word download |
 | [Site design and BMP calculator](bmp-calculator.md) | Available (draft for committee review): compares site designs, credits soil restoration, trees and practices, and accounts for the recharge and water quality volumes |

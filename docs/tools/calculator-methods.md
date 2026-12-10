@@ -30,7 +30,7 @@ The calculator computes the 24-hour storms for the 1- to 500-year return periods
 
 | Item | What the calculator uses | Source |
 | --- | --- | --- |
-| Depths | 24-hour depths for the county chosen (NOAA Atlas 14, same data as the [rainfall lookup](rainfall.md)), or the built-in central Iowa set, or depths typed in | NOAA Atlas 14 Vol. 8 |
+| Depths | 24-hour depths for the county chosen (NOAA Atlas 14, same data as the [rainfall lookup](../hydrology/rainfall.md#rainfall-lookup)), or the built-in central Iowa set, or depths typed in | NOAA Atlas 14 Vol. 8 |
 | Built-in central Iowa set (default) | 1-yr {{ v('rainfall_24hr_1yr_central_in') }}, 2-yr {{ v('rainfall_24hr_2yr_central_in') }}, 10-yr {{ v('rainfall_24hr_10yr_central_in') }}, 100-yr {{ v('rainfall_24hr_100yr_central_in') }}; 5-yr 3.81 in, 25-yr 5.53 in, 50-yr 6.40 in, 200-yr 7.95 in, 500-yr 9.29 in | Register (1-, 2-, 10- and 100-yr); ISWEP calculator (others) |
 | Storm shape | NRCS Type II (default). Types I, IA and III and the NRCS Atlas 14 shapes MSE3 (more intense) and MSE4 (less intense) can be chosen on the Advanced tab | TR-55 Appendix B; NEH 630 Ch. 4 |
 

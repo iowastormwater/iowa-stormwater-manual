@@ -78,6 +78,11 @@ plugins:
         planning/hoa-guide.md: stormwater-in-iowa/hoa-guide.md
         reference/section-numbers.md: review/section-numbers.md
         planning/index.md: planning/better-site-design.md
+        hydrology/lid-hydrology.md: hydrology/credits.md
+        hydrology/hydrographs.md: hydrology/modeling-software.md#how-models-build-a-hydrograph
+        components/channel-routing.md: hydrology/downstream-assessment.md#channel-routing
+        conveyance/open-channels.md: conveyance/index.md#where-sudas-governs
+        tools/rainfall.md: hydrology/rainfall.md#rainfall-lookup
 
 validation:
   anchors: warn
@@ -161,8 +166,6 @@ nav:
           - Time of concentration: hydrology/time-of-concentration.md
           - Rational method: hydrology/rational-method.md
           - Curve number and TR-55: hydrology/curve-number-tr55.md
-          - Runoff hydrographs: hydrology/hydrographs.md
-          - Low impact development hydrology: hydrology/lid-hydrology.md
       - Off-site flow: hydrology/offsite-flow.md
       - Downstream hydrologic assessment: hydrology/downstream-assessment.md
       - Modeling software: hydrology/modeling-software.md
@@ -185,7 +188,6 @@ nav:
           - conveyance/index.md
           - Regenerative conveyance (step pools): conveyance/regenerative-conveyance.md
           - Bioswales: conveyance/bioswales.md
-          - Open channels: conveyance/open-channels.md
       - Infiltration:
           - infiltration/index.md
           - Site evaluation and soil testing: infiltration/site-evaluation.md
@@ -217,7 +219,6 @@ nav:
           - Outlet structures: components/outlets.md
           - Flow splitters and diversions: components/flow-splitters.md
           - Storage routing: components/storage-routing.md
-          - Channel routing: components/channel-routing.md
           - Water balance: components/water-balance.md
           - Underdrains, aggregates and media: components/underdrains-media.md
           - Embankments, spillways and dam safety: components/embankments.md
@@ -232,7 +233,6 @@ nav:
       - Site design and BMP calculator: tools/bmp-calculator.md
       - Calculator methods and equations: tools/calculator-methods.md
       - Calculator worked example (10-acre site): tools/calculator-example.md
-      - Iowa design rainfall lookup: tools/rainfall.md
       - Topsoil management plan: tools/topsoil-management-plan.md
   - Reference:
       - reference/index.md

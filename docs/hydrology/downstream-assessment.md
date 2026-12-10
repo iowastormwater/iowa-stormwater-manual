@@ -48,13 +48,54 @@ regional facilities and waivers.
   storm; the current criterion is the {{ v('qp_storms_yr') }} storms at natural-condition rates
   (resolved contradiction).
 
+## Channel routing
+
+<div class="cr" markdown>
+
+*Carried over, with corrected equations, from old 9.06 (Chapter 3 Section 10, re-issued 2023) for committee review.*
+
+A flood peak gets lower and later as it moves down a channel. In a downstream assessment, route each hydrograph
+through the channel reaches between the site and the ten-percent point, so peaks are compared at the right time at
+each junction. WinTR-20 and HEC-HMS do this with the Muskingum-Cunge method; SWMM uses kinematic or dynamic wave
+routing. See [Modeling software](modeling-software.md).
+
+The Muskingum equation gives the outflow \(O_2\) at the end of each time step from the inflows \(I_1\), \(I_2\) and
+the previous outflow \(O_1\):
+
+\[ O_2 = C_0 I_2 + C_1 I_1 + C_2 O_1 \]
+
+\[ C_0 = \frac{\Delta t - 2Kx}{2K(1-x) + \Delta t}, \quad
+   C_1 = \frac{\Delta t + 2Kx}{2K(1-x) + \Delta t}, \quad
+   C_2 = \frac{2K(1-x) - \Delta t}{2K(1-x) + \Delta t} \]
+
+The three coefficients add up to 1. \(K\) is the travel time through the reach and \(x\) (0 to 0.5) weights
+inflow against outflow. Muskingum-Cunge sets them from the channel:
+
+\[ K = \frac{L}{c}, \qquad x = \frac{1}{2}\left(1 - \frac{Q_0}{T_0\,S_0\,c\,L}\right), \qquad c = m\,V_0 \]
+
+where \(L\) is the reach length, \(V_0\) the velocity at a reference flow \(Q_0\) (from Manning's equation),
+\(m\) about 5/3 for wide channels, \(T_0\) the top width at \(Q_0\) and \(S_0\) the bed slope.
+
+- Use a time step of no more than {{ v('channel_routing_dt_max_tp') }}.
+- If a coefficient comes out negative, split the reach into shorter pieces or change the time step.
+- Where backwater, culverts or floodplain storage control the flow, use a hydraulic model (HEC-RAS) instead.
+- :material-snowflake: **Winter:** ice in small channels and at culverts lowers capacity; snowmelt on frozen ground
+  is not captured by the design storms.
+
+!!! warning "Correction"
+    The old routing section prints the Muskingum equation with \((I_2 + I_2)\); it should be \((I_1 + I_2)\). Its
+    coefficient formulas are garbled and its worked example calls a triangular channel rectangular and uses 242 ft
+    for a 2,420 ft reach (C-074). None of these are carried forward.
+
+</div>
+
 ## Main updates needed
 
 - **High priority** (9.07 is on the lead's priority list): short, borrowed, internally inconsistent,
   and in conflict with the current design storms.
 - Write one waiver rule (open issue): 1.04 (2024) and 1.05 (2020) disagree.
 - Replace the Georgia example; it stops at the 80-acre junction, before the 100-acre 10% point.
-- Replace superseded software (HEC-1, TR-20) and add time step, Atlas 14 and routing method.
+- Replace superseded software (HEC-1, TR-20) and add time step and Atlas 14. The routing method is above.
 - Add volume reduction as the most direct fix, plus cumulative effects, channel erosion and snowmelt.
 - Have each local jurisdiction confirm that waiver, fee-in-lieu and easement options fit its own
   rules.
@@ -78,7 +119,7 @@ regional facilities and waivers.
     **Modeling**
 
     - HEC-HMS, WinTR-20, SWMM or equivalent; a time step of {{ v('time_step_small_min') }} for small
-      subareas; routing per [channel routing](../components/channel-routing.md). Tc accuracy matters
+      subareas; routing per [Channel routing](#channel-routing) above. Tc accuracy matters
       more than CN for timing.
     - <span class="cr">Tools: a "10% point finder" and a junction comparison worksheet (pre vs post peaks, pass/fail).</span>
 
@@ -108,7 +149,6 @@ regional facilities and waivers.
 
 - [Unified Sizing Criteria](unified-sizing-criteria.md)
 - [Modeling software](modeling-software.md)
-- [Channel routing](../components/channel-routing.md)
 - [Storage and detention overview](../detention/index.md)
 - [For local jurisdictions](../stormwater-in-iowa/jurisdictions.md)
 

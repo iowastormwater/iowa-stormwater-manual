@@ -89,7 +89,7 @@ The model computes flows and volumes at each time step. On small watersheds a lo
 
 The NRCS unit hydrograph peak rate factor is usually left at the default, {{ v('peak_rate_factor') }}. A 9.03 software
 screenshot notes it as "always 484 for central Iowa" without explanation; see
-[Runoff hydrographs](../hydrology/hydrographs.md).
+[Modeling software](../hydrology/modeling-software.md#how-models-build-a-hydrograph).
 
 ### 5. Stage-storage
 
@@ -127,7 +127,7 @@ The multi-stage outlet figure that 9.03 repeats from 9.04 is shown on [Outlet st
 
 Enter how subareas are added together or routed to the practice. Add together all areas that drain through the
 practice. Where flow from an upstream area takes time to pass through a downstream area, add a channel reach (see
-[Channel routing](channel-routing.md)). Select the total inflow hydrograph as the inflow to be routed through the
+[Channel routing](../hydrology/downstream-assessment.md#channel-routing)). Select the total inflow hydrograph as the inflow to be routed through the
 correct basin.
 
 <span class="cr">:material-snowflake: **Winter and larger storms**</span>
@@ -361,7 +361,7 @@ falling limb of the inflow hydrograph.
     Old Chapter 3, Section 10 (2009 text, reprinted 2023) has errors that this page does not carry forward:
 
     - The Muskingum routing equation shows \((I_2 + I_2)\); it should be \((I_1 + I_2)\). (Channel routing is on
-      [Channel routing](channel-routing.md).)
+      [Downstream hydrologic assessment](../hydrology/downstream-assessment.md#channel-routing).)
     - The storage-indication equation (C3-S10-17) is printed with \(S_2 - \tfrac{1}{2} O_2 \Delta t\) on the right;
       it should be \(S_2 + \tfrac{1}{2} O_2 \Delta t\), the storage-indication quantity defined in the same section.
     - The frustum formula is garbled ("3[...]/3"); it should begin \(d/3\).

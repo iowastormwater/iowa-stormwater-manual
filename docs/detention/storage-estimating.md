@@ -59,7 +59,7 @@ such areas.
 ### Inflow rates and volumes
 
 Calculate the peak inflow and runoff volume for each storm for the **fully developed** watershed the practice will
-serve. See [Runoff hydrographs](../hydrology/hydrographs.md) and [Storage routing](../components/storage-routing.md).
+serve. See [Modeling software](../hydrology/modeling-software.md#how-models-build-a-hydrograph) and [Storage routing](../components/storage-routing.md).
 Special cases may need more analysis; see [Off-site flow](../hydrology/offsite-flow.md).
 
 ## Procedure
@@ -233,7 +233,7 @@ on the practice pages; see the note on [Storage and detention overview](index.md
     - 9.02 refers to "Section 2.03" for the adjusted curve number and to "Sections 2.05 and 9.03" for inflows. The
       adjusted CN is on [Water quality volume and small storms](../hydrology/water-quality-volume.md) (3.02), and
       inflow hydrographs are on [Curve number and TR-55](../hydrology/curve-number-tr55.md) and
-      [Runoff hydrographs](../hydrology/hydrographs.md). The links above are corrected.
+      [Modeling software](../hydrology/modeling-software.md). The links above are corrected.
     - Rainfall for this example is labeled "Section 1 (Northwest Iowa)" in 9.02, while the practice examples use
       "Region 8". Use the region names and tables on [Iowa design rainfall](../hydrology/rainfall.md).
       (Contradictions register: C-052.)

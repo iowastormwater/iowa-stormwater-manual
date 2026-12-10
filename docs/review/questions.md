@@ -41,11 +41,11 @@ Section numbers in brackets are the original ISWMM sections.
 29. **Permeable pavement:** observation wells required (Detail 7B "shall") or recommended (text)? *Default: required.* Conveyance threshold 5-yr or 10-yr? *Default: 10-yr.*
 30. ~~**Salt policy:**~~ *Answered 2026-12-10: as little salt as possible on permeable surfaces; no sand on pavers or other permeable pavement; give a recommended salt-zone width, not a requirement.* firm "no salt" in wellhead areas for infiltration practices and permeable pavement, or "use as little as possible"? Should the manual set a salt-spray zone width for plantings?
 31. **5.05 bypass example fix:** move up to the larger unit? *Default: yes.* Meaning of the 5.04 Option E crest?
-32. **SUDAS permissible-velocity tables:** keep (collapsed, "SUDAS governs") or move to Open channels? *Default: keep.*
+32. ~~**SUDAS permissible-velocity tables:**~~ *Answered 2026-12-10: channel design defers to SUDAS (committee discussion point); linings are on Hydraulics basics.* keep (collapsed, "SUDAS governs") or move to Open channels? *Default: keep.*
 33. **Red and Freeman maple** on the 7.04 tree list? *Default: shown with a caution.*
 34. ~~**Rain gardens:**~~ *Answered 2026-12-10: yes, a homeowner test, using the best simple research-backed test.* residential rules of thumb; is a homeowner percolation test enough?
 35. **Proprietary filters:** acceptance protocol NJDEP/NJCAT, TAPE, or both?
-36. **Open channels:** keep the Type I-III criteria or defer fully to SUDAS? **Channel routing:** under shared components or conveyance?
+36. ~~**Open channels:**~~ *Answered 2026-12-10: defer to SUDAS for now (committee discussion point); channel routing moved to Downstream assessment.* keep the Type I-III criteria or defer fully to SUDAS? **Channel routing:** under shared components or conveyance?
 37. **Shared pages:** move the recreation/retrofit depth tables and native establishment tasks from Dry detention to shared pages?
 38. **Maintenance:** keep the 2009 maintenance agreement and O&M plan text (incl. 5-year record retention) as "legacy guidance"?
 

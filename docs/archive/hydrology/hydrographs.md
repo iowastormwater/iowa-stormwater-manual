@@ -1,5 +1,9 @@
 # Runoff hydrographs
 
+!!! info "Retired page"
+    Retired from the menu on 2026-12-10. The unit hydrograph concepts now live on [Modeling software](../../hydrology/modeling-software.md#how-models-build-a-hydrograph). The hand methods are not carried forward. Kept here for the committee's review; it can be restored.
+    See [Structure changes](../../review/structure-changes.md).
+
 A hydrograph shows how runoff rises and falls during a storm. Detention, channel protection and
 downstream checks all need hydrographs, not only a peak flow. Understanding the unit hydrograph
 behind the NRCS method helps designers set up models correctly and reviewers check them.
@@ -30,7 +34,7 @@ behind the NRCS method helps designers set up models correctly and reviewers che
   300-600).
 - (old text) The ratio of unit duration to time to peak should be 0.2-0.25.
 - Time step: {{ v('time_step_small_min') }} for subareas under 10 acres, {{ v('time_step_large_min') }}
-  otherwise (see [modeling software](modeling-software.md)).
+  otherwise (see [modeling software](../../hydrology/modeling-software.md)).
 - Replaced by a current chapter: design depths from Bulletin 71; NOAA Atlas 14 is adopted.
 
 ## Main updates needed
@@ -39,7 +43,7 @@ behind the NRCS method helps designers set up models correctly and reviewers che
 - Delete the TR-55 tabular method as design guidance (NRCS retired the manual tables) and archive the
   worksheets and the Hickory Hills example.
 - Move routing to [channel routing](../components/channel-routing.md) and
-  [storage routing](../components/storage-routing.md).
+  [storage routing](../../components/storage-routing.md).
 - Redraw the figures (about 2,100 image fragments).
 - Fix equation and text errors (superseded on conversion).
 
@@ -69,15 +73,15 @@ behind the NRCS method helps designers set up models correctly and reviewers che
     <span class="cr">**Winter** :material-snowflake:</span>
 
     - Note when a continuous or snowmelt model is warranted; link
-      [winter](../planning/principles/winter.md).
+      [winter](../../planning/principles/winter.md).
 
 ## Related pages
 
-- [Curve number and TR-55](curve-number-tr55.md)
-- [Modeling software](modeling-software.md)
-- [Storage routing](../components/storage-routing.md)
+- [Curve number and TR-55](../../hydrology/curve-number-tr55.md)
+- [Modeling software](../../hydrology/modeling-software.md)
+- [Storage routing](../../components/storage-routing.md)
 - [Channel routing](../components/channel-routing.md)
-- [Time of concentration](time-of-concentration.md)
+- [Time of concentration](../../hydrology/time-of-concentration.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 
@@ -91,8 +95,8 @@ Click below to open the text of the original section.
     it may contain extraction errors. Tables, equations and figures do not convert well, and some
     table values and figure labels are left out on purpose (only text confirmed visible on the page
     is kept). Use the **PDF page** links to see the original page. Numbers here are not linked to the
-    [design values register](../reference/design-values.md), and contradictions in this text are
-    tracked in the [contradictions register](../reference/contradictions.md).
+    [design values register](../../reference/design-values.md), and contradictions in this text are
+    tracked in the [contradictions register](../../reference/contradictions.md).
 
 ??? quote "From 2.06 Runoff Hydrograph Determination (2009 text)"
 

@@ -292,4 +292,4 @@ Conventional development would need 29,000 cf. The 100-year estimate is 29,200 c
 - [Credits for site design](../hydrology/credits.md)
 - [Water quality volume](../hydrology/water-quality-volume.md) and
   [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
-- [Iowa design rainfall lookup](rainfall.md)
+- [Iowa design rainfall lookup](../hydrology/rainfall.md#rainfall-lookup)

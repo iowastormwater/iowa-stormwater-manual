@@ -17,6 +17,17 @@ Updated at the end of every session.
   restoration because it is cheaper and reduces downstream practices; the tool should make that visible.
   (Lead, 2026-12-10)
 
+## 2026-12-10 (late night): merges and Coralville prototype
+
+- Merged The design process into Site planning and better site design (planning/better-site-design.md); HOA guide
+  moved to stormwater-in-iowa/; old-to-new lookup moved to Draft Review (old numbers are backend only, lead).
+- Round 2: retired 2.07, 2.06, 9.06, open channels (SUDAS deferral, discussion point); rainfall pages merged at
+  hydrology/rainfall.md; infiltration overview is a short hub. Further merge candidates are in the Planned table
+  on structure-changes.md.
+- Calculator: js/jurisdictions.js, Coralville Ch. 159 check (198/198 tests). Open city questions listed in the
+  preset. Next: more cities only after the committee sees the prototype; redevelopment policy not modeled.
+- Winter session questions 75-87 in docs/review/questions.md.
+
 ## 2026-12-10 (night): structure round 1; rain gardens follow the 2021 Iowa guide
 
 - Structure round 1 done and logged on docs/review/structure-changes.md: redirects plugin (mkdocs-redirects 1.2.2,

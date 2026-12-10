@@ -97,6 +97,10 @@ credited areas; and all assume unfrozen ground, so overflows must work in a thaw
     - :material-snowflake: **Winter:** credits assume unfrozen soil; keep snow storage off credited
       areas (link [winter](../planning/principles/winter.md)).
     - Curve-number details are on [curve number and TR-55](curve-number-tr55.md).
+    - <span class="cr">Old 2.07 (LID hydrology, retired from the menu) sized practices with the Prince George's County
+      chart method and an "LID design storm" based on the rainfall at which meadow runoff begins. Neither is
+      carried forward: only two of the charts were reproduced, and credits here are computed directly with
+      TR-55. Its example errors are listed as C-093.</span>
 
 ## Related pages
 
@@ -109,4 +113,3 @@ credited areas; and all assume unfrozen ground, so overflows must work in a thaw
 - [Curve number and TR-55](curve-number-tr55.md)
 - [Site planning and better site design](../planning/better-site-design.md)
 - [Water quality volume and small storms](water-quality-volume.md)
-- [Low impact development hydrology](lid-hydrology.md)

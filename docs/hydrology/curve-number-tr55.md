@@ -21,8 +21,8 @@ behind the site design credits and the BMP comparison calculator.
 4. **Natural condition**: meadow curve numbers and the cap used for allowable release rates.
 5. **Curve number adjustments for credits**: soil restoration, compaction, preserved woods and
    prairie, tree canopy and disconnected impervious area.
-6. **Peak flow**: the TR-55 graphical method as a check for simple sites; hydrographs move to their
-   own page.
+6. **Peak flow**: the TR-55 graphical method as a check for simple sites; hydrographs are built in
+   software (see [Modeling software](modeling-software.md#how-models-build-a-hydrograph)).
 7. **Software settings**: Atlas 14 depths, rainfall distribution, time step and minimum Tc.
 8. **Worked examples**: an Iowa lot vs its natural condition, then with restored soil and preserved
    trees.
@@ -90,8 +90,8 @@ behind the site design credits and the BMP comparison calculator.
 
     **Peak flow and hydrographs**
 
-    - Move the unit hydrograph and routing to [runoff hydrographs](hydrographs.md) and
-      [modeling software](modeling-software.md).
+    - The unit hydrograph is explained on [modeling software](modeling-software.md#how-models-build-a-hydrograph);
+      channel routing is on [downstream assessment](downstream-assessment.md#channel-routing).
 
     **Software settings** (detail on [modeling software](modeling-software.md))
 
@@ -133,7 +133,6 @@ behind the site design credits and the BMP comparison calculator.
 - [Water quality volume and small storms](water-quality-volume.md)
 - [Unified Sizing Criteria](unified-sizing-criteria.md)
 - [Modeling software](modeling-software.md)
-- [Runoff hydrographs](hydrographs.md)
 - [Soil quality restoration](../site-design/soil-quality-restoration.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->

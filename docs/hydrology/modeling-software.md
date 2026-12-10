@@ -36,14 +36,51 @@ state. Designers use it to set up models; reviewers use it as a checklist.
 | Stage-storage interval | {{ v('stage_storage_interval_ft') }} | 9.03 |
 | Water quality storm | Do not model the {{ v('wq_rainfall_in') }} storm with the standard CN; use the adjusted CN | [Water quality volume](water-quality-volume.md) |
 
+## How models build a hydrograph
+
+<div class="cr" markdown>
+
+*Carried over from 2.06 (legacy) for committee review. The hand methods in 2.06 (the TR-55 tabular method, its
+worksheets and example) are not carried forward; use software.*
+
+A hydrograph shows how runoff rises and falls during a storm. Detention, channel protection and downstream checks
+need the whole hydrograph, not only the peak. Programs that use the NRCS method build it from a **unit hydrograph**:
+the runoff from 1 in of excess rain spread evenly over the subarea in one time step. The program finds the excess
+rain in each time step with the [curve number method](curve-number-tr55.md), scales the unit hydrograph by it, lags
+each piece by its time step, and adds the pieces together.
+
+The NRCS unit hydrograph peak is
+
+\[ q_p = \frac{K\,A\,Q}{t_p}, \qquad t_p = \frac{D}{2} + 0.6\,T_c \]
+
+where \(q_p\) is the peak (cfs), \(K\) the peak rate factor ({{ v('peak_rate_factor', 'value') }} for Iowa,
+proposed), \(A\) the area (sq mi), \(Q\) the excess rain (1 in), \(t_p\) the time to peak (hr), \(D\) the
+time step (hr) and \(T_c\) the [time of concentration](time-of-concentration.md) (hr). The lag, about
+\(0.6\,T_c\), is the time from the center of the excess rain to the peak. The triangular form of the unit
+hydrograph has a base of \(8/3\) times the time to peak; 2.06 prints "3/8" (C-078).
+
+Checks for reviewers:
+
+- The time step meets the table above. 2.06 also gives a ratio of time step to time to peak of
+  {{ v('uh_dt_tp_ratio') }} as a check.
+- The peak rate factor is left at {{ v('peak_rate_factor', 'value') }} unless the jurisdiction approves another
+  value.
+- Subareas are small enough that one Tc describes each of them, and the routing between them is shown (storage
+  routing for basins; [channel routing](downstream-assessment.md#channel-routing) for long reaches).
+
+</div>
+
 ## What the current text says
 
 - 3.01 (2019): any software that runs the TR-20/TR-55 methods may be used. Subareas under 10 acres
   need a 1-minute time step (open contradiction with other time-step guidance).
 - Old 2.05 (re-issued 2023) describes WinTR-55 version 1.0.08 (2004) with TP-40 (1961) rainfall;
   replaced by NOAA Atlas 14.
-- Old 2.02: continuous simulation (SWMM5, HEC-HMS) is recommended for systems over 1 square mile and
-  regional detention.
+- Old 2.02: continuous simulation (SWMM5, HEC-HMS) is recommended for systems over
+  {{ v('continuous_sim_area_sqmi') }} and regional detention.
+- Old 9.06 (channel routing, re-issued 2023): WinTR-20 and HEC-HMS route flows through channel reaches with the
+  Muskingum-Cunge method. The method is summarized, with corrected equations, on
+  [Downstream hydrologic assessment](downstream-assessment.md#channel-routing).
 - Old 9.07 names HEC-1 and TR-20, which are superseded.
 
 ## Main updates needed
@@ -67,7 +104,7 @@ state. Designers use it to set up models; reviewers use it as a checklist.
     **Routing**
 
     - Link [storage routing](../components/storage-routing.md),
-      [channel routing](../components/channel-routing.md) and the
+      [channel routing](downstream-assessment.md#channel-routing) and the
       [downstream assessment](downstream-assessment.md), which uses the same models.
 
     <div class="cr" markdown>
@@ -93,7 +130,6 @@ state. Designers use it to set up models; reviewers use it as a checklist.
 ## Related pages
 
 - [Curve number and TR-55](curve-number-tr55.md)
-- [Runoff hydrographs](hydrographs.md)
 - [Iowa design rainfall](rainfall.md)
 - [Storage routing](../components/storage-routing.md)
 - [Downstream hydrologic assessment](downstream-assessment.md)

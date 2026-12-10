@@ -233,4 +233,4 @@ Try your own site in the [Site design and BMP calculator](../tools/bmp-calculato
 - NRCS. *Urban Hydrology for Small Watersheds* (TR-55), Figure 2-4. 1986.
 - Maryland Department of the Environment. *Maryland Stormwater Design Manual*, Chapter 5: disconnection of rooftop
   and non-rooftop runoff. 2000 (revised 2009).
-- 2.07 LID Hydrology (Iowa DNR, legacy). See [Low impact development hydrology](../hydrology/lid-hydrology.md).
+- 2.07 LID Hydrology (Iowa DNR, legacy). Its disconnected-impervious method is on [Curve number and TR-55](../hydrology/curve-number-tr55.md) and [Credits for site design](../hydrology/credits.md).

@@ -36,6 +36,30 @@ designers and plan reviewers.
   broad-crested weir {{ v('weir_c_broad_crested') }} (adopted, from [Outlet structures](outlets.md)).
 - The 2009 permissible velocity tables (1926-1954) are outdated and list invasive plants (C-041).
 
+## Channel linings
+
+<div class="cr" markdown>
+
+*Carried over from old Chapter 15 Section 1 (2009) and the retired Open channels page, for committee review.
+Conventional channel design defers to SUDAS; see [Where SUDAS governs](../conveyance/index.md#where-sudas-governs).*
+
+- Size linings by permissible shear stress: FHWA HEC-15 for flexible linings and NRCS NEH 654 Technical Supplement
+  14. The permissible velocity tables of 1926-1954 in the 2009 text are not used (C-041).
+- Lining types, from least to most hardened: native vegetation; vegetation with a turf reinforcement mat; riprap on
+  a gravel or geotextile bedding chosen for the soil; a paved low-flow channel (cunette) where flow concentrates.
+  Use the least hardened lining that is stable for the design flow.
+- The 2009 text allowed a tighter bend where the bend is protected with riprap, and nets, meshes or geogrids on flat
+  side areas next to a paved channel bottom.
+- Vegetation comes from [Native landscaping and vegetation](../planning/vegetation.md), salt-tolerant along salted
+  roads. The 2009 lining tables list invasive or non-Iowa plants (kudzu, Bermudagrass, sericea lespedeza, weeping
+  lovegrass, Sudangrass); do not use them (C-041).
+- :material-snowflake: **Winter:** ice cuts flow area and raises Manning's n in small channels. Keep snow storage
+  out of the low-flow path, and check linings for ice damage each spring.
+- Protect a new lining with erosion control until vegetation is established; see
+  [Construction and protection](../planning/principles/construction.md).
+
+</div>
+
 ## Main updates needed
 
 - Re-typeset every equation; the 2009 equations render poorly and the jump equation shows a stray
@@ -63,8 +87,7 @@ designers and plan reviewers.
 ## Related pages
 
 - [Outlet structures](outlets.md)
-- [Open channels](../conveyance/open-channels.md)
-- [Channel routing](channel-routing.md)
+- [Conveyance overview: where SUDAS governs](../conveyance/index.md#where-sudas-governs)
 - [Shared design components](index.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->

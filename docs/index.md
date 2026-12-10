@@ -90,8 +90,7 @@ Guidance for planning, designing, building and maintaining stormwater practices 
 
 -   :material-waves-arrow-right: **[Conveyance](conveyance/index.md)**
 
-    [Regenerative conveyance](conveyance/regenerative-conveyance.md) · [Bioswales](conveyance/bioswales.md) ·
-    [Open channels](conveyance/open-channels.md)
+    [Regenerative conveyance](conveyance/regenerative-conveyance.md) · [Bioswales](conveyance/bioswales.md)
 
 -   :material-arrow-collapse-down: **[Infiltration](infiltration/index.md)**
 

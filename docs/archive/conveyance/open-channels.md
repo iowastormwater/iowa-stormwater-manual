@@ -1,5 +1,9 @@
 # Open channels
 
+!!! info "Retired page"
+    Retired from the menu on 2026-12-10. Channel design defers to SUDAS ([Conveyance overview](../../conveyance/index.md#where-sudas-governs)); lining material now lives on [Hydraulics basics](../../components/hydraulics.md#channel-linings). Kept here for the committee's review; it can be restored.
+    See [Structure changes](../../review/structure-changes.md).
+
 Open channels are ditches and constructed channels that carry runoff on the surface. This page
 covers channel types, linings and drop structures for designers and city engineers; where the SUDAS
 Design Manual covers a channel, SUDAS governs.
@@ -8,7 +12,7 @@ Design Manual covers a channel, SUDAS governs.
     This section still relies on the 2009 text (old Chapter 15 Section 1, with lining tables from
     Section 2). The proposed outline below shows what the updated section will cover. Where the old
     text conflicts with a current chapter, the current chapter governs. Hydraulic theory moves to
-    [Hydraulics basics](../components/hydraulics.md).
+    [Hydraulics basics](../../components/hydraulics.md).
 
 ## Proposed outline
 
@@ -55,34 +59,34 @@ Design Manual covers a channel, SUDAS governs.
 - Redraw the cross-section and drop structure figures.
 
 ??? info "Detailed notes for the writers"
-    - Compare with [bioswale](bioswales.md), [grass swale](../pretreatment/grass-swales.md) and
-      [regenerative conveyance](regenerative-conveyance.md) on treatment, volume credit, stability
+    - Compare with [bioswale](../../conveyance/bioswales.md), [grass swale](../../pretreatment/grass-swales.md) and
+      [regenerative conveyance](../../conveyance/regenerative-conveyance.md) on treatment, volume credit, stability
       and cost.
     - SUDAS: check the current SUDAS Design Manual (Chapter 2, storm drainage) for channel and
       ditch criteria and link to it rather than repeating it. Permits (Section 404/401, floodplain):
-      link [Regulations and permits](../stormwater-in-iowa/regulations.md).
+      link [Regulations and permits](../../stormwater-in-iowa/regulations.md).
     - Keep the three channel types (top width, centerline radius, side slopes, bottom width,
       cunette for Type III) only as typical values, if the committee and SUDAS agree.
     - Linings: FHWA HEC-15 for flexible linings; NRCS NEH 654 Technical Supplement 14; current turf
       reinforcement mat practice. Keep "avoid normal depth within about 10% of critical depth".
-    - Freeboard and overflow: [Larger storms and changing rainfall](../planning/principles/larger-storms.md).
-      Outlets: [Outfalls and energy dissipation](../components/outfalls.md) (FHWA HEC-14).
+    - Freeboard and overflow: [Larger storms and changing rainfall](../../planning/principles/larger-storms.md).
+      Outlets: [Outfalls and energy dissipation](../../components/outfalls.md) (FHWA HEC-14).
     - <span class="cr">:material-snowflake: **Winter:** ice and snow reduce capacity in roadside channels and at
       culverts; keep snow storage out of the low-flow path.</span>
     - Safety: depth and velocity where the public has access; side slopes for mowing.
-    - Vegetation: use the [plant database](../planning/vegetation.md); remove kudzu, Bermudagrass,
+    - Vegetation: use the [plant database](../../planning/vegetation.md); remove kudzu, Bermudagrass,
       sericea lespedeza, weeping lovegrass and Sudangrass (C-041).
     - Construction and maintenance: link
-      [Construction and protection](../planning/principles/construction.md) and
-      [Maintenance and ownership](../planning/principles/maintenance.md).
+      [Construction and protection](../../planning/principles/construction.md) and
+      [Maintenance and ownership](../../planning/principles/maintenance.md).
     - Correction: table numbering "C15-C2-x" should be C15-S2.
 
 ## Related pages
 
-- [Conveyance overview](index.md)
-- [Hydraulics basics](../components/hydraulics.md)
-- [Outfalls and energy dissipation](../components/outfalls.md)
-- [Regenerative conveyance](regenerative-conveyance.md)
+- [Conveyance overview](../../conveyance/index.md)
+- [Hydraulics basics](../../components/hydraulics.md)
+- [Outfalls and energy dissipation](../../components/outfalls.md)
+- [Regenerative conveyance](../../conveyance/regenerative-conveyance.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 
@@ -96,8 +100,8 @@ Click below to open the text of the original section.
     it may contain extraction errors. Tables, equations and figures do not convert well, and some
     table values and figure labels are left out on purpose (only text confirmed visible on the page
     is kept). Use the **PDF page** links to see the original page. Numbers here are not linked to the
-    [design values register](../reference/design-values.md), and contradictions in this text are
-    tracked in the [contradictions register](../reference/contradictions.md).
+    [design values register](../../reference/design-values.md), and contradictions in this text are
+    tracked in the [contradictions register](../../reference/contradictions.md).
 
 ??? quote "From Old Ch 15 Sec 1 Channel Types and Structures (2009)"
 

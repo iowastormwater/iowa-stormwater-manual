@@ -60,7 +60,7 @@ connected. Pair them with other practices as needed to meet the site's water qua
     5.02 replaces old Chapter 9, Sections 1 to 3, which also covered enhanced dry and wet swales that treat the WQv.
     5.02 covers only grass swales used as pretreatment. Enhanced swales are expected to be covered with
     [Bioswales](../conveyance/bioswales.md) (see [C-118](../reference/contradictions.md#c-118)). For swales that mainly
-    convey water, see [Open channels](../conveyance/open-channels.md).
+    convey water, see [Where SUDAS governs](../conveyance/index.md#where-sudas-governs).
 
 ## Design criteria
 
@@ -247,7 +247,7 @@ Restored soil and preserved natural areas upstream lower the WQv and its peak fl
 
 !!! note cr "Additional guidance"
     These tables belong on one shared page used by grass swales, [bioswales](../conveyance/bioswales.md) and
-    [open channels](../conveyance/open-channels.md), with a link to the current SUDAS section. A grass swale calculator
+    [channel linings](../components/hydraulics.md#channel-linings), with a link to the current SUDAS section. A grass swale calculator
     (Manning's equation with depth-dependent n, the {{ v('swale_wqv_velocity_max_fps') }} and
     {{ v('swale_min_travel_time_s') }} checks, and the {{ v('pt_swale_scour_check_storm_yr') }} scour check) is planned;
     see [Tools and calculators](../tools/index.md).

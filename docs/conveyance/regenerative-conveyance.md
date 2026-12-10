@@ -32,7 +32,7 @@ repairs.
 
 - No original section covers step pools or regenerative conveyance.
 - The 2009 Chapter 15 text covers only conventional channel types and open-channel hydraulics, now
-  on [Open channels](open-channels.md) and [Hydraulics basics](../components/hydraulics.md).
+  on [Hydraulics basics](../components/hydraulics.md). Channel design defers to SUDAS ([Conveyance overview](index.md#where-sudas-governs)).
 - Useful seeds in that old text: drop structures for grade control, and hydraulic jump and energy
   equations for sizing pools.
 
@@ -84,11 +84,11 @@ repairs.
     **Credits:** an Iowa credit table is needed; see [Credits for site design](../hydrology/credits.md).
 
     **Alternatives:** riprap channel, drop structures, turf-reinforcement-mat-lined swale, pipe: when
-    each is the better choice (see [Open channels](open-channels.md)). Add Iowa case studies and photos.
+    each is the better choice (see [Channel linings](../components/hydraulics.md#channel-linings) and [Where SUDAS governs](index.md#where-sudas-governs)). Add Iowa case studies and photos.
 
 ## Related pages
 
 - [Conveyance overview](index.md)
-- [Bioswales](bioswales.md) and [Open channels](open-channels.md)
+- [Bioswales](bioswales.md)
 - [Hydraulics basics](../components/hydraulics.md)
 - [Outfalls and energy dissipation](../components/outfalls.md)

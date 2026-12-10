@@ -20,11 +20,6 @@ them.
 [Download the form (Word) :material-file-word:](../assets/downloads/topsoil-management-plan-form.docx){ .md-button .md-button--primary }
 [Go to the printable form :material-printer:](#fill-in-form){ .md-button }
 
-<figure markdown>
-  ![A tracked tractor pulling a scraper across a graded construction site, with stripped dark topsoil piled behind it and a busy street intersection in the background.](../assets/images/tools/topsoil-management-plan/topsoil-stripping-scraper.jpg){ loading=lazy width="560" }
-  <figcaption>Figure 1. Stripping topsoil before grading. Photo: Iowa Stormwater Education Partnership (ISWEP, IowaStormwater.org), 2024.</figcaption>
-</figure>
-
 !!! info cr "Background: NPDES General Permit No. 2"
     For sites covered by the construction general permit, it states: "The permittee(s) shall minimize soil
     compaction and, unless infeasible, preserve topsoil." It defines preserving topsoil as: "topsoil from any areas
@@ -247,8 +242,8 @@ The depth checks after replacement can use the same holes as the
 
 <div class="cr" markdown>
 
-- Check at least {{ v('sqr_shovel_tests_per_ac') }} point per acre of replaced topsoil, and at least
-  {{ v('sd_tmp_verify_min') }} per site. Choose the points at random across the vegetated area.
+- Recommended: check at least {{ v('sqr_shovel_tests_per_ac') }} point per acre of replaced topsoil, and at least
+  {{ v('sd_tmp_verify_min') }} per site. The same holes can serve the soil quality restoration shovel tests. Choose the points at random across the vegetated area.
 - At each point, measure the replaced topsoil depth with a soil probe or shovel.
 - If a point is more than {{ v('sd_tmp_verify_short_in') }} shallower than the depth in the plan, check more points
   nearby to find how large the shallow area is. Add topsoil (or compost) there and blend it in.
@@ -367,7 +362,7 @@ Print the page from the browser; the form starts on a new page. Or use the
 
 #### F. Depth check after replacement
 
-At least {{ v('sqr_shovel_tests_per_ac') }} point per acre and at least {{ v('sd_tmp_verify_min', 'value') }} per site.
+Recommended: at least {{ v('sqr_shovel_tests_per_ac') }} point per acre and at least {{ v('sd_tmp_verify_min', 'value') }} per site.
 Points more than {{ v('sd_tmp_verify_short_in') }} short need more checks around them.
 
 <table class="tmp-grid tmp-rows">

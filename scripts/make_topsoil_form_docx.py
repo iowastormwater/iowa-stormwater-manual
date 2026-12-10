@@ -222,7 +222,7 @@ checks([
 
 doc.add_heading("F. Depth check after replacement", level=2)
 para(
-    f"At least {num('sqr_shovel_tests_per_ac')} point per acre and at least {num('sd_tmp_verify_min')} per site, "
+    f"Recommended: at least {num('sqr_shovel_tests_per_ac')} point per acre and at least {num('sd_tmp_verify_min')} per site, "
     f"chosen at random. Points more than {v('sd_tmp_verify_short_in')} short need more checks around them. "
     "Where restored-soil credit is claimed, also run the penetrometer and organic matter tests in the manual's "
     "soil quality restoration verification. Test moist, unfrozen soil.",

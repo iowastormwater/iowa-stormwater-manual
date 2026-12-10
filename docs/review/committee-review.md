@@ -14,4 +14,12 @@ The highlight covers:
 Disagreements between chapters are tracked separately in the
 [contradictions register](../reference/contradictions.md) and shown in orange.
 
+## Major items for discussion
+
+These need a decision by the full committee before the manual is final.
+
+| Item | Why it matters | Where |
+| --- | --- | --- |
+| Rainwater reuse credit ([C-065](../reference/contradictions.md#c-065)) | 6.03 (2025) credits reuse from a multi-year daily simulation; 3.01 (2019) has no reuse credit. The committee needs to decide whether 6.03's method is the official credit and how it fits the Unified Sizing Criteria. The calculator uses 6.03's formula when simulation results are entered, and a one-storm screening estimate otherwise. | [Rainwater harvesting](../reuse/rainwater-harvesting.md#credit-toward-the-unified-sizing-criteria), [Calculator methods](../tools/calculator-methods.md#rainwater-reuse) |
+
 {{ committee_review_register() }}

@@ -97,7 +97,7 @@ Section numbers in brackets are the original ISWMM sections.
 69. ~~**Sheet flow limit in the Tc walk-through:**~~ *Answered 2026-12-10: 100 ft default everywhere, with an override; state the assumption and the reason.* uses the manual's proposed 100 ft (sheet_flow_max_ft); flow beyond that counts as unpaved shallow concentrated flow. The advanced tab's Tc helper still uses TR-55's 300 ft. Use 100 ft in both? *Default: 100 ft in the guided mode; advanced unchanged until you decide.*
 
 ### Calculator direction (added 2026-12-07)
-70. **Jurisdiction presets:** when a user picks a city or county, load its requirements (WQv depth, release-rate storms, pre-development condition, Rev depth, credits it accepts). Which cities would pilot this, and who keeps each city's settings current? *Default: plan only; build after committee review.*
+70. ~~**Jurisdiction presets:**~~ *Answered 2026-12-10: prototype with Coralville; show city code items as city requirements only.* when a user picks a city or county, load its requirements (WQv depth, release-rate storms, pre-development condition, Rev depth, credits it accepts). Which cities would pilot this, and who keeps each city's settings current? *Default: plan only; build after committee review.*
 71. ~~**Next review step:**~~ *Answered 2026-12-10: keep building and work through questions.* show the committee now (polish, plus a short "how to review" guide) or keep adding content first?
 72. ~~**Reviewable output**~~ *Answered 2026-12-07: printable report and a spreadsheet (CSV/Excel) export; no save/reopen file yet.* (developers submit, cities and IDALS review): which of these should the report include? (a) save and reopen a project file so a reviewer can load the exact inputs; (b) a printable report listing every input, assumption, method choice and "proposed" credit, with the calculator version and date; (c) for IDALS grants, measures such as cost per cubic foot treated and annual pollutant load reduced. *Default: (a) and (b) next; (c) after IDALS says what it scores.*
 73. ~~**Streets in NRCS lot types:**~~ *Answered 2026-12-07: OK for now; label clearly as assumptions that can be changed.* TR-55 doesn't say whether its residential percentages include streets; the usual reading is that they include local streets and walks. The calculator assumes 20% of developed land is street right-of-way, 60% of it paved, to split impervious area into roofs, streets, and drives, walks and parking. Reasonable? Any Iowa subdivision data? *Default: as stated; editable on the Assumptions tab.*
@@ -118,3 +118,53 @@ Section numbers in brackets are the original ISWMM sections.
     11. Practices treating under 30% of their WQv are still credited, with a note (C-062).
     12. Pollutant loads use a runoff-based Rv.
     13. The water quality peak flow uses the unit hydrograph, not the TR-55 graphical method.
+
+### Winter working session (added 2026-12-10)
+
+For the joint session on [Winter operations and low-salt design](../planning/principles/winter.md). The page stays
+proposed content until then. Each question has the default the draft would use.
+
+**Scope and audience**
+
+76. Who is the page mainly for: designers, property managers and plow contractors, or city street staff? Default: designers and
+   property managers; city street operations link to the [city green infrastructure program](../stormwater-in-iowa/city-gi-program.md) page.
+77. Should the page set design rules (for example, "no snow storage on an infiltration practice") or only recommend? Default:
+   recommend, with a few rules marked Essential.
+78. Which Iowa programs or trainings should it point to for smart salting (for example, a state or ISWEP winter
+   maintenance training)? Default: none named until you confirm which are current.
+
+**Site design to need less salt**
+
+79. Should a snow storage area be shown on every stormwater management plan? Default: yes, for sites with more than a
+   set paved area. What size threshold?
+80. Is a snow storage sizing rule wanted (for example, storage area as a share of the plowed area)? Default: no
+   number; describe the need and let the designer size it.
+81. Should the manual credit low-salt layout (covered entries, south-facing walks, permeable pavement) in any way, or only
+   describe it? Default: describe only.
+
+**Chloride and groundwater**
+
+82. Where salty runoff should not go to an infiltration practice: wellhead protection areas, karst, shallow
+   aquifers. Are there others (for example, near private wells) and what setback? Default: those three, with a link
+   to [groundwater protection](../planning/principles/groundwater.md).
+83. Lining or bypassing infiltration practices in winter: should the page show a winter bypass (diverting early
+   meltwater) as an option? Default: mention it as an option, with its maintenance burden.
+
+**Materials and plants**
+
+84. Salt-tolerant plant lists: build them from the native landscaping list by zone (edge of pavement, side slope,
+   bottom), or wait for the plant database? Default: start from the current list now.
+85. Minimum orifice size to prevent freezing: is there an Iowa or SUDAS number to use? Default: flag as a committee
+    item with Minnesota's guidance as the starting point.
+
+**Operations**
+
+86. Deicer rates: give target application rates (pounds per lane mile or per 1,000 sf) or point to a training?
+    Default: point to training; no rates in the manual.
+87. Brine: the city program page lists a 30 to 70% salt saving and a 2 to 4% cross-slope range from a city planning guide, with no study cited.
+    Do you have a source, or should these be removed? Default: keep tinted for committee review until sourced.
+
+**Calculator**
+
+88. Winter cost calculator: compare salt, sand, labor and clean-out for two layouts, or add winter costs to the
+    existing life-cycle cost calculator? Default: add winter costs to the [life-cycle cost](../planning/principles/cost.md) calculator.

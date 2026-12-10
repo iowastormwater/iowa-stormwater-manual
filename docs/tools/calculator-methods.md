@@ -794,6 +794,34 @@ groups are in quotes.
 | Days of use between storms (reuse) | 3 days | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
 | Irrigation from a tank | 1 in per week | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
 
+## City requirement check (prototype) { #city-check }
+
+<div class="cr" markdown>
+
+In step 1, "City or county code" can be set to a city. The summary and the printed report then add a table that
+compares conventional development and this design with that city's requirements. Each row is labeled with the
+city's code section. The check uses the same TR-55 runs as the rest of the calculator; it does not change the
+manual's methods or credits. Only Coralville is set up so far, from Chapter 159 (Ord. 2014-1005), checked on
+2026-12-10 against the adopted ordinance and the city's current final plan checklist.
+
+| Coralville requirement | How the calculator checks it |
+| --- | --- |
+| Applies at 1 acre disturbed, or under 1 acre with more than 5,000 sf of impervious area (159.03) | Developed area (site areas less natural areas kept and areas left as they are) and the impervious area. Under 1 acre with more than 5,000 sf is shown as unclear, because 159.03 also exempts sites that disturb 43,560 sf or less. |
+| WQv of 1.25 in managed by infiltration (159.08(2)) | WQv less soil storage and practices set to "retains" (infiltrate). Practices that filter and discharge do not count. |
+| 1-year, 24-hour storm infiltrated or held 24 hours (159.08(3)) | The scenario's 1-year runoff volume less the volume practices infiltrate. |
+| 5- to 100-year peaks no higher than the 5-year pre-development peak, meadow in good condition (159.08(4), 159.05(19)) | The site is rerun with every sub-area as meadow in good condition (same soil groups, the "today" time of concentration). Its 5-year peak is the cap for every storm. Detention storage is the TR-55 Chapter 6 estimate for each storm with the [safety factor](#detention), and the largest is shown. |
+| 100-year overflow route (159.08(6)) | The 100-year peak is shown. |
+| Topsoil preserved and reapplied (159.08(1), (7)); stream buffers 30 or 50 ft (159.08(8)) | Shown when the design includes soil quality restoration or a stream buffer. |
+
+Because every storm is held to the 5-year meadow rate, the 10- to 100-year peaks of even an undeveloped meadow are
+above the cap. Most developed sites need detention or routed infiltration for those storms.
+
+Open items for the city: how the "greater of" wording in 159.05(19) applies (the calculator uses meadow for every
+storm), which rule governs sites under 1 acre, and the cost threshold for waivers. Redevelopment follows the
+city's 2016 redevelopment policy and is not checked.
+
+</div>
+
 ## Validation { #validation }
 
 The Validation tab ("Run Validation Tests") checks the calculator against:
@@ -813,9 +841,11 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the 10-acre example as loaded (WQv, the walk-throughs and street practice it fills, no warnings, no wetland), and
   Clear;
 - the rainwater reuse credit by both methods (6.03: 50% used gives 71.8% of the roof WQv; screening estimate) and the
-  method named in the report and spreadsheet.
+  method named in the report and spreadsheet;
+- the city requirement check for Coralville (meadow CN, the 5-year cap, WQv still to infiltrate, detention estimate,
+  when Chapter 159 applies).
 
-On 2026-12-10 the result was **191/191 tests passed**.
+On 2026-12-10 the result was **198/198 tests passed**.
 
 ## Related pages { #related-pages }
 

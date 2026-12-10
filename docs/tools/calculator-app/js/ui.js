@@ -3530,6 +3530,38 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     $('gd-street-dest').value = 'none'; $('gd-street-dest').dispatchEvent(new Event('change', { bubbles: true }));
     results.push({ name: 'Street runoff "Not treated on this site" removes the street row and says the street WQv stays in the total',
       pass: !G.streetRow() && /not treated on this site/.test($('gd-street-out').textContent), actual: 0, expected: 0 });
+
+    // City preset (Coralville Ch. 159): pre-development = meadow in good condition; peak cap = 5-yr meadow peak.
+    var JZ = TR55.Jurisdictions, rain = { '1-yr': 2.67, '5-yr': 3.7, '10-yr': 4.46, '100-yr': 7.2 };
+    var cityIn = function (o) {
+      var base = { name: '', tcPre: 30, tcPost: 15, woodsCond: 'Fair', tsi: false, sqrDepth: '8+ in', newDecid: 0, newEver: 0,
+        sizeDecid: 'medium', sizeEver: 'medium', preservedTrees: 0, discOk: false, rwhCf: 0, rwhRoofSf: 0, practices: [],
+        rainfall: JSON.parse(JSON.stringify(rain)), stormType: 'II', jur: 'coralville' };
+      for (var k in o) base[k] = o[k];
+      return G.normalize(base);
+    };
+    var cin = cityIn({ areas: [G.newArea({ area: 10, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 3.5, sqrAc: 3 })] });
+    var cr = JZ.evaluate('coralville', cin, G.compute(cin));
+    var mp = TR55.Engine.calculateScenario({ subareas: [{ coverType: 'Meadow (continuous grass)', area: 10, cn: 58 }], totalArea: 10,
+      tcOverride: 0.5, tcSegments: [], stormType: 'II', rainfall: { '5-yr': 3.7 }, pctPondSwamp: 0 });
+    check('Coralville: 10 ac of soil group B, meadow in good condition, CN 58', cr.meadowCN, 58, 1e-9);
+    check('Coralville: allowable peak for the 5- to 100-yr storms = the 5-yr meadow peak (' + TR55.UI.formatNum(mp.periods['5-yr'].qp, 2) + ' cfs)',
+      cr.allowableCfs, mp.periods['5-yr'].qp, 1e-6);
+    var a2 = G.compute(cin).entries[2].acct;
+    check('Coralville: WQv still to infiltrate = WQv less soil storage and practices that infiltrate',
+      cr.design.wqvLeft, Math.max(0, a2.wqvRequired - a2.soilTreesCf - a2.practicesRetainedCf), 1e-6);
+    results.push({ name: 'Coralville: site design lowers the detention estimate below conventional; 10 ac developed, so Ch. 159 applies',
+      pass: cr.applies === 'yes' && cr.design.storageCf < cr.conv.storageCf && cr.design.storageCf > 0, actual: cr.design.storageCf, expected: cr.conv.storageCf });
+    var mIn = cityIn({ tcPost: 30, areas: [G.newArea({ area: 5, hsg: 'B', existing: 'Meadow (continuous grass)', dev: 'none' })] });
+    var mr = JZ.evaluate('coralville', mIn, G.compute(mIn));
+    var m5 = mr.design.storms.filter(function (x) { return x.rp === '5-yr'; })[0], m100 = mr.design.storms.filter(function (x) { return x.rp === '100-yr'; })[0];
+    results.push({ name: 'Coralville: a meadow site left as it is meets the cap in the 5-yr storm; its own 100-yr peak is above the cap, because every storm is held to the 5-yr rate',
+      pass: !!m5 && !m5.over && !!m100 && m100.over, actual: m100 ? m100.qp : 0, expected: mr.allowableCfs });
+    var sIn = cityIn({ areas: [G.newArea({ area: 0.5, hsg: 'C', existing: 'Pasture — Good', dev: 'manual', impAc: 0.2 })] });
+    var sr = JZ.evaluate('coralville', sIn, G.compute(sIn));
+    results.push({ name: 'Coralville: 0.5 ac developed with 8,712 sf of impervious area is flagged as unclear (5,000 sf trigger versus the 1-acre exemption)',
+      pass: sr.applies === 'unclear', actual: 0, expected: 0 });
+    results.push({ name: 'Coralville: no preset chosen gives no city section', pass: JZ.evaluate('', cin, G.compute(cin)) === null, actual: 0, expected: 0 });
   } finally {
     C.jurisdiction.openSpaceConditionBasis = basis0; C.methods.treeMethod = tree0; C.assumed.roofSf = roof0;
     ['hsg', 'cover', 'woods'].forEach(function (k) { $('gd-hc-' + k + '-box').open = false; $('gd-hc-' + k + '-msg').textContent = ''; });

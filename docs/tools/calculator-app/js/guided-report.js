@@ -257,6 +257,7 @@
     var needC = conv.savings.practiceNeedWith, needD = des.savings.practiceNeedWith;
     D.headline = { wqvConv: conv.acct.wqvRequired, wqvDesign: des.acct.wqvRequired, needConv: needC, needDesign: needD,
       savedPct: needC > 0 ? (needC - needD) / needC * 100 : 0 };
+    D.city = inp.jur && TR55.Jurisdictions ? TR55.Jurisdictions.evaluate(inp.jur, inp, out) : null;
     return D;
   };
 
@@ -287,6 +288,7 @@
         cell(r.e) + '</td><td>' + cell(r.c) + '</td><td><strong>' + cell(r.d) + '</strong></td></tr>';
     });
     h += '</tbody></table>';
+    if (D.city) h += TR55.Jurisdictions.reportHtml(D.city, esc);
 
     // WQv by source
     h += '<h2>Water quality volume by source (this design, estimate)</h2><table class="rp-t"><thead><tr><th class="l">Source</th><th>Area (ac)</th><th>WQv (cf)</th><th>Share</th></tr></thead><tbody>' +

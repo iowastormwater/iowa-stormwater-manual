@@ -38,6 +38,8 @@ each step and result. "Clear" empties the form.
    ([time of concentration](../hydrology/time-of-concentration.md)) and fills the box. Sheet flow is limited to
    {{ v('sheet_flow_max_ft') }} unless changed on the Assumptions tab
    ([why](calculator-methods.md#sheet-flow-limit)).
+   <span class="cr">"City or county code" (prototype, Coralville only) adds a check against that city's
+   requirements to the summary and the report ([how](calculator-methods.md#city-check)).</span>
 2. **Protect:** woods, prairie and stream buffer kept out of grading, and timber stand
    improvement ([natural areas](../site-design/natural-areas.md), *proposed*). Existing wetlands are not
    modeled: they may need federal and state permits, so leave them out of the areas entered

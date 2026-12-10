@@ -82,6 +82,7 @@ Plain JavaScript (ES5), loaded in this order. Each file adds to one shared objec
 | `js/water-quality.js` | Pollutant loads, Unified Sizing volumes, topsoil storage credit, practices accounting (`practiceAccounting`, `siteAccounting`), site-design savings (`siteDesignSavings`), disconnection (`disconnectionCredit`, `soilCredit`) and the one-call `scenarioAccounting` used by both tabs |
 | `js/detention.js` | TR-55 Chapter 6 detention storage screening |
 | `js/canopy-credit.js` | Tree credit estimators: flat volume and the ISWMM 7.04 canopy interception method |
+| `js/jurisdictions.js` | City and county code presets (prototype: Coralville Ch. 159) and the city requirement check in the guided summary and report |
 | `js/ui.js` | Builds the page, reads inputs, renders results and charts, Assumptions panel, validation tests |
 | `js/guided.js` | Guided design tab: stepper, running tally, summary, streets and WQv by source, and reading/writing the scenario cards |
 | `js/guided-help.js` | Guided design "Help me choose" helpers (soil group, land cover, development type, woods condition, restoration depth, tree size) |

@@ -249,6 +249,7 @@ TR55.Guided = {
   G.fill = function (o, opts) {
     opts = opts || {};
     $('gd-name').value = o.name || '';
+    if ($('gd-jur')) $('gd-jur').value = TR55.Jurisdictions && TR55.Jurisdictions.LIST[o.jur] ? o.jur : '';
     if (o.county && Array.prototype.some.call($('gd-county').options, function (x) { return x.value === o.county; }) &&
         $('gd-county').value !== o.county) {
       $('gd-county').value = o.county;
@@ -518,6 +519,7 @@ TR55.Guided = {
   G.read = function () {
     return G.normalize({
       name: ($('gd-name').value || '').trim(),
+      jur: $('gd-jur') ? $('gd-jur').value : '',
       areas: G.readAreas(),
       tcPre: num('gd-tc-pre'),
       tcPost: num('gd-tc-post'),
@@ -1813,7 +1815,8 @@ TR55.Guided = {
       rows.join('') + '</tbody></table></div>' +
       '<p class="hint" style="margin-top:8px">Methods: ' + $('gd-methods').textContent + ' Proposed credit methods (natural areas, timber stand ' +
       'improvement, flat and preserved tree credits, disconnection) are drafts for committee review: ' +
-      link('../../hydrology/credits/', 'Credits for site design') + '. Screening estimates, not a routed design.</p>';
+      link('../../hydrology/credits/', 'Credits for site design') + '. Screening estimates, not a routed design.</p>' +
+      (inp.jur && TR55.Jurisdictions ? TR55.Jurisdictions.summaryHtml(TR55.Jurisdictions.evaluate(inp.jur, inp, out)) : '');
   }
 
   // -------------------------------------------------------------------------

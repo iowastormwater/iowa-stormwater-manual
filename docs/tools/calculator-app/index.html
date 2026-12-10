@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-10c">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-10d">
 </head>
 <body>
 
@@ -118,6 +118,9 @@
       <div class="form-group"><label for="gd-county">County</label>
         <select id="gd-county"><option value="__builtin">Central Iowa (built-in, manual values)</option></select>
         <div class="hint" id="gd-rain-text"></div></div>
+      <div class="form-group"><label for="gd-jur">City or county code (prototype)</label>
+        <select id="gd-jur"><option value="">None (this manual only)</option><option value="coralville">Coralville</option></select>
+        <div class="hint">Optional. The summary then compares the design with that city&rsquo;s requirements.</div></div>
     </div>
     <h4 style="margin-top:10px">Site areas</h4>
     <p class="gd-lede">Everything inside the property line, including natural areas you keep. Add an area only where the
@@ -659,19 +662,20 @@
 <!-- Scripts -->
 <div id="gd-report" class="gd-report" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script src="js/tr55-data.js?v=2026-12-10c"></script>
-<script src="js/manual-values.js?v=2026-12-10c"></script>
-<script src="js/tr55-engine.js?v=2026-12-10c"></script>
-<script src="js/tr55-hydrograph.js?v=2026-12-10c"></script>
-<script src="js/bmp.js?v=2026-12-10c"></script>
-<script src="js/water-quality.js?v=2026-12-10c"></script>
-<script src="js/detention.js?v=2026-12-10c"></script>
-<script src="js/canopy-credit.js?v=2026-12-10c"></script>
-<script src="js/ui.js?v=2026-12-10c"></script>
-<script src="js/guided.js?v=2026-12-10c"></script>
-<script src="js/guided-help.js?v=2026-12-10c"></script>
-<script src="js/guided-report.js?v=2026-12-10c"></script>
-<script src="js/main.js?v=2026-12-10c"></script>
+<script src="js/tr55-data.js?v=2026-12-10d"></script>
+<script src="js/manual-values.js?v=2026-12-10d"></script>
+<script src="js/tr55-engine.js?v=2026-12-10d"></script>
+<script src="js/tr55-hydrograph.js?v=2026-12-10d"></script>
+<script src="js/bmp.js?v=2026-12-10d"></script>
+<script src="js/water-quality.js?v=2026-12-10d"></script>
+<script src="js/detention.js?v=2026-12-10d"></script>
+<script src="js/canopy-credit.js?v=2026-12-10d"></script>
+<script src="js/jurisdictions.js?v=2026-12-10d"></script>
+<script src="js/ui.js?v=2026-12-10d"></script>
+<script src="js/guided.js?v=2026-12-10d"></script>
+<script src="js/guided-help.js?v=2026-12-10d"></script>
+<script src="js/guided-report.js?v=2026-12-10d"></script>
+<script src="js/main.js?v=2026-12-10d"></script>
 
 <!-- Populate reference tables on load -->
 <script>

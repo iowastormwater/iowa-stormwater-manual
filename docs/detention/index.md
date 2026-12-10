@@ -303,7 +303,7 @@ design volume, where turf or native vegetation is preferred, and where no perman
 ## Planning before design
 
 Designers too often start sizing before deciding what the practice is for. Review the questions below early, during
-planning and site selection. General planning steps are on [The design process](../planning/index.md) and
+planning and site selection. General planning steps are on [Site planning and better site design](../planning/better-site-design.md) and
 [Choosing practices](../planning/choosing-practices.md).
 
 ### Early site design questions

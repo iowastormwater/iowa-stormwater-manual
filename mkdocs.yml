@@ -77,6 +77,7 @@ plugins:
         hydrology/alternative-approaches.md: stormwater-in-iowa/alternative-approaches.md
         planning/hoa-guide.md: stormwater-in-iowa/hoa-guide.md
         reference/section-numbers.md: review/section-numbers.md
+        planning/index.md: planning/better-site-design.md
 
 validation:
   anchors: warn
@@ -138,8 +139,7 @@ nav:
           - Green infrastructure programs: stormwater-in-iowa/city-gi-program.md
       - For HOA boards and property owners: stormwater-in-iowa/hoa-guide.md
   - Planning & Site Design:
-      - planning/index.md
-      - Better site design and natural areas: planning/better-site-design.md
+      - Site planning and better site design: planning/better-site-design.md
       - Native landscaping and vegetation: planning/vegetation.md
       - Design principles in every practice:
           - planning/principles/index.md

@@ -107,6 +107,6 @@ credited areas; and all assume unfrozen ground, so overflows must work in a thaw
 - [Tree planting and preservation](../site-design/trees.md)
 - [Impervious area disconnection](../site-design/disconnection.md)
 - [Curve number and TR-55](curve-number-tr55.md)
-- [Better site design and natural areas](../planning/better-site-design.md)
+- [Site planning and better site design](../planning/better-site-design.md)
 - [Water quality volume and small storms](water-quality-volume.md)
 - [Low impact development hydrology](lid-hydrology.md)

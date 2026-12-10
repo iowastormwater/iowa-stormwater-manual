@@ -29,7 +29,7 @@ Guidance for planning, designing, building and maintaining stormwater practices 
 
     Inventory the site, protect soils and natural areas, and lay out practices before grading.
 
-    [:octicons-arrow-right-24: Design process](planning/index.md) · [Better site design](planning/better-site-design.md)
+    [:octicons-arrow-right-24: Site planning and better site design](planning/better-site-design.md)
 
 -   :material-scale-balance:{ .lg } **Size practices**
 

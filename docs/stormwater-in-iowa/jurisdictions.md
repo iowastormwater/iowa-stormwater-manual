@@ -209,7 +209,7 @@ required (see [State and federal limits](#state-and-federal-limits)):
 - [Regulations and permits](regulations.md)
 - <span class="cr">[Planning a green infrastructure program for a city or county](city-gi-program.md)</span>
 - [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
-- [Better site design and natural areas](../planning/better-site-design.md)
+- [Site planning and better site design](../planning/better-site-design.md)
 - [Stormwater management plan](../plans/stormwater-management-plan.md)
 - [Maintenance and ownership](../planning/principles/maintenance.md)
 

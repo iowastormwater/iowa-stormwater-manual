@@ -5,6 +5,7 @@ Decisions made by the project lead so far, newest first. Open choices are on
 
 | Date | Decision | Where it shows on the site |
 | --- | --- | --- |
+| 2026-12-10 | Streamline by merging pages that cover the same ground. First merge: The design process (2009) folded into Better site design, now "Site planning and better site design". | [Structure changes](structure-changes.md) |
 | 2026-12-10 | Old section numbers are for committee review only; the manual itself uses new section numbers and links. The old-to-new lookup moved to the Draft Review tab. The HOA guide is one page adapted from the ISWEP toolkit and now sits in Stormwater in Iowa. Proprietary filters page heading matches its new title. | [Structure changes](structure-changes.md) |
 | 2026-12-10 | Rain gardens: follow the Iowa Rain Garden Design & Installation Guide (2021) for the soil test and sizing (no added safety factor; 0.5 in/hr minimum). Both are committee discussion points. | [Rain gardens](../filtration/rain-gardens.md#simple-soil-test) |
 | 2026-12-10 | Winter page stays proposed content; a joint working session with the lead (Claude asks questions) comes before more committee input. | [Winter](../planning/principles/winter.md) |

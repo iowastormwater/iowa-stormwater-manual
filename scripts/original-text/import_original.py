@@ -19,7 +19,7 @@ REPO = sys.argv[1]
 MAP = {
     "about/index.md": [("7379", 1, 99, "About the manual")],
     "stormwater-in-iowa/index.md": [("7380", 1, 9, "Old Ch 1 Sec 1 General Information (2009)")],
-    "planning/index.md": [("7380", 10, 25, "Old Ch 1 Sec 2 Planning and Design Principles (2009)")],
+    "archive/planning/index.md": [("7380", 10, 25, "Old Ch 1 Sec 2 Planning and Design Principles (2009)")],
     "stormwater-in-iowa/regulations.md": [("7380", 26, 35, "Old Ch 1 Sec 3 Stormwater Regulations and Permitting (2009)")],
     "archive/planning/soil-health.md": [("8642", 1, 99, "7.03 Soil Quality Management and Restoration (2016)")],
     "planning/vegetation.md": [("4883", 1, 99, "11 Native Landscaping (2024, draft 3)")],

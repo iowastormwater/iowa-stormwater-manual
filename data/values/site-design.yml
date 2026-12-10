@@ -830,3 +830,13 @@
   - '3.3'
   source: Polk County SQR handbook (2023), sample master spreadsheet (2022 bids)
   notes: One program, one year. Shown as a data point, not a design value.
+
+- id: plan_lot_drainage_min_pct
+  name: Minimum slope for lot drainage (rear yards, side yards and drainage ways)
+  group: Site planning
+  value: 1.5
+  units: '%'
+  status: proposed
+  applies_to: ['3.1']
+  source: 'ISWMM 2009, Ch. 1 Sec. 2 (Planning and Design Principles), Part D.1'
+  notes: 2009 rule kept pending committee review; check against SUDAS and local grading codes.

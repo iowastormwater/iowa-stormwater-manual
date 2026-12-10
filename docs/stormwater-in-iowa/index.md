@@ -105,7 +105,7 @@ as well as design engineers.
 
 - [Regulations and permits](regulations.md)
 - [For local jurisdictions](jurisdictions.md)
-- [The design process](../planning/index.md)
+- [Site planning and better site design](../planning/better-site-design.md)
 - [Water quality volume and small storms](../hydrology/water-quality-volume.md)
 - [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
 - [Winter operations and low-salt design](../planning/principles/winter.md)

@@ -386,7 +386,7 @@ Tracking results shows which practices work and where to build next.
 - [For local jurisdictions](jurisdictions.md)
 - [Regulations and permits](regulations.md)
 - [Alternative compliance approaches](alternative-approaches.md)
-- [Better site design and natural areas](../planning/better-site-design.md)
+- [Site planning and better site design](../planning/better-site-design.md)
 - [Choosing practices](../planning/choosing-practices.md)
 - [Winter operations and low-salt design](../planning/principles/winter.md)
 - [Maintenance and ownership](../planning/principles/maintenance.md)

@@ -65,6 +65,6 @@ Try your own site in the [Site design and BMP calculator](../tools/bmp-calculato
 - [Impervious area disconnection](disconnection.md): roofs and pavement draining across restored ground.
 
 Related: [Credits for site design](../hydrology/credits.md),
-[Better site design and natural areas](../planning/better-site-design.md),
+[Site planning and better site design](../planning/better-site-design.md),
 [Soil health](../planning/principles/soil-health.md),
 [Native landscaping and vegetation](../planning/vegetation.md).

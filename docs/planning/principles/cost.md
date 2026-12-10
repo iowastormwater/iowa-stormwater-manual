@@ -345,7 +345,7 @@ or stormwater utility fee should cover the equivalent annual cost from the calcu
 
 - [Maintenance and ownership](maintenance.md)
 - [Choosing practices](../choosing-practices.md)
-- [Better site design and natural areas](../better-site-design.md)
+- [Site planning and better site design](../better-site-design.md)
 - [Soil health and soil quality restoration](soil-health.md)
 - [Native landscaping and vegetation](../vegetation.md)
 - [Winter operations and low-salt design](winter.md)

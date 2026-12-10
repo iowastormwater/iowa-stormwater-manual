@@ -28,7 +28,7 @@ programs require it. See [Legal status](legal-status.md).
 1. **[Stormwater in Iowa](../stormwater-in-iowa/index.md):** why stormwater matters, permits, guidance for cities and counties
    (local ordinances, alternative compliance approaches, green infrastructure programs), and a guide for HOA boards
    and property owners.
-2. **[Planning and site design](../planning/index.md):** the design process, better site design, soil health,
+2. **[Planning and site design](../planning/better-site-design.md):** site planning and better site design, soil health,
    vegetation, and the [design principles](../planning/principles/index.md) that apply to every practice
    (winter and low-salt design, maintenance, construction, groundwater, larger storms, safety, cost).
 3. **[Hydrology and criteria](../hydrology/index.md):** rainfall, the Unified Sizing Criteria, the water quality

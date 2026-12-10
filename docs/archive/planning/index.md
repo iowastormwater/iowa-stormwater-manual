@@ -1,5 +1,9 @@
 # The design process
 
+!!! info "Retired page"
+    Retired from the menu on 2026-12-10. Its content now lives on [Site planning and better site design](../../planning/better-site-design.md). Kept here for the committee's review; it can be restored.
+    See [Structure changes](../../review/structure-changes.md).
+
 The order of work for a project's stormwater design, from the first site visit to long-term
 maintenance, with a link to the page for each step. Reviewers and city staff can use it to check
 what should be done, and when.
@@ -13,19 +17,19 @@ what should be done, and when.
 
 1. **Natural resource inventory**: soils, topography, drainage ways, wetlands, floodplains, woods and
    prairie, karst, wells, high groundwater and receiving waters, with a data-source table.
-2. **Soil management plan**: started before layout, per [soil health](principles/soil-health.md) and the [topsoil management plan](../tools/topsoil-management-plan.md).
-3. **Layout with [better site design](better-site-design.md)**: preserve natural areas and good
+2. **Soil management plan**: started before layout, per [soil health](../../planning/principles/soil-health.md) and the [topsoil management plan](../../tools/topsoil-management-plan.md).
+3. **Layout with [better site design](../../planning/better-site-design.md)**: preserve natural areas and good
    soils, limit disturbance and impervious cover, and plan snow storage and low-salt surfaces now. The [site design
-   practices](../site-design/index.md) set out the credit this earns.
-4. **Off-site flow and existing conditions**: [off-site flow](../hydrology/offsite-flow.md) and the
-   natural (meadow) condition in the [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md).
-5. **[Choose practices](choosing-practices.md)** and treatment trains, with cost and life-cycle in mind.
-6. **Size them** with the [hydrology methods](../hydrology/index.md) and [credits](../hydrology/credits.md),
+   practices](../../site-design/index.md) set out the credit this earns.
+4. **Off-site flow and existing conditions**: [off-site flow](../../hydrology/offsite-flow.md) and the
+   natural (meadow) condition in the [Unified Sizing Criteria](../../hydrology/unified-sizing-criteria.md).
+5. **[Choose practices](../../planning/choosing-practices.md)** and treatment trains, with cost and life-cycle in mind.
+6. **Size them** with the [hydrology methods](../../hydrology/index.md) and [credits](../../hydrology/credits.md),
    including overflow paths for larger storms.
-7. **Prepare the [stormwater management plan (SWMP)](../plans/stormwater-management-plan.md)**:
+7. **Prepare the [stormwater management plan (SWMP)](../../plans/stormwater-management-plan.md)**:
    drawings, specifications and checklists.
-8. **Build and protect** the practices ([construction](principles/construction.md)).
-9. **Own and maintain** them ([maintenance and ownership](principles/maintenance.md)).
+8. **Build and protect** the practices ([construction](../../planning/principles/construction.md)).
+9. **Own and maintain** them ([maintenance and ownership](../../planning/principles/maintenance.md)).
 10. **Design principles at each step**: a short table showing where winter, groundwater, safety,
     larger storms and cost enter the sequence.
 
@@ -39,7 +43,7 @@ what should be done, and when.
 - (2009 text) Undeveloped land is modeled as meadow/pasture in good condition before development.
   This agrees with the natural condition in 3.01 (2019).
 - Replaced by a current chapter: the 2009 rule that treats upstream undeveloped land as fully
-  developed. The [off-site flow](../hydrology/offsite-flow.md) scenarios (3.01, 2019) govern.
+  developed. The [off-site flow](../../hydrology/offsite-flow.md) scenarios (3.01, 2019) govern.
 - (2009 text) Keep O&M records at least 5 years. Critical locations (overland relief between houses,
   enclosed sewers where one plugged inlet floods property) need protection beyond the design storm.
 
@@ -49,10 +53,10 @@ what should be done, and when.
   cross-cutting principles into the design sequence.
 - Fix the "SMP" clash: 2009 uses it for the stormwater plan, 1.04 (2024) for the soil management plan.
   Use SWMP for the stormwater plan and spell out "soil management plan".
-- Move maintenance mechanisms and funding to [maintenance and ownership](principles/maintenance.md),
+- Move maintenance mechanisms and funding to [maintenance and ownership](../../planning/principles/maintenance.md),
   and better site design to its own page. Say each once.
 - Replace the rational method volume reasoning with curve numbers and Rv
-  ([water quality volume](../hydrology/water-quality-volume.md)).
+  ([water quality volume](../../hydrology/water-quality-volume.md)).
 - Add the missing topics: winter and salt, larger storms, accessibility, cost.
 - Fix old cross-references and dated wording.
 
@@ -63,7 +67,7 @@ what should be done, and when.
       inventory list. Replace the image-only example maps with a data-source table (Web Soil Survey,
       National Wetlands Inventory, FEMA flood maps, Iowa geospatial data, historic aerials).
     - The 2009 Part C (reduce runoff, control sources, treat runoff) moves to
-      [better site design](better-site-design.md). Techniques there include minimizing directly
+      [better site design](../../planning/better-site-design.md). Techniques there include minimizing directly
       connected impervious area, "reduced discharge areas", self-treating areas and permeable paving
       (Table C1-S2-1 compares paving runoff coefficients).
     - The 2009 plan should assess the site, the hydrologic conditions and pollutants of concern
@@ -77,21 +81,21 @@ what should be done, and when.
       Larger storms and overflow paths at sizing. Cost and life-cycle at practice choice.
     - Keep the 2009 rule on protection beyond the design storm (overland relief between houses and in
       backyards, enclosed sewers, lot-scale detention); detail moves to
-      [larger storms](principles/larger-storms.md).
+      [larger storms](../../planning/principles/larger-storms.md).
 
     **Planning rules worth keeping** (check each against current chapters and SUDAS)
 
     - Lot drainage grades and spot elevations at rear lot corners and drainage easements (2009 D.1.f-g).
     - Easements and covenants to protect drainage swales and detention areas (2009 D.11, D.18-19).
     - Do not move problems downstream; outfalls must not create downstream hazards (2009 D.17); link
-      [downstream assessment](../hydrology/downstream-assessment.md).
+      [downstream assessment](../../hydrology/downstream-assessment.md).
     - Underdrain discharge must not flow over sidewalks or streets (2009 D.13).
     - Floodplain management as part of the plan (2009 Part E); link
-      [regulations and permits](../stormwater-in-iowa/regulations.md).
+      [regulations and permits](../../stormwater-in-iowa/regulations.md).
     - (2009 text) Construction sites over 1 acre need an NPDES permit; erosion control follows SUDAS
       Chapter 7.
 
-    **Ownership and funding** (move to [maintenance and ownership](principles/maintenance.md))
+    **Ownership and funding** (move to [maintenance and ownership](../../planning/principles/maintenance.md))
 
     - Covenants, maintenance agreements, deed restrictions, bonds, delayed transfer to HOAs, keeping
       O&M records.
@@ -110,12 +114,12 @@ what should be done, and when.
 
 ## Related pages
 
-- [Better site design and natural areas](better-site-design.md)
-- [Soil quality restoration](../site-design/soil-quality-restoration.md)
-- [Choosing practices](choosing-practices.md)
-- [Design principles in every practice](principles/index.md)
-- [Stormwater management plan](../plans/stormwater-management-plan.md)
-- [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
+- [Better site design and natural areas](../../planning/better-site-design.md)
+- [Soil quality restoration](../../site-design/soil-quality-restoration.md)
+- [Choosing practices](../../planning/choosing-practices.md)
+- [Design principles in every practice](../../planning/principles/index.md)
+- [Stormwater management plan](../../plans/stormwater-management-plan.md)
+- [Unified Sizing Criteria](../../hydrology/unified-sizing-criteria.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 
@@ -129,8 +133,8 @@ Click below to open the text of the original section.
     it may contain extraction errors. Tables, equations and figures do not convert well, and some
     table values and figure labels are left out on purpose (only text confirmed visible on the page
     is kept). Use the **PDF page** links to see the original page. Numbers here are not linked to the
-    [design values register](../reference/design-values.md), and contradictions in this text are
-    tracked in the [contradictions register](../reference/contradictions.md).
+    [design values register](../../reference/design-values.md), and contradictions in this text are
+    tracked in the [contradictions register](../../reference/contradictions.md).
 
 ??? quote "From Old Ch 1 Sec 2 Planning and Design Principles (2009)"
 

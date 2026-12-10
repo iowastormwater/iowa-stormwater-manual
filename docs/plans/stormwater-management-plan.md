@@ -249,7 +249,7 @@ the design.
     1.04 (2024) asks for a **natural resource inventory** early in design, but 1.05 (2020) has no place for it. Part III
     is the natural home: soils, slopes, wetlands, floodplains, streams and their past paths, existing woodland and
     prairie, and cultural resources. DNR's Natural Resource Inventory example maps (file 7415) show what to collect.
-    See [Better site design and natural areas](../planning/better-site-design.md).
+    See [Site planning and better site design](../planning/better-site-design.md).
 
 ### IV. Proposed site conditions
 

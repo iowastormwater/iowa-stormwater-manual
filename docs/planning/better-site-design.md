@@ -1,9 +1,9 @@
 ---
-title: Better site design and natural areas
+title: Site planning and better site design
 description: Plan the site so it makes less runoff to begin with - inventory natural resources, protect soils, limit disturbance and paving, and treat runoff close to where it starts.
 ---
 
-# Better site design and natural areas
+# Site planning and better site design
 
 Better site design (also called low impact development, LID) means laying out a site so it makes less runoff and
 pollution in the first place. It is the first of the 1.04 stormwater management criteria, and it comes first in time:
@@ -14,7 +14,8 @@ flooding, stream erosion and sediment. Better site design reduces these changes 
 practices needed to meet the [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md), and it usually saves
 money.
 
-This page is for designers, developers and city staff who review concept plans.
+This page is for designers, developers and city staff who review concept plans. It also lists the rest of the design
+sequence, from the concept plan to long-term maintenance, with a link to the page for each step.
 
 !!! abstract "At a glance"
 
@@ -67,7 +68,7 @@ development to avoid disturbing the sensitive areas.
 | Native and existing vegetation | Woodland, savanna and prairie remnants to keep | Site visit; aerial photos | Vegetation types and quality |
 | Historic stream paths | How far the stream has moved; meander belt for the buffer | Historic aerial photos (1930s to today) | Past channel locations over time |
 
-Table 3.2-1. What a natural resource inventory covers. Items and sources from the DNR *Natural Resource Inventory
+Table 3.1-1. What a natural resource inventory covers. Items and sources from the DNR *Natural Resource Inventory
 Example Maps* (2021). Data sources and web addresses change; check they are current.
 
 The DNR's example maps show each item for Iowa sites. The inventory also feeds the pre-project conditions part
@@ -136,6 +137,59 @@ too large.
 Use several practices in parallel or in series, so that if one fails, runoff still does not leave the site untreated.
 Plan the maintenance each practice needs and name a responsible party. See
 [Maintenance and ownership](principles/maintenance.md).
+
+## After the concept plan
+
+<div class="cr" markdown>
+
+The steps above set the layout. The rest of the design follows in this order.
+
+| Step | What to do | Where |
+| --- | --- | --- |
+| 9. Off-site flow and existing conditions | Account for runoff from upstream land; model the site before development as meadow in good condition | [Off-site flow](../hydrology/offsite-flow.md), [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md) |
+| 10. Size the practices | Size each practice and its overflow path for larger storms | [Hydrology and criteria](../hydrology/index.md), [Credits for site design](../hydrology/credits.md), [Site design and BMP calculator](../tools/bmp-calculator.md) |
+| 11. Prepare the stormwater management plan | Drawings, specifications, checklists, maintenance plan | [Stormwater management plan](../plans/stormwater-management-plan.md) |
+| 12. Build and protect | Keep sediment and traffic off practices until the site is stable | [Construction and protection](principles/construction.md) |
+| 13. Own and maintain | Name who maintains each practice, how it is funded, and keep records | [Maintenance and ownership](principles/maintenance.md) |
+
+</div>
+
+### Design principles at each step
+
+<div class="cr" markdown>
+
+| Principle | Where it enters |
+| --- | --- |
+| Groundwater and karst | Natural resource inventory (step 1) |
+| :material-snowflake: Winter and low salt | Layout: snow storage and low-salt surfaces (steps 4 and 5) |
+| Safety and maintenance access | Layout and practice choice (steps 4 to 6) |
+| Cost and life-cycle | Practice choice (step 6) |
+| Larger storms | Sizing: overflow paths and safe bypass (step 10) |
+| Construction protection | Building (step 12) |
+| Maintenance | Practice choice and ownership (steps 6 and 13) |
+
+</div>
+
+### Planning rules from the 2009 manual
+
+<div class="cr" markdown>
+
+These rules come from the 2009 planning chapter (old 1.02). No current chapter replaces them. Check each against
+SUDAS and local codes.
+
+- Grade lot drainage at {{ v('plan_lot_drainage_min_pct') }} or more. Show spot elevations at rear lot corners, mid
+  side yards and along drainage ways.
+- Protect drainage swales and detention areas with easements and covenants.
+- Plan for storms larger than the design storm where a failure would flood property: overland relief between houses
+  and in back yards, and enclosed sewers where one plugged inlet would flood a home. See
+  [Larger storms and changing rainfall](principles/larger-storms.md).
+- Do not move problems downstream. Outfalls must not create hazards downstream. See
+  [Downstream assessment](../hydrology/downstream-assessment.md).
+- Do not let underdrains discharge over sidewalks or streets.
+- Include floodplain management in the plan. See [Regulations and permits](../stormwater-in-iowa/regulations.md).
+- Keep maintenance records for at least {{ v('sh_om_records_years') }}.
+
+</div>
 
 ## Preserving natural areas
 

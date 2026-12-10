@@ -279,7 +279,7 @@ the design, the site preparation and how often and how the planting must be main
 
 New native landscapes should work with, or improve, existing natural areas. Stormwater practices should disturb
 established native plant communities as little as possible. See also
-[Better site design and natural areas](better-site-design.md).
+[Site planning and better site design](better-site-design.md).
 
 **High-quality woodlands.** Protect existing high-quality forests and woodlands during construction. Many
 communities have ordinances or policies on tree removal and open space; check them when planning. Many Iowa

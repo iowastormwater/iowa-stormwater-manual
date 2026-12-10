@@ -40,6 +40,6 @@ Restored and preserved soil earns credit toward the Rev, WQv and larger-storm cu
 - [Topsoil management plan](../../tools/topsoil-management-plan.md): fill-in form for topsoil depth checks, stockpiles and replacement
 - [Construction and protection of practices](construction.md)
 - [Natural area preservation and restoration](../../site-design/natural-areas.md)
-- [Better site design and natural areas](../better-site-design.md)
+- [Site planning and better site design](../better-site-design.md)
 - [Native landscaping and vegetation](../vegetation.md)
 - [Specifications](../../plans/specifications.md)

@@ -82,7 +82,7 @@ planners use this page at the layout stage; councils use it to see why site desi
 
 - [Credits for site design](credits.md)
 - [Curve number and TR-55](curve-number-tr55.md)
-- [Better site design and natural areas](../planning/better-site-design.md)
+- [Site planning and better site design](../planning/better-site-design.md)
 - [Soil quality restoration](../site-design/soil-quality-restoration.md)
 - [Unified Sizing Criteria](unified-sizing-criteria.md)
 

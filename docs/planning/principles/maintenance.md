@@ -25,7 +25,8 @@ rest.
     - **Do not** <span class="cr">pile snow on the practice</span>, mow native areas short, spray herbicide broadly, or <span class="cr">dump yard waste in it</span>.
     - **Keep records** of inspections and work done. Pass them, with the maintenance plan, to any new owner or board.
 
-    *Summary of the guidance below.*
+    *Summary of the guidance below.* <span class="cr">Inspection calendar, budgeting and low-salt practices for boards:
+    [For HOA boards and property owners](../hoa-guide.md).</span>
 
 ## Responsible party
 

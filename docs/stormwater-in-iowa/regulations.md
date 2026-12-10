@@ -15,6 +15,7 @@ The manual itself is guidance; these permits are separate requirements.
 2. **Construction stormwater**: NPDES General Permit No. 2 and the SWPPP, and how local erosion
    control permits relate to it.
 3. **MS4 permits**: who needs one (link to DNR's current list) and the six minimum control measures.
+   <span class="cr">See [MS4 programs](#ms4-programs) below.</span>
 4. **Industrial and other general permits**: General Permits No. 1 and No. 3.
 5. **Wetlands and streams**: Sections 404 and 401, current nationwide permits, avoid-minimize-
    compensate, and USACE district contacts.
@@ -99,6 +100,70 @@ The manual itself is guidance; these permits are separate requirements.
     - Old EPA Region 9, search.usa.gov, the USACE nationwide permit page, the EPA measurable goals
       PDF, and the Iowa nationwide permit fact sheet "being developed".
 
+## MS4 programs
+
+<div class="cr" markdown>
+
+A municipal separate storm sewer system (MS4) is a public storm sewer system: streets, inlets, pipes, ditches and
+channels owned by a city, county, university or other public body. Iowa DNR issues an individual NPDES permit to each
+regulated MS4 in Iowa: mostly cities in urbanized areas, plus the three state universities. DNR keeps the current list.
+
+Each permit holder runs a stormwater program and keeps a written plan for it. Federal rules (40 CFR 122.34) set six
+minimum control measures (MCMs). For each one the program lists the practices it will use (called BMPs in the permit,
+even when they are activities such as a website or an inspection), a measurable goal and schedule for each, the
+position responsible, and how the city will judge whether it is working. Progress goes to DNR in an annual report.
+
+!!! info "Two plans with the same name"
+    MS4 permits call the city's program document a stormwater management plan (SWMP). This manual uses the same name
+    for a project's design report: see [Stormwater management plan](../plans/stormwater-management-plan.md). The
+    project plan is one of the tools a city uses to meet MCM 5.
+
+| MCM | What the program covers (federal rule, summarized) | Where this manual helps |
+| --- | --- | --- |
+| 1. Public education and outreach | Teach residents, businesses and others how stormwater affects local waters and what they can do to reduce pollution. | [Stormwater basics](index.md), [For HOA boards and property owners](../planning/hoa-guide.md) |
+| 2. Public involvement and participation | Follow public notice rules and give the public chances to take part in developing and carrying out the program. | [Measuring public participation](#measuring-public-participation-mcm-2) below |
+| 3. Illicit discharge detection and elimination | Map the storm sewer system and outfalls, prohibit non-stormwater discharges by ordinance, find and remove them, and inform employees, businesses and the public. | Not covered by the manual |
+| 4. Construction site runoff control | Require erosion and sediment control on sites disturbing 1 acre or more (or less, if part of a larger common plan), with plan review, inspection, enforcement and a way for the public to report problems. | [Construction and protection](../planning/principles/construction.md) |
+| 5. Post-construction runoff control | Require permanent stormwater controls on new development and redevelopment of the same size, by ordinance or another mechanism, and make sure they are operated and maintained over the long term. | [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md), [For local jurisdictions](jurisdictions.md), [Stormwater management plan](../plans/stormwater-management-plan.md), [Maintenance and ownership](../planning/principles/maintenance.md), each practice page |
+| 6. Pollution prevention and good housekeeping | Prevent pollution from the city's own operations (streets, fleet yards, salt storage, parks, its own stormwater practices), with employee training. | [Maintenance and ownership](../planning/principles/maintenance.md), [Winter operations and low-salt design](../planning/principles/winter.md), [Catch basin sumps](../pretreatment/catch-basin-sumps.md) |
+
+### What a city's post-construction program needs from this manual
+
+A post-construction program works when the standards, the review, the record of what was built and the long-term
+maintenance all connect. For each step, the manual page to use:
+
+| Program step | Manual page |
+| --- | --- |
+| Adopt design standards | [For local jurisdictions](jurisdictions.md) (adopting the manual, thresholds, ordinance options) and the [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md). Rev and WQv practices that infiltrate, evapotranspire or reuse runoff are in [Infiltration](../infiltration/index.md), [Biofiltration and filtration](../filtration/index.md) and [Capture and reuse](../reuse/index.md). |
+| Review plans | [Stormwater management plan](../plans/stormwater-management-plan.md) and [Design review checklists](../plans/checklists.md) |
+| Confirm what was built | [Record drawings (as-builts)](../planning/principles/construction.md#record-drawings-as-builts) and the [practice inventory sheet](../plans/stormwater-management-plan.md#what-the-city-needs-after-construction) in the project plan |
+| Keep practices working | [Maintenance and ownership](../planning/principles/maintenance.md) (agreements, maintenance plans, access) and each practice page's maintenance schedule |
+| Inspect and track | Each practice page's inspection checklist; [For HOA boards and property owners](../planning/hoa-guide.md) for owner inspections |
+
+Thresholds: the federal post-construction measure covers sites that disturb 1 acre or more. A local threshold based on
+impervious area created, rather than area disturbed, may leave out some of those sites. See
+[When the requirements apply](jurisdictions.md#when-the-requirements-apply).
+
+### Measuring public participation (MCM 2)
+
+Counts of events and attendees show how much the city did. A short survey, repeated every year or two with the same
+questions, shows whether residents know about the program and feel they can take part. Ask residents, for example:
+
+- Whether they know of any stormwater program, policy or project in the community.
+- Whether they have attended a meeting or given input on a stormwater project, how they heard about it, and whether
+  they felt their input was considered.
+- How much they agree (on a 1 to 5 scale) that the city gives clear information on stormwater projects, that they
+  know whom to contact, that there are several ways to take part, and that the city listens to input.
+- What would make it easier to take part: meeting times or places, online options, more notice, plainer
+  explanations, updates on how input was used, or working through neighborhood groups.
+- Whether they would join a citizen advisory group on stormwater.
+
+Start each survey with a two- or three-sentence plain description of stormwater so every respondent answers about the
+same thing. Report the results with the other administrative indicators in the annual report, and note any change in
+the program made because of them.
+
+</div>
+
 ## Related pages
 
 - [Legal status of this manual](../about/legal-status.md)
@@ -107,6 +172,7 @@ The manual itself is guidance; these permits are separate requirements.
 - [Stormwater management plan](../plans/stormwater-management-plan.md)
 - [Construction and protection of practices](../planning/principles/construction.md)
 - [Constructed wetlands](../detention/wetlands.md)
+- <span class="cr">[Planning a green infrastructure program for a city or county](city-gi-program.md)</span>
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

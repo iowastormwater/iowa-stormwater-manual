@@ -11,7 +11,7 @@ TR55.UI.DEV_TYPES = ['Residential 1/8 acre (65% imp)', 'Residential 1/4 acre (38
 // Assumed values on the Assumptions tab: [CONFIG.assumed key, label, input step].
 TR55.UI.ASSUMED = [['roofSf', 'Roof area per house or lot (sf)', '50'], ['downspouts', 'Downspouts per building', '1'],
   ['pctToLawn', 'Downspouts sent to lawn (%)', '5'], ['spreadWidthFt', 'Spread width per downspout (ft)', '1'],
-  ['flowPathFt', 'Flow path across the lawn (ft)', '1'], ['reuseDays', 'Days between storms (rainwater tank)', '1'],
+  ['flowPathFt', 'Flow path across the lawn (ft)', '1'], ['reuseDays', 'Days of use between storms that draw the rainwater tank down', '1'],
   ['streetSharePct', 'Share of developed land in streets and right-of-way (%)', '1'], ['streetPavedPct', 'Share of street right-of-way paved (%)', '1'],
   ['irrigationInWk', 'Irrigation from a tank (in per week)', '0.1']];
 TR55.UI.devTypeLabel = function (k) {
@@ -392,7 +392,11 @@ TR55.UI.buildMethodsCard = function () {
       'credited only for roofs and pavement that drain across it as sheet flow; enter them under Site design credits on ' +
       'each scenario. Surplus storage in one place cannot offset runoff that leaves the site elsewhere. ' +
       '<strong>ISWEP calculator:</strong> every restored sub-area&rsquo;s surplus counts, as if roofs and pavement drain ' +
-      'onto all of it.</p></div>';
+      'onto all of it.</p>' +
+    '<p class="hint">Under both options restored soil gets credit for the rain that falls on it: restored lawn counts as ' +
+      'pervious instead of ' + c.waterQuality.unrestoredOpenSpacePct + '% impervious for the WQv and Rev, and its curve number ' +
+      'drops for larger storms. This choice covers only the storage beyond the first ' + c.topsoil.directRainfallInches +
+      ' in, which holds runoff from other surfaces (<a href="../calculator-methods/#soil-storage-routed" target="_top">example</a>).</p></div>';
 
   html += '</div>';
 
@@ -684,7 +688,8 @@ TR55.UI.addTcSegment = function (scenario, type) {
       html += '<option value="' + TR55.SHEET_FLOW_N[s] + '">' + s + ' (n=' + TR55.SHEET_FLOW_N[s] + ')</option>';
     }
     html += '</select></div>';
-    html += '<div class="form-group"><label>Length (ft)</label><input type="number" class="tc-length" value="100" max="300" min="1"></div>';
+    html += '<div class="form-group"><label>Length (ft)</label><input type="number" class="tc-length" value="100" min="1">' +
+      '<div class="hint">Up to <span class="sheet-max-text">' + TR55.sheetFlowMaxFt() + '</span> ft (Assumptions tab); the rest counts as unpaved shallow flow.</div></div>';
     html += '<div class="form-group"><label>Slope (ft/ft)</label><input type="number" class="tc-slope" value="0.02" step="0.001" min="0.001"></div>';
   } else if (type === 'shallow') {
     html += '<div class="form-group"><label>Surface</label><select class="tc-paved"><option value="0">Unpaved</option><option value="1">Paved</option></select></div>';
@@ -709,10 +714,12 @@ TR55.UI.computeHelperTc = function () {
     return;
   }
   var TcHours = TR55.Engine.timeOfConcentration(segments);
-  var TcMin = TcHours * 60;
+  var TcMin = TcHours * 60, mx = TR55.sheetFlowMaxFt();
+  var split = segments.some(function (s) { return s.type === 'sheet' && s.length > mx; });
   document.getElementById('tc-helper-result').innerHTML =
     'Tc = <strong>' + TcMin.toFixed(1) + ' minutes</strong> (' + TcHours.toFixed(3) + ' hours)' +
-    ' &mdash; enter this value in the Tc (min) field for the appropriate scenario.';
+    ' &mdash; enter this value in the Tc (min) field for the appropriate scenario.' +
+    (split ? '<div class="hint" style="font-weight:400">Sheet flow beyond ' + mx + ' ft was counted as unpaved shallow concentrated flow.</div>' : '');
 };
 
 // ---------------------------------------------------------------------------
@@ -2083,7 +2090,7 @@ TR55.UI.buildAssumptionsPanel = function () {
       '</select></div>' +
     '<div class="form-group"><label>Soil organic matter (%)</label>' + num('cfg-top-som', top.somPercent, '1') + '</div>' +
     '<div class="form-group"><label>WQv rainfall reserve (in)</label>' + num('cfg-top-dir', top.directRainfallInches, '0.05') +
-      '<div class="hint">Storage used by rain landing on the restored area itself (the WQv depth); only surplus above this treats adjacent impervious run-on. ISWMM standard = 1.25&Prime;.</div></div>' +
+      '<div class="hint">Storage used by rain landing on the restored area itself (the WQv depth). Only storage above this can hold runoff from roofs and pavement, and by default only where they drain onto the restored soil (soil storage credit, Methods card). ISWMM standard = 1.25&Prime;.</div></div>' +
     '</div>' +
     '<h4 style="margin-top:8px">Un-restored open space</h4><div class="form-row">' +
     '<div class="form-group" style="max-width:320px"><label>Un-restored developed lawn = this % impervious</label>' +
@@ -2122,6 +2129,21 @@ TR55.UI.buildAssumptionsPanel = function () {
     'curve number credit) is chosen on the Methods card.</p>' +
     cite('Sources — Impervious %: NRCS TR-55 cover descriptions. Condition basis: ISWMM Ch. 5-S6, ' +
       'Section H (p. 15).') +
+    '</div>';
+
+  // Time of concentration: sheet flow limit (lead's decision 2026-12-10: 100 ft default, user override).
+  var sfReg = TR55.Manual.valueText('sheet_flow_max_ft', 100, 'ft');
+  html += '<div class="card"><h3>Time of concentration</h3><div class="form-row">' +
+    '<div class="form-group" style="max-width:240px"><label for="cfg-hy-sheetmax">Longest sheet flow (ft)</label>' +
+    num('cfg-hy-sheetmax', TR55.sheetFlowMaxFt(), '10') + '</div></div>' +
+    '<p class="hint">Sheet flow beyond this length counts as unpaved shallow concentrated flow, in the Advanced Tc helper ' +
+    'and the Guided walk-throughs. The default is the manual&rsquo;s ' + sfReg + ' (register <code>sheet_flow_max_ft</code>, ' +
+    'proposed; from 2.03 and the Engineering Technical Documents, whose template uses 50 ft for developed lawn). ' +
+    'TR-55 allows up to 300 ft. Later NRCS guidance and many state manuals use 100 ft, because on developed sites ' +
+    'sheet flow rarely stays sheet flow that far before it gathers in rills, gutters and swales. A long sheet flow length gives ' +
+    'a long Tc and a low peak flow, which is not conservative. Enter a longer length only with site evidence, such as a ' +
+    'long, even, graded slope; the tool uses 300 ft at most.</p>' +
+    cite('Sources &mdash; ISWMM 2.03; Engineering Technical Documents; NRCS TR-55 (1986) Chapter 3; NRCS NEH 630 Chapter 15.') +
     '</div>';
 
   // Assumed values for the guided walk-throughs (no Iowa data yet)
@@ -2236,6 +2258,7 @@ TR55.UI.buildAssumptionsPanel = function () {
     TR55.UI.refreshMethodText();
     TR55.UI.syncCanopyTab();
     TR55.UI.updateAllCNs();
+    TR55.UI.showTcMin();
     document.getElementById('assumptions-msg').textContent = 'Reset to default assumptions.';
   });
 };
@@ -2268,6 +2291,9 @@ TR55.UI.buildHydrologyBasisCard = function () {
       '500-year central Iowa value, so those are the calculator&rsquo;s (NOAA Atlas 14 Vol. 8, central Iowa point).'],
     ['Minimum time of concentration', TR55.tcMinMin() + ' min',
       'Register ' + reg('tc_min_min') + ' (Engineering Technical Documents; 2.03 uses 6 min; C-011). Applied to every Tc box and walk-through.'],
+    ['Longest sheet flow', '<span class="sheet-max-text">' + TR55.sheetFlowMaxFt() + '</span> ft; longer sheet flow counts as unpaved shallow flow',
+      'Register ' + reg('sheet_flow_max_ft') + ' (proposed; 2.03 and the Engineering Technical Documents). TR-55 allows up to 300 ft. ' +
+      'Change it on the &ldquo;Time of concentration&rdquo; card below. Used by the Advanced Tc helper and the walk-throughs.'],
     ['Hydrograph time step', f(h.timeStepSmallMin, 0) + ' min for drainage areas under ' + f(h.smallAreaAc, 0) + ' ac; ' +
       'otherwise 1 to ' + f(h.timeStepLargeMin, 0) + ' min, no more than 0.29 Tc',
       'Register ' + reg('time_step_small_min') + ' and ' + reg('time_step_large_min') + ' (3.01 and 9.03; Estimating detention storage). C-032.'],
@@ -2295,6 +2321,8 @@ TR55.UI.buildHydrologyBasisCard = function () {
 TR55.UI.showTcMin = function () {
   var v = TR55.tcMinMin();
   document.querySelectorAll('.tc-min-text').forEach(function (el) { el.textContent = v; });
+  var sm = TR55.sheetFlowMaxFt();
+  document.querySelectorAll('.sheet-max-text').forEach(function (el) { el.textContent = sm; });
   ['gd-tc-pre', 'gd-tc-post'].forEach(function (id) { var el = document.getElementById(id); if (el) el.min = v; });
 };
 
@@ -2421,6 +2449,11 @@ TR55.UI.applyAssumptions = function () {
     c.detentionStorageCoeff[k] = { C0: g('cfg-d1-c0'), C1: g('cfg-d1-c1'), C2: g('cfg-d1-c2'), C3: g('cfg-d1-c3') };
   });
   c.detentionSafetyFactor = g('cfg-det-sf');
+  var sfMax = g('cfg-hy-sheetmax');
+  if (sfMax > 0) c.hydrology.sheetFlowMaxFt = Math.min(sfMax, TR55.SHEET_FLOW_TR55_MAX_FT);
+  var sfEl = document.getElementById('cfg-hy-sheetmax');
+  if (sfEl) sfEl.value = TR55.sheetFlowMaxFt();
+  TR55.UI.showTcMin();
 
   TR55.UI.updateAllCNs();
   TR55.UI.buildMethodsCard();
@@ -3032,6 +3065,42 @@ TR55.UI.guidedWalkValidation = function (check, results, C) {
     check('Guided Tc walk-through: sheet flow beyond the manual limit (' + mx + ' ft) continues as unpaved shallow flow',
       G.tcWalk([{ type: 'sheet', n: 0.15, length: mx + 150, slope: 0.02 }], 3).sumMin,
       G.tcWalk([{ type: 'sheet', n: 0.15, length: mx, slope: 0.02 }, { type: 'shallow', length: 150, slope: 0.02, isPaved: false }], 3).sumMin, 1e-12);
+  }
+
+  // Sheet flow limit (lead's decision 2026-12-10): 100 ft by default in the Advanced helper and the
+  // walk-throughs, one override on the Assumptions tab, capped at TR-55's 300 ft.
+  var E = TR55.Engine, H = C.hydrology, sf0 = H.sheetFlowMaxFt;
+  var regSf = TR55.Manual.values && TR55.Manual.values.sheet_flow_max_ft ? parseFloat(TR55.Manual.values.sheet_flow_max_ft.value) : 100;
+  check('Sheet flow limit: default = register sheet_flow_max_ft (' + regSf + ' ft)', TR55.sheetFlowMaxFt(), regSf, 1e-12);
+  var long250 = [{ type: 'sheet', n: 0.24, length: 250, P2: 3, slope: 0.02 }];
+  var tc250 = function () { return E.timeOfConcentration(long250) * 60; };
+  var handTc = function (mxFt) {
+    return Math.max((E.sheetFlowTt(0.24, mxFt, 3, 0.02) + E.shallowConcTt(250 - mxFt, 0.02, false)) * 60, TR55.tcMinMin());
+  };
+  check('Advanced Tc helper: 250 ft of sheet flow = 100 ft sheet + 150 ft unpaved shallow (' + TR55.UI.formatNum(handTc(100), 1) + ' min, not ' +
+    TR55.UI.formatNum(E.sheetFlowTt(0.24, 250, 3, 0.02) * 60, 1) + ' min)', tc250(), handTc(100), 1e-9);
+  check('Advanced Tc helper = guided walk-through for 250 ft of sheet flow',
+    G.tcWalk([{ type: 'sheet', n: 0.24, length: 250, slope: 0.02 }], 3).tcMin, tc250(), 1e-9);
+  H.sheetFlowMaxFt = 200;
+  check('Sheet flow override 200 ft: Advanced helper uses it (200 ft sheet + 50 ft shallow)', tc250(), handTc(200), 1e-9);
+  check('Sheet flow override 200 ft: guided walk-through uses it',
+    G.tcWalk([{ type: 'sheet', n: 0.24, length: 250, slope: 0.02 }], 3).tcMin, handTc(200), 1e-9);
+  H.sheetFlowMaxFt = 500;
+  check('Sheet flow override above TR-55 limit (500 ft) is used as 300 ft', TR55.sheetFlowMaxFt(), 300, 1e-12);
+  H.sheetFlowMaxFt = sf0;
+  var sfIn = $('cfg-hy-sheetmax');
+  if (sfIn && $('btn-apply-assumptions')) {
+    var sfKeep = sfIn.value;
+    sfIn.value = '150'; TR55.UI.applyAssumptions();
+    var hintOk = Array.prototype.every.call(document.querySelectorAll('.sheet-max-text'), function (el) { return el.textContent === '150'; });
+    results.push({ name: 'Assumptions tab: "Longest sheet flow" 150 ft sets the limit and the hints show 150 ft',
+      pass: TR55.sheetFlowMaxFt() === 150 && hintOk && document.querySelectorAll('.sheet-max-text').length > 0,
+      actual: TR55.sheetFlowMaxFt(), expected: 150 });
+    $('cfg-hy-sheetmax').value = '400'; TR55.UI.applyAssumptions();
+    check('Assumptions tab: 400 ft entered is stored as 300 ft (TR-55 limit)', H.sheetFlowMaxFt, 300, 1e-12);
+    $('cfg-hy-sheetmax').value = sfKeep; TR55.UI.applyAssumptions();
+    H.sheetFlowMaxFt = sf0; TR55.UI.showTcMin();
+    var msg = $('assumptions-msg'); if (msg) msg.textContent = '';
   }
 
   // Disconnection estimate: 20 houses × 2,200 sf × 50% = 22,000 sf; 20 × 4 downspouts × 50% = 40;

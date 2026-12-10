@@ -153,6 +153,8 @@ stages (9.09-9.11):
     to certain times of year to protect habitat for endangered species. Follow any permit requirements on timing.
 2. **Topsoil stripping and stockpiling.** Stripping topsoil from the area to be graded and stockpiling it for reuse
     is strongly recommended. It can be skipped where grading is so shallow that it stays within the existing topsoil.
+    <span class="cr">Measure the topsoil depth first and record stockpile locations in a
+    [Topsoil management plan](../../tools/topsoil-management-plan.md).</span>
 3. **Rough grading.** Shape the earth to within {{ v('sh_rough_grade_tolerance_in') }} of the elevations needed to
     place topsoil. As the dam is built, a temporary standpipe can let the basin work as a sediment basin.
 4. **Surface roughening.** Groove and loosen the soil surface to limit sheet and rill erosion on slopes and prepare
@@ -192,7 +194,8 @@ underground systems, sumps), the sequence usually also includes (7.04, 9.13):
 
 A designated representative of the owner should observe construction **frequently** to confirm that:
 
-- topsoil stripping, stockpiling and re-spreading were done as specified;
+- topsoil stripping, stockpiling and re-spreading were done as specified<span class="cr">, with the replaced depth
+  checked and recorded on the [topsoil management plan](../../tools/topsoil-management-plan.md#step-6-check-the-depth)</span>;
 - rough grading generally matches plan elevations, and compaction test results (often from a geotechnical engineer)
   show compaction requirements were met;
 - storm sewers, pipes and structures are installed to the planned dimensions, locations and elevations, with proper

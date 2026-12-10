@@ -57,8 +57,11 @@ written for designers, property managers, plow contractors and city staff.
 
     **Chloride and groundwater**
 
-    - No salty runoff to infiltration in wellhead protection areas, over shallow aquifers or in karst
-      (see [groundwater protection](groundwater.md)).
+    - Use as little salt as possible on surfaces that drain to infiltration practices in wellhead protection areas,
+      over shallow aquifers or in karst, or line the practice (see [groundwater protection](groundwater.md)).
+    - No sand on permeable pavement, including pavers.
+    - Recommended salt zone for plantings: about {{ v('veg_salt_zone_width_ft') }} from salted pavement (see
+      [Vegetation](../vegetation.md#tolerance-for-salt-and-ice-melt)).
     - Chloride in wet ponds and wetlands: stratification and effects on aquatic life.
 
     **Materials**

@@ -1,0 +1,42 @@
+# City and county green infrastructure programs (page 2.4).
+# Values used on that page that are not already in another values file. See data/README.md.
+# Source: a green infrastructure planning guide written for a large Iowa city (2025), generalized.
+
+- id: city_gi_meltwater_cross_slope_pct
+  name: Pavement cross-slope range that drains meltwater to inlets before it refreezes (low-salt street design)
+  group: City green infrastructure programs
+  value: "2-4"
+  units: '%'
+  status: proposed
+  applies_to: ["2.4"]
+  source: City green infrastructure planning guide (not in the original manual)
+  notes: Street cross-slopes are set by SUDAS and the city's street standards; this range is a low-salt design check, not a street design standard.
+
+- id: city_gi_brine_salt_reduction_pct
+  name: Reported reduction in total salt applied when brine anti-icing is used with pavement designed for it
+  group: City green infrastructure programs
+  value: "30-70"
+  units: '%'
+  status: proposed
+  applies_to: ["2.4"]
+  source: City green infrastructure planning guide (not in the original manual)
+  notes: Reported range; the guide gives no study. Needs a cited Iowa or Minnesota source before adoption.
+
+- id: city_gi_plant_species_max
+  name: Suggested number of plant species in a small, plug-planted public practice, to keep maintenance simple
+  group: City green infrastructure programs
+  value: 5
+  units: species
+  status: proposed
+  applies_to: ["2.4"]
+  source: City green infrastructure planning guide (not in the original manual)
+  notes: "Stated as \"approximately five\". Applies to small plug-planted practices maintained by city crews, not to seeded native areas, where the example mixes in Native landscaping use far more species."
+
+- id: city_gi_watering_months
+  name: Minimum period of regular watering for new plantings in green infrastructure practices (or the first full growing season)
+  group: City green infrastructure programs
+  value: 6
+  units: months
+  status: proposed
+  applies_to: ["2.4"]
+  source: City green infrastructure planning guide (not in the original manual)

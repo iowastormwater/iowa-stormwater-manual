@@ -109,6 +109,7 @@ as well as design engineers.
 - [Water quality volume and small storms](../hydrology/water-quality-volume.md)
 - [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
 - [Winter operations and low-salt design](../planning/principles/winter.md)
+- <span class="cr">[Planning a green infrastructure program for a city or county](city-gi-program.md)</span>
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

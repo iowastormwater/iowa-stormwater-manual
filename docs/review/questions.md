@@ -23,12 +23,12 @@ Section numbers in brackets are the original ISWMM sections.
 
 ### Hydrology and sizing
 15. **Rainfall:** which distribution goes with Atlas 14 depths; may designers use NOAA point values instead of regional averages? How and when to adopt Atlas 15?
-16. **500-year check:** all projects or detention only?
+16. ~~**500-year check:** all projects or detention only?~~ *Answered 2026-12-10: all projects, for safety. Practices are not sized for it; show a safe bypass and overflow path away from buildings.*
 17. **Stream buffer slope:** 3:1 (1.04) or 4:1 (3.01)? *Default: 3:1.*
 18. **Retire old methods** (TR-55 tabular method, PGC LID charts, 3.02 WQCV method) to an archive? *Default: yes (summarized as legacy).*
 19. **Note the Ia = 0.05S research?** *Default: keep 0.2S with a note.*
 20. **Old 3.01 20-acre example:** keep (collapsed; rainfall unlabeled, C-047)? *Default: keep collapsed.*
-21. **Small projects:** simplified stormwater management plan without a PE seal (e.g., HOA rain gardens)?
+21. ~~**Small projects:**~~ *Answered 2026-12-10: voluntary practices on built-out private land have no regulatory requirement; keep guidance simple, no sealed plan.* simplified stormwater management plan without a PE seal (e.g., HOA rain gardens)?
 22. **Routing example** on Storage routing uses an illustrative inflow (labeled): OK, or build one from an Iowa TR-55 hydrograph?
 
 ### Practices
@@ -39,11 +39,11 @@ Section numbers in brackets are the original ISWMM sections.
 27. **Wetlands:** marsh volume basis % of pool or % of WQv (C-027)? marsh balance by pool area or marsh area? how does the 5 ft deeper area relate to the 36 in deep pool? *Defaults: % of pool; pool area.*
 28. **9.12 Table 9.12-3.2:** interpolate or step up? *Default: step up.* **9.04 "major structure"** is undefined: define it?
 29. **Permeable pavement:** observation wells required (Detail 7B "shall") or recommended (text)? *Default: required.* Conveyance threshold 5-yr or 10-yr? *Default: 10-yr.*
-30. **Salt policy:** firm "no salt" in wellhead areas for infiltration practices and permeable pavement, or "use as little as possible"? Should the manual set a salt-spray zone width for plantings?
+30. ~~**Salt policy:**~~ *Answered 2026-12-10: as little salt as possible on permeable surfaces; no sand on pavers or other permeable pavement; give a recommended salt-zone width, not a requirement.* firm "no salt" in wellhead areas for infiltration practices and permeable pavement, or "use as little as possible"? Should the manual set a salt-spray zone width for plantings?
 31. **5.05 bypass example fix:** move up to the larger unit? *Default: yes.* Meaning of the 5.04 Option E crest?
 32. **SUDAS permissible-velocity tables:** keep (collapsed, "SUDAS governs") or move to Open channels? *Default: keep.*
 33. **Red and Freeman maple** on the 7.04 tree list? *Default: shown with a caution.*
-34. **Rain gardens:** residential rules of thumb; is a homeowner percolation test enough?
+34. ~~**Rain gardens:**~~ *Answered 2026-12-10: yes, a homeowner test, using the best simple research-backed test.* residential rules of thumb; is a homeowner percolation test enough?
 35. **Proprietary filters:** acceptance protocol NJDEP/NJCAT, TAPE, or both?
 36. **Open channels:** keep the Type I-III criteria or defer fully to SUDAS? **Channel routing:** under shared components or conveyance?
 37. **Shared pages:** move the recreation/retrofit depth tables and native establishment tasks from Dry detention to shared pages?
@@ -72,7 +72,7 @@ Section numbers in brackets are the original ISWMM sections.
 52. **Proposed site design credit methods** (natural area preservation and restoration, timber stand improvement, trees, disconnection): review on the Site design practices pages. Which should go to the committee first? *Default: all, marked proposed.*
 53. **Other ecological practices to credit:** stream buffers and wetland restoration are included under natural areas. Any others (e.g., native prairie conversion on large lots, conservation easements, floodplain reconnection)? *Default: as listed.*
 54. ~~**Detention storage constant:**~~ *Answered 2026-12-10: use the manual's 0.683.* the manual's storage estimate uses 0.683 as the first coefficient (Vs/Vr = 0.683 − 1.43r + 1.64r² − 0.804r³); TR-55 publishes 0.682. Typo in the manual, or intended? *Default: the calculator uses the manual's 0.683; results differ by about 0.1%.*
-55. **Rev met by one practice:** when a single practice keeps the full Rev of its own drainage area, the calculator credits the whole WQv of that area (reading of 3.01: "if the full Rev is retained, the WQv for that area is met"). Correct reading? *Default: yes.*
+55. ~~**Rev met by one practice:**~~ *Answered 2026-12-10: yes.* when a single practice keeps the full Rev of its own drainage area, the calculator credits the whole WQv of that area (reading of 3.01: "if the full Rev is retained, the WQv for that area is met"). Correct reading? *Default: yes.*
 56. ~~**30% minimum treatment**~~ *Answered 2026-12-10: full credit with a warning; whether a smaller share earns credit is a local decision (check local codes).* (IDALS spreadsheets): should a practice treating less than 30% of its area's WQv earn no credit, or just get a warning? *Default: warning only.*
 
 ### Site design credits (added 2026-12-03)
@@ -83,7 +83,7 @@ Section numbers in brackets are the original ISWMM sections.
 61. ~~**Disconnection limits (proposed):**~~ *Answered 2026-12-10: include as a best-practice starting point, highlighted for committee review.* at most 1,000 sf of roof per downspout, a flow path of at least 25 ft over restored or preserved soil, and discharge at least 5 ft from the foundation. Acceptable? *Default: as proposed.*
 
 ### Guided calculator mode (added 2026-12-03)
-62. **Soil storage credit in the calculator:** restored soil now earns storage credit only for roofs and pavement routed onto it (as the site design pages say). The original calculator counted every restored area's extra storage. Keep "routed" as the default, with the original as an option? *Default: routed.*
+62. ~~**Soil storage credit in the calculator:**~~ *Answered 2026-12-10: restored soil stores the rain that falls on it; extra storage counts for other runoff only where that runoff is routed onto it. Explain clearly on the methods page and Assumptions tab.* restored soil now earns storage credit only for roofs and pavement routed onto it (as the site design pages say). The original calculator counted every restored area's extra storage. Keep "routed" as the default, with the original as an option? *Default: routed.*
 63. **Wetlands and stream buffers in the guided mode** are modeled with the meadow curve number, and the "conventional" comparison grades them to lawn. Acceptable for screening? *Default: yes.*
 64. ~~**Pre-development cover**~~ *Answered 2026-12-07: site- and jurisdiction-dependent; the user chooses, no default.* defaults to row crop. Should it default to meadow (stricter) instead? *Default: row crop, user can change.*
 65. **Rainwater reuse** is counted as a practice that keeps water, pending the credit rule in C-065. OK? *Default: yes.*
@@ -94,7 +94,7 @@ Section numbers in brackets are the original ISWMM sections.
 ### Calculator walk-throughs (added 2026-12-07)
 67. ~~**Disconnection walk-through defaults:**~~ *Answered 2026-12-07: no Iowa data; keep as stated assumptions on the Assumptions tab, with a manual override.* 2,200 sf roof per house, 4 downspouts, 50% of downspouts to lawn, 10 ft spread width and 25 ft flow path per downspout. Reasonable for Iowa subdivisions? *Default: as listed; all editable.*
 68. **Rainwater reuse estimate** (until C-065 is decided): the smallest of the tank volume, the roof's WQv, and 3 days of use between storms (irrigation default 1 in per week). Is 3 days a reasonable drawdown time? *Default: 3 days.*
-69. **Sheet flow limit in the Tc walk-through:** uses the manual's proposed 100 ft (sheet_flow_max_ft); flow beyond that counts as unpaved shallow concentrated flow. The advanced tab's Tc helper still uses TR-55's 300 ft. Use 100 ft in both? *Default: 100 ft in the guided mode; advanced unchanged until you decide.*
+69. ~~**Sheet flow limit in the Tc walk-through:**~~ *Answered 2026-12-10: 100 ft default everywhere, with an override; state the assumption and the reason.* uses the manual's proposed 100 ft (sheet_flow_max_ft); flow beyond that counts as unpaved shallow concentrated flow. The advanced tab's Tc helper still uses TR-55's 300 ft. Use 100 ft in both? *Default: 100 ft in the guided mode; advanced unchanged until you decide.*
 
 ### Calculator direction (added 2026-12-07)
 70. **Jurisdiction presets:** when a user picks a city or county, load its requirements (WQv depth, release-rate storms, pre-development condition, Rev depth, credits it accepts). Which cities would pilot this, and who keeps each city's settings current? *Default: plan only; build after committee review.*

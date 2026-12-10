@@ -1,0 +1,50 @@
+# Values used on the guide for HOA boards and property owners (page 3.7) that are not already in another
+# values file. See data/README.md. Source: ISWEP HOA stormwater toolkit (2026), adapted. None of these is in the
+# original manual, so all are proposed.
+
+- id: hoa_salt_oz_per_1000sf
+  name: Rock salt that treats about 1,000 sf of driveway or sidewalk (about one 12-ounce coffee mug)
+  group: Winter
+  value: 12
+  units: oz per 1,000 sf
+  status: proposed
+  applies_to: ['3.7', '3.6.1']
+  source: ISWEP HOA stormwater toolkit, Homeowner best practices (2026); not in the original manual
+  notes: Plain-language application rate for homeowners and small lots. Check against the winter page (3.6.1) when it is written.
+
+- id: hoa_dry_basin_standing_water_hr
+  name: Standing water in a dry basin longer than this after rain stops is a sign the outlet or orifice may be clogged
+  group: Maintenance
+  value: 48
+  units: hr
+  status: proposed
+  applies_to: ['3.7']
+  source: ISWEP HOA stormwater toolkit, Basin inspection checklist (2026); not in the original manual
+  notes: Owner trigger to call for a closer look, not a design drawdown time. Design drawdown for extended detention is in cpv_drawdown_min_hr and cpv_drawdown_max_hr.
+
+- id: hoa_recheck_months
+  name: Re-inspect within this time when an inspection finds minor problems to watch
+  group: Maintenance
+  value: 6
+  units: months
+  status: proposed
+  applies_to: ['3.7']
+  source: ISWEP HOA stormwater toolkit, Basin inspection checklist (2026); not in the original manual
+
+- id: hoa_veg_restoration_interval_yr
+  name: Typical interval for vegetation restoration or shoreline stabilization around basins and ponds (planning estimate)
+  group: Maintenance
+  value: "5-10"
+  units: yr
+  status: proposed
+  applies_to: ['3.7']
+  source: ISWEP HOA stormwater toolkit, Maintenance and budget planning (2026); not in the original manual
+
+- id: hoa_structure_repair_interval_yr
+  name: Typical interval for repair of inlet and outlet structures or pipes at basins and ponds (planning estimate)
+  group: Maintenance
+  value: "10-20"
+  units: yr
+  status: proposed
+  applies_to: ['3.7']
+  source: ISWEP HOA stormwater toolkit, Maintenance and budget planning (2026); not in the original manual

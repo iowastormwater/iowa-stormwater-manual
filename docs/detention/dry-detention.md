@@ -799,7 +799,8 @@ At the end of construction, clean out the forebays and clear sediment and debris
 ## Operation and maintenance
 
 General guidance on ownership, maintenance agreements and sediment disposal is on
-[Maintenance and ownership](../planning/principles/maintenance.md).
+[Maintenance and ownership](../planning/principles/maintenance.md). <span class="cr">For HOA boards and owners:
+[For HOA boards and property owners](../planning/hoa-guide.md).</span>
 
 **Responsibility:** name the party responsible for routine and long-term maintenance during design. Without this
 work the basin loses storage, erodes, fills with invasive plants and its outlet fails.

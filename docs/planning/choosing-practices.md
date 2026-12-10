@@ -136,6 +136,7 @@ selection tool will go here.
 - [Flow splitters](../components/flow-splitters.md)
 - [Groundwater protection](principles/groundwater.md)
 - [Cost and life-cycle](principles/cost.md)
+- <span class="cr">[Planning a green infrastructure program for a city or county](../stormwater-in-iowa/city-gi-program.md)</span> (screening public projects and street reconstructions)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

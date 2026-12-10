@@ -55,9 +55,10 @@ TR55.Engine.runoffVolume = function (Q, areaAcres) {
 // ---------------------------------------------------------------------------
 
 /** Sheet flow travel time (hours).
- *  n = Manning's roughness, L = length (ft, max 300), P2 = 2-yr 24-hr rain (in), S = slope (ft/ft) */
+ *  n = Manning's roughness, L = length (ft, max 300), P2 = 2-yr 24-hr rain (in), S = slope (ft/ft).
+ *  The manual's shorter limit (TR55.sheetFlowMaxFt) is applied by splitSheetFlow. */
 TR55.Engine.sheetFlowTt = function (n, L, P2, S) {
-  L = Math.min(L, 300); // TR-55 limit
+  L = Math.min(L, TR55.SHEET_FLOW_TR55_MAX_FT || 300); // TR-55 limit
   if (P2 <= 0 || S <= 0) return 0;
   return (0.007 * Math.pow(n * L, 0.8)) / (Math.pow(P2, 0.5) * Math.pow(S, 0.4));
 };
@@ -78,11 +79,29 @@ TR55.Engine.channelFlowTt = function (L, n, R, S) {
   return L / (3600 * V);
 };
 
+/** Sheet flow segments longer than the limit (TR55.sheetFlowMaxFt(), 100 ft unless
+ *  overridden) are split: the first part stays sheet flow (capped: true) and the rest
+ *  continues as unpaved shallow concentrated flow at the same slope (fromSheet: true).
+ *  Returns a new array; other segments are passed through. */
+TR55.Engine.splitSheetFlow = function (segments, maxFt) {
+  var maxL = maxFt > 0 ? maxFt : TR55.sheetFlowMaxFt(), out = [];
+  (segments || []).forEach(function (s) {
+    if (s.type === 'sheet' && s.length > maxL) {
+      var a = {}; for (var k in s) a[k] = s[k];
+      a.length = maxL; a.capped = true; out.push(a);
+      out.push({ type: 'shallow', length: s.length - maxL, slope: s.slope, isPaved: false, fromSheet: true });
+    } else out.push(s);
+  });
+  return out;
+};
+
 /** Total Tc from an array of flow segments.
  *  segments: [{type:'sheet'|'shallow'|'channel', ...params}]
+ *  Sheet flow beyond TR55.sheetFlowMaxFt() counts as unpaved shallow flow (splitSheetFlow).
  *  Returns Tc in hours, at least the manual's minimum (TR55.tcMinMin(), register tc_min_min, 5 min). */
 TR55.Engine.timeOfConcentration = function (segments) {
   var Tc = 0;
+  segments = TR55.Engine.splitSheetFlow(segments);
   for (var i = 0; i < segments.length; i++) {
     var seg = segments[i];
     switch (seg.type) {

@@ -210,7 +210,7 @@ The storage aggregate type differs for pervious concrete; see [Materials](#mater
       a licensed professional and reviewed by someone experienced with these systems.
 - :material-snowflake: **Winter:** chloride from deicers passes through the stone and subgrade untreated. Chapter 8
   warns that salts "can infiltrate through the aggregate base to the subgrade and pollute groundwater." <span class="cr">In wellhead
-  protection areas, shallow aquifers and karst, plan for little or no salt, or use a liner and underdrain.</span>
+  protection areas, shallow aquifers and karst, use as little salt as possible, or use a liner and underdrain.</span>
   See [Groundwater protection](../planning/principles/groundwater.md).
 
 ### Setbacks
@@ -970,7 +970,7 @@ infiltration, which then has to be refilled to the lip of the paver.
   blades with a rubber strip to reduce scraping, or use a rotary broom.
 - :material-snowflake: **Winter: store plowed snow on adjacent grass,** where sediment and pollutants settle out of
   the melt, not on the pavement. <span class="em em-target">Target</span>
-- :material-snowflake: **Winter: avoid salt if at all possible.** Salts infiltrate through the stone to the
+- :material-snowflake: **Winter: use as little salt as possible.** Salts infiltrate through the stone to the
   subgrade and can pollute groundwater. If deicer is needed for safety, apply it carefully and sparingly. Permeable
   pavement needs less than conventional pavement because melt drains instead of refreezing.
   <span class="em em-target">Target</span>

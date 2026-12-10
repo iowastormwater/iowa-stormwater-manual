@@ -595,3 +595,22 @@
   applies_to: ['3.4']
   source: 11-4.A Prescribed burning (p. 35)
   notes: 'Exhibit 11-4-1 shows a July 15 - August 31 burn window that overlaps this. See C-137.'
+
+- id: veg_salt_zone_width_ft
+  name: Salt zone width - plant salt-tolerant species within this distance of salted pavement
+  group: Native landscaping - salt tolerance
+  value: 30
+  units: ft
+  status: proposed
+  applies_to: ['3.4']
+  source: Proposed (no ISWMM source). Recommendation, not a requirement (lead 2026-12-10). Most salt spray and splash from roads lands within about 30 ft of the pavement edge.
+  notes: Wider (up to about 100 ft) downwind of high-speed highways.
+
+- id: veg_salt_zone_highway_ft
+  name: Salt zone width downwind of high-speed highways
+  group: Native landscaping - salt tolerance
+  value: 100
+  units: ft
+  status: proposed
+  applies_to: ['3.4']
+  source: Proposed (no ISWMM source). Recommendation, not a requirement (lead 2026-12-10).

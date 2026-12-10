@@ -359,6 +359,9 @@ Some jurisdictions also check that these release rates do not exceed the 5-year 
   <span class="em em-advisory">Advisory</span>
 - Some communities set standards for even larger storms, such as the 500-year. These usually require a safe overflow
   path that avoids buildings, or buildings set a given height above the high water. See [Overland flow](#overland-flow-and-floodplains).
+- <span class="cr">Check the 500-year storm on every project for safety. Practices are not sized for it, and small
+  practices cannot hold it. Show where it goes: a safe bypass around or over each practice, and an overflow path to
+  the street or a channel that keeps water away from buildings.</span>
 - Developments must also meet the National Flood Insurance Program, administered by FEMA and the Iowa DNR. See
   [Regulations and permits](../stormwater-in-iowa/regulations.md).
 - A jurisdiction may relax Qp and Qf where every downstream conveyance and receiving water can carry the peak from

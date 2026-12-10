@@ -112,6 +112,7 @@ nav:
       - stormwater-in-iowa/index.md
       - Regulations and permits: stormwater-in-iowa/regulations.md
       - For local jurisdictions: stormwater-in-iowa/jurisdictions.md
+      - Green infrastructure programs for cities and counties: stormwater-in-iowa/city-gi-program.md
   - Planning & Site Design:
       - planning/index.md
       - Better site design and natural areas: planning/better-site-design.md
@@ -127,6 +128,7 @@ nav:
           - Larger storms and changing rainfall: planning/principles/larger-storms.md
           - Safety and access: planning/principles/safety.md
           - Cost and life-cycle: planning/principles/cost.md
+      - For HOA boards and property owners: planning/hoa-guide.md
   - Hydrology & Criteria:
       - hydrology/index.md
       - Iowa design rainfall: hydrology/rainfall.md
@@ -211,6 +213,7 @@ nav:
       - Calculator worked example (10-acre site): tools/calculator-example.md
       - Iowa design rainfall lookup: tools/rainfall.md
       - WQv calculator (demo): tools/wqv-calculator.md
+      - Topsoil management plan: tools/topsoil-management-plan.md
   - Reference:
       - reference/index.md
       - Glossary: reference/glossary.md

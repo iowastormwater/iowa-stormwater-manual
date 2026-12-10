@@ -187,6 +187,7 @@ See [Cost and life-cycle](principles/cost.md).
 - [Choosing practices](choosing-practices.md)
 - [Native landscaping and vegetation](vegetation.md)
 - [For local jurisdictions](../stormwater-in-iowa/jurisdictions.md)
+- <span class="cr">[Planning a green infrastructure program for a city or county](../stormwater-in-iowa/city-gi-program.md)</span>
 
 ## References
 

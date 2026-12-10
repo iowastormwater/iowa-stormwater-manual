@@ -13,6 +13,12 @@ improvements generally comply with local requirements.
 This page sets a standard order and content so reviewers find the same information in the same place in every plan.
 The same format also serves agencies that review projects for grant funding.
 
+!!! info cr "Project plan or city program plan?"
+    This page is about a project's plan. Cities with an MS4 permit also keep a "stormwater management plan" for their
+    whole stormwater program. That one is described on [Regulations and permits: MS4 programs](../stormwater-in-iowa/regulations.md#ms4-programs).
+    A project plan feeds the city's post-construction program (MCM 5): see
+    [What the city needs after construction](#what-the-city-needs-after-construction).
+
 !!! abstract "At a glance"
 
     | | |
@@ -271,7 +277,8 @@ Complete Table 1.05-3.7, one per watershed where needed.
 !!! note cr "Soil management plan"
     1.04 (2024) and 3.01 ask for a **soil management plan** showing which areas are protected and how disturbed soils
     are restored. 1.05 has no appendix for it. Add it as an appendix (or attach it to Appendix A, where the open-space
-    curve numbers are justified). See [Soil health and soil quality restoration](../planning/soil-health.md).
+    curve numbers are justified). See [Soil health and soil quality restoration](../planning/soil-health.md). Use the
+    [Topsoil management plan](../tools/topsoil-management-plan.md) for the topsoil part.
 
 **B. Direct discharge areas.** Describe any parts of the site that leave without passing through a practice. The
 allowable release from on-site practices may need to be reduced to offset them (see
@@ -491,12 +498,53 @@ Anything else relevant, including a summary of past studies used as a basis for 
 | **I. Permit documentation** | Evidence that required federal or state permits (floodplain, dam construction, Section 404) are being pursued or have been obtained. See [Regulations and permits](../stormwater-in-iowa/regulations.md). |
 | **J. Maintenance plan** | <span class="cr">Maintenance plans for the BMPs, as the jurisdiction or funding source requires. See [Maintenance and ownership](../planning/principles/maintenance.md). :material-snowflake: **Winter:** include winter tasks: snow storage locations, spring sediment cleanout, outlet ice checks and the salt-reduction practices the owner will follow.</span> |
 | **K. Past related studies** | PDF copies of past studies used as a basis for the SWMP. |
+| <span class="cr">**L. Practice inventory and as-built certification**</span> | <span class="cr">One row per practice in the inventory sheet below, and the as-built certification once construction is complete. See [What the city needs after construction](#what-the-city-needs-after-construction).</span> |
 
 !!! note cr "Minimum content of the maintenance plan"
     1.05 asks only that a maintenance plan be attached. A minimum list would make plans easier to review: the
     responsible party and contact, legal access, an inspection and maintenance schedule for each practice, the
     winter items above, sediment disposal, and how records are kept. The shared list belongs on
     [Maintenance and ownership](../planning/principles/maintenance.md).
+
+## What the city needs after construction
+
+<div class="cr" markdown>
+
+Cities with an MS4 permit must make sure the practices in an approved plan are built and kept working over the
+long term (MCM 5; see [MS4 programs](../stormwater-in-iowa/regulations.md#ms4-programs)). Most do this by keeping an
+inventory of public and private practices, requiring as-built certification, recording maintenance agreements, and
+inspecting. A project plan that hands the city this information in a standard form saves the city from rebuilding it
+later from plan sheets. Cities without an MS4 permit need the same information to enforce maintenance agreements.
+
+The plan should give the city:
+
+1. **A practice inventory sheet** (Appendix L): one row per practice, in the format below, so the city can load it
+   into its inventory.
+2. **The maintenance plan** (Appendix J) and the recorded maintenance agreement, covenant or easement, with its
+   recording reference. See [Maintenance and ownership](../planning/principles/maintenance.md#agreements-and-maintenance-plans).
+3. **As-built certification** after construction: [record drawings](../planning/principles/construction.md#record-drawings-as-builts)
+   and the engineer's statement that each practice was built as approved, or a list of the differences. Submit
+   it on the schedule the jurisdiction sets.
+4. **Changes to the approved plan** made during construction, submitted for review before the change is built, as
+   the jurisdiction's procedure requires. Update the inventory sheet to match.
+
+??? info "Practice inventory sheet (one row per practice)"
+
+    | Field | Example entry |
+    | --- | --- |
+    | Practice ID (matching the plan sheets and Table 1.05-3.2) | BMP-1 |
+    | Practice type (use the names in this manual) | Wet pond with forebay |
+    | Location (address or lot, and latitude and longitude of the outlet) | Outlot A |
+    | Drainage area and impervious area treated (ac) | |
+    | Criteria the practice meets (Rev, WQv, CPv, Qp, Qf) | WQv, CPv, Qp, Qf |
+    | Owner and party responsible for maintenance, with contact | Homeowners association |
+    | Maintenance agreement or easement recording reference | |
+    | Access route to the practice | |
+    | Construction completed; as-built certification date | |
+    | Inspection frequency set in the maintenance plan | |
+    | :material-snowflake: Snow storage restrictions and salt-sensitive components | No snow storage on bench; native plantings |
+
+</div>
 
 ## Plan integration
 
@@ -555,10 +603,13 @@ The template follows the outline above, part for part. Its conventions:
     - Tables 1.05-3.1 and 1.05-3.4 are both titled "Existing Site Conditions"; Table 1.05-3.1 is a site area summary
       and is retitled above.
 
+!!! note cr "Voluntary practices"
+    A practice an HOA or homeowner adds voluntarily on land that is already built out, such as a rain garden in a
+    common area, generally has no regulatory requirement and needs no stormwater management plan. See
+    [For HOA boards and property owners](../planning/hoa-guide.md#required-practices-and-voluntary-additions).
+
 !!! question "For the committee"
 
-    - **Small projects.** 1.05 assumes a professional engineer for every plan. Should small projects, such as an HOA
-      rain garden or a small grant-funded practice, have a simplified plan?
     - **Storms in Table 1.05-3.2.** The summary covers only the CPv, 10-year and 100-year storms. Should it list all
       Unified Sizing Criteria storms, or say why not?
 

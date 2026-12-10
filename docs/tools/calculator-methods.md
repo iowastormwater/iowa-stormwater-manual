@@ -232,26 +232,37 @@ travel times along the longest flow path with the NRCS velocity method (TR-55 Ch
 
 ### Sheet flow length limit { #sheet-flow-limit }
 
-The guided walk-through limits sheet flow to {{ v('sheet_flow_max_ft') }} and counts
-any longer sheet flow as unpaved shallow concentrated flow. The Advanced tab's Tc helper limits it to 300 ft (the
-TR-55 limit).
+The calculator limits sheet flow to {{ v('sheet_flow_max_ft') }} by default, in the Advanced tab's Tc helper and in
+the guided walk-throughs. Sheet flow entered beyond that length is counted as unpaved shallow concentrated flow at the
+same slope.
+
+- **Source of the default:** the design values register, `sheet_flow_max_ft` (*proposed*), from the legacy 2.03 text
+  and the Engineering Technical Documents. The design template in the Engineering Technical Documents uses 50 ft
+  for developed lawn.
+- **Why not 300 ft:** TR-55 (1986) allows sheet flow up to 300 ft. Later NRCS guidance (NEH 630 Chapter 15) and many
+  state manuals limit it to 100 ft, because on developed sites sheet flow rarely stays sheet flow that far before it
+  gathers in rills, gutters and swales. A long sheet flow length gives a long Tc and a low peak flow, which is not
+  conservative.
+- **Override:** "Longest sheet flow (ft)" on the Assumptions tab ("Time of concentration" card) changes the limit for
+  both the Tc helper and the walk-throughs. Use a longer length only with site evidence, such as a long, even, graded
+  slope. The tool uses 300 ft at most.
 
 Example (hand): 100 ft of sheet flow over dense grass (\(n = 0.24\)) at 2% with \(P_2 = 3.06\) in:
 \(T_t = 0.007 (0.24 \times 100)^{0.8} / (3.06^{0.5} \times 0.02^{0.4}) = 0.243\) hr = 14.6 min. Then 400 ft of
 unpaved shallow flow at 2%: \(V = 16.135 \times 0.02^{0.5} = 2.28\) ft/s, \(T_t = 2.9\) min. Then 300 ft of
 pipe (\(n = 0.013\), \(R = 0.25\) ft, 1%): \(V = 4.55\) ft/s, \(T_t = 1.1\) min. \(T_c = 18.6\) min.
-If the first 300 ft were sheet flow, the Advanced helper would give 35.1 min for it; the guided walk-through gives
-14.6 min for 100 ft plus 1.5 min for the other 200 ft as shallow flow.
+If 300 ft of sheet flow is entered, the calculator gives 14.6 min for the first 100 ft plus 1.5 min for the other
+200 ft as shallow flow (16.1 min). Counted as 300 ft of sheet flow, the same path would take 35.1 min.
 
 10-acre example (Polk County, \(P_2 = 3.05\) in): today 100 ft of sheet flow over crop residue (\(n = 0.17\), 1.5%)
 12.4 min, 900 ft of unpaved shallow flow at 1% 9.3 min and 600 ft of grassed waterway (\(n = 0.05\), \(R = 0.5\) ft,
 0.5%) 7.5 min, \(T_c = 29.3\) min. After development 60 ft of lawn (\(n = 0.24\), 2%) 9.7 min, 350 ft of gutter at
 1.5% 2.3 min and 900 ft of 18 in pipe at 1% 2.5 min, \(T_c = 14.6\) min.
 
-!!! caution "Caution: limits that differ"
+!!! caution "Caution: sheet flow length"
 
-    - Sheet flow: {{ v('sheet_flow_max_ft') }} in the guided walk-through (register, *proposed*) and 300 ft on the
-      Advanced tab (TR-55). The legacy 2.03 text and the Engineering Technical Documents differ as well.
+    - Sheet flow: {{ v('sheet_flow_max_ft') }} by default (register, *proposed*); TR-55 allows 300 ft. The legacy 2.03
+      text and the Engineering Technical Documents differ as well.
     - Use care: Tc drives the peak flows and the detention estimate. Check the flow path on a contour map and confirm
       the sheet flow length and minimum Tc with the local reviewer.
 
@@ -436,6 +447,35 @@ A 4 in depth never has excess storage, so it earns no soil storage credit (it st
 | --- | --- |
 | Excess storage counts only for roofs and pavement entered as disconnected onto it, up to the WQv of that area (see [Disconnection](#disconnection)) | Excess storage in every restored area counts, as if roofs drained onto all of it: \(V = E \times A_{restored,pervious} \times 3{,}630\) (ac) |
 
+### Rain on the soil and runoff routed to it { #soil-storage-routed }
+
+Restored soil is credited in two separate ways.
+
+1. **Rain that falls on the restored soil.** This is credited under either method. Restored lawn counts as pervious
+   for the WQv and Rev instead of {{ v('unrestored_open_space_impervious_pct') }} impervious
+   ([effective impervious area](#effective-impervious)), and its curve number drops for the larger storms
+   ([soil restoration curve number](#restoration-cn)). The first {{ v('wq_rainfall_in') }} of the soil's storage is
+   set aside for this rain, so it is not counted twice.
+2. **Storage beyond that first {{ v('wq_rainfall_in') }}.** This spare storage can only hold water that comes from
+   somewhere else. By default (routed) it is credited only for roofs and pavement entered as draining across the
+   restored soil, up to the WQv of those surfaces. Spare storage in a lawn that no roof or pavement drains to does not
+   reduce runoff from other parts of the site. The alternative (all surplus storage, the ISWEP calculator's method)
+   credits all spare storage, as if every restored area received runoff.
+
+Example (hand): 0.5 ac (21,780 sf) of lawn restored with 8 in of silt loam at 5% organic matter, which stores 2.22 in.
+
+- Rain on the lawn: the {{ v('wq_rainfall_in') }} that falls on it fits in the soil. The lawn counts as 0% impervious
+  instead of {{ v('unrestored_open_space_impervious_pct') }}, so its WQv drops from
+  \(0.50 \times 1.25/12 \times 21{,}780 = 1{,}134\) cf to \(0.05 \times 1.25/12 \times 21{,}780 = 113\) cf. Its open
+  space curve number (HSG B) drops from {{ v('sqr_cn_poor_hsg_b', 'value') }} to
+  {{ v('sqr_cn_good_hsg_b', 'value') }}. Both methods give this.
+- Spare storage: \(2.22 - 1.25 = 0.97\) in, or \(21{,}780 \times 0.97 / 12 = 1{,}761\) cf. That is enough for the WQv
+  of \(21{,}780 \times 0.97 / 1.1875 = 17{,}791\) sf of roofs and pavement.
+- Routed (default): 10,000 sf of roof drains across the lawn. Roof WQv \(= 0.95 \times 1.25 \times 10{,}000 / 12 =
+  990\) cf, less than 1,761 cf, so the credit is 990 cf. With no roof or pavement routed to the lawn, the credit for
+  spare storage is 0 cf.
+- All surplus storage: the credit is 1,761 cf whether or not any runoff reaches the lawn.
+
 Example (10-acre): \(S_{soil} = 2.22\) in (8 in at 5%, Table 2); \(E = 0.97\) in; the 1.24 ac receiving lawn can take
 \(54{,}014 \times 0.97 / 1.1875 = 44{,}121\) sf of roofs and pavement and holds \(54{,}014 \times 0.97 / 12 = 4{,}366\) cf.
 
@@ -549,7 +589,7 @@ this" estimates the volume:
 | \(A_{roof}\) | roof draining to the tank | sf |
 | \(A_{irr}\) | area irrigated | sf |
 | \(i\) | irrigation | 1 in per week (assumed) |
-| \(t\) | days between storms for the tank to empty | 3 days (assumed) |
+| \(t\) | days of use between storms: the time after a storm during which water use draws the tank down before the next storm | 3 days (assumed) |
 
 Example (hand): 2,000 sf roof, 1,000 gal tank, 3,000 sf irrigated at 1 in per week. Tank 133.7 cf; roof WQv
 197.9 cf; use \(3{,}000 \times 1/12/7 \times 3 = 107\) cf. Credit 107 cf (use governs). 10-acre example: 4,400 sf of
@@ -696,7 +736,7 @@ groups are in quotes.
 | Minimum Tc | {{ v('tc_min_min') }} | "Hydrology values from the manual" | register `tc_min_min` | Manual value (C-011) |
 | Time step | {{ v('time_step_small_min') }} under 10 ac; up to {{ v('time_step_large_min') }} otherwise | "Hydrology values from the manual" | 3.01; 9.03 | Manual value (C-032) |
 | Soil storage, 8 in profile | Table 2 totals (2.22 in at 5%) | "Hydrology values from the manual" | 7.03 Table C5-S6-6 | Manual value |
-| Sheet flow length, guided | {{ v('sheet_flow_max_ft') }} | fixed | 2.03; register | Proposed |
+| Longest sheet flow (Tc helper and walk-throughs) | {{ v('sheet_flow_max_ft') }} | "Time of concentration" (override, 300 ft at most) | 2.03; Engineering Technical Documents; register | Proposed |
 | Storm shape | Type II | Advanced tab, Site Parameters | ISWMM | Manual value |
 | Rainfall factors | 1.0, 0%, 1.0 | "Rainfall Adjustment Factors" | none | Assumed (no change) |
 | Annual rainfall | 35.0 in | "Water Quality (pollutant loads)" | ISWEP calculator | Assumed (no Iowa data yet) |
@@ -710,7 +750,7 @@ groups are in quotes.
 | Flow path across lawn | 25 ft | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
 | Street right-of-way share of lot land | 20% | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
 | Paved share of right-of-way | 60% | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
-| Days between storms (reuse) | 3 days | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
+| Days of use between storms (reuse) | 3 days | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
 | Irrigation from a tank | 1 in per week | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
 
 ## Validation { #validation }

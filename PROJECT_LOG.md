@@ -4,6 +4,20 @@ Running record of status, decisions and work sessions. Newest entries first in e
 Updated at the end of every session.
 
 
+
+## 2026-12-10 (evening): lead's materials; more decisions
+
+- New pages: stormwater-in-iowa/city-gi-program.md (from the lead's city GI planning guide, city unnamed),
+  planning/hoa-guide.md (adapted from the ISWEP HOA toolkit; no link to it), tools/topsoil-management-plan.md
+  (+ Word form built by scripts/make_topsoil_form_docx.py; rerun after value changes). SQR page: Polk County Method 8
+  field guidance. Regulations: MS4 programs section. SWMP: post-construction inventory and as-builts.
+- The draft MS4 permit (lead's Box, not final) shaped outlines only; never mention it on the site.
+- Topsoil: quote GP2 language as background only; manual wording stays "strongly recommended".
+- Calculator: sheet flow 100 ft default with override (180/180 tests).
+- Decisions: 500-yr safety check on all projects; small voluntary practices need no sealed plan; salt wording and
+  30 ft salt zone (recommendation).
+- Running at commit time: cost data and life-cycle calculator (planning/principles/cost.md); rain garden soil test.
+
 ## 2026-12-10 (later): committee review highlight; calculator a-e; pretreatment table; 30% rule
 
 - Committee review: one purple tint with a hover note ("Needs committee review"), CSS class `cr`

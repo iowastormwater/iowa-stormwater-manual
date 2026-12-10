@@ -178,7 +178,7 @@ walk-through. It fills the box only when the user clicks **Use this Tc** or **Us
 afterwards overrides it.
 
 - **Time of concentration** (`G.tcWalk`, one each for today and after development): sheet flow (TR-55 surface roughness,
-  length up to 300 ft, slope, 2-year 24-hour rainfall of the selected county), shallow concentrated flow (paved or
+  length up to the sheet flow limit (100 ft by default, see below), slope, 2-year 24-hour rainfall of the selected county), shallow concentrated flow (paved or
   unpaved) and channel or pipe flow (Manning's n, hydraulic radius, slope). Same `TR55.Engine` functions as the Advanced
   tab's Tc helper. The filled value is at least the manual's minimum Tc (5 min, register `tc_min_min`; 6 min before 2026-12-10). Slopes are entered in percent.
 - **Disconnection** (`G.discEstimate`): buildings × roof area per building (default 2,200 sf) × share of downspouts to
@@ -188,11 +188,11 @@ afterwards overrides it.
   limits are checkboxes. All must pass to tick "The layout meets these limits". Driveway lawn strips are not added to the
   receiving area automatically.
 - **Rainwater reuse** (`G.reuseEstimate`): roof area, tank size, area irrigated × in per week (default 1), indoor use
-  (gal per day) and days between storms (default 3). Volume used between storms = the smallest of the tank volume, the
+  (gal per day) and days of use between storms (default 3: the days after a storm during which use draws the tank down). Volume used between storms = the smallest of the tank volume, the
   roof's WQv (`TR55.WQ.wqvCf` at 100% impervious) and the use over those days. A simple estimate, labeled proposed: the
   manual's credit needs a daily simulation (C-065).
 - **Validation: 116 tests.** New: Tc walk-through = the Advanced helper for the same three segments, TR-55 Example 3-1
-  sheet flow (0.30 hr), the 300 ft sheet flow limit, 20 houses × 2,200 sf × 50% = 22,000 sf, receiving lawn
+  sheet flow (0.30 hr), the sheet flow limit, 20 houses × 2,200 sf × 50% = 22,000 sf, receiving lawn
   25 × 10 × 40 = 10,000 sf and its cap, three reuse cases, and "Use this estimate" / "Use this Tc" filling the boxes
   with the tally updating.
 
@@ -333,3 +333,23 @@ card on the Assumptions tab (`TR55.UI.buildHydrologyBasisCard`) and on `docs/too
 - **Validation: 172 tests** (21 new, marked (a) to (e)). The disconnection parking-lot test now gives the manual's
   485 cf. Cache tags `?v=2026-12-10a`.
 
+## Sheet flow limit, soil storage note, reuse days (2026-12-10, second set)
+
+The lead's decisions of 2026-12-10.
+
+- **Sheet flow limit:** 100 ft by default everywhere. `CONFIG.hydrology.sheetFlowMaxFt` (register `sheet_flow_max_ft`
+  in `TR55.Manual.MAP`), read through `TR55.sheetFlowMaxFt()`, capped at TR-55's 300 ft
+  (`TR55.SHEET_FLOW_TR55_MAX_FT`). `TR55.Engine.splitSheetFlow` counts sheet flow beyond the limit as unpaved shallow
+  concentrated flow; `TR55.Engine.timeOfConcentration` (Advanced Tc helper) and `G.tcWalk` (walk-throughs) both use
+  it. One override: "Longest sheet flow (ft)" on the Assumptions tab ("Time of concentration" card), with the
+  reasoning. The "Hydrology values from the manual" card lists it; hints show the value in use (`.sheet-max-text`,
+  updated by `TR55.UI.showTcMin`).
+- **Soil storage credit:** no change to the method. The Methods card and the Assumptions tab's rainfall reserve hint
+  now say that rain on the restored soil is credited under both options (pervious instead of 50% impervious, lower
+  curve number) and that the option covers only storage beyond the first 1.25 in. Worked example on
+  `calculator-methods.md#soil-storage-routed`.
+- **Reuse days:** label is now "Days of use between storms" (the days after a storm during which use draws the tank
+  down). No change to the method.
+- **Validation:** 8 new sheet flow tests (default = register, helper splits 250 ft into 100 + 150, helper = walk-through,
+  override 200 ft in both, 500 ft used as 300, the Assumptions tab input sets 150 ft and the hints, 400 ft stored as 300).
+  Cache tags `?v=2026-12-10b`.

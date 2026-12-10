@@ -45,7 +45,8 @@ County: Polk (24-hour rainfall 1-yr 2.66 in, 2-yr 3.05 in, 10-yr 4.36 in, 100-yr
 | Channel or pipe flow | 600 ft of grassed waterway at 0.5% (n = 0.05, R = 0.5 ft): 7.5 min | 900 ft of 18 in pipe at 1% (n = 0.013, R = 0.375 ft): 2.5 min |
 | **Time of concentration** | **29.3 min** | **14.6 min** |
 
-Sheet flow is limited to {{ v('sheet_flow_max_ft') }} and uses the 2-year rainfall (3.05 in).
+Sheet flow is limited to {{ v('sheet_flow_max_ft') }} by default (changeable on the Assumptions tab) and uses the
+2-year rainfall (3.05 in).
 
 **What the calculator shows.** For Homes: 38% × 8.40 ac developed (9 ac less the 0.6 ac of woods kept in step 2)
 = 3.19 ac of impervious area. About 27 lots: 8.40 ac less 20% for street right-of-way, divided by 1/4 ac. Roofs about
@@ -148,7 +149,7 @@ connected: 0.68 ac.
 | Tank size | 1,200 gal (4 × 300 gal) |
 | Area irrigated | 6,000 sf at 1 in per week |
 | Indoor use | none |
-| Days between storms | 3 (assumed value) |
+| Days of use between storms | 3 (assumed value) |
 
 **Use this estimate** fills 160 cf from 4,400 sf. The tanks hold 160 cf, the roof's WQv is 435 cf, and 3 days of
 watering use 214 cf; the tank size governs. The tanks take the front-yard downspouts, so they do not share roof with

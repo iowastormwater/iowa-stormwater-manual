@@ -80,6 +80,7 @@ TR55.Manual.MAP = [
   { id: 'rainfall_24hr_10yr_central_in', use: 'Built-in central Iowa rainfall: 10-year, 24-hour depth', rain: '10-yr' },
   { id: 'rainfall_24hr_100yr_central_in', use: 'Built-in central Iowa rainfall: 100-year, 24-hour depth', rain: '100-yr' },
   { id: 'tc_min_min', use: 'Minimum time of concentration', paths: [['hydrology', 'tcMinMin']] },
+  { id: 'sheet_flow_max_ft', use: 'Longest sheet flow in a time of concentration flow path (ft)', paths: [['hydrology', 'sheetFlowMaxFt']] },
   { id: 'time_step_small_min', use: 'Hydrograph time step for drainage areas under 10 ac', paths: [['hydrology', 'timeStepSmallMin']] },
   { id: 'time_step_large_min', use: 'Largest hydrograph time step for drainage areas of 10 ac or more', paths: [['hydrology', 'timeStepLargeMin']] },
   { id: 'detention_storage_fs', use: 'Safety factor on the detention storage estimate', paths: [['detentionSafetyFactor']] },

@@ -816,12 +816,8 @@ TR55.Guided = {
     return isFinite(v) ? v : fb;
   };
   var GAL_PER_CF = 7.48052;
-  // Manual's sheet flow limit (design values register, sheet_flow_max_ft); 100 ft if not loaded.
-  G.sheetMax = function () {
-    var it = TR55.Manual && TR55.Manual.values && TR55.Manual.values.sheet_flow_max_ft;
-    var v = it ? parseFloat(it.value) : NaN;
-    return isFinite(v) && v > 0 ? v : 100;
-  };
+  // Sheet flow limit: register sheet_flow_max_ft (100 ft), or the Assumptions tab override (TR55.sheetFlowMaxFt).
+  G.sheetMax = function () { return TR55.sheetFlowMaxFt(); };
   /** Minimum time of concentration (min): the manual's value (register tc_min_min, 5 min). */
   G.tcMin = function () { return TR55.tcMinMin(); };
   /** Assumed value from the Assumptions tab (CONFIG.assumed), with the built-in default. */
@@ -846,15 +842,8 @@ TR55.Guided = {
    */
   G.tcWalk = function (segs, P2) {
     var E = TR55.Engine, rows = [], used = [];
-    var maxL = G.sheetMax(), list = [];
-    // Sheet flow longer than the manual's limit continues as unpaved shallow concentrated flow.
-    segs.forEach(function (s) {
-      if (s.type === 'sheet' && s.length > maxL) {
-        var a = {}; for (var k in s) a[k] = s[k];
-        a.length = maxL; a.capped = true; list.push(a);
-        list.push({ type: 'shallow', length: s.length - maxL, slope: s.slope, isPaved: false, fromSheet: true });
-      } else list.push(s);
-    });
+    // Sheet flow longer than the limit continues as unpaved shallow concentrated flow.
+    var list = E.splitSheetFlow(segs, G.sheetMax());
     var incomplete = [];
     list.forEach(function (s) {
       if (!(s.length > 0)) return;
@@ -921,7 +910,7 @@ TR55.Guided = {
   var nIn = function (id, v, step, extra) {
     return '<input type="number" id="' + id + '" min="0" step="' + (step || 'any') + '" value="' + (v === '' || v === null ? '' : v) + '"' + (extra || '') + '>';
   };
-  var ASSUMED_NOTE = '<p class="hint">Roof area, downspouts, share to lawn, spread width, flow path, irrigation and days between storms ' +
+  var ASSUMED_NOTE = '<p class="hint">Roof area, downspouts, share to lawn, spread width, flow path, irrigation and days of use between storms ' +
     'start from assumed values with no Iowa data yet (Assumptions tab).</p>';
   var helpSummary = function (what) {
     return '<summary>Help me calculate this<span class="sr-only"> (' + what + ')</span></summary>';
@@ -942,7 +931,7 @@ TR55.Guided = {
       '<p class="hint">Follow the longest flow path to the outlet. Leave a length blank to skip that part. Same TR-55 math as the Advanced tab.</p>' +
       '<fieldset><legend>1. Sheet flow</legend><div class="gd-help-grid">' +
         fld(p + 'sn', 'Surface', '<select id="' + p + 'sn">' + nOpts + '</select>', '', 'gd-wide') +
-        fld(p + 'sl', 'Length (ft)', nIn(p + 'sl', '', '1'), 'Up to ' + G.sheetMax() + ' ft (manual, proposed); flow beyond that is counted as shallow flow.') +
+        fld(p + 'sl', 'Length (ft)', nIn(p + 'sl', '', '1'), 'Up to <span class="sheet-max-text">' + G.sheetMax() + '</span> ft (manual default, proposed; change it on the Assumptions tab). Flow beyond that counts as shallow flow.') +
         fld(p + 'ss', 'Slope (%)', nIn(p + 'ss', '', '0.1')) +
       '</div></fieldset>' +
       '<fieldset><legend>2. Shallow concentrated flow</legend><div class="gd-help-grid">' +
@@ -1007,10 +996,10 @@ TR55.Guided = {
         fld('gd-re-irr', 'Area irrigated (sf)', nIn('gd-re-irr', '', '100'), 'Lawn or landscape watered from the tank.') +
         fld('gd-re-irrin', 'Irrigation (in per week)', nIn('gd-re-irrin', G.assumed('irrigationInWk'), '0.1'), 'Native plantings need little once established.') +
         fld('gd-re-indoor', 'Indoor use (gal per day)', nIn('gd-re-indoor', '', '10'), 'Toilet flushing and similar. From the plumbing designer.') +
-        fld('gd-re-days', 'Days between storms', nIn('gd-re-days', G.assumed('reuseDays'), '1'), 'Days the tank has to empty.') +
+        fld('gd-re-days', 'Days of use between storms', nIn('gd-re-days', G.assumed('reuseDays'), '1'), 'Days between storms during which water use draws the tank down. Only water used in that time frees space for the next storm.') +
       '</div>' +
       '<p class="hint">Simple estimate ' + PROPOSED + ': the smallest of the tank volume, the roof&rsquo;s water quality volume, and the water used ' +
-        'in the days between storms. The manual&rsquo;s credit uses a daily simulation that is not in this tool and is still open (C-065). ' +
+        'in the days of use between storms. The manual&rsquo;s credit uses a daily simulation that is not in this tool and is still open (C-065). ' +
         'Irrigation counts only in the growing season.</p>' +
       '<div class="gd-help-out" id="gd-re-out"></div>' +
       '<button type="button" class="btn btn-sm btn-outline" id="gd-re-use">Use this estimate</button> <span class="hint" id="gd-re-msg" aria-live="polite"></span>' +

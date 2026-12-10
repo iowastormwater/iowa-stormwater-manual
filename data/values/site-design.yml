@@ -675,3 +675,158 @@
   - '4.5'
   - '4.8'
   source: TR-55 Figure 2-4 (1986); 2.05 Figure C3-S5-4 and 2.07 Eq C3-S8-1 (legacy)
+
+- id: sd_tmp_min_checks
+  name: Fewest topsoil depth checks per site before construction (topsoil management plan)
+  group: Site design - topsoil management
+  value: 5
+  units: ''
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: Topsoil Management Plan for Construction Sites (IowaStormwater.org, 2024); not in the ISWMM
+  notes: Covers sites up to the base area (sd_tmp_base_area_ac). Larger sites add checks (sd_tmp_extra_check_ac).
+
+- id: sd_tmp_base_area_ac
+  name: Site area covered by the minimum number of topsoil depth checks
+  group: Site design - topsoil management
+  value: 10
+  units: ac
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: Topsoil Management Plan for Construction Sites (IowaStormwater.org, 2024)
+
+- id: sd_tmp_extra_check_ac
+  name: Above the base area, add one topsoil depth check for each this many acres
+  group: Site design - topsoil management
+  value: 2
+  units: ac
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: Topsoil Management Plan for Construction Sites (IowaStormwater.org, 2024)
+  notes: 20 ac gives 10 checks; 50 ac gives 25.
+
+- id: sd_tmp_check_depth_in
+  name: Depth of each pre-construction topsoil depth check (or until a clear change in the soil)
+  group: Site design - topsoil management
+  value: 24
+  units: in
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: Topsoil Management Plan for Construction Sites (IowaStormwater.org, 2024)
+
+- id: sd_tmp_ribbon_sandy_in
+  name: Ribbon test, soil ribbon shorter than this is sandy
+  group: Site design - topsoil management
+  value: 1
+  units: in
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: Topsoil Management Plan for Construction Sites (IowaStormwater.org, 2024)
+
+- id: sd_tmp_ribbon_clay_in
+  name: Ribbon test, soil ribbon longer than this is clayey; topsoil usually ribbons shorter
+  group: Site design - topsoil management
+  value: 2
+  units: in
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: Topsoil Management Plan for Construction Sites (IowaStormwater.org, 2024)
+
+- id: sd_tmp_stockpile_max_ht_ft
+  name: Highest topsoil stockpile, to limit compaction
+  group: Site design - topsoil management
+  value: 10-15
+  units: ft
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: Topsoil Management Plan for Construction Sites (IowaStormwater.org, 2024)
+
+- id: sd_tmp_lift_in
+  name: Lift thickness when replacing topsoil
+  group: Site design - topsoil management
+  value: 6-8
+  units: in
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: Topsoil Management Plan for Construction Sites (IowaStormwater.org, 2024)
+
+- id: sd_tmp_verify_min
+  name: Fewest topsoil depth checks per site after topsoil is replaced (one per acre otherwise)
+  group: Site design - topsoil management
+  value: 5
+  units: ''
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: Topsoil Management Plan for Construction Sites (IowaStormwater.org, 2024)
+  notes: 7.03 asks for at least one shovel test hole on small sites (sqr_shovel_tests_per_ac). The same holes can serve both checks.
+
+- id: sd_tmp_verify_short_in
+  name: A replaced topsoil depth check this much shallower than planned triggers more checks to find the short area
+  group: Site design - topsoil management
+  value: 1
+  units: in
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: Topsoil Management Plan for Construction Sites (IowaStormwater.org, 2024)
+
+- id: sd_sqr_m8_mow_in
+  name: Mow existing lawn to this height before aeration and compost (Method 8)
+  group: Site design - soil quality restoration
+  value: 2
+  units: in
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: 7.03 Method 8 (2016); Polk County SQR handbook (2023)
+
+- id: sd_sqr_m8_overseed_lb_ksf
+  name: Overseeding rate after aeration and compost on existing lawns (Method 8), pounds per 1,000 sf
+  group: Site design - soil quality restoration
+  value: 3
+  units: lb/1,000 sf
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: Polk County SQR handbook, Method 8 specification (2023); not in 7.03
+  notes: Polk County programs used a 90% fescue, 10% bluegrass mix. 7.03 makes seeding optional where a good stand of grass exists.
+
+- id: sd_sqr_m8_check_hr
+  name: Inspect each Method 8 lawn within this many hours after treatment, so the contractor can fix problems the next day
+  group: Site design - soil quality restoration
+  value: 24
+  units: hr
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: Polk County SQR handbook (2023)
+
+- id: sd_sqr_m8_herbicide_wait_wk
+  name: No weed-and-feed or herbicide on the lawn for this long before Method 8 treatment
+  group: Site design - soil quality restoration
+  value: 3
+  units: weeks
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: Polk County SQR handbook (2023)
+
+- id: sd_sqr_m8_cost_per_sf
+  name: Contract cost of Method 8 (aeration, compost and overseeding) on residential lawns, Polk County program, 2022
+  group: Site design - soil quality restoration
+  value: 0.21
+  units: $/sf
+  status: proposed
+  applies_to:
+  - '3.3'
+  source: Polk County SQR handbook (2023), sample master spreadsheet (2022 bids)
+  notes: One program, one year. Shown as a data point, not a design value.

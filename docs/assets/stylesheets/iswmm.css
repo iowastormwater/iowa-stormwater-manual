@@ -186,3 +186,22 @@
 }
 .md-typeset div.cr:hover::after, .md-typeset .admonition.cr:hover::after, .md-typeset details.cr:hover::after { left: auto; right: 0; bottom: auto; top: 0; }
 @media print { .md-typeset .cr, .md-typeset a.dv-proposed { background: none; box-shadow: none; } .cr:hover::after { display: none; } }
+
+/* Fill-in forms (topsoil management plan). Blank cells print as writing space. */
+.md-typeset .tmp-form { border: 1px solid var(--md-default-fg-color--lighter); padding: 0.4em 0.9em 0.8em; margin: 1em 0; }
+.md-typeset table.tmp-grid { display: table; width: 100%; border-collapse: collapse; font-size: 0.7rem; margin: 0.4em 0 0.8em; }
+.md-typeset table.tmp-grid th, .md-typeset table.tmp-grid td { border: 1px solid var(--md-default-fg-color--light); padding: 0.3em 0.45em; vertical-align: top; }
+.md-typeset table.tmp-grid th { background: var(--iswmm-pale); color: #1b2559; font-weight: 600; text-align: left; }
+.md-typeset table.tmp-grid td { min-width: 4em; height: 1.9em; }
+.md-typeset table.tmp-rows td:first-child { width: 2.5em; text-align: center; }
+.md-typeset table.tmp-sign td { height: 2.6em; }
+[data-md-color-scheme="slate"] .md-typeset table.tmp-grid th { color: inherit; }
+@media print {
+  .md-typeset h2#fill-in-form { break-before: page; }
+  .md-typeset .tmp-form { border: none; padding: 0; }
+  .md-typeset table.tmp-grid { font-size: 9pt; }
+  .md-typeset table.tmp-grid th, .md-typeset table.tmp-grid td { border-color: #000; }
+  .md-typeset table.tmp-grid th { background: #eee !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .md-typeset table.tmp-grid tr { break-inside: avoid; }
+  .md-typeset .tmp-form h4 { break-after: avoid; }
+}

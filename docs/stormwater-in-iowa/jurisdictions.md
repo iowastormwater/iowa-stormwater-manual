@@ -7,6 +7,8 @@ description: How cities and counties adopt the manual, set thresholds and choose
 
 For city and county staff, councils and boards that adopt or update a post-construction stormwater ordinance or
 policy based on this manual: who enforces the criteria, when they apply, and the choices a jurisdiction must make.
+<span class="cr">For green infrastructure in the city's or county's own projects, see
+[Planning a green infrastructure program for a city or county](city-gi-program.md).</span>
 
 !!! abstract "At a glance"
 
@@ -205,6 +207,7 @@ required (see [State and federal limits](#state-and-federal-limits)):
 
 - [Legal status](../about/legal-status.md)
 - [Regulations and permits](regulations.md)
+- <span class="cr">[Planning a green infrastructure program for a city or county](city-gi-program.md)</span>
 - [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
 - [Better site design and natural areas](../planning/better-site-design.md)
 - [Stormwater management plan](../plans/stormwater-management-plan.md)

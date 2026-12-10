@@ -43,7 +43,8 @@ It applies to every project and explains flood risk for councils and the public.
 ## Main updates needed
 
 - Write the page; it is listed as a design principle but has no source text.
-- Committee decision: require a 500-year check on all projects, or only on detention?
+- 500-year check (lead, 2026-12-10): for safety, on all projects. Practices are not sized for it; check that it
+  bypasses them safely and follows an overflow path that keeps water away from buildings.
 - Committee decision: how and when to adopt Atlas 15, and whether to use a future-climate factor
   before then.
 - Resolve the open contradiction on auxiliary spillway design storms.

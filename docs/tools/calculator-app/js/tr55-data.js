@@ -241,8 +241,13 @@ TR55.CONFIG = {
   // time_step_small_min, 1 min) for drainage areas under smallAreaAc (10 ac,
   // 3.01); otherwise the earlier rule, D = 1 to timeStepLargeMin (register
   // time_step_large_min, 2 min) and no more than 0.29 Tc.
+  // sheetFlowMaxFt: longest sheet flow in a Tc flow path (register
+  // sheet_flow_max_ft, 100 ft, proposed); longer sheet flow is counted as
+  // unpaved shallow concentrated flow. TR-55 allows up to 300 ft, so an
+  // override on the Assumptions tab is capped at 300 ft.
   hydrology: {
     tcMinMin: 5,
+    sheetFlowMaxFt: 100,
     timeStepSmallMin: 1,
     timeStepLargeMin: 2,
     smallAreaAc: 10
@@ -381,7 +386,7 @@ TR55.CONFIG = {
     pctToLawn: 50,         // share of downspouts sent to lawn (%)
     spreadWidthFt: 10,     // width the water spreads per downspout (ft)
     flowPathFt: 25,        // flow path across the lawn (ft)
-    reuseDays: 3,          // days between storms for a rainwater tank to empty
+    reuseDays: 3,          // days of water use between storms that draw the rainwater tank down
     irrigationInWk: 1,     // irrigation from a rainwater tank (in per week)
     streetSharePct: 20,    // share of developed land in street right-of-way, NRCS residential lot types (%)
     streetPavedPct: 60     // share of the street right-of-way that is paved (%)
@@ -536,6 +541,15 @@ TR55.IOWA_RAINFALL_IDS = {
   '10-yr': 'rainfall_24hr_10yr_central_in', '100-yr': 'rainfall_24hr_100yr_central_in'
 };
 TR55.DEFAULT_RAINFALL = TR55.IOWA_RAINFALL;
+
+/** TR-55's own limit on sheet flow length (ft). */
+TR55.SHEET_FLOW_TR55_MAX_FT = 300;
+/** Longest sheet flow (ft) in a Tc flow path: CONFIG.hydrology.sheetFlowMaxFt (register
+ *  sheet_flow_max_ft, 100 ft; Assumptions tab override), no more than TR-55's 300 ft. */
+TR55.sheetFlowMaxFt = function () {
+  var h = TR55.CONFIG.hydrology, v = h ? parseFloat(h.sheetFlowMaxFt) : NaN;
+  return isFinite(v) && v > 0 ? Math.min(v, TR55.SHEET_FLOW_TR55_MAX_FT) : 100;
+};
 
 /** Minimum time of concentration (min), from CONFIG.hydrology (register tc_min_min). */
 TR55.tcMinMin = function () {

@@ -15,6 +15,8 @@ specifications, verification and credits are on the practice page,
   and make a soil management plan before the layout is drawn. Keep the most permeable soils out of grading.
 - **Protect it during construction.** Fence areas to be kept, strip and stockpile topsoil before grading, and keep
   traffic and storage inside a building envelope. See [Construction and protection](principles/construction.md).
+  <span class="cr">Record topsoil depths, stockpiles and the replaced depth on a
+  [Topsoil management plan](../tools/topsoil-management-plan.md).</span>
 - **Restore it after construction.** Every lawn and landscaped area on a graded site should get its topsoil and
   structure back; {{ v('sqr_target_depth_in') }} of restored topsoil is strongly recommended. Open space with less
   than {{ v('sqr_min_depth_in') }} counts as {{ v('unrestored_open_space_impervious_pct') }} impervious when sizing
@@ -34,6 +36,7 @@ Restored and preserved soil earns credit toward the Rev, WQv and larger-storm cu
 ## Related pages
 
 - [Soil quality restoration](../site-design/soil-quality-restoration.md): methods, specifications, verification and credits
+- [Topsoil management plan](../tools/topsoil-management-plan.md): fill-in form for topsoil depth checks, stockpiles and replacement
 - [Site design practices](../site-design/index.md)
 - [Natural area preservation and restoration](../site-design/natural-areas.md)
 - [Better site design and natural areas](better-site-design.md)

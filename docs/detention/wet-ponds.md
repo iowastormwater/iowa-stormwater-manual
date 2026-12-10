@@ -581,6 +581,7 @@ construction sediment goes as the SWPPP directs. See [Maintenance and ownership]
     nuisance geese, mosquitoes, aquatic weed control, and whether to install fountains or aerators. The committee may
     want a short owner's guide that links here, covering what is normal for a stormwater pond, what to report, and
     what not to do (for example, fertilizing to the water's edge or using copper-based algaecides without a plan).
+    A first version is on [For HOA boards and property owners](../planning/hoa-guide.md#what-is-normal-in-a-basin-or-pond).
 
 ## Signage
 

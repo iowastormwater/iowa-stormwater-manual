@@ -35,7 +35,9 @@ each step and result. "Clear" empties the form.
    development type hints asks a few questions and suggests a choice; it sets the box only when you
    click "Use this". Under each time of concentration box, "Help me
    calculate this" adds up sheet, shallow concentrated and channel or pipe flow with the TR-55 method
-   ([time of concentration](../hydrology/time-of-concentration.md)) and fills the box.
+   ([time of concentration](../hydrology/time-of-concentration.md)) and fills the box. Sheet flow is limited to
+   {{ v('sheet_flow_max_ft') }} unless changed on the Assumptions tab
+   ([why](calculator-methods.md#sheet-flow-limit)).
 2. **Protect:** woods, prairie, wetland and stream buffer kept out of grading, and timber stand
    improvement ([natural areas](../site-design/natural-areas.md), *proposed*). "Help me choose"
    describes poor, fair and good woods in field terms.
@@ -51,7 +53,7 @@ each step and result. "Clear" empties the form.
    the lawn the water crosses; for reuse, the smallest of the tank volume, the roof's WQv and the water
    used between storms (a simple estimate; the [harvesting credit](../reuse/rainwater-harvesting.md)
    is open, C-065). The walk-through starting values (roof area, downspouts, share to lawn, spread
-   width, flow path, days between storms, irrigation) are assumptions with no Iowa data yet, listed on
+   width, flow path, days of use between storms, irrigation) are assumptions with no Iowa data yet, listed on
    the Assumptions tab.
 5. **Treat what's left:** remaining WQv and Rev, the WQv by source (roofs, streets, drives, walks and
    parking, lawn), approximate practice sizes, and the practices table. Street runoff goes straight to

@@ -206,6 +206,9 @@ well gives the biggest reduction in flash flooding and channel erosion in urban 
 
 Retrofits are divided by drainage area at {{ v('retrofit_large_site_ac') }}.
 
+<span class="cr">A city or county with many older basins can rank them for upgrades or conversion to wetlands as part of a
+[green infrastructure program](../stormwater-in-iowa/city-gi-program.md#fit-gi-into-existing-plans-and-codes).</span>
+
 ### Small-scale retrofits ({{ v('retrofit_large_site_ac') }} or less)
 
 These serve a single site or development. They can be adapted to provide extended detention of the CPv, or to treat

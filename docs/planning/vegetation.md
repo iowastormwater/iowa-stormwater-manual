@@ -502,8 +502,10 @@ genus are listed). Unflagged species are not necessarily intolerant; they are ju
 
 !!! note cr "Additional guidance"
     - **Zone by salt exposure.** Treat the strip nearest salted pavement, and the inlet and low point of any practice
-      that receives pavement runoff, as a "salt zone" and plant it from the list above. The width of the zone that
-      gets salt spray and splash is not given in Chapter 11; the committee may want to set one.
+      that receives pavement runoff, as a "salt zone" and plant it from the list above. Recommended width: about
+      {{ v('veg_salt_zone_width_ft') }} from the edge of salted roads, drives and parking lots, and up to
+      {{ v('veg_salt_zone_highway_ft') }} downwind of high-speed highways. This is a recommendation, not a
+      requirement; adjust it for traffic, plow practice and wind.
     - **Keep snow storage off native plantings** and out of vegetated practices that cannot handle salt and sand.
       Show snow storage areas on the plans.
     - **Salt tolerance in the plant database.** The planned database (see [Example seed mixes](#example-seed-mixes))

@@ -29,8 +29,9 @@ Restored lawns and plantings also need less water and fertilizer.
     7.03 (2016) is an old-format chapter that the committee has not updated. This page keeps its methods and rules and
     lines them up with the current chapters that use them: 3.01 (2019) for the open-space rule, 5.03 (2024) for the
     soil storage credit next to pavement, and 9.09 to 9.11 (2019) for the {{ v('sqr_target_depth_in') }} restored
-    topsoil depth. Anything that is not in those sources is highlighted for committee review. Emphasis badges on this page
-    are proposed: 7.03 has none.
+    topsoil depth. Field guidance for existing lawns (Method 8) also draws on Polk County's soil quality restoration
+    handbook (2023). Anything that is not in the manual's chapters is highlighted for committee review. Emphasis badges
+    on this page are proposed: 7.03 has none.
 
 !!! abstract "At a glance"
 
@@ -97,9 +98,11 @@ non-structural practice the SWPPP must describe. <span class="em em-target">Targ
 8. **Build the plan into the SWPPP**, from first disturbance to final stabilization.
 
 !!! note cr "Additional guidance"
-    A fill-in soil management plan template with a standard map legend, and an interactive version of the method
-    decision chart, would make plans faster to prepare and review. 7.03 refers to the plan as "SMP"; this manual spells
-    it out, because the 2009 text used "SMP" for the stormwater management plan.
+    The [Topsoil management plan](../tools/topsoil-management-plan.md) is a fill-in form for steps 1 to 3 and the
+    topsoil part of steps 4 to 8: depth checks before construction, stockpiles, compaction avoidance, replacement
+    depth and the depth check after. A standard map legend and an interactive version of the method decision chart
+    would make plans faster to prepare and review. 7.03 refers to the plan as "SMP"; this manual spells it out,
+    because the 2009 text used "SMP" for the stormwater management plan.
 
 ### What counts as healthy soil
 
@@ -211,7 +214,7 @@ construction. Method 8 improves existing lawns; its results are weaker and it is
 | **5. Respread plus tillage** | Only 4 to 7 in of topsoil available | Scarify the subsoil {{ v('sd_sqr_m5_scarify_in') }}, respread the topsoil, and till so topsoil plus loosened subsoil make an {{ v('sqr_target_depth_in') }} profile. | Yes |
 | **6. Topsoil and compost blend** | Little topsoil; compost available | Till the subsoil {{ v('sd_sqr_m6_till_in') }}, spread a 2 in blend of 1 in topsoil and 1 in compost, and till it into at least the top 4 in. | Yes |
 | **7. Engineered profile** | No topsoil available (absent, or exported for lack of stockpile space) | Spread {{ v('sd_sqr_m7_compost_in') }} of compost (and sand on heavy soils), then till to at least {{ v('sqr_target_depth_in') }}. | Yes |
-| **8. Aerate and topdress** | Existing lawn on a built site | Mow to about 2 in, core aerate at least {{ v('sd_sqr_m8_aerate_in') }} deep (6 to 8 in preferred), spread {{ v('cp_spec_compost_blanket_in') }} of compost, overseed and water until established. | **No.** It helps the lawn absorb its own rain only. |
+| **8. Aerate and topdress** | Existing lawn on a built site | Mow to about {{ v('sd_sqr_m8_mow_in') }}, core aerate at least {{ v('sd_sqr_m8_aerate_in') }} deep (6 to 8 in preferred), spread {{ v('cp_spec_compost_blanket_in') }} of compost, overseed and water until established. | **No.** It helps the lawn absorb its own rain only. |
 
 Table 1. Soil management and restoration methods (7.03 Part F).
 
@@ -236,6 +239,46 @@ C5-S6-4)
     2023 specifications use compost by default. Until the committee decides
     ([C-030](../reference/contradictions.md#c-030)), use weed-free certified compost, or a compost-free method
     (Methods 3 to 5), where native seed will be planted.</span>
+
+### Existing lawns (Method 8) in practice
+
+<div class="cr" markdown>
+
+Cities working with Polk County have restored existing lawns with Method 8 through "batch and build" programs: the
+city signs up homeowners, measures each lawn, hires one contractor for all of them, and checks each yard when it is
+done. Their handbook adds these practical points.
+
+**Before treatment (homeowner)**
+
+- Mark shallow private lines such as irrigation, invisible pet fences and cable lines. Core aerators can cut
+  them.
+- Pick up pet waste and mow to about {{ v('sd_sqr_m8_mow_in') }}, without scalping.
+- No weed-and-feed or other herbicide for {{ v('sd_sqr_m8_herbicide_wait_wk') }} before treatment, so overseeding can
+  take.
+- Take before photos of problem areas.
+
+**Treatment (contractor)**
+
+- Aerate first, then spread compost, often on the next day. Use a deep-tine aerator that pulls cores at least
+  {{ v('sd_sqr_m8_aerate_in') }} long.
+- Spread {{ v('cp_spec_compost_blanket_in') }} of compost evenly, so most grass blades still show through. Use
+  compost from the US Composting Council Seal of Testing Assurance (STA) program.
+- Overseeding is optional in 7.03 but gives faster results. Polk County programs overseeded at
+  {{ v('sd_sqr_m8_overseed_lb_ksf') }} with a fescue and bluegrass mix (SUDAS Section 9010, Type 1).
+
+**After treatment (homeowner)**
+
+- Water as the contractor directs if it does not rain, usually through the first two weeks.
+- Rake any thick patches of compost until grass shows through.
+- Expect cores and compost to show for one to two weeks, and the lawn to be soft and muddy for a few days.
+- Method 8 improves the soil. It does not kill weeds or grubs, and some weed seed can come in with compost.
+- Lawns with very poor soil may need a second treatment after a few years.
+
+- :material-snowflake: **Winter:** Schedule fall treatments early enough for seed to grow before frost. Polk County
+  advises a spring backup plan for yards not finished by mid-October. Do not aerate frozen ground. Dry, hard soil
+  also limits aeration depth; aerate after rain or watering.
+
+</div>
 
 ### Planning for later lot construction
 
@@ -297,6 +340,28 @@ General requirements (SWPPP, erosion and sediment control, observation and accep
   (for credit)
 - **Method 8:** observe mowing height, aeration depth (at least {{ v('sd_sqr_m8_aerate_in') }}), compost depth
   ({{ v('cp_spec_compost_blanket_in') }}), and collect compost and seed tickets.
+    - <span class="cr">Check each yard within {{ v('sd_sqr_m8_check_hr') }} of treatment, so the contractor can fix
+      problems the next day. Walk the whole area: cores at least {{ v('sd_sqr_m8_aerate_in') }} long throughout;
+      compost even, with most grass showing through; large wood pieces and trash picked up. Photograph each yard.
+      (Polk County handbook)</span>
+
+<figure markdown>
+  ![Three close-up photos of lawn after Method 8 treatment. Left: soil cores about 3 inches long lying on the grass after core aeration. Middle: a thick layer of dark compost that hides almost all of the grass. Right: a thin, even layer of compost with grass blades showing through everywhere.](../assets/images/site-design/soil-quality-restoration/method8-plugs-and-compost.jpg){ loading=lazy }
+  <figcaption>Figure 3. Checking a Method 8 lawn. Left: aeration cores (labeled "3 inch plugs" in the source; cores
+  should be at least 4 in). Middle: too much compost. Right: the right amount, with grass showing through. Photos:
+  Polk County, <em>Soil Quality Restoration: Handbook for Developing a Successful "Batch and Build" Program</em>
+  (2023).</figcaption>
+</figure>
+
+!!! note cr "Common problems found in the field"
+    - **Topsoil short or missing** on parts of the site, often on hilltops, along curbs and over utility trenches.
+      Check depth before seeding; see the [Topsoil management plan](../tools/topsoil-management-plan.md).
+    - **Topsoil spread on compacted subsoil** without ripping first. The shovel stops at the topsoil line.
+    - **Work done on wet or frozen soil**: smeared, cloddy or rutted surfaces.
+    - **Traffic after restoration**: house construction, fencing, landscaping or snow storage compacts the lawn again.
+    - **Method 8: compost too thick** smothers the grass; **cores too short** where soil was dry and hard; wood pieces
+      or trash in the compost; shallow private lines cut by the aerator.
+    - **Late fall seeding** that does not establish before winter.
 
 !!! info "Test depth is an open issue"
 
@@ -305,9 +370,11 @@ General requirements (SWPPP, erosion and sediment control, observation and accep
     uses a screwdriver test for native plantings. See [C-043](../reference/contradictions.md#c-043).
 
 !!! note cr "Additional guidance"
-    7.03 refers to a Field Verification Form that was never published. A one-page form (test locations, depths,
-    penetrometer readings, organic matter results, tickets received, pass/fail, signature) should be added as a download
-    with the [specifications](../plans/specifications.md).
+    7.03 refers to a Field Verification Form that was never published. The
+    [Topsoil management plan](../tools/topsoil-management-plan.md#fill-in-form) form records depth and penetrometer
+    checks and a sign-off. A one-page form for all SQR tests (shovel holes, penetrometer, organic matter results,
+    tickets received, pass/fail, signature) should be added as a download with the
+    [specifications](../plans/specifications.md).
 
 ## Operation and maintenance
 
@@ -342,6 +409,10 @@ no fertilizer. See [Native landscaping and vegetation](../planning/vegetation.md
   per acre.
 - Reusing the site's own topsoil (Methods 3 to 5) is usually cheapest. Exporting topsoil and importing compost later
   costs twice.
+- Method 8 on existing lawns (aeration, compost and overseeding) cost about {{ v('sd_sqr_m8_cost_per_sf') }} in
+  Polk County's 2022 city programs, bid per square foot, with cities often paying half. A crew can treat about
+  25,000 sf a day. City staff measure each lawn from aerial photos, check it in the field and certify the finished
+  yard; plan on 40 to 80 hours of staff time per person over a program.
 - Each acre of open space restored to at least {{ v('sqr_min_depth_in') }} removes about
   2,040 cf of WQv and 1,720 cf of Rev that a downstream practice would otherwise have to hold (see below), and the
   restored lawn needs less water and fertilizer.
@@ -538,6 +609,10 @@ Regenerated from the tagged criteria above. Badges are proposed (7.03 has none).
 - NRCS. Web Soil Survey. <https://websoilsurvey.nrcs.usda.gov/>
 - Singer, M. J., and D. N. Munns. *Soils: An Introduction*. Macmillan, 1987.
 - Plaster, E. J. *Soil Science and Management*, 5th ed. Delmar, 2009.
+- Polk County, Iowa. *Soil Quality Restoration: Handbook for Developing a Successful "Batch and Build" Program*.
+  2023. <https://www.polkcountyiowa.gov/>
+- Iowa Stormwater Education Partnership (ISWEP). *Topsoil Management Plan for Construction Sites*. IowaStormwater.org,
+  2024. Updated as the [Topsoil management plan](../tools/topsoil-management-plan.md).
 - SUDAS (Statewide Urban Design and Specifications). Section 2010, topsoil stripping, stockpiling and placement.
   <https://iowasudas.org/>
 - Soils for Salmon (Washington). <http://www.soilsforsalmon.org/>

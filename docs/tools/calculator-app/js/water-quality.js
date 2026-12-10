@@ -332,6 +332,42 @@ TR55.WQ.retentionTargetCf = function (areaAc, impPct) {
 };
 
 /**
+ * Rainwater harvesting credit from 6.03 (2025), open item C-065. With the share
+ * of harvested rain used (from a 6.03 daily simulation):
+ *   WQv credit = WQv of the collection area x min(100%, used % / WQv divisor)
+ *   Rev credit = Rev of the collection area x min(100%, used % / Rev divisor)
+ * The Rev divisor depends on the Rev depth (0.5, 0.75 or 1 in); for any other
+ * depth there is none and only the WQv is credited (revCf null).
+ * @returns { usedPct, wqvCf, wqvDivisorPct, wqvSharePct, wqvCreditCf,
+ *            revDepth, revCf, revDivisorPct, revSharePct, revCreditCf }
+ */
+TR55.WQ.rwhRevDepth = function () {
+  var us = TR55.CONFIG.unifiedSizing, m = TR55.CONFIG.methods || {};
+  return m.volumeRule === 'original' ? us.revDepth : TR55.WQ.iswmmRevDepth();
+};
+TR55.WQ.rwhRevDivisorPct = function (depthIn) {
+  var t = (TR55.CONFIG.rainwaterReuse || {}).revDivisorPct || {};
+  for (var k in t) if (Math.abs(parseFloat(k) - depthIn) < 1e-9 && t[k] > 0) return t[k];
+  return null;
+};
+TR55.WQ.rwhCredit = function (areaAc, impPct, usedPct) {
+  var rr = TR55.CONFIG.rainwaterReuse || {};
+  var used = Math.max(0, Math.min(100, usedPct || 0));
+  var div = rr.wqvDivisorPct > 0 ? rr.wqvDivisorPct : 69.67;
+  var wqv = TR55.WQ.wqvCf(areaAc, impPct);
+  var wShare = Math.min(100, used / div * 100);
+  var depth = TR55.WQ.rwhRevDepth();
+  var revDiv = TR55.WQ.rwhRevDivisorPct(depth);
+  var rev = (TR55.CONFIG.methods || {}).volumeRule === 'original'
+    ? TR55.WQ.runoffCoefficient(impPct) * depth * areaAc * 3630
+    : TR55.WQ.revIswmmCf(areaAc, impPct, depth);
+  var rShare = revDiv ? Math.min(100, used / revDiv * 100) : null;
+  return { usedPct: used, wqvCf: wqv, wqvDivisorPct: div, wqvSharePct: wShare, wqvCreditCf: wqv * wShare / 100,
+           revDepth: depth, revCf: rev, revDivisorPct: revDiv, revSharePct: rShare,
+           revCreditCf: revDiv ? rev * rShare / 100 : null };
+};
+
+/**
  * Practices accounting (treatment trains). Each practice:
  *   { type, area (ac), impPct (null = siteImpPct), volume (cf), retains (bool),
  *     drainsTo (index of another practice, or -1) }
@@ -346,6 +382,10 @@ TR55.WQ.retentionTargetCf = function (areaAc, impPct) {
  * If a retaining practice (with what is retained upstream) holds the full
  * retention target of its area (Rev under ISWMM 3.01, RRv under the original
  * method), the WQv of its area is met: treated_i = remaining_i.
+ * Rainwater harvesting rows (type 'rwh') with usedPct > 0 use the 6.03 credit
+ * instead (TR55.WQ.rwhCredit): treated = min(WQv credit, remaining), kept =
+ * min(Rev credit, remaining), and the volume entered is not used. Without
+ * usedPct they use the volume entered (screening estimate).
  */
 TR55.WQ.practiceAccounting = function (practices, siteImpPct) {
   var m = TR55.CONFIG.methods || {};
@@ -388,17 +428,21 @@ TR55.WQ.practiceAccounting = function (practices, siteImpPct) {
       area: area, impPct: imp, volume: Math.max(0, p.volume || 0), retains: !!p.retains,
       drainsTo: down[i], wqv: TR55.WQ.wqvCf(area, imp), target: TR55.WQ.retentionTargetCf(area, imp),
       upstreamTreated: 0, upstreamRetained: 0, upstreamArea: 0,
-      guidedReuse: !!p.guidedReuse   // the guided tab's rainwater reuse row (not a Practices table row)
+      guidedReuse: !!p.guidedReuse,  // the guided tab's rainwater reuse row (not a Practices table row)
+      // Rainwater harvesting: '6.03' (share of harvested rain used entered) or 'screening' (volume entered).
+      rwhMethod: p.type === 'rwh' ? (p.usedPct > 0 ? '6.03' : 'screening') : null,
+      rwh: p.type === 'rwh' && p.usedPct > 0 ? TR55.WQ.rwhCredit(area, imp, p.usedPct) : null
     };
   });
 
   order.forEach(function (i) {
     var r = rows[i];
     r.remaining = Math.max(0, r.wqv - r.upstreamTreated);
-    var held = Math.min(r.volume, r.remaining);
-    r.retained = r.retains ? held : 0;
+    var held = Math.min(r.rwh ? r.rwh.wqvCreditCf : r.volume, r.remaining);
+    r.retained = !r.retains ? 0 : r.rwh ? (r.rwh.revCreditCf === null ? 0 : Math.min(r.rwh.revCreditCf, r.remaining)) : held;
     r.capCf = r.pretreatment ? cap / 100 * r.wqv : null;
-    r.targetMet = r.retains && !r.pretreatment && r.target > 0 &&
+    // The 6.03 credit stands on its own: keeping the Rev does not also meet the WQv of the roof.
+    r.targetMet = r.retains && !r.pretreatment && !r.rwh && r.target > 0 &&
       (r.retained + r.upstreamRetained) >= r.target - 0.5;
     if (r.targetMet) {
       r.treated = r.remaining;

@@ -321,6 +321,17 @@ TR55.CONFIG = {
     revDepthLocal: 0.5
   },
 
+  // --- Rainwater harvesting credit (6.03, 2025; open, C-065) ----------------
+  // With the share of harvested rain used from a 6.03 daily simulation:
+  //   WQv credit = roof WQv x min(100%, used % / wqvDivisorPct)
+  //   Rev credit = roof Rev x min(100%, used % / Rev divisor for the Rev depth)
+  // Divisors: share of annual rainfall volume from storms of that depth or less
+  // (Ames 1960-2006, 6.03 Tables 6.03-2-8 and 6.03-2-9). Keyed by depth (in).
+  rainwaterReuse: {
+    wqvDivisorPct: 69.67,
+    revDivisorPct: { '0.5': 29.51, '0.75': 43.89, '1': 57.82 }
+  },
+
   // --- Method choices (set on the Site & Scenarios tab) ---------------------
   methods: {
     // 'iswmm'    = ISWMM 3.01: retaining the full Rev (0.95 x impervious x 1 in)

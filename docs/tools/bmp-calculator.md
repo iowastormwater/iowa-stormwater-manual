@@ -38,8 +38,10 @@ each step and result. "Clear" empties the form.
    ([time of concentration](../hydrology/time-of-concentration.md)) and fills the box. Sheet flow is limited to
    {{ v('sheet_flow_max_ft') }} unless changed on the Assumptions tab
    ([why](calculator-methods.md#sheet-flow-limit)).
-2. **Protect:** woods, prairie, wetland and stream buffer kept out of grading, and timber stand
-   improvement ([natural areas](../site-design/natural-areas.md), *proposed*). "Help me choose"
+2. **Protect:** woods, prairie and stream buffer kept out of grading, and timber stand
+   improvement ([natural areas](../site-design/natural-areas.md), *proposed*). Existing wetlands are not
+   modeled: they may need federal and state permits, so leave them out of the areas entered
+   ([wetlands](calculator-methods.md#wetlands)). "Help me choose"
    describes poor, fair and good woods in field terms.
 3. **Restore:** [soil quality restoration](../site-design/soil-quality-restoration.md) area and depth,
    prairie conversion, and new and preserved [trees](../site-design/trees.md) outside the protected
@@ -51,8 +53,11 @@ each step and result. "Clear" empties the form.
    Each can be typed in, or
    estimated with "Help me calculate this": buildings × roof area × share of downspouts to lawn, and
    the lawn the water crosses; for reuse, the smallest of the tank volume, the roof's WQv and the water
-   used between storms (a simple estimate; the [harvesting credit](../reuse/rainwater-harvesting.md)
-   is open, C-065). The walk-through starting values (roof area, downspouts, share to lawn, spread
+   used between storms (a screening estimate). If a 6.03 daily simulation gives the share of harvested
+   rain used, enter it and the calculator uses the
+   [6.03 credit](../reuse/rainwater-harvesting.md#credit-toward-the-unified-sizing-criteria) instead. Which
+   method the manual uses is a major open item for the committee
+   ([C-065](../reference/contradictions.md#c-065); [both methods](calculator-methods.md#rainwater-reuse)). The walk-through starting values (roof area, downspouts, share to lawn, spread
    width, flow path, days of use between storms, irrigation) are assumptions with no Iowa data yet, listed on
    the Assumptions tab.
 5. **Treat what's left:** remaining WQv and Rev, the WQv by source (roofs, streets, drives, walks and
@@ -110,7 +115,8 @@ trains. For each practice the calculator:
 
 1. Works out the WQv of the area draining to it.
 2. Subtracts what practices upstream of it have already treated.
-3. Credits the smaller of its volume and what is left. Pretreatment practices are credited at most
+3. Credits the smaller of its volume and what is left. A Rainwater harvesting row with the share of
+   harvested rain used filled uses the [6.03 credit](calculator-methods.md#rainwater-reuse) instead. Pretreatment practices are credited at most
    {{ v('pretreat_credit_cap_pct_wqv') }} of the WQv of their area (5.01; sections disagree, so the cap is
    editable).
 4. Counts volume kept by "retains" practices toward the Rev. A practice that keeps the full Rev of its

@@ -8,7 +8,7 @@ Worked numbers come from the 10-acre example ("Load example (10-acre site)" in t
 step on [Calculator worked example (10-acre site)](calculator-example.md). It is a farmed site in Polk County:
 "Homes", 9 ac of 1/4-acre lots on HSG B soil (straight row crops, good condition, today) with 0.6 ac of woods kept
 (fair, with timber stand improvement); and "Creek corridor", 1 ac on HSG C soil (pasture, good, today), not
-developed, with 0.25 ac of wetland and 0.45 ac of stream buffer kept. 4.5 ac of lawn is restored to 8 in at 5%
+developed, with 0.7 ac of stream buffer kept. 4.5 ac of lawn is restored to 8 in at 5%
 organic matter, 0.7 ac is converted to prairie, 40 trees are planted and 6 kept, and 40,500 sf of roofs and drives
 is disconnected onto 1.24 ac of restored lawn. Four homes have rain tanks (160 cf). Street runoff goes to curb-cut
 bioretention, and a rain garden takes part of the lots. Times of concentration are 29.3 min today and 14.6 min after
@@ -63,7 +63,7 @@ into parts:
 | Variable | Meaning | Units |
 | --- | --- | --- |
 | \(A\) | site area | ac |
-| \(A_{kept}\) | woods, prairie, wetland and stream buffer kept out of grading | ac |
+| \(A_{kept}\) | woods, prairie and stream buffer kept out of grading | ac |
 | \(I_{type}\) | impervious percentage for the development type, or the impervious area typed in | % |
 | \(A_{prairie}\) | lawn and open space converted to native prairie | ac |
 
@@ -116,11 +116,23 @@ Roofs and pavement are CN {{ v('cn_impervious', 'value') }}. Lawn is TR-55 open 
 
 ### Natural areas and woods { #natural-areas }
 
-Natural areas kept out of grading count as 0% impervious in the WQv and Rev (*proposed*). Kept prairie, wetland and
-stream buffer, and prairie conversion, are TR-55 meadow (HSG B: {{ v('cn_meadow_hsg_b', 'value') }}). Woods use the
+Natural areas kept out of grading count as 0% impervious in the WQv and Rev (*proposed*). Kept prairie and stream
+buffer, and prairie conversion, are TR-55 meadow (HSG B: {{ v('cn_meadow_hsg_b', 'value') }}). Woods use the
 condition chosen in step 2 (HSG B: poor 66, fair {{ v('sd_cn_woods_fair_hsg_b', 'value') }}, good
 {{ v('sd_cn_woods_good_hsg_b', 'value') }}); with timber stand improvement, the woods use the good-condition CN
 after development ([natural areas](../site-design/natural-areas.md#curve-numbers-for-larger-storms), *proposed*).
+
+### Existing wetlands { #wetlands }
+
+<div class="cr" markdown>
+The calculator does not model existing wetlands (lead's decision, 2026-12-10). Wetlands need more complex
+engineering than a screening tool can give, and they may be protected by federal and state law. Placing fill in a
+regulated wetland, or dredging it, needs a Clean Water Act Section 404 permit from the U.S. Army Corps of Engineers
+and a Section 401 water quality certification from Iowa DNR. Local rules may also apply. Leave existing wetlands out of
+the drainage areas you enter, or ask a qualified engineer. See
+[Natural areas](../site-design/natural-areas.md#when-to-use-it). Constructed stormwater wetlands are still available
+as a practice type.
+</div>
 
 ### Soil restoration curve number { #restoration-cn }
 
@@ -149,7 +161,7 @@ Example (10-acre, default method):
 | Conventional | \((3.19 \times 98 + 5.81 \times 79 + 0.7 \times 71 + 0.3 \times 74) / 10\) | 84.4 |
 | This design | \((3.19 \times 98 + 4.5 \times 61 + 0.31 \times 79 + 0.4 \times 58 + 0.6 \times 55 + 1.0 \times 71) / 10\) | 73.9 |
 
-Woods fair 60 today and good 55 after timber stand improvement; HSG C meadow (wetland, buffer, prairie) 71 and good
+Woods fair 60 today and good 55 after timber stand improvement; HSG C meadow (buffer, prairie) 71 and good
 pasture 74; HSG B meadow (prairie) 58. With the CN credit method the conventional and design values are 81.5 and
 67.9.
 
@@ -575,10 +587,41 @@ medium-large deciduous \(30 \times 0.14/12 \times 600 = 210\) cf, 10 medium ever
     Use care: the calculator does not check the {{ v('tree_credit_max_distance_ft') }} distance rule or soil volume.
     Count only trees that meet them, and use the mature canopy of the species planted.
 
-## Rainwater reuse estimate { #rainwater-reuse }
+## Rainwater reuse { #rainwater-reuse }
 
-The tank is entered as a reuse practice that keeps its volume, draining the roof area entered. "Help me calculate
-this" estimates the volume:
+!!! warning "Major open item for the committee: rainwater reuse credit ([C-065](../reference/contradictions.md#c-065))"
+
+    [Rainwater harvesting](../reuse/rainwater-harvesting.md#credit-toward-the-unified-sizing-criteria) (6.03, 2025)
+    credits reuse from a daily simulation of at least {{ v('rp_rwh_credit_min_years') }} of rainfall. The sizing
+    criteria (3.01) have no reuse credit. The calculator offers both methods below until the committee decides which
+    the manual uses (lead's decision, 2026-12-10). The divisors are under review with C-065.
+
+The tank is entered as a reuse practice that keeps water, draining the roof area entered. The calculator uses one of
+two methods. The results, the printed report and the spreadsheet say which one.
+
+**6.03 method** (used when "Share of harvested rain used (%), from a 6.03 daily simulation" is filled, in step 4 or
+on a Rainwater harvesting row of the Advanced Practices table). The share comes from a daily simulation done outside
+the calculator (see [Rainwater harvesting](../reuse/rainwater-harvesting.md#credit-toward-the-unified-sizing-criteria)).
+
+\[ \text{WQv credit} = WQv_{roof} \times \min\Big(100\%,\ \frac{\text{used}\ \%}{ {{ v('rwh_wqv_credit_divisor_pct', 'value') }}\% }\Big) \qquad \text{Rev credit} = Rev_{roof} \times \min\Big(100\%,\ \frac{\text{used}\ \%}{D_{Rev}}\Big) \]
+
+| Variable | Meaning | Value |
+| --- | --- | --- |
+| used % | share of harvested rain used on site, from the 6.03 daily simulation | % |
+| {{ v('rwh_wqv_credit_divisor_pct', 'value') }}% | share of annual rainfall volume from storms of {{ v('wq_rainfall_in') }} or less (Ames 1960-2006) | `rwh_wqv_credit_divisor_pct` |
+| \(D_{Rev}\) | the same share for the Rev depth in use: 0.50 in, {{ v('rp_rwh_rev_050_pct') }}; 0.75 in, {{ v('rp_rwh_rev_075_pct') }}; 1.00 in, {{ v('rp_rwh_rev_100_pct') }} | % |
+| \(WQv_{roof}\), \(Rev_{roof}\) | WQv and Rev of the roof at 100% impervious | cf |
+
+For a Rev depth other than 0.50, 0.75 or 1.00 in there is no divisor, and only the WQv is credited. The volume box is
+not used. A tank credited this way does not also get the rule that keeping the full Rev meets the WQv.
+
+Example (hand): 2,000 sf roof, 50% of harvested rain used, Rev depth 1 in.
+\(WQv_{roof} = 0.95 \times 1.25 / 12 \times 2{,}000 = 197.9\) cf; \(50 / 69.67 = 71.8\%\); WQv credit 142.0 cf.
+\(Rev_{roof} = 0.95 \times 1.00 / 12 \times 2{,}000 = 158.3\) cf; \(50 / 57.82 = 86.5\%\); Rev credit 136.9 cf.
+At {{ v('rwh_wqv_credit_divisor_pct') }} or more used, the WQv credit is the full 197.9 cf.
+
+**Screening estimate** (used when that box is empty). The volume used between storms is entered or estimated with
+"Help me calculate this", and the reuse practice is credited with that volume:
 
 \[ V_{reuse} = \min\big(V_{tank},\ WQv_{roof},\ U \times t\big) \]
 
@@ -592,19 +635,17 @@ this" estimates the volume:
 | \(t\) | days of use between storms: the time after a storm during which water use draws the tank down before the next storm | 3 days (assumed) |
 
 Example (hand): 2,000 sf roof, 1,000 gal tank, 3,000 sf irrigated at 1 in per week. Tank 133.7 cf; roof WQv
-197.9 cf; use \(3{,}000 \times 1/12/7 \times 3 = 107\) cf. Credit 107 cf (use governs). 10-acre example: 4,400 sf of
-roof, 1,200 gal of tanks (160 cf), 6,000 sf irrigated at 1 in per week (214 cf in 3 days), roof WQv 435 cf; credit
-160 cf (tank governs).
+197.9 cf; use \(3{,}000 \times 1/12/7 \times 3 = 107\) cf. Credit 107 cf (use governs). 10-acre example (no
+simulation, so the screening estimate): 4,400 sf of roof, 1,200 gal of tanks (160 cf), 6,000 sf irrigated at 1 in per
+week (214 cf in 3 days), roof WQv 435 cf; credit 160 cf (tank governs).
 
 !!! caution "Caution: rainwater reuse"
 
-    [Rainwater harvesting](../reuse/rainwater-harvesting.md#credit-toward-the-unified-sizing-criteria) credits reuse
-    from a daily simulation of at least {{ v('rp_rwh_credit_min_years') }} of rainfall. The calculator's estimate is a
-    single-storm simplification (*proposed*); the credit method is open
-    ([C-065](../reference/contradictions.md#c-065)).
-
-    Use care: the 3-day drawdown and 1 in per week of irrigation are assumed values with no Iowa data, and irrigation
-    stops outside the growing season. Use the water demand the plumbing or irrigation designer gives.
+    - The screening estimate is a single-storm simplification (*proposed*). It is not the 6.03 method.
+    - Use care: the 3-day drawdown and 1 in per week of irrigation are assumed values with no Iowa data, and irrigation
+      stops outside the growing season. Use the water demand the plumbing or irrigation designer gives.
+    - The 6.03 method treats "share of harvested rain used" as "share of WQv treated", and its divisors come from one
+      gauge (Ames, 1960-2006; [C-049](../reference/contradictions.md#c-049)). Both are part of C-065.
 
 ## Practices accounting { #practices }
 
@@ -769,9 +810,12 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
   the site design savings;
 - the earlier 10-acre example kept as a fixed case (WQv, Rev, CN, runoff), development types and the lot split, the
   guided walk-throughs and the WQv by source;
-- the 10-acre example as loaded (WQv, the walk-throughs and street practice it fills, no warnings), and Clear.
+- the 10-acre example as loaded (WQv, the walk-throughs and street practice it fills, no warnings, no wetland), and
+  Clear;
+- the rainwater reuse credit by both methods (6.03: 50% used gives 71.8% of the roof WQv; screening estimate) and the
+  method named in the report and spreadsheet.
 
-On 2026-12-10 the result was **172/172 tests passed**.
+On 2026-12-10 the result was **191/191 tests passed**.
 
 ## Related pages { #related-pages }
 

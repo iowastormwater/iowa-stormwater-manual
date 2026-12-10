@@ -36,7 +36,11 @@ prairie, and weedy, overgrazed or overcrowded woods to healthy woodland through 
 
 - **Woods and savanna**, especially on HSG A and B soils and steep slopes.
 - **Prairie remnants**: rare in Iowa and impossible to recreate fully. Keep them whole.
-- **Wetlands**: they may also be regulated (federal and state permits). Avoid them in the layout first.
+- **Wetlands**: avoid them in the layout first. <span class="cr">Existing wetlands may be protected by federal and
+  state law. Placing fill in a regulated wetland, or dredging it, needs a Clean Water Act Section 404 permit from the
+  U.S. Army Corps of Engineers and a Section 401 water quality certification from Iowa DNR; check local rules too.
+  The [calculator](../tools/calculator-methods.md#wetlands) does not model them, so leave them out of the drainage
+  areas entered there.</span>
 - **Stream and wetland buffers and floodplains.** See [Stream buffers](../hydrology/unified-sizing-criteria.md#stream-buffers).
 - **High-quality soil** with intact layers (soil quality restoration Methods 1 and 2; see
   [Soil quality restoration](soil-quality-restoration.md#methods)).

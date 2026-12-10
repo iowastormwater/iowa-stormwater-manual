@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-10b">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-10c">
 </head>
 <body>
 
@@ -175,6 +175,10 @@
       curve numbers. In the conventional comparison they are graded to lawn.
       <a href="../../site-design/natural-areas/#what-it-earns" target="_top">Natural area credit</a></p>
     <div id="gd-na-areas"></div>
+    <p class="hint gd-wetland-note" style="margin-bottom:12px">Existing wetlands are not modeled. They may be protected by federal and state law. Placing fill in a
+      regulated wetland, or dredging it, needs a Clean Water Act Section 404 permit from the U.S. Army Corps of Engineers and a Section 401
+      water quality certification from Iowa DNR. Local rules may also apply. Leave existing wetlands out of the areas you enter here, or ask a
+      qualified engineer. <a href="../../site-design/natural-areas/#when-to-use-it" target="_top">Natural areas</a></p>
     <div class="gd-grid">
       <div class="form-group"><label for="gd-woods-cond">Woods condition today</label>
         <select id="gd-woods-cond"><option value="Poor">Poor (grazed, burned, invasive shrubs)</option>
@@ -260,14 +264,18 @@
     <h4 style="margin-top:14px">Rainwater reuse</h4>
     <p class="gd-lede">Water collected from roofs and used on site (irrigation, toilet flushing) between storms.
       <a href="../../reuse/rainwater-harvesting/" target="_top">Rainwater harvesting</a>
-      <span class="hint" style="display:block">Counted as a reuse practice that keeps water; the manual&rsquo;s reuse credit is still open (C-065).
+      <span class="hint" style="display:block">Counted as a reuse practice that keeps water. With the share of harvested rain used from a
+      6.03 daily simulation, the 6.03 credit is used; without it, the volume entered (screening estimate). The credit method is open for the committee (C-065).
       <a class="gd-how" href="../calculator-methods/#rainwater-reuse" target="_top">Open question &mdash; how this is calculated</a></span></p>
     <div class="gd-grid">
       <div class="form-group"><label for="gd-rwh-cf">Volume used between storms (cf)</label>
         <input type="number" id="gd-rwh-cf" min="0" step="10"></div>
       <div class="form-group"><label for="gd-rwh-roof">Roof area draining to the tank (sf)</label>
         <input type="number" id="gd-rwh-roof" min="0" step="100"><div class="hint">Not the same roof as above.</div></div>
+      <div class="form-group"><label for="gd-rwh-used">Share of harvested rain used (%), from a 6.03 daily simulation</label>
+        <input type="number" id="gd-rwh-used" min="0" max="100" step="0.01"><div class="hint">Optional. When filled, the 6.03 credit is used and the volume box is not.</div></div>
     </div>
+    <div id="gd-rwh-result"></div>
     <div id="gd-re-wrap"></div>
   </section>
 
@@ -283,7 +291,7 @@
       <div class="form-group" style="max-width:520px"><label for="gd-street-dest">Street runoff goes to</label>
         <select id="gd-street-dest"><option value="">Choose&hellip;</option>
           <option value="curbcut">Curb-cut bioretention or tree trenches along the street</option>
-          <option value="basin">A downstream basin (wet pond, wetland or extended detention)</option>
+          <option value="basin">A downstream basin (wet pond, constructed wetland or extended detention)</option>
           <option value="swale">Grass swales or bioswales (no curb)</option>
           <option value="none">Not treated on this site</option></select>
         <div class="hint">Choosing a practice adds a row to the Practices table for the street drainage. Edit or remove it there.</div></div>
@@ -651,19 +659,19 @@
 <!-- Scripts -->
 <div id="gd-report" class="gd-report" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script src="js/tr55-data.js?v=2026-12-10b"></script>
-<script src="js/manual-values.js?v=2026-12-10b"></script>
-<script src="js/tr55-engine.js?v=2026-12-10b"></script>
-<script src="js/tr55-hydrograph.js?v=2026-12-10b"></script>
-<script src="js/bmp.js?v=2026-12-10b"></script>
-<script src="js/water-quality.js?v=2026-12-10b"></script>
-<script src="js/detention.js?v=2026-12-10b"></script>
-<script src="js/canopy-credit.js?v=2026-12-10b"></script>
-<script src="js/ui.js?v=2026-12-10b"></script>
-<script src="js/guided.js?v=2026-12-10b"></script>
-<script src="js/guided-help.js?v=2026-12-10b"></script>
-<script src="js/guided-report.js?v=2026-12-10b"></script>
-<script src="js/main.js?v=2026-12-10b"></script>
+<script src="js/tr55-data.js?v=2026-12-10c"></script>
+<script src="js/manual-values.js?v=2026-12-10c"></script>
+<script src="js/tr55-engine.js?v=2026-12-10c"></script>
+<script src="js/tr55-hydrograph.js?v=2026-12-10c"></script>
+<script src="js/bmp.js?v=2026-12-10c"></script>
+<script src="js/water-quality.js?v=2026-12-10c"></script>
+<script src="js/detention.js?v=2026-12-10c"></script>
+<script src="js/canopy-credit.js?v=2026-12-10c"></script>
+<script src="js/ui.js?v=2026-12-10c"></script>
+<script src="js/guided.js?v=2026-12-10c"></script>
+<script src="js/guided-help.js?v=2026-12-10c"></script>
+<script src="js/guided-report.js?v=2026-12-10c"></script>
+<script src="js/main.js?v=2026-12-10c"></script>
 
 <!-- Populate reference tables on load -->
 <script>

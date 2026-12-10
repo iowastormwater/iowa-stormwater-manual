@@ -544,6 +544,9 @@ textarea:focus {
 .practices-table .pr-num { font-weight: 700; color: var(--dnr-blue); width: 28px; text-align: center; }
 #practices-gd .pr-drains { min-width: 150px; }
 .practices-table .pr-link { font-size: 11.5px; white-space: nowrap; }
+.practices-table .pr-used-wrap { display: block; margin-top: 4px; }
+.practices-table .pr-used-wrap[hidden] { display: none; }
+.practices-table .pr-used-wrap .hint { display: block; font-size: 11px; line-height: 1.25; margin-bottom: 2px; }
 .practices-table .btn-remove {
   background: none; border: none; color: var(--color-danger); cursor: pointer; font-size: 18px; padding: 2px 6px;
 }

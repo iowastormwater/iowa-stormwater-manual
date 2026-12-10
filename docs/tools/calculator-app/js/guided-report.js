@@ -188,7 +188,7 @@
       D.areas.push({ name: G.areaLabel(a, i), area: a.area, hsg: a.hsg, existing: a.existing,
         dev: a.dev === 'none' ? 'Not developed (kept as is)' : a.dev === 'manual' ? 'Impervious area entered' : TR55.UI.devTypeLabel(a.dev) + ' (' + la.pct + '% impervious)',
         imp: la.imp, roofs: la.roofs, streets: la.streets, drives: la.drives, lots: la.lots, lawn: la.lawn,
-        woods: a.woodsAc, prairie: a.prairieAc, wetland: a.wetlandAc, buffer: a.bufferAc, restored: la.sqr, prairieConv: la.pc });
+        woods: a.woodsAc, prairie: a.prairieAc, buffer: a.bufferAc, restored: la.sqr, prairieConv: la.pc });
     });
     var m = function (group, item, value, unit, note) { D.measures.push({ group: group, item: item, value: value, unit: unit || '', note: note || '' }); };
     var P = 'proposed';
@@ -196,7 +196,6 @@
       m('Natural areas kept', 'Woods kept', inp.woodsAc, 'ac', P);
       if (inp.woodsAc > 0) m('Natural areas kept', 'Woods condition', inp.woodsCond + (inp.tsi ? ', good after timber stand improvement' : ''), '', inp.tsi ? P : '');
       if (inp.prairieAc) m('Natural areas kept', 'Prairie or meadow kept', inp.prairieAc, 'ac', P);
-      if (inp.wetlandAc) m('Natural areas kept', 'Wetland kept', inp.wetlandAc, 'ac', P);
       if (inp.bufferAc) m('Natural areas kept', 'Stream buffer kept', inp.bufferAc, 'ac', P);
     }
     m('Soil quality restoration', 'Lawn and open space restored', L.sqr, 'ac', 'of ' + f(L.lawn, 2) + ' ac of lawn');
@@ -219,9 +218,24 @@
       m('Disconnection', 'Layout meets the limits', inp.discOk ? 'yes' : 'no', '');
       if (dsc) m('Disconnection', 'WQv held in the soil', round(dsc.heldWqvCf), 'cf', dsc.meetsLimits ? '' : 'not credited');
     }
-    if (inp.rwhCf > 0) {
-      m('Rainwater reuse', 'Volume used between storms', inp.rwhCf, 'cf', 'counted as a reuse practice; credit method open (C-065)');
+    var rw = des.acct.practices.filter(function (r) { return r.guidedReuse; })[0];
+    if (rw) {
+      var six = rw.rwhMethod === '6.03';
+      m('Rainwater reuse', 'Credit method', six ? '6.03 (share of harvested rain used, daily simulation)' : 'Screening estimate (volume used between storms)', '',
+        'credit method open for the committee (C-065)');
       m('Rainwater reuse', 'Roof draining to the tank', inp.rwhRoofSf, 'sf');
+      if (six) {
+        var c6 = rw.rwh;
+        m('Rainwater reuse', 'Share of harvested rain used', round(c6.usedPct, 2), '%', 'from a 6.03 daily simulation');
+        m('Rainwater reuse', 'Share of the roof WQv treated', round(c6.wqvSharePct, 1), '%', round(c6.usedPct, 2) + ' / ' + c6.wqvDivisorPct + ', up to 100%');
+        m('Rainwater reuse', 'Share of the roof Rev kept', c6.revDivisorPct ? round(c6.revSharePct, 1) : 'none', c6.revDivisorPct ? '%' : '',
+          c6.revDivisorPct ? round(c6.usedPct, 2) + ' / ' + c6.revDivisorPct + ' (Rev depth ' + c6.revDepth + ' in), up to 100%'
+            : 'no 6.03 divisor for a ' + c6.revDepth + ' in Rev depth; WQv credit only');
+      } else {
+        m('Rainwater reuse', 'Volume used between storms', inp.rwhCf, 'cf');
+      }
+      m('Rainwater reuse', 'WQv credited', round(rw.treated), 'cf');
+      m('Rainwater reuse', 'Kept toward the Rev', round(rw.retained), 'cf');
     }
     des.acct.practices.forEach(function (r) {
       if (r.guidedReuse) return;
@@ -286,7 +300,7 @@
     h += '<table class="rp-t"><thead><tr><th class="l">Site area</th><th>Area (ac)</th><th>Soil group</th><th class="l">Land cover today</th>' +
       '<th class="l">Development type</th><th>Impervious area (ac)</th><th>Roofs (ac)</th><th>Streets (ac)</th><th>Drives, walks, parking (ac)</th><th>Natural areas kept (ac)</th><th>Restored (ac)</th></tr></thead><tbody>';
     D.areas.forEach(function (a) {
-      var nat = (a.woods || 0) + (a.prairie || 0) + (a.wetland || 0) + (a.buffer || 0);
+      var nat = (a.woods || 0) + (a.prairie || 0) + (a.buffer || 0);
       h += '<tr><th class="l">' + esc(a.name) + '</th><td>' + f(a.area, 2) + '</td><td>' + esc(a.hsg) + '</td><td class="l">' + esc(a.existing) +
         '</td><td class="l">' + esc(a.dev) + (a.lots ? ', about ' + f(a.lots) + ' lots' : '') + '</td><td>' + f(a.imp, 2) + '</td><td>' +
         (a.roofs === null ? '—' : f(a.roofs, 2)) + '</td><td>' + (a.streets === null ? '—' : f(a.streets, 2)) + '</td><td>' +
@@ -361,10 +375,10 @@
     rows.push(['Time of concentration today (min)', D.tc.pre], ['Time of concentration after development (min)', D.tc.post]);
     sec('Site areas');
     rows.push(['Site area', 'Area (ac)', 'Soil group', 'Land cover today', 'Development type', 'Impervious area (ac)', 'Roofs (ac)', 'Streets (ac)', 'Drives, walks and parking (ac)', 'Lots',
-      'Lawn and open space (ac)', 'Woods kept (ac)', 'Prairie kept (ac)', 'Wetland kept (ac)', 'Stream buffer kept (ac)', 'Restored (ac)', 'Converted to prairie (ac)']);
+      'Lawn and open space (ac)', 'Woods kept (ac)', 'Prairie kept (ac)', 'Stream buffer kept (ac)', 'Restored (ac)', 'Converted to prairie (ac)']);
     D.areas.forEach(function (a) {
       rows.push([a.name, round(a.area, 3), a.hsg, a.existing, a.dev, round(a.imp, 3), a.roofs === null ? '' : round(a.roofs, 3), a.streets === null ? '' : round(a.streets, 3), a.drives === null ? '' : round(a.drives, 3), a.lots === null ? '' : a.lots,
-        round(a.lawn, 3), round(a.woods, 3), round(a.prairie, 3), round(a.wetland, 3), round(a.buffer, 3), round(a.restored, 3), round(a.prairieConv, 3)]);
+        round(a.lawn, 3), round(a.woods, 3), round(a.prairie, 3), round(a.buffer, 3), round(a.restored, 3), round(a.prairieConv, 3)]);
     });
     sec('Site design measures');
     rows.push(['Measure', 'Item', 'Value', 'Unit', 'Note']);

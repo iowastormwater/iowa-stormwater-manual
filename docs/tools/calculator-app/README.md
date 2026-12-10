@@ -29,15 +29,15 @@ development, and updates as each input changes.
    modeled as lawn (separate sub-areas, so soil restoration is credited); TR-55's lot curve numbers assume lawns in
    good condition, while unrestored lawn here is compacted, so the curve number is a bit higher than the TR-55 lot
    table. A "Not developed" area is the same in all three scenarios (prairie conversion is allowed in this design).
-2. **Protect what's there** (proposed): woods, prairie, wetland and stream buffer kept out of grading, per site area
+2. **Protect what's there** (proposed): woods, prairie and stream buffer kept out of grading, per site area
    (one compact row per area when there is more than one). Woods condition and timber stand improvement are
-   site-wide. Woods with timber stand improvement use the good-condition curve number; prairie, wetland and buffer
-   are modeled as meadow.
+   site-wide. Woods with timber stand improvement use the good-condition curve number; prairie and buffer are modeled
+   as meadow. Existing wetlands are not modeled (note in step 2 on Section 404 and 401 permits).
 3. **Restore:** lawn restored and turf or cropland converted to prairie, per site area; restoration depth, organic
    matter (shared with the Assumptions tab) and new and preserved trees are site-wide.
 4. **Reduce:** roofs and drives, walks and parking (streets only when they drain to swales) disconnected onto restored lawn in a chosen site area (proposed; credited only when
    the limits box is ticked, and only what the lawn's surplus storage holds), rainwater reuse (counted as a reuse
-   practice). Both have an optional "Help me calculate this" walk-through (below).
+   practice; 6.03 credit when the share of harvested rain used is entered, otherwise the screening estimate). Both have an optional "Help me calculate this" walk-through (below).
 5. **Treat what's left:** the remaining WQv and Rev, rough practice sizes, and the same Practices table as the
    scenario cards.
 6. **Summary:** existing, conventional and this design side by side (WQv, Rev, practice volume, curve number, 1- and
@@ -275,7 +275,8 @@ outputs").
 
 - **`G.EXAMPLE`** is now a farmed 10-acre site in Polk County: "Homes", 9 ac of 1/4-acre lots on HSG B (crops today)
   with 0.6 ac of woods kept (fair, timber stand improvement), and "Creek corridor", 1 ac on HSG C (pasture today), not
-  developed, with 0.25 ac of wetland, 0.45 ac of stream buffer and 0.3 ac converted to prairie. 4.5 ac of lawn
+  developed, with 0.7 ac of stream buffer and 0.3 ac converted to prairie (0.25 ac of wetland and 0.45 ac of buffer
+  until 2026-12-10; same results, both modeled as meadow). 4.5 ac of lawn
   restored (8 in, 5% organic matter), 0.4 ac of prairie in a common area, 30 medium-large deciduous and 10 medium
   evergreen trees, 6 trees kept. The earlier single-area example is kept in the tests as `TR55.UI.FIXED_CASE`.
 - **`G.loadExample`** fills the form with `G.fill`, then drives the walk-throughs the way a user would: it fills both
@@ -353,3 +354,26 @@ The lead's decisions of 2026-12-10.
 - **Validation:** 8 new sheet flow tests (default = register, helper splits 250 ft into 100 + 150, helper = walk-through,
   override 200 ft in both, 500 ft used as 300, the Assumptions tab input sets 150 ft and the hints, 400 ft stored as 300).
   Cache tags `?v=2026-12-10b`.
+
+## Rainwater reuse credit and wetlands (2026-12-10, third set)
+
+The lead's decisions of 2026-12-10.
+
+- **Rainwater reuse (C-065, major open item for the committee):** optional "Share of harvested rain used (%), from a
+  6.03 daily simulation" in step 4 (`gd-rwh-used`), in its "Help me calculate this" (`gd-re-used`) and on
+  Rainwater harvesting rows of the Advanced Practices table (`.pr-used`, shown only for that type). When filled,
+  `TR55.WQ.rwhCredit` gives WQv credit = roof WQv × min(100%, used % / `rwh_wqv_credit_divisor_pct`) and Rev credit =
+  roof Rev × min(100%, used % / the Rev divisor for the Rev depth in use: `rp_rwh_rev_050_pct`, `_075_`, `_100_`;
+  none for other depths, then WQv only). `TR55.WQ.practiceAccounting` uses it instead of the volume, and a 6.03 row
+  does not also get "Rev kept, so WQv met". When empty, the volume entered is used (screening estimate). Divisors are
+  in `CONFIG.rainwaterReuse` and come from the register (`TR55.Manual.MAP`). Rows carry `rwhMethod` ('6.03' or
+  'screening'); step 4, the summary, the Advanced practice notes (`TR55.UI.rwhMethodNote`), the report and the CSV
+  ("Rainwater reuse: Credit method") say which was used.
+- **Wetlands:** no longer a natural-area choice (`wetlandAc` removed from `G.AREA_KEYS`, the step 2 inputs, the
+  report and CSV). Step 2 has a note: existing wetlands are not modeled; Section 404 permit (U.S. Army Corps of
+  Engineers) and Section 401 certification (Iowa DNR); leave them out or ask a qualified engineer. The example's
+  0.25 ac of wetland is now stream buffer (0.7 ac in all); results are unchanged (both meadow). Constructed wetlands
+  stay as a practice type.
+- **Validation: 191 tests.** New: both reuse paths (50% used → 50 / 69.67 = 71.8% of the roof WQv, 142.0 cf; Rev
+  136.9 cf at 1 in; cap at 100%; 0.5 in local depth; screening 120 cf; guided row; report and CSV method), and no
+  wetland in the example. Cache tags `?v=2026-12-10c`.

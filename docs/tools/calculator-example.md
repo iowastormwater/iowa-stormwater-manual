@@ -65,8 +65,7 @@ recharge volume (Rev) to keep, the same as conventional development.
 | Entry | Value | Why |
 | --- | --- | --- |
 | Woods kept (Homes) | 0.6 ac | The woodlot is fenced before grading and held in an outlot |
-| Wetland kept (Creek corridor) | 0.25 ac | Wet ground along the creek |
-| Stream buffer kept (Creek corridor) | 0.45 ac | Buffer along both banks |
+| Stream buffer kept (Creek corridor) | 0.7 ac | Buffer along both banks |
 | Woods condition today | Fair | Grazed in the past; some leaf litter |
 | Timber stand improvement | Yes | Removing honeysuckle and buckthorn and replanting moves the woods toward good condition |
 
@@ -78,8 +77,11 @@ lawn and open space). Keeping these areas out of grading lowers the WQv by about
 1,428 cf compared with grading them to lawn. Part of that drop comes from fewer lots: the lot percentage applies only
 to the land that is developed.
 
-Natural areas count as 0% impervious. In the conventional comparison the woods are graded to lawn. The wetland and
-buffer are in the creek corridor, which is not developed, so they are the same in all three scenarios.
+Natural areas count as 0% impervious. In the conventional comparison the woods are graded to lawn. The buffer is in
+the creek corridor, which is not developed, so it is the same in all three scenarios.
+
+The calculator does not model existing wetlands. If a site has them, leave them out of the areas entered; they may
+need federal and state permits ([wetlands](calculator-methods.md#wetlands)).
 
 With steps 1 and 2 filled, the tally would show 25,938 cf to treat (conventional 27,163 cf) and 19,988 cf of Rev to
 keep (conventional 21,022 cf).
@@ -152,7 +154,8 @@ connected: 0.68 ac.
 | Days of use between storms | 3 (assumed value) |
 
 **Use this estimate** fills 160 cf from 4,400 sf. The tanks hold 160 cf, the roof's WQv is 435 cf, and 3 days of
-watering use 214 cf; the tank size governs. The tanks take the front-yard downspouts, so they do not share roof with
+watering use 214 cf; the tank size governs. This is the screening estimate. The example has no 6.03 daily simulation,
+so the box for the share of harvested rain used is left blank. The tanks take the front-yard downspouts, so they do not share roof with
 the disconnected back-yard downspouts.
 
 With steps 1 to 4 filled, the tally shows 11,272 cf to treat and 7,679 cf of Rev to keep. The reuse volume counts as a

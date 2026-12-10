@@ -227,7 +227,11 @@ TR55.UI.addPractice = function (scenario, opts) {
       (opts.impPct !== undefined && opts.impPct !== null ? ' value="' + opts.impPct + '"' : '') +
       ' title="Effective impervious % of the area draining to this practice. Leave blank to use the scenario\'s effective impervious %."></td>' +
     '<td><input type="number" class="pr-vol" min="0" step="10" placeholder="cf"' +
-      (opts.volume !== undefined ? ' value="' + opts.volume + '"' : '') + '></td>' +
+      (opts.volume !== undefined ? ' value="' + opts.volume + '"' : '') + '>' +
+      '<label class="pr-used-wrap"' + (type === 'rwh' ? '' : ' hidden') + '><span class="hint">Share of harvested rain used (%), from a 6.03 daily simulation</span>' +
+      '<input type="number" class="pr-used" min="0" max="100" step="0.01" placeholder="optional"' +
+      (opts.usedPct > 0 ? ' value="' + opts.usedPct + '"' : '') +
+      ' title="Optional. When filled, the 6.03 credit is used and the volume is not. Blank: the volume entered is used (screening estimate)."></label></td>' +
     '<td><select class="pr-retains"><option value="yes"' + (retains ? ' selected' : '') + '>Yes</option>' +
       '<option value="no"' + (!retains ? ' selected' : '') + '>No</option></select></td>' +
     '<td><select class="pr-drains"></select></td>' +
@@ -240,6 +244,7 @@ TR55.UI.addPractice = function (scenario, opts) {
     var tt = TR55.practiceType(typeSel.value);
     tr.querySelector('.pr-retains').value = tt.retains ? 'yes' : 'no';
     tr.querySelector('.pr-link').href = tt.url;
+    tr.querySelector('.pr-used-wrap').hidden = typeSel.value !== 'rwh';
   });
   tr.querySelector('.btn-remove').addEventListener('click', function () {
     tr.remove();
@@ -295,6 +300,7 @@ TR55.UI.readPractices = function (scenario) {
       impPct: (imp === null || isNaN(imp)) ? null : imp,
       volume: Math.max(0, parseFloat(tr.querySelector('.pr-vol').value) || 0),
       retains: tr.querySelector('.pr-retains').value === 'yes',
+      usedPct: tr.querySelector('.pr-type').value === 'rwh' ? Math.max(0, Math.min(100, parseFloat(tr.querySelector('.pr-used').value) || 0)) : 0,
       _drainUid: tr.querySelector('.pr-drains').value
     });
   });
@@ -1432,6 +1438,20 @@ TR55.UI.buildSavingsLine = function (e) {
 };
 
 // --- Per-practice table for each post-development scenario -----------------
+// Which rainwater harvesting credit a practice row used (6.03 or screening), as one note; '' for other practices.
+TR55.UI.rwhMethodNote = function (r) {
+  var f = TR55.UI.formatNum;
+  if (r.rwhMethod === '6.03') {
+    var c = r.rwh;
+    return 'Credit method: 6.03 (C-065, open). ' + f(c.usedPct, 1) + '% of harvested rain used / ' + c.wqvDivisorPct + '% = ' +
+      f(c.wqvSharePct, 1) + '% of its WQv' + (c.revDivisorPct
+        ? '; / ' + c.revDivisorPct + '% = ' + f(c.revSharePct, 1) + '% of its Rev (' + c.revDepth + ' in).'
+        : '. No 6.03 Rev divisor for a ' + c.revDepth + ' in Rev depth, so only the WQv is credited.') + ' Volume entered not used.';
+  }
+  if (r.rwhMethod === 'screening') return 'Credit method: screening estimate from the volume entered (C-065, open).';
+  return '';
+};
+
 TR55.UI.buildPracticesResults = function (posts) {
   var f = TR55.UI.formatNum;
   var m = TR55.CONFIG.methods;
@@ -1459,6 +1479,8 @@ TR55.UI.buildPracticesResults = function (posts) {
       if (r.drainsTo >= 0) notes.push('Drains to practice ' + rows[r.drainsTo].row + '.');
       if (r.capped) notes.push('Pretreatment: credit capped at ' + m.pretreatCapPct + '% of its WQv.');
       if (r.targetMet) notes.push('Keeps the full ' + tName + ' of its area, so the WQv of its area is met.');
+      var rwhNote = TR55.UI.rwhMethodNote(r);
+      if (rwhNote) notes.push(rwhNote);
       if (r.belowMin) notes.push('Treats less than ' + m.minTreatmentPct + '% of its WQv. The IDALS spreadsheets give ' +
         'no credit below this. Whether this earns credit is a local decision; check local codes.');
       html += '<tr><td>' + r.row + '</td><td class="td-left"><a href="' + r.url + '" target="_top">' + r.label + '</a></td>' +
@@ -2853,7 +2875,7 @@ TR55.UI.guidedValidation = function (check, results, C) {
   // of it. TR-55 condition curve numbers, central Iowa 24-hour rainfall from the register.
   var P1 = reg('rainfall_24hr_1yr_central_in', 2.67), P10 = reg('rainfall_24hr_10yr_central_in', 4.46);
   var we = { name: '', area: 10, hsg: 'B', existing: 'Cultivated — Straight row, good', impAc: 3.5, tcPre: 30, tcPost: 15,
-    woodsAc: 1, woodsCond: 'Fair', tsi: false, prairieAc: 0, wetlandAc: 0, bufferAc: 0,
+    woodsAc: 1, woodsCond: 'Fair', tsi: false, prairieAc: 0, bufferAc: 0,
     sqrAc: 5.5, sqrDepth: '8+ in', prairieConvAc: 0, newDecid: 0, newEver: 0, sizeDecid: 'medium', sizeEver: 'medium',
     preservedTrees: 0, discSf: 1.2 * 43560, discRecvAc: 2, discOk: true, rwhCf: 0, rwhRoofSf: 0, practices: [],
     rainfall: { '1-yr': P1, '10-yr': P10 }, stormType: 'II' };
@@ -2895,7 +2917,7 @@ TR55.UI.guidedValidation = function (check, results, C) {
   C.jurisdiction.openSpaceConditionBasis = 'credit';
   var rain = {}; for (var rp in TR55.IOWA_RAINFALL) rain[rp] = TR55.IOWA_RAINFALL[rp];
   var rich = { name: 'Test', area: 12, hsg: 'C', existing: 'Pasture — Fair', impAc: 4, tcPre: 35, tcPost: 14,
-    woodsAc: 1.5, woodsCond: 'Poor', tsi: true, prairieAc: 0.5, wetlandAc: 0.3, bufferAc: 0.4,
+    woodsAc: 1.5, woodsCond: 'Poor', tsi: true, prairieAc: 0.5, bufferAc: 0.7,
     sqrAc: 3, sqrDepth: '8+ in', prairieConvAc: 0.6, newDecid: 10, newEver: 4, sizeDecid: 'large', sizeEver: 'small',
     preservedTrees: 5, discSf: 30000, discRecvAc: 1.2, discOk: true, rwhCf: 1500, rwhRoofSf: 8000,
     practices: [
@@ -3122,12 +3144,44 @@ TR55.UI.guidedWalkValidation = function (check, results, C) {
   check('Reuse estimate: indoor 50 gal/day for 3 days governs (20.1 cf)',
     G.reuseEstimate({ roofSf: 2000, tankGal: 1000, irrSf: 0, irrInWk: 1, indoorGpd: 50, days: 3 }).cf, 150 / 7.48052, 1e-9);
 
+  // Rainwater reuse credit, both methods (C-065, open). 2,000 sf roof: WQv 197.9 cf, Rev (1 in) 0.95 × 1/12 × 2,000 = 158.3 cf.
+  // 6.03 method, 50% of harvested rain used: WQv 50 / 69.67 = 71.8% → 142.0 cf; Rev 50 / 57.82 = 86.5% → 136.9 cf.
+  var rr = C.rainwaterReuse, roofAc = 2000 / 43560, roofWqv = 0.95 * 1.25 / 12 * 2000;
+  var vr0 = C.methods.volumeRule, rdo0 = C.methods.revDepthOption;
+  var rwhRow = function (used, vol) {
+    return TR55.WQ.practiceAccounting([{ type: 'rwh', area: roofAc, impPct: 100, volume: vol || 0, usedPct: used, retains: true, drainsTo: -1 }], 50).rows[0];
+  };
+  try {
+    C.methods.volumeRule = 'iswmm'; C.methods.revDepthOption = 'manual';
+    check('Reuse credit: 6.03 WQv divisor = 69.67% (register rwh_wqv_credit_divisor_pct)', rr.wqvDivisorPct, 69.67, 1e-9);
+    var r6 = rwhRow(50, 120);
+    results.push({ name: 'Reuse credit: share used entered → 6.03 method; empty → screening estimate',
+      pass: r6.rwhMethod === '6.03' && rwhRow(0, 120).rwhMethod === 'screening', actual: r6.rwhMethod === '6.03' ? 1 : 0, expected: 1 });
+    check('Reuse credit, 6.03: 50% used → 50 / 69.67 = 71.8% of the roof WQv', r6.pctTreated, 50 / 69.67 * 100, 1e-6);
+    check('Reuse credit, 6.03: 197.9 cf × 71.8% = 142.0 cf (volume entered not used)', r6.treated, roofWqv * 50 / 69.67, 1e-6);
+    check('Reuse credit, 6.03: Rev (1 in) 158.3 cf × 50 / 57.82 = 136.9 cf kept', r6.retained, 0.95 / 12 * 2000 * 50 / 57.82, 1e-6);
+    check('Reuse credit, 6.03: 80% used → capped at 100% of the roof WQv (197.9 cf)', rwhRow(80).treated, roofWqv, 1e-9);
+    C.methods.revDepthOption = 'local';
+    check('Reuse credit, 6.03: local Rev depth 0.5 in → divisor 29.51, 50% used → full Rev 79.2 cf kept', rwhRow(50).retained, 0.95 / 12 * 0.5 * 2000, 1e-9);
+    C.methods.revDepthOption = 'manual';
+    var rs = rwhRow(0, 120);
+    results.push({ name: 'Reuse credit, screening estimate: 120 cf entered → 120 cf credited and 120 cf kept',
+      pass: Math.abs(rs.treated - 120) < 1e-9 && Math.abs(rs.retained - 120) < 1e-9, actual: rs.treated, expected: 120 });
+    // Guided input carries the share used to the reuse row.
+    var gb = G.build(G.normalize({ areas: [G.newArea({ area: 2, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 1 })],
+      woodsCond: 'Fair', tsi: false, sqrDepth: '8+ in', rwhCf: 0, rwhRoofSf: 2000, rwhUsedPct: 50, practices: [], rainfall: { '1-yr': 2.67, '2-yr': 3.2, '10-yr': 4.46 }, stormType: 'II' }));
+    var ga = TR55.WQ.siteAccounting(gb.design, 0, gb.design.practices).practices[0];
+    check('Reuse credit, guided: 2,000 sf roof at 50% used → 142.0 cf (6.03)', ga && ga.rwhMethod === '6.03' ? ga.treated : -1, roofWqv * 50 / 69.67, 1e-6);
+  } finally {
+    C.methods.volumeRule = vr0; C.methods.revDepthOption = rdo0;
+  }
+
   // "Use this estimate" fills the boxes and the tally updates (on the 10-acre example, loaded explicitly).
   if (!G._ready || !$('gd-re-use')) return;
   var form0 = G.formState(), walk0 = TR55.UI.saveGuidedWalks();
   G.loadExample({ quiet: true });
   var type = function (id, v) { $(id).value = v; $(id).dispatchEvent(new Event('input', { bubbles: true })); };
-  var ids = ['gd-disc-sf', 'gd-disc-pave', 'gd-disc-recv', 'gd-rwh-cf', 'gd-rwh-roof', 'gd-re-roof', 'gd-re-tank', 'gd-re-irr', 'gd-re-irrin',
+  var ids = ['gd-disc-sf', 'gd-disc-pave', 'gd-disc-recv', 'gd-rwh-cf', 'gd-rwh-roof', 'gd-rwh-used', 'gd-re-used', 'gd-re-roof', 'gd-re-tank', 'gd-re-irr', 'gd-re-irrin',
     'gd-re-indoor', 'gd-re-days', 'gd-de-n', 'gd-de-roof', 'gd-de-ds', 'gd-de-pct', 'gd-de-pn', 'gd-de-len', 'gd-de-w', 'gd-tc-post',
     'gd-tcw-post-sl', 'gd-tcw-post-ss', 'gd-tcw-post-hl', 'gd-tcw-post-hs', 'gd-tcw-post-cl'];
   var checks = ['gd-disc-ok', 'gd-de-c1', 'gd-de-c2', 'gd-de-c3', 'gd-de-c4'];
@@ -3142,7 +3196,7 @@ TR55.UI.guidedWalkValidation = function (check, results, C) {
     $('gd-disc-area').value = '0';
     $('gd-sqr-depth').value = '8+ in';
     if (sqrBox) sqrBox.value = '1';
-    ['gd-disc-sf', 'gd-disc-pave', 'gd-disc-recv', 'gd-rwh-cf', 'gd-rwh-roof'].forEach(function (id) { $(id).value = ''; });
+    ['gd-disc-sf', 'gd-disc-pave', 'gd-disc-recv', 'gd-rwh-cf', 'gd-rwh-roof', 'gd-rwh-used', 'gd-re-used'].forEach(function (id) { $(id).value = ''; });
     G.update();
     var area = G._last.inp.area;
     var before = G._last.acc.design.acct.stillNeeded, beforeText = $('gd-t-wqv').textContent;
@@ -3154,6 +3208,21 @@ TR55.UI.guidedWalkValidation = function (check, results, C) {
     results.push({ name: 'Reuse "Use this estimate" fills 134 cf and 2,000 sf, and the tally drops',
       pass: $('gd-rwh-cf').value === '134' && $('gd-rwh-roof').value === '2000' && area > 0 && after < before - 1 && $('gd-t-wqv').textContent !== beforeText,
       actual: parseFloat($('gd-rwh-cf').value), expected: 134 });
+    // Report and spreadsheet say which reuse method was used: screening now, 6.03 once the share used is entered.
+    var meth = function () {
+      var D = G.reportData(), x = D ? D.measures.filter(function (q) { return q.group === 'Rainwater reuse' && q.item === 'Credit method'; })[0] : null;
+      return x ? x.value : '';
+    };
+    var m1 = meth();
+    type('gd-re-used', 50);
+    G.update();
+    $('gd-re-use').click();
+    var D6 = G.reportData(), csv6 = D6 ? G.csvText(D6) : '';
+    var rw6 = G._last.acc.design.acct.practices.filter(function (q) { return q.guidedReuse; })[0];
+    results.push({ name: 'Reuse: "Use this estimate" with 50% used fills the share box; the step, report and CSV show the 6.03 method (142 cf credited)',
+      pass: /^Screening/.test(m1) && $('gd-rwh-used').value === '50' && /^6\.03/.test(meth()) && /6\.03 \(share of harvested rain used/.test(csv6) &&
+        /6\.03 method/.test($('gd-rwh-result').textContent) && rw6 && Math.abs(rw6.treated - roofWqv * 50 / 69.67) < 0.01,
+      actual: rw6 ? rw6.treated : 0, expected: roofWqv * 50 / 69.67 });
     // Disconnection: 20 houses × 2,200 sf × 50%, receiving lawn capped by the restored lawn in the area.
     var rest = G._last.acc.built.land.areas[0].sqr;
     type('gd-de-n', 20); type('gd-de-roof', 2200); type('gd-de-ds', 4); type('gd-de-pct', 50); type('gd-de-pn', 0);
@@ -3313,6 +3382,13 @@ TR55.UI.guidedLinkValidation = function (check, results, C) {
       results.push({ name: 'Load example: the tally shows 5,974 cf still to treat and 6,879 cf of recharge volume still to keep',
         pass: $('gd-t-wqv').textContent === '5,974 cf' && $('gd-t-rev').textContent === '6,879 cf',
         actual: parseFloat($('gd-t-wqv').textContent.replace(/,/g, '')), expected: 5974 });
+      // Wetlands are not modeled (lead, 2026-12-10): no wetland box, the creek corridor keeps 0.7 ac of stream buffer,
+      // the summary and CSV name no wetland, and step 2 has the note on wetland permits.
+      var sumTxt = $('gd-summary').textContent, csvTxt = G.reportData() ? G.csvText(G.reportData()) : '';
+      results.push({ name: 'Load example: no wetland input or result (0.7 ac stream buffer in the creek corridor); step 2 notes wetland permits (Section 404, 401)',
+        pass: !document.querySelector('#tab-guided [data-k="wetlandAc"]') && G._last.inp.areas[1].bufferAc === 0.7 &&
+          !/wetland/i.test(sumTxt) && !/wetland/i.test(csvTxt) && /Section 404/.test($('tab-guided').textContent) && /Section 401/.test($('tab-guided').textContent),
+        actual: G._last.inp.bufferAc, expected: 0.7 });
       var s3txt = $('gd-s3-live').textContent;
       results.push({ name: '(e) Load example: step 3 says "Its topsoil stores 2.22 in" and 0.97 in more than the 1.25 in that falls on it',
         pass: /Its topsoil stores 2\.22 in/.test(s3txt) && /0\.97 in more than/.test(s3txt), actual: 0, expected: 0 });

@@ -50,7 +50,7 @@ for designers of roadside and site drainage and the agencies that mow and mainta
 - About 40% of the text is copied from 7.06 (hydrology steps, online/offline table, pretreatment,
   construction, maintenance): replace with links.
 - Resolve conflicts: underdrain diameter (C-019), side slopes (C-036), 200% residence credit
-  (C-069), pretreatment (C-005).
+  (C-069).
 - Fix errors: example media breaks its own compost rule (C-018); naming and step-reference errors.
 - Add winter and road right-of-way guidance, safety and cost.
 - Update pollutant removal (CWP 2007), the dead link and the scanned CAD figures.
@@ -66,17 +66,17 @@ for designers of roadside and site drainage and the agencies that mow and mainta
       [bioretention](../filtration/bioretention.md) and
       [regenerative conveyance](regenerative-conveyance.md). Dry and wet swales have no current
       section (C-118).
-    - :material-snowflake: **Winter:** widen the shoulder or set a snow shelf; expect sand and salt
+    - <span class="cr">:material-snowflake: **Winter:** widen the shoulder or set a snow shelf; expect sand and salt
       loads; use a liner or underdrain where salted runoff drains toward shallow groundwater or a
-      well. Cover DOT and city right-of-way practice. *(proposed addition)*
+      well. Cover DOT and city right-of-way practice.</span>
 
     **Design criteria**
 
     - Side slopes: open, C-036 (2:1 maximum, 4:1 preferred in 7.07; 4:1 in 5.02).
     - Reconcile the 18 in dam height, 9 in earth-dam ponding and 12 in average depth.
     - Media, stone and underdrain: [Underdrains, aggregates and media](../components/underdrains-media.md)
-      (diameter open, C-019). Pretreatment: [Pretreatment](../pretreatment/index.md) (open, C-005;
-      2016 text uses 0.1 in per impervious acre, credit up to 10% of WQv).
+      (diameter open, C-019). Pretreatment: {{ v('pretreat_forebay_pct_wqv') }} of the WQv from the
+      [pretreatment sizing table](../pretreatment/index.md#pretreatment-volume-by-downstream-practice) (replaces the 2016 text's 0.1 in per impervious acre; credit open, C-060).
     - :material-snowflake: **Winter:** rock check dams resist plow damage better than earth dams;
       size driveway culverts for ice and snow.
     - Safety: depth and side slopes next to sidewalks and driveways.

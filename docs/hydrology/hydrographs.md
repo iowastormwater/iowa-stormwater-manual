@@ -58,11 +58,15 @@ behind the NRCS method helps designers set up models correctly and reviewers che
     - The running header wrongly reads "C3-S6 Small Storm Hydrology" after the first page.
     - Cross-references to old routing and detention sections.
 
-    **Tools** *(proposed addition)*
+    <div class="cr" markdown>
+
+    **Tools**
 
     - Hyetograph-to-hydrograph animation for teaching.
 
-    **Winter** :material-snowflake: *(proposed addition)*
+    </div>
+
+    <span class="cr">**Winter** :material-snowflake:</span>
 
     - Note when a continuous or snowmelt model is warranted; link
       [winter](../planning/principles/winter.md).

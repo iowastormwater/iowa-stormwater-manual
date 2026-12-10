@@ -68,9 +68,9 @@ page, so the checklist and the text cannot disagree. Printable versions are list
     In 9.08-9.11, an Advisory tag marks something the designer is **advised to do**. Everywhere else, Advisory marks
     something to **avoid**. This web edition uses the 3.01 meaning (avoid) for the badge.
 
-    *Proposed convention for converted pages (needs committee approval):* where 9.08-9.11 used Advisory for advice,
+    <span class="cr">On converted pages, where 9.08-9.11 used Advisory for advice,
     show the item without a badge, or with Ideal if it is a recommended best practice, and say so in a note on that
-    page. The committee should confirm this.
+    page.</span>
 
 !!! info "Checklists in the original sections do not always match the text"
 

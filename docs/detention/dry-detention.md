@@ -14,10 +14,10 @@ This page covers two variants that share the same layout, construction and maint
 - **Traditional dry detention** controls only the peak flow of moderate and large storms (in the past, usually the
   100-year storm). It has no water quality features and no extended detention of small storms, so it cannot meet the
   water quality or channel protection criteria on its own.
-- **Extended dry detention (dry ED)** adds a small first outlet stage that releases the channel protection volume
+- <span class="cr">**Extended dry detention (dry ED)** adds a small first outlet stage that releases the channel protection volume
   (CPv, the {{ v('cpv_storm_return_yr') }}, 24-hour storm) slowly, over at least {{ v('cpv_drawdown_min_hr') }}. It
   still does not capture and clean runoff to meet the water quality volume (WQv). **Extended detention is the variant
-  to use for new basins**, unless the CPv is already met upstream. *(proposed addition)*
+  to use for new basins**, unless the CPv is already met upstream.</span>
 
 Where the variants differ, this page says so with a **Traditional** or **Extended** label.
 
@@ -36,7 +36,7 @@ Where the variants differ, this page says so with a **Traditional** or **Extende
     | **Site limits** | No soil or size limits, but steady base flow (sump pumps, high groundwater) makes a dry floor hard to keep. Room for storage: often {{ v('db_dry_storage_pct_da') }} of the drainage area. Avoid floodplains. |
     | **Relative cost** | Not stated in 9.09 or 9.10. See [Cost](#cost). |
     | **Maintenance effort** | Moderate. Three years of establishment care for native plantings, then inspections at least yearly, forebay cleanout, debris removal and mowing or burning. |
-    | **Winter performance** | Basins are common snow storage sites. Meltwater carries winter sand and chloride; the low zone must tolerate salt and wet soil. Ice can block small CPv orifices. *(proposed addition)* |
+    | **Winter performance** | <span class="cr">Basins are common snow storage sites. Meltwater carries winter sand and chloride; the low zone must tolerate salt and wet soil. Ice can block small CPv orifices.</span> |
 
 ## When to use it
 
@@ -76,10 +76,9 @@ Where the variants differ, this page says so with a **Traditional** or **Extende
 - **Existing wetlands:** disturbing existing, working wetlands to build a stormwater practice is strongly discouraged
   and may not be permitted. Screen the site with National Wetland Inventory maps, then have the wetlands delineated
   and checked for jurisdictional status during preliminary design. <span class="em em-essential">Essential</span>
-- :material-snowflake: **Winter:** decide at the start whether the basin will take plowed snow. If it will, give it a
+- <span class="cr">:material-snowflake: **Winter:** decide at the start whether the basin will take plowed snow. If it will, give it a
   dedicated pad above the CPv high water, away from the outlet, forebays and the wet mesic planting zone, with a
-  maintenance path to it. See [Winter operations and low-salt design](../planning/principles/winter.md).
-  *(proposed addition)*
+  maintenance path to it. See [Winter operations and low-salt design](../planning/principles/winter.md).</span>
 
 ### Special cases
 
@@ -203,7 +202,7 @@ Without pretreatment, sediment settles across the basin and storage shrinks. Des
 species take hold where sediment builds up. A forebay keeps sediment in one place where it is easier to remove.
 
 - Put sediment forebays (or equivalent pretreatment) at every point of concentrated inflow. Size pretreatment to hold
-  {{ v('pretreat_dry_basin_pct_wqv') }} of the WQv. Pretreatment is needed **even when the basin is not managing the
+  {{ v('pretreat_dry_basin_pct_wqv') }} of the WQv (see the [pretreatment sizing table](../pretreatment/index.md#pretreatment-volume-by-downstream-practice)). Pretreatment is needed **even when the basin is not managing the
   WQv**. It may be left out for parts of the watershed that already pass through adequate pretreatment or a water
   quality practice upstream. <span class="em em-essential">Essential</span>
 - Pretreatment may also be left out where a drainage area entering the basin is less than
@@ -217,8 +216,7 @@ species take hold where sediment builds up. A forebay keeps sediment in one plac
 !!! info "Threshold for leaving out pretreatment"
 
     9.09 and 9.11 use 0.50 acres; 9.08 (wetlands) uses 0.25 acres. The value shown comes from the design values
-    register and is under review (contradictions register C-031). The pretreatment volume is also under review
-    (C-005).
+    register and is under review (contradictions register C-031).
 
 When forebays are used:
 
@@ -233,9 +231,8 @@ When forebays are used:
 - Check inflow and outflow velocities so they will not cause erosion. <span class="em em-essential">Essential</span>
 - Provide a way to dewater the forebay for sediment removal (a gated or valved drawdown pipe, a wet well for a
   temporary pump, or similar). <span class="em em-target">Target</span>
-- :material-snowflake: **Winter:** forebays catch much of the sand and grit spread on streets and parking lots in
-  winter. Size the sediment storage and plan the cleanout schedule for it, and keep snow piles out of the forebay.
-  *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** forebays catch much of the sand and grit spread on streets and parking lots in
+  winter. Size the sediment storage and plan the cleanout schedule for it, and keep snow piles out of the forebay.</span>
 
 !!! note "Construction sediment"
 
@@ -269,9 +266,9 @@ When forebays are used:
 - Use a slope of at least {{ v('db_pilot_slope_min_pct') }} (infiltration trenches with subdrains may be flatter), with
   side slopes as detailed. Make the channel only as deep as needed for daily base flow, so storm flows spread across
   the floor quickly. <span class="em em-target">Target</span>
-- :material-snowflake: **Winter:** a shallow, vegetated or stone channel is less likely to be blocked by ice than a
+- <span class="cr">:material-snowflake: **Winter:** a shallow, vegetated or stone channel is less likely to be blocked by ice than a
   narrow pipe. Where base flow continues in winter, expect icing at the outlet and keep the CPv orifice protected (see
-  [Outlet structure](#outlet-structure)). *(proposed addition)*
+  [Outlet structure](#outlet-structure)).</span>
 
 <figure markdown>
   ![Three cross-sections of pilot channel options: an infiltration trench with filter aggregate over storage aggregate and an 8-inch subdrain; a wet swale 1 ft deep and 4 ft wide with 4:1 slopes; and articulated concrete mats 1 ft deep, 12 to 14 ft wide with 3:1 slopes.](../assets/images/detention/dry-detention/pilot-channels-1.png){ loading=lazy }
@@ -337,10 +334,9 @@ Outlet design (orifices, weirs, risers, trash racks and the multi-stage structur
 - **Extended:** a perforated pipe subdrain for the pilot channel can connect to the outlet structure, with an optional
   1 in or 3 in clean aggregate filter around the low-flow inlet. Position the structure in the slope where possible,
   for appearance.
-- :material-snowflake: **Winter:** small CPv openings can freeze shut or be blocked by ice and frozen debris. Place the
+- <span class="cr">:material-snowflake: **Winter:** small CPv openings can freeze shut or be blocked by ice and frozen debris. Place the
   low-flow inlet where it is not buried by plowed snow, protect it with a grate that sheds ice, and check it after
-  thaws. A blocked CPv stage fills the basin with meltwater and leaves the floor saturated into spring.
-  *(proposed addition)*
+  thaws. A blocked CPv stage fills the basin with meltwater and leaves the floor saturated into spring.</span>
 
 <figure markdown>
   ![Cutaway of a multi-stage outlet structure in a basin side slope: the lowest stage is a Hickenbottom or perforated pipe inlet in filter aggregate feeding a small-diameter CPv pipe; higher stages are weirs or openings in the structure with a grate above; the primary spillway pipe leaves the bottom; notes cover an optional threaded cap with a centre-drilled hole when the CPv orifice must be under 4 inches, an optional orifice plate, and a perforated subdrain for the pilot channel.](../assets/images/detention/dry-detention/multi-stage-outlet.png){ loading=lazy }
@@ -376,8 +372,8 @@ and 9.10.
   <span class="em em-essential">Essential</span>
 - Pipe conduits through the dam must include seepage control. Seepage along a pipe can erode the dam and, in extreme
   cases, breach it. Seepage collars have often proved ineffective. <span class="em em-essential">Essential</span>
-- :material-snowflake: **Winter:** do not store plowed snow on the dam crest or in the auxiliary spillway, where it
-  blocks the overflow during a rain-on-snow event. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** do not store plowed snow on the dam crest or in the auxiliary spillway, where it
+  blocks the overflow during a rain-on-snow event.</span>
 
 ### Outfalls
 
@@ -411,8 +407,8 @@ General guidance is on [Maintenance and ownership](../planning/principles/mainte
   paths and trails can serve both purposes.
 - Connect the path to a public or private road. Keep it entirely on property owned by the party responsible for
   maintenance, or in a recorded access easement.
-- :material-snowflake: **Winter:** if snow is stored in the basin, keep the path to the outlet structure clear so it
-  can be reached during thaws. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** if snow is stored in the basin, keep the path to the outlet structure clear so it
+  can be reached during thaws.</span>
 
 <figure markdown>
   ![Plan of a basin with a maintenance path around the rim reaching the forebays, auxiliary spillway, multi-stage outlet, dam embankment and outfall, and a cross-section of the path showing a 12 ft minimum width and an optional paved trail, with cross slope 8% maximum, 5% preferred and 1.5% for paved trails and drives.](../assets/images/detention/dry-detention/maintenance-path.png){ loading=lazy }
@@ -431,9 +427,8 @@ General guidance is on [Safety and access](../planning/principles/safety.md).
   <span class="em em-essential">Essential</span>
 - Pipe outfalls taller than {{ v('db_outfall_rail_height_in') }} may need a fence or railing to reduce fall risk.
   <span class="em em-essential">Essential</span>
-- :material-snowflake: **Winter:** ice on a dry basin floor after a thaw is thin and uneven, and snow piles can hide
-  the outlet structure. Signs about rapidly rising water (see [Signage](#signage)) also cover these hazards.
-  *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** ice on a dry basin floor after a thaw is thin and uneven, and snow piles can hide
+  the outlet structure. Signs about rapidly rising water (see [Signage](#signage)) also cover these hazards.</span>
 
 ## Sizing
 
@@ -722,10 +717,10 @@ Plant lists and seed mixes are on [Native landscaping and vegetation](../plannin
   toe of the embankment or the principal and emergency spillway structures. Roots damage them.
 - Where possible, keep existing healthy native trees in the buffer area during construction.
 - Over-compacted soils may need planting pits backfilled with looser topsoil for trees and shrubs.
-- :material-snowflake: **Winter:** choose salt-tolerant native species for the wet mesic zone and along the pilot
+- <span class="cr">:material-snowflake: **Winter:** choose salt-tolerant native species for the wet mesic zone and along the pilot
   channel and inlets, where salty meltwater collects. Do not plant the snow storage area with species that will be
   smothered or killed by salt and grit; a salt-tolerant turf or short grass mix is easier to restore each spring.
-  See [Winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+  See [Winter operations and low-salt design](../planning/principles/winter.md).</span>
 
 <figure markdown>
   ![Plan of a basin showing three zones: wet mesic zone on the low floor (native vegetation flooded during the CPv storm, preferred to be wet mesic but turf optional), and upland prairie zone on the upper slopes not flooded during the CPv storm.](../assets/images/detention/dry-detention/landscaping-zones.png){ loading=lazy }
@@ -770,9 +765,9 @@ to dry basins:
 9. **Landscaping.** Seedbed preparation, temporary and permanent seeding, plugs, shrubs and trees.
 10. **Establishment and maintenance period.** See [Operation and maintenance](#operation-and-maintenance).
 
-:material-snowflake: **Winter:** do not place or grade topsoil when it is frozen or saturated by snowmelt. If the
+<span class="cr">:material-snowflake: **Winter:** do not place or grade topsoil when it is frozen or saturated by snowmelt. If the
 basin will sit over winter before seeding, stabilize it with mulch or erosion control blanket and keep the temporary
-riser working. *(proposed addition)*
+riser working.</span>
 
 **Observation** (by the owner's representative, frequently)
 
@@ -855,9 +850,9 @@ or planting and quarterly visits for {{ v('db_establishment_yr') }}, with the mo
 | Repair undercut or eroded areas. | When observed |
 | Replace plants choked out by sediment. | Annually |
 | Turf areas: mow, control weeds, re-sod or re-seed. Native areas: mow annually or burn, control weeds and invasive species, re-plant or re-seed. | Routinely; native areas annually |
-| :material-snowflake: **Late fall:** clear leaves and debris from the CPv inlet and grates; mark the outlet, forebays and inlets so plow crews and snow piles avoid them. *(proposed addition)* | Before the first snow |
-| :material-snowflake: **Winter:** after thaws and rain on snow, check that the CPv stage is not blocked by ice or frozen debris; clear safely from the maintenance path. *(proposed addition)* | As needed |
-| :material-snowflake: **Spring:** remove winter sand and grit from forebays and the snow storage area; check salt damage in the wet mesic zone and re-seed with salt-tolerant species. *(proposed addition)* | After snowmelt |
+| <span class="cr">:material-snowflake: **Late fall:** clear leaves and debris from the CPv inlet and grates; mark the outlet, forebays and inlets so plow crews and snow piles avoid them.</span> | Before the first snow |
+| <span class="cr">:material-snowflake: **Winter:** after thaws and rain on snow, check that the CPv stage is not blocked by ice or frozen debris; clear safely from the maintenance path.</span> | As needed |
+| <span class="cr">:material-snowflake: **Spring:** remove winter sand and grit from forebays and the snow storage area; check salt damage in the wet mesic zone and re-seed with salt-tolerant species.</span> | After snowmelt |
 
 **Sediment disposal.** Sediment from basins that do not drain designated hotspots is not considered toxic or
 hazardous and can be land-applied or taken to a permitted landfill. Testing may be required where a hotspot land use
@@ -943,11 +938,15 @@ that were never attached; contradictions register C-116.)
 - [ ] Outside the 100-year floodplain, or an allowed exception; stream migration buffer provided.
 - [ ] Party responsible for maintenance named; establishment contract for native plantings.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] Snow storage location decided; if in the basin, above the CPv high water and away from the outlet, forebays and spillway.
 - [ ] Salt-tolerant species in the wet mesic zone and near inlets.
 - [ ] CPv inlet protected from ice and snow piles; winter checks in the maintenance plan.
+
+</div>
 
 ## References
 

@@ -22,7 +22,7 @@ observation and record-drawing items and links here for the rest.
     | **Who observes** | A designated representative of the owner, on a frequent basis. Qualified personnel for SWPPP inspections. |
     | **Finish** | Remove construction sediment, survey and record as-built elevations, walk through, punch list, letter of acceptance. |
     | **Then** | Establish vegetation over {{ v('sh_establishment_years') }}. See [Maintenance and ownership](maintenance.md#vegetation-establishment-years-1-to-3). |
-    | **Winter** | Frozen or wet soils, snow piles and early-spring melt are the biggest risks to new practices. *(proposed addition)* |
+    | **Winter** | <span class="cr">Frozen or wet soils, snow piles and early-spring melt are the biggest risks to new practices.</span> |
 
 ## Plan for construction during design
 
@@ -32,10 +32,10 @@ observation and record-drawing items and links here for the rest.
 - Put the practice-specific sequence, the protection measures, the observation items and the record-drawing items
   in the construction documents. Where native vegetation is specified, include an establishment and maintenance
   contract (see [Establishment period](#establishment-period)).
-- :material-snowflake: **Winter:** Show on the plans where snow will be stored during and after construction, and
+- <span class="cr">:material-snowflake: **Winter:** Show on the plans where snow will be stored during and after construction, and
   keep those areas off practices and their pretreatment. If the schedule may run into late fall, say in the
   documents how practices will be protected over winter and when final grading, media placement and seeding will be
-  finished. *(proposed addition)*
+  finished.</span>
 
 ## Permits: SWPPP and NPDES General Permit No. 2
 
@@ -87,7 +87,7 @@ facilities and concrete washout containment.
   in. It reduces the suspended sediment washed downstream during grading, until finished grades are stabilized with
   permanent vegetation.
 
-:material-snowflake: **Winter:** *(proposed addition)*
+<span class="cr">:material-snowflake: **Winter:**</span>
 
 - Disturbed areas left over winter erode most during spring melt. Before freeze-up, stabilize exposed soil with
   mulch, RECPs or a dormant seeding as the SWPPP allows.
@@ -132,14 +132,14 @@ permanent vegetation**. During construction, runoff carries far more sediment. P
 - Protect permeable pavement from tracked or washed sediment. Do not store materials, including landscaping
   materials and mulch, on or near it. (7.04)
 - Do not move, grade or place wet topsoil. (9.09-9.11)
-- Mark infiltration areas on the plans and fence them off with the construction limit fence before grading begins,
-  so they are not driven on or used for stockpiles. *(proposed addition)*
-- Do not use an infiltration or filtration area as a temporary sediment basin, unless the plans call for it to be
-  excavated to final grade and restored after the site is stabilized. *(proposed addition)*
-- :material-snowflake: **Winter:** Do not place, compact or grade topsoil, bioretention media or aggregate when it is
+- <span class="cr">Mark infiltration areas on the plans and fence them off with the construction limit fence before grading begins,
+  so they are not driven on or used for stockpiles.</span>
+- <span class="cr">Do not use an infiltration or filtration area as a temporary sediment basin, unless the plans call for it to be
+  excavated to final grade and restored after the site is stabilized.</span>
+- <span class="cr">:material-snowflake: **Winter:** Do not place, compact or grade topsoil, bioretention media or aggregate when it is
   frozen. Do not push or store snow on infiltration areas, bioretention, permeable pavement or their pretreatment,
   during construction or after. Snow piles compact soil, and their melt carries sand, sediment and salt into the
-  practice. *(proposed addition)*
+  practice.</span>
 
 See also [Soil health and soil quality restoration](../soil-health.md) and the
 [site evaluation for infiltration](../../infiltration/site-evaluation.md).
@@ -171,9 +171,9 @@ stages (9.09-9.11):
       seedbed and sow a temporary cover crop first. Permanent seeding rates may need to be increased when seeding
       over RECPs and TRMs. (5.04)
     - Seed within the seeding dates in the specifications.
-    - :material-snowflake: **Winter:** In late fall, use a dormant seeding or temporary stabilization rather than
+    - <span class="cr">:material-snowflake: **Winter:** In late fall, use a dormant seeding or temporary stabilization rather than
       leaving soil bare until spring. In areas that will receive salty runoff or snowmelt, use the salt-tolerant
-      plants listed for that zone; see [Native landscaping and vegetation](../vegetation.md). *(proposed addition)*
+      plants listed for that zone; see [Native landscaping and vegetation](../vegetation.md).</span>
 10. **Establishment and maintenance period.** Control weeds, reseed and control invasive species until the permanent
     vegetation is established. See [Establishment period](#establishment-period).
 
@@ -246,9 +246,9 @@ information to confirm the practice still meets its requirements. (9.13)
   manufacturer recommends. (6.03)
 - **Hand over** the record drawings and the maintenance plan to the owner. See
   [Maintenance and ownership](maintenance.md).
-- :material-snowflake: **Winter:** If a practice is accepted in late fall or winter, schedule the final inspection
+- <span class="cr">:material-snowflake: **Winter:** If a practice is accepted in late fall or winter, schedule the final inspection
   of vegetation, erosion and settlement for after the spring thaw, and keep construction-phase protection in place
-  until then. *(proposed addition)*
+  until then.</span>
 
 ## Establishment period
 
@@ -274,7 +274,7 @@ Use this list with the practice page's own items.
 - [ ] Record drawings and maintenance plan handed to the owner; diversions reconnected.
 - [ ] Establishment contract in place where native vegetation is specified.
 - [ ] Notice of Discontinuation recommended after final stabilization (General Permit No. 2 sites).
-- [ ] :material-snowflake: Snow storage shown on plans, away from practices; practices protected over winter. *(proposed addition)*
+- <span class="cr">[ ] :material-snowflake: Snow storage shown on plans, away from practices; practices protected over winter.</span>
 
 ## References
 

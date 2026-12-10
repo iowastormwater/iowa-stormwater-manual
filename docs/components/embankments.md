@@ -115,10 +115,10 @@ inlet channel, a level control section and an exit channel.
 
 9.04 does not define a "major" structure. *(Question for the committee.)*
 
-- :material-snowflake: **Winter:** Snowmelt and rain on frozen ground can produce large runoff volumes while the
+- <span class="cr">:material-snowflake: **Winter:** Snowmelt and rain on frozen ground can produce large runoff volumes while the
   principal outlet is partly blocked by ice. This is one of the "outlet not working as designed" cases the auxiliary
   spillway exists for. Keep the spillway free of plowed snow piles, fences and stored material, and check armoring for
-  frost heave each spring. *(proposed addition)*
+  frost heave each spring.</span>
 
 ## Seepage control along pipes
 
@@ -184,8 +184,7 @@ worth confirming with DNR staff.
       ("wetland primarily created through excavation"). The dry detention example also quotes "42.0 acre-feet" for a
       basin it calculates as 27.75 ac-ft (C-079). The correct figures are on those practice pages.
 
-!!! note "Proposed addition (not in the source sections)"
-
+!!! note cr "Additional guidance"
     Technical Bulletin 16 dates from 1990 and the FEMA conduit manual from 2005. The committee may want to confirm the
     current DNR dam safety guidance and permit form, and list any updated federal guidance (C-067 tracks the old 2009
     threshold that these sections replace). A simple online **dam permit screener** built from the table above is
@@ -230,7 +229,7 @@ For embankments and spillways:
   slumping, seepage or wet spots on the downstream face, tunneling along pipes, and woody growth.
 - Remove woody vegetation within {{ v('no_woody_veg_from_toe_ft') }} of the toe and the spillway structures.
 - Keep the auxiliary spillway and its downstream path clear of fences, structures and stored material.
-- Fill animal burrows in the embankment promptly. *(proposed addition)*
+- <span class="cr">Fill animal burrows in the embankment promptly.</span>
 - As-built records should include the top elevation and width of the dam crest and the auxiliary spillway crest
   elevation, confirmed by survey.
 
@@ -258,9 +257,13 @@ For embankments and spillways:
 - [ ] No woody vegetation within {{ v('no_woody_veg_from_toe_ft') }} of the toe and spillway structures.
 - [ ] Basin outside the 100-year flood plain, or one of the listed exceptions applies and flood plain permits are addressed.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] Spillway and overflow path kept free of snow storage; spring inspection for frost heave and ice damage.
+
+</div>
 
 ## References
 

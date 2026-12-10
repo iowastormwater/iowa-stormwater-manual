@@ -62,8 +62,8 @@ regional facilities and waivers.
 ??? info "Detailed notes for the writers"
     **Why problems happen**
 
-    - Interactive demonstration: two hydrographs; slide the detention release time and watch the
-      combined peak rise or fall. *(proposed addition)*
+    - <span class="cr">Interactive demonstration: two hydrographs; slide the detention release time and watch the
+      combined peak rise or fall.</span>
     - Volume reduction (recharge and infiltration practices, soil quality restoration) fixes the
       volume problem most directly. Link [credits](credits.md).
 
@@ -72,16 +72,15 @@ regional facilities and waivers.
     - 1.04 (2024) waives the analysis if all storms through the 100-year are held below
       natural-condition rates. 1.05 (2020) says it "may not be required" if CPv is met and Qp and Qf
       are below CN {{ v('natural_cn_local_cap', 'value') }} natural rates.
-    - Screening triggers, for example a site that drains to a stream with a large upstream area,
-      known downstream flooding, or a local master plan. *(proposed addition; committee choice)*
+    - <span class="cr">Screening triggers, for example a site that drains to a stream with a large upstream area,
+      known downstream flooding, or a local master plan.</span>
 
     **Modeling**
 
     - HEC-HMS, WinTR-20, SWMM or equivalent; a time step of {{ v('time_step_small_min') }} for small
       subareas; routing per [channel routing](../components/channel-routing.md). Tc accuracy matters
       more than CN for timing.
-    - Tools: a "10% point finder" and a junction comparison worksheet (pre vs post peaks, pass/fail).
-      *(proposed addition)*
+    - <span class="cr">Tools: a "10% point finder" and a junction comparison worksheet (pre vs post peaks, pass/fail).</span>
 
     **Options if peaks increase**
 
@@ -89,12 +88,16 @@ regional facilities and waivers.
       conveyance improvements with the local government; flow easements to the 10% point; regional
       detention or a fee in lieu.
 
-    **Cross-cutting** *(proposed additions)*
+    <div class="cr" markdown>
+
+    **Cross-cutting**
 
     - :material-snowflake: **Winter:** spring snowmelt on frozen ground is an Iowa downstream flood
       driver and is not captured by single-event design storms.
     - Larger storms: link [larger storms and changing rainfall](../planning/principles/larger-storms.md).
     - Submittal checklist in the [stormwater management plan](../plans/stormwater-management-plan.md).
+
+    </div>
 
     **Cleanup**
 

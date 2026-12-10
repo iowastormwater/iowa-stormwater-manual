@@ -54,11 +54,15 @@ state. Designers use it to set up models; reviewers use it as a checklist.
   distributions (confirm with NRCS Iowa).
 
 ??? info "Detailed notes for the writers"
-    **Which program fits** *(proposed addition)*
+    <div class="cr" markdown>
+
+    **Which program fits**
 
     - WinTR-55 for simple sites within its limits; WinTR-20 or HEC-HMS for larger or multi-pond
       systems; SWMM or HEC-HMS for continuous simulation, systems over 1 square mile and regional
       detention; 2-D models for complex overland flow. Include commercial packages built on these.
+
+    </div>
 
     **Routing**
 
@@ -66,18 +70,22 @@ state. Designers use it to set up models; reviewers use it as a checklist.
       [channel routing](../components/channel-routing.md) and the
       [downstream assessment](downstream-assessment.md), which uses the same models.
 
-    **Credits in models** *(proposed addition)*
+    <div class="cr" markdown>
+
+    **Credits in models**
 
     - How to enter SQR curve numbers, disconnection, preserved areas, tree credits and
       volume-reduction practices in each program, so credits from the [credits](credits.md) page carry
       into the detention model.
+
+    </div>
 
     **Submittals**
 
     - Version, settings table, subarea map, input tables, results for each design storm. Link the
       [stormwater management plan](../plans/stormwater-management-plan.md).
 
-    **Winter** :material-snowflake: *(proposed addition)*
+    <span class="cr">**Winter** :material-snowflake:</span>
 
     - Event models do not represent snowmelt or frozen ground. Continuous SWMM or HEC-HMS with
       snowmelt can.

@@ -23,7 +23,7 @@ The same format also serves agencies that review projects for grant funding.
     | **Contents** | Ten parts (I to X), up to 19 standard tables, and appendices A to K. See [Plan contents](#plan-contents). |
     | **Template** | [Download the SWMP template (Word)](https://www.iowadnr.gov/media/7418/download), Iowa DNR, 2020. |
     | **Does not replace** | Other federal, state or local permits: dam construction, floodplain, NPDES, local construction site erosion and sediment control (COSESCO), Section 404 and others. |
-    | **Winter** | Not covered in 1.05. This page adds snow storage, salt-sensitive practices and winter maintenance as plan items. *(proposed addition)* |
+    | **Winter** | <span class="cr">Not covered in 1.05. This page adds snow storage, salt-sensitive practices and winter maintenance as plan items.</span> |
 
 ## Preparing and reviewing the plan
 
@@ -239,8 +239,7 @@ Use them to calculate the allowable release rate (Part V.C; details in Appendix 
 **H. Other site issues.** Other sensitive resources, water quality issues or downstream conveyance limits considered in
 the design.
 
-!!! note "Proposed addition (not in 1.05): natural resource inventory"
-
+!!! note cr "Natural resource inventory"
     1.04 (2024) asks for a **natural resource inventory** early in design, but 1.05 (2020) has no place for it. Part III
     is the natural home: soils, slopes, wetlands, floodplains, streams and their past paths, existing woodland and
     prairie, and cultural resources. DNR's Natural Resource Inventory example maps (file 7415) show what to collect.
@@ -252,9 +251,9 @@ the design.
 the curve numbers for open space (see [Soil health](../planning/soil-health.md)). Details in Appendices A and E.
 Complete Table 1.05-3.7, one per watershed where needed.
 
-- :material-snowflake: **Winter:** Show where plowed snow will be stored and where its meltwater goes. Keep snow
+- <span class="cr">:material-snowflake: **Winter:** Show where plowed snow will be stored and where its meltwater goes. Keep snow
   storage off stormwater practices that are damaged by sand or salt, and say which practices are salt-sensitive. See
-  [Winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+  [Winter operations and low-salt design](../planning/principles/winter.md).</span>
 
 ??? info "Table 1.05-3.7. Proposed site conditions"
 
@@ -269,8 +268,7 @@ Complete Table 1.05-3.7, one per watershed where needed.
     | Curve number (or other loss parameter) | | | |
     | Time of concentration | min | | |
 
-!!! note "Proposed addition (not in 1.05): soil management plan"
-
+!!! note cr "Soil management plan"
     1.04 (2024) and 3.01 ask for a **soil management plan** showing which areas are protected and how disturbed soils
     are restored. 1.05 has no appendix for it. Add it as an appendix (or attach it to Appendix A, where the open-space
     curve numbers are justified). See [Soil health and soil quality restoration](../planning/soil-health.md).
@@ -366,8 +364,8 @@ Appendix B.
 ([Water quality volume](../hydrology/water-quality-volume.md)). If the same practices serve Rev, refer to Part VI.A.
 Complete Table 1.05-3.14. Details in Appendix B.
 
-- :material-snowflake: **Winter:** Note which water quality practices receive plowed snow or salty runoff, and how they
-  are protected (salt-tolerant plants, pretreatment for winter sand, low-salt maintenance). *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Note which water quality practices receive plowed snow or salty runoff, and how they
+  are protected (salt-tolerant plants, pretreatment for winter sand, low-salt maintenance).</span>
 
 ??? info "Tables 1.05-3.13 and 1.05-3.14. Rev and WQv summaries"
 
@@ -491,11 +489,10 @@ Anything else relevant, including a summary of past studies used as a basis for 
 | **G. Wetland information** | National Wetlands Inventory map, wetland delineation report or similar. |
 | **H. Floodplain maps** (if needed) | FIRM excerpt if the site is in a Special Flood Hazard Area. Historic aerial photos used to evaluate stream migration. |
 | **I. Permit documentation** | Evidence that required federal or state permits (floodplain, dam construction, Section 404) are being pursued or have been obtained. See [Regulations and permits](../stormwater-in-iowa/regulations.md). |
-| **J. Maintenance plan** | Maintenance plans for the BMPs, as the jurisdiction or funding source requires. See [Maintenance and ownership](../planning/principles/maintenance.md). :material-snowflake: **Winter:** include winter tasks: snow storage locations, spring sediment cleanout, outlet ice checks and the salt-reduction practices the owner will follow. *(proposed addition)* |
+| **J. Maintenance plan** | <span class="cr">Maintenance plans for the BMPs, as the jurisdiction or funding source requires. See [Maintenance and ownership](../planning/principles/maintenance.md). :material-snowflake: **Winter:** include winter tasks: snow storage locations, spring sediment cleanout, outlet ice checks and the salt-reduction practices the owner will follow.</span> |
 | **K. Past related studies** | PDF copies of past studies used as a basis for the SWMP. |
 
-!!! note "Proposed addition (not in 1.05): minimum content of the maintenance plan"
-
+!!! note cr "Minimum content of the maintenance plan"
     1.05 asks only that a maintenance plan be attached. A minimum list would make plans easier to review: the
     responsible party and contact, legal access, an inspection and maintenance schedule for each practice, the
     winter items above, sediment disposal, and how records are kept. The shared list belongs on
@@ -516,7 +513,7 @@ should:
 5. Set finished floor or minimum protection elevations for structures or lots near regulatory floodplains or projected
    100-year high water.
 6. Show and label Special Flood Hazard Area boundaries from the FIRM.
-7. :material-snowflake: Show snow storage areas on the site or grading plan. *(proposed addition)*
+7. <span class="cr">:material-snowflake: Show snow storage areas on the site or grading plan.</span>
 
 ## Template
 

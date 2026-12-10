@@ -109,15 +109,15 @@ soil is exposed.
 Lay out the site with fewer and smaller driveways, parking areas and streets, and more open space. Where paving cannot
 be avoided, consider [permeable pavement](../infiltration/permeable-pavement.md).
 
-Curbed streets carry their runoff straight to the storm sewer, and lot-level measures such as
+<span class="cr">Curbed streets carry their runoff straight to the storm sewer, and lot-level measures such as
 [disconnection](../site-design/disconnection.md) do not reach it. Plan where street runoff will be treated early:
 curb-cut bioretention or tree trenches along the street, swales where streets have no curb, or a pond or wetland
-downstream. *(proposed addition)*
+downstream.</span>
 
-- :material-snowflake: **Winter:** Every square foot of pavement left out is a square foot that does not need plowing
+- <span class="cr">:material-snowflake: **Winter:** Every square foot of pavement left out is a square foot that does not need plowing
   or salting. Plan snow storage areas in the concept layout: on pervious ground that can take salty meltwater, away
   from stormwater practices, wells, streams and buffers. Narrower streets and smaller lots also cut salt use. See
-  [Winter operations and low-salt design](principles/winter.md). *(proposed addition)*
+  [Winter operations and low-salt design](principles/winter.md).</span>
 
 ### 6. Choose and size practices early
 
@@ -145,12 +145,11 @@ more rain than lawns on graded soil. They also give habitat, shade and space for
 - Protect preserved areas during construction with fencing and keep equipment, stockpiles and traffic out. See
   [Construction and protection](principles/construction.md).
 - Keep preserved areas in easements, outlots or common areas so they stay natural after the site is sold.
-- Credit methods for preserved natural areas, timber stand improvement and tree planting are proposed on the
-  [Site design practices](../site-design/index.md) pages, for committee review. All credit rules are summarized on
+- Credit methods for preserved natural areas, timber stand improvement and tree planting are on the
+  [Site design practices](../site-design/index.md) pages. All credit rules are summarized on
   [Credits for site design](../hydrology/credits.md).
 
-!!! note "Proposed addition (not in 1.04)"
-
+!!! note cr "Additional guidance"
     1.04 lists preserving woodland, savanna, prairie remnants and wetlands as part of the natural resource inventory
     but does not give protection requirements or credits. The protection items above (fencing, easements) are
     proposed, pending the committee's credit methods.
@@ -177,7 +176,7 @@ See [Cost and life-cycle](principles/cost.md).
 - [ ] Impervious area minimized; permeable pavement considered where paving is needed.
 - [ ] Practices chosen and preliminarily sized, with space and maintenance access reserved.
 - [ ] Runoff treated close to the source, with a treatment train and a named maintenance party.
-- [ ] Snow storage areas located away from practices, buffers and streams. *(proposed addition)*
+- <span class="cr">[ ] Snow storage areas located away from practices, buffers and streams.</span>
 
 ## Related pages
 

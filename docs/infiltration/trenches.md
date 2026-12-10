@@ -40,7 +40,8 @@ reviewers and owners who inspect and maintain them.
   {{ v('infil_drawdown_max_hr') }} (open, C-014).
 - Depth 3-8 ft; stone 1-3 in, porosity {{ v('stone_porosity') }} (open, C-015); 4-6 in sand bottom;
   geotextile on sides; 4-6 in observation well; 20-25 ft grass buffer (2009 text).
-- Pretreatment amount is open (C-005); the 2009 text required 25% of WQv.
+- Pretreatment: {{ v('pretreat_forebay_pct_wqv') }} of the WQv from the
+  [pretreatment sizing table](../pretreatment/index.md#pretreatment-volume-by-downstream-practice) (the 2009 text required 25%).
 - Cold weather: sand clogs trenches, salt reaches groundwater; keep the surface free of compacted
   snow and build partly below the frost line (2009 text).
 
@@ -49,7 +50,7 @@ reviewers and owners who inspect and maintain them.
 - **Lead priority (7.05).** Convert to the new format with emphasis tags.
 - Fix the equation and example errors (C-085) and add the safety factor to the example.
 - Link screening, pretreatment and stone specs instead of restating them; resolve C-001, C-002,
-  C-005, C-014, C-015 and C-017.
+  C-014, C-015 and C-017.
 - Add a construction sequence and acceptance testing, cost, safety, dry wells and chambers, and
   winter and chloride guidance.
 - Replace 1987-1992 pollutant data with International Stormwater BMP Database summaries.
@@ -58,10 +59,10 @@ reviewers and owners who inspect and maintain them.
 ??? info "Detailed notes for the writers"
     Tag each criterion with an [emphasis level](../about/emphasis-levels.md).
 
-    **When to use it.** Link screening and setbacks to
+    <span class="cr">**When to use it.** Link screening and setbacks to
     [Site evaluation and soil testing](site-evaluation.md) instead of restating them. Chambers link
     to [Underground detention](../detention/underground.md). :material-snowflake: Keep snow
-    storage downslope or on vegetated ground; chloride passes straight through. *(proposed addition)*
+    storage downslope or on vegetated ground; chloride passes straight through.</span>
 
     **Design criteria.**
 

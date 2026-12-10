@@ -37,9 +37,9 @@ infiltrates.
   9.09, 2019). 7.02 lists 250 ft and 1,000 ft; resolved by the lead's rule.
 - Setbacks from septic systems {{ v('setback_septic_ft') }} and surface water
   {{ v('setback_surface_water_ft') }}.
-- Proposed (needs committee approval): karst exclusion {{ v('karst_setback_upslope_ft') }} upslope and
+- <span class="cr">Karst exclusion {{ v('karst_setback_upslope_ft') }} upslope and
   {{ v('karst_setback_downslope_ft') }} downslope of sinkholes; remediation site exclusion
-  {{ v('remediation_site_exclusion_ft') }}, or use lined practices.
+  {{ v('remediation_site_exclusion_ft') }}, or use lined practices.</span>
 - 3.01 (2019) cautions against recharge infiltration in karst, contaminated soils and high
   groundwater, but gives no screening procedure. No current chapter discusses chloride reaching
   groundwater.
@@ -62,8 +62,8 @@ infiltrates.
 
     **Siting**
 
-    - Wellhead and source water protection areas: check the local source water protection plan and
-      DNR data before infiltrating. *(proposed addition)*
+    - <span class="cr">Wellhead and source water protection areas: check the local source water protection plan and
+      DNR data before infiltrating.</span>
 
     **Hotspots**
 
@@ -85,10 +85,14 @@ infiltrates.
       [site evaluation](../../infiltration/site-evaluation.md). This page covers when deeper
       investigation is needed: karst, shallow bedrock, mounding under large practices.
 
-    **Mounding and basements** *(proposed addition)*
+    <div class="cr" markdown>
+
+    **Mounding and basements**
 
     - When to check mounding under large infiltration practices; foundation setbacks and liners near
       basements.
+
+    </div>
 
 ## Related pages
 

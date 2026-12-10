@@ -177,7 +177,7 @@ TR55.UI.siteCreditsHtml = function (key) {
     '<div class="form-row">' +
       '<div class="form-group" style="flex:1"><label for="' + id('pretree') + '">Preserved existing trees</label>' +
         '<input type="number" id="' + id('pretree') + '" value="0" min="0" step="1">' +
-        '<div class="hint">Not inside a credited natural area. <a href="../../site-design/trees/#preserved-trees-proposed" target="_top">Trees</a></div></div>' +
+        '<div class="hint">Not inside a credited natural area. <a href="../../site-design/trees/#preserved-trees" target="_top">Trees</a></div></div>' +
       '<div class="form-group" style="flex:1.2"><label for="' + id('disc-imp') + '">Roofs and pavement disconnected (sf)</label>' +
         '<input type="number" id="' + id('disc-imp') + '" value="0" min="0" step="100"></div>' +
       '<div class="form-group" style="flex:1.2"><label for="' + id('disc-recv') + '">Restored soil receiving it (ac)</label>' +
@@ -1273,7 +1273,7 @@ TR55.UI.computeWQ = function (entries) {
       if (d > maxDepth) maxDepth = d;
     });
     e.sqrMaxDepth = maxDepth;
-    e.sqrStorageIn = TR55.WQ.topsoilCapacityPerInch() * maxDepth;
+    e.sqrStorageIn = TR55.WQ.topsoilStorageIn(maxDepth);
     // Effective impervious % driving the required volumes (with the C5-S6
     // open-space rule) vs the plain hard-surface %, to explain the requirement.
     e.wqvImpPct = TR55.WQ.wqvImperviousFraction(e.params.subareas || []);
@@ -1453,7 +1453,7 @@ TR55.UI.buildPracticesResults = function (posts) {
       if (r.capped) notes.push('Pretreatment: credit capped at ' + m.pretreatCapPct + '% of its WQv.');
       if (r.targetMet) notes.push('Keeps the full ' + tName + ' of its area, so the WQv of its area is met.');
       if (r.belowMin) notes.push('Treats less than ' + m.minTreatmentPct + '% of its WQv. The IDALS spreadsheets give ' +
-        'no credit below this (spreadsheet rule, pending committee review).');
+        'no credit below this. Whether this earns credit is a local decision; check local codes.');
       html += '<tr><td>' + r.row + '</td><td class="td-left"><a href="' + r.url + '" target="_top">' + r.label + '</a></td>' +
         '<td>' + f(r.area, 2) + '</td><td>' + f(r.impPct, 0) + '%</td><td>' + f(r.wqv, 0) + '</td>' +
         '<td>' + f(r.upstreamTreated, 0) + '</td><td>' + f(r.volume, 0) + '</td>' +
@@ -1557,8 +1557,8 @@ TR55.UI.buildWQSection = function (entries, ref, posts) {
         (e.infil.treeCf > 0 ? '; trees still provide ' + fmt(e.infil.treeCf, 0) + ' cf' : '');
     });
     html += '<p class="hint" style="margin-top:4px">Soil-restoration storage (' + t.texture +
-      ', ' + t.somPercent + '% organic matter, ' + fmt(capIn, 3) +
-      '&Prime; per inch of topsoil; ISWMM Table C5-S6-6/8). ' + crNotes.join('; ') + '.</p>';
+      ', ' + t.somPercent + '% organic matter, about ' + fmt(capIn, 2) +
+      '&Prime; per inch of topsoil; profile totals as in ISWMM Table C5-S6-6/8). ' + crNotes.join('; ') + '.</p>';
   }
 
   // --- Performance view: curve-number runoff vs pre-development -----------
@@ -1827,7 +1827,7 @@ TR55.UI.buildWorkedExample = function () {
   var wqvReq = TR55.WQ.requiredVolume({ totalArea: area, subareas: subs }, wqvD);
   var wqvReqUn = TR55.WQ.requiredVolume({ totalArea: area, subareas: subsUn }, wqvD);
   var perInch = TR55.WQ.topsoilCapacityPerInch();
-  var storeIn = perInch * 8;
+  var storeIn = TR55.WQ.topsoilStorageIn(8);
   var reserve = cfg.topsoil.directRainfallInches;
   var infil = TR55.WQ.infiltrationProvided({ totalArea: area, subareas: subs }, 0);
   var wqvNeed = Math.max(0, wqvReq - infil.totalCf);
@@ -1917,8 +1917,8 @@ TR55.UI.buildWorkedExample = function () {
     ' &times; 3630 = <strong>' + f(wqvReq, 0) + ' cf</strong></span> (vs ' + f(wqvReqUn, 0) +
     ' cf un-restored).<br>' +
     '&bull; <u>Restored-soil storage credit</u>: ' + cfg.topsoil.texture + ' at ' + cfg.topsoil.somPercent +
-    '% organic matter holds ' + f(perInch, 3) + '&Prime;/inch, so 8&Prime; stores ' + f(storeIn, 2) +
-    '&Prime;. Above the ' + f(reserve, 2) + '&Prime; WQv reserve leaves ' + f(Math.max(0, storeIn - reserve), 2) +
+    '% organic matter holds about ' + f(perInch, 2) + '&Prime;/inch; 8&Prime; stores ' + f(storeIn, 2) +
+    '&Prime; (manual Table 2, from unrounded per-inch values). Above the ' + f(reserve, 2) + '&Prime; WQv reserve leaves ' + f(Math.max(0, storeIn - reserve), 2) +
     '&Prime; surplus over the pervious area = <strong>' + f(infil.sqrCf, 0) + ' cf</strong>.<br>' +
     '&bull; <u>After soil storage</u>: <span style="' + eq + '">' + f(wqvReq, 0) + ' &minus; ' + f(infil.totalCf, 0) +
     ' = ' + f(wqvNeed, 0) + ' cf</span>.<br>' +
@@ -1980,7 +1980,7 @@ TR55.UI.buildAssumptionsPanel = function () {
     return '<div style="font-size:10px;font-style:italic;color:var(--color-muted);margin-top:6px">' + s + '</div>';
   }
 
-  var html = TR55.UI.buildManualValuesCard() + TR55.UI.buildOpenIssuesCard();
+  var html = TR55.UI.buildHydrologyBasisCard() + TR55.UI.buildManualValuesCard() + TR55.UI.buildOpenIssuesCard();
 
   // Soil restoration
   html += '<div class="card"><h3>Soil Quality Restoration</h3>' +
@@ -2176,7 +2176,8 @@ TR55.UI.buildAssumptionsPanel = function () {
   // Detention coefficients
   html += '<div class="card"><h3>Detention Storage Coefficients</h3>' +
     '<p class="hint" style="margin-bottom:10px">Vs/Vr = C0 + C1&middot;r + C2&middot;r&sup2; + C3&middot;r&sup3;, r = qo/qi. ' +
-    'Advanced; defaults follow TR-55.</p>' +
+    'Advanced. Type II / III defaults are the manual&rsquo;s values (register <code>db_vsvr_a</code> to <code>db_vsvr_d</code>, 9.02); ' +
+    'TR-55 Chapter 6 prints 0.682 for C0 and the calculator uses the manual&rsquo;s 0.683. Type I / IA follow TR-55.</p>' +
     '<div class="form-row"><div class="form-group" style="max-width:240px"><label>Safety factor (ISWMM = 1.15)</label>' +
     num('cfg-det-sf', c.detentionSafetyFactor, '0.05') +
     '<div class="hint">Required storage is multiplied by this and rounded to 100 cf. Set 1 to disable.</div></div></div>' +
@@ -2190,7 +2191,7 @@ TR55.UI.buildAssumptionsPanel = function () {
     '<div class="form-group"><label>C1</label>' + num('cfg-d1-c1', d1.C1) + '</div>' +
     '<div class="form-group"><label>C2</label>' + num('cfg-d1-c2', d1.C2) + '</div>' +
     '<div class="form-group"><label>C3</label>' + num('cfg-d1-c3', d1.C3) + '</div></div>' +
-    cite('Sources — Storage-ratio coefficients: NRCS TR-55, 2nd Ed. (1986), Chapter 6. Safety factor (1.15): IDALS/ISWMM.') +
+    cite('Sources — Storage-ratio coefficients: ISWMM 9.02 (Type II / III) and NRCS TR-55, 2nd Ed. (1986), Chapter 6 (Type I / IA). Safety factor (1.15): IDALS/ISWMM.') +
     '</div>';
 
   html += '<div style="display:flex;gap:10px">' +
@@ -2246,6 +2247,55 @@ TR55.UI.syncCanopyTab = function () {
   var ce = document.getElementById('canopy-ever-cf');
   if (cd) cd.textContent = tp.deciduousVolumeCf;
   if (ce) ce.textContent = tp.evergreenVolumeCf;
+};
+
+// Card listing the manual values behind rainfall, Tc, time step, detention and soil storage,
+// with their sources (lead's decisions, 2026-12-10).
+TR55.UI.buildHydrologyBasisCard = function () {
+  var c = TR55.CONFIG, h = c.hydrology || {}, t = c.topsoil, f = TR55.UI.formatNum;
+  var reg = function (id) {
+    return '<a href="' + TR55.Manual.REGISTER_URL + '#' + id + '" target="_top"><code>' + id + '</code></a>';
+  };
+  var rainRows = TR55.RETURN_PERIODS.map(function (rp) {
+    var id = TR55.IOWA_RAINFALL_IDS[rp];
+    return rp + ' ' + f(TR55.IOWA_RAINFALL[rp], 2) + ' in' + (id ? ' (' + reg(id) + ')' : '');
+  }).join(', ');
+  var d2 = c.detentionStorageCoeff['II'];
+  var som = Math.max(1, Math.min(8, Math.round(t.somPercent)));
+  var rows = [
+    ['Built-in central Iowa rainfall (24-hour)', rainRows,
+      'Manual: Iowa design rainfall (2.02 Table C3-S2-3, NOAA Atlas 14). The register has no 5-, 25-, 50-, 200- or ' +
+      '500-year central Iowa value, so those are the calculator&rsquo;s (NOAA Atlas 14 Vol. 8, central Iowa point).'],
+    ['Minimum time of concentration', TR55.tcMinMin() + ' min',
+      'Register ' + reg('tc_min_min') + ' (Engineering Technical Documents; 2.03 uses 6 min; C-011). Applied to every Tc box and walk-through.'],
+    ['Hydrograph time step', f(h.timeStepSmallMin, 0) + ' min for drainage areas under ' + f(h.smallAreaAc, 0) + ' ac; ' +
+      'otherwise 1 to ' + f(h.timeStepLargeMin, 0) + ' min, no more than 0.29 Tc',
+      'Register ' + reg('time_step_small_min') + ' and ' + reg('time_step_large_min') + ' (3.01 and 9.03; Estimating detention storage). C-032.'],
+    ['Detention storage curve constant (Type II)', f(d2.C0, 3),
+      'Register ' + reg('db_vsvr_a') + ' (9.02). TR-55 Chapter 6 prints 0.682; the calculator follows the manual. ' +
+      'The difference is about 0.1% of the runoff volume.'],
+    ['Soil storage of a restored profile', f(TR55.WQ.topsoilStorageIn(8), 2) + ' in for 8 in of ' + t.texture.toLowerCase() +
+      ' at ' + som + '% organic matter (' + f(TR55.WQ.topsoilStorageIn(4), 2) + ' in for 4 in)',
+      'Manual: Soil quality restoration Table 2 (7.03 Table C5-S6-6), profile totals from unrounded per-inch values ' +
+      '(2.22 in, not 0.28 &times; 8 = 2.24 in, at 5%). Used for the soil storage credit, disconnection and the step 3 text.']
+  ];
+  var html = '<div class="card"><h3>Hydrology values from the manual</h3>' +
+    '<p class="hint" style="margin-bottom:10px">Values the calculator uses for rainfall, time of concentration, time step, ' +
+    'detention and soil storage, and where each comes from. See also ' +
+    '<a href="../calculator-methods/" target="_top">Calculator methods and equations</a>.</p>' +
+    '<div style="overflow-x:auto"><table class="results-table" id="hydrology-basis"><tr><th>Item</th><th class="td-left">Value used</th>' +
+    '<th class="td-left">Source</th></tr>';
+  rows.forEach(function (r) {
+    html += '<tr><td style="min-width:140px">' + r[0] + '</td><td class="td-left">' + r[1] + '</td><td class="td-left">' + r[2] + '</td></tr>';
+  });
+  return html + '</table></div></div>';
+};
+
+// Show the minimum Tc (register tc_min_min) wherever the page names it.
+TR55.UI.showTcMin = function () {
+  var v = TR55.tcMinMin();
+  document.querySelectorAll('.tc-min-text').forEach(function (el) { el.textContent = v; });
+  ['gd-tc-pre', 'gd-tc-post'].forEach(function (id) { var el = document.getElementById(id); if (el) el.min = v; });
 };
 
 // Card listing the values taken from the manual's design values register.
@@ -2431,6 +2481,43 @@ TR55.UI.runValidation = function () {
       pass: pkMSE3 > pkMSE4, actual: pkMSE3, expected: pkMSE4 });
   }
 
+  // ===================== Manual values for rainfall, Tc and time step (2026-12-10) =====
+  var regV = function (id, fb) {
+    var it = TR55.Manual.values && TR55.Manual.values[id];
+    var v = it ? parseFloat(it.value) : NaN;
+    return isFinite(v) ? v : fb;
+  };
+  // (a) Built-in central Iowa rainfall = the register's central Iowa values.
+  var rainFb = { '1-yr': 2.67, '2-yr': 3.08, '10-yr': 4.46, '100-yr': 7.12 };
+  Object.keys(TR55.IOWA_RAINFALL_IDS).forEach(function (rp) {
+    var id = TR55.IOWA_RAINFALL_IDS[rp];
+    check('(a) Built-in central Iowa ' + rp + ' rainfall = register ' + id + ' (' + regV(id, rainFb[rp]) + ' in)',
+      TR55.IOWA_RAINFALL[rp], regV(id, rainFb[rp]), 1e-9);
+  });
+  results.push({ name: '(a) Return periods the register does not have keep the calculator\'s values (5-yr 3.81, 25-yr 5.53, 50-yr 6.40, 200-yr 7.95, 500-yr 9.29 in)',
+    pass: TR55.IOWA_RAINFALL['5-yr'] === 3.81 && TR55.IOWA_RAINFALL['25-yr'] === 5.53 && TR55.IOWA_RAINFALL['50-yr'] === 6.40 &&
+      TR55.IOWA_RAINFALL['200-yr'] === 7.95 && TR55.IOWA_RAINFALL['500-yr'] === 9.29 && TR55.DEFAULT_RAINFALL === TR55.IOWA_RAINFALL,
+    actual: TR55.IOWA_RAINFALL['5-yr'], expected: 3.81 });
+  // (b) Minimum Tc = the register's tc_min_min (5 min) in the engine and the Tc helper.
+  var tcReg = regV('tc_min_min', 5);
+  check('(b) Minimum Tc is the register value tc_min_min (' + tcReg + ' min)', TR55.tcMinMin(), tcReg, 1e-9);
+  check('(b) Scenario with a 3 min Tc entered runs at the ' + tcReg + ' min minimum',
+    TR55.Engine.calculateScenario({ subareas: [{ cn: 80, area: 5 }], totalArea: 5, tcOverride: 3 / 60, stormType: 'II',
+      rainfall: { '10-yr': 4.46 } }).Tc * 60, tcReg, 1e-9);
+  check('(b) Tc helper: 50 ft of paved shallow flow (0.4 min) gives the ' + tcReg + ' min minimum',
+    TR55.Engine.timeOfConcentration([{ type: 'shallow', length: 50, slope: 0.02, isPaved: true }]) * 60, tcReg, 1e-9);
+  // (c) Time step: 1 min under 10 ac (3.01), the earlier rule otherwise.
+  check('(c) Time step for a 9.9 ac drainage area with Tc 30 min = ' + regV('time_step_small_min', 1) + ' min',
+    TR55.Hydro.timeStep(9.9, 0.5), regV('time_step_small_min', 1), 1e-9);
+  check('(c) Time step for a 10 ac drainage area with Tc 30 min = 2 min', TR55.Hydro.timeStep(10, 0.5), 2, 1e-9);
+  check('(c) Time step for a 40 ac drainage area with Tc 5 min = 1 min (no more than 0.29 Tc)', TR55.Hydro.timeStep(40, 5 / 60), 1, 1e-9);
+  check('(c) Hydrograph for 5 ac uses the 1 min step', TR55.Hydro.computeHydrograph(5, 80, 10 / 60, 4.46, 'II', 1.0).D, 1, 1e-9);
+  var tPerf = Date.now();
+  for (var iPerf = 0; iPerf < 9; iPerf++) TR55.Hydro.computeHydrograph(9.9, 80, 5 / 60, 9.29, 'II', 1.0);
+  tPerf = Date.now() - tPerf;
+  results.push({ name: '(c) Nine 1-minute storms on a 9.9 ac area run in under 300 ms (' + tPerf + ' ms)',
+    pass: tPerf < 300, actual: tPerf, expected: 300 });
+
   // BMP: Soil Quality Restoration — pervious CN credit scaled by pervious fraction
   // (ISWEP curve number credit method, pinned; the default is the TR-55 condition method).
   var _basis0 = TR55.CONFIG.jurisdiction.openSpaceConditionBasis;
@@ -2544,6 +2631,12 @@ TR55.UI.runValidation = function () {
   check('Detention ×1.15 safety factor, rounded to 100: 27,650 → 31,800',
     Math.round(det.storageCubicFeet * 1.15 / 100) * 100, 31800, 0.001);
   TR55.CONFIG.detentionStorageCoeff['II'] = _detII;
+  // (d) The calculator follows the manual's constant (0.683, register db_vsvr_a), not TR-55's printed 0.682.
+  var regA = TR55.Manual.values && TR55.Manual.values.db_vsvr_a ? parseFloat(TR55.Manual.values.db_vsvr_a.value) : 0.683;
+  check('(d) Detention constant (Type II) is the manual value ' + regA + ' (TR-55 prints 0.682)',
+    TR55.UI._defaultConfig ? TR55.UI._defaultConfig.detentionStorageCoeff['II'].C0 : TR55.CONFIG.detentionStorageCoeff['II'].C0, regA, 1e-9);
+  check('(d) Detention Vs/Vr with the manual constant (r = 0.5) = 0.683 − 0.715 + 0.41 − 0.1005 = 0.2775',
+    TR55.Detention.requiredStorage(10, 5, 100000, 'II').vsVr, regA - 1.43 * 0.5 + 1.64 * 0.25 - 0.804 * 0.125, 1e-9);
 
   // Newly planted tree volume credit: 4 deciduous (10) + 2 evergreen (20) = 80 cf
   check('Tree planting credit 4 decid + 2 ever = 80 cf',
@@ -2688,24 +2781,30 @@ TR55.UI.guidedValidation = function (check, results, C) {
   TR55.RETURN_PERIODS.forEach(function (rp) { C.rainfall.climateUpliftPct[rp] = 0; });
   C.detentionSafetyFactor = 1.15;
 
-  // Disconnection (soil storage credit), 8 in at 5% organic matter: 0.28 × 8 − 1.25 = 0.99 in surplus.
-  // Roof 2,400 sf onto a 3,000 sf yard: can take 3,000 × 0.99 / 1.1875 = 2,501 sf, so the whole
-  // roof WQv 2,400 × 1.1875 / 12 = 237.5 cf is held (manual: 238 cf).
+  // Disconnection (soil storage credit), 8 in at 5% organic matter: the profile stores 2.22 in (manual
+  // Table 2), so 2.22 − 1.25 = 0.97 in surplus. Roof 2,400 sf onto a 3,000 sf yard: can take
+  // 3,000 × 0.97 / 1.1875 = 2,451 sf, so the whole roof WQv 2,400 × 1.1875 / 12 = 237.5 cf is held (manual: 238 cf).
   var d1 = TR55.WQ.disconnectionCredit(2400, 3000 / 43560, '8+ in');
   results.push({ name: 'Disconnection: 2,400 sf roof onto 3,000 sf restored yard is fully treated',
-    pass: d1.fullyTreated, actual: d1.maxImpSf, expected: 2501 });
+    pass: d1.fullyTreated, actual: d1.maxImpSf, expected: 2451 });
   check('Disconnection: roof WQv held in the yard = 2,400 × 1.1875 / 12 = 237.5 cf', d1.heldWqvCf, 237.5, 0.001);
-  // Parking 12,000 sf onto a 6,000 sf strip: partial; held = 6,000 × 0.99 / 12 = 495 cf (the manual
-  // shows 485 cf because its 8 in profile stores 2.22 in, from unrounded per-inch values).
+  // Parking 12,000 sf onto a 6,000 sf strip: partial; held = 6,000 × 0.97 / 12 = 485 cf, as on the manual's disconnection page.
   var d2 = TR55.WQ.disconnectionCredit(12000, 6000 / 43560, '8+ in');
-  check('Disconnection partial: 12,000 sf pavement onto 6,000 sf strip holds 6,000 × 0.99 / 12 = 495 cf', d2.heldWqvCf, 495, 0.001);
+  check('Disconnection partial: 12,000 sf pavement onto 6,000 sf strip holds 6,000 × 0.97 / 12 = 485 cf (manual)', d2.heldWqvCf, 485, 0.001);
+  // (e) Soil storage the manual's way: 8 in at 5% stores 2.22 in (Table 2), not 0.28 × 8 = 2.24 in.
+  check('(e) Soil storage: 8 in of silt loam at 5% organic matter stores 2.22 in (manual Table 2)', TR55.WQ.topsoilStorageIn(8), 2.22, 1e-9);
+  check('(e) Soil storage: disconnection uses 2.22 − 1.25 = 0.97 in of spare storage', d2.excessIn, 0.97, 1e-9);
+  check('(e) Soil storage: 4 in at 5% stores 1.11 in (manual Table 2)', TR55.WQ.topsoilStorageIn(4), 1.11, 1e-9);
+  C.topsoil.capacityPerInch['Silt loam'][5] = 0.30;
+  check('(e) Soil storage: a per-inch value changed to 0.30 is used as entered (8 in stores 2.40 in)', TR55.WQ.topsoilStorageIn(8), 2.40, 1e-9);
+  C.topsoil.capacityPerInch['Silt loam'][5] = 0.28;
   var rest = { totalArea: 1, subareas: [{ coverType: 'Open space — Good (grass >75%)', area: 1, baseHSG: 'B', restoration: '8+ in' }] };
   var routed0 = TR55.WQ.soilCredit(rest, 0).wqvCf;
   C.methods.soilStorageCredit = 'all';
   var all0 = TR55.WQ.soilCredit(rest, 0).wqvCf;
   C.methods.soilStorageCredit = 'routed';
   results.push({ name: 'Soil storage credit, routed: restored lawn with nothing routed onto it earns 0 cf (all-surplus method: ' +
-    Math.round(all0) + ' cf)', pass: routed0 === 0 && Math.abs(all0 - 0.99 * 3630) < 1, actual: routed0, expected: 0 });
+    Math.round(all0) + ' cf)', pass: routed0 === 0 && Math.abs(all0 - 0.97 * 3630) < 1, actual: routed0, expected: 0 });
   check('Preserved trees (proposed flat credit): 3 × 20 cf = 60 cf',
     TR55.Canopy.scenarioTreeCredit({ newDeciduous: 0, newEvergreen: 0, preservedTrees: 3 }), 60, 0.001);
   C.jurisdiction.openSpaceConditionBasis = 'condition';
@@ -2999,11 +3098,11 @@ TR55.UI.guidedWalkValidation = function (check, results, C) {
       pass: $('gd-disc-sf').value === '22000' && parseFloat($('gd-disc-recv').value) === expRecv && $('gd-disc-ok').checked &&
         area > 0 && rest > 0 && ((C.methods.soilStorageCredit || 'routed') !== 'all' ? G._last.acc.design.acct.stillNeeded < b2 - 1 : true),
       actual: parseFloat($('gd-disc-recv').value), expected: expRecv });
-    // Tc: Use this Tc fills the box with the walk-through total (at least the 6-min minimum).
+    // Tc: Use this Tc fills the box with the walk-through total (at least the manual's 5-min minimum).
     type('gd-tcw-post-sl', 100); type('gd-tcw-post-ss', 2); type('gd-tcw-post-hl', 0); type('gd-tcw-post-cl', 0);
     G.update();
     $('gd-tcw-post-use').click();
-    var expTc = +Math.max(6, G.tcWalk(G.readTcWalk('post'), G._last.inp.rainfall['2-yr']).sumMin).toFixed(1);
+    var expTc = +Math.max(G.tcMin(), G.tcWalk(G.readTcWalk('post'), G._last.inp.rainfall['2-yr']).sumMin).toFixed(1);
     check('Tc "Use this Tc" fills the after-development box (' + expTc + ' min)', parseFloat($('gd-tc-post').value), expTc, 1e-12);
   } finally {
     ids.forEach(function (id) { $(id).value = saved[id]; });
@@ -3145,8 +3244,15 @@ TR55.UI.guidedLinkValidation = function (check, results, C) {
       results.push({ name: 'Load example: the tally shows 5,974 cf still to treat and 6,879 cf of recharge volume still to keep',
         pass: $('gd-t-wqv').textContent === '5,974 cf' && $('gd-t-rev').textContent === '6,879 cf',
         actual: parseFloat($('gd-t-wqv').textContent.replace(/,/g, '')), expected: 5974 });
-      var tcPre = +Math.max(6, G.tcWalk(G.readTcWalk('pre'), G._last.inp.rainfall['2-yr']).sumMin).toFixed(1);
-      var tcPost = +Math.max(6, G.tcWalk(G.readTcWalk('post'), G._last.inp.rainfall['2-yr']).sumMin).toFixed(1);
+      var s3txt = $('gd-s3-live').textContent;
+      results.push({ name: '(e) Load example: step 3 says "Its topsoil stores 2.22 in" and 0.97 in more than the 1.25 in that falls on it',
+        pass: /Its topsoil stores 2\.22 in/.test(s3txt) && /0\.97 in more than/.test(s3txt), actual: 0, expected: 0 });
+      var hb = $('hydrology-basis') ? $('hydrology-basis').textContent : '';
+      results.push({ name: '(a)–(e) Assumptions tab lists the manual values with sources: rainfall, minimum Tc, time step, 0.683 (TR-55 0.682), 2.22 in',
+        pass: /rainfall_24hr_10yr_central_in/.test(hb) && /tc_min_min/.test(hb) && /time_step_small_min/.test(hb) &&
+          /0\.683/.test(hb) && /0\.682/.test(hb) && /2\.22 in/.test(hb), actual: hb.length, expected: 0 });
+      var tcPre = +Math.max(G.tcMin(), G.tcWalk(G.readTcWalk('pre'), G._last.inp.rainfall['2-yr']).sumMin).toFixed(1);
+      var tcPost = +Math.max(G.tcMin(), G.tcWalk(G.readTcWalk('post'), G._last.inp.rainfall['2-yr']).sumMin).toFixed(1);
       results.push({ name: 'Load example: Tc boxes come from the walk-throughs (' + tcPre + ' and ' + tcPost + ' min); disconnection 29,700 sf of roofs, ' +
         '10,800 sf of drives onto 1.24 ac with the limits ticked; reuse 160 cf from 4,400 sf',
         pass: parseFloat($('gd-tc-pre').value) === tcPre && parseFloat($('gd-tc-post').value) === tcPost && tcPre > tcPost &&

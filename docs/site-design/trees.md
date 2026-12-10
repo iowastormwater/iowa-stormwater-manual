@@ -18,7 +18,7 @@ are designed and credited on that page. Groups of trees large enough to be woods
 
     The canopy interception credit comes from 7.04 (2024), a current chapter, where it applies to trees near impervious
     surface. Everything else on this page, including the flat per-tree credit from the lead's BMP Comparison Calculator
-    and the credit for preserved trees, is **proposed for committee review** and marked as such.
+    and the credit for preserved trees, is new and highlighted for committee review.
 
 !!! abstract "At a glance"
 
@@ -55,10 +55,9 @@ are designed and credited on that page. Groups of trees large enough to be woods
   relying on any one genus. <span class="em em-target">Target</span>
 - The [tree list](../filtration/planters-tree-trenches.md#tree-list) from 7.04 gives about 50 species with mature
   height, canopy and size class. See its open issue on maples ([C-041](../reference/contradictions.md#c-041)).
-- :material-snowflake: **Winter:** Within the salt spray and splash zone of salted roads, walks and parking lots, pick
+- <span class="cr">:material-snowflake: **Winter:** Within the salt spray and splash zone of salted roads, walks and parking lots, pick
   salt-tolerant species. Conifers next to busy roads are often damaged by salt spray. Keep root zones out of snow
-  storage, which piles salt where roots are. See [Winter operations and low-salt design](../planning/principles/winter.md).
-  *(proposed addition)*
+  storage, which piles salt where roots are. See [Winter operations and low-salt design](../planning/principles/winter.md).</span>
 
 ### Soil volume
 
@@ -75,23 +74,23 @@ are designed and credited on that page. Groups of trees large enough to be woods
 
 - Space trees for their mature canopy so crowns do not compete; use the canopy widths in the tree list.
 - Keep clear of utilities, sight triangles and signs. Leave room for snow storage elsewhere, not in the tree lawn.
-- Plant at least {{ v('sd_tree_min_caliper_in') }} caliper to earn a credit. *(proposed)*
+- <span class="cr">Plant at least {{ v('sd_tree_min_caliper_in') }} caliper to earn a credit.</span>
 
 ### Preserving mature trees
 
-- Decide which trees to keep before the grading plan is drawn. Keep healthy trees of desirable species at least
-  {{ v('sd_tree_preserved_min_dbh_in') }} in trunk diameter. *(proposed)*
-- Protect the root zone: fence it at the drip line or {{ v('sd_tree_protect_radius_ft_per_in') }} of radius per inch
+- <span class="cr">Decide which trees to keep before the grading plan is drawn. Keep healthy trees of desirable species at least
+  {{ v('sd_tree_preserved_min_dbh_in') }} in trunk diameter.</span>
+- <span class="cr">Protect the root zone: fence it at the drip line or {{ v('sd_tree_protect_radius_ft_per_in') }} of radius per inch
   of trunk diameter, whichever is larger, before work starts. No traffic, storage, stockpiles, trenching, grade cuts
-  or fill inside it. <span class="em em-essential">Essential</span> (for credit) *(proposed)* 7.03 (2016) already asks
+  or fill inside it. <span class="em em-essential">Essential</span> (for credit)</span> 7.03 (2016) already asks
   designers to avoid compacting, filling or deep tilling under the drip line of trees to be saved.
 - Where a utility must cross a root zone, bore under it rather than trench.
 
 ### Survival and replacement
 
 - Water new trees through their first 2 to 3 growing seasons, and mulch the root zone (not against the trunk).
-- Replace any credited tree that dies within {{ v('sd_tree_replace_period_yr') }} with one of similar mature size.
-  *(proposed)* A planting warranty is commonly {{ v('veg_woody_warranty_yr') }}, so the replacement duty should sit
+- <span class="cr">Replace any credited tree that dies within {{ v('sd_tree_replace_period_yr') }} with one of similar mature size.</span>
+  A planting warranty is commonly {{ v('veg_woody_warranty_yr') }}, so the replacement duty should sit
   with the owner or HOA, not only the contractor.
 
 ## Cost
@@ -128,13 +127,17 @@ with \(I_c\) = {{ v('tree_ic_conifer_in') }} for conifers and {{ v('tree_ic_deci
 Table 1. Canopy interception credit per tree (7.04 appendix A). Details and the correction to 7.04's units are on
 [Tree canopy interception credit](../filtration/planters-tree-trenches.md#tree-canopy-interception-credit).
 
-### Method 2: flat credit per tree (proposed)
+### Method 2: flat credit per tree
+
+<div class="cr" markdown>
 
 From the lead's BMP Comparison Calculator: {{ v('sd_tree_flat_deciduous_cf') }} per planted deciduous tree and
 {{ v('sd_tree_flat_evergreen_cf') }} per planted evergreen, regardless of size. It is simpler to apply and review, and
 it can be used for trees anywhere on the site that meet the planting, soil and survival conditions above.
 
-### Preserved trees (proposed)
+</div>
+
+### Preserved trees
 
 Two options for the committee:
 
@@ -153,7 +156,7 @@ Twenty medium deciduous street trees and ten medium conifers along a parking lot
 | Method | Calculation | Credit |
 | --- | --- | --: |
 | Canopy interception (7.04) | \(20 \times 6 + 10 \times 16\) | 280 cf |
-| Flat per tree (proposed) | \(20 \times 10 + 10 \times 20\) | 400 cf |
+| <span class="cr">Flat per tree</span> | \(20 \times 10 + 10 \times 20\) | 400 cf |
 
 The committee needs to choose one method, or keep 7.04's method next to pavement and use the flat credit elsewhere.
 Until then the [calculator](../tools/bmp-calculator.md) uses the 7.04 canopy method by default and offers the flat
@@ -163,8 +166,8 @@ trees and 6 kept trees earn 493 cf, about 3% of the site's WQv. Most of their st
 woods. The Minnesota Stormwater Manual credits trees through the pervious area under the canopy, soil storage and
 evapotranspiration; the committee may want to consider that approach later.
 
-- :material-snowflake: **Winter:** The deciduous credit assumes leaves; in winter and early spring, interception is
-  small. This is one reason the credit is kept small. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** The deciduous credit assumes leaves; in winter and early spring, interception is
+  small. This is one reason the credit is kept small.</span>
 
 Try your own site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
 
@@ -173,7 +176,7 @@ Try your own site in the [Site design and BMP calculator](../tools/bmp-calculato
 **Essential**
 
 - [ ] Credited trees within {{ v('tree_credit_max_distance_ft') }} of impervious surface (canopy method) with adequate soil volume.
-- [ ] Root zones of preserved trees fenced before work starts; no traffic, storage, trenching, cuts or fill inside. *(proposed)*
+- <span class="cr">[ ] Root zones of preserved trees fenced before work starts; no traffic, storage, trenching, cuts or fill inside.</span>
 - [ ] No tree credited twice (natural area, tree trench and tree credit).
 
 **Target**
@@ -185,16 +188,20 @@ Try your own site in the [Site design and BMP calculator](../tools/bmp-calculato
 
 - [ ] Target soil volume for the mature size provided.
 
-**Also check** *(proposed)*
+<span class="cr">**Also check**</span>
 
 - [ ] Planted trees at least {{ v('sd_tree_min_caliper_in') }} caliper; preserved trees at least {{ v('sd_tree_preserved_min_dbh_in') }} trunk diameter.
 - [ ] Replacement duty for {{ v('sd_tree_replace_period_yr') }} assigned to the owner or HOA.
 - [ ] Watering plan for the first 2 to 3 growing seasons.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] Salt-tolerant species in the salt spray zone.
 - [ ] Snow storage kept off tree root zones.
+
+</div>
 
 ## References
 

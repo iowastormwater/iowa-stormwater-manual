@@ -114,8 +114,7 @@ ponding depth for each storm (for example, [Dry and extended dry detention](dry-
 set aside enough area to hold each volume within that depth. Then develop a grading plan, build the stage-storage
 relationship and route the storms through the practice: see [Storage routing](../components/storage-routing.md).
 
-!!! note "Proposed addition (not in 9.02)"
-
+!!! note cr "Additional guidance"
     - **Calculator.** The same estimate is built into the IDALS detention, bioretention and permeable pavement
       workbooks. A web calculator that reads the release-rate rule, the equation coefficients and the safety factor
       from the design values register would replace the spreadsheet screenshot printed in 9.02 (Figure 9.02-3-1) and
@@ -134,9 +133,9 @@ hold flood water. Ignore it when estimating or routing detention. The empty spac
 Dead storage can count toward the WQv for some practices; see [Wet ponds](wet-ponds.md) and
 [Constructed stormwater wetlands](wetlands.md).
 
-:material-snowflake: **Winter:** In the same way, do not count space that will be taken up by stored snow or by ice
+<span class="cr">:material-snowflake: **Winter:** In the same way, do not count space that will be taken up by stored snow or by ice
 on a pond in early spring. If snow will be piled in a basin, keep the piles above the 100-year high water or add their
-volume to the estimate. *(proposed addition)*
+volume to the estimate.</span>
 
 <figure markdown>
   ![Cross-section of a pond. The blue water below the permanent pool elevation is labeled dead storage. The band between the permanent pool and the 100-year high-water level above it is labeled live storage, temporary storage above the permanent pool.](../assets/images/detention/storage-estimating/dead-live-storage.png){ loading=lazy }

@@ -67,8 +67,8 @@ Design Manual covers a channel, SUDAS governs.
       reinforcement mat practice. Keep "avoid normal depth within about 10% of critical depth".
     - Freeboard and overflow: [Larger storms and changing rainfall](../planning/principles/larger-storms.md).
       Outlets: [Outfalls and energy dissipation](../components/outfalls.md) (FHWA HEC-14).
-    - :material-snowflake: **Winter:** ice and snow reduce capacity in roadside channels and at
-      culverts; keep snow storage out of the low-flow path. *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** ice and snow reduce capacity in roadside channels and at
+      culverts; keep snow storage out of the low-flow path.</span>
     - Safety: depth and velocity where the public has access; side slopes for mowing.
     - Vegetation: use the [plant database](../planning/vegetation.md); remove kudzu, Bermudagrass,
       sericea lespedeza, weeping lovegrass and Sudangrass (C-041).

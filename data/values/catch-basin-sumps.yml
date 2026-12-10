@@ -26,22 +26,20 @@
   group: Pretreatment - catch basin sumps
   value: 10
   units: "%"
-  status: conflict
-  conflict: C-005
+  status: adopted
   applies_to: ["5.6"]
   source: "5.06-1 D, Storage (TARGET); 5.06-8 checklist"
-  notes: "Matches the 5.04 forebay rule (10% WQv). See contradictions register: pretreatment sizing."
+  notes: "Matches the 5.04 forebay rule (10% WQv). Lead decision 2026-12-10 (C-005, C-021): one table by practice type on the Pretreatment overview (5.1); other amounts where site conditions warrant."
 
 - id: cbs_volume_pct_small_infiltration
   name: Minimum sump pretreatment volume upstream of small infiltration-based practices (bioretention, tree trenches, planters), as a share of the WQv not already provided upstream
   group: Pretreatment - catch basin sumps
   value: 5
   units: "%"
-  status: conflict
-  conflict: C-021
+  status: adopted
   applies_to: ["5.6"]
   source: "5.06-1 D, Storage (TARGET); 5.06-8 checklist"
-  notes: "5.04 asks only 2.5% WQv for micro-forebays ahead of the same practices. See contradictions register: pretreatment sizing."
+  notes: "Lead decision 2026-12-10 (C-005, C-021): one table by practice type on the Pretreatment overview (5.1); other amounts where site conditions warrant. The table uses this share for sumps ahead of planters and tree trenches; 5.06 also lists bioretention, which the table puts at 10% (Correction on 5.6)."
 
 - id: cbs_clogging_factor_pct
   name: Clogging factor applied to covers, baffles, screens or inserts over the outlet when checking that the inlet design flow can pass (design flow divided by this share open)

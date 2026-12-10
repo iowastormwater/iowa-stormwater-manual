@@ -74,11 +74,11 @@ reviewers and owners.
         These corrections come from the review notes and the register; recheck them when the
         example is rebuilt.
 
-    **When to use it.** Exfiltration screening: [Site evaluation](../infiltration/site-evaluation.md).
+    <span class="cr">**When to use it.** Exfiltration screening: [Site evaluation](../infiltration/site-evaluation.md).
     Compare with [bioretention](bioretention.md) and [proprietary filters](proprietary-filters.md).
     Research enhanced media (for example iron-enhanced sand for dissolved phosphorus).
     :material-snowflake: Keep snow storage away from the filter and its drainage area, or size
-    pretreatment for winter sand. *(proposed addition)*
+    pretreatment for winter sand.</span>
 
     **Design criteria.**
 

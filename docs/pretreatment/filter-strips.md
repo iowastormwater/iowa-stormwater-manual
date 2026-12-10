@@ -29,7 +29,7 @@ for the pavement draining to it.
     | **Site limits** | No more than {{ v('strip_max_paved_flow_ft') }} of paved flow length draining to the strip. Must be level across the slope. Slope {{ v('pt_strip_slope_range_pct') }}. |
     | **Relative cost** | Not stated in 5.03. See [Cost](#cost). |
     | **Maintenance effort** | Low to moderate: mowing or native plant care, sediment removal from the maintenance strip at least {{ v('pt_strip_sediment_removals_per_yr') }}. |
-    | **Winter performance** | Strips along pavement receive plowed snow, sand and salt. Plows can damage edges and level spreaders. Chloride passes through. *(proposed addition)* |
+    | **Winter performance** | <span class="cr">Strips along pavement receive plowed snow, sand and salt. Plows can damage edges and level spreaders. Chloride passes through.</span> |
 
 ## When to use it
 
@@ -53,8 +53,8 @@ for the pavement draining to it.
 **Key pollutants**
 
 - Suspended sediment. Near ponds and wetlands, also fertilizer and nutrients from lawns.
-- :material-snowflake: **Winter:** Filter strips do not remove dissolved chloride. Reduce salt at the source; see
-  [Winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Filter strips do not remove dissolved chloride. Reduce salt at the source; see
+  [Winter operations and low-salt design](../planning/principles/winter.md).</span>
 
 ## Design criteria
 
@@ -102,8 +102,8 @@ easier to remove than from the vegetation. <span class="em em-target">Target</sp
   <span class="em em-target">Target</span>
 - Put an edger on its downslope side to separate it from the vegetation and spread flow evenly into the strip. Along
   road shoulders, the maintenance strip may be omitted. <span class="em em-target">Target</span>
-    - :material-snowflake: **Winter:** Plows and loaders catch raised edgers and loose stone. Use durable, low-profile
-      edgers that sit flush with or below the pavement, and mark strip edges before winter. *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** Plows and loaders catch raised edgers and loose stone. Use durable, low-profile
+      edgers that sit flush with or below the pavement, and mark strip edges before winter.</span>
 
 <figure markdown>
   ![Plan and section of a maintenance strip. Runoff flows from the pavement onto a 3 to 5 foot wide stone strip, then into the vegetated buffer. The section shows a 2 to 4 inch drop at the pavement edge and a 1 to 2 percent slope across the maintenance strip.](../assets/images/pretreatment/filter-strips/maintenance-strip.png){ loading=lazy }
@@ -124,9 +124,8 @@ work. Many variations are possible.
   <span class="em em-essential">Essential</span>
 - Below a level spreader, the flow length through the strip should be at least
   {{ v('strip_min_flow_length_spreader_ft') }}. <span class="em em-essential">Essential</span>
-- :material-snowflake: **Winter:** A spreader that ices over or is pushed out of level by a plow or frost heave will
-  concentrate flow. Set spreaders on a stable, well-drained base and check them for level each spring.
-  *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** A spreader that ices over or is pushed out of level by a plow or frost heave will
+  concentrate flow. Set spreaders on a stable, well-drained base and check them for level each spring.</span>
 
 <figure markdown>
   ![Two sections of a level spreader. A pipe outlet discharges into a shallow stilling area 3 to 6 inches deep, behind a level edge of durable material, from which water spills evenly onto the buffer strip.](../assets/images/pretreatment/filter-strips/level-spreader-option-1.png){ loading=lazy }
@@ -201,8 +200,8 @@ often. See [Underdrains, aggregates and media](../components/underdrains-media.m
   across the strip near its downstream end; a longer strip needs a second one in its upper half, just above halfway.
   Connect underdrains to a storm sewer or a surface outlet. <span class="em em-target">Target</span>
 - Install them similar to SUDAS Figure 4040.231 (Case A, Type 1). <span class="em em-target">Target</span>
-- :material-snowflake: **Winter:** Make sure underdrain outlets are protected and sloped so they drain and do not freeze
-  shut. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Make sure underdrain outlets are protected and sloped so they drain and do not freeze
+  shut.</span>
 
 ### Water quality credit with soil quality restoration
 
@@ -222,11 +221,15 @@ Soil storage beyond the {{ v('wq_rainfall_in') }} of rain that falls on the stri
 adjacent pavement. The storage table (Hudson, 1994) is on the soil health page; for example, 8 in of restored soil at
 5% organic matter stores {{ v('sqr_storage_8in_5pct_in') }}. See [Example 5](#sizing).
 
-### Siting and snow *(proposed addition)*
+### Siting and snow
+
+<div class="cr" markdown>
 
 - :material-snowflake: **Winter:** Strips beside parking lots and roads are the natural place for plowed snow. Snow
   piles kill vegetation, leave a layer of sand and debris, and release salty melt water in one place. Designate snow
   storage elsewhere, or size and plant the strip for it and plan a spring cleanup.
+
+</div>
 
 ## Sizing
 
@@ -336,8 +339,7 @@ Peak flows: see [Water quality volume](../hydrology/water-quality-volume.md) and
     - The Example 3 figure labels the lawn "0.50 PC" (should be 0.50 ac).
     - See [C-084](../reference/contradictions.md#c-084).
 
-!!! note "Proposed addition (not in 5.03)"
-
+!!! note cr "Additional guidance"
     One filter strip calculator could do all of these steps: strip length, level spreader length, perforated pipe
     length, pond buffer width, underdrain count and SQR storage credit. See [Tools and calculators](../tools/index.md).
 
@@ -349,8 +351,8 @@ Peak flows: see [Water quality volume](../hydrology/water-quality-volume.md) and
   and keep the soil loose and porous.
 - Consider the expected moisture and maintenance routine when choosing. See
   [Native landscaping and vegetation](../planning/vegetation.md) for native seed and plant options.
-- :material-snowflake: **Winter:** Next to roads and parking lots, choose salt-tolerant species for the first few feet
-  below the pavement edge, where salt spray and salty melt water are heaviest. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Next to roads and parking lots, choose salt-tolerant species for the first few feet
+  below the pavement edge, where salt spray and salty melt water are heaviest.</span>
 
 ## Construction
 
@@ -402,8 +404,8 @@ invasive plants and pass sediment downstream.
 | Inspect for weeds, undesirable plants and brush. | At least {{ v('pt_strip_weed_inspections_per_yr') }}. |
 | Remove dead or dying vegetation. | Annually. |
 | Inspect the level spreader, if used. | Annually. |
-| :material-snowflake: **Late fall:** mark the pavement edge and level spreaders for plow crews. *(proposed addition)* | Before the first snow. |
-| :material-snowflake: **Spring:** remove winter sand from the maintenance strip; reset displaced edgers and spreaders to level; reseed salt-damaged areas. *(proposed addition)* | Right after snowmelt. |
+| <span class="cr">:material-snowflake: **Late fall:** mark the pavement edge and level spreaders for plow crews.</span> | Before the first snow. |
+| <span class="cr">:material-snowflake: **Spring:** remove winter sand from the maintenance strip; reset displaced edgers and spreaders to level; reseed salt-damaged areas.</span> | Right after snowmelt. |
 
 **Sediment disposal:** sediment from strips that do not drain designated hotspots is not considered toxic or hazardous
 and can be land-applied or taken to a permitted landfill. Testing may be required when a hotspot drains to the strip.
@@ -458,12 +460,16 @@ Regenerated from the tagged criteria above. Use it to review plans.
 - [ ] Strip slope {{ v('pt_strip_slope_range_pct') }}.
 - [ ] Underdrains, if used: perforated PVC or HDPE, at least {{ v('pt_strip_underdrain_min_diameter_in') }}; at least {{ v('underdrain_coverage_pct') }} of the strip within {{ v('pt_underdrain_band_ft') }} of a centerline; installed similar to SUDAS Figure 4040.231.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] Snow storage located off the strip, or the strip planted and maintained for it.
 - [ ] Salt-tolerant vegetation next to pavement.
 - [ ] Edgers and level spreaders durable and low-profile.
 - [ ] Maintenance plan includes a spring cleanup after snowmelt.
+
+</div>
 
 ??? info "How this checklist differs from the 5.03 appendix"
 
@@ -477,7 +483,7 @@ Regenerated from the tagged criteria above. Use it to review plans.
 ## References
 
 - Hudson, B. D. "Soil organic matter and available water capacity." *Journal of Soil and Water Conservation* 49(2),
-  1994. (Cited in 5.03 for the soil storage table. 5.03's reference list is empty; this list is a proposed addition.)
+  1994. (Cited in 5.03 for the soil storage table. 5.03's reference list is empty.)
 - Iowa Statewide Urban Design and Specifications (SUDAS). *Design Manual* and *Standard Specifications* (Section 9010
   seeding; Figure 4040.231 subdrains). <https://iowasudas.org/>
 - Sustainable Technologies Evaluation Program. "Flow through perforated pipe." *Low Impact Development Stormwater

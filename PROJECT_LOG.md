@@ -3,6 +3,20 @@
 Running record of status, decisions and work sessions. Newest entries first in each section.
 Updated at the end of every session.
 
+
+## 2026-12-10 (later): committee review highlight; calculator a-e; pretreatment table; 30% rule
+
+- Committee review: one purple tint with a hover note ("Needs committee review"), CSS class `cr`
+  (`<span class="cr">`, `<div class="cr" markdown>`, admonition `!!! note cr "Title"`). Proposed design values get it
+  automatically. Replaced about 330 "(proposed addition)" / "(proposed)" labels and the "proposed for committee review"
+  boxes. Register: `docs/review/committee-review.md`, built by the `committee_review_register()` macro in main.py from
+  the pages, plus every proposed value. New text needing review: wrap it in `cr`, never add a note.
+- Downspout limits kept as best-practice starting points (highlighted).
+- Calculator fixes a-e (manual rainfall, 5 min Tc, 1-min step under 10 ac, 0.683, 2.22 in soil storage); 172/172 tests.
+- Pretreatment: one 10% / 5% / 2.5% table in pretreatment/index.md; 30% rule is a warning and a local decision.
+  C-005, C-021, C-062 resolved by the lead.
+- Not converted: "*proposed*" mentions inside docs/tools/*.md (calculator documentation mirrors the app's labels).
+
 ## Status
 
 | Area | Status |

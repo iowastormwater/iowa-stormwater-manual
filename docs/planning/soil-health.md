@@ -7,8 +7,7 @@ specifications, verification and credits are on the practice page,
 
 !!! warning "Not yet updated"
     The 2016 text (7.03) is below, unedited. It has been converted into the
-    [Soil quality restoration](../site-design/soil-quality-restoration.md) practice page, which is a draft for
-    committee review. Where the old text conflicts with a current chapter, the current chapter governs.
+    [Soil quality restoration](../site-design/soil-quality-restoration.md) practice page. Where the old text conflicts with a current chapter, the current chapter governs.
 
 ## Soil health in every design
 

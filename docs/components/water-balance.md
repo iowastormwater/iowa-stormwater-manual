@@ -19,8 +19,8 @@ permanent-pool practices and harvesting systems.
 3. **Design condition**: a dry year or drought to design for, and an acceptable drawdown tied to
    wetland planting zones.
 4. **One method for all**: shared with harvesting, where water use replaces evapotranspiration.
-5. **Winter**: ice stops evaporation, frozen soil stops infiltration, snowmelt is a large spring
-   inflow, and a pool lowered in fall should still protect plants.
+5. <span class="cr">**Winter**: ice stops evaporation, frozen soil stops infiltration, snowmelt is a large spring
+   inflow, and a pool lowered in fall should still protect plants.</span>
 6. **Data**: Iowa monthly rainfall and evaporation from current sources.
 7. **Example and calculator**: an Iowa monthly example (average and dry year) and a calculator.
 
@@ -45,8 +45,7 @@ permanent-pool practices and harvesting systems.
 ??? info "Detailed notes for the writers"
     - Practices: [Wet ponds](../detention/wet-ponds.md), [stormwater wetlands](../detention/wetlands.md),
       [Rainwater harvesting](../reuse/rainwater-harvesting.md).
-    - Design condition, for example a 1-in-10 drought. *(proposed addition; committee to set)*
-    - :material-snowflake: **Winter** items in the outline are *(proposed addition)*.
+    - <span class="cr">Design condition, for example a 1-in-10 drought.</span>
     - Data: Iowa Environmental Mesonet and NOAA NCEI, with working links. The Mesonet climodat path
       changed; "National Climatic Data Center" is now NCEI; an Iowa agriculture climatology link is
       likely dead.

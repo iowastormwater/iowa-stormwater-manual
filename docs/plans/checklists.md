@@ -119,13 +119,15 @@ committee decides, treat them as the workbooks' defaults, not as manual policy:
 
 - **Allowable release** for the 2- to 100-year storms: {{ v('release_rate_basis') }} (C-006).
 - **Treatment trains**: a practice that treats less than {{ v('treatment_min_pct_wqv') }} of its WQv gets no credit
-  (7382), or passes its full WQv and flow to the next practice (8946) (C-062).
+  (7382), or passes its full WQv and flow to the next practice (8946). The manual recommends that each practice treat at least {{ v('treatment_min_pct_wqv') }} of its WQv. Whether a smaller share earns credit is up to the local jurisdiction; check local codes. See
+  [Practices in series](../detention/retrofits.md#practices-in-series).
 - **Open-space curve numbers by soil quality restoration depth** (HSG B shown): {{ v('sqr_cn_good_hsg_b') }} with 8 in
   or more, {{ v('sqr_cn_fair_hsg_b') }} with 4 to 8 in, {{ v('sqr_cn_poor_hsg_b') }} with less than 4 in (C-063). This
   is the workbooks' soil-health credit, and the basis of the planned [site credit methods](../hydrology/credits.md).
 - **Storage safety factor** on the preliminary estimate: {{ v('detention_storage_fs') }} in the bioretention and
   detention workbooks, {{ v('pp_wb_storage_fs') }} in the permeable pavement workbooks (C-024).
-- **Pretreatment**: {{ v('pretreat_forebay_pct_wqv') }} of the WQv (C-005). Bioretention defaults also use a 9 in stone
+- **Pretreatment**: {{ v('pretreat_forebay_pct_wqv') }} of the WQv, matching the
+  [pretreatment sizing table](../pretreatment/index.md#pretreatment-volume-by-downstream-practice). Bioretention defaults also use a 9 in stone
   layer where 7.06 asks for {{ v('bio_stone_depth_min_in') }} (C-035).
 
 ## Known problems
@@ -161,8 +163,7 @@ Shared modules (WQv, soil-health curve numbers, storage estimate, outlet hydraul
 other [tools and calculators](../tools/index.md). The Excel files stay available for offline use until the web tools are
 accepted.
 
-!!! note "Proposed addition (not in the IDALS files): winter questions"
-
+!!! note cr "Winter questions"
     No checklist asks where plowed snow will go, whether the practice will receive salty runoff or winter sand, or what
     winter maintenance is planned. Suggested CL_1 questions: snow storage location relative to the practice;
     salt-tolerant plants where salty runoff is expected; pretreatment sized for winter sand; outlet and overflow

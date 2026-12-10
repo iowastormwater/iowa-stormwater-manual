@@ -822,7 +822,8 @@ TR55.Guided = {
     var v = it ? parseFloat(it.value) : NaN;
     return isFinite(v) && v > 0 ? v : 100;
   };
-  G.TC_MIN = 6;
+  /** Minimum time of concentration (min): the manual's value (register tc_min_min, 5 min). */
+  G.tcMin = function () { return TR55.tcMinMin(); };
   /** Assumed value from the Assumptions tab (CONFIG.assumed), with the built-in default. */
   G.ASSUMED_DEFAULTS = { roofSf: 2200, downspouts: 4, pctToLawn: 50, spreadWidthFt: 10, flowPathFt: 25, reuseDays: 3, irrigationInWk: 1,
     streetSharePct: 20, streetPavedPct: 60 };
@@ -835,7 +836,7 @@ TR55.Guided = {
   G.ASSUMED_FIELDS = [['gd-roof-lot', 'roofSf'], ['gd-de-ds', 'downspouts'], ['gd-de-pct', 'pctToLawn'], ['gd-de-w', 'spreadWidthFt'],
     ['gd-de-len', 'flowPathFt'], ['gd-re-days', 'reuseDays'], ['gd-re-irrin', 'irrigationInWk']];
   // Walk-through boxes filled from the step 1 site area (buildings = lots, roof area per building).
-  G.PREFILL_IDS = ['gd-de-n', 'gd-de-roof', 'gd-roof-lot', 'gd-de-ds', 'gd-de-pct', 'gd-de-w', 'gd-de-len', 'gd-re-days', 'gd-re-irrin'];              // minimum Tc, min (TR55.Engine.timeOfConcentration: 0.1 hr)
+  G.PREFILL_IDS = ['gd-de-n', 'gd-de-roof', 'gd-roof-lot', 'gd-de-ds', 'gd-de-pct', 'gd-de-w', 'gd-de-len', 'gd-re-days', 'gd-re-irrin'];
 
   /**
    * Time of concentration from flow segments, with the Advanced tab's helper
@@ -1057,7 +1058,7 @@ TR55.Guided = {
       }).join('');
       out.innerHTML = w.rows.length
         ? '<table class="gd-help-table"><tbody>' + rows + '<tr class="gd-help-total"><th scope="row" class="td-left">Total</th><td>' + f(w.sumMin, 1) +
-          ' min</td></tr></tbody></table>' + (w.sumMin < G.TC_MIN - 1e-9 ? '<div class="hint">Less than the ' + G.TC_MIN + ' min minimum; ' + G.TC_MIN + ' min is used.</div>' : '') +
+          ' min</td></tr></tbody></table>' + (w.sumMin < G.tcMin() - 1e-9 ? '<div class="hint">Less than the manual&rsquo;s ' + G.tcMin() + ' min minimum; ' + G.tcMin() + ' min is used.</div>' : '') +
           '<div class="hint">Sheet flow uses the 2-year, 24-hour rainfall: ' + f(P2, 2) + ' in.' + how('sheet-flow-limit', 'proposed') + '</div>'
         : '<div class="hint">Enter a length and slope for at least one part.</div>';
       if (w.incomplete.length) out.innerHTML += '<div class="practice-warn">Left out until its slope' +
@@ -1090,7 +1091,7 @@ TR55.Guided = {
             (d.pavedSf > 0 ? ' Add the lawn strips beside driveways and walks to the box yourself.' : '') + '</p>';
         }
         var t3 = TR55.CONFIG.topsoil, depth = t3.sqrDepthInches[inp.sqrDepth] || 0;
-        var excess = TR55.WQ.topsoilCapacityPerInch() * depth - t3.directRainfallInches;
+        var excess = TR55.WQ.topsoilStorageIn(depth) - t3.directRainfallInches;
         if (excess > 0) {
           html += '<p>To hold all of it, the lawn would need about ' + f(d.sf * TR55.WQ.impervWqvRunoffIn() / excess) + ' sf (' +
             f(excess, 2) + ' in of spare soil storage).</p>';
@@ -1125,7 +1126,7 @@ TR55.Guided = {
   G.useTcWalk = function (k) {
     var w = G.tcWalk(G.readTcWalk(k), (G._last ? G._last.inp : G.read()).rainfall['2-yr'] || 0);
     if (!w.rows.length) return;
-    var v = +Math.max(G.TC_MIN, w.sumMin).toFixed(1);
+    var v = +Math.max(G.tcMin(), w.sumMin).toFixed(1);
     fill(k === 'pre' ? 'gd-tc-pre' : 'gd-tc-post', v);
     $('gd-tcw-' + k + '-msg').textContent = 'Filled in ' + v + ' min.';
   };
@@ -1409,14 +1410,14 @@ TR55.Guided = {
     var t = c.topsoil;
     var per = TR55.WQ.topsoilCapacityPerInch();
     var depth = t.sqrDepthInches[inp.sqrDepth] || 0;
-    var store = per * depth;
+    var store = TR55.WQ.topsoilStorageIn(depth);
     var html = '';
     var ok3 = !G._last.miss.tally.length;
     if (!ok3) {
       // Nothing to report until the site is entered.
     } else if (inp.sqrDepth !== 'None' && L.sqr > 0) {
       html += 'Restored lawn counts as pervious instead of ' + c.waterQuality.unrestoredOpenSpacePct + '% impervious. ' +
-        'Its topsoil stores ' + f(store, 2) + ' in (' + f(per, 2) + ' in per inch at ' + t.somPercent + '% organic matter)' +
+        'Its topsoil stores ' + f(store, 2) + ' in (' + depth + ' in of soil at ' + t.somPercent + '% organic matter, about ' + f(per, 2) + ' in per inch; manual Table 2)' +
         (store > t.directRainfallInches
           ? ', ' + f(store - t.directRainfallInches, 2) + ' in more than the ' + t.directRainfallInches + ' in that falls on it. The extra can take runoff from roofs or pavement (step 4).'
           : ', no more than the ' + t.directRainfallInches + ' in that falls on it, so it cannot take runoff from roofs or pavement. 8 in of topsoil is strongly recommended.') + how('soil-storage-credit', 'assumed');

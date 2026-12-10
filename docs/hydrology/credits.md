@@ -9,9 +9,8 @@ rules.
 !!! warning "Not yet updated"
     No current chapter gathers the credit rules. Today they are spread across 3.01, 5.03, 7.03, 7.04,
     6.03 and the IDALS design spreadsheets, and some exist only in spreadsheet formulas. The methods
-    for natural areas, timber stand improvement, planted and preserved trees and disconnection are new
-    and **proposed for committee review** on the [Site design practices](../site-design/index.md)
-    pages.
+    for natural areas, timber stand improvement, planted and preserved trees and disconnection are new. They are on the
+    [Site design practices](../site-design/index.md) pages.
 
 ## Proposed outline
 
@@ -51,10 +50,10 @@ rules.
 | Natural-cover curve numbers | TR-55 woods by condition; meadow for prairie; restoration credited as the change in cover or condition | Larger storms | **Proposed** (meadow CN in Chapter 11 draft) | TR-55; 2.05, 2.07 (legacy); 11 | [Natural areas](../site-design/natural-areas.md#curve-numbers-for-larger-storms) |
 | Timber stand improvement | Woods verified as "good" (invasive woody cover at most {{ v('sd_tsi_invasive_max_pct') }}, ground cover at least {{ v('sd_tsi_ground_cover_min_pct') }}) use the good-condition curve number | Larger storms | **Proposed** | New | [Natural areas](../site-design/natural-areas.md#restoring-woods-timber-stand-improvement) |
 | Tree canopy interception | Ic × canopy area: about 4 to 24 cf per tree, within {{ v('tree_credit_max_distance_ft') }} of impervious surface | WQv | Current | 7.04 appendix (2024) | [Trees](../site-design/trees.md#method-1-canopy-interception-704-current) |
-| Flat per-tree credit | {{ v('sd_tree_flat_deciduous_cf') }} per deciduous, {{ v('sd_tree_flat_evergreen_cf') }} per evergreen, {{ v('sd_tree_flat_preserved_cf') }} per preserved tree | WQv | **Proposed** | Lead's calculator | [Trees](../site-design/trees.md#method-2-flat-credit-per-tree-proposed) |
+| Flat per-tree credit | {{ v('sd_tree_flat_deciduous_cf') }} per deciduous, {{ v('sd_tree_flat_evergreen_cf') }} per evergreen, {{ v('sd_tree_flat_preserved_cf') }} per preserved tree | WQv | **Proposed** | Lead's calculator | [Trees](../site-design/trees.md#method-2-flat-credit-per-tree) |
 | Impervious disconnection | Fully treated disconnected area left out of the impervious area used for downstream sizing; TR-55 disconnected CN when under {{ v('sd_disc_cn_imp_max_pct') }} impervious | Rev, WQv, larger storms | **Proposed** (uses the soil storage credit) | TR-55; 2.05, 2.07 (legacy) | [Disconnection](../site-design/disconnection.md#what-it-earns) |
 | Pretreatment | Volume provided, up to {{ v('pretreat_credit_cap_pct_wqv') }} of the WQv through it | WQv | Current | 5.01 (2024) | [Pretreatment](../pretreatment/index.md#how-credit-works) |
-| Minimum treatment | A practice must treat at least {{ v('treatment_min_pct_wqv') }} of its WQv to earn any credit | WQv | Open (C-062) | 9.12; 7.04; spreadsheets | [Planters and tree trenches](../filtration/planters-tree-trenches.md#credits) |
+| Minimum treatment | The manual recommends each practice treat at least {{ v('treatment_min_pct_wqv') }} of its WQv. Whether a smaller share earns credit is up to the local jurisdiction; check local codes. IDALS workbooks 7382 and 8946 handle it differently. | WQv | Current (recommendation; credit is a local decision) | 9.12; 7.04; IDALS workbooks 7382, 8946 | [Planters and tree trenches](../filtration/planters-tree-trenches.md#credits) |
 | Rainwater harvesting | Share of harvested rain used, divided by {{ v('rwh_wqv_credit_divisor_pct') }} | Rev, WQv | Open (C-065) | 6.03 (2025) | [Rainwater harvesting](../reuse/rainwater-harvesting.md) |
 | Green roofs | Storage per inch of media ({{ v('green_roof_storage_in_per_in') }}); "unique area" curve number | Rev, WQv, larger storms | Legacy | 6.02 (2015); IDALS workbooks | [Green roofs](../reuse/green-roofs.md) |
 
@@ -79,8 +78,7 @@ credited areas; and all assume unfrozen ground, so overflows must work in a thaw
     - impervious disconnection design rules and the effective-impervious-area method
       ([Disconnection](../site-design/disconnection.md#what-it-earns)).
 - Match the [calculator](../tools/bmp-calculator.md) to this page once the committee decides.
-- State the rules that now live only in spreadsheets (minimum treatment, SQR curve numbers) in the
-  manual text.
+- State the rules that now live only in spreadsheets (SQR curve numbers) in the manual text.
 - Review Minnesota's tree credits (pervious area under canopy, soil and evapotranspiration) as a
   possible later method.
 

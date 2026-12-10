@@ -51,18 +51,18 @@ helps designers and reviewers choose among them.
     - What filtration removes well: sediment, attached phosphorus, metals. Poorly: dissolved
       nitrogen, dissolved phosphorus unless the media is designed for it, chloride.
     - Liners: link [Groundwater protection](../planning/principles/groundwater.md).
-    - Comparison table columns: drainage area, footprint as a share of impervious area, soils,
+    - <span class="cr">Comparison table columns: drainage area, footprint as a share of impervious area, soils,
       underdrain, Unified Sizing Criteria met, maintenance, winter performance, cost. Link
       [Choosing practices](../planning/choosing-practices.md) and
-      [Bioswales](../conveyance/bioswales.md). *(proposed addition)*
+      [Bioswales](../conveyance/bioswales.md).</span>
     - Shared rules: media, stone, choker, underdrains and internal water storage on
       [Underdrains, aggregates and media](../components/underdrains-media.md); filter area equation
       (Darcy's law) shared by bioretention, planters and sand filters; screening on
       [Site evaluation](../infiltration/site-evaluation.md); [Pretreatment](../pretreatment/index.md);
       offline designs on [Flow splitters and diversions](../components/flow-splitters.md); plants on
       [Native landscaping and vegetation](../planning/vegetation.md).
-    - :material-snowflake: **Winter:** link
-      [Winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** link
+      [Winter operations and low-salt design](../planning/principles/winter.md).</span>
     - Tools: the bioretention designer replaces the IDALS review workbooks. See [Tools](../tools/index.md).
 
 ## Related pages

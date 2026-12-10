@@ -428,11 +428,10 @@
   group: Detention
   value: 10
   units: '%'
-  status: conflict
-  conflict: C-005
+  status: adopted
   applies_to: ['9.3']
   source: 9.09 (2019)
-  notes: Placeholder from the newest current section; see C-005.
+  notes: "Lead decision 2026-12-10 (C-005, C-021): one table by practice type on the Pretreatment overview (5.1); other amounts where site conditions warrant."
 
 - id: retrofit_large_site_ac
   name: Drainage area dividing small and large detention retrofits

@@ -63,8 +63,8 @@ behind the site design credits and the BMP comparison calculator.
 ??? info "Detailed notes for the writers"
     **Runoff equation**
 
-    - Ia = 0.05S research (Hawkins, Woodward) changes small-storm results a lot; the manual keeps
-      0.2S until the committee decides. *(proposed addition)*
+    - <span class="cr">Ia = 0.05S research (Hawkins, Woodward) changes small-storm results a lot; the manual keeps
+      0.2S until the committee decides.</span>
     - For the {{ v('wq_rainfall_in') }} water quality storm, use the adjusted CN on
       [water quality volume](water-quality-volume.md); do not repeat it here.
     - Replace the runoff depth table and chart with a calculator.
@@ -106,12 +106,16 @@ behind the site design credits and the BMP comparison calculator.
     - Use central Iowa depths ({{ v('rainfall_24hr_2yr_central_in') }} 2-year,
       {{ v('rainfall_24hr_100yr_central_in') }} 100-year) for the 2- to 100-year storms.
 
-    **Calculator** *(proposed addition)*
+    <div class="cr" markdown>
+
+    **Calculator**
 
     - Composite CN builder with land-cover lists, connected and disconnected impervious, credits,
       runoff depth and volume for any storm, optional TR-55 peak.
 
-    **Winter** :material-snowflake: *(proposed addition)*
+    </div>
+
+    <span class="cr">**Winter** :material-snowflake:</span>
 
     - Say when to use antecedent moisture condition III or an impervious-like CN for frozen-ground
       checks (committee choice).

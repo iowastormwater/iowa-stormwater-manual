@@ -67,8 +67,8 @@ Central Iowa (Section 5) 24-hour depths, NOAA Atlas 14:
     - NOAA Atlas 14 Volume 8 (2013) supersedes Bulletin 71 (1992). Keep the regional depth and
       intensity tables (5-minute to 10-day, 1- to 500-year).
     - Store every depth once in `data/values/` with source version and date.
-    - Lookup tool: click a county or map point, get depth and intensity for any duration and return
-      period, download CSV. *(proposed addition)*
+    - <span class="cr">Lookup tool: click a county or map point, get depth and intensity for any duration and return
+      period, download CSV.</span>
 
     **Design storms**
 
@@ -86,7 +86,7 @@ Central Iowa (Section 5) 24-hour depths, NOAA Atlas 14:
 
     - Version box: "Atlas 14 Volume 8 (2013); will be replaced by Atlas 15".
 
-    **Winter** :material-snowflake: *(proposed addition)*
+    <span class="cr">**Winter** :material-snowflake:</span>
 
     - Note snowmelt and rain on snow as separate risks; link [winter](../planning/principles/winter.md).
 

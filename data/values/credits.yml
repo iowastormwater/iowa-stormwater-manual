@@ -179,15 +179,14 @@
   notes: Chapter 11 discourages compost under native plantings. See C-030.
 
 - id: treatment_min_pct_wqv
-  name: Minimum share of its WQv a practice must treat to earn any credit
+  name: Recommended minimum share of its WQv a practice treats (whether a smaller share earns credit is a local decision)
   group: Credits
   value: 30
   units: '%'
-  status: conflict
-  conflict: C-062
+  status: adopted
   applies_to: ['4.5', '9.7', '8.4', '12.3']
   source: 9.12 (2019, in editing braces); 7.04 (2024)
-  notes: Placeholder from the newest current section; see C-062. Workbooks apply it differently.
+  notes: "Lead decision 2026-12-10 (C-062): full credit with a warning; credit below the minimum is a jurisdictional decision (check local codes). IDALS workbooks 7382 and 8946 handle it differently."
 
 - id: treatment_max_pct_wqv
   name: Largest share of its contributing WQv a single practice may claim (no over-treatment trading)

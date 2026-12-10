@@ -44,12 +44,12 @@ roofs and rainwater harvesting for designers, building owners and the city staff
 
 ??? info "Detailed notes for the writers"
     - Credit: link [Credits](../hydrology/credits.md); the harvesting method is from 6.03.
-    - Combining: green roof runoff to a cistern (tannins and color affect reuse; see 6.03); cistern
-      overflow to a [rain garden](../filtration/rain-gardens.md). *(proposed addition)*
+    - <span class="cr">Combining: green roof runoff to a cistern (tannins and color affect reuse; see 6.03); cistern
+      overflow to a [rain garden](../filtration/rain-gardens.md).</span>
     - Shared methods: [Water balance](../components/water-balance.md) (one method for cisterns,
       wetlands and ponds) and [Rainfall](../hydrology/rainfall.md).
-    - :material-snowflake: **Winter:** runoff from salted parking lots and rooftop decks carries
-      chloride that can harm irrigated plants. *(proposed addition, building on 6.03)*
+    - <span class="cr">:material-snowflake: **Winter:** runoff from salted parking lots and rooftop decks carries
+      chloride that can harm irrigated plants.</span>
     - Safety: link [Safety and access](../planning/principles/safety.md).
 
 ## Related pages

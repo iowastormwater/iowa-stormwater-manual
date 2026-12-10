@@ -54,8 +54,10 @@ programs require it. See [Legal status](legal-status.md).
   <span class="em em-target">Target</span>. See [Design emphasis levels](emphasis-levels.md).
 - **Glossary.** Hover over (or tap) an underlined term or abbreviation, such as WQv or SWPPP, to see a short
   definition. The full list is in the [glossary](../reference/glossary.md).
-- **Proposed additions.** Text that is not in the original manual is marked *(proposed addition)* until the
-  committee approves it. Winter and low-salt items are marked with :material-snowflake:.
+- **Committee review.** <span class="cr">Text tinted like this</span> needs the committee's review or approval: proposed
+  additions that are not in the original manual, proposed credit methods and thresholds, and proposed design values.
+  The [list of items for committee review](../review/committee-review.md) collects them. Winter and low-salt items
+  are marked with :material-snowflake:.
 - **Original PDFs.** Every original DNR file is listed on [Original PDFs](../reference/original-pdfs.md), and the
   [section number lookup](../reference/section-numbers.md) finds the new page for an old section number.
 - **Search.** Use the search box at the top of every page.

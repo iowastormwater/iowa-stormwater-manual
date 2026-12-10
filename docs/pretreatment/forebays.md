@@ -28,7 +28,7 @@ bioretention cell or planter.
     | **Sizing** | At least {{ v('pretreat_forebay_pct_wqv') }} of the WQv not treated upstream; micro-forebays {{ v('pretreat_micro_forebay_pct_wqv') }}. |
     | **Relative cost** | Removing sediment from a forebay costs less than dredging a whole basin, pond or wetland. See [Cost](#cost). |
     | **Maintenance effort** | Inspect at least {{ v('pt_forebay_inspections_per_year') }} (more in the first year). Remove sediment when {{ v('forebay_cleanout_pct_full') }} full, typically every {{ v('pt_forebay_cleanout_interval_yr') }}. |
-    | **Winter performance** | Forebays catch much of the winter sand. Wet forebay pools freeze, and salty melt water can collect in the bottom. Chloride passes through. *(proposed addition)* |
+    | **Winter performance** | <span class="cr">Forebays catch much of the winter sand. Wet forebay pools freeze, and salty melt water can collect in the bottom. Chloride passes through.</span> |
 
 ## When to use it
 
@@ -52,8 +52,8 @@ bioretention cell or planter.
 **Key pollutants**
 
 - Coarse sediment and debris, and the phosphorus and other pollutants attached to sediment particles.
-- :material-snowflake: **Winter:** Forebays do not remove dissolved chloride. Reduce salt at the source; see
-  [Winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Forebays do not remove dissolved chloride. Reduce salt at the source; see
+  [Winter operations and low-salt design](../planning/principles/winter.md).</span>
 
 ## Design criteria
 
@@ -74,8 +74,8 @@ that 5.04 does not tag.
       <span class="em em-target">Target</span>
     - The path can be as simple as a route kept clear of trees and brush, or as built-up as a stone or paved surface.
       <span class="em em-target">Target</span>
-    - :material-snowflake: **Winter:** Do not use the access path or the forebay itself for snow storage. Plowed snow
-      blocks the path and dumps its sand and salt straight into the forebay. *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** Do not use the access path or the forebay itself for snow storage. Plowed snow
+      blocks the path and dumps its sand and salt straight into the forebay.</span>
 
 General access, ownership and maintenance-agreement guidance is on
 [Maintenance and ownership](../planning/principles/maintenance.md) and [Safety and access](../planning/principles/safety.md).
@@ -121,12 +121,11 @@ For wet ponds and stormwater wetlands, design the forebay to hold a permanent po
 - If the pond or wetland outlet can lower the water for maintenance, provide a way to draw down the forebay too, such as
   a pipe with a gate valve or a water level control structure. A revetment separation lets water drain through the
   voids between stones without a separate pipe. <span class="em em-ideal">Ideal</span>
-- :material-snowflake: **Winter:** Ice reduces the pool's storage, and settling slows under ice. Dense, salty melt water
+- <span class="cr">:material-snowflake: **Winter:** Ice reduces the pool's storage, and settling slows under ice. Dense, salty melt water
   can sink and stay in the bottom of a wet forebay into summer. Expect more sediment to pass during the spring melt and
-  plan a cleanout check afterward. *(proposed addition)*
-- Wet forebays are {{ v('forebay_wet_depth_range_ft') }} deep next to maintenance paths. See
-  [Safety and access](../planning/principles/safety.md) for benches, slopes and signs near open water.
-  *(proposed addition)*
+  plan a cleanout check afterward.</span>
+- <span class="cr">Wet forebays are {{ v('forebay_wet_depth_range_ft') }} deep next to maintenance paths. See
+  [Safety and access](../planning/principles/safety.md) for benches, slopes and signs near open water.</span>
 
 <figure markdown>
   ![Section and plan of a wet forebay with a level bottom and a permanent pool, separated from a larger pond by a berm with a spillway, with scour protection at the entry and spillway and a maintenance path.](../assets/images/pretreatment/forebays/wet-forebay.png){ loading=lazy }
@@ -140,12 +139,11 @@ Ahead of dry and wet basins and stormwater wetlands:
 - Provide storage in the forebay for at least {{ v('pretreat_forebay_pct_wqv') }} of the water quality volume that is
   not treated by upstream water quality practices. <span class="em em-target">Target</span>
 - In a wet forebay, provide that storage in the permanent pool. <span class="em em-target">Target</span>
-- :material-snowflake: **Winter:** Where the drainage area is sanded heavily in winter, consider more than the minimum
-  storage, or plan more frequent cleanouts. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Where the drainage area is sanded heavily in winter, consider more than the minimum
+  storage, or plan more frequent cleanouts.</span>
 
-The same {{ v('pretreat_forebay_pct_wqv', 'value') }}% share is used in the detention and wetland sections. Other current
-sections use different shares; see [Sizing and credit](index.md#sizing-and-credit) and
-[C-005](../reference/contradictions.md#c-005).
+The same {{ v('pretreat_forebay_pct_wqv', 'value') }}% share applies ahead of detention basins, wetlands, bioretention
+and infiltration practices. See the [pretreatment sizing table](index.md#pretreatment-volume-by-downstream-practice).
 
 ### Shape
 
@@ -205,8 +203,8 @@ Options A to C can also be used for wet forebays; Option E is for wet forebays.
   provided below the top opening. <span class="em em-target">Target</span>
 - Surround the riser with {{ v('pt_clean_stone_size_in') }} clean aggregate (IDOT Gradation 3) to keep the openings from
   clogging and to capture more sediment. <span class="em em-target">Target</span>
-    - :material-snowflake: **Winter:** Stone around a riser can fill with sand and freeze solid. Check it each spring and
-      replace clogged stone. *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** Stone around a riser can fill with sand and freeze solid. Check it each spring and
+      replace clogged stone.</span>
 - Connect the riser to a pipe through the embankment. Size the pipe and the open riser top so that at least the WQv
   peak flow ({{ v('wq_rainfall_in') }}, 24-hour storm) passes without overtopping the auxiliary spillway.
   <span class="em em-target">Target</span>
@@ -243,8 +241,8 @@ See [Embankments, spillways and dam safety](../components/embankments.md) for ge
   storms raise the water until it spills over the auxiliary spillway or another outlet.
   <span class="em em-target">Target</span>
 - The Option A spillway and scour protection guidance also applies.
-- :material-snowflake: **Winter:** A skimmer can freeze in place or be lifted by ice. Check that it moves freely after
-  thaws. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** A skimmer can freeze in place or be lifted by ice. Check that it moves freely after
+  thaws.</span>
 
 **Option C: dry forebay, earth embankment with a stone weeper**
 
@@ -343,11 +341,11 @@ bioretention cells and stormwater planters, and in small retrofits.
 - With less storage than other forebays, micro-forebays must be cleaned more often to protect the practice.
   <span class="em em-essential">Essential</span>
     - For this reason, [catch basin sumps](catch-basin-sumps.md) or other pretreatment may protect the practice better.
-      Sumps ahead of the same practices are sized for {{ v('cbs_volume_pct_small_infiltration') }} of the WQv
-      ([C-021](../reference/contradictions.md#c-021)).
-- :material-snowflake: **Winter:** Curb-cut micro-forebays take the sand and slush plowed along the gutter. Ice or
+      Sumps ahead of planters and tree trenches are sized for {{ v('cbs_volume_pct_small_infiltration') }} of the WQv.
+      See the [pretreatment sizing table](index.md#pretreatment-volume-by-downstream-practice).
+- <span class="cr">:material-snowflake: **Winter:** Curb-cut micro-forebays take the sand and slush plowed along the gutter. Ice or
   packed snow at the curb opening sends water past the practice. Keep the opening clear and clean the forebay right
-  after snowmelt. *(proposed addition)*
+  after snowmelt.</span>
 
 <figure markdown>
   ![Two plan views of a micro-forebay at a curb opening into a planter box. Water enters through the curb opening, crosses a stabilized area, and passes through an edger with small openings into the planter.](../assets/images/pretreatment/forebays/micro-forebay.png){ loading=lazy }
@@ -363,7 +361,8 @@ A forebay is a share of the WQv, so [site design credits](../site-design/index.m
 1. **Define the drainage area** the forebay pretreats: total area, impervious cover, soil type and the level of soil
    quality restoration (or existing soil quality).
 2. **Find the WQv and the WQv peak flow**, and the pretreatment volume for the type of forebay
-   ({{ v('pretreat_forebay_pct_wqv') }}, or {{ v('pretreat_micro_forebay_pct_wqv') }} for micro-forebays). See
+   ({{ v('pretreat_forebay_pct_wqv') }}, or {{ v('pretreat_micro_forebay_pct_wqv') }} for micro-forebays) from the
+   [pretreatment sizing table](index.md#pretreatment-volume-by-downstream-practice). See
    [Water quality volume](../hydrology/water-quality-volume.md).
 3. **Estimate the size, length and depth** of the forebay, then design the final shape and volume.
 4. **Choose wet or dry, and the physical separation.**
@@ -461,8 +460,7 @@ A forebay is a share of the WQv, so [site design credits](../site-design/index.m
     - **Symbol.** 5.04 defines W as the "total length of the dam"; in the example it is the width of the weeper section
       measured along the dam.
 
-!!! note "Proposed addition (not in 5.04)"
-
+!!! note cr "Additional guidance"
     A forebay calculator (pretreatment volume by downstream practice, stage-storage for a rectangular forebay from width,
     length ratio, depth and side slopes, a stone weeper width solver and a spillway check) is planned. The same
     stage-storage engine would serve the detention pages. See [Tools and calculators](../tools/index.md).
@@ -540,8 +538,8 @@ downstream practice will need more frequent maintenance or repair.
 | Remove debris. | When observed. |
 | Repair undercut or eroded areas in or around the forebay. | When observed. |
 | Maintain the surrounding perennial vegetation. | Annually, as specified. |
-| :material-snowflake: **Spring:** inspect after snowmelt; remove winter sand from flumes, micro-forebays and stone faces; check skimmers and risers for ice damage. *(proposed addition)* | Right after snowmelt. |
-| :material-snowflake: **Late fall:** clear leaves and debris from risers, skimmers and micro-forebay edgers. *(proposed addition)* | Before the first snow. |
+| <span class="cr">:material-snowflake: **Spring:** inspect after snowmelt; remove winter sand from flumes, micro-forebays and stone faces; check skimmers and risers for ice damage.</span> | Right after snowmelt. |
+| <span class="cr">:material-snowflake: **Late fall:** clear leaves and debris from risers, skimmers and micro-forebay edgers.</span> | Before the first snow. |
 
 **Sediment disposal**
 
@@ -558,9 +556,9 @@ downstream practice will need more frequent maintenance or repair.
 
 ## Signage
 
-Signs are not required for pretreatment. Optional educational or maintenance signs are covered in the shared guidance
+<span class="cr">Signs are not required for pretreatment. Optional educational or maintenance signs are covered in the shared guidance
 on [design principles](../planning/principles/index.md). Wet forebays next to paths may need safety signs; see
-[Safety and access](../planning/principles/safety.md). *(proposed addition)*
+[Safety and access](../planning/principles/safety.md).</span>
 
 ## Cost
 
@@ -619,11 +617,15 @@ Regenerated from the tagged criteria above. Use it to review plans.
 
 - [ ] No Class D revetment.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] No snow storage on the access path or in the forebay.
 - [ ] Maintenance plan includes a spring inspection and sand removal after snowmelt.
 - [ ] Curb openings to micro-forebays kept clear of ice and plowed snow.
+
+</div>
 
 ??? info "How this checklist differs from the 5.04 appendix"
 
@@ -637,7 +639,7 @@ Regenerated from the tagged criteria above. Use it to review plans.
 ## References
 
 - Dane County, Wisconsin. Stormwater manual (source of the stone weeper equation, as cited in the 5.04 text; not in
-  the 5.04 reference list, so listed here as a proposed addition).
+  the 5.04 reference list).
 - Faircloth Skimmer (manufacturer website). <https://fairclothskimmer.com/> Shown as an example
   only, not an endorsement. (5.04 spells the name "Fairloth".)
 - Iowa Department of Transportation. *Standard Specifications*, Section 4130 (revetment stone).

@@ -58,21 +58,29 @@ check the flow path and inputs.
       reference used by conveyance and swale pages ([hydraulics](../components/hydraulics.md)).
     - Replace "the Engineer needs to be contacted" (SUDAS wording) with "the local jurisdiction".
 
-    **Flow path** *(proposed addition)*
+    <div class="cr" markdown>
+
+    **Flow path**
 
     - Longer, rougher flow paths from [better site design](../planning/better-site-design.md) raise Tc
       and lower peaks.
 
-    **Calculator** *(proposed addition)*
+    </div>
+
+    <div class="cr" markdown>
+
+    **Calculator**
 
     - Segments (sheet, shallow, channel, pipe), roughness from a list, 2-year rainfall from
       [Iowa design rainfall](rainfall.md). Replaces the nomograph, the worksheets and most of the text.
+
+    </div>
 
     **Worked example**
 
     - For central Iowa use {{ v('rainfall_24hr_2yr_central_in') }}.
 
-    **Winter** :material-snowflake: *(proposed addition)*
+    <span class="cr">**Winter** :material-snowflake:</span>
 
     - On frozen ground, sheet and shallow flow move faster (smoother, no infiltration) and Tc shortens.
       The lag method already states that snowmelt and rain on frozen ground cannot be estimated.

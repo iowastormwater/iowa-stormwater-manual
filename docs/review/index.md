@@ -17,8 +17,9 @@ the original chapters, and the status of every page. It would not be part of the
 - **Sections not yet updated** (mostly 2009 text) are highlighted **yellow**, in the menu and at the
   top of the page. Each has an outline of what the updated section should cover, a short summary of
   what the current text says, a list of updates needed, and the original text (collapsed) below.
-- **Proposed additions**, such as winter and low-salt guidance the original sections don't have,
-  are labeled *(proposed addition)* for committee review.
+- **Items for committee review**, such as winter and low-salt guidance the original sections don't have, proposed
+  credit methods and proposed design values, are tinted purple. Hovering shows "Needs committee review". They are
+  listed on [Items for committee review](committee-review.md).
 - Every page shows its source: the original section number and a link to the original PDF.
 
 ## Page status labels

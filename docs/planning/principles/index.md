@@ -46,10 +46,10 @@ On each practice page, the principle shows up where the design decision is made.
 [catch basin sumps](../../pretreatment/catch-basin-sumps.md), winter sand is part of the sump sizing
 criterion, and spring clean-out is part of the maintenance schedule:
 
-> **Storage volume:** size the sump to hold at least {{ v('cbs_volume_pct_small_infiltration') }} of the
+<span class="cr">> **Storage volume:** size the sump to hold at least {{ v('cbs_volume_pct_small_infiltration') }} of the
 > untreated WQv upstream of small infiltration practices. <span class="em em-target">Target</span>
 >
 > :material-snowflake: **Winter:** In Iowa, winter sand and grit from plowing are often the largest
 > sediment load a pavement inlet receives, and much of it arrives in one spring melt. When choosing
 > between the minimum volume and a larger sump, consider how much sanding the drainage area gets.
-> Plan a cleanout right after snowmelt. *(proposed addition)*
+> Plan a cleanout right after snowmelt.</span>

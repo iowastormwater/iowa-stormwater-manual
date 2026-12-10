@@ -20,7 +20,7 @@ pages link here and add only their own items.
     | **Falls** | Fence or railing at pipe outfalls taller than {{ v('sh_outfall_rail_height_in') }}; railings at planters and walls where needed. |
     | **Confined spaces** | Entry into structures, tanks and underground systems needs trained, certified workers. |
     | **Fencing** | Not generally desirable, but a jurisdiction may require it. |
-    | **Winter** | Thin ice, hidden openings under snow, frozen outlets and icy paths. *(proposed addition)* |
+    | **Winter** | <span class="cr">Thin ice, hidden openings under snow, frozen outlets and icy paths.</span> |
 
 ## Embankments and spillways
 
@@ -78,8 +78,8 @@ pages link here and add only their own items.
   <span class="em em-essential">Essential</span> (9.08-9.11)
 - Install railings or other pedestrian safety items at stormwater planters and tree trenches before opening the
   area to the public. (7.04)
-- Where a planter wall, flume or sump sits next to a sidewalk or parking stall, check whether a curb, railing or
-  grate cover is needed to prevent trips and falls. *(proposed addition)*
+- <span class="cr">Where a planter wall, flume or sump sits next to a sidewalk or parking stall, check whether a curb, railing or
+  grate cover is needed to prevent trips and falls.</span>
 - Energy dissipation and outfall protection are on [Outfalls and energy dissipation](../../components/outfalls.md).
 
 ## Confined spaces
@@ -89,24 +89,24 @@ pages link here and add only their own items.
   need confined space training and certification. (5.05, 5.06)
 - Make lid and manhole openings large enough for workers who must enter. (5.06)
 - Label all tank access points as confined space entry. (6.03)
-- Where possible, design structures so routine cleaning can be done from the surface, for example with a vacuum
-  truck, without anyone entering. *(proposed addition)*
+- <span class="cr">Where possible, design structures so routine cleaning can be done from the surface, for example with a vacuum
+  truck, without anyone entering.</span>
 
 ## Public access and multi-use areas
 
 - Larger practices such as ponds and wetlands are often public amenities. Maintenance paths can double as trails.
   For ponds with public access, a paved trail is recommended along at least one side. (9.11) See
   [Maintenance and ownership](maintenance.md#access).
-- Shared-use paths near practices should meet accessibility requirements for public trails. *(proposed addition)*
+- <span class="cr">Shared-use paths near practices should meet accessibility requirements for public trails.</span>
 - Signs can explain a practice's purpose to the public. For rainwater harvesting, mark all non-potable water
   outlets "non-potable water, do not drink", tag sprinkler heads and valves purple, and post a sign at the property
   entrance. (6.03)
-- Detention areas used for recreation (sports fields, parks) flood during large storms. Post signs at entrances and
-  plan for how people leave the area as water rises. *(proposed addition)*
+- <span class="cr">Detention areas used for recreation (sports fields, parks) flood during large storms. Post signs at entrances and
+  plan for how people leave the area as water rises.</span>
 
 ## Winter and ice
 
-All items in this section are *(proposed additions)*. 9.08-9.13 do not address ice or winter safety.
+<div class="cr" markdown>
 
 - :material-snowflake: **Thin ice:** Pond and wetland ice is often thin and uneven near inlets, outlets, aerators and
   springs, and where salty meltwater enters. Post ice-safety signs at ponds with public access, and do not route
@@ -120,6 +120,8 @@ All items in this section are *(proposed additions)*. 9.08-9.13 do not address i
   plowed paths, and do not send crews onto pond ice.
 - :material-snowflake: **Low-salt design:** Design walks and paths next to practices to drain well so they need less
   deicer. See [Winter operations and low-salt design](winter.md).
+
+</div>
 
 ## Safety checklist
 
@@ -140,7 +142,7 @@ All items in this section are *(proposed additions)*. 9.08-9.13 do not address i
 - [ ] Confined space entry identified and labelled; lids large enough for entry.
 - [ ] Railings or pedestrian safety items at planters, walls and drop-offs.
 - [ ] Overflow paths free of fences and buildings; flowage easements where needed.
-- [ ] :material-snowflake: Ice-safety signs at ponds with public access; structures marked for winter. *(proposed addition)*
+- <span class="cr">[ ] :material-snowflake: Ice-safety signs at ponds with public access; structures marked for winter.</span>
 
 ## References
 

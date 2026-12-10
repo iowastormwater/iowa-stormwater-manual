@@ -29,7 +29,7 @@ volume. Treating water quality upstream, in other practices, is still the prefer
     | **Site limits** | Needs enough fall from the surface to the outfall for cover plus system height. Seasonal high groundwater at least {{ v('gw_separation_ft') }} below the lowest storage element (or a liner). |
     | **Relative cost** | Higher than other detention practices (9.13). See [Cost](#cost). |
     | **Maintenance effort** | Moderate to high, and out of sight. Inspect the isolator row {{ v('dx_ug_isolator_inspect_first_year') }} times the first year, then {{ v('dx_ug_isolator_inspect_per_year') }}; vacuum out sediment typically {{ v('dx_ug_typical_cleanouts_per_year') }}. |
-    | **Winter performance** | Below the frost line the storage keeps working in winter. Winter sand loads the isolator row and sumps. Chloride passes through, and where the system infiltrates (Rev), it goes to groundwater. *(proposed addition)* |
+    | **Winter performance** | <span class="cr">Below the frost line the storage keeps working in winter. Winter sand loads the isolator row and sumps. Chloride passes through, and where the system infiltrates (Rev), it goes to groundwater.</span> |
 
 ## When to use it
 
@@ -60,7 +60,7 @@ volume. Treating water quality upstream, in other practices, is still the prefer
 | **Drainage area** | No set limits; cost usually limits use to smaller sites and drainage areas. |
 | **Space** | Depends on the system type and depth. Deeper systems need a smaller footprint and can cost less, because larger pipes can be used. |
 | **Topography** | Enough fall from the surface to the outfall for the system depth. Flatter ground is better. |
-| :material-snowflake: **Snow and salt** | Do not plan snow storage on top of inlets, manholes or access points. If the system infiltrates, consider how much chloride the drainage area will send to groundwater; see [Groundwater protection](../planning/principles/groundwater.md). *(proposed addition)* |
+| :material-snowflake: **Snow and salt** | <span class="cr">Do not plan snow storage on top of inlets, manholes or access points. If the system infiltrates, consider how much chloride the drainage area will send to groundwater; see [Groundwater protection](../planning/principles/groundwater.md).</span> |
 
 <figure markdown>
   ![Cross-section of two underground storage shapes, a round pipe and an arched chamber, set in crushed stone under a pavement section. Labels: cover as required by the manufacturer; depth based on available outlet elevation.](../assets/images/detention/underground/system-depth-section.png){ loading=lazy }
@@ -101,7 +101,8 @@ that 9.13 does not tag.
 
 Sediment and debris washed into the system take up storage and are hard to remove.
 
-- Provide pretreatment upstream, holding {{ v('pretreat_forebay_pct_wqv') }} of the WQv, even where the system does
+- Provide pretreatment upstream, holding {{ v('pretreat_forebay_pct_wqv') }} of the WQv (see the
+  [pretreatment sizing table](../pretreatment/index.md#pretreatment-volume-by-downstream-practice)), even where the system does
   not manage the WQv. <span class="em em-target">Target</span> It may be reduced where:
     - runoff has already passed through a properly sized pretreatment or water quality practice (no further
       pretreatment needed for that area);
@@ -117,8 +118,8 @@ Sediment and debris washed into the system take up storage and are hard to remov
   fuel spill out of the system.
 - Where sump structures are used, keep at least {{ v('gw_separation_ft') }} above the seasonal high water table and
   build them with watertight seals.
-- :material-snowflake: **Winter:** Winter sand is often the largest sediment load on a parking lot. Size the sump and
-  isolator row with that in mind, and plan a cleanout after snowmelt. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Winter sand is often the largest sediment load on a parking lot. Size the sump and
+  isolator row with that in mind, and plan a cleanout after snowmelt.</span>
 
 ### Access
 
@@ -139,9 +140,9 @@ Sediment and debris washed into the system take up storage and are hard to remov
   Gradation No. 13, Class 2 durability gravel or crushed stone (AASHTO M 43 / ASTM D 448, Size 2). Its assumed porosity
   is {{ v('stone_porosity') }}.
 - **Outfall elevation** ultimately limits the depth.
-- :material-snowflake: **Winter:** Inlets, sumps and the outlet structure near the surface can freeze. Keep the low-flow
+- <span class="cr">:material-snowflake: **Winter:** Inlets, sumps and the outlet structure near the surface can freeze. Keep the low-flow
   orifice and weir wall below the frost line where the outfall elevation allows, and check that a frozen inlet has an
-  overflow path at the surface. *(proposed addition)*
+  overflow path at the surface.</span>
 
 ### Storage
 
@@ -198,10 +199,9 @@ General outlet design is on [Outlet structures](../components/outlets.md).
   rules. It may not be, as long as it drains to a surface outlet. Contact EPA with the specific design to confirm UIC
   rules do not apply. <span class="em em-caution">Caution</span>
   <https://www.epa.gov/uic/basic-information-about-class-v-injection-wells>
-- :material-snowflake: **Winter:** Chloride from road salt passes through stone and soil untreated. Where a system
+- <span class="cr">:material-snowflake: **Winter:** Chloride from road salt passes through stone and soil untreated. Where a system
   infiltrates runoff from salted pavement over a shallow aquifer or in a wellhead protection area, consider lining the
-  Rev storage or meeting the Rev elsewhere. See [Groundwater protection](../planning/principles/groundwater.md).
-  *(proposed addition)*
+  Rev storage or meeting the Rev elsewhere. See [Groundwater protection](../planning/principles/groundwater.md).</span>
 
 ### Recharge volume
 
@@ -244,10 +244,9 @@ pollutants such as nitrate; use other practices instead of, or with, the isolato
 
 ### Safety
 
-- Underground systems are confined spaces. Crews entering manholes, vaults or large pipes need confined space
+- <span class="cr">Underground systems are confined spaces. Crews entering manholes, vaults or large pipes need confined space
   training, atmospheric testing and the right equipment. Design inspection ports and manholes so most inspection can be
-  done from the surface. See [Safety and access](../planning/principles/safety.md). *(proposed addition; 9.13 does
-  not mention confined space entry)*
+  done from the surface. See [Safety and access](../planning/principles/safety.md).</span>
 
 ## Sizing
 
@@ -413,8 +412,7 @@ Size underground storage, which is costly per cubic foot, for the volume left af
     - **Symbols:** 9.13 calls the overbank and extreme flood criteria "Qf" and "Qe"; other sections use "Qp" and "Qf"
       (C-101). This page uses the names.
 
-!!! note "Proposed addition (not in 9.13)"
-
+!!! note cr "Additional guidance"
     The examples could become an interactive tool: isolator row length from the product's storage per foot,
     diversion opening and weir, Rev stone depth and required percolation rate, and an underground storage estimate with
     the larger safety factor.
@@ -472,8 +470,8 @@ storage can be badly reduced. <span class="em em-essential">Essential</span>
 | Inspect the rest of the system for sediment and standing water. | At least {{ v('dx_ug_system_inspect_first_year') }} times in the first year, then at least {{ v('dx_ug_system_inspect_per_year') }}; more often if needed. |
 | Clean out and remove debris. | When observed. |
 | Follow the manufacturer's O&M requirements. | As applicable. |
-| :material-snowflake: **Spring:** inspect sumps and the isolator row for winter sand and vacuum out as needed. *(proposed addition)* | After snowmelt. |
-| :material-snowflake: **Winter:** keep plowed snow off inlets, manholes and access lids; clear ice from inlet grates where ponding causes icing. *(proposed addition)* | After storms and thaws. |
+| <span class="cr">:material-snowflake: **Spring:** inspect sumps and the isolator row for winter sand and vacuum out as needed.</span> | After snowmelt. |
+| <span class="cr">:material-snowflake: **Winter:** keep plowed snow off inlets, manholes and access lids; clear ice from inlet grates where ponding causes icing.</span> | After storms and thaws. |
 
 **Sediment disposal**
 
@@ -541,12 +539,16 @@ From the 9.13 appendix ("Key design parameter checklist") and the tagged text ab
 - [ ] Stage-storage at {{ v('dx_ug_stage_interval_ft') }} intervals or less; {{ v('underground_storage_fs_pct') }} allowance considered in preliminary sizing.
 - [ ] Outlet velocity checked; scour protection at surface outfalls.
 
-**Winter and safety** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter and safety**
 
 - [ ] No snow storage on inlets or access lids; inlets have a surface overflow if frozen.
 - [ ] Spring cleanout after snowmelt in the maintenance plan.
 - [ ] Chloride risk considered where Rev storage infiltrates salted runoff.
 - [ ] Confined space entry addressed in the maintenance plan.
+
+</div>
 
 ??? info "How this checklist differs from the 9.13 appendix"
 

@@ -27,7 +27,7 @@ bioretention with detention and permeable pavement underdrains all link here ins
     | **Two families** | **Closed conduits** (perforated risers, orifices, pipes): flow grows slowly as water rises, so they give tight control of small storms. **Weirs**: flow grows quickly as water rises, so they pass large storms. |
     | **Key numbers** | Orifice coefficient {{ v('orifice_cd') }} (square edge). Rectangular weir {{ v('weir_c_rectangular') }}. Broad-crested weir {{ v('weir_c_broad_crested') }} to {{ v('cp_weir_c_broad_crested_max') }}. Trash rack open area at least {{ v('trash_rack_open_area_ratio') }} times the controlled orifice. Orifices under {{ v('drilled_cap_threshold_in') }}: use a drilled cap or perforated riser. |
     | **Overflow** | Almost every practice needs an [auxiliary spillway](#auxiliary-spillways) for storms larger than the design storm or a clogged outlet. |
-    | **Winter** | Small openings, upturned risers and stop logs can freeze or ice over. Submerged (hooded) intakes draw from below the ice. Snowmelt can arrive while low outlets are blocked, so the overflow must work. *(proposed addition, except the upturned riser note from 9.04)* |
+    | **Winter** | <span class="cr">Small openings, upturned risers and stop logs can freeze or ice over. Submerged (hooded) intakes draw from below the ice. Snowmelt can arrive while low outlets are blocked, so the overflow must work.</span> |
 
 ## How outlet controls work
 
@@ -91,9 +91,9 @@ into the outlet pipe. Use one where flow must be held to a very low rate:
   openings.
 - Put any control orifice where crews can reach it, such as a drilled cap on the end of a drain pipe inside the outlet
   structure (Figure 11.3-4).
-    - :material-snowflake: **Winter:** Small holes and the stone around them can freeze shut when water stands in the
+    - <span class="cr">:material-snowflake: **Winter:** Small holes and the stone around them can freeze shut when water stands in the
       riser. Holes set below the normal pool, or a drain that keeps the riser empty between storms, help. Check
-      the riser after thaws. *(proposed addition)*
+      the riser after thaws.</span>
 
 <figure markdown>
   ![Cross-section of a perforated riser surrounded by a mound of clean small aggregate, connected by a subdrain pipe to a concrete outlet structure downslope. A label points to a cap with an orifice opening on the end of the subdrain inside the structure.](../assets/images/components/outlets/perforated-riser-arrangement.png){ loading=lazy }
@@ -150,9 +150,8 @@ opening, its area and its edge:
 under {{ v('drilled_cap_threshold_in') }} and use a drilled cap or perforated riser instead; 3.02, 9.08 and 9.13 allow
 {{ v('min_orifice_in') }}. Until the committee decides, check the local jurisdiction's rule.
 
-- :material-snowflake: **Winter:** The smaller the orifice, the more easily ice, frozen leaves or slush can block it.
-  Where a small orifice is unavoidable, protect it with a hood or riser and keep it below the normal pool or ice line.
-  *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** The smaller the orifice, the more easily ice, frozen leaves or slush can block it.
+  Where a small orifice is unavoidable, protect it with a hood or riser and keep it below the normal pool or ice line.</span>
 
 ### Pipes and culverts
 
@@ -370,9 +369,8 @@ surface.
 A hood cast or fixed to the outside of the inlet structure forces water to come up from below the surface to reach the
 orifice. This keeps floating trash and debris away from a small CPv orifice. The orifice elevation sets the normal pool.
 
-- :material-snowflake: **Winter:** Because the hood draws from below the surface, it keeps working under a thin ice
-  cover where a surface opening would freeze over. Keep the hood's lower edge well below the expected ice thickness.
-  *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Because the hood draws from below the surface, it keeps working under a thin ice
+  cover where a surface opening would freeze over. Keep the hood's lower edge well below the expected ice thickness.</span>
 
 <figure markdown>
   ![Cross-section of an outlet structure at the edge of a pond. A box-shaped hood is fixed to the outside face of the structure over the orifice. An arrow shows water flowing down and up under the hood into the orifice, then down through the structure to the outlet pipe.](../assets/images/components/outlets/hooded-outlet.png){ loading=lazy }
@@ -387,8 +385,8 @@ over removable stop logs before it leaves the practice or flows on to a multi-st
 
 - Remove stop logs to draw the pool down for maintenance.
 - Add stop logs in steps to raise the pool slowly while bench and shoreline plants establish.
-- :material-snowflake: **Winter:** Stop logs can freeze in place. Plan drawdowns and pool changes for the frost-free
-  season, and do not count on adjusting the pool during a winter thaw. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Stop logs can freeze in place. Plan drawdowns and pool changes for the frost-free
+  season, and do not count on adjusting the pool during a winter thaw.</span>
 
 <figure markdown>
   ![Cross-section of a tall rectangular structure set in the ground with an inlet pipe on the left and an outlet pipe on the right. Stacked stop logs stand inside the structure between the pipes. Labels say adding or removing stop logs maintains or adjusts the permanent pool level, all logs may be removed to draw the pool down a few feet for maintenance, and the water level may be raised in increments during establishment of bench and shoreline vegetation.](../assets/images/components/outlets/water-level-control-structure.png){ loading=lazy }
@@ -421,8 +419,7 @@ gives maintenance access.
   <figcaption>Figure 11.3-13. Subsurface intake protection: rodent guard, concrete collar and a perforated riser as a secondary inlet.</figcaption>
 </figure>
 
-!!! note "Proposed addition (not in 9.04): salt and deep-water intakes"
-
+!!! note cr "Salt and deep-water intakes"
     Water carrying road salt is denser than fresh water and can collect near the bottom of ponds and wetlands,
     especially in late winter and spring. A deep intake or bottom draw may then release the saltiest water first.
     Where chloride matters downstream, consider the intake depth together with the water quality and thermal goals,
@@ -470,8 +467,8 @@ during a large storm. Racks and grates should:
   concrete keeps crews from removing debris, and the outlet will eventually stop working as designed.
 - **Collapsible racks** are an option where clogging is excessive or a person could be pinned. Debris can also be
   caught upstream of a culvert opening with posts set in the ground or a chain safety net (USBR, 1978; UDFCD, 1992).
-- :material-snowflake: **Winter:** Ice and frozen debris can blind a rack. Use the blockage check below, and make sure
-  water has a route past a blocked rack (a higher opening or the auxiliary spillway). *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Ice and frozen debris can blind a rack. Use the blockage check below, and make sure
+  water has a route past a blocked rack (a higher opening or the auxiliary spillway).</span>
 
 ### Head loss and open area
 
@@ -542,9 +539,9 @@ more extensive study.
 - Outlet a safe distance from the downstream toe of the embankment. Consider surface protection and energy
   dissipation at the outlet (see [Outfalls and energy dissipation](outfalls.md)).
 - Side slopes no steeper than {{ v('cp_aux_spillway_side_slope_h') }}.
-- :material-snowflake: **Winter:** Rain on frozen ground or snowmelt can fill a basin while low outlets are iced, so
+- <span class="cr">:material-snowflake: **Winter:** Rain on frozen ground or snowmelt can fill a basin while low outlets are iced, so
   the auxiliary spillway may operate in smaller events than it was designed for. Keep it clear of snow storage piles
-  and keep its armoring or vegetation in good condition going into spring. *(proposed addition)*
+  and keep its armoring or vegetation in good condition going into spring.</span>
 
 **Earthen auxiliary spillways**
 
@@ -597,9 +594,8 @@ Items specific to outlets:
 - Compact soil well along the outside of pipes entering structures. A bentonite application may be needed to seal off
   seepage along the pipe.
 - Place control orifices where crews can reach them, such as a drilled cap inside the outlet structure.
-- Install the structure, grates and orifices at the planned sizes and elevations. Record as-built elevations of every
-  stage: they must match the stage-discharge table in the [stormwater management plan](../plans/stormwater-management-plan.md).
-  *(proposed addition: as-built check)*
+- Install the structure, grates and orifices at the planned sizes and elevations. <span class="cr">Record as-built elevations of every
+  stage: they must match the stage-discharge table in the [stormwater management plan](../plans/stormwater-management-plan.md).</span>
 - Aggregate around a perforated riser must be clean and larger than the riser openings.
 
 ## Operation and maintenance
@@ -614,9 +610,9 @@ General guidance is on [Maintenance and ownership](../planning/principles/mainte
 | Use stop logs to draw the pool down for maintenance, or raise it in steps during plant establishment. | As needed. |
 | Check rodent guards, concrete collars and hoods. | At routine inspections. |
 | Check the auxiliary spillway for erosion, woody growth and blockages. | At routine inspections and after large storms. |
-| :material-snowflake: **Late fall:** clear leaves from racks, grates and orifices; check that drilled caps and risers drain; adjust stop logs before freeze-up. *(proposed addition)* | Before the first hard freeze. |
-| :material-snowflake: **Winter:** check for ice blocking small orifices, upturned risers and grates after thaws and rain on snow; keep snow piles out of the spillway and away from the outlet. *(proposed addition)* | After thaws and winter storms. |
-| :material-snowflake: **Spring:** inspect the whole outlet after snowmelt; remove sand and debris washed in over winter. *(proposed addition)* | Right after snowmelt. |
+| <span class="cr">:material-snowflake: **Late fall:** clear leaves from racks, grates and orifices; check that drilled caps and risers drain; adjust stop logs before freeze-up.</span> | Before the first hard freeze. |
+| <span class="cr">:material-snowflake: **Winter:** check for ice blocking small orifices, upturned risers and grates after thaws and rain on snow; keep snow piles out of the spillway and away from the outlet.</span> | After thaws and winter storms. |
+| <span class="cr">:material-snowflake: **Spring:** inspect the whole outlet after snowmelt; remove sand and debris washed in over winter.</span> | Right after snowmelt. |
 
 ## Cost
 
@@ -649,11 +645,15 @@ General guidance is on [Maintenance and ownership](../planning/principles/mainte
 - [ ] Spillway velocity non-erosive (about {{ v('nonerosive_velocity_fps') }}) or armored; not on fill where feasible; side slopes {{ v('cp_aux_spillway_side_slope_h') }} or flatter.
 - [ ] Dam safety permit need checked.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] Low-flow intakes and hoods sit below the expected ice; no upturned riser in an open-top structure unless freezing is acceptable.
 - [ ] A route past a blocked rack or iced low outlet exists.
 - [ ] No snow storage in the auxiliary spillway or over the outlet structure.
+
+</div>
 
 ??? info "What changed from 9.04"
 

@@ -2,7 +2,7 @@
 
 This page lists the equations, methods and assumed values used by the
 [Site design and BMP calculator](bmp-calculator.md), with the source of each. It describes what the calculator code
-does (calculator version 2026-12-07). Where the code and a manual page differ, a Caution box says so.
+does (calculator version 2026-12-10). Where the code and a manual page differ, a Caution box says so.
 
 Worked numbers come from the 10-acre example ("Load example (10-acre site)" in the calculator), explained step by
 step on [Calculator worked example (10-acre site)](calculator-example.md). It is a farmed site in Polk County:
@@ -31,7 +31,7 @@ The calculator computes the 24-hour storms for the 1- to 500-year return periods
 | Item | What the calculator uses | Source |
 | --- | --- | --- |
 | Depths | 24-hour depths for the county chosen (NOAA Atlas 14, same data as the [rainfall lookup](rainfall.md)), or the built-in central Iowa set, or depths typed in | NOAA Atlas 14 Vol. 8 |
-| Built-in central Iowa set | 1-yr 2.64 in, 2-yr 3.06 in, 5-yr 3.81 in, 10-yr 4.50 in, 25-yr 5.53 in, 50-yr 6.40 in, 100-yr 7.33 in, 200-yr 7.95 in, 500-yr 9.29 in | ISWEP calculator |
+| Built-in central Iowa set (default) | 1-yr {{ v('rainfall_24hr_1yr_central_in') }}, 2-yr {{ v('rainfall_24hr_2yr_central_in') }}, 10-yr {{ v('rainfall_24hr_10yr_central_in') }}, 100-yr {{ v('rainfall_24hr_100yr_central_in') }}; 5-yr 3.81 in, 25-yr 5.53 in, 50-yr 6.40 in, 200-yr 7.95 in, 500-yr 9.29 in | Register (1-, 2-, 10- and 100-yr); ISWEP calculator (others) |
 | Storm shape | NRCS Type II (default). Types I, IA and III and the NRCS Atlas 14 shapes MSE3 (more intense) and MSE4 (less intense) can be chosen on the Advanced tab | TR-55 Appendix B; NEH 630 Ch. 4 |
 
 Rainfall factors (Assumptions tab, all off by default) change each storm depth:
@@ -45,13 +45,13 @@ Rainfall factors (Assumptions tab, all off by default) change each storm depth:
 | \(U_{storm}\) | percent added to that return period (presets are illustrative) | 0% |
 | \(F_{proposed}\) | extra multiplier on post-development scenarios only | 1.0 |
 
-!!! caution "Caution: built-in central Iowa depths"
+!!! note "Built-in central Iowa depths"
 
-    The calculator's built-in central Iowa set is not the same as the register's central Iowa values
-    (1-yr {{ v('rainfall_24hr_1yr_central_in') }}, 2-yr {{ v('rainfall_24hr_2yr_central_in') }}, 10-yr
-    {{ v('rainfall_24hr_10yr_central_in') }}, 100-yr {{ v('rainfall_24hr_100yr_central_in') }} on
-    [Iowa design rainfall](../hydrology/rainfall.md)). Choose the county for a real site, as the 10-acre example does
-    (Polk County: 1-yr 2.66 in, 2-yr 3.05 in, 10-yr 4.36 in, 100-yr 6.89 in).
+    The 1-, 2-, 10- and 100-year depths are the register's central Iowa values (`rainfall_24hr_*_central_in`,
+    [Iowa design rainfall](../hydrology/rainfall.md), 2.02 Table C3-S2-3). The calculator loads them from the register,
+    so a committee change carries through. The register has no 5-, 25-, 50-, 200- or 500-year central Iowa value, so
+    those stay at the calculator's values (NOAA Atlas 14 Vol. 8, central Iowa point). Choose the county for a real
+    site, as the 10-acre example does (Polk County: 1-yr 2.66 in, 2-yr 3.05 in, 10-yr 4.36 in, 100-yr 6.89 in).
 
 ## Site areas and impervious area { #site-areas }
 
@@ -218,7 +218,7 @@ travel times along the longest flow path with the NRCS velocity method (TR-55 Ch
 
 \[ V = \frac{1.49}{n}\, R^{2/3}\, s^{0.5} \qquad T_t = \frac{L}{3600\, V} \]
 
-\[ T_c = \sum T_t \ge 0.1 \text{ hr (6 min)} \]
+\[ T_c = \sum T_t \ge T_{c,min} = {{ v('tc_min_min', 'value') }} \text{ min} \]
 
 | Variable | Meaning | Units |
 | --- | --- | --- |
@@ -252,17 +252,21 @@ If the first 300 ft were sheet flow, the Advanced helper would give 35.1 min for
 
     - Sheet flow: {{ v('sheet_flow_max_ft') }} in the guided walk-through (register, *proposed*) and 300 ft on the
       Advanced tab (TR-55). The legacy 2.03 text and the Engineering Technical Documents differ as well.
-    - Minimum Tc: the calculator uses 0.1 hr (6 min), as in 2.03. The register value is {{ v('tc_min_min') }}
-      ([C-011](../reference/contradictions.md#c-011)).
     - Use care: Tc drives the peak flows and the detention estimate. Check the flow path on a contour map and confirm
       the sheet flow length and minimum Tc with the local reviewer.
+
+!!! note "Minimum time of concentration"
+
+    The calculator uses the register's minimum Tc, {{ v('tc_min_min') }} (`tc_min_min`, from the Engineering Technical
+    Documents; the legacy 2.03 text uses 6 min, [C-011](../reference/contradictions.md#c-011)). It applies to the Tc
+    boxes, the Advanced tab's Tc helper, the guided walk-throughs and the engine.
 
 ## Peak flow { #peak-flow }
 
 Peak flows come from the SCS dimensionless unit hydrograph, convolved with the runoff from each time step of the
 24-hour storm (NRCS NEH 630 Ch. 16; TR-55 Chapter 4 is kept only as a fallback).
 
-\[ D = \min\big(2,\ \max(1,\ \lfloor 0.29\, T_c \rfloor)\big) \text{ min} \qquad T_p = \frac{D}{2} + 0.6\, T_c \qquad q_p = \frac{ {{ v('peak_rate_factor', 'value') }}\, A_m}{T_p} \]
+\[ D = \begin{cases} {{ v('time_step_small_min', 'value') }} \text{ min} & A < 10 \text{ ac} \\ \min\big({{ v('time_step_large_min', 'value') }},\ \max(1,\ \lfloor 0.29\, T_c \rfloor)\big) \text{ min} & A \ge 10 \text{ ac} \end{cases} \qquad T_p = \frac{D}{2} + 0.6\, T_c \qquad q_p = \frac{ {{ v('peak_rate_factor', 'value') }}\, A_m}{T_p} \]
 
 1. Spread the 24-hour depth over time with the chosen storm shape (cumulative fraction at each step).
 2. Find the cumulative runoff \(Q\) at each step with the runoff equation above; the increment is that step's
@@ -273,6 +277,7 @@ Peak flows come from the SCS dimensionless unit hydrograph, convolved with the r
 | Variable | Meaning | Units |
 | --- | --- | --- |
 | \(D\) | time step | min (converted to hr in \(T_p\)) |
+| \(A\) | drainage area of the scenario | ac |
 | \(T_c\) | time of concentration (in the \(D\) formula, in minutes) | hr |
 | \(T_p\) | time to peak of the unit hydrograph | hr |
 | \(A_m\) | area | sq mi (ac ÷ 640) |
@@ -287,14 +292,15 @@ Example (10-acre, Type II):
 | Conventional | 14.6 min | 15.1 cfs | 32.0 cfs | 57.9 cfs |
 | This design | 14.6 min | 7.9 cfs | 22.2 cfs | 46.7 cfs |
 
-For this design, \(D = 2\) min, \(T_p = 1/60 + 0.6 \times 0.243 = 0.163\) hr and
+The example site is 10 ac, so \(D = 2\) min. For this design, \(T_p = 1/60 + 0.6 \times 0.243 = 0.163\) hr and
 \(q_p = 484 \times 0.0156 / 0.163 = 46.5\) cfs per inch.
 
-!!! caution "Caution: time step"
+!!! note "Time step"
 
-    [Estimating detention storage](../detention/storage-estimating.md#procedure) asks for a
-    {{ v('time_step_small_min') }} time step for small subareas. The calculator uses 2 min whenever Tc is 7 min or
-    more, and 1 min only for shorter Tc. Peaks for very small sites can be slightly low.
+    The calculator uses a {{ v('time_step_small_min') }} time step for drainage areas under 10 ac, as
+    [Estimating detention storage](../detention/storage-estimating.md#procedure) and 3.01 ask (register
+    `time_step_small_min`; 9.02 uses 20 ac, [C-032](../reference/contradictions.md#c-032)). Larger areas keep the
+    earlier rule: 1 to {{ v('time_step_large_min') }} (`time_step_large_min`), no more than 0.29 Tc.
 
 ## Detention storage estimate { #detention }
 
@@ -322,11 +328,14 @@ Example (this design, 10-year): \(r = 17.91 / 22.19 = 0.81\);
 \(0.174 \times 67{,}400 = 11{,}760\) cf; \(\times 1.15 = 13{,}520\) cf; less 493 cf of tree credit, rounded: 13,000 cf.
 Conventional: \(r = 0.56\), 29,000 cf.
 
+!!! note "Detention constant: 0.683"
+
+    The calculator uses the manual's constant, {{ v('db_vsvr_a', 'value') }} (register `db_vsvr_a`, from 9.02), and
+    loads it from the register. TR-55 Chapter 6 prints 0.682. The difference is about 0.1% of the runoff volume
+    (80 cf in the example above). One validation test still checks the TR-55 value against its own hand calculation.
+
 !!! caution "Caution: detention estimate"
 
-    - **0.683 or 0.682.** TR-55 Chapter 6 gives 0.682 for the constant. The register (from 9.02) gives
-      {{ v('db_vsvr_a', 'value') }}, and the calculator loads it from the register. The Validation tests pin the
-      TR-55 value. The difference is about 0.1% of the runoff volume (80 cf in the example above).
     - **Release rate.** The calculator matches each storm's pre-development peak, using the land cover entered for
       today. The manual's basis for allowable release rates is {{ v('release_rate_basis') }}
       ([Allowable release rates](../hydrology/unified-sizing-criteria.md#allowable-release-rates)). Check the local
@@ -399,12 +408,13 @@ Restored topsoil holds water. The first {{ v('wq_rainfall_in') }} is used by rai
 can hold runoff from roofs and pavement that sheet-flows across it
 ([7.03 Part G](../site-design/soil-quality-restoration.md#soil-storage-credit-for-adjacent-impervious-area)).
 
-\[ S_{soil} = c \times d \qquad E = \max(0,\ S_{soil} - {{ v('wq_rainfall_in', 'value') }}) \]
+\[ S_{soil} = \frac{S_8}{8} \times d \qquad E = \max(0,\ S_{soil} - {{ v('wq_rainfall_in', 'value') }}) \]
 
 \[ A_{imp,max}\ (\text{sf}) = A_{restored} \times \frac{E}{ {{ v('sqr_adjacent_divisor_in', 'value') }} } \qquad V_{soil}\ (\text{cf}) = \frac{A_{restored} \times E}{12} \]
 
 | Variable | Meaning | Units |
 | --- | --- | --- |
+| \(S_8\) | storage of an 8 in profile as printed in 7.03 Table C5-S6-6 (for silt loam; for silty clay loam, or a per-inch value changed on the Assumptions tab, \(S_8 = 8c\)) | in |
 | \(c\) | storage per inch of soil, by texture and organic matter (table below) | in/in |
 | \(d\) | restoration depth: 4 in for "4 to 8 in", 8 in for "8 in or more" | in |
 | \(E\) | excess storage | in |
@@ -426,14 +436,16 @@ A 4 in depth never has excess storage, so it earns no soil storage credit (it st
 | --- | --- |
 | Excess storage counts only for roofs and pavement entered as disconnected onto it, up to the WQv of that area (see [Disconnection](#disconnection)) | Excess storage in every restored area counts, as if roofs drained onto all of it: \(V = E \times A_{restored,pervious} \times 3{,}630\) (ac) |
 
-Example (10-acre): \(S_{soil} = 0.28 \times 8 = 2.24\) in; \(E = 0.99\) in; the 1.24 ac receiving lawn can take
-\(54{,}014 \times 0.99 / 1.1875 = 45{,}031\) sf of roofs and pavement and holds \(54{,}014 \times 0.99 / 12 = 4{,}456\) cf.
+Example (10-acre): \(S_{soil} = 2.22\) in (8 in at 5%, Table 2); \(E = 0.97\) in; the 1.24 ac receiving lawn can take
+\(54{,}014 \times 0.97 / 1.1875 = 44{,}121\) sf of roofs and pavement and holds \(54{,}014 \times 0.97 / 12 = 4{,}366\) cf.
 
-!!! caution "Caution: rounding of soil storage"
+!!! note "Soil storage: profile totals from the manual"
 
-    The calculator multiplies the rounded per-inch value by the depth (\(0.28 \times 8 = 2.24\) in). The manual's
-    Table 2 on [Soil quality restoration](../site-design/soil-quality-restoration.md#soil-storage-credit-for-adjacent-impervious-area)
-    prints profile totals from unrounded values (2.22 in), so excess storage differs by up to 0.02 in.
+    The calculator uses the profile totals in Table 2 on
+    [Soil quality restoration](../site-design/soil-quality-restoration.md#soil-storage-credit-for-adjacent-impervious-area)
+    (7.03 Table C5-S6-6), which come from unrounded per-inch values: 8 in of silt loam at 5% organic matter stores
+    2.22 in, not \(0.28 \times 8 = 2.24\) in. The soil storage credit, the disconnection capacity and the step 3 text all
+    use it.
 
 !!! caution "Use care: soil texture and organic matter"
 
@@ -461,7 +473,7 @@ Limits shown in step 4 (all *proposed*): receiving slope {{ v('sqr_adjacent_max_
 pervious flow path. The calculator does not check them; the user ticks the box.
 
 Example (10-acre): 29,700 sf of roofs and 10,800 sf of drives, 40,500 sf in all, onto 1.24 ac.
-\(WQv_{disc} = 0.95 \times 1.25 \times 40{,}500 / 12 = 4{,}008\) cf, less than the 4,456 cf the lawn holds, so all of it
+\(WQv_{disc} = 0.95 \times 1.25 \times 40{,}500 / 12 = 4{,}008\) cf, less than the 4,366 cf the lawn holds, so all of it
 is held. \(Rev_{held} = 0.95 \times 40{,}500 / 12 = 3{,}206\) cf. With the 493 cf tree credit, WQv left for practices:
 \(15{,}933 - 4{,}008 - 493 = 11{,}432\) cf. Rev left: \(11{,}539 - 3{,}206 - 493 = 7{,}839\) cf.
 
@@ -516,7 +528,7 @@ medium-large deciduous \(30 \times 0.14/12 \times 600 = 210\) cf, 10 medium ever
 
 !!! caution "Caution: trees"
 
-    [Tree planting and preservation](../site-design/trees.md#preserved-trees-proposed) offers two options for preserved
+    [Tree planting and preservation](../site-design/trees.md#preserved-trees) offers two options for preserved
     trees (flat, or the canopy method with the measured crown). The calculator uses the flat value under both tree
     methods.
 
@@ -680,7 +692,10 @@ groups are in quotes.
 | Detention storage coefficients, Type II | {{ v('db_vsvr_a', 'value') }}, −{{ v('db_vsvr_b', 'value') }}, {{ v('db_vsvr_c', 'value') }}, −{{ v('db_vsvr_d', 'value') }} | "Detention Storage Coefficients" | 9.02; TR-55 Ch. 6 | Manual value |
 | Detention safety factor | {{ v('detention_storage_fs') }} | "Detention Storage Coefficients" | 9.02 | Manual value (C-024) |
 | Peak rate factor | {{ v('peak_rate_factor', 'value') }} | fixed | 2.06; NEH 630 | Manual value |
-| Minimum Tc | 0.1 hr (6 min) | fixed | 2.03 | Manual value (C-011) |
+| Built-in central Iowa rainfall, 1-, 2-, 10-, 100-yr | {{ v('rainfall_24hr_1yr_central_in') }}, {{ v('rainfall_24hr_2yr_central_in') }}, {{ v('rainfall_24hr_10yr_central_in') }}, {{ v('rainfall_24hr_100yr_central_in') }} | "Hydrology values from the manual" | 2.02; register | Manual value |
+| Minimum Tc | {{ v('tc_min_min') }} | "Hydrology values from the manual" | register `tc_min_min` | Manual value (C-011) |
+| Time step | {{ v('time_step_small_min') }} under 10 ac; up to {{ v('time_step_large_min') }} otherwise | "Hydrology values from the manual" | 3.01; 9.03 | Manual value (C-032) |
+| Soil storage, 8 in profile | Table 2 totals (2.22 in at 5%) | "Hydrology values from the manual" | 7.03 Table C5-S6-6 | Manual value |
 | Sheet flow length, guided | {{ v('sheet_flow_max_ft') }} | fixed | 2.03; register | Proposed |
 | Storm shape | Type II | Advanced tab, Site Parameters | ISWMM | Manual value |
 | Rainfall factors | 1.0, 0%, 1.0 | "Rainfall Adjustment Factors" | none | Assumed (no change) |
@@ -706,15 +721,17 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - unit hydrograph peaks from a professional stormwater report, and the MSE3 and MSE4 storm shapes;
 - both soil restoration CN methods and the effective impervious rule;
 - the 3.01 WQv examples, the adjusted CN table, the Rev (manual and local depth) and "Rev kept, WQv met";
-- soil storage, disconnection (full and partial), the detention estimate (with TR-55 coefficients) and its safety
-  factor, and both tree methods;
+- soil storage (profile totals from Table 2), disconnection (full and partial), the detention estimate (with the
+  TR-55 and the manual's constant) and its safety factor, and both tree methods;
+- the built-in central Iowa rainfall against the register, the minimum Tc, the 1-minute time step under 10 ac (and
+  its run time), and the Assumptions tab's list of these values;
 - practices and treatment trains (pretreatment cap, upstream credit), design values loaded from the register, and
   the site design savings;
 - the earlier 10-acre example kept as a fixed case (WQv, Rev, CN, runoff), development types and the lot split, the
   guided walk-throughs and the WQv by source;
 - the 10-acre example as loaded (WQv, the walk-throughs and street practice it fills, no warnings), and Clear.
 
-On 2026-12-07 the result was **151/151 tests passed**.
+On 2026-12-10 the result was **172/172 tests passed**.
 
 ## Related pages { #related-pages }
 

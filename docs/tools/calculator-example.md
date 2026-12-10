@@ -13,7 +13,7 @@ walk-through and its button, as a user would. **Clear** empties the form.
 
 [Open the calculator :material-open-in-new:](calculator-app/index.html){ .md-button .md-button--primary target="_blank" }
 
-The numbers below come from the calculator (version 2026-12-07) with its default methods and assumed values. If a
+The numbers below come from the calculator (version 2026-12-10) with its default methods and assumed values. If a
 method or an assumed value on the Assumptions tab is changed, the numbers change too.
 
 ## The site
@@ -102,8 +102,9 @@ Trees are counted only where the trunk is within {{ v('tree_credit_max_distance_
 canopy method).
 
 **What the calculator shows.** Restored lawn counts as pervious instead of
-{{ v('unrestored_open_space_impervious_pct') }} impervious. Its topsoil stores 2.24 in ({{ v('sd_sqr_awc_5pct_in_per_in') }} of soil at 5%
-organic matter), 0.99 in more than the {{ v('wq_rainfall_in') }} that falls on it, so it can take runoff from roofs
+{{ v('unrestored_open_space_impervious_pct') }} impervious. Its topsoil stores 2.22 in (8 in of soil at 5% organic matter, about
+{{ v('sd_sqr_awc_5pct_in_per_in') }}; the profile total from
+[Table 2](../site-design/soil-quality-restoration.md#soil-storage-credit-for-adjacent-impervious-area)), 0.97 in more than the {{ v('wq_rainfall_in') }} that falls on it, so it can take runoff from roofs
 and pavement in step 4. With steps 2 and 3, the WQv is 11,230 cf (41%) lower than conventional development.
 
 Tree credit: 30 × {{ v('tree_ic_deciduous_in') }} ÷ 12 × {{ v('rp_tree_canopy_mlarge_sf') }} = 210 cf for the deciduous
@@ -135,7 +136,7 @@ It fills 29,700 sf of roofs (27 × 2,200 sf × 50%), 10,800 sf of drives, and 1.
 (50 ft × 20 ft × 54 downspouts), and ticks "The layout meets these limits". The lawn strips beside the driveways are
 not added to the 1.24 ac; the downspout paths alone hold all of it.
 
-**What the calculator shows.** 1.24 ac of lawn with 0.99 in of spare storage can take up to 45,031 sf of roofs and
+**What the calculator shows.** 1.24 ac of lawn with 0.97 in of spare storage can take up to 44,121 sf of roofs and
 pavement. The 40,500 sf is within that, so its WQv (4,008 cf) and Rev (3,206 cf) are held in the soil. Roofs still
 connected: 0.68 ac.
 

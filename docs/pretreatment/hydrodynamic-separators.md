@@ -33,7 +33,7 @@ they are sized and tested the same way. Other manufactured treatment devices, su
     | **Selection rule** | Certified by NJDEP, after NJCAT verification. WQv peak flow no more than the unit's maximum treatment flow rate (MTFR). |
     | **Relative cost** | Not stated in 5.05. See [Cost](#cost). |
     | **Maintenance effort** | Frequent and out of sight. Inspect structure at least {{ v('pt_hds_structure_inspections_per_yr') }}; collection areas at least {{ v('pt_hds_collection_inspections_per_yr') }} and after large storms. Vacuum truck cleanout. |
-    | **Winter performance** | Winter sand fills the sump faster. Dissolved salt (chloride) passes through untreated. *(proposed addition)* |
+    | **Winter performance** | <span class="cr">Winter sand fills the sump faster. Dissolved salt (chloride) passes through untreated.</span> |
 
 ## When to use it
 
@@ -59,8 +59,8 @@ they are sized and tested the same way. Other manufactured treatment devices, su
 - Debris, total suspended solids (TSS) and total phosphorus (TP). Less effective for bacteria, nitrogen and metals
   (International Stormwater BMP Database, 2020).
 - Floating trash, oil and grease, depending on the unit.
-- :material-snowflake: **Winter:** An HDS does not remove dissolved chloride. Reduce salt at the source; see
-  [Winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** An HDS does not remove dissolved chloride. Reduce salt at the source; see
+  [Winter operations and low-salt design](../planning/principles/winter.md).</span>
 
 !!! info "Local choice"
 
@@ -120,8 +120,8 @@ Technology Verification Database (<https://www.njcat.org/>).
   [Flow splitters and diversions](../components/flow-splitters.md).
 - Do not allow future connections to the system if they would push the flow above the unit's MTFR or hydraulic
   capacity. <span class="em em-essential">Essential</span>
-    - :material-snowflake: **Winter:** Snowmelt from large plowed piles upstream can add flow and a heavy sand load in
-      a short time. Keep snow storage away from inlets that drain to the unit. *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** Snowmelt from large plowed piles upstream can add flow and a heavy sand load in
+      a short time. Keep snow storage away from inlets that drain to the unit.</span>
 
 ### Depth
 
@@ -168,8 +168,7 @@ these limits, to make sure the unit fits the depths of the connected storm sewer
   the path's location, width and grades to suit. <span class="em em-essential">Essential</span>
 - State and federal training and safety rules apply if anyone must enter the unit (a confined space). See
   [Safety and access](../planning/principles/safety.md).
-- :material-snowflake: **Winter:** Do not plan snow storage over the access lid or on the truck access path.
-  *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Do not plan snow storage over the access lid or on the truck access path.</span>
 
 <figure markdown>
   ![A municipal vacuum truck with a large hose reel parked on grass beside a structure, with two workers in safety vests guiding the hose.](../assets/images/pretreatment/hydrodynamic-separators/vacuum-truck.jpg){ loading=lazy }
@@ -340,9 +339,9 @@ these limits, to make sure the unit fits the depths of the connected storm sewer
     - Do **not** reduce peak flows for the 1-year storm and larger because of upstream practices, unless those practices
       provide detention. In that case, route the detention to find the reduced peaks.
 
-    *(proposed addition)* Reducing the peak flow in proportion to volume is a simplification. Where the upstream
+    <span class="cr">Reducing the peak flow in proportion to volume is a simplification. Where the upstream
     practices treat the first part of the storm, the peak may arrive with little reduction. Use routing where the
-    upstream practices are large.
+    upstream practices are large.</span>
 
 !!! warning "Correction: Design Example 1"
 
@@ -362,8 +361,7 @@ these limits, to make sure the unit fits the depths of the connected storm sewer
     - **Equation numbers.** 5.05 uses "Equation 5.05-2-4" twice (WQv and rational method).
     - See [C-075](../reference/contradictions.md#c-075).
 
-!!! note "Proposed addition (not in 5.05)"
-
+!!! note cr "Additional guidance"
     An HDS selector could compute the WQv peak flow, filter a linked (not copied) NJDEP list by TSS rating and MTFR,
     and design the diversion with an automatic check that the design-storm flow stays at or below the MTFR. See
     [Tools and calculators](../tools/index.md).
@@ -435,8 +433,8 @@ In addition to the manufacturer's recommendations:
 | Remove sediment when all runoff has drained from the unit. | Per the manufacturer's guidelines or the certification letter. |
 | Dispose of debris, trash, sediment and other waste under all local, state and federal waste rules. | Whenever material is removed. |
 | Repair plants, landscaping or pavement damaged during maintenance access. | When observed. |
-| :material-snowflake: **Spring:** inspect and clean out winter sand. *(proposed addition)* | Right after snowmelt. |
-| :material-snowflake: **Winter:** keep the access lid and truck path clear of snow and ice. *(proposed addition)* | As needed. |
+| <span class="cr">:material-snowflake: **Spring:** inspect and clean out winter sand.</span> | Right after snowmelt. |
+| <span class="cr">:material-snowflake: **Winter:** keep the access lid and truck path clear of snow and ice.</span> | As needed. |
 
 Table adapted in 5.05 from the New Jersey Stormwater BMP Manual, Chapter 11.3 (2023). For disposal, hotspot testing and
 PFAS guidance, see [Maintenance and ownership](../planning/principles/maintenance.md).
@@ -453,8 +451,8 @@ educational sign installed at an HDS unit. See the shared guidance on [design pr
 
 ## Cost
 
-5.05 has no cost information. *(proposed addition)* Owners should budget for vacuum truck cleanouts for the life of
-the unit, or a maintenance contract. See [Cost and life-cycle](../planning/principles/cost.md).
+5.05 has no cost information. <span class="cr">Owners should budget for vacuum truck cleanouts for the life of
+the unit, or a maintenance contract.</span> See [Cost and life-cycle](../planning/principles/cost.md).
 
 ## Credits
 
@@ -492,10 +490,14 @@ Regenerated from the tagged criteria above. Use it to review plans.
 - [ ] Pipe depths within the manufacturer's limits; joints watertight; separation from seasonal high groundwater per the certification letter.
 - [ ] Maintenance plan, based on the manufacturer's plan and certification letter, given to the owner before selection.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] No snow storage over the lid, on the access path, or at inlets draining to the unit.
 - [ ] Maintenance plan includes a spring cleanout after snowmelt.
+
+</div>
 
 ??? info "How this checklist differs from the 5.05 appendix"
 

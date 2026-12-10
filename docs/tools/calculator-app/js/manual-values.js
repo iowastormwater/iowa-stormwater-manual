@@ -58,11 +58,30 @@ TR55.Manual.MAP = [
     paths: [['topsoil', 'capacityPerInch', 'Silt loam', '1']] },
   { id: 'sqr_avail_water_8pct_in_per_in', use: 'Topsoil water storage per inch, silt loam at 8% organic matter',
     paths: [['topsoil', 'capacityPerInch', 'Silt loam', '8']] },
+  { id: 'sd_sqr_awc_2pct_in_per_in', use: 'Topsoil water storage per inch, silt loam at 2% organic matter',
+    paths: [['topsoil', 'capacityPerInch', 'Silt loam', '2']] },
+  { id: 'sd_sqr_awc_3pct_in_per_in', use: 'Topsoil water storage per inch, silt loam at 3% organic matter',
+    paths: [['topsoil', 'capacityPerInch', 'Silt loam', '3']] },
+  { id: 'sd_sqr_awc_4pct_in_per_in', use: 'Topsoil water storage per inch, silt loam at 4% organic matter',
+    paths: [['topsoil', 'capacityPerInch', 'Silt loam', '4']] },
+  { id: 'sd_sqr_awc_5pct_in_per_in', use: 'Topsoil water storage per inch, silt loam at 5% organic matter',
+    paths: [['topsoil', 'capacityPerInch', 'Silt loam', '5']] },
+  { id: 'sd_sqr_awc_6pct_in_per_in', use: 'Topsoil water storage per inch, silt loam at 6% organic matter',
+    paths: [['topsoil', 'capacityPerInch', 'Silt loam', '6']] },
+  { id: 'sd_sqr_awc_7pct_in_per_in', use: 'Topsoil water storage per inch, silt loam at 7% organic matter',
+    paths: [['topsoil', 'capacityPerInch', 'Silt loam', '7']] },
   { id: 'sqr_adjacent_divisor_in', use: 'Impervious runoff depth used to convert surplus soil storage to impervious area treated',
     paths: [['topsoil', 'adjacentDivisorIn']] },
   { id: 'sd_tree_flat_deciduous_cf', use: 'Flat tree credit: each new deciduous tree (proposed)', paths: [['treePlanting', 'deciduousVolumeCf']] },
   { id: 'sd_tree_flat_evergreen_cf', use: 'Flat tree credit: each new evergreen tree (proposed)', paths: [['treePlanting', 'evergreenVolumeCf']] },
   { id: 'sd_tree_flat_preserved_cf', use: 'Flat tree credit: each preserved existing tree (proposed)', paths: [['treePlanting', 'preservedVolumeCf']] },
+  { id: 'rainfall_24hr_1yr_central_in', use: 'Built-in central Iowa rainfall: 1-year, 24-hour depth', rain: '1-yr' },
+  { id: 'rainfall_24hr_2yr_central_in', use: 'Built-in central Iowa rainfall: 2-year, 24-hour depth', rain: '2-yr' },
+  { id: 'rainfall_24hr_10yr_central_in', use: 'Built-in central Iowa rainfall: 10-year, 24-hour depth', rain: '10-yr' },
+  { id: 'rainfall_24hr_100yr_central_in', use: 'Built-in central Iowa rainfall: 100-year, 24-hour depth', rain: '100-yr' },
+  { id: 'tc_min_min', use: 'Minimum time of concentration', paths: [['hydrology', 'tcMinMin']] },
+  { id: 'time_step_small_min', use: 'Hydrograph time step for drainage areas under 10 ac', paths: [['hydrology', 'timeStepSmallMin']] },
+  { id: 'time_step_large_min', use: 'Largest hydrograph time step for drainage areas of 10 ac or more', paths: [['hydrology', 'timeStepLargeMin']] },
   { id: 'detention_storage_fs', use: 'Safety factor on the detention storage estimate', paths: [['detentionSafetyFactor']] },
   { id: 'db_vsvr_a', use: 'Detention storage curve (Type II shapes): constant a', coeff: 'C0', sign: 1 },
   { id: 'db_vsvr_b', use: 'Detention storage curve (Type II shapes): coefficient b', coeff: 'C1', sign: -1 },
@@ -105,6 +124,9 @@ TR55.Manual.apply = function (json, opts) {
       TR55.Manual.TYPE_II_SHAPES.forEach(function (k) {
         if (cfg.detentionStorageCoeff[k]) cfg.detentionStorageCoeff[k][m.coeff] = m.sign * val;
       });
+    } else if (m.rain) {
+      builtIn = TR55.IOWA_RAINFALL[m.rain];
+      if (opts.record !== false) TR55.IOWA_RAINFALL[m.rain] = val;
     } else if (m.table) {
       builtIn = TR55.OPEN_SPACE_CONDITION_CN[m.table[0]][m.table[1]];
       TR55.OPEN_SPACE_CONDITION_CN[m.table[0]][m.table[1]] = val;

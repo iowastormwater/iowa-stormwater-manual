@@ -93,7 +93,8 @@
   - value: 5% of WQv (2.5% for micro-forebays)
     where: 7.04 p. 9-17 (2024)
   recommendation: Put one pretreatment sizing table in 5.1 (by downstream practice type) and remove the older 25%/50% rule from the infiltration pages unless the committee keeps it for high-rate soils. Under the lead's rule (2026-12-02) the old 25%/50% rule (7.01, 7.05, 7.08) and 0.1 in per impervious acre (7.06, 7.07) drop out; the choice is between 10% (5.04, 9.08, 9.09, 9.13) and 5% (7.04).
-  decision: null
+  decision: 'Lead decision 2026-12-10: one table by practice type in 5.1 (10% / 5% / 2.5%); other amounts where site conditions warrant.'
+  resolved_by: lead
 
 - id: C-006
   topic: Basis for allowable release rates for the 2- to 100-year storms
@@ -366,7 +367,8 @@
   - value: Sump or pretreatment 5% of WQv for the same downstream practices
     where: 5.06 p. 6 (2024); 7.04 p. 9 (2024)
   recommendation: Explain why micro-forebays and sumps differ or adopt one percentage, in the shared pretreatment sizing table (5.1).
-  decision: null
+  decision: 'Lead decision 2026-12-10: one table by practice type in 5.1 (10% / 5% / 2.5%); other amounts where site conditions warrant.'
+  resolved_by: lead
 
 - id: C-022
   topic: Maintenance access path width and slopes
@@ -1022,7 +1024,8 @@
   - value: Not stated
     where: 3.01 (2019)
   recommendation: Confirm the 30% rule, state it in the treatment-train page and make both workbooks apply it the same way.
-  decision: null
+  decision: 'Lead decision 2026-12-10: full credit with a warning. The manual recommends each practice treat at least 30% of its WQv; whether a smaller share earns credit is a jurisdictional determination (check local codes). IDALS workbooks 7382 and 8946 handle it differently.'
+  resolved_by: lead
 
 - id: C-063
   topic: Curve numbers for open space with and without soil quality restoration

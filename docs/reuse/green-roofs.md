@@ -55,11 +55,11 @@ civil engineers, building owners and the city staff who review green roof credit
 - Redraw the layer schematic.
 
 ??? info "Detailed notes for the writers"
-    **When to use it.** Blue-green roofs add storage with a controlled outlet. Pair with
+    <span class="cr">**When to use it.** Blue-green roofs add storage with a controlled outlet. Pair with
     [rainwater harvesting](rainwater-harvesting.md) (tannins and color affect reuse, 6.03).
     :material-snowflake: **Winter:** include snow load and drifting (parapets, adjacent taller
     roofs) in the structural check; no salt on rooftop decks and walks that drain to the roof (it
-    kills sedums and enters runoff); use non-chloride or mechanical ice control. *(proposed addition)*
+    kills sedums and enters runoff); use non-chloride or mechanical ice control.</span>
 
     **Design criteria.** Keep the component list (membrane, root barrier, drainage layer, filter
     fabric, media, plants). Current standards: ANSI/SPRI VR-1 and RP-14, ASTM E2777 and the

@@ -85,7 +85,6 @@
   font-weight: 600;
 }
 .md-typeset a.dv-conflict { background: #fff1e6; color: #8a3a00; border-bottom: 2px solid #c75000; padding: 0 0.15em; }
-.md-typeset a.dv-proposed { background: #e6f6fd; border-bottom: 2px solid #007bb0; padding: 0 0.15em; }
 [data-md-color-scheme="slate"] .md-typeset a.dv-conflict { background: #4a2a10; color: #ffc89a; }
 .dv-flag {
   display: inline-block; width: 1.1em; height: 1.1em; line-height: 1.1em; text-align: center;
@@ -164,3 +163,26 @@
 .md-typeset table.rain-table tr.rain-24 { background: var(--iswmm-pale); font-weight: 600; }
 .md-typeset table.rain-table td.rain-usc { background: #ffe9a8; color: #3a2f00; }
 .rain-tag { display: block; font-size: 0.75em; font-weight: 700; color: var(--iswmm-blue); }
+
+/* Needs committee review: one purple tint, with a hover note (no visible label).
+   Inline: <span class="cr">...</span>. Block: <div class="cr" markdown>...</div>.
+   Admonition: !!! note cr "Title". Proposed design values get it automatically. */
+:root { --cr-bg: #efe7fa; --cr-line: #7b4fc4; }
+[data-md-color-scheme="slate"] { --cr-bg: #3a2c52; --cr-line: #b48cf0; }
+.md-typeset .cr, .md-typeset a.dv-proposed {
+  background: var(--cr-bg); box-shadow: inset 0 -2px 0 var(--cr-line);
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  position: relative; padding: 0 0.15em; border-radius: 2px; border-bottom: none;
+}
+.md-typeset div.cr, .md-typeset .admonition.cr, .md-typeset details.cr {
+  display: block; box-shadow: none; border-left: 4px solid var(--cr-line); padding: 0.1em 0.6em; margin: 0.6em 0;
+}
+.md-typeset .admonition.cr, .md-typeset details.cr { background: var(--cr-bg); }
+.md-typeset td.cr-cell, .md-typeset tr.cr > td { background: var(--cr-bg); }
+.md-typeset .cr:hover::after, .md-typeset a.dv-proposed:hover::after {
+  content: "Needs committee review"; position: absolute; left: 0; bottom: 100%; z-index: 20;
+  background: var(--cr-line); color: #fff; font: 600 0.62rem/1.4 "Roboto", sans-serif;
+  text-transform: none; letter-spacing: 0; padding: 0.15em 0.5em; border-radius: 2px; white-space: nowrap; pointer-events: none;
+}
+.md-typeset div.cr:hover::after, .md-typeset .admonition.cr:hover::after, .md-typeset details.cr:hover::after { left: auto; right: 0; bottom: auto; top: 0; }
+@media print { .md-typeset .cr, .md-typeset a.dv-proposed { background: none; box-shadow: none; } .cr:hover::after { display: none; } }

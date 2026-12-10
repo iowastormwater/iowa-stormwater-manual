@@ -77,7 +77,9 @@ selection tool will go here.
       regenerative conveyance, underground detention).
     - 9.01 Table 9.01-1-3 and 5.01 already have parts of the criteria matrix.
 
-    **Selection tool** *(proposed addition; highest-value tool from old Ch 4)*
+    <div class="cr" markdown>
+
+    **Selection tool**
 
     - Rebuild Tables C4-S3-7 to -10 and Figure C4-S3-1 as a filterable selector. Rebuild the check
       marks in Tables 7 and 8 from the rendered PDF pages (they are lost in the text layer).
@@ -94,6 +96,8 @@ selection tool will go here.
       contributing area and frozen-season performance (keep infiltration away from heavily salted
       areas near wells; prefer permeable pavement where it cuts salt use). Link
       [winter](principles/winter.md).
+
+    </div>
 
     **Treatment trains, online vs offline**
 

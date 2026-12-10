@@ -153,10 +153,24 @@ TR55.Hydro.unitHydrograph = function (areaAcres, TcHours, D) {
   return { ordinates: uh, Tp: Tp, Qp: Qp, D: D };
 };
 
+/**
+ * Hydrograph time step (minutes). Drainage areas under the manual's small-area
+ * limit (CONFIG.hydrology.smallAreaAc, 10 ac in 3.01) use timeStepSmallMin
+ * (register time_step_small_min, 1 min). Larger areas use 1 min up to
+ * timeStepLargeMin (register time_step_large_min, 2 min), no more than 0.29 Tc.
+ */
+TR55.Hydro.timeStep = function (areaAcres, TcHours) {
+  var h = TR55.CONFIG.hydrology || {};
+  var small = h.timeStepSmallMin > 0 ? h.timeStepSmallMin : 1;
+  var large = h.timeStepLargeMin > 0 ? h.timeStepLargeMin : 2;
+  var limit = h.smallAreaAc > 0 ? h.smallAreaAc : 10;
+  if (areaAcres < limit) return small;
+  return Math.min(large, Math.max(1, Math.floor(0.29 * TcHours * 60)));
+};
+
 // ---------------------------------------------------------------------------
 // Compute cumulative runoff (excess rainfall) at cumulative rainfall depth P
 // Uses SCS CN method: Q = (P - Ia)^2 / (P - Ia + S) when P > Ia
-// ---------------------------------------------------------------------------
 TR55.Hydro.cumulativeRunoff = function (P, S, Ia) {
   if (P <= Ia) return 0;
   return Math.pow(P - Ia, 2) / (P - Ia + S);
@@ -199,11 +213,8 @@ TR55.Hydro.computeHydrograph = function (areaAcres, CN, TcHours, P24, stormType,
   var durationHr = opts.durationHr ||
     (distTable && distTable.length ? distTable[distTable.length - 1][0] : 24);
 
-  // Computation interval D (minutes)
-  // Use 2 minutes (a common default), constrained by D ≤ 0.29*Tc
-  var TcMin = TcHours * 60;
-  var Dmin = Math.min(2, Math.max(1, Math.floor(0.29 * TcMin)));
-  if (Dmin < 1) Dmin = 1;
+  // Computation interval D (minutes): TR55.Hydro.timeStep (1 min under 10 ac, as 3.01 asks)
+  var Dmin = TR55.Hydro.timeStep(areaAcres, TcHours);
   var D = Dmin / 60; // convert to hours
 
   // Total number of time steps across the storm
@@ -289,13 +300,14 @@ TR55.Hydro.calculateScenario = function (params) {
   var Fp = TR55.Engine.pondSwampFp(params.pctPondSwamp || 0);
   var totalArea = params.totalArea || 0;
 
+  var tcMinHr = TR55.tcMinMin() / 60;
   var Tc = (params.tcOverride !== null && params.tcOverride !== undefined)
-    ? Math.max(params.tcOverride, 0.1 / 60) // min ~6 seconds
+    ? params.tcOverride
     : (params.tcSegments && params.tcSegments.length > 0)
       ? TR55.Engine.timeOfConcentration(params.tcSegments)
-      : 0.1;
-  // Enforce minimum Tc of 6 minutes (0.1 hr)
-  Tc = Math.max(Tc, 0.1);
+      : tcMinHr;
+  // Minimum Tc: the manual's value (register tc_min_min, 5 min)
+  Tc = Math.max(Tc, tcMinHr);
 
   var results = {
     CN: CN, S: S, Ia: Ia, Tc: Tc, Fp: Fp,

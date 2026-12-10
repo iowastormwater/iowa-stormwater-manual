@@ -166,7 +166,7 @@ def define_env(env):
             alts = "; ".join(f"{a.get('value')} ({a.get('where')})" for a in c.get("values", []))
             title += f". UNDER REVIEW ({c['id']}): {alts}"
         elif status == "proposed":
-            title += ". Proposed value, not yet adopted."
+            title += " (proposed value)"
         title = html.escape(title, quote=True)
         mark = ' <span class="dv-flag" aria-hidden="true">!</span>' if status == "conflict" else ""
         return (f'<a class="dv dv-{status}" href="{rel("reference/design-values/")}#{vid}" '
@@ -371,6 +371,73 @@ def define_env(env):
             data[vid] = {"value": it.get("value"), "units": it.get("units"), "status": it.get("status"),
                          "name": it.get("name")}
         return f'<script>window.ISWMM_VALUES = Object.assign(window.ISWMM_VALUES || {{}}, {json.dumps(data)});</script>'
+
+    @env.macro
+    def committee_review_register():
+        """List every item highlighted for committee review (class "cr") and every proposed design value."""
+        import re, glob
+        from markdown.extensions.toc import slugify
+        def plain(t):
+            t = re.sub(r"\{\{.*?\}\}", "[value]", t)
+            t = re.sub(r"<[^>]+>", "", t)
+            t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
+            t = re.sub(r"[*_`]|:material-[a-z-]+:", "", t)
+            return " ".join(t.split())
+        rows, n = [], 0
+        for path in sorted(glob.glob("docs/**/*.md", recursive=True)):
+            src = os.path.relpath(path, "docs").replace(os.sep, "/")
+            if src.startswith("review/"):
+                continue
+            text = open(path, encoding="utf-8").read()
+            if "cr" not in text:
+                continue
+            lines = text.split("\n")
+            title, heading, items = src, "", []
+            i = 0
+            while i < len(lines):
+                line = lines[i]
+                h = re.match(r"^(#{1,4}) (.+)", line)
+                if h:
+                    if h.group(1) == "#" and title == src:
+                        title = plain(h.group(2))
+                    else:
+                        heading = plain(re.sub(r"\{.*?\}$", "", h.group(2)))
+                a = re.match(r'^\s*(?:!!!|\?\?\?\+?) [\w-]+ (?:[\w-]+ )*cr(?: [\w-]+)*(?: "(.*)")?', line)
+                if a:
+                    items.append((heading, plain(a.group(1) or "(box)")))
+                for mm in re.finditer(r'class="cr"[^>]*>', line):
+                    # text after the tag, up to the closing tag (may span lines)
+                    rest = line[mm.end():]
+                    j = i
+                    while "</span>" not in rest and "</div>" not in rest and j + 1 < len(lines) and j - i < 12:
+                        j += 1
+                        rest += " " + lines[j]
+                    rest = re.split(r"</span>|</div>", rest)[0]
+                    items.append((heading, plain(rest)))
+                i += 1
+            if not items:
+                continue
+            page_url = md(src)
+            for heading, excerpt in items:
+                n += 1
+                ex = excerpt if len(excerpt) <= 220 else excerpt[:217].rsplit(" ", 1)[0] + "..."
+                anchor = f"#{slugify(heading, '-')}" if heading and "[value]" not in heading else ""
+                link = f"[{title}]({page_url}{anchor})"
+                where = link + (f"<br><small>{heading}</small>" if heading else "")
+                rows.append(f"| {n} | {where} | {ex.replace('|', '/')} |")
+        out = [f"**{n} highlighted items** on the pages, and "
+               f"**{sum(1 for x in values.values() if x.get('status') == 'proposed')} proposed design values**.", "",
+               "## Highlighted text", "", "| # | Page | Item |", "|---|---|---|"] + rows
+        out += ["", "## Proposed design values", "",
+                "Shown in the same purple wherever they are used. Values that disagree between chapters are in the "
+                f"[contradictions register]({md('reference/contradictions.md')}) instead.", "",
+                "| Value | Proposed | Source and notes |", "|---|---|---|"]
+        for vid, x in sorted(values.items(), key=lambda kv: kv[1].get("name", kv[0]).lower()):
+            if x.get("status") != "proposed":
+                continue
+            note = " ".join(str(s) for s in (x.get("source"), x.get("notes")) if s).replace("|", "/").replace("\n", " ")
+            out.append(f"| {x.get('name', vid)} | {html.escape(_fmt_value(x))} | {note} |")
+        return "\n".join(out)
 
     @env.macro
     def counts():

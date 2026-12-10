@@ -58,9 +58,9 @@ specifications most Iowa cities use. The ISWMM specifications are written as a s
 | **Porous hot mix asphalt** ("Chapter 10, Section 3") | [Permeable pavement](../infiltration/permeable-pavement.md) | Polymer-modified binder, mix with at least {{ v('cp_spec_hma_void_min_pct') }} air voids and {{ v('cp_spec_hma_binder_pct') }} binder, draindown and stripping tests, storage aggregate in lifts of no more than {{ v('cp_spec_storage_lift_in') }}, {{ v('pp_filter_layer_in') }} filter aggregate, placement temperatures, and no traffic for at least {{ v('cp_spec_hma_no_traffic_hr') }} after final rolling. |
 | **Permeable interlocking concrete pavers** ("Chapter 10, Section 4") | [Permeable pavement](../infiltration/permeable-pavement.md) | Pavers to ASTM C936 from an approved list, edge restraints, storage aggregate in lifts of no more than {{ v('cp_spec_storage_lift_in') }}, {{ v('pp_filter_layer_in') }} filter aggregate, {{ v('cp_spec_picp_bedding_in') }} bedding, void filler, plate compaction and protection from construction traffic. |
 
-**Standard details** (scanned drawings at the end of the file): infiltration trench; bioretention with and without
+<span class="cr">**Standard details** (scanned drawings at the end of the file): infiltration trench; bioretention with and without
 filter sand; three dry swale variants (control berm and underdrain arrangements); pervious concrete; porous asphalt;
-permeable pavers. The drawings are low-resolution scans; redrawn, downloadable versions are planned. *(proposed)*
+permeable pavers. The drawings are low-resolution scans; redrawn, downloadable versions are planned.</span>
 
 All sections share the same construction protection steps: finish grading and utilities first, install sediment
 controls upstream, keep heavy equipment off the subgrade or soil media, and protect the finished practice from
@@ -95,8 +95,7 @@ do not match. Each is tracked in the [contradictions register](../reference/cont
       Use perforated or slotted pipe of the listed materials.
     - Spelling in the source ("compliment" for complement, "MEASAUREMENT") is not carried into project manuals.
 
-!!! note "Proposed additions"
-
+!!! note cr "Additional guidance"
     - **Missing specifications**, in priority order: native seeding and planting (from [Native landscaping](../planning/vegetation.md)),
       step-pool and regenerative conveyance, outlet and diversion structures, sand and media filters, tree trenches and
       planters, forebays.

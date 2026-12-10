@@ -33,7 +33,7 @@ dam, outfalls, maintenance path, construction sequence and native plant establis
     | **Site limits** | Drainage area at least {{ v('pond_min_drainage_area_ac') }}; watershed at least {{ v('pond_watershed_ratio_min', 'value') }} times the pond area ({{ v('db_pond_watershed_ratio_pref', 'value') }} preferred); soils, liner or groundwater that hold the pool. Room: often {{ v('db_pond_storage_pct_da') }} of the drainage area. |
     | **Relative cost** | Not stated in 9.11. See [Cost](#cost). |
     | **Maintenance effort** | Moderate. Establishment of edge plantings, inspections, forebay cleanout every few years, and pond dredging about every {{ v('db_pond_dredge_interval_yr') }}. |
-    | **Winter performance** | Deep water keeps an unfrozen refuge for fish. Road salt runoff can build a dense, salty bottom layer that stops spring mixing and harms fish and water quality. Ice and snow on the pond are a safety hazard. *(salt items are a proposed addition)* |
+    | **Winter performance** | <span class="cr">Deep water keeps an unfrozen refuge for fish. Road salt runoff can build a dense, salty bottom layer that stops spring mixing and harms fish and water quality. Ice and snow on the pond are a safety hazard.</span> |
 
 ## When to use it
 
@@ -77,11 +77,11 @@ dam, outfalls, maintenance path, construction sequence and native plant establis
   <span class="em em-essential">Essential</span>. See [Dry and extended dry detention](dry-detention.md#site-feasibility).
 - **Setbacks:** the same as for dry basins, measured from the 100-year high water and the dam.
   <span class="em em-essential">Essential</span> See [Setbacks](dry-detention.md#setbacks).
-- :material-snowflake: **Winter and salt:** ponds that drain large salted parking lots or busy streets collect
+- <span class="cr">:material-snowflake: **Winter and salt:** ponds that drain large salted parking lots or busy streets collect
   chloride. Salty meltwater is denser than fresh water and sinks to the bottom, where it can stop the pond from mixing
   in spring. The bottom then loses oxygen, fish die, and phosphorus is released from the sediment. Where the drainage
   area will be heavily salted, plan for low-salt winter maintenance as part of the project, or choose a different
-  practice. See [Winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+  practice. See [Winter operations and low-salt design](../planning/principles/winter.md).</span>
 
 ### Special cases
 
@@ -116,7 +116,7 @@ below the pool does not count; see [Dead and live storage](storage-estimating.md
 ### Pretreatment
 
 Same as for dry basins: forebays (or equivalent) at points of concentrated inflow, sized for
-{{ v('pretreat_forebay_pct_wqv') }} of the WQv unless treated upstream <span class="em em-essential">Essential</span>;
+{{ v('pretreat_forebay_pct_wqv') }} of the WQv unless treated upstream (see the [pretreatment sizing table](../pretreatment/index.md#pretreatment-volume-by-downstream-practice)) <span class="em em-essential">Essential</span>;
 physically separated from the pond <span class="em em-essential">Essential</span>; with maintenance access
 <span class="em em-essential">Essential</span>; inflow and outflow velocities checked
 <span class="em em-essential">Essential</span>; a pool no more than {{ v('forebay_max_depth_ft') }} deep, a sediment
@@ -155,9 +155,9 @@ stocked. Stock fish only in coordination with the Iowa DNR.
   better near the inlets from forebays, so any remaining sediment settles in a smaller area that is easier to reach.
 - Keep the underwater bottom slope no steeper than {{ v('db_pond_bottom_slope_max_h', 'value') }}:1.
   <span class="em em-essential">Essential</span>
-- :material-snowflake: **Winter and salt:** a deep pool that receives salty meltwater is the most likely to stratify.
+- <span class="cr">:material-snowflake: **Winter and salt:** a deep pool that receives salty meltwater is the most likely to stratify.
   Where chloride loads will be high, consider aeration or circulation designed to mix the bottom layer, and monitor
-  chloride and dissolved oxygen near the bottom in early spring. *(proposed addition)*
+  chloride and dissolved oxygen near the bottom in early spring.</span>
 
 <figure markdown>
   ![Two cross-sections through a wet pond showing the permanent pool, the 1-year high-water level just above it and the 100-year high-water level near the top of the slopes. Vertical scale exaggerated 10 times.](../assets/images/detention/wet-ponds/cross-section.png){ loading=lazy }
@@ -189,9 +189,8 @@ For either option:
   flatter perimeter slopes. <span class="em em-essential">Essential</span> Beyond the bench, the bottom slope is no
   steeper than {{ v('db_pond_bottom_slope_max_h', 'value') }}:1.
 - An optional {{ v('db_soil_log_in') }} soil log at the water line helps plants establish.
-- :material-snowflake: **Winter:** the bench also limits how far someone who breaks through the ice near shore can
-  fall into deep water. Shoreline plants on the bench should tolerate salt where meltwater enters.
-  *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** the bench also limits how far someone who breaks through the ice near shore can
+  fall into deep water. Shoreline plants on the bench should tolerate salt where meltwater enters.</span>
 
 <figure markdown>
   ![Cross-section of the narrow bench: 3:1 shoreline slope extending 1.0 to 1.5 ft above the permanent pool and 2 ft below it, a 4 to 6 ft bench with 2 to 3 ft of water over it, an optional 18-inch soil log at the water line, 3:1 maximum slope beyond the bench, and 6:1 or flatter slopes above up to the CPv high water.](../assets/images/detention/wet-ponds/narrow-bench.png){ loading=lazy }
@@ -278,9 +277,9 @@ specific to wet ponds:
 - Compact soil well around pipe inlets through the embankment; bentonite may be needed to seal off seepage.
 - An optional maintenance drawdown pipe lets the pond be lowered for maintenance. Setting the primary spillway pipe
   several feet below the pool also allows drawdown.
-- :material-snowflake: **Winter:** a submerged first-stage intake {{ v('pond_intake_depth_ft') }} below the pool stays
+- <span class="cr">:material-snowflake: **Winter:** a submerged first-stage intake {{ v('pond_intake_depth_ft') }} below the pool stays
   below the ice, so it keeps working in winter. It also draws from the bottom layer, where salty water collects, which
-  can help flush chloride. Check stop logs and grates for ice damage each spring. *(proposed addition)*
+  can help flush chloride. Check stop logs and grates for ice damage each spring.</span>
 
 <figure markdown>
   ![Cutaway of the preferred outlet: a submerged pipe entry with bar grate 3 to 4 ft below the permanent pool leads to a water level control structure with stop logs, then to the multi-stage outlet structure with higher-stage openings and a grate on top, and the primary spillway pipe out the bottom. Notes cover a secondary inlet, shoreline protection, an optional threaded cap and orifice plate, and compacting soil around pipe inlets.](../assets/images/detention/wet-ponds/water-level-control-outlet.png){ loading=lazy }
@@ -335,9 +334,8 @@ General guidance is on [Safety and access](../planning/principles/safety.md).
   <span class="em em-essential">Essential</span>
 - Pipe outfalls taller than {{ v('db_outfall_rail_height_in') }} may need a fence or railing.
   <span class="em em-essential">Essential</span>
-- :material-snowflake: **Winter:** ice over a pond with a submerged inlet, aerator or salty inflow can be thin and
-  unpredictable. Post ice warnings where the public has access, and do not use the pond surface for snow storage.
-  *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** ice over a pond with a submerged inlet, aerator or salty inflow can be thin and
+  unpredictable. Post ice warnings where the public has access, and do not use the pond surface for snow storage.</span>
 
 ## Sizing
 
@@ -494,9 +492,9 @@ Landscaping zones for wet ponds:
   shoreline access.
 - **Upland prairie zone:** native vegetation in areas not flooded in the CPv storm.
 
-:material-snowflake: **Winter:** use salt-tolerant species in the wetland and wet mesic zones near inlets that carry
+<span class="cr">:material-snowflake: **Winter:** use salt-tolerant species in the wetland and wet mesic zones near inlets that carry
 street or parking lot runoff. Turf next to the pond needs a mowed buffer or native strip so fertilizer and grass
-clippings do not wash in (a common cause of algae blooms). *(proposed addition)*
+clippings do not wash in (a common cause of algae blooms).</span>
 
 <figure markdown>
   ![Plan of a wet pond with zones: wetland zone along the water edge (depths 2 ft or less, high under 6 inches and low 6 inches to 2 ft), wet mesic zone in areas flooded during the CPv storm, optional turf zone limited to corridors to fishing nodes, piers and shoreline access, and upland prairie zone above.](../assets/images/detention/wet-ponds/landscaping-zones.png){ loading=lazy }
@@ -570,16 +568,15 @@ pond can lose storage, erode, fill with invasive plants or have its outlet fail.
 | Repair undercut or eroded areas. | When observed |
 | Replace wetland plants choked out by sediment. | Annually |
 | Remove sediment from the pond when the pool has lost about {{ v('db_pond_sediment_trigger_pct') }} of its volume, when edge plants are choked with sediment, or when the pond becomes eutrophic. | As needed; estimated every {{ v('db_pond_dredge_interval_yr') }} |
-| :material-snowflake: **Late fall:** clear leaves and debris from grates and the water level control structure; mark inlets and outlets so plow crews avoid them. *(proposed addition)* | Before the first snow |
-| :material-snowflake: **Winter:** keep snow from parking lots and streets off the pond surface and the safety bench. *(proposed addition)* | All winter |
-| :material-snowflake: **Spring:** remove winter sand from forebays; check stop logs and grates for ice damage; where chloride loads are high, measure chloride and dissolved oxygen near the bottom before and after ice-out. *(proposed addition)* | After ice-out |
+| <span class="cr">:material-snowflake: **Late fall:** clear leaves and debris from grates and the water level control structure; mark inlets and outlets so plow crews avoid them.</span> | Before the first snow |
+| <span class="cr">:material-snowflake: **Winter:** keep snow from parking lots and streets off the pond surface and the safety bench.</span> | All winter |
+| <span class="cr">:material-snowflake: **Spring:** remove winter sand from forebays; check stop logs and grates for ice damage; where chloride loads are high, measure chloride and dissolved oxygen near the bottom before and after ice-out.</span> | After ice-out |
 
 **Sediment disposal.** As for dry basins: sediment from ponds that do not drain designated hotspots can be
 land-applied or taken to a permitted landfill; testing may be required where a hotspot land use drains to the pond;
 construction sediment goes as the SWPPP directs. See [Maintenance and ownership](../planning/principles/maintenance.md).
 
-!!! note "Proposed addition (not in 9.11)"
-
+!!! note cr "Additional guidance"
     Common questions from pond owners and HOA boards are not covered in 9.11: algae and harmful algal blooms,
     nuisance geese, mosquitoes, aquatic weed control, and whether to install fountains or aerators. The committee may
     want a short owner's guide that links here, covering what is normal for a stormwater pond, what to report, and
@@ -651,11 +648,15 @@ Regenerated from the tagged criteria above. Use it with the review checklist on
 - [ ] Not in an area where sediment or debris deposits are often seen; outside the floodplain or an allowed exception.
 - [ ] Staged filling planned with a water level control; party responsible for maintenance named.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] Chloride risk from the drainage area assessed; low-salt plan or aeration considered where loads are high.
 - [ ] Salt-tolerant species near inlets; no snow storage on the pond or bench.
 - [ ] Ice warning signs where the public has access.
+
+</div>
 
 ## References
 

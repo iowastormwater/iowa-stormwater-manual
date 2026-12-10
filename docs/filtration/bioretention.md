@@ -55,18 +55,18 @@ HOAs and owners who maintain the cells.
 - Bring the rules held only in the IDALS workbooks into the text, and fix the workbook issues (C-092).
 - Build the web bioretention designer to replace the workbooks.
 - Settle the conflicts: media mix and depth (C-018), underdrain diameter (C-019), footprint (C-034),
-  ponding and drain time (C-025), pretreatment (C-005).
+  ponding and drain time (C-025).
 - Fix errors (C-099) and update the example to NOAA Atlas 14 rainfall (C-045).
 - Add winter and salt guidance, safety, cost and acceptance testing.
 
 ??? info "Detailed notes for the writers"
     Tag each criterion with an [emphasis level](../about/emphasis-levels.md).
 
-    **When to use it.** Link screening to
+    <span class="cr">**When to use it.** Link screening to
     [Site evaluation and soil testing](../infiltration/site-evaluation.md). Compare with
     [rain garden](rain-gardens.md) and [planter or tree trench](planters-tree-trenches.md).
     :material-snowflake: Cells are not snow storage unless designed for it; use a lined or
-    underdrained cell where salted runoff drains toward shallow groundwater. *(proposed addition)*
+    underdrained cell where salted runoff drains toward shallow groundwater.</span>
 
     **Design criteria.**
 
@@ -75,8 +75,10 @@ HOAs and owners who maintain the cells.
     - Geometry: 10-30 ft wide; length at least twice the width; side slopes 6:1 preferred, 3:1
       maximum.
     - Online or offline: [Flow splitters and diversions](../components/flow-splitters.md).
-      Pretreatment: [Pretreatment](../pretreatment/index.md) (amount open, C-005; credit open,
-      C-060; 2020 text uses 0.1 in per impervious acre, credit up to 10% of WQv).
+      Pretreatment: {{ v('pretreat_forebay_pct_wqv') }} of the WQv, or
+      {{ v('pretreat_micro_forebay_pct_wqv') }} for micro-forebays ahead of small cells, from the
+      [pretreatment sizing table](../pretreatment/index.md#pretreatment-volume-by-downstream-practice)
+      (replaces the 2020 text's 0.1 in per impervious acre; credit open, C-060).
     - Media, stone, underdrain and IWS: state once on
       [Underdrains, aggregates and media](../components/underdrains-media.md). Alternative mixes:
       cells with trees and shrubs 50/40/10; nutrient-sensitive waters 85/15/0. Sand to Iowa DOT
@@ -108,8 +110,9 @@ HOAs and owners who maintain the cells.
     Replace salt-killed plants with tolerant species. Link
     [Maintenance and ownership](../planning/principles/maintenance.md).
 
-    **Credits and checklist.** Zero credit below {{ v('treatment_min_pct_wqv') }} of the WQv
-    (open). Link [Design checklists](../plans/checklists.md).
+    **Credits and checklist.** Recommend treating at least {{ v('treatment_min_pct_wqv') }} of the
+    WQv; whether less earns credit is a local decision (see
+    [Credits for site design](../hydrology/credits.md)). Link [Design checklists](../plans/checklists.md).
 
     **Rules in the IDALS workbooks but not in the text:** the 50%-impervious rule for open space
     without soil quality restoration; the soil quality restoration curve number table; minimum

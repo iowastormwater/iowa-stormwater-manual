@@ -211,7 +211,7 @@ to get the WQv peak flow. Enter the adjusted CN by hand.
 
 ## Winter and the water quality storm
 
-*(proposed addition)*
+<div class="cr" markdown>
 
 - :material-snowflake: **Winter:** Frozen or saturated ground behaves almost like pavement, so snowmelt and early
   spring rain can make far more runoff from lawns and open space than the WQv method assumes. Practices should pass
@@ -219,6 +219,8 @@ to get the WQv peak flow. Enter the adjusted CN by hand.
 - :material-snowflake: **Winter:** WQv practices remove sediment and some nutrients, but not dissolved chloride from
   road and parking lot salt. Reduce salt at the source. See
   [Winter operations and low-salt design](../planning/principles/winter.md).
+
+</div>
 
 ## Other small-storm methods (legacy 3.02 material)
 

@@ -50,8 +50,8 @@ for homeowners, HOA boards and landscapers, and for the city staff and designers
 - Decide whether rain gardens need any soil test beyond a homeowner percolation test.
 
 ??? info "Detailed notes for the writers"
-    - Homeowner percolation test for owners; adopted design rates for designers. Call Iowa One Call
-      before digging. *(proposed addition)*
+    - <span class="cr">Homeowner percolation test for owners; adopted design rates for designers. Call Iowa One Call
+      before digging.</span>
     - Use [bioretention](bioretention.md) instead for tight soils, larger drainage areas, commercial
       sites, or where an underdrain is needed.
     - Design values for ponding, slopes and inlet protection are new content, to be set by the
@@ -61,10 +61,10 @@ for homeowners, HOA boards and landscapers, and for the city staff and designers
       [WQv](../hydrology/water-quality-volume.md) or Rev volume divided by ponding depth, checked
       against drawdown. Calculator inputs: roof area, soil, depth; output: area. See
       [Tools](../tools/index.md).
-    - Plants from the [plant database](../planning/vegetation.md); soil amendment where compacted
+    - <span class="cr">Plants from the [plant database](../planning/vegetation.md); soil amendment where compacted
       ([Soil health](../planning/soil-health.md)). :material-snowflake: Leave stems standing over
       winter for habitat and snow catch; use less salt on nearby walks; replace salt-damaged plants
-      with tolerant species. *(proposed addition)*
+      with tolerant species.</span>
     - Construction steps: locate, call before digging, lay out, dig and level, amend, plant, mulch,
       water. Do not build while soil is wet.
     - Maintenance: watering in the first two years, weeding, mulch, clearing the inlet and overflow,

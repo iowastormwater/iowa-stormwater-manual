@@ -41,12 +41,16 @@ they can afford to keep working.
 - Build the life-cycle cost calculator.
 
 ??? info "Detailed notes for the writers"
-    **Method** *(proposed addition)*
+    <div class="cr" markdown>
+
+    **Method**
 
     - Life-cycle cost = construction + design and permitting + land + maintenance over the design life
       + major rehabilitation + replacement, in present value.
     - Link [maintenance and ownership](maintenance.md) for agreements and funding (escrow, stormwater
       utility, bonds).
+
+    </div>
 
     **Cost table**
 

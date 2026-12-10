@@ -28,7 +28,7 @@ connected. Pair them with other practices as needed to meet the site's water qua
     | **Site limits** | Commercial and industrial sites: no more than {{ v('swale_max_tributary_imp_ac') }} of impervious cover draining to the swale. Slope {{ v('swale_long_slope_range_pct') }}. |
     | **Relative cost** | Low. 5.02 calls swales a traditional low-cost conveyance practice. See [Cost](#cost). |
     | **Maintenance effort** | Low to moderate: mowing or native plant care, seasonal inspections, sediment removal from collection areas. |
-    | **Winter performance** | Roadside and rear-yard swales often receive plowed snow, sand and salt. Use salt-tolerant vegetation and keep snow piles out. Chloride passes through. *(proposed addition)* |
+    | **Winter performance** | <span class="cr">Roadside and rear-yard swales often receive plowed snow, sand and salt. Use salt-tolerant vegetation and keep snow piles out. Chloride passes through.</span> |
 
 ## When to use it
 
@@ -53,11 +53,10 @@ connected. Pair them with other practices as needed to meet the site's water qua
 **Key pollutants**
 
 - Heavier suspended sediment. Some nutrient removal is possible; it varies with the swale length and the drainage area.
-- :material-snowflake: **Winter:** Swales do not remove dissolved chloride from road salt. Reduce salt at the source;
-  see [Winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Swales do not remove dissolved chloride from road salt. Reduce salt at the source;
+  see [Winter operations and low-salt design](../planning/principles/winter.md).</span>
 
-!!! note "Proposed addition (not in 5.02)"
-
+!!! note cr "Additional guidance"
     5.02 replaces old Chapter 9, Sections 1 to 3, which also covered enhanced dry and wet swales that treat the WQv.
     5.02 covers only grass swales used as pretreatment. Enhanced swales are expected to be covered with
     [Bioswales](../conveyance/bioswales.md) (see [C-118](../reference/contradictions.md#c-118)). For swales that mainly
@@ -88,8 +87,8 @@ area** at that point, so heavier sediment collects before it enters the swale.
     - Extend the surface protection at least {{ v('pt_swale_collection_lining_up_slope_ft') }} up the side slopes.
 - Next to pavement (such as a curb cut), set the collection area {{ v('pt_swale_collection_recess_in') }} below the
   edge of the paving, so sediment does not build up on the pavement. <span class="em em-target">Target</span>
-    - :material-snowflake: **Winter:** Plows and loaders can catch a raised or loose edge. Keep the edge flush, use
-      materials that resist plow damage, and keep snow piles off the collection area. *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** Plows and loaders can catch a raised or loose edge. Keep the edge flush, use
+      materials that resist plow damage, and keep snow piles off the collection area.</span>
 - Consider a small check dam, or a plate or boards with small openings, at the downstream end of the collection area
   to slow the flow and make sediment settle there.
     - Use small openings or open-graded stone so the collection area drains slowly and is dry between storms.
@@ -141,8 +140,8 @@ area** at that point, so heavier sediment collects before it enters the swale.
       of at least {{ v('pt_swale_check_dam_rise_in') }} where it meets the side slopes.
     - Set the lowest crest of any check dam at least {{ v('pt_swale_check_dam_crest_min_in') }} above the swale bottom.
     - Extend scour protection at least {{ v('pt_swale_check_dam_scour_above_in') }} above the top of the check dam.
-    - :material-snowflake: **Winter:** Check dams trap slush and ice and can push melt water around their ends.
-      Protect the ends and inspect them after the spring melt. *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** Check dams trap slush and ice and can push melt water around their ends.
+      Protect the ends and inspect them after the spring melt.</span>
 
 <figure markdown>
   ![Cross-section of a check dam across a swale. The crest dips in the middle to focus flow toward the center of the downstream swale, and scour protection extends above the top of the dam.](../assets/images/pretreatment/grass-swales/check-dam.png){ loading=lazy }
@@ -155,12 +154,16 @@ area** at that point, so heavier sediment collects before it enters the swale.
   swale regularly, it may be necessary to reinforce the channel with articulated concrete blocks or vegetated concrete
   block mats. <span class="em em-essential">Essential</span>
 
-### Siting and snow *(proposed addition)*
+### Siting and snow
+
+<div class="cr" markdown>
 
 - :material-snowflake: **Winter:** Do not plan snow storage in the swale or its collection areas. Snow piles bury the
   vegetation, block flow during melt and leave sand and debris behind.
 - :material-snowflake: **Winter:** For swales along streets and parking lots, plan for salt spray and salty melt water
   when choosing vegetation (see [Vegetation](#vegetation)).
+
+</div>
 
 ## Sizing
 
@@ -242,8 +245,7 @@ Restored soil and preserved natural areas upstream lower the WQv and its peak fl
 
     Use velocities of 5 fps only where good cover and proper maintenance can be obtained.
 
-!!! note "Proposed addition (not in 5.02)"
-
+!!! note cr "Additional guidance"
     These tables belong on one shared page used by grass swales, [bioswales](../conveyance/bioswales.md) and
     [open channels](../conveyance/open-channels.md), with a link to the current SUDAS section. A grass swale calculator
     (Manning's equation with depth-dependent n, the {{ v('swale_wqv_velocity_max_fps') }} and
@@ -335,8 +337,8 @@ Restored soil and preserved natural areas upstream lower the WQv and its peak fl
 - Permanent vegetation can be sod, turf seeding or native seeding. Consider the expected moisture and the expected
   maintenance routine when choosing. See [Native landscaping and vegetation](../planning/vegetation.md) for native seed
   mixes.
-- :material-snowflake: **Winter:** For swales along streets, drives and parking lots, choose salt-tolerant grasses and
-  avoid species that die back where salty melt water collects. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** For swales along streets, drives and parking lots, choose salt-tolerant grasses and
+  avoid species that die back where salty melt water collects.</span>
 
 ## Construction
 
@@ -405,8 +407,8 @@ maintenance, swales lose capacity, erode, fill with invasive plants and pass sed
 | Controlled burns (native plantings). | See [Native landscaping and vegetation](../planning/vegetation.md). |
 | Regrade or reshape the swale. | If erosion occurs, when observed. |
 | Inspect the underdrain. | If standing water is observed. |
-| :material-snowflake: **Late fall:** clear leaves and debris from collection areas and check dam openings. *(proposed addition)* | Before the first snow. |
-| :material-snowflake: **Spring:** remove winter sand from collection areas; repair plow damage to edges; reseed salt-killed areas. *(proposed addition)* | Right after snowmelt. |
+| <span class="cr">:material-snowflake: **Late fall:** clear leaves and debris from collection areas and check dam openings.</span> | Before the first snow. |
+| <span class="cr">:material-snowflake: **Spring:** remove winter sand from collection areas; repair plow damage to edges; reseed salt-killed areas.</span> | Right after snowmelt. |
 
 **Sediment disposal:** sediment from swales that do not drain designated hotspots is not considered toxic or hazardous
 and can be land-applied or taken to a permitted landfill. Testing may be required when a hotspot drains to the swale.
@@ -466,11 +468,15 @@ Regenerated from the tagged criteria above. Use it to review plans.
 - [ ] Slope {{ v('swale_long_slope_range_pct') }}; underdrain if under {{ v('pt_swale_underdrain_slope_pct') }}.
 - [ ] Any check dams: crest no wider than the bottom, at least {{ v('pt_swale_check_dam_rise_in') }} rise at the side slopes, lowest crest at least {{ v('pt_swale_check_dam_crest_min_in') }} above the bottom.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] No snow storage in the swale or collection areas.
 - [ ] Salt-tolerant vegetation where the swale takes road or parking lot runoff.
 - [ ] Maintenance plan includes a spring sediment cleanout after snowmelt.
+
+</div>
 
 ??? info "How this checklist differs from the 5.02 appendix"
 
@@ -484,8 +490,7 @@ Regenerated from the tagged criteria above. Use it to review plans.
 ## References
 
 - Claytor, R. A., and T. R. Schueler. *Design of Stormwater Filtering Systems.* Center for Watershed Protection, 1996.
-  (Source of the variable Manning's n chart. 5.02 cites "Claytor and Schuler" without a title; full citation is a
-  proposed addition.)
+  (Source of the variable Manning's n chart. 5.02 cites "Claytor and Schuler" without a title.)
 - Iowa Statewide Urban Design and Specifications (SUDAS). *Design Manual*, Section 2F-2 (channel design and permissible
   velocities). <https://iowasudas.org/manuals/design-manual/> (5.02 links a direct file address, which may change.)
 - U.S. Department of Transportation. *Design Charts for Open-Channel Flow.* Hydraulic Design Series No. 3, 1961.

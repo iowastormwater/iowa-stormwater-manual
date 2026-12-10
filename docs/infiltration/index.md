@@ -43,7 +43,8 @@ helps designers, city staff and developers decide when infiltration fits and whi
 - Setbacks: use the adopted table on [Site evaluation](site-evaluation.md) (replaces the 2009 list).
 - Design rate: measured rate divided by {{ v('infil_safety_factor') }} (replaces the 2009 "multiply
   by 0.5"). Unmeasured rates come from the Chapter 8 HSG table, not Rawls 1982 (C-003).
-- Drawdown: {{ v('infil_drawdown_max_hr') }} (open, C-014). Pretreatment amount open (C-005).
+- Drawdown: {{ v('infil_drawdown_max_hr') }} (open, C-014). Pretreatment:
+  {{ v('pretreat_forebay_pct_wqv') }} of the WQv ([pretreatment sizing table](../pretreatment/index.md#pretreatment-volume-by-downstream-practice)).
 - Other 2009 rules: stone porosity 0.40; 10-year overflow; 6 in observation well; trenches and
   basins up to 10 ac (residential) or 5 ac (commercial) (open, C-012, C-015).
 
@@ -62,12 +63,12 @@ helps designers, city staff and developers decide when infiltration fits and whi
     [Hydraulics basics](../components/hydraulics.md). Link the
     [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md).
 
-    **Groundwater and winter:** link [Groundwater protection](../planning/principles/groundwater.md)
+    <span class="cr">**Groundwater and winter:** link [Groundwater protection](../planning/principles/groundwater.md)
     and [Winter operations and low-salt design](../planning/principles/winter.md).
-    :material-snowflake: Design the site to need less salt. *(proposed addition)*
+    :material-snowflake: Design the site to need less salt.</span>
 
-    **Choosing a practice:** comparison table columns: drainage area, footprint, soils, depth to
-    groundwater, pretreatment, maintenance, winter performance, cost. *(proposed addition)* 7.01
+    <span class="cr">**Choosing a practice:** comparison table columns: drainage area, footprint, soils, depth to
+    groundwater, pretreatment, maintenance, winter performance, cost.</span> 7.01
     lists rain gardens and native landscaping as practices; point them to
     [Rain gardens](../filtration/rain-gardens.md) and [Native landscaping](../planning/vegetation.md).
 
@@ -80,7 +81,8 @@ helps designers, city staff and developers decide when infiltration fits and whi
     **2009 rules replaced or dropped:** 25 ft from buildings, slopes and pavement; 100 ft from wells
     and bridges; no fill; slopes under 15%. Rawls 1982 rates (sand 8.27, loam 0.52, silt loam 0.27,
     clay 0.02 in/hr). A Swedish 1983 point system (under 20 points unsuitable, 20-30 suitable, over
-    30 good). WQv drains within 48 hr; pretreat 25% of WQv (50% if over 2 in/hr).
+    30 good). WQv drains within 48 hr; pretreat 25% of WQv (50% if over 2 in/hr; replaced by the
+    [pretreatment sizing table](../pretreatment/index.md#pretreatment-volume-by-downstream-practice)).
 
     **Corrections (superseded old text):**
 

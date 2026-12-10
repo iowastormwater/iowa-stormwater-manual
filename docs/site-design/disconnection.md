@@ -17,8 +17,7 @@ Disconnection costs little but works only if the receiving ground can take the w
 
     The volume credit uses the soil storage credit from 7.03 (2016), which 5.03 (2024) also applies to filter strips
     next to pavement. The curve-number adjustment for disconnected impervious area is the NRCS TR-55 method, given in
-    2.05 and 2.07 (legacy). The design rules for downspouts and flow paths and the effective-impervious-area method are
-    **proposed for committee review** and marked as such.
+    2.05 and 2.07 (legacy). The design rules for downspouts and flow paths and the effective-impervious-area method are new.
 
 !!! abstract "At a glance"
 
@@ -49,18 +48,17 @@ Disconnection costs little but works only if the receiving ground can take the w
 - **Small lots** where the receiving area is too short or slopes toward a building or a neighbor.
 - **Hotspots** (fueling, outdoor storage, heavy truck traffic): the runoff needs treatment first. See
   [Groundwater protection](../planning/principles/groundwater.md).
-- **Curbed streets.** Runoff from a curbed street goes to inlets and the storm sewer, so it cannot be disconnected.
+- <span class="cr">**Curbed streets.** Runoff from a curbed street goes to inlets and the storm sewer, so it cannot be disconnected.
   Treat it in practices that take street drainage: curb-cut [bioretention](../filtration/bioretention.md),
   [planters and tree trenches](../filtration/planters-tree-trenches.md), or a pond or wetland downstream. Streets
   without curb that drain to [grass swales](../pretreatment/grass-swales.md) or [bioswales](../conveyance/bioswales.md)
-  are the exception. *(proposed addition)*
+  are the exception.</span>
 - **Very slow soils** (HSG D) and areas with a high water table: the restored topsoil still stores water, but expect
   soggy lawns if it is overloaded.
 
 ## Design criteria
 
-Badges show the proposed [emphasis level](../about/emphasis-levels.md). Items marked *(proposed)* are not in any ISWMM
-chapter.
+Badges show the proposed [emphasis level](../about/emphasis-levels.md).
 
 ### Receiving area
 
@@ -71,12 +69,15 @@ chapter.
   sheet flow crosses is counted. <span class="em em-essential">Essential</span> (7.03; 5.03)
 - Slope of the counted area {{ v('sqr_adjacent_max_slope_pct') }} or less. <span class="em em-essential">Essential</span> (7.03)
 - Grade the receiving area away from buildings. <span class="em em-essential">Essential</span>
-- The flow path does not cross another impervious surface before reaching the restored area, and ends at a vegetated
-  area, swale or practice, not on a neighbor's property or a building. <span class="em em-essential">Essential</span>
-  *(proposed)*
+- <span class="cr">The flow path does not cross another impervious surface before reaching the restored area, and ends at a vegetated
+  area, swale or practice, not on a neighbor's property or a building. <span class="em em-essential">Essential</span></span>
 - The receiving area is big enough to store the runoff (see [What it earns](#what-it-earns)).
 
-### Roof downspouts *(proposed)*
+### Roof downspouts
+
+<div class="cr" markdown>
+
+Best-practice starting points, based on other states' manuals:
 
 - No more than {{ v('sd_disc_roof_max_sf_per_downspout') }} of roof to each disconnected downspout.
   <span class="em em-target">Target</span>
@@ -85,6 +86,8 @@ chapter.
 - At least {{ v('sd_disc_min_flow_length_ft') }} of pervious flow path below the release point.
   <span class="em em-target">Target</span> The soil storage check usually governs; some state manuals use longer
   paths (Maryland: 75 ft).
+
+</div>
 
 ### Pavement edges
 
@@ -96,16 +99,15 @@ chapter.
 
 ### Winter and safety
 
-- :material-snowflake: **Winter:** Never route roof or pavement runoff across a sidewalk, driveway, step or parking
+- <span class="cr">:material-snowflake: **Winter:** Never route roof or pavement runoff across a sidewalk, driveway, step or parking
   stall. Meltwater from roofs runs on sunny winter days and refreezes at night, making ice where people walk.
-  <span class="em em-essential">Essential</span> *(proposed addition)*
-- :material-snowflake: **Winter:** Downspout extensions and buried outlets can freeze shut or fill with ice. Give
+  <span class="em em-essential">Essential</span></span>
+- <span class="cr">:material-snowflake: **Winter:** Downspout extensions and buried outlets can freeze shut or fill with ice. Give
   every downspout a surface overflow path away from the house for when the extension is frozen or the ground is
-  frozen. <span class="em em-target">Target</span> *(proposed addition)*
-- :material-snowflake: **Winter:** Do not use the receiving area for snow storage. Plowed snow piles compact the soil,
+  frozen. <span class="em em-target">Target</span></span>
+- <span class="cr">:material-snowflake: **Winter:** Do not use the receiving area for snow storage. Plowed snow piles compact the soil,
   bury the lawn in sand and concentrate salt. Pavement edges that drain onto lawn should be lined with salt-tolerant
-  grass or natives (see [Tolerance for salt and ice melt](../planning/vegetation.md#tolerance-for-salt-and-ice-melt)).
-  *(proposed addition)*
+  grass or natives (see [Tolerance for salt and ice melt](../planning/vegetation.md#tolerance-for-salt-and-ice-melt)).</span>
 - Keep water from ponding near foundations, window wells and retaining walls. See
   [Safety and access](../planning/principles/safety.md).
 
@@ -128,8 +130,7 @@ chapter.
 | :material-snowflake: Clear ice dams at extension outlets; check the overflow path is open | After thaws |
 | :material-snowflake: Rake out plow sand from pavement edges; reseed salt-killed turf | Spring |
 
-!!! tip "For homeowners and HOA boards *(proposed addition)*"
-
+!!! tip cr "For homeowners and HOA boards"
     If your downspouts empty onto the lawn, that is part of the neighborhood's stormwater system. Keep the extensions on,
     keep the lawn healthy, and check the HOA rules before adding a patio or connecting downspouts to a pipe. The
     disconnection, and the duty to keep it, should be written into the HOA documents or a recorded agreement.
@@ -153,12 +154,11 @@ filter strips in 5.03, 2024):
 - If it is larger, the volume held, \(A_{receiving} \times \text{excess} / 12\), counts toward the WQv and Rev, and the
   rest goes to a downstream practice.
 
-**Proposed simplification for review: effective impervious area.** Impervious area whose WQv is fully held in the
+<span class="cr">**Effective impervious area.** Impervious area whose WQv is fully held in the
 receiving soil is left out of the impervious area used to size the downstream practice, for both the WQv and the
-Rev. This gives the same answer as subtracting volumes, but is easier to show on a drainage map and to check.
+Rev. This gives the same answer as subtracting volumes, but is easier to show on a drainage map and to check.</span>
 
-??? example "Worked example: parking lot edge (proposed addition)"
-
+??? example cr "Worked example: parking lot edge"
     A parking bay 200 ft long drains sideways across 60 ft of pavement (12,000 sf) onto a 30 ft wide lawn strip
     (6,000 sf) with {{ v('sqr_target_depth_in') }} of restored topsoil at 5% organic matter, sloped 3%. The strip meets
     the 5.03 length rule: \(30 \text{ ft} \ge 0.5 \times 60 \text{ ft}\).
@@ -196,8 +196,8 @@ Disconnection lowers the curve number 3 to 4 points; restoring the soil it drain
 for credit is **proposed**; the open-space curve numbers are an open issue
 ([C-063](../reference/contradictions.md#c-063)).
 
-- :material-snowflake: **Winter:** These credits assume unfrozen soil. On frozen ground, disconnected runoff flows
-  over the lawn to the street; downstream conveyance must carry it. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** These credits assume unfrozen soil. On frozen ground, disconnected runoff flows
+  over the lawn to the street; downstream conveyance must carry it.</span>
 
 Try your own site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
 
@@ -208,20 +208,24 @@ Try your own site in the [Site design and BMP calculator](../tools/bmp-calculato
 - [ ] Receiving area restored or natural, and verified.
 - [ ] Sheet flow across the counted area; slope {{ v('sqr_adjacent_max_slope_pct') }} or less; graded away from buildings.
 - [ ] Pavement edges meet the filter strip paved-length and strip-length rules.
-- [ ] No runoff routed across walks, drives, steps or parking stalls. *(proposed)*
-- [ ] Flow path ends at a vegetated area or practice, not a building or neighbor. *(proposed)*
+- <span class="cr">[ ] No runoff routed across walks, drives, steps or parking stalls.</span>
+- <span class="cr">[ ] Flow path ends at a vegetated area or practice, not a building or neighbor.</span>
 
-**Target** *(proposed)*
+<span class="cr">**Target**</span>
 
 - [ ] No more than {{ v('sd_disc_roof_max_sf_per_downspout') }} of roof per downspout.
 - [ ] Release at least {{ v('sd_disc_foundation_offset_ft') }} from the foundation onto a splash block or spreader.
 - [ ] At least {{ v('sd_disc_min_flow_length_ft') }} of pervious flow path; soil storage check passes.
 - [ ] Surface overflow path for frozen extensions.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] Snow storage kept off receiving areas.
 - [ ] Salt-tolerant vegetation along pavement edges.
+
+</div>
 
 ## References
 

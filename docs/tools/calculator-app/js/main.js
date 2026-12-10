@@ -87,6 +87,12 @@
         TR55.UI.updateAllCNs();
       }
       TR55.UI.refreshMethodText();
+      TR55.UI.showTcMin();
+      // The built-in central Iowa depths may have changed to the register's values: refill them.
+      if (countySel && countySel.value === '__builtin') {
+        fillDepths(TR55.IOWA_RAINFALL);
+        if (TR55.Guided && TR55.Guided._ready) TR55.Guided.update();
+      }
       var rain = TR55.Manual.rainfall;
       if (countySel && rain) {
         var grp = document.createElement('optgroup');
@@ -118,6 +124,7 @@
 
     // Guided design mode (first tab).
     if (TR55.Guided) TR55.Guided.init();
+    TR55.UI.showTcMin();
   });
 
   function runCalculation() {

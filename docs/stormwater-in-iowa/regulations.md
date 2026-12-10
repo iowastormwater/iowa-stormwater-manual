@@ -53,8 +53,8 @@ The manual itself is guidance; these permits are separate requirements.
 - Fix dead links.
 
 ??? info "Detailed notes for the writers"
-    - ADD: Iowa Code 161A.64 (soil loss limits), which 1.04 cites but nothing explains.
-    **Permit decision table rows** *(proposed addition)*
+    - <span class="cr">ADD: Iowa Code 161A.64 (soil loss limits), which 1.04 cites but nothing explains.
+    **Permit decision table rows**</span>
 
     - NPDES General Permit No. 2 (construction disturbing 1 acre or more, including smaller sites
       that are part of a larger common plan) and the SWPPP. Link
@@ -91,9 +91,8 @@ The manual itself is guidance; these permits are separate requirements.
       Integrated Report and TMDLs.
     - Explain the roles of IDALS and local soil and water conservation districts (urban conservation
       programs).
-    - :material-snowflake: **Winter:** note any chloride standards or impairments for Iowa waters and
-      link [winter operations and low-salt design](../planning/principles/winter.md).
-      *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** note any chloride standards or impairments for Iowa waters and
+      link [winter operations and low-salt design](../planning/principles/winter.md).</span>
 
     **Dead or redirected links**
 

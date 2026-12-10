@@ -1,58 +1,33 @@
 # Pretreatment sizing and credits (catch basin sump values are in catch-basin-sumps.yml). See data/README.md.
 - id: pretreat_forebay_pct_wqv
-  name: Pretreatment storage upstream of ponds, wetlands, detention, infiltration basins and underground systems (share of untreated WQv)
+  name: Pretreatment volume ahead of ponds, wetlands, detention and infiltration basins, underground systems, bioretention and infiltration practices (share of untreated WQv)
   group: Pretreatment
   value: 10
   units: '%'
-  status: conflict
-  conflict: C-005
-  applies_to: ['5.1', '5.4', '9.3', '9.5', '9.6', '7.4']
-  source: 5.04 (2024); 9.08 (2021); 9.09 (2019); 9.13 (2024)
-  notes: Placeholder from the newest current section; see C-005. The 2009 infiltration sections require 25% (50% on fast soils).
-
-- id: pretreat_infiltration_pct_wqv
-  name: Pretreatment volume ahead of infiltration trenches and basins (2009 rule)
-  group: Pretreatment
-  value: 25
-  units: '%'
-  status: conflict
-  conflict: C-005
-  applies_to: ['7.3', '7.4']
-  source: 7.01; 7.05; 7.08 (2009)
-  notes: Legacy rule, 50% where infiltration exceeds 2 in/hr. See C-005.
-
-- id: pretreat_bioretention_in_per_imp_ac
-  name: Forebay volume ahead of bioretention and bioswales, per impervious acre
-  group: Pretreatment
-  value: 0.1
-  units: in
-  status: conflict
-  conflict: C-005
-  applies_to: ['8.3', '6.3']
-  source: 7.06 (2020); 7.07 (2016)
-  notes: Legacy; about 8-10% of WQv. See C-005.
+  status: adopted
+  applies_to: ['5.1', '5.4', '9.3', '9.5', '9.6', '7.3', '7.4', '8.3', '6.3']
+  source: 5.04 (2024); 9.08 (2021); 9.09 (2019); 9.13 (2024); bioretention checklist
+  notes: "Lead decision 2026-12-10 (C-005, C-021): one table by practice type on the Pretreatment overview (5.1); other amounts where site conditions warrant. Replaces 25% (50% on fast soils) in 7.01, 7.05, 7.08 (2009) and 0.1 in per impervious acre in 7.06, 7.07."
 
 - id: pretreat_small_practice_pct_wqv
-  name: Pretreatment ahead of planters, tree trenches and small infiltration practices
+  name: Sump pretreatment ahead of planters and tree trenches (share of untreated WQv)
   group: Pretreatment
   value: 5
   units: '%'
-  status: conflict
-  conflict: C-021
-  applies_to: ['8.4', '5.1']
-  source: 7.04 (2024)
-  notes: Placeholder from the newest current section; see C-021.
+  status: adopted
+  applies_to: ['8.4', '5.1', '5.6']
+  source: 5.06 (2024); 7.04 (2024)
+  notes: "Lead decision 2026-12-10 (C-005, C-021): one table by practice type on the Pretreatment overview (5.1); other amounts where site conditions warrant."
 
 - id: pretreat_micro_forebay_pct_wqv
-  name: Micro-forebay volume ahead of bioretention and planters
+  name: Micro-forebay volume ahead of planters and small bioretention cells
   group: Pretreatment
   value: 2.5
   units: '%'
-  status: conflict
-  conflict: C-021
-  applies_to: ['5.4', '8.4']
+  status: adopted
+  applies_to: ['5.1', '5.4', '8.4']
   source: 5.04 (2024); 7.04 (2024)
-  notes: Placeholder from the newest current section; see C-021.
+  notes: "Lead decision 2026-12-10 (C-005, C-021): one table by practice type on the Pretreatment overview (5.1); other amounts where site conditions warrant."
 
 - id: pretreat_credit_cap_pct_wqv
   name: Largest WQv credit for a pretreatment practice (share of the WQv passing through it)

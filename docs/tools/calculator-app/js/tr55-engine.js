@@ -80,7 +80,7 @@ TR55.Engine.channelFlowTt = function (L, n, R, S) {
 
 /** Total Tc from an array of flow segments.
  *  segments: [{type:'sheet'|'shallow'|'channel', ...params}]
- *  Returns Tc in hours (minimum 0.1 per TR-55). */
+ *  Returns Tc in hours, at least the manual's minimum (TR55.tcMinMin(), register tc_min_min, 5 min). */
 TR55.Engine.timeOfConcentration = function (segments) {
   var Tc = 0;
   for (var i = 0; i < segments.length; i++) {
@@ -97,7 +97,7 @@ TR55.Engine.timeOfConcentration = function (segments) {
         break;
     }
   }
-  return Math.max(Tc, 0.1); // TR-55 minimum
+  return Math.max(Tc, TR55.tcMinMin() / 60); // manual minimum (register tc_min_min)
 };
 
 // ---------------------------------------------------------------------------
@@ -205,10 +205,10 @@ TR55.Engine.calculateScenario = function (params) {
   var Am = totalArea / 640;
 
   var Tc = (params.tcOverride !== null && params.tcOverride !== undefined)
-    ? Math.max(params.tcOverride, 0.1)
+    ? Math.max(params.tcOverride, TR55.tcMinMin() / 60)
     : (params.tcSegments && params.tcSegments.length > 0)
       ? TR55.Engine.timeOfConcentration(params.tcSegments)
-      : 0.1;
+      : TR55.tcMinMin() / 60;
 
   var results = {
     CN: CN, S: S, Ia: Ia, Tc: Tc, Fp: Fp,

@@ -35,12 +35,12 @@ used for any street tree, not only stormwater practices.
     | | |
     | --- | --- |
     | **Function** | [Filtration](index.md), with infiltration where soils allow. Filters runoff through soil and stone and supports trees. |
-    | **Unified Sizing Criteria** | WQv and Rev. A practice must treat at least {{ v('treatment_min_pct_wqv') }} of the WQv routed to it to earn any credit. Larger storms: no meaningful storage, but lower peak flows downstream. Trees also earn a small canopy interception credit. |
+    | **Unified Sizing Criteria** | WQv and Rev. Each practice should treat at least {{ v('treatment_min_pct_wqv') }} of the WQv routed to it; whether a smaller share earns credit is a local decision. Larger storms: no meaningful storage, but lower peak flows downstream. Trees also earn a small canopy interception credit. |
     | **Typical uses** | Street rights-of-way, downtown sidewalks, parking lots and plazas, roof downspouts next to buildings, linear rows of street trees. |
     | **Site limits** | Planter box about {{ v('rp_planter_footprint_pct_imp') }} of the impervious area treated; tree trench footprint {{ v('tree_trench_footprint_pct_imp') }}. Needs depth to a storm sewer for the underdrain, {{ v('gw_separation_ft') }} to seasonal high groundwater (or a liner), and early utility coordination. |
     | **Relative cost** | Higher than surface bioretention per area treated. Inlet sumps cost more than curb cuts; structural cells cost more than structural soils. See [Cost](#cost). |
     | **Maintenance effort** | Frequent in the first year (inspect after each rain of {{ v('rp_inspect_rain_in') }} or more), then regular: pretreatment cleanout, mulch, weeding, plant care and pavement cleaning. |
-    | **Winter performance** | Salt and other deicers in runoff and snowmelt can harm plants; some studies show salt is flushed through tree trenches by early spring rains. Plowed snow can block curb cuts and inlets. Winter sand loads the pretreatment area. *(snow and sand: proposed addition)* |
+    | **Winter performance** | <span class="cr">Salt and other deicers in runoff and snowmelt can harm plants; some studies show salt is flushed through tree trenches by early spring rains. Plowed snow can block curb cuts and inlets. Winter sand loads the pretreatment area.</span> |
 
 ## When to use it
 
@@ -168,10 +168,9 @@ preliminarily; 3. size the water entry and subsurface storage; 4. prepare the pl
 - :material-snowflake: **Winter:** Limit salt on permeable pavement near trenches and planters. Some studies show that
   high salt concentrations are flushed through tree trenches by early spring rains. See
   [Winter operations and low-salt design](../planning/principles/winter.md).
-- :material-snowflake: **Winter:** Do not plan snow storage on planters, tree trenches or their inlets. Snow piles
+- <span class="cr">:material-snowflake: **Winter:** Do not plan snow storage on planters, tree trenches or their inlets. Snow piles
   block curb cuts, bury plants, compact soil and concentrate salt in the meltwater that enters the practice. Mark
-  planter edges and inlets so plow crews can avoid them, and protect walls and curbs from plow blades.
-  *(proposed addition)*
+  planter edges and inlets so plow crews can avoid them, and protect walls and curbs from plow blades.</span>
 
 **Pedestrian safety**
 
@@ -181,8 +180,8 @@ preliminarily; 3. size the water entry and subsurface storage; 4. prepare the pl
   <span class="em em-target">Target</span>
 - Where parallel parking is allowed, set planter boxes at least {{ v('rp_curb_setback_parallel_in') }} behind the back
   of curb. <span class="em em-target">Target</span>
-- :material-snowflake: **Winter:** Railings and curbs at planter edges also guide pedestrians when snow hides the
-  edge. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Railings and curbs at planter edges also guide pedestrians when snow hides the
+  edge.</span>
 - See [Safety and access](../planning/principles/safety.md).
 
 **Local requirements**
@@ -202,8 +201,8 @@ preliminarily; 3. size the water entry and subsurface storage; 4. prepare the pl
   is funneled in; on a sloped gutter some flow bypasses.
 - Set the opening at least {{ v('rp_curb_cut_drop_in') }} below the adjacent gutter so flow slopes into the practice.
   <span class="em em-target">Target</span>
-- :material-snowflake: **Winter:** Plowed snow and ice can close curb cuts, so meltwater runs past the practice. Keep
-  openings clear after plowing, and expect less capture in winter. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Plowed snow and ice can close curb cuts, so meltwater runs past the practice. Keep
+  openings clear after plowing, and expect less capture in winter.</span>
 
 <figure markdown>
   ![A narrow concrete planter along a curb. At the entry, where street water flows in, a small rock-filled concrete box slows the flow; flowering plants grow beyond.](../assets/images/filtration/planters-tree-trenches/curb-cut-entry-coralville.jpg){ loading=lazy }
@@ -261,14 +260,12 @@ soil.
   <span class="em em-target">Target</span>
 - Space is often too tight for that. Where storage is smaller, expect to inspect and clean the pretreatment area more
   often. <span class="em em-caution">Caution</span>
-- :material-snowflake: **Winter:** Winter sand is often the largest sediment load at street inlets, and much of it
-  arrives with spring melt. Plan a cleanout right after snowmelt. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Winter sand is often the largest sediment load at street inlets, and much of it
+  arrives with spring melt. Plan a cleanout right after snowmelt.</span>
 
-!!! info "Pretreatment sizing differs between sections"
-
-    7.04 targets {{ v('pretreat_small_practice_pct_wqv') }} of the WQv for planters and tree trenches and
-    {{ v('pretreat_micro_forebay_pct_wqv') }} for micro-forebays. Other current sections use 10% of the WQv. See the
-    [contradictions register](../reference/contradictions.md) (C-005, C-021) and [Pretreatment](../pretreatment/index.md).
+These shares ({{ v('pretreat_small_practice_pct_wqv') }} for sumps and other pretreatment,
+{{ v('pretreat_micro_forebay_pct_wqv') }} for micro-forebays) match the
+[pretreatment sizing table](../pretreatment/index.md#pretreatment-volume-by-downstream-practice).
 
 **Inlet sumps**
 
@@ -441,8 +438,8 @@ specification.
   the pipe downstream can be reached. <span class="em em-target">Target</span>
 - Inside a planter, set the cleanout lid {{ v('rp_cleanout_above_ponding_in') }} above the ponding surface so it is
   easy to find. Cleanout types differ in the planter and in adjacent paving. <span class="em em-target">Target</span>
-- :material-snowflake: **Winter:** Set underdrain outlets and orifice caps where they will not freeze shut, such as
-  inside a storm structure below frost. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Set underdrain outlets and orifice caps where they will not freeze shut, such as
+  inside a storm structure below frost.</span>
 
 **Outlet control**
 
@@ -801,8 +798,8 @@ front of a downtown building.
 - Consider each species' suitability now and in a changing climate, availability from nurseries, and the diversity of
   the local tree canopy. Landscape architects, foresters or other experts may help select species.
 - :material-snowflake: **Winter:** Choose salt-tolerant trees and plants where deicers will be used (see
-  [Salt and snow](#site-feasibility)). The tree list below does not rate salt tolerance; adding a column is a
-  *proposed addition*.
+  [Salt and snow](#site-feasibility)). The tree list below does not rate salt tolerance;
+  <span class="cr">a salt tolerance column should be added</span>.
 
 ### Tree list
 
@@ -975,8 +972,8 @@ and plants thoroughly at planting and regularly without rain through the first g
 | Inspect mulch; replenish; remove weeds. | At least monthly in the growing season |
 | Cut native forbs and wildflowers to {{ v('rp_native_cut_height_in') }} and remove the cuttings. | Yearly, in the dormant winter period |
 | Monitor vegetation and replant as needed. | Yearly, after the short-term period |
-| :material-snowflake: **Late fall:** remove leaves from sumps, curb cuts and planter surfaces; check overflows and orifice caps are open; mark planter edges and inlets for plow crews. *(proposed addition)* | Before the first snow |
-| :material-snowflake: **Spring:** remove winter sand and grit from pretreatment areas and planter entries; check plants and walls for salt and plow damage; flush or replace mulch heavily loaded with sand. *(proposed addition)* | Right after snowmelt |
+| <span class="cr">:material-snowflake: **Late fall:** remove leaves from sumps, curb cuts and planter surfaces; check overflows and orifice caps are open; mark planter edges and inlets for plow crews.</span> | Before the first snow |
+| <span class="cr">:material-snowflake: **Spring:** remove winter sand and grit from pretreatment areas and planter entries; check plants and walls for salt and plow damage; flush or replace mulch heavily loaded with sand.</span> | Right after snowmelt |
 
 <figure markdown>
   ![Autumn leaves filling a small concrete sump at the entry to a planted stormwater planter.](../assets/images/filtration/planters-tree-trenches/leaves-in-sump-la-crosse.jpg){ loading=lazy }
@@ -1005,8 +1002,11 @@ precast planter panels reduce cost. Cost data is planned; see [Cost and life-cyc
 - **WQv and Rev:** the volume stored in the ponding area, soil, structural cells or soils and aggregate above the
   underdrain (see [Sizing](#sizing)), limited to the share of the WQv that the water entry can actually deliver.
   <span class="em em-essential">Essential</span>
-- **Minimum treatment:** a practice must be sized to treat at least {{ v('treatment_min_pct_wqv') }} of the WQv
-  allowed to enter it to count as treating any of the WQv (7.04, citing 9.12). See C-062.
+- **Minimum treatment:** size each practice to treat at least {{ v('treatment_min_pct_wqv') }} of the WQv allowed to
+  enter it. <span class="em em-target">Target</span> 7.04 (citing 9.12) makes this a condition for any credit.
+  Whether a smaller share earns credit is up to the local jurisdiction; check local codes. The IDALS workbooks handle
+  it differently: 7382 gives no credit below the minimum, and 8946 passes the full WQv and flow to the next practice.
+  See [Practices in series](../detention/retrofits.md#practices-in-series).
 - **Excess volume** that a practice cannot hold goes to the next practice downstream.
 - **Larger storms:** no meaningful storage, but peak flows to downstream practices are reduced.
 - **Tree canopy interception:** below.
@@ -1105,11 +1105,15 @@ Regenerated from the tagged criteria above. Use it to review plans.
 - [ ] On slopes, a curb bump-out at the lowest inlet if needed to capture the design flow.
 - [ ] Where pretreatment storage is small, more frequent inspection and cleaning planned.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] No snow storage on planters, trenches or inlets; edges and inlets marked for plow crews.
 - [ ] Underdrain outlets and orifice caps protected from freezing.
 - [ ] Spring cleanout of winter sand in the maintenance plan.
+
+</div>
 
 ??? info "How this checklist differs from the 7.04 appendix"
 

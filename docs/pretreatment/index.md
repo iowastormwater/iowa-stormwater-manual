@@ -23,10 +23,10 @@ of infiltration practices, because sediment clogs the soil surface that infiltra
     | --- | --- |
     | **Purpose** | Protect downstream practices by capturing trash, oil, grease and coarse sediment where they are easy to remove. |
     | **Where** | Ahead of every water quality and detention practice. Most important ahead of infiltration practices. |
-    | **Sizing** | Per subwatershed, by the rule for each practice. See [Sizing and credit](#sizing-and-credit). |
+    | **Sizing** | Per subwatershed, by the downstream practice. See [Pretreatment volume by downstream practice](#pretreatment-volume-by-downstream-practice). |
     | **WQv credit** | Up to {{ v('pretreat_credit_cap_pct_wqv') }} of the WQv passing through the practice. Certified manufactured devices are the exception. |
     | **Larger storms** | No meaningful help with channel protection or flood control. |
-    | **Winter** | Pretreatment is where winter sand and grit end up. No pretreatment practice removes dissolved salt (chloride). *(proposed addition)* |
+    | **Winter** | <span class="cr">Pretreatment is where winter sand and grit end up. No pretreatment practice removes dissolved salt (chloride).</span> |
 
 ## The practices
 
@@ -95,8 +95,7 @@ Plan pretreatment early, before the rest of the site layout is fixed:
    out.
 4. **Claim credit only as allowed.** See [How credit works](#how-credit-works).
 
-!!! tip "Winter and pretreatment *(proposed addition)*"
-
+!!! tip cr "Winter and pretreatment"
     In Iowa, winter sand and grit from plowing are often the largest sediment load reaching pretreatment, and much of
     it arrives in one spring melt.
 
@@ -112,32 +111,50 @@ Plan pretreatment early, before the rest of the site layout is fixed:
 This is the one place the sizing and credit rules for all pretreatment practices are listed. Each practice page
 explains how to apply its rule.
 
+### Pretreatment volume by downstream practice
+
+Size pretreatment as a share of the WQv draining to it that has not already been treated upstream. The share depends
+on the practice downstream and on the type of pretreatment.
+
+| Downstream practice | Pretreatment | Minimum volume (share of untreated WQv) | Source |
+| --- | --- | --- | --- |
+| Wet and dry ponds, stormwater wetlands, detention basins, underground detention | Forebay, sump or other pretreatment | {{ v('pretreat_forebay_pct_wqv') }} | 5.04 (2024); 5.06 (2024); 9.08 (2021); 9.09 (2019); 9.13 (2024) |
+| Bioretention, infiltration basins and trenches, other infiltration practices | Forebay, sump or other pretreatment | {{ v('pretreat_forebay_pct_wqv') }} | 5.04 (2024); bioretention checklist |
+| Planters and tree trenches | Catch basin sump | {{ v('pretreat_small_practice_pct_wqv') }} | 5.06 (2024); 7.04 (2024) |
+| Planters and small bioretention cells | Micro-forebay | {{ v('pretreat_micro_forebay_pct_wqv') }} | 5.04 (2024); 7.04 (2024) |
+
+Site conditions such as high sediment loads, heavy winter sanding, high infiltration rates or
+[hotspots](../planning/principles/groundwater.md) may warrant more pretreatment, and other situations may warrant a different
+amount. In some cases a [grass swale](grass-swales.md) or [vegetated filter strip](filter-strips.md) can serve as the
+pretreatment; how much credit they earn is still open (see note 1 below).
+
+This table replaces the older rules of 25% of the WQv (50% on soils over 2 in/hr) in the 2009 infiltration sections
+and 0.1 in per impervious acre in 7.06 and 7.07 ([C-005](../reference/contradictions.md#c-005),
+[C-021](../reference/contradictions.md#c-021)).
+
+### Rules by pretreatment practice
+
 | Practice | Use ahead of | Sizing rule | WQv credit |
 | --- | --- | --- | --- |
 | [Grass swale](grass-swales.md) | Bioretention, basins, ponds, storm sewers (small, low-density areas) | Sediment collection area at each concentrated entry holds {{ v('swale_collection_pct_wqv') }} of the WQv at {{ v('pt_swale_collection_depth_ft') }} deep. Swale long enough for {{ v('swale_min_travel_time_s') }} of travel at {{ v('swale_wqv_velocity_max_fps') }} or less. | None stated in 5.02 (pretreatment only). See note 1. |
 | [Vegetated filter strip](filter-strips.md) | Any practice; lawn buffers around ponds and wetlands | Geometric: at least {{ v('strip_min_length_ft') }} long and {{ v('pt_strip_length_ratio') }} of paved flow length; no more than {{ v('strip_max_paved_flow_ft') }} of pavement draining to it. Level spreaders {{ v('level_spreader_cfs_per_ft') }} at the WQv peak; pond buffers {{ v('buffer_2yr_cfs_per_ft') }} at the 2-year peak. | No pretreatment volume. Soil quality restoration in the strip can count toward the WQv. See note 1. |
-| [Sediment forebay](forebays.md) | Dry and wet basins, stormwater wetlands, infiltration basins | Storage for at least {{ v('pretreat_forebay_pct_wqv') }} of the WQv not treated upstream. | Up to the general cap. |
+| [Sediment forebay](forebays.md) | Dry and wet basins, stormwater wetlands, infiltration basins, bioretention | Storage for at least {{ v('pretreat_forebay_pct_wqv') }} of the WQv not treated upstream. | Up to the general cap. |
 | [Micro-forebay](forebays.md#micro-forebays-for-small-infiltration-practices) | Bioretention, planters, small retrofits | At least {{ v('pretreat_micro_forebay_pct_wqv') }} of the WQv the practice treats. More is better. | Up to the general cap. |
 | [Hydrodynamic separator](hydrodynamic-separators.md) | Any practice; storm sewer outfalls | WQv peak flow no more than the unit's certified maximum treatment flow rate (MTFR). Certified for at least {{ v('hds_tss_pretreatment_pct') }} TSS removal. | Units certified for at least {{ v('hds_tss_wq_pct') }} TSS removal can be used as a water quality practice for the WQv routed through them. |
-| [Catch basin sump](catch-basin-sumps.md) | Basins and wetlands; small infiltration practices | At least {{ v('cbs_volume_pct_ponds') }} of the untreated WQv ahead of basins and wetlands; {{ v('cbs_volume_pct_small_infiltration') }} ahead of bioretention, tree trenches and planters. Sump at least {{ v('cbs_min_sump_depth_in') }} deep. | Sump volume, up to {{ v('cbs_wqv_credit_max_pct') }} of the unmanaged WQv through it. |
+| [Catch basin sump](catch-basin-sumps.md) | Basins and wetlands; small infiltration practices | At least {{ v('cbs_volume_pct_ponds') }} of the untreated WQv ahead of basins and wetlands; {{ v('cbs_volume_pct_small_infiltration') }} ahead of planters and tree trenches (5.06 also lists bioretention, which the table above puts at {{ v('pretreat_forebay_pct_wqv') }}). Sump at least {{ v('cbs_min_sump_depth_in') }} deep. | Sump volume, up to {{ v('cbs_wqv_credit_max_pct') }} of the unmanaged WQv through it. |
 
 1. **Swale and strip credit is not settled.** 5.01 lets any properly designed pretreatment practice earn credit, and
    its own example credits swales and filter strips with a volume. But 5.02 says grass swales are not expected to count
    toward the WQv, and neither 5.02 nor 5.03 gives a way to compute a pretreatment volume for a swale or strip. Until
    the committee decides ([C-060](../reference/contradictions.md#c-060)), treat swales and strips as pretreatment
    without a volume credit, except for soil quality restoration credit in a filter strip.
-2. **Sizing shares differ across the manual.** Other current sections ask for {{ v('pretreat_small_practice_pct_wqv') }}
-   of the WQv ahead of planters and tree trenches (7.04, 2024). The 2009 infiltration sections asked for
-   {{ v('pretreat_infiltration_pct_wqv') }}. Under the lead's rule for contradictions, the 2009 value gives way to the
-   current sections; the choice between 10% and 5% is open ([C-005](../reference/contradictions.md#c-005),
-   [C-021](../reference/contradictions.md#c-021)).
+2. **Sizing shares.** See [Pretreatment volume by downstream practice](#pretreatment-volume-by-downstream-practice).
 
 !!! info "Micro-forebays and sumps ahead of the same practices"
 
     A micro-forebay asks for {{ v('pretreat_micro_forebay_pct_wqv') }} of the WQv; a catch basin sump ahead of the same
     bioretention cell or planter asks for {{ v('cbs_volume_pct_small_infiltration') }}. 5.04 says micro-forebays are
-    smaller because space is limited, and that they must be cleaned more often to make up for it. The committee may
-    want one share for both ([C-021](../reference/contradictions.md#c-021)).
+    smaller because space is limited, and that they must be cleaned more often to make up for it. Both shares apply.
 
 ### How credit works
 
@@ -186,8 +203,7 @@ practice in the appendix with the WQv calculations.
         5.02 says swales are not expected to count toward the WQv. Use the table format, but document how each
         "provided" value was found. See note 1 under [Sizing and credit](#sizing-and-credit).
 
-!!! note "Proposed addition (not in 5.01)"
-
+!!! note cr "Additional guidance"
     A pretreatment plan worksheet would make this table easy to produce: enter subareas (area, percent impervious),
     get Rv, WQv and the required pretreatment, assign practices and volumes, and export the summary to the stormwater
     management plan. See [Tools and calculators](../tools/index.md).
@@ -223,7 +239,7 @@ Note 1: see the practice page for how it can count toward the WQv.
 Note 2: some reductions reported for certain metals, but not all types studied. Source: The Water Research Foundation,
 *International Stormwater BMP Database: 2020 Summary Statistics*.
 
-- :material-snowflake: **Winter:** No practice in either table removes chloride. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** No practice in either table removes chloride.</span>
 
 <figure markdown>
   ![A pond with grassy, unmowed banks. A wide band of taller grasses and flowers surrounds the water.](../assets/images/pretreatment/index/filter-strip-wetland.jpg){ loading=lazy }
@@ -246,8 +262,8 @@ pollutant load, and the capability and availability of the maintenance crew.
   Local rules may apply to disposal of debris and water; review them before setting up the routine maintenance plan.
 - **Hotspots** (fueling stations, industrial sites, other places where chemical spills could happen): consider valves,
   stop logs or other ways to shut off flow so a spill cannot reach a practice, the storm sewer or a waterway.
-- :material-snowflake: **Winter:** Plan an inspection and cleanout of every pretreatment practice right after spring
-  snowmelt. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Plan an inspection and cleanout of every pretreatment practice right after spring
+  snowmelt.</span>
 
 General maintenance, ownership, disposal and PFAS guidance is on
 [Maintenance and ownership](../planning/principles/maintenance.md).

@@ -49,7 +49,7 @@ the reviewers who check their models.
     - Storage routing, stage-storage, stage-discharge and the detention procedure from the same old
       section now live on [Storage routing](storage-routing.md), [Outlet structures](outlets.md) and
       the current detention pages.
-    - :material-snowflake: **Winter:** rain-on-snow note. *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** rain-on-snow note.</span>
     - **Corrections (C-074, superseded):** (I2 + I2) should be (I1 + I2); garbled Muskingum
       coefficient formulas; the storage-indication equation has a sign error; the frustum formula
       is garbled; "10.2" should be 1.02; two equations share one number; the design example is

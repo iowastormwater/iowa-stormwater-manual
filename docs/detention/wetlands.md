@@ -29,7 +29,7 @@ development or retrofits to existing, federally regulated wetlands to meet water
     | **Site limits** | Needs space: about {{ v('dx_wetland_space_wqv_pct') }} of the drainage area for the WQv and {{ v('dx_space_extreme_flood_pct') }} to also manage the extreme flood. Needs a liner on HSG A and some B soils and in karst. |
     | **Relative cost** | Not stated in 9.08, except that grading costs rise on steep sites. See [Cost](#cost). |
     | **Maintenance effort** | High for the first {{ v('sh_establishment_years') }} (vegetation establishment), then moderate: inspections, burning or mowing, forebay cleanout about every {{ v('forebay_cleanout_years') }}. |
-    | **Winter performance** | Pollutant removal is lowest in winter, when plants are dormant and the pool may freeze. Deep pools give fish a winter refuge. Chloride from road salt passes through and can stress plants and build up in the pool. *(proposed addition)* |
+    | **Winter performance** | <span class="cr">Pollutant removal is lowest in winter, when plants are dormant and the pool may freeze. Deep pools give fish a winter refuge. Chloride from road salt passes through and can stress plants and build up in the pool.</span> |
 
 <figure markdown>
   ![Artist's perspective of a stormwater wetland: a winding band of open water snakes between planted berms of grasses, sedges and flowers, with a trail and a row of houses in the background.](../assets/images/detention/wetlands/wetland-perspective.jpg){ loading=lazy }
@@ -74,7 +74,7 @@ development or retrofits to existing, federally regulated wetlands to meet water
 | **Topography** | Decide whether the wetland will be excavated, built with an embankment, or both. Steep sites cost more to grade. |
 | **Elevation drop to the outfall** | Enough fall from the pool to the discharge point (ground, storm sewer, swale or stream) to draw the pool down at least {{ v('dx_wetland_drawdown_ft') }} for maintenance and plant establishment. Full drawdown helps with sediment removal, if possible. |
 | **Depth to water table** | No limit at most sites. Over a water supply aquifer, or when the wetland receives runoff from a [hotspot](../planning/principles/groundwater.md), keep {{ v('gw_separation_ft') }} between the wetland bottom and the seasonal high water table. In karst, use a clay, bentonite or synthetic liner. |
-| :material-snowflake: **Snow and salt** | Ask where the drainage area's snow will be stored and how much deicer it will get. Do not plan snow storage in the forebay, marsh or buffer. Heavily salted drainage areas may need salt-tolerant planting in the zones that receive meltwater; see [Vegetation and materials](#vegetation-and-materials). *(proposed addition)* |
+| :material-snowflake: **Snow and salt** | <span class="cr">Ask where the drainage area's snow will be stored and how much deicer it will get. Do not plan snow storage in the forebay, marsh or buffer. Heavily salted drainage areas may need salt-tolerant planting in the zones that receive meltwater; see [Vegetation and materials](#vegetation-and-materials).</span> |
 
 A geotechnical study should classify site soils, evaluate infiltration, recommend the type and thickness of any
 liner, review the need to over-excavate and replace soils, and recommend dam construction and seepage protection
@@ -226,7 +226,8 @@ invasive species such as cattails take over.
 
 - Provide a sediment forebay or equivalent pretreatment for **every** inflow point.
   <span class="em em-essential">Essential</span>
-- Size it to hold {{ v('pretreat_forebay_pct_wqv') }} of the WQv (about 0.1 in over the impervious area drained).
+- Size it to hold {{ v('pretreat_forebay_pct_wqv') }} of the WQv (about 0.1 in over the impervious area drained). See
+  the [pretreatment sizing table](../pretreatment/index.md#pretreatment-volume-by-downstream-practice).
   The pretreatment volume may be deducted from the WQv the wetland must treat. <span class="em em-essential">Essential</span>
 - Pretreatment is not required for drainage subareas under {{ v('pretreat_omit_area_ac') }} that are already fully
   stabilized with permanent vegetation, with no further land disturbance expected.
@@ -250,8 +251,8 @@ invasive species such as cattails take over.
 - Plan how to dewater the forebay for cleanout (gated or valved drawdown pipe, wet well for a temporary pump).
   <span class="em em-target">Target</span>
 - Long, narrow forebays are easier to clean: equipment can reach across from either side.
-- :material-snowflake: **Winter:** In Iowa, winter sand often makes up much of the sediment reaching the forebay.
-  Keep plowed snow out of the forebay and its access path, and plan a check after snowmelt. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** In Iowa, winter sand often makes up much of the sediment reaching the forebay.
+  Keep plowed snow out of the forebay and its access path, and plan a check after snowmelt.</span>
 
 <figure markdown>
   ![Plan of a sediment forebay at the upstream end of a wetland. Labels point to stable inflow and outflow points, an access path, a depth marker or hard-armored bottom, and a physical separation (check dam or low-head crossing) between the forebay and the wetland.](../assets/images/detention/wetlands/forebay-key-elements.png){ loading=lazy }
@@ -351,9 +352,9 @@ General outlet design (orifices, weirs, trash racks, water level control structu
 - **Grates.** Protect the tops of larger intakes and pipe openings below the pool with a grate, to collect debris and
   keep people out. Use openings of at least {{ v('dx_grate_opening_min_in') }} so leaves and floating plants do not
   clog them. <span class="em em-target">Target</span>
-- :material-snowflake: **Winter:** Subsurface withdrawal also keeps the outlet working under ice: the intake stays
+- <span class="cr">:material-snowflake: **Winter:** Subsurface withdrawal also keeps the outlet working under ice: the intake stays
   below the frozen surface. Check that stop logs, valves and small orifices cannot freeze shut, and that the overflow
-  stage still works if the low stage is iced over. *(proposed addition)*
+  stage still works if the low stage is iced over.</span>
 
 <figure markdown>
   ![Cross-section of a staged outlet. A perforated riser below the pool connects to a water level control structure, which feeds a main outlet structure with openings at the 1-year and 10-year high water levels and an outlet pipe at the bottom. A legend lists seven stages from the first-stage riser to an emergency spillway set at least 1.5 feet below the dam crest.](../assets/images/detention/wetlands/multi-stage-outlet.png){ loading=lazy }
@@ -382,8 +383,8 @@ These rules are shared by all detention basins and are stated once on the compon
   maintenance or within a recorded easement.
 - Turnarounds, low-head crossings (which can be built into check dams), culverts, bridges or boardwalks may be needed
   to reach some areas.
-- :material-snowflake: **Winter:** Do not use the maintenance path or the buffer as a snow storage area unless the
-  meltwater drains to the forebay. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Do not use the maintenance path or the buffer as a snow storage area unless the
+  meltwater drains to the forebay.</span>
 
 More detail: [Maintenance and ownership](../planning/principles/maintenance.md).
 
@@ -397,8 +398,8 @@ More detail: [Maintenance and ownership](../planning/principles/maintenance.md).
 - Pipe outfalls taller than {{ v('sh_outfall_rail_height_in') }} may need a fence or railing.
   <span class="em em-essential">Essential</span>
 - Fencing is not generally desirable, but the local review authority may require it. <span class="em em-target">Target</span>
-- :material-snowflake: **Winter:** Ice over a wetland is thin and uneven, especially near inlets, outlets and deep
-  pools. Consider "thin ice" signs where the public has access. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Ice over a wetland is thin and uneven, especially near inlets, outlets and deep
+  pools. Consider "thin ice" signs where the public has access.</span>
 
 See [Safety and access](../planning/principles/safety.md).
 
@@ -589,8 +590,7 @@ separate WQv outlet is needed. It also assumes evapotranspiration is **not** cou
     - **Checklist:** 9.08 reproduces the IDALS checklist as images (pp. 59-66). It is replaced by the
       [Design checklist](#design-checklist) below and [Design review checklists](../plans/checklists.md) (C-116).
 
-!!! note "Proposed addition (not in 9.08)"
-
+!!! note cr "Additional guidance"
     The "Region 8" rainfall depths in the example have no source and do not match the region names now used on
     [Iowa design rainfall](../hydrology/rainfall.md) (C-052). Replace them with a cited table and region once that page
     is final.
@@ -622,10 +622,10 @@ wildlife and waterfowl. Plant lists: [Native landscaping and vegetation](../plan
 - Use temporary seed and mulch if construction ends outside the permanent seeding windows.
 - An in-line water level control structure lets the pool be raised slowly during seed establishment or lowered for
   planting.
-- :material-snowflake: **Winter:** Where the drainage area is salted, use salt-tolerant species in the forebay, the
+- <span class="cr">:material-snowflake: **Winter:** Where the drainage area is salted, use salt-tolerant species in the forebay, the
   semi-wet zone and along inflow channels, where chloride-laden meltwater arrives first. Chloride does not settle or
   break down; it can build up in the pool and favor cattails and other invasive plants. Reduce salt at the source; see
-  [Winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+  [Winter operations and low-salt design](../planning/principles/winter.md).</span>
 
 <figure markdown>
   ![Plan of a wetland colored by landscaping zone: buffer zone around the outside, detention zone, semi-wet zone, high and low marsh bands, shallow pool, deep pool and habitat features.](../assets/images/detention/wetlands/landscaping-zones.png){ loading=lazy }
@@ -715,8 +715,8 @@ full year-by-year task list (cutting heights, herbicide spot treatment, reseedin
 | Repair undercut or eroded areas. | When observed. |
 | Mow or burn native vegetation areas; remove dead vegetation. | Annually. |
 | Remove sediment from the wetland. | When about {{ v('dx_wetland_sediment_loss_pct') }} of the pool and marsh volume is lost, plants are choked with sediment, or the wetland becomes eutrophic. Typically every {{ v('dx_wetland_sediment_interval_yr') }}. |
-| :material-snowflake: **Late fall:** clear inlets, grates and the outlet of leaves; check stop logs and valves; mark the forebay and outlet so plow crews keep snow away. *(proposed addition)* | Before the first snow. |
-| :material-snowflake: **Spring:** check the forebay for winter sand; look for ice damage to berms, check dams and outlet grates; note salt-burned or dead plants near inflows. *(proposed addition)* | After snowmelt. |
+| <span class="cr">:material-snowflake: **Late fall:** clear inlets, grates and the outlet of leaves; check stop logs and valves; mark the forebay and outlet so plow crews keep snow away.</span> | Before the first snow. |
+| <span class="cr">:material-snowflake: **Spring:** check the forebay for winter sand; look for ice damage to berms, check dams and outlet grates; note salt-burned or dead plants near inflows.</span> | After snowmelt. |
 
 **Sediment disposal**
 
@@ -725,8 +725,7 @@ full year-by-year task list (cutting heights, herbicide spot treatment, reseedin
   drain to the wetland. Sediment removed during construction goes as the SWPPP directs.
 - PFAS guidance is evolving; see [Maintenance and ownership](../planning/principles/maintenance.md).
 
-!!! note "Proposed addition (not in 9.08)"
-
+!!! note cr "Additional guidance"
     9.08 mentions geese but not mosquitoes, algae or chloride monitoring. The committee may want brief guidance on
     mosquito control (keep water moving, avoid isolated stagnant pockets, encourage predators), and on monitoring
     chloride in wetlands that receive heavily salted runoff.
@@ -804,12 +803,16 @@ available from [Design review checklists](../plans/checklists.md).
 - [ ] Landscaping plan with zones, species, sources and bed preparation; no woody plants within {{ v('no_woody_veg_from_toe_ft') }} of the embankment toe.
 - [ ] Grading plan contours at {{ v('dx_wetland_contour_interval_ft') }}.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] Snow storage kept out of the forebay, marsh and buffer, or its meltwater routed through the forebay.
 - [ ] Salt-tolerant plants where salted meltwater enters.
 - [ ] Outlet low stage and overflow cannot freeze shut together.
 - [ ] Spring inspection after snowmelt in the maintenance plan.
+
+</div>
 
 ??? info "How this checklist differs from the 9.08 appendix"
 

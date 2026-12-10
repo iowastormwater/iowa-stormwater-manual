@@ -256,9 +256,9 @@ Some jurisdictions also require larger-storm releases to stay below the existing
 ordinance. Upstream characteristics may change over time; where they will, look at both existing and future
 conditions.
 
-- :material-snowflake: **Winter:** Cropland upstream (Scenario C) can send large volumes of sediment-laden snowmelt
+- <span class="cr">:material-snowflake: **Winter:** Cropland upstream (Scenario C) can send large volumes of sediment-laden snowmelt
   over frozen ground in early spring. Keep this flow away from site water quality practices, and make sure the bypass
-  swale or pipe is sized and not blocked by snow or ice. *(proposed addition)*
+  swale or pipe is sized and not blocked by snow or ice.</span>
 
 ## Related pages
 

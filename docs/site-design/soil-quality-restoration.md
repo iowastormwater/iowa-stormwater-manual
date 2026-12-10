@@ -29,7 +29,7 @@ Restored lawns and plantings also need less water and fertilizer.
     7.03 (2016) is an old-format chapter that the committee has not updated. This page keeps its methods and rules and
     lines them up with the current chapters that use them: 3.01 (2019) for the open-space rule, 5.03 (2024) for the
     soil storage credit next to pavement, and 9.09 to 9.11 (2019) for the {{ v('sqr_target_depth_in') }} restored
-    topsoil depth. Anything that is not in those sources is marked *(proposed addition)*. Emphasis badges on this page
+    topsoil depth. Anything that is not in those sources is highlighted for committee review. Emphasis badges on this page
     are proposed: 7.03 has none.
 
 !!! abstract "At a glance"
@@ -42,7 +42,7 @@ Restored lawns and plantings also need less water and fertilizer.
     | **Site limits** | Not under pavement, buildings or structural fill; not on hydric or ponded soils. Run-on credit only where slopes are {{ v('sqr_adjacent_max_slope_pct') }} or flatter and flow stays as sheet flow. |
     | **Relative cost** | Low to moderate per acre; usually less than the downstream practices it replaces. See [Cost](#cost). |
     | **Maintenance effort** | Low. Leave clippings, keep vehicles and snow piles off, optional compost topdressing. |
-    | **Winter performance** | Restored soil stores little while frozen. Snow piles and salt damage soil structure and turf. Never till or place soil when frozen or wet. *(proposed addition)* |
+    | **Winter performance** | <span class="cr">Restored soil stores little while frozen. Snow piles and salt damage soil structure and turf. Never till or place soil when frozen or wet.</span> |
 
 ## When to use it
 
@@ -71,9 +71,9 @@ Restored lawns and plantings also need less water and fertilizer.
   microbes break many of them down. 7.03 compares its pollutant removal with bioretention.
 - Dissolved nitrogen can move past the root zone of turf on fast-draining soil. Native plantings take up more water and
   nutrients; see [Native landscaping and vegetation](../planning/vegetation.md).
-- :material-snowflake: **Winter:** Road salt (chloride) passes through soil untreated, and sodium breaks down soil
+- <span class="cr">:material-snowflake: **Winter:** Road salt (chloride) passes through soil untreated, and sodium breaks down soil
   structure, so salty soil crusts and drains slower. Reduce salt at the source; see
-  [Winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+  [Winter operations and low-salt design](../planning/principles/winter.md).</span>
 
 ## Design criteria
 
@@ -96,8 +96,7 @@ non-structural practice the SWPPP must describe. <span class="em em-target">Targ
 7. **Specify permanent vegetation** (sod, seed, native seed) and where each goes.
 8. **Build the plan into the SWPPP**, from first disturbance to final stabilization.
 
-!!! note "Proposed addition (not in 7.03)"
-
+!!! note cr "Additional guidance"
     A fill-in soil management plan template with a standard map legend, and an interactive version of the method
     decision chart, would make plans faster to prepare and review. 7.03 refers to the plan as "SMP"; this manual spells
     it out, because the 2009 text used "SMP" for the stormwater management plan.
@@ -143,9 +142,9 @@ A **healthy soil profile** is the goal of every method. 7.03 defines it as topso
   <span class="em em-target">Target</span>
 - Fence preserved areas before any work starts and keep traffic, stockpiles and storage out of them.
   <span class="em em-target">Target</span>
-- :material-snowflake: **Winter:** Do not use preserved areas or restored lawns for snow storage during construction
+- <span class="cr">:material-snowflake: **Winter:** Do not use preserved areas or restored lawns for snow storage during construction
   or after. Snow piles bring compaction from equipment, sand and grit, and concentrated salt. Show snow storage areas
-  on the plans, on pervious ground away from these areas. *(proposed addition)*
+  on the plans, on pervious ground away from these areas.</span>
 
 ### Restoring disturbed soil (Methods 3 to 8)
 
@@ -161,9 +160,9 @@ A **healthy soil profile** is the goal of every method. 7.03 defines it as topso
   deep tillage so it is mixed into the profile. <span class="em em-target">Target</span>
 - Do not strip, spread or till soil when it is wet. If medium-weight equipment leaves ruts, the soil is too wet.
   <span class="em em-essential">Essential</span>
-    - :material-snowflake: **Winter:** Do not till or place soil when it is frozen. Frozen clods do not break down and
+    - <span class="cr">:material-snowflake: **Winter:** Do not till or place soil when it is frozen. Frozen clods do not break down and
       leave voids, and thawing soil is wet and smears. Schedule restoration for spring or fall, and match it to the
-      seeding windows in [Native landscaping and vegetation](../planning/vegetation.md). *(proposed addition)*
+      seeding windows in [Native landscaping and vegetation](../planning/vegetation.md).</span>
 - Remove clods, roots, litter and stones larger than {{ v('sd_sqr_stone_max_in') }}
   ({{ v('sd_sqr_stone_max_lawn_in') }} in residential lawns).
 - After restoration, keep basement spoil, fill, materials and heavy equipment off the restored area.
@@ -190,9 +189,8 @@ applies the same ones to [filter strips](../pretreatment/filter-strips.md#water-
   <span class="em em-essential">Essential</span>
 - Verify the depth and organic matter assumed in design (see [Verification](#verification)).
   <span class="em em-essential">Essential</span>
-- :material-snowflake: **Winter:** Do not route roof or pavement runoff across sidewalks, driveways or steps on its way
-  to the restored area; meltwater refreezes there. See [Impervious area disconnection](disconnection.md).
-  *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Do not route roof or pavement runoff across sidewalks, driveways or steps on its way
+  to the restored area; meltwater refreezes there. See [Impervious area disconnection](disconnection.md).</span>
 
 ## Methods
 
@@ -234,10 +232,10 @@ C5-S6-4)
 
 !!! warning "Native plantings: compost is an open issue"
 
-    Chapter 11 (2024 draft) discourages compost under native plantings because it can carry weed seed; 7.03 and the
+    <span class="cr">Chapter 11 (2024 draft) discourages compost under native plantings because it can carry weed seed; 7.03 and the
     2023 specifications use compost by default. Until the committee decides
     ([C-030](../reference/contradictions.md#c-030)), use weed-free certified compost, or a compost-free method
-    (Methods 3 to 5), where native seed will be planted. *(proposed addition)*
+    (Methods 3 to 5), where native seed will be planted.</span>
 
 ### Planning for later lot construction
 
@@ -280,9 +278,9 @@ General requirements (SWPPP, erosion and sediment control, observation and accep
 8. Keep SWPPP inspections going until final stabilization. Repair any erosion with compost or a topsoil-compost blend,
    hand rake and reseed.
 
-- :material-snowflake: **Winter:** If restoration cannot be finished before the ground freezes, leave the area
+- <span class="cr">:material-snowflake: **Winter:** If restoration cannot be finished before the ground freezes, leave the area
   stabilized with temporary cover or erosion control blanket and finish in spring. Do not count the credit until the
-  work is complete and verified. *(proposed addition)*
+  work is complete and verified.</span>
 
 ### Verification
 
@@ -306,8 +304,7 @@ General requirements (SWPPP, erosion and sediment control, observation and accep
     specifications ask for both tests to reach {{ v('cp_spec_sqr_test_depth_in') }} below; Chapter 11 (2024 draft)
     uses a screwdriver test for native plantings. See [C-043](../reference/contradictions.md#c-043).
 
-!!! note "Proposed addition (not in 7.03)"
-
+!!! note cr "Additional guidance"
     7.03 refers to a Field Verification Form that was never published. A one-page form (test locations, depths,
     penetrometer readings, organic matter results, tickets received, pass/fail, signature) should be added as a download
     with the [specifications](../plans/specifications.md).
@@ -321,15 +318,14 @@ General requirements (SWPPP, erosion and sediment control, observation and accep
 | Topdress with {{ v('cp_spec_compost_blanket_in') }} of compost (recommended, not required) | Yearly |
 | Keep vehicles, equipment and material storage off restored areas | Always |
 | Use as little pesticide as practical, to protect earthworms, insects and soil microbes | Always |
-| Core aerate and topdress if the soil becomes compacted (a screwdriver or penetrometer check fails) *(proposed addition)* | As needed |
-| :material-snowflake: **Late fall:** mark lawn edges along drives and walks with stakes so plows stay on pavement *(proposed addition)* | Before the first snow |
-| :material-snowflake: **Spring:** rake out plow sand and grit; reseed salt-damaged edges with a salt-tolerant mix (see [Tolerance for salt and ice melt](../planning/vegetation.md#tolerance-for-salt-and-ice-melt)) *(proposed addition)* | After snowmelt |
+| <span class="cr">Core aerate and topdress if the soil becomes compacted (a screwdriver or penetrometer check fails)</span> | As needed |
+| <span class="cr">:material-snowflake: **Late fall:** mark lawn edges along drives and walks with stakes so plows stay on pavement</span> | Before the first snow |
+| <span class="cr">:material-snowflake: **Spring:** rake out plow sand and grit; reseed salt-damaged edges with a salt-tolerant mix (see [Tolerance for salt and ice melt](../planning/vegetation.md#tolerance-for-salt-and-ice-melt))</span> | After snowmelt |
 
 Consider native plantings in parts of the open space. Deep-rooted natives keep building soil organic matter and need
 no fertilizer. See [Native landscaping and vegetation](../planning/vegetation.md).
 
-!!! tip "For homeowners and HOA boards *(proposed addition)*"
-
+!!! tip cr "For homeowners and HOA boards"
     Your lawn was built to soak up rain. To keep it that way: don't regrade it, don't park or store materials on it,
     leave clippings where they fall, don't pile plowed snow on it, and aerate it if it gets hard. If the lawn counts
     toward the development's stormwater plan, check the HOA documents before replacing it with pavement or a patio.
@@ -337,7 +333,9 @@ no fertilizer. See [Native landscaping and vegetation](../planning/vegetation.md
 ## Cost
 
 7.03 says only that SQR "may increase development costs". Cost ranges by method are planned; see
-[Cost and life-cycle](../planning/principles/cost.md). Useful quantities for estimates *(proposed addition)*:
+[Cost and life-cycle](../planning/principles/cost.md). Useful quantities for estimates:
+
+<div class="cr" markdown>
 
 - 1 in of material over 1 acre is about 134 cubic yards. Respreading {{ v('sqr_target_depth_in') }} of topsoil over
   1 acre moves about 1,080 cubic yards; Method 7's {{ v('sd_sqr_m7_compost_in') }} of compost is about 270 cubic yards
@@ -347,6 +345,8 @@ no fertilizer. See [Native landscaping and vegetation](../planning/vegetation.md
 - Each acre of open space restored to at least {{ v('sqr_min_depth_in') }} removes about
   2,040 cf of WQv and 1,720 cf of Rev that a downstream practice would otherwise have to hold (see below), and the
   restored lawn needs less water and fertilizer.
+
+</div>
 
 ## What it earns
 
@@ -412,8 +412,7 @@ A 4 in profile never has excess storage, and a 6 in profile only above about 5% 
 open space upstream as {{ v('unrestored_open_space_impervious_pct') }} impervious. Surplus storage in one place cannot
 offset runoff that leaves the site untreated somewhere else.
 
-??? example "Worked example: a house roof onto a restored back yard (proposed addition)"
-
+??? example cr "Worked example: a house roof onto a restored back yard"
     A 2,400 sf roof drains through downspouts and splash pads onto 3,000 sf of back yard restored to
     {{ v('sqr_target_depth_in') }} at 5% organic matter. The yard slopes 3% away from the house and the flow spreads as
     sheet flow.
@@ -484,8 +483,8 @@ as the unrestored case and credits restoration below it. Method A matches the WQ
 penalized); Method B gives lower final curve numbers. Either way, restoring 8 in instead of leaving soil compacted moves
 the curve number by 8 to 11 points on this lot.
 
-- :material-snowflake: **Winter:** All three credits assume unfrozen soil. Design overflows and downstream conveyance
-  for snowmelt and rain on frozen ground, when restored soil acts much like pavement. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** All three credits assume unfrozen soil. Design overflows and downstream conveyance
+  for snowmelt and rain on frozen ground, when restored soil acts much like pavement.</span>
 
 Try your own site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
 
@@ -516,12 +515,16 @@ Regenerated from the tagged criteria above. Badges are proposed (7.03 has none).
 - [ ] Compost choice suits any native seeding (see C-030).
 - [ ] Shovel and penetrometer tests at the required number per acre; delivery tickets collected.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] No tilling or soil placement when frozen or wet; restoration scheduled for spring or fall.
 - [ ] Snow storage shown on the plans, off restored and preserved areas.
 - [ ] No runoff routed across walks or drives to reach the restored area.
 - [ ] Salt-tolerant seed along salted pavement; spring cleanup in the maintenance plan.
+
+</div>
 
 ## References
 

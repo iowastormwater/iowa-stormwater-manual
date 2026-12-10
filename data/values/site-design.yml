@@ -520,7 +520,7 @@
   applies_to:
   - '4.5'
   source: Proposed for committee review (no ISWMM source)
-  notes: Smaller areas still count as pervious if they meet the open-space soil rule.
+  notes: Starting point; needs committee approval (lead 2026-12-10). Smaller areas still count as pervious if they meet the open-space soil rule.
 
 - id: sd_na_min_width_ft
   name: Narrowest preserved or restored natural area that can earn the natural area credit
@@ -531,7 +531,7 @@
   applies_to:
   - '4.5'
   source: Proposed for committee review (no ISWMM source)
-  notes: Narrow strips are easily damaged and invaded; buffers along streams follow the stream buffer rule.
+  notes: Starting point; needs committee approval (lead 2026-12-10). Narrow strips are easily damaged and invaded; buffers along streams follow the stream buffer rule.
 
 - id: sd_tsi_invasive_max_pct
   name: Highest cover of invasive woody plants (e.g., bush honeysuckle, buckthorn) in woods credited as good condition after timber stand improvement
@@ -542,6 +542,7 @@
   applies_to:
   - '4.5'
   source: Proposed for committee review (no ISWMM source)
+  notes: Starting point; needs committee approval (lead 2026-12-10).
 
 - id: sd_tsi_ground_cover_min_pct
   name: Lowest ground cover (living plants plus leaf litter) in woods credited as good condition
@@ -552,6 +553,7 @@
   applies_to:
   - '4.5'
   source: Proposed for committee review (no ISWMM source); matches the TR-55 good-condition description
+  notes: Starting point; needs committee approval (lead 2026-12-10).
 
 - id: sd_tree_protect_radius_ft_per_in
   name: Tree protection zone radius per inch of trunk diameter at breast height (or the drip line, whichever is larger)

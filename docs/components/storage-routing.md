@@ -28,7 +28,7 @@ explains why detention is needed and which practices provide it.
     | **Key inputs** | Drainage area, curve number, time of concentration, time step ({{ v('time_step_small_min') }} under 10 ac; {{ v('time_step_large_min') }} for larger areas), stage-storage, stage-discharge, routing path. |
     | **Key outputs** | Outflow hydrograph and peak, highest water level, storage over time, storage in watershed-inches and as a share of runoff. CPv drawdown between {{ v('cpv_drawdown_min_hr') }} and {{ v('cpv_drawdown_max_hr') }}. |
     | **What to submit** | The [documentation list](#documentation-for-review), in the [stormwater management plan](../plans/stormwater-management-plan.md), Appendix C. |
-    | **Winter** | Routing assumes the outlet is clear and the practice starts empty. In late winter neither may be true. *(proposed addition)* |
+    | **Winter** | <span class="cr">Routing assumes the outlet is clear and the practice starts empty. In late winter neither may be true.</span> |
 
 ## When to use it
 
@@ -130,7 +130,7 @@ practice. Where flow from an upstream area takes time to pass through a downstre
 [Channel routing](channel-routing.md)). Select the total inflow hydrograph as the inflow to be routed through the
 correct basin.
 
-:material-snowflake: **Winter and larger storms** *(proposed addition)*
+<span class="cr">:material-snowflake: **Winter and larger storms**</span>
 
 - Routing assumes the practice starts empty (or at its permanent pool) and every outlet is clear. In late winter, ice
   can block small orifices and a basin can hold meltwater when a spring storm arrives, often on frozen ground with
@@ -227,8 +227,7 @@ where \(V_{max}\) is the highest storage volume reached in the storm (above the 
 !!! warning "Correction"
 
     - 9.03 says the calculation basis is "described in detail in Sections 9.03-4 and 9.04". There is no 9.03-4. The
-      routing method is now in [How storage-indication routing works](#how-storage-indication-routing-works) (a
-      proposed addition), and outlet hydraulics are on [Outlet structures](outlets.md).
+      routing method is now in [How storage-indication routing works](#how-storage-indication-routing-works), and outlet hydraulics are on [Outlet structures](outlets.md).
     - 1.05 (Appendix C) points to "Section 9.03-7" and the Engineering Technical Documents to "9.03-5" for this list.
       Neither exists; both mean 9.03-3, the [Documentation for review](#documentation-for-review) list above.
     - 9.03 prints the watershed-inch equation without defining its symbols, and leaves an editing placeholder
@@ -238,8 +237,7 @@ where \(V_{max}\) is the highest storage volume reached in the storm (above the 
 
 ## How storage-indication routing works
 
-!!! note "Proposed addition (not in 9.03)"
-
+!!! note cr "Additional guidance"
     9.03 replaced old Chapter 3, Section 10 (2009), but left out the routing math. This section restores the
     storage-routing part of that old section (Sections C to F), rewritten from standard references because the old
     text has transcription errors (see [corrections](#corrections-to-the-2009-text)). It is for understanding the
@@ -313,8 +311,7 @@ outlet sized for the design flows without using the auxiliary spillway, and an a
 A check on the result: on a single-outlet basin with no other inflow, the outflow peaks at the moment it crosses the
 falling limb of the inflow hydrograph.
 
-??? example "Worked example: routing an inflow hydrograph through the 9.03 example pond *(proposed addition)*"
-
+??? example cr "Worked example: routing an inflow hydrograph through the 9.03 example pond"
     **Stage-storage-discharge** (from 9.03 Figure 9.03-2-3, average end area method). \(\Delta t\) = 30 min = 1,800 s
     is used to keep the table short; the 9.03 time-step rule applies to real designs.
 

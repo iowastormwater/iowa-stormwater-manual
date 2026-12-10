@@ -6,7 +6,7 @@ window.TR55 = window.TR55 || {};
 
 // Calculator version, shown on the printed report and in the spreadsheet export.
 // Change it here when the methods or defaults change.
-TR55.VERSION = '2026-12-07';
+TR55.VERSION = '2026-12-10';
 
 // ---------------------------------------------------------------------------
 // Curve Number Tables (TR-55 Table 2-2)
@@ -154,20 +154,8 @@ TR55.POND_SWAMP_FP = [
   { pct: 5.0, Fp: 0.72 }
 ];
 
-// ---------------------------------------------------------------------------
-// Default Rainfall Depths — central Iowa (inches, 24-hr)
-// ---------------------------------------------------------------------------
-TR55.DEFAULT_RAINFALL = {
-  '1-yr':   2.5,
-  '2-yr':   3.1,
-  '5-yr':   3.9,
-  '10-yr':  4.5,
-  '25-yr':  5.5,
-  '50-yr':  6.3,
-  '100-yr': 7.2,
-  '200-yr': 8.0,   // approx NOAA Atlas 14 range; editable per locale
-  '500-yr': 9.3    // approx NOAA Atlas 14 range; editable per locale
-};
+// Default rainfall depths: TR55.DEFAULT_RAINFALL is the central Iowa set
+// (TR55.IOWA_RAINFALL, defined below with its sources).
 
 TR55.RETURN_PERIODS = ['1-yr', '2-yr', '5-yr', '10-yr', '25-yr', '50-yr', '100-yr', '200-yr', '500-yr'];
 
@@ -246,6 +234,19 @@ TR55.IMPERVIOUS_FRACTION = {
 // short rationale in the comments; the panel surfaces these to the user.
 // ---------------------------------------------------------------------------
 TR55.CONFIG = {
+
+  // --- Hydrology limits from the manual (design values register) ----------
+  // tcMinMin: minimum time of concentration (register tc_min_min, 5 min).
+  // Hydrograph time step (ISWMM 3.01 and 9.03): timeStepSmallMin (register
+  // time_step_small_min, 1 min) for drainage areas under smallAreaAc (10 ac,
+  // 3.01); otherwise the earlier rule, D = 1 to timeStepLargeMin (register
+  // time_step_large_min, 2 min) and no more than 0.29 Tc.
+  hydrology: {
+    tcMinMin: 5,
+    timeStepSmallMin: 1,
+    timeStepLargeMin: 2,
+    smallAreaAc: 10
+  },
 
   // --- Soil Quality Restoration -------------------------------------------
   // Decompaction / compost-amendment improves infiltration on PERVIOUS areas.
@@ -356,6 +357,13 @@ TR55.CONFIG = {
     // Runoff depth from impervious surface in the WQv storm (0.95 x 1.25 in);
     // surplus soil storage / this depth = impervious area treated (Table C5-S6-8).
     adjacentDivisorIn: 1.1875,
+    // Storage in an 8 in profile as printed in 7.03 Table C5-S6-6 (manual Table 2 on
+    // Soil quality restoration), from unrounded per-inch values: 5% gives 2.22 in, not
+    // 0.28 x 8 = 2.24 in. Used (÷ 8 × depth) while the per-inch value in use is the
+    // rounded table value; a changed per-inch value is used as entered.
+    profile8In: {
+      'Silt loam': { 1: 1.03, 2: 1.33, 3: 1.62, 4: 1.92, 5: 2.22, 6: 2.51, 7: 2.81, 8: 3.10 }
+    },
     capacityPerInch: {            // inches of storage per inch of topsoil, by SOM %
       'Silt loam':       { 1: 0.13, 2: 0.17, 3: 0.20, 4: 0.24, 5: 0.28, 6: 0.31, 7: 0.35, 8: 0.39 },
       'Silty clay loam': { 1: 0.09, 2: 0.12, 3: 0.15, 4: 0.18, 5: 0.20, 6: 0.23, 7: 0.26, 8: 0.287 }
@@ -424,15 +432,17 @@ TR55.CONFIG = {
   // Vs/Vr = C0 + C1*r + C2*r^2 + C3*r^3,  r = qo/qi
   //   qo = allowable peak outflow (pre-development peak), qi = developed peak,
   //   Vr = developed runoff volume.  Valid for r in ~[0, 0.9].
+  // Type II set: the manual's values (register db_vsvr_a to d, 9.02). TR-55
+  // Chapter 6 prints 0.682 for the constant; the calculator follows the manual (0.683).
   detentionStorageCoeff: {
     'I':   { C0: 0.660, C1: -1.76, C2: 1.96, C3: -0.730 },
     'IA':  { C0: 0.660, C1: -1.76, C2: 1.96, C3: -0.730 },
-    'II':  { C0: 0.682, C1: -1.43, C2: 1.64, C3: -0.804 },
-    'III': { C0: 0.682, C1: -1.43, C2: 1.64, C3: -0.804 },
+    'II':  { C0: 0.683, C1: -1.43, C2: 1.64, C3: -0.804 },
+    'III': { C0: 0.683, C1: -1.43, C2: 1.64, C3: -0.804 },
     // MSE3/MSE4 are Type II-like NOAA Atlas 14 shapes; TR-55 Ch.6 predates them
     // and publishes no coefficients, so they intentionally reuse the Type II set.
-    'MSE3': { C0: 0.682, C1: -1.43, C2: 1.64, C3: -0.804 },
-    'MSE4': { C0: 0.682, C1: -1.43, C2: 1.64, C3: -0.804 }
+    'MSE3': { C0: 0.683, C1: -1.43, C2: 1.64, C3: -0.804 },
+    'MSE4': { C0: 0.683, C1: -1.43, C2: 1.64, C3: -0.804 }
   },
 
   // --- Newly planted trees: per-tree retained runoff volume (cubic feet) ----
@@ -501,19 +511,36 @@ TR55.practiceType = function (id) {
 };
 
 // ---------------------------------------------------------------------------
-// Central Iowa 24-hr rainfall depths (inches) — the calculator's built-in set,
-// offered in the rainfall selector next to the county NOAA Atlas 14 depths.
+// Central Iowa 24-hr rainfall depths (inches), the built-in set offered in the
+// rainfall selectors next to the county NOAA Atlas 14 depths, and the default
+// depths. 1-, 2-, 10- and 100-yr are the manual's values (register
+// rainfall_24hr_*_central_in, 2.02 Table C3-S2-3); manual-values.js replaces
+// them with the register's numbers when it loads. The register has no 5-, 25-,
+// 50-, 200- or 500-yr value, so those are the calculator's (NOAA Atlas 14 Vol 8,
+// central Iowa point).
 // ---------------------------------------------------------------------------
 TR55.IOWA_RAINFALL = {
-  '1-yr':   2.64,
-  '2-yr':   3.06,
+  '1-yr':   2.67,   // register rainfall_24hr_1yr_central_in
+  '2-yr':   3.08,   // register rainfall_24hr_2yr_central_in
   '5-yr':   3.81,
-  '10-yr':  4.50,
+  '10-yr':  4.46,   // register rainfall_24hr_10yr_central_in
   '25-yr':  5.53,
   '50-yr':  6.40,
-  '100-yr': 7.33,
-  '200-yr': 7.95,   // NOAA Atlas 14 Vol 8, central Iowa point
-  '500-yr': 9.29    // NOAA Atlas 14 Vol 8, central Iowa point
+  '100-yr': 7.12,   // register rainfall_24hr_100yr_central_in
+  '200-yr': 7.95,
+  '500-yr': 9.29
+};
+// Register id for each depth that comes from the manual (others: calculator's value).
+TR55.IOWA_RAINFALL_IDS = {
+  '1-yr': 'rainfall_24hr_1yr_central_in', '2-yr': 'rainfall_24hr_2yr_central_in',
+  '10-yr': 'rainfall_24hr_10yr_central_in', '100-yr': 'rainfall_24hr_100yr_central_in'
+};
+TR55.DEFAULT_RAINFALL = TR55.IOWA_RAINFALL;
+
+/** Minimum time of concentration (min), from CONFIG.hydrology (register tc_min_min). */
+TR55.tcMinMin = function () {
+  var h = TR55.CONFIG.hydrology, v = h ? parseFloat(h.tcMinMin) : NaN;
+  return isFinite(v) && v > 0 ? v : 5;
 };
 
 // ---------------------------------------------------------------------------

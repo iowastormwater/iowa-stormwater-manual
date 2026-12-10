@@ -60,14 +60,22 @@ never used to size storage.
     - Move hydrologic soil group definitions to one shared place
       ([site evaluation](../infiltration/site-evaluation.md) or the glossary).
 
-    **Calculator** *(proposed addition)*
+    <div class="cr" markdown>
+
+    **Calculator**
 
     - Linked to the Tc and rainfall tools, with a composite C builder.
 
-    **Winter** :material-snowflake: *(proposed addition; value for the committee)*
+    </div>
+
+    <div class="cr" markdown>
+
+    **Winter** :material-snowflake:
 
     - Frozen ground acts almost like pavement. For snowmelt or early spring checks, use a higher C for
       pervious areas.
+
+    </div>
 
     **Errors** (superseded on conversion)
 

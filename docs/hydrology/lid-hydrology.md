@@ -66,7 +66,7 @@ planners use this page at the layout stage; councils use it to see why site desi
       natural areas, trees, disconnection, conservation design. Link
       [soil health](../planning/soil-health.md) and [better site design](../planning/better-site-design.md).
 
-    **Winter** :material-snowflake: *(proposed addition)*
+    <span class="cr">**Winter** :material-snowflake:</span>
 
     - Disconnected impervious areas and small infiltrating practices freeze; credits assume unfrozen
       soil. Link [winter](../planning/principles/winter.md).

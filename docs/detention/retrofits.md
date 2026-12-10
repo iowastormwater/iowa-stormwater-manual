@@ -36,6 +36,8 @@ When several practices together meet a water quality goal:
 
 - **Minimum share.** Size each practice to manage at least {{ v('treatment_min_pct_wqv') }} of the WQv of the area that
   drains directly to it, plus any WQv not treated by practices upstream. <span class="em em-target">Target</span>
+  Whether a practice that treats a smaller share earns credit is up to the local jurisdiction; check local codes. IDALS
+  workbooks 7382 and 8946 handle it differently (no credit, or the full WQv and flow passed to the next practice).
 - **No over-treatment trading.** A practice may not claim more than {{ v('treatment_max_pct_wqv') }} of the WQv of its
   own upstream area, or WQv already managed by a practice upstream. Extra treatment in one area cannot make up for too
   little treatment in another. <span class="em em-essential">Essential</span>
@@ -50,9 +52,9 @@ When several practices together meet a water quality goal:
   1-year through 100-year storms. <span class="em em-target">Target</span>
 - **Total.** Together the practices treat 100% of the site's WQv. Where runoff leaves the last practice, confirm every
   Unified Sizing Criteria element required by the jurisdiction is met. <span class="em em-essential">Essential</span>
-- :material-snowflake: **Winter:** In a series, the first practice takes most of the winter sand and the highest salt
+- <span class="cr">:material-snowflake: **Winter:** In a series, the first practice takes most of the winter sand and the highest salt
   concentrations. Make it the one that is easiest to clean out and that tolerates salt (for example a forebay or sump,
-  not a bioretention cell). *(proposed addition)*
+  not a bioretention cell).</span>
 
 ### Documentation
 
@@ -81,8 +83,8 @@ For a series of water quality practices, submit:
 !!! warning "Correction"
 
     9.12 prints the minimum share as "{30%}", with editing braces left in, in the documentation list. The same rule
-    appears without braces in the design rules. The value is tracked as C-062, because the spreadsheets apply it in two
-    different ways (zero credit below 30%, or full WQv passed downstream).
+    appears without braces in the design rules. The minimum is {{ v('treatment_min_pct_wqv') }}, as a recommendation;
+    credit below it is a local decision.
 
 ## Hybrid designs
 
@@ -134,8 +136,8 @@ footprint of the stone. When pairing permeable pavement with subsurface detentio
 - **Multi-stage outlet** on the subsurface storage that limits releases to the allowable rates.
   <span class="em em-essential">Essential</span> Design guidance for the storage and outlet is on
   [Underground detention](underground.md).
-- :material-snowflake: **Winter:** Plowed snow piled on permeable pavement clogs it with sand and grit, and its
-  meltwater carries chloride into the stone. Keep snow storage off the paver area. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Plowed snow piled on permeable pavement clogs it with sand and grit, and its
+  meltwater carries chloride into the stone. Keep snow storage off the paver area.</span>
 
 !!! warning "Correction"
 
@@ -259,12 +261,11 @@ wet ponds. The steps are the same as for small retrofits, with these differences
 
 - Raising a dam, changing a spillway or changing how a dam operates can require a DNR dam permit. See
   [Dam safety permits](../components/embankments.md#dam-safety-permits).
-- :material-snowflake: **Winter:** Older basins are often used for snow storage. A retrofit adding bioretention, a
+- <span class="cr">:material-snowflake: **Winter:** Older basins are often used for snow storage. A retrofit adding bioretention, a
   wetland or a small low-flow orifice should include a snow storage plan that keeps plowed snow off the new features,
-  and a freeze-resistant low stage. *(proposed addition)*
+  and a freeze-resistant low stage.</span>
 
-!!! note "Proposed addition (not in 9.12)"
-
+!!! note cr "Additional guidance"
     9.12 has no figures, no construction or maintenance guidance and no case studies. The committee may want to add
     before-and-after retrofit examples (the urban flood storage retrofit figure in 9.10 is one candidate), schematics of
     the hybrid designs and a series flow chart. The {{ v('dx_retrofit_model_storm_yr') }} storm check also needs a
@@ -299,10 +300,14 @@ wet ponds. The steps are the same as for small retrofits, with these differences
 - [ ] Auxiliary spillway {{ v('aux_spillway_below_crest_ft') }} below the crest, holding the {{ v('aux_spillway_design_storm_yr') }} storm, with erosion protection as needed. *(Essential)*
 - [ ] Changes in downstream flows and upstream high water reviewed; no substantial increase in flood risk to buildings. *(Essential)*
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] First practice in a series is the easiest to clean and most salt tolerant.
 - [ ] Snow storage plan keeps snow off pavers, bioretention and new low-flow features.
+
+</div>
 
 ## References
 

@@ -54,8 +54,8 @@ under permeable pavers.
   and the practice fails early.
 - **High-speed roads.** Not for roads with speed limits over {{ v('pp_max_road_speed_mph') }}.
 - **Areas with frequent vehicle turning,** for pervious concrete, which may degrade faster there.
-- :material-snowflake: **Winter:** sites where the owner will not commit to a no-sand winter policy, or where snow
-  from large areas must be piled on the pavement. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** sites where the owner will not commit to a no-sand winter policy, or where snow
+  from large areas must be piled on the pavement.</span>
 
 **Choosing a surface**
 
@@ -148,8 +148,7 @@ The storage aggregate type differs for pervious concrete; see [Materials](#mater
 
 ## Design criteria
 
-!!! note "Proposed addition: emphasis levels (not in 8)"
-
+!!! note cr "Emphasis levels (not in 8)"
     Chapter 8 does not tag its criteria with [design emphasis levels](../about/emphasis-levels.md). The badges on this
     page are proposed from the chapter's own wording: "must", "shall" or "required" → Essential; "should" →
     Target; "ideally" or "for best results" → Ideal; "recommended" or "consider" → Advisory; "not recommended",
@@ -210,9 +209,9 @@ The storage aggregate type differs for pervious concrete; see [Materials](#mater
     - Evaluate each hotspot site case by case. Drawings, specifications and calculations must be signed and sealed by
       a licensed professional and reviewed by someone experienced with these systems.
 - :material-snowflake: **Winter:** chloride from deicers passes through the stone and subgrade untreated. Chapter 8
-  warns that salts "can infiltrate through the aggregate base to the subgrade and pollute groundwater." In wellhead
-  protection areas, shallow aquifers and karst, plan for little or no salt, or use a liner and underdrain.
-  *(proposed addition, building on 8.3.3)* See [Groundwater protection](../planning/principles/groundwater.md).
+  warns that salts "can infiltrate through the aggregate base to the subgrade and pollute groundwater." <span class="cr">In wellhead
+  protection areas, shallow aquifers and karst, plan for little or no salt, or use a liner and underdrain.</span>
+  See [Groundwater protection](../planning/principles/groundwater.md).
 
 ### Setbacks
 
@@ -242,9 +241,9 @@ table is on [Site evaluation and soil testing](site-evaluation.md).
   mulch and plan extra maintenance. <span class="em em-caution">Caution</span>
 - Runoff piped directly into the stone (bypassing the surface) needs pretreatment or must be free of sediment.
 - Spread inflow out evenly; do not direct it to a single point.
-- :material-snowflake: **Winter:** sand or cinders spread on nearby impervious surfaces that drain to the pavement
+- <span class="cr">:material-snowflake: **Winter:** sand or cinders spread on nearby impervious surfaces that drain to the pavement
   will clog it (8.3.3). Make the no-sand rule cover every surface that drains onto the permeable pavement, and show
-  it on the maintenance plan. *(proposed addition)*
+  it on the maintenance plan.</span>
 
 | Appropriate to drain onto permeable pavement | Not appropriate |
 | --- | --- |
@@ -350,9 +349,9 @@ table is on [Site evaluation and soil testing](site-evaluation.md).
 - An underdrain trench below the storage aggregate may be needed with heavy clay soils, where percolation is not
   possible, where a liner is used, over shallow rock, or to reach the outlet elevation. Provide at least
   {{ v('ppx_trench_cover_in') }} of storage aggregate above the underdrain invert.
-- :material-snowflake: **Winter:** keep the underdrain outlet above normal tailwater and protect it from freezing
+- <span class="cr">:material-snowflake: **Winter:** keep the underdrain outlet above normal tailwater and protect it from freezing
   shut (for example, a sloped, open outfall that is not buried in plowed snow). A frozen outlet holds water in the
-  base through freeze-thaw cycles. *(proposed addition)*
+  base through freeze-thaw cycles.</span>
 
 <figure markdown>
   ![Section of permeable pavers over optional filter aggregate and storage aggregate, with a fabric-wrapped trench at least 12 inches wide cut into the uncompacted subgrade holding a perforated underdrain 2 inches above the trench bottom.](../assets/images/infiltration/permeable-pavement/detail-4b-underdrain-trench.png){ loading=lazy }
@@ -450,16 +449,15 @@ table is on [Site evaluation and soil testing](site-evaluation.md).
 
 ### Snow, ice and salt in design
 
-- :material-snowflake: **Winter:** show snow storage areas on the site plan, off the permeable pavement, on grass
+- :material-snowflake: **Winter:** <span class="cr">show snow storage areas on the site plan</span>, off the permeable pavement, on grass
   where sediment can settle out of the melt (8.3.3). Size them for the plowed area and keep them from draining back
-  onto the pavement. *(proposed addition: Chapter 8 says where to put snow, but not that it belongs on the plans)*
-- :material-snowflake: **Winter:** place permeable pavement where melt from snow piles, roofs and adjacent pavement
+  onto the pavement.
+- <span class="cr">:material-snowflake: **Winter:** place permeable pavement where melt from snow piles, roofs and adjacent pavement
   would otherwise refreeze: building entrances, walks on the shady side of buildings, and low spots. The pavement
-  drains melt before it freezes, so less deicer is needed there. *(proposed addition)*
-- :material-snowflake: **Winter:** keep the base drained before freeze-up. Water held in the stone or subgrade at
+  drains melt before it freezes, so less deicer is needed there.</span>
+- <span class="cr">:material-snowflake: **Winter:** keep the base drained before freeze-up. Water held in the stone or subgrade at
   freeze-up can heave the surface. Check that the drawdown works in late fall, keep the underdrain outlet open, and
-  extend edge restraints to the bottom of the stone. *(proposed addition; frost depth guidance is still needed, see
-  [Winter operations](../planning/principles/winter.md))*
+  extend edge restraints to the bottom of the stone.</span>
 - :material-snowflake: **Winter:** specify pervious concrete with fly ash or slag (about
   {{ v('ppx_scm_class_c_pct') }} Class C or {{ v('ppx_scm_class_f_pct') }} Class F replacement) if calcium or
   potassium chloride may be used, since these can damage concrete otherwise (8.3.3). Magnesium chloride damages
@@ -914,7 +912,7 @@ apply in perpetuity. See [Maintenance and ownership](../planning/principles/main
 | Late spring (April 1 to May 15): remove flowers and seeds from trees and shrubs; vacuum; collect debris from mulched or planted areas; refill joints as needed. | Every year. |
 | Late summer (July 15 to August 30): remove clippings and fallen fruit, charcoal, beach sand and similar; vacuum; refill joints as needed. | Every year. |
 | Late fall (October 15 to November 30): remove leaves; vacuum; refill joints as needed. | Every year. |
-| :material-snowflake: **Before the first snow:** mark pavement edges, observation wells and cleanouts for plow crews; post or renew "no sand" signs; confirm snow storage areas are off the pavement; check the underdrain outlet is open. *(proposed addition)* | Every fall. |
+| <span class="cr">:material-snowflake: **Before the first snow:** mark pavement edges, observation wells and cleanouts for plow crews; post or renew "no sand" signs; confirm snow storage areas are off the pavement; check the underdrain outlet is open.</span> | Every fall. |
 | :material-snowflake: **During winter:** plow as needed (rubber-edged blade or rotary broom); no sand on or near the pavement; use the least deicer needed (see below). | Each storm. |
 
 !!! info "Snow stockpile wording"
@@ -993,8 +991,7 @@ infiltration, which then has to be refilled to the lip of the paver.
   <figcaption>Figure 7.5-22. Rubber-tipped snowplow blade (Figure C8-S3-4).</figcaption>
 </figure>
 
-!!! note "Proposed addition (not in 8): low-salt operation"
-
+!!! note cr "Low-salt operation"
     - **Why less deicer works here.** Meltwater drains into the stone instead of sitting on the surface and
       refreezing, and the stone and soil below hold some heat. Studies of porous asphalt in cold climates (for
       example by the University of New Hampshire Stormwater Center, and the cold-climate research for MnDOT that
@@ -1014,8 +1011,8 @@ infiltration, which then has to be refilled to the lip of the paver.
 ## Signage
 
 Signs at permeable pavement are recommended. They should identify the location and purpose of the system, say what
-should and should not happen on it, and can explain its benefits. :material-snowflake: **Winter:** include "No sand"
-and "No snow piles" for plow and maintenance crews. *(proposed addition)* Shared signage guidance is on
+should and should not happen on it, and can explain its benefits. <span class="cr">:material-snowflake: **Winter:** include "No sand"
+and "No snow piles" for plow and maintenance crews.</span> Shared signage guidance is on
 [Design principles in every practice](../planning/principles/index.md). <span class="em em-target">Target</span>
 
 <figure markdown>
@@ -1039,11 +1036,11 @@ asphalt. Maintenance cost is mostly cleaning equipment and mobilization. Cost an
   <span class="em em-target">Target</span>
 - **Larger storms (Qp, Qf):** storage in the stone and any chambers can count toward detention when routed with the
   actual outlet.
-- **Rev:** Chapter 8 does not give a recharge credit. Volume stored below an elevated underdrain that infiltrates
-  within {{ v('rev_drawdown_hr') }} could count toward Rev. *(proposed addition)*
+- <span class="cr">**Rev:** Chapter 8 does not give a recharge credit. Volume stored below an elevated underdrain that infiltrates
+  within {{ v('rev_drawdown_hr') }} could count toward Rev.</span>
 - **Treatment trains:** the multiple-area workbook (8946) passes only the untreated volume to the next paver area if
   at least {{ v('treatment_min_pct_wqv') }} of the WQv is treated, and the full WQv otherwise. This rule is not in the
-  chapter text (C-062).
+  chapter text. The manual recommends that each practice treat at least {{ v('treatment_min_pct_wqv') }} of its WQv. Whether a smaller share earns credit is up to the local jurisdiction; check local codes.
 
 See also [Credits for site design](../hydrology/credits.md) and the
 [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md).
@@ -1102,13 +1099,17 @@ Regenerated from the tagged criteria above. Use it to review plans, along with t
 - [ ] No uncontrolled areas or high sediment loads draining to the pavement.
 - [ ] No spiked flexible edging under vehicles.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] Snow storage areas shown on the plans, off the pavement, on grass.
 - [ ] No-sand rule covers the pavement and every surface draining to it; signs posted.
 - [ ] Deicer plan: least amount needed; no magnesium chloride; fly ash or slag in pervious concrete if calcium or potassium chloride may be used.
 - [ ] Underdrain outlet protected from freezing and burial by plowed snow.
 - [ ] Spring cleanout after snowmelt in the maintenance plan.
+
+</div>
 
 ??? info "How this checklist relates to the Chapter 8 review checklist"
 

@@ -63,8 +63,8 @@ factor above, govern final design.
 | D | Clay loam, silty clay loam, sandy clay, silty clay, clay | {{ v('o2_infil_design_rate_hsg_d_in_hr') }} |
 
 !!! note "Check before relying on the setbacks"
-    The well setbacks should be checked against current Iowa well-siting rules (Iowa Administrative Code 567) and any local
-    wellhead protection plan before the updated page is published. *(proposed addition)*
+    <span class="cr">The well setbacks should be checked against current Iowa well-siting rules (Iowa Administrative Code 567) and any local
+    wellhead protection plan before the updated page is published.</span>
 
 ## What the current text says
 
@@ -104,17 +104,16 @@ factor above, govern final design.
     [bioswales](../conveyance/bioswales.md) and [underground detention](../detention/underground.md).
     Keep the four 7.02 steps; Step 1 before the preliminary plat, Step 2 before the final plat.
 
-    **Step 1.** State the adopted table once. Exclude channels draining to karst. Add hotspots,
+    **Step 1.** State the adopted table once. Exclude channels draining to karst. <span class="cr">Add hotspots,
     wellhead protection areas, contaminated soils and brownfields, with a link to
     [Groundwater protection](../planning/principles/groundwater.md). Map layers: Web Soil Survey,
     Iowa Geological Survey karst and depth-to-bedrock maps, private and public well databases, DNR
-    contaminated sites. *(proposed addition)* :material-snowflake: **Winter:** chloride is not
-    removed by soil; prefer lined or underdrained practices near shallow groundwater or wells.
-    *(proposed addition)*
+    contaminated sites. :material-snowflake: **Winter:** chloride is not
+    removed by soil; prefer lined or underdrained practices near shallow groundwater or wells.</span>
 
-    **Step 2.** Soil descriptions per the USDA Field Book (texture, Munsell color, redoximorphic
+    <span class="cr">**Step 2.** Soil descriptions per the USDA Field Book (texture, Munsell color, redoximorphic
     features, structure, compaction). :material-snowflake: Note the season of any water-table
-    reading; do not rely on a single winter or late-summer reading. *(proposed addition)*
+    reading; do not rely on a single winter or late-summer reading.</span>
 
     **Step 3.**
 
@@ -133,8 +132,8 @@ factor above, govern final design.
     **Report.** Site map, boring logs, test results, design rate, separation and setback checks,
     mounding result.
 
-    **After construction.** Link [Construction and protection of practices](../planning/principles/construction.md);
-    add a post-construction infiltration test. *(proposed addition)*
+    <span class="cr">**After construction.** Link [Construction and protection of practices](../planning/principles/construction.md);
+    add a post-construction infiltration test.</span>
 
     **Replaced 2009 and 2025 rules (for reference):** 7.01: 25 ft from buildings, 100 ft from
     wells, slopes under 15%, and a Swedish 1983 point system (under 20 points unsuitable, 20-30

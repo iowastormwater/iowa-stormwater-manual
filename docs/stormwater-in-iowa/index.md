@@ -98,8 +98,8 @@ as well as design engineers.
 
     **Tool idea**
 
-    - A "development impact" slider (land cover, soil, storm) built on the
-      [site credits](../hydrology/credits.md) and TR-55 engine. *(proposed addition)*
+    - <span class="cr">A "development impact" slider (land cover, soil, storm) built on the
+      [site credits](../hydrology/credits.md) and TR-55 engine.</span>
 
 ## Related pages
 

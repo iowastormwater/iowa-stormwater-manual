@@ -31,7 +31,7 @@ check that the right method was used.
 | Hydrographs for detention, CPv, Qp, Qf | NRCS unit hydrograph in modeling software | [Runoff hydrographs](hydrographs.md), [Modeling software](modeling-software.md) |
 | Storage design | Never the Rational or Modified Rational method | [Estimating detention storage](../detention/storage-estimating.md) |
 | Large or complex systems, regional detention | Continuous simulation (SWMM, HEC-HMS) | [Modeling software](modeling-software.md) |
-| Ungaged streams, larger watersheds | USGS regression equations and StreamStats | *(proposed addition)* |
+| <span class="cr">Ungaged streams, larger watersheds</span> | <span class="cr">USGS regression equations and StreamStats</span> | Not yet covered |
 
 ## What the current text says
 
@@ -66,15 +66,15 @@ check that the right method was used.
 
     **Tools**
 
-    - "Which method?" helper: inputs are area, purpose (peak, volume or storage) and imperviousness;
-      output is the method and links. *(proposed addition)*
+    - <span class="cr">"Which method?" helper: inputs are area, purpose (peak, volume or storage) and imperviousness;
+      output is the method and links.</span>
 
     **Definitions**
 
     - Travel time, time of concentration, hydrograph, unit hydrograph, peak discharge and runoff
       volume go to the [glossary](../reference/glossary.md).
 
-    **Winter** :material-snowflake: *(proposed addition)*
+    <span class="cr">**Winter** :material-snowflake:</span>
 
     - Infiltration credits do not hold when the ground is frozen; spring runoff can exceed design
       assumptions. Link [winter](../planning/principles/winter.md).

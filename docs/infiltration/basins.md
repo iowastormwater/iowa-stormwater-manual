@@ -41,7 +41,7 @@ HOAs who mow and inspect basins.
 - Side slopes 3:1 or flatter (4:1 for mowing); drawdown {{ v('infil_drawdown_max_hr') }} (open,
   C-014); floor bulk density {{ v('infil_bulk_density_max_g_cm3') }} or less (proposed).
 - Entrance velocity {{ v('bio_entrance_velocity_max_fps') }} at the 10-year storm (adopted, C-020).
-  Pretreatment amount is open (C-005).
+  Pretreatment: {{ v('pretreat_forebay_pct_wqv') }} of the WQv ([pretreatment sizing table](../pretreatment/index.md#pretreatment-volume-by-downstream-practice)).
 - Winter: bypass or low-level outlet for snowmelt. Safety: fencing where needed, safety bench if
   deeper than 3 ft, signs, auxiliary spillway (2009 text).
 
@@ -58,7 +58,7 @@ HOAs who mow and inspect basins.
     **When to use it.** Link screening, well setbacks and slope limits to
     [Site evaluation and soil testing](site-evaluation.md). Compare with
     [Dry detention](../detention/dry-detention.md), [sand filter](../filtration/sand-filters.md) and
-    [bioretention](../filtration/bioretention.md). *(proposed addition: winter siting)*
+    [bioretention](../filtration/bioretention.md). <span class="cr">Add winter siting.</span>
 
     **Design criteria.**
 
@@ -66,8 +66,9 @@ HOAs who mow and inspect basins.
     - Settle the inter-storm time (72 hr in 7.05 vs 96 hr in 7.08).
     - Velocity: drop "non-erosive under 10 ft/s"; use the outfall limits on
       [Outfalls](../components/outfalls.md) (C-026 open).
-    - Pretreatment: link [Forebays](../pretreatment/forebays.md). 2009 text: 25% of WQv (50% if
-      the rate is over 2 in/hr).
+    - Pretreatment: {{ v('pretreat_forebay_pct_wqv') }} of the WQv from the
+      [pretreatment sizing table](../pretreatment/index.md#pretreatment-volume-by-downstream-practice) (replaces the 2009 text's 25%, or 50% if the rate is over 2 in/hr). Link
+      [Forebays](../pretreatment/forebays.md).
     - :material-snowflake: **Winter:** size inlet and outlet for ice; keep plowed snow out.
     - Safety (best in the 2009 chapters): link [Safety and access](../planning/principles/safety.md).
     - Mounding check for large basins (method on [Site evaluation](site-evaluation.md)).

@@ -155,8 +155,8 @@ Following the project lead's decisions of 2026-12-03:
 - Worked example difference: the page rounds the conventional curve number (85.65) to 86 before the runoff equation;
   the calculator does not, so its conventional 1-year and 10-year runoff are 1.7% and 1.1% lower than the page (49,300
   and 106,500 cf vs 50,200 and 107,700 cf). At CN 86 the engine reproduces the page exactly. The parking-lot example
-  on the disconnection page gives 495 cf held instead of 485 cf because the calculator uses 0.28 in/in × 8 in = 2.24 in
-  where the page uses the 7.03 table's 2.22 in.
+  on the disconnection page gave 495 cf held instead of 485 cf because the calculator used 0.28 in/in × 8 in = 2.24 in
+  where the page uses the 7.03 table's 2.22 in (fixed 2026-12-10: the calculator now gives 485 cf).
 
 ## Site areas and development types (2026-12-03)
 
@@ -180,7 +180,7 @@ afterwards overrides it.
 - **Time of concentration** (`G.tcWalk`, one each for today and after development): sheet flow (TR-55 surface roughness,
   length up to 300 ft, slope, 2-year 24-hour rainfall of the selected county), shallow concentrated flow (paved or
   unpaved) and channel or pipe flow (Manning's n, hydraulic radius, slope). Same `TR55.Engine` functions as the Advanced
-  tab's Tc helper. The filled value is at least 6 min. Slopes are entered in percent.
+  tab's Tc helper. The filled value is at least the manual's minimum Tc (5 min, register `tc_min_min`; 6 min before 2026-12-10). Slopes are entered in percent.
 - **Disconnection** (`G.discEstimate`): buildings × roof area per building (default 2,200 sf) × share of downspouts to
   lawn, plus driveways and walks × area each. Receiving lawn = flow path length (default
   `sd_disc_min_flow_length_ft`) × width per downspout (default 10 ft) × downspouts to lawn, capped at the restored lawn
@@ -238,7 +238,7 @@ Following the lead's decisions of 2026-12-07.
   as the second option. The Methods card lists the default first, labeled "(default: IDALS / ISWMM ...)", with the
   source of the alternative. The 10-acre worked example is unchanged (WQv 29,834 → 16,562 cf; 11,389 cf left; curve
   numbers 85.7 and 73.9, which the page already used). With the ISWEP methods the example's curve numbers are 82.4 and 66.7.
-- **Version:** `TR55.VERSION` in `js/tr55-data.js` (2026-12-07), printed on the report and in the spreadsheet.
+- **Version:** `TR55.VERSION` in `js/tr55-data.js` (2026-12-07; now 2026-12-10), printed on the report and in the spreadsheet.
 - **Help me choose** (`js/guided-help.js`): collapsed helpers under the soil group, land cover today and development
   type hints (step 1), woods condition (step 2), restoration depth and tree size (step 3). Each asks a few questions and
   sets the input only when the user clicks "Use this". The land cover helper states that local rules set the
@@ -303,3 +303,33 @@ outputs").
 - **Validation: 151 tests.** Load example tests now check the new numbers under the default methods, the boxes the
   walk-throughs fill, the street row, no warnings and no "Choose…" in any step, and Clear. The curve number and
   spreadsheet tests use the fixed case.
+
+## Manual values for rainfall, Tc, time step, detention and soil storage (2026-12-10)
+
+The lead's decisions of 2026-12-10. Each value is listed with its source in a new "Hydrology values from the manual"
+card on the Assumptions tab (`TR55.UI.buildHydrologyBasisCard`) and on `docs/tools/calculator-methods.md`.
+
+- **(a) Built-in central Iowa rainfall** (`TR55.IOWA_RAINFALL`, also the default depths `TR55.DEFAULT_RAINFALL`):
+  1-yr 2.67, 2-yr 3.08, 10-yr 4.46 and 100-yr 7.12 in, loaded from the register (`rainfall_24hr_*_central_in`,
+  entries with `rain:` in `TR55.Manual.MAP`), with these numbers as the fallback. The register has no 5-, 25-, 50-,
+  200- or 500-yr value, so those keep the calculator's values (3.81, 5.53, 6.40, 7.95, 9.29 in). `main.js` refills
+  the depths when the register loads and "Central Iowa" is selected.
+- **(b) Minimum Tc** 5 min: `CONFIG.hydrology.tcMinMin`, from register `tc_min_min`, read through `TR55.tcMinMin()`
+  by the engine (`timeOfConcentration`, `calculateScenario`), the hydrograph, the guided walk-throughs (`G.tcMin()`),
+  the Tc boxes' `min` and the step 1 hint (`.tc-min-text`, `TR55.UI.showTcMin`).
+- **(c) Time step** (`TR55.Hydro.timeStep`): `CONFIG.hydrology.timeStepSmallMin` (register `time_step_small_min`,
+  1 min) for drainage areas under `smallAreaAc` (10 ac, 3.01); otherwise 1 to `timeStepLargeMin` (register
+  `time_step_large_min`, 2 min), no more than 0.29 Tc. Nine 1-minute storms on a 9.9 ac area run in about 20 ms.
+- **(d) Detention constant** 0.683 (built-in value too; register `db_vsvr_a`). TR-55 prints 0.682. One test still
+  pins 0.682 for its TR-55 hand calculation.
+- **(e) Soil storage** (`TR55.WQ.topsoilStorageIn`): profile totals from 7.03 Table C5-S6-6 (`CONFIG.topsoil.profile8In`,
+  silt loam), so 8 in at 5% stores 2.22 in, not 2.24. Used while the per-inch value in use is the table's rounded
+  value; a changed per-inch value, or silty clay loam, uses per-inch × depth. Used by the soil storage credit,
+  disconnection, the step 3 sentence ("Its topsoil stores 2.22 in ..."), the Results note and the worked example.
+  Register ids `sd_sqr_awc_2pct` to `7pct` are now loaded as well.
+- 10-acre example: WQv, peaks, detention and the tally do not change (the site is 10 ac, so it keeps the 2-minute
+  step; the disconnected 4,008 cf is still less than the lawn holds). The soil storage text changes: 2.22 in stored,
+  0.97 in spare, up to 44,121 sf of roofs and pavement, 4,366 cf held at most.
+- **Validation: 172 tests** (21 new, marked (a) to (e)). The disconnection parking-lot test now gives the manual's
+  485 cf. Cache tags `?v=2026-12-10a`.
+

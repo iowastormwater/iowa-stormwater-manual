@@ -391,10 +391,10 @@ streets, parking lots and rights-of-way.**
   lodging. Using only a few short species at the edge is riskier: low diversity fails more often and lets in weeds.
 - Edges tell the public the area is cared for. They can also be designed as fire breaks for prescribed burns;
   see [Prescribed burning](#prescribed-burning).
-- :material-snowflake: **Winter:** Where the edge meets a salted street, sidewalk or lot, use salt-tolerant species
+- <span class="cr">:material-snowflake: **Winter:** Where the edge meets a salted street, sidewalk or lot, use salt-tolerant species
   in the strip nearest the pavement, and do not plan snow storage on the planting. Plowed snow piles carry salt and
   sand, smother plants and leave grit to clean up in spring. Edge markers (see [Signage](#signage)) also help plow
-  operators. *(proposed addition)*
+  operators.</span>
 
 ### Paths
 
@@ -500,8 +500,7 @@ are expected to be high. Commonly used salt-tolerant natives (not a complete lis
 The seed mix tables below flag each species on this list ("Yes", or "Some spp." where only some species of the
 genus are listed). Unflagged species are not necessarily intolerant; they are just not on the list.
 
-!!! note "Proposed additions (not in Chapter 11)"
-
+!!! note cr "Additional guidance"
     - **Zone by salt exposure.** Treat the strip nearest salted pavement, and the inlet and low point of any practice
       that receives pavement runoff, as a "salt zone" and plant it from the list above. The width of the zone that
       gets salt spray and splash is not given in Chapter 11; the committee may want to set one.
@@ -613,8 +612,7 @@ which can shrink downstream storm sewers and detention. See [Curve number and TR
     than compacted, poor-condition turf. Much of the difference between good and poor turf is soil condition, which
     [soil quality restoration](soil-health.md) addresses.
 
-!!! note "Proposed addition (not in Chapter 11)"
-
+!!! note cr "Additional guidance"
     Chapter 11's only credit mechanism is the meadow CN. A credit method for converting turf or cropland to native
     prairie is proposed on [Natural area preservation and restoration](../site-design/natural-areas.md), and the
     [Site design and BMP calculator](../tools/bmp-calculator.md) compares covers like this one.
@@ -1021,8 +1019,8 @@ mowing) is the key tool. **Keep herbicide use to a minimum, especially in the fi
 | **Year 3** | Keep monitoring; IPM for weeds and invasives. |
 | | A prescribed burn is often appropriate after the third growing season: it controls unwanted trees, removes thatch (duff) and stimulates natives. |
 | | Where burning is not feasible, mow and hay to stop thatch and nutrients building up, which favor weeds. Mowing and haying {{ v('veg_hay_window') }} reduces tall grasses and favors forbs; waiting until after July 15 protects ground-nesting birds. Practice adaptive management. |
-| :material-snowflake: **Each fall and winter** *(proposed addition)* | Leave native vegetation standing over winter (unless a burn or haying is planned): it shelters wildlife, holds snow and protects the soil. Keep plowed snow off plantings. |
-| :material-snowflake: **Each spring** *(proposed addition)* | Where plantings border salted pavement, remove sand and grit left by plows, look for salt-damaged or dead patches near the pavement, and replant them with salt-tolerant species. Check cattail spread in ponds and wetlands that receive salty runoff. |
+| <span class="cr">:material-snowflake: **Each fall and winter**</span> | Leave native vegetation standing over winter (unless a burn or haying is planned): it shelters wildlife, holds snow and protects the soil. Keep plowed snow off plantings. |
+| <span class="cr">:material-snowflake: **Each spring**</span> | Where plantings border salted pavement, remove sand and grit left by plows, look for salt-damaged or dead patches near the pavement, and replant them with salt-tolerant species. Check cattail spread in ponds and wetlands that receive salty runoff. |
 
 !!! info "Differs from the wetland and detention pages"
 
@@ -1045,10 +1043,10 @@ Chapter 11 recommends these signs. General sign guidance is on [Design principle
 - **Permanent signs.** Educational signs explain the native landscape or practice. Signs can also tell maintenance
   staff what not to do (frequent mowing, broad herbicide spraying), guide people along paths, and warn of safety
   risks or limits on use.
-- **Maintenance markers.** Posts, fences, boulders or other permanent markers at the edge of the planting reduce
+- <span class="cr">**Maintenance markers.** Posts, fences, boulders or other permanent markers at the edge of the planting reduce
   "mower creep". They matter most where the planting borders private lots or other land the owner does not control.
   :material-snowflake: **Winter:** markers tall enough to show above snow also keep plow crews from piling snow on
-  the planting. *(proposed addition)*
+  the planting.</span>
 
 <div class="grid" markdown>
 
@@ -1086,7 +1084,7 @@ Life-cycle cost data for all practices is planned; see [Cost and life-cycle](pri
 - **Water quality and other criteria:** credited through the practice the planting is part of (see the
   [Stormwater calculations](#stormwater-calculations) table).
 - Chapter 11 has no separate credit for converting turf to prairie, for native plantings combined with soil quality
-  restoration, or for tree planting. Proposed methods are on the [Site design practices](../site-design/index.md) pages, for committee review.
+  restoration, or for tree planting. Proposed methods are on the [Site design practices](../site-design/index.md) pages.
 
 ## Design review checklists
 
@@ -1149,8 +1147,8 @@ are planned on [Checklists](../plans/checklists.md).
       least {{ v('sh_establishment_years') }} of establishment care. The seeding checklist says the first two years.
     - The live plant checklist's spring planting window ends September 30, which reads like a growing-season window;
       the committee may want to confirm it.
-    - *(proposed addition)* Add a checklist item for salt exposure (is the planting next to salted pavement, and are
-      salt-tolerant species used there?) and for snow storage locations.
+    - <span class="cr">Add a checklist item for salt exposure (is the planting next to salted pavement, and are
+      salt-tolerant species used there?) and for snow storage locations.</span>
 
 ## Seed mix selection
 

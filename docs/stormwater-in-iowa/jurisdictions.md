@@ -196,8 +196,7 @@ required (see [State and federal limits](#state-and-federal-limits)):
   [Downstream hydrologic assessment](../hydrology/downstream-assessment.md).
 - **Buffers:** some jurisdictions require stream buffers to contain the 500-year flood.
 
-!!! note "Proposed addition (not in 1.04 or 3.01)"
-
+!!! note cr "Additional guidance"
     Jurisdictions may also want to address **winter operations and salt** in their policy: designated snow storage
     areas kept out of stormwater practices and buffers, salt-sensitive practices, and winter items in maintenance
     agreements. See [Winter operations and low-salt design](../planning/principles/winter.md).

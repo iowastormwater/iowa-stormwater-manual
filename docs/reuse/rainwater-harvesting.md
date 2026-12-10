@@ -40,7 +40,7 @@ supplier, to limit errors and gaps in scope.
     | **Site limits** | Needs a steady water demand, room for a tank, power for pumps (3-phase for larger systems), and gravity drainage from the collection surface to the tank. Groundwater, buoyancy, wind, flood and structural loads must be checked. |
     | **Relative cost** | Not stated as a number in 6.03. Below-ground tanks cost more to install than above-ground tanks. See [Cost](#cost). |
     | **Maintenance effort** | Moderate and regular: monthly checks of pre-filter, pump station and filters; yearly cleaning and calibration; water sampling. |
-    | **Winter performance** | Outdoor irrigation stops from mid-October to mid-April, so the tank fills and overflows in winter. Above-ground tanks may need to be drained or bypassed. Below-ground tanks give freeze protection. Water from parking lots and plazas carries road salt, which filters cannot remove. *(salt: proposed addition)* |
+    | **Winter performance** | <span class="cr">Outdoor irrigation stops from mid-October to mid-April, so the tank fills and overflows in winter. Above-ground tanks may need to be drained or bypassed. Below-ground tanks give freeze protection. Water from parking lots and plazas carries road salt, which filters cannot remove.</span> |
 
 ## When to use it
 
@@ -59,11 +59,10 @@ supplier, to limit errors and gaps in scope.
   sediment, fertilizer, pesticides and debris.
 - **Ponds** are often used for irrigation (for example, at golf courses). Time irrigation to limit public exposure.
   Ponds and surface waters are outside the ANSI/ICC 805 standard.
-- :material-snowflake: **Winter:** Parking lots, plazas and walks that are salted in winter deliver chloride to the
+- <span class="cr">:material-snowflake: **Winter:** Parking lots, plazas and walks that are salted in winter deliver chloride to the
   tank, mostly in the first melts. Chloride harms plants and soil when used for irrigation, and pre-filters cannot
   remove it (only reverse osmosis can). Prefer roofs for irrigation supplies, keep salted pavement out of the
-  collection area where possible, and consider bypassing winter and early-spring melt to the storm drain.
-  *(proposed addition)*
+  collection area where possible, and consider bypassing winter and early-spring melt to the storm drain.</span>
 
 **Less suited**
 
@@ -78,8 +77,7 @@ supplier, to limit errors and gaps in scope.
     before designing a system. Single-family and non-commercial systems are not typically regulated; the owner
     decides what level of risk to accept for personal use.
 
-!!! note "Proposed addition (not in 6.03): rain barrels and small residential systems"
-
+!!! note cr "Rain barrels and small residential systems"
     6.03 covers engineered systems. Homeowners and HOAs often ask about rain barrels. A short subsection could cover
     barrel placement under a downspout, a screened lid against mosquitoes, an overflow directed away from the
     foundation (for example, to a [rain garden](../filtration/rain-gardens.md)), draining and disconnecting the
@@ -260,8 +258,8 @@ organic matter in the tank are the single worst cause of poor water quality: the
   {{ v('rp_rwh_prefilter_storm_yr') }} rainfall intensity, which represents a common storm for the site. Do not size a
   pre-filter for the 100-year intensity; that filter costs more and its capacity is rarely used. See
   [Pre-filter sizing](#pre-filter-sizing). <span class="em em-essential">Essential</span>
-    - :material-snowflake: **Winter:** *(proposed addition)* Locate outdoor pre-filters below frost or where the
-      bypass path stays open if the screen freezes, so meltwater still leaves the roof.
+    - <span class="cr">:material-snowflake: **Winter:** Locate outdoor pre-filters below frost or where the
+      bypass path stays open if the screen freezes, so meltwater still leaves the roof.</span>
 
 <figure markdown>
   ![Cutaway of a buried round pre-filter chamber. A pipe labelled from roof enters at upper left; water passes over an inclined screen. Filtered water to tank leaves through a lower pipe; dirty water or overflow to storm drain leaves through the pipe on the right.](../assets/images/reuse/rainwater-harvesting/tank-pre-filter-cutaway.jpg){ loading=lazy }
@@ -757,9 +755,8 @@ to 1.25 in give 20.40 in of the 29.28 in total: 20.40 / 29.28 = 69.67%.
 
 - Irrigated plantings set the demand. Lower-water plantings (native grasses, shrubs and perennials, Kc
   0.3 to 0.4) need much less water than turf. See [Native landscaping and vegetation](../planning/vegetation.md).
-- :material-snowflake: **Winter:** Irrigating with water collected from salted pavement adds chloride to the soil each
-  year. Use roof water for salt-sensitive plantings, or choose salt-tolerant plants where pavement runoff is used.
-  *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Irrigating with water collected from salted pavement adds chloride to the soil each
+  year. Use roof water for salt-sensitive plantings, or choose salt-tolerant plants where pavement runoff is used.</span>
 - Tank materials and colors: see [Storage](#storage).
 
 ## Construction
@@ -828,8 +825,8 @@ General maintenance guidance is on [Maintenance and ownership](../planning/princ
 | Water quality | Sample the tank and the point of use; look for irregularities (bird droppings, pollen, dust, roof material leaching, pipe breaks). | Monthly for the first {{ v('rp_rwh_commissioning_months') }} months; then yearly as needed |
 | Water quality (food crops) | Test for *E. coli* per the FDA pre-harvest water protocol. | At least {{ v('rp_rwh_ecoli_tests_per_yr', 'value') }} time per year |
 | Tanks and piping | :material-snowflake: **Fall:** drain or winterize above-ground tanks and exposed piping, along with the irrigation system. | End of irrigation season |
-| Pre-filter, drains and tank | :material-snowflake: **Spring:** inspect pre-filters, gutters and drain pipes for freeze damage and winter debris; check the tank for sand and grit before irrigation starts. *(proposed addition)* | Before the irrigation season |
-| Pre-filter and overflow | :material-snowflake: **Winter:** keep the pre-filter bypass and tank overflow open and free of ice. *(proposed addition)* | After thaws and snowmelt |
+| Pre-filter, drains and tank | <span class="cr">:material-snowflake: **Spring:** inspect pre-filters, gutters and drain pipes for freeze damage and winter debris; check the tank for sand and grit before irrigation starts.</span> | Before the irrigation season |
+| Pre-filter and overflow | <span class="cr">:material-snowflake: **Winter:** keep the pre-filter bypass and tank overflow open and free of ice.</span> | After thaws and snowmelt |
 
 ## Signage
 
@@ -899,11 +896,15 @@ Regenerated from the tagged criteria above. Use it to review plans.
 - [ ] UV transmittance considered for water from green roofs and organic surfaces (tannins).
 - [ ] UVT of the source water identified during design.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] Plan to drain, bypass or winterize above-ground tanks and exposed piping.
 - [ ] Pre-filter bypass and overflow stay open when frozen.
 - [ ] Salted pavement kept out of irrigation supplies where possible, or winter melt bypassed.
+
+</div>
 
 ??? info "How this checklist differs from the 6.03 appendix"
 
@@ -944,8 +945,7 @@ Regenerated from the tagged criteria above. Use it to review plans.
     **Tanks:** Xerxes (Tipton, IA); Ace Roto Mold (Hospers, IA); Snyder Industries (Lincoln, NE); Norwesco
     (Mound, MN); Water Storage Tanks (Austin, TX); Pioneer Water Tanks (San Marcos, TX); Atlantis (Australia).
 
-!!! note "Proposed addition (not in 6.03)"
-
+!!! note cr "Additional guidance"
     Several photos in 6.03 are credited "Google images" (roof drain and scupper, asphalt shingles). They are not used
     here and should be replaced with licensed photos. Much of the equipment content comes from one supplier's
     literature; a neutral review by the committee is advised.

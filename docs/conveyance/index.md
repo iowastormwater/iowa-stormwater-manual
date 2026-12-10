@@ -52,14 +52,14 @@ agencies choose a conveyance practice.
       overflow paths on [Larger storms and changing rainfall](../planning/principles/larger-storms.md).
     - Tie the "why" section to the [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
       and [Downstream assessment](../hydrology/downstream-assessment.md).
-    - Comparison table rows link to [grass swale](../pretreatment/grass-swales.md),
+    - <span class="cr">Comparison table rows link to [grass swale](../pretreatment/grass-swales.md),
       [bioswale](bioswales.md), [regenerative conveyance](regenerative-conveyance.md) and
-      [open channel](open-channels.md). *(proposed addition)*
-    - :material-snowflake: **Winter:** roadside conveyance is where plowed snow, sand and salt end
-      up. *(proposed addition)*
-    - Streets without curb that drain to swales or bioswales are one of the few ways to treat street
+      [open channel](open-channels.md).</span>
+    - <span class="cr">:material-snowflake: **Winter:** roadside conveyance is where plowed snow, sand and salt end
+      up.</span>
+    - <span class="cr">Streets without curb that drain to swales or bioswales are one of the few ways to treat street
       runoff before it reaches a storm sewer; say when this layout fits (street type, traffic,
-      driveway crossings, snow storage). *(proposed addition)*
+      driveway crossings, snow storage).</span>
     - Native vegetation from the [plant database](../planning/vegetation.md).
 
 ## Related pages

@@ -56,8 +56,7 @@ designers and plan reviewers.
       ([Regenerative conveyance](../conveyance/regenerative-conveyance.md)). Keep the trapezoidal
       example (b = 10 ft, side slope 1.5:1, Q = 200 cfs, d1 = 1 ft, d2 = 3.65 ft) after re-checking it.
     - Shear stress method: FHWA HEC-15; NRCS NEH 654 TS14.
-    - :material-snowflake: **Winter:** check critical structures for partial ice blockage.
-      *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** check critical structures for partial ice blockage.</span>
     - Corrections: "C15-C2-x" should be C15-S2; broken references ("Equation 7", "9", "10",
       "2O-2-1"); "King & Barter" should be Brater.
 

@@ -157,11 +157,10 @@ Rev\ (\text{cf}) = {{ v('rev_impervious_factor', 'value') }} \times \text{imperv
 Size each practice for its own WQv. But if the site as a whole retains the full Rev, no more practices are needed for
 the rest of the site's WQv.
 
-- :material-snowflake: **Winter:** Infiltration and soil storage slow down or stop when the ground is frozen, and
+- <span class="cr">:material-snowflake: **Winter:** Infiltration and soil storage slow down or stop when the ground is frozen, and
   snowmelt can deliver several weeks of runoff at once. Do not count on Rev practices during a thaw; make sure
   overflows work when the surface is frozen. Water that infiltrates carries road salt (chloride) with it, so limit
-  salt in areas draining to infiltration practices. See [Winter operations and low-salt design](../planning/principles/winter.md).
-  *(proposed addition)*
+  salt in areas draining to infiltration practices. See [Winter operations and low-salt design](../planning/principles/winter.md).</span>
 
 Credits for soil restoration, trees, natural areas and reuse are being collected on
 [Credits for site design](credits.md).
@@ -314,9 +313,9 @@ smaller are on [Outlet structures](../components/outlets.md) (currently {{ v('mi
 
 - *Full drawdown within {{ v('cpv_drawdown_max_hr') }} is recommended in the Engineering Technical Documents template
   but is not stated in 3.01 (proposed).*
-- :material-snowflake: **Winter:** Small CPv orifices are the first part of an outlet to freeze or clog with ice and
+- <span class="cr">:material-snowflake: **Winter:** Small CPv orifices are the first part of an outlet to freeze or clog with ice and
   debris. Use trash racks and outlet designs that keep the orifice below the ice and let water reach the next stage
-  if it blocks. See [Outlet structures](../components/outlets.md). *(proposed addition)*
+  if it blocks. See [Outlet structures](../components/outlets.md).</span>
 
 ## Overbank flood protection (Qp)
 
@@ -544,8 +543,8 @@ detention basins.
 - Review where water would go in a {{ v('usc_overflow_review_storm_yr') }} storm. Make sure the flow path is well
   defined and buildings are outside the area it floods (recommended). See
   [Larger storms and changing rainfall](../planning/principles/larger-storms.md).
-- :material-snowflake: **Winter:** Do not use overflow paths or auxiliary spillways for snow storage. Snow piles and
-  ice can block them during a rain-on-snow event, when frozen ground already makes runoff high. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Do not use overflow paths or auxiliary spillways for snow storage. Snow piles and
+  ice can block them during a rain-on-snow event, when frozen ground already makes runoff high.</span>
 
 **Floodplain management**
 
@@ -590,8 +589,8 @@ Public ownership or easements are recommended. Width varies by site; set it to i
 - For small drainage paths on private property, buffer elements may be reserved in an easement.
 - For first-order or larger streams that stay on private property, keep the buffer in an area where occupied
   buildings are not allowed (recommended).
-- :material-snowflake: **Winter:** Do not push snow from streets or parking into stream buffers. Salt-laden snowmelt
-  harms buffer plants and goes straight to the stream. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Do not push snow from streets or parking into stream buffers. Salt-laden snowmelt
+  harms buffer plants and goes straight to the stream.</span>
 
 !!! info "Buffer slope differs between 3.01 and 1.04"
 
@@ -739,11 +738,15 @@ example, is on [Off-site flow](offsite-flow.md).
 - [ ] Stream buffers include all elements in the buffer table, with an access path.
 - [ ] Velocity control and energy dissipation where needed downstream.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] Overflow paths, spillways and buffers are not used for snow storage.
 - [ ] CPv orifices protected from ice and debris, with a path to the next stage if blocked.
 - [ ] Salt use limited in areas draining to infiltration practices counted for Rev.
+
+</div>
 
 !!! warning "Correction"
 

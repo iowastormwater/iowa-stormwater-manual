@@ -57,8 +57,8 @@ filters, and the reviewers who check them.
       [Hydrodynamic separators](../pretreatment/hydrodynamic-separators.md).
     - Designer: WQv peak flow in, orifice and weir sizes out, with the automatic recheck against the
       practice's rated flow. See [Tools](../tools/index.md).
-    - :material-snowflake: **Winter:** check that ice and plowed snow cannot block the low-flow
-      opening and force all flow to bypass. *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** check that ice and plowed snow cannot block the low-flow
+      opening and force all flow to bypass.</span>
 
 ## Related pages
 

@@ -71,15 +71,14 @@ reviewers.
 - Add media acceptance testing and winter guidance.
 
 ??? info "Detailed notes for the writers"
-    **Media.** Keep from 7.06: topsoil clay under 25% (ribbon test), organic matter 3% or more;
+    <span class="cr">**Media.** Keep from 7.06: topsoil clay under 25% (ribbon test), organic matter 3% or more;
     never over 40% topsoil; compost tests (TMECC) and organic matter 40-60%; "Is compost
     necessary?" guidance; alternative mixes (trees and shrubs 50/40/10; nutrient-sensitive waters
     85/15/0). Settle bioswale media depth (6-12 in in 7.07), dry swale filter soil (60-80% sand
     with compost in the 2023 specifications) and the phosphorus leaching risk from compost (C-018).
     Acceptance: gradation, organic matter and phosphorus before delivery, plus in-place checks; link
     [Construction and protection](../planning/principles/construction.md). :material-snowflake:
-    **Winter:** chloride and sodium dispersion; do not add more compost to "fix" salt damage.
-    *(proposed addition)*
+    **Winter:** chloride and sodium dispersion; do not add more compost to "fix" salt damage.</span>
 
     **Filter sand.** Iowa DOT 4110 Gradation 1 (specifications, 7.06) vs "Fine Aggregate No. 10"
     and ASTM C33 (2009 sand filters) (C-040). Sand filter conductivity 3.5 ft/day (2009) vs

@@ -22,10 +22,10 @@ rest.
     - **The first three years matter most** for native plantings. Plan for regular weed control during that time,
       ideally by a crew experienced with native vegetation.
     - **Keep the access path open.** Crews and equipment must be able to reach inlets, outlets and forebays.
-    - **Do not** pile snow on the practice, mow native areas short, spray herbicide broadly, or dump yard waste in it.
+    - **Do not** <span class="cr">pile snow on the practice</span>, mow native areas short, spray herbicide broadly, or <span class="cr">dump yard waste in it</span>.
     - **Keep records** of inspections and work done. Pass them, with the maintenance plan, to any new owner or board.
 
-    *Summary of the guidance below. The snow and yard-waste items are proposed additions.*
+    *Summary of the guidance below.*
 
 ## Responsible party
 
@@ -83,8 +83,8 @@ agreements, covenants and easements**, so it can act to keep privately owned pra
 - [ ] The inspection and maintenance schedule from each practice page, including establishment tasks for the first
   {{ v('sh_establishment_years') }}.
 - [ ] Sediment removal triggers and disposal method.
-- [ ] :material-snowflake: Winter instructions: where snow may and may not be stored, deicer limits near the
-  practice, and the spring cleanout. *(proposed addition)*
+- <span class="cr">[ ] :material-snowflake: Winter instructions: where snow may and may not be stored, deicer limits near the
+  practice, and the spring cleanout.</span>
 - [ ] An inspection form and where records are kept.
 - [ ] A funding source for routine work and for larger, less frequent work.
 
@@ -139,9 +139,9 @@ benches, shorelines, spillways, outlet structures, pipe outfalls and the dam emb
   <figcaption>Figure 3.6.2-2. Maintenance path cross-section (from 9.11, Figure 9.11-1-17). The width shown is the 9.11 value; see C-022.</figcaption>
 </figure>
 
-- :material-snowflake: **Winter:** Do not use the maintenance path, forebays or areas next to inlets and outlets for
+- <span class="cr">:material-snowflake: **Winter:** Do not use the maintenance path, forebays or areas next to inlets and outlets for
   snow storage. Snow piles block access, bury structures and melt into the practice. If a practice must be reached in
-  winter (for example, to clear an iced outlet), say who will plow the access path. *(proposed addition)*
+  winter (for example, to clear an iced outlet), say who will plow the access path.</span>
 
 ## Inspection
 
@@ -150,9 +150,8 @@ benches, shorelines, spillways, outlet structures, pipe outfalls and the dam emb
   erosion, seepage or tunneling along the pipe. (5.04, 9.09-9.11)
 - Inspect pretreatment more often, especially in the first year. Frequencies are on each practice page.
 - Keep a record of each inspection: date, what was found and what was done.
-- :material-snowflake: **Winter:** Add a late-fall inspection (leaves, debris, outlets clear before freeze-up) and
-  an inspection right after the spring melt (winter sand, erosion, ice damage, salt-damaged plants).
-  *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Add a late-fall inspection (leaves, debris, outlets clear before freeze-up) and
+  an inspection right after the spring melt (winter sand, erosion, ice damage, salt-damaged plants).</span>
 
 ## Routine maintenance
 
@@ -168,15 +167,15 @@ These tasks are common to most practices. The practice page gives the full sched
 | Inspect for invasive vegetation and remove it where possible. | Annually. |
 | Maintain the surrounding vegetation; mow the access path. | Annually, or as specified. |
 | Follow the manufacturer's maintenance instructions for manufactured devices, pumps and filters. | As specified. |
-| :material-snowflake: **Late fall:** clear leaves from inlets, grates and outlets; check overflows are open; mark structures so plow crews avoid them. *(proposed addition)* | Before the first snow. |
-| :material-snowflake: **Spring:** remove winter sand and grit from pretreatment and inlets; check for erosion and for plants killed or damaged by salt, and replace them with salt-tolerant species. *(proposed addition)* | Right after snowmelt. |
-| :material-snowflake: **Winter:** clear ice or snow from outlets and overflows where blockage could flood the area or cause icing. *(proposed addition)* | As needed after storms and thaws. |
+| <span class="cr">:material-snowflake: **Late fall:** clear leaves from inlets, grates and outlets; check overflows are open; mark structures so plow crews avoid them.</span> | Before the first snow. |
+| <span class="cr">:material-snowflake: **Spring:** remove winter sand and grit from pretreatment and inlets; check for erosion and for plants killed or damaged by salt, and replace them with salt-tolerant species.</span> | Right after snowmelt. |
+| <span class="cr">:material-snowflake: **Winter:** clear ice or snow from outlets and overflows where blockage could flood the area or cause icing.</span> | As needed after storms and thaws. |
 
-**Deicers near practices.** *(proposed addition)* Salt does not settle out or filter out; dissolved chloride passes
+<span class="cr">**Deicers near practices.** Salt does not settle out or filter out; dissolved chloride passes
 through every practice and can harm plants, soil structure and groundwater. On pavement that drains to a practice,
 use the least salt that keeps the surface safe, calibrate spreaders, store salt and sand under cover away from
 practices, and do not use sand on permeable pavement. See
-[Winter operations and low-salt design](winter.md).
+[Winter operations and low-salt design](winter.md).</span>
 
 **Signs for maintenance crews.** Signs can tell crews what to avoid, such as frequent mowing of native planting areas
 or broad herbicide spraying. (9.09-9.11)
@@ -207,9 +206,9 @@ cattails and volunteer woody growth). Crews with experience maintaining native v
 
 Follow the manufacturer's label for any herbicide, insecticide or fungicide.
 
-- :material-snowflake: **Winter:** In the first spring, look for plants killed by salt spray or salty meltwater near
+- <span class="cr">:material-snowflake: **Winter:** In the first spring, look for plants killed by salt spray or salty meltwater near
   pavement edges and inlets, and replant with salt-tolerant species from
-  [Native landscaping and vegetation](../vegetation.md). *(proposed addition)*
+  [Native landscaping and vegetation](../vegetation.md).</span>
 
 Without these tasks, invasive growth, loss of storage, surface erosion and outlet failures can follow. Long-term
 vegetation care is covered on [Native landscaping and vegetation](../vegetation.md).
@@ -223,8 +222,8 @@ vegetation care is covered on [Native landscaping and vegetation](../vegetation.
 - Guidance on **PFAS** (per- and polyfluoroalkyl substances, sometimes called "forever chemicals") is evolving. These
   rules may change as more federal or state guidance on PFAS is issued. Check current DNR guidance before land
   applying sediment, especially from hotspot, industrial or airport areas. (5.0x, 2024)
-- :material-snowflake: **Winter:** Spring cleanout material is mostly winter sand and grit. It can contain salt and
-  pavement residues; do not stockpile it where its runoff drains back into a practice. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Spring cleanout material is mostly winter sand and grit. It can contain salt and
+  pavement residues; do not stockpile it where its runoff drains back into a practice.</span>
 
 ## Maintenance checklist
 
@@ -241,7 +240,7 @@ vegetation care is covered on [Native landscaping and vegetation](../vegetation.
 - [ ] Establishment and maintenance contract for {{ v('sh_establishment_years') }} where native vegetation is planted.
 - [ ] Inspection schedule includes annual and post-storm inspections; records kept.
 - [ ] Sediment disposal method set; testing planned where hotspots drain to the practice.
-- [ ] :material-snowflake: Snow storage and deicer limits shown in the maintenance plan; spring cleanout scheduled. *(proposed addition)*
+- <span class="cr">[ ] :material-snowflake: Snow storage and deicer limits shown in the maintenance plan; spring cleanout scheduled.</span>
 
 ## References
 

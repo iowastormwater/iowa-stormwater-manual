@@ -6,10 +6,10 @@ cities and counties may want to offer other ways to meet the same goals. Below a
 a local jurisdiction may choose to offer. None is required by this manual. Whether an
 option is available, and how it works, depends on the city or county.
 
-!!! info "New section: proposed for committee review"
+!!! info cr "New section"
     This section is new. The original manual mentions some of these ideas briefly (waivers and fee in
     lieu in the 2009 downstream assessment text, and waivers in 1.04), but does not describe them.
-    Everything on this page is a *proposed addition*. The headings below give the content to develop;
+    The headings below give the content to develop;
     each option should end up with design guidance, an Iowa example and a short "how a city sets this
     up" checklist.
 

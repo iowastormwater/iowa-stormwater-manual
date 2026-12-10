@@ -57,7 +57,7 @@ It applies to every project and explains flood risk for councils and the public.
       water in smaller storms; rain on snow and frozen ground can produce large runoff from modest
       rainfall.
 
-    **Beyond the 100-year storm** *(proposed addition)*
+    <span class="cr">**Beyond the 100-year storm**</span>
 
     - Stress test: run the 500-year storm (or a future-climate depth once Atlas 15 is adopted) and
       show where water goes, which structures flood, and whether embankments overtop.

@@ -45,16 +45,15 @@ designers who propose them and the city staff who decide whether to accept them.
     - Pollutants: oil, metals, dissolved phosphorus with reactive media.
     - Compare with [hydrodynamic separators](../pretreatment/hydrodynamic-separators.md) (settling
       and pretreatment) and [sand filters](sand-filters.md) (built on site).
-    - Acceptance: consistent with 5.05, for example NJDEP/NJCAT certification or Washington TAPE
-      approval at a stated treatment flow rate. *(proposed addition; committee to confirm the
-      protocols)*
+    - <span class="cr">Acceptance: consistent with 5.05, for example NJDEP/NJCAT certification or Washington TAPE
+      approval at a stated treatment flow rate.</span>
     - Size at the certified treatment flow rate for the [WQv](../hydrology/water-quality-volume.md)
       peak; offline or with an internal bypass
       ([Flow splitters](../components/flow-splitters.md)).
     - Pretreatment upstream to protect the media; access for vacuum trucks; confined-space safety.
-    - :material-snowflake: **Winter:** no media removes chloride; set units below the frost line or
-      use units rated for freezing, with a bypass that works when frozen. *(proposed addition)*
-    - Submittal: certification letter, sizing calculation, maintenance plan. *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** no media removes chloride; set units below the frost line or
+      use units rated for freezing, with a bypass that works when frozen.</span>
+    - <span class="cr">Submittal: certification letter, sizing calculation, maintenance plan.</span>
     - Construction: as-built and manufacturer start-up inspection.
 
 ## Related pages

@@ -56,10 +56,10 @@ standards the manual depends on, with their current editions.
     manuals with current editions; Winer 2000 and CWP pollutant summaries with the International
     Stormwater BMP Database.
 
-    **Add missing sources:** the Minnesota Stormwater Manual, SUDAS, Iowa DNR NPDES stormwater permits,
+    <span class="cr">**Add missing sources:** the Minnesota Stormwater Manual, SUDAS, Iowa DNR NPDES stormwater permits,
     Iowa research (Iowa State University, UNI Tallgrass Prairie Center), green infrastructure
     literature since 2005, regenerative conveyance guidance, and winter and low-salt guidance (for
-    example Minnesota smart salting materials). *(proposed addition)*
+    example Minnesota smart salting materials).</span>
 
     **Corrections (C-119, superseded):**
 

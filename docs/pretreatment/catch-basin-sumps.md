@@ -27,7 +27,7 @@ practices so they work better and last longer.
     | **Site limits** | Small drainage areas only. Needs a clear, legal access path for a vacuum truck. |
     | **Relative cost** | Not stated in 5.06. See [Cost](#cost). |
     | **Maintenance effort** | Frequent. Inspect at least {{ v('cbs_inspections_first_year') }} in the first year, then {{ v('cbs_inspections_per_year') }}. Clean out by vacuum truck, typically {{ v('cbs_typical_cleanouts_per_year') }}. |
-    | **Winter performance** | Winter sand is often the largest sediment load. Standing water can freeze, and grates or inserts can ice over or clog. Dissolved salt (chloride) passes through untreated. No plants, so salt tolerance does not apply. *(proposed addition)* |
+    | **Winter performance** | <span class="cr">Winter sand is often the largest sediment load. Standing water can freeze, and grates or inserts can ice over or clog. Dissolved salt (chloride) passes through untreated. No plants, so salt tolerance does not apply.</span> |
 
 ## When to use it
 
@@ -53,15 +53,14 @@ practices so they work better and last longer.
 **Key pollutants**
 
 - Coarse sediment, debris and floatable trash. Oil, if the outlet has a hood or downturned pipe.
-- :material-snowflake: **Winter:** A sump does not remove dissolved chloride from road salt. Reduce salt at the
-  source instead; see [Winter operations and low-salt design](../planning/principles/winter.md). *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** A sump does not remove dissolved chloride from road salt. Reduce salt at the
+  source instead; see [Winter operations and low-salt design](../planning/principles/winter.md).</span>
 
 **Special cases**
 
 - **Retrofits.** A sump structure can be added along an existing storm sewer line.
 
-!!! note "Proposed addition (not in 5.06)"
-
+!!! note cr "Additional guidance"
     Retrofitting existing inlets is likely the most common use of this practice by cities. The committee may want
     to expand this special case, for example with guidance on adding sumps during street reconstruction and on
     city-wide inlet cleaning programs. 5.06 gives only the one sentence above.
@@ -91,8 +90,8 @@ guidance that 5.06 does not tag.
 - Provide a clear path, with legal right of access, so the party responsible for maintenance can reach the catch
   basin. <span class="em em-essential">Essential</span>
     - Access often comes from adjacent drives, parking stalls or streets.
-    - :material-snowflake: **Winter:** Do not plan snow storage on or next to sump inlets. Plowed snow piles bury
-      grates, block the inlet during melt and keep the vacuum truck from reaching the structure. *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** Do not plan snow storage on or next to sump inlets. Plowed snow piles bury
+      grates, block the inlet during melt and keep the vacuum truck from reaching the structure.</span>
 - If people will enter the structure for maintenance, make the lid opening large enough for them. Workers entering
   the below-ground part of the structure typically need confined space training and certification. See
   [Safety and access](../planning/principles/safety.md).
@@ -106,10 +105,9 @@ guidance that 5.06 does not tag.
   trash at the surface, away from the outlet.
 - If a permanent pool is not wanted, small **weep holes** can let the trapped water slowly drain into a rock chamber
   below an adjacent stormwater practice.
-    - :material-snowflake: **Winter:** A permanent pool can freeze. Ice takes up storage, and settling stops while the
+    - <span class="cr">:material-snowflake: **Winter:** A permanent pool can freeze. Ice takes up storage, and settling stops while the
       pool is frozen. Ice can also stress hoods, screens and inserts. Weep holes can freeze shut. Consider these when
-      choosing between a permanent pool and weep holes, and when choosing hood and screen materials.
-      *(proposed addition)*
+      choosing between a permanent pool and weep holes, and when choosing hood and screen materials.</span>
 
 <figure markdown>
   ![Cross-section of a precast manhole-type structure with pipes entering both sides. A shaded zone at the bottom, below the pipes, is labelled minimum 12-inch sump, with additional depth as needed to provide the pretreatment volume.](../assets/images/pretreatment/catch-basin-sumps/sump-minimum-depth-detail.png){ loading=lazy }
@@ -118,21 +116,25 @@ guidance that 5.06 does not tag.
 
 ### Storage volume
 
+The shares below follow the [pretreatment sizing table](index.md#pretreatment-volume-by-downstream-practice).
+
 - **Upstream of dry and wet basins and stormwater wetlands:** size the sump to hold at least
   {{ v('cbs_volume_pct_ponds') }} of the WQv not already provided by other upstream pretreatment or water quality
   practices. <span class="em em-target">Target</span>
 - **Upstream of small infiltration practices** (bioretention cells, tree trenches, stormwater planters): size the
   sump to hold at least {{ v('cbs_volume_pct_small_infiltration') }} of the WQv not already provided by other
   upstream pretreatment or water quality practices. <span class="em em-target">Target</span>
-    - :material-snowflake: **Winter:** In Iowa, winter sand and grit from plowing are often the largest sediment load
+    - <span class="cr">:material-snowflake: **Winter:** In Iowa, winter sand and grit from plowing are often the largest sediment load
       a pavement inlet receives, and much of it arrives in one spring melt. When choosing between the minimum volume
-      and a larger sump, consider how much sanding the drainage area gets. Plan a cleanout right after snowmelt.
-      *(proposed addition)*
+      and a larger sump, consider how much sanding the drainage area gets. Plan a cleanout right after snowmelt.</span>
 
-!!! info "Sizing rule differs from micro-forebays"
+!!! warning "Correction"
 
-    5.04 asks for only 2.5% of the WQv for micro-forebays ahead of the same small infiltration practices. This page
-    keeps the 5.06 value. See the [contradictions register](../reference/contradictions.md) (pretreatment sizing).
+    5.06 lists bioretention cells with tree trenches and planters at {{ v('cbs_volume_pct_small_infiltration') }}. The
+    [pretreatment sizing table](index.md#pretreatment-volume-by-downstream-practice) puts bioretention at
+    {{ v('pretreat_forebay_pct_wqv') }} and keeps {{ v('cbs_volume_pct_small_infiltration') }} for sumps ahead of
+    planters and tree trenches. Use the table for bioretention. Micro-forebays ahead of planters and small cells are
+    sized at {{ v('pretreat_micro_forebay_pct_wqv') }}.
 
 ### Shape
 
@@ -149,8 +151,8 @@ guidance that 5.06 does not tag.
 - Check that the inlet's design flow can still pass with a {{ v('cbs_clogging_factor_pct') }} clogging factor on any
   cover, baffle or screen over the outlet. Use a more restrictive factor if the manufacturer recommends one. See
   [Sizing](#sizing), step 5.
-    - :material-snowflake: **Winter:** Leaves, trash and slush can freeze onto screens and blind them. This is another
-      reason to keep the clogging check and to give water a way past a blocked screen. *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** Leaves, trash and slush can freeze onto screens and blind them. This is another
+      reason to keep the clogging check and to give water a way past a blocked screen.</span>
 
 <figure markdown>
   ![Cross-section of a catch basin with a grate inlet at the top. A hood over the outlet pipe dips below the water surface. Floating debris and oil stay on the water surface inside the structure, sediment collects at the bottom, and water flows under the hood and out through the outflow pipe.](../assets/images/pretreatment/catch-basin-sumps/sump-hood-outlet-schematic.png){ loading=lazy }
@@ -164,8 +166,8 @@ it. They are meant to capture more sediment and debris.
 
 - Inserts must let water overflow into the catch basin below when inflow exceeds the insert's capacity or when the
   insert is full of sediment and debris. <span class="em em-essential">Essential</span>
-    - :material-snowflake: **Winter:** A frozen or blinded insert without a working overflow will pond water on the
-      pavement, where it freezes. Check that the overflow cannot freeze shut. *(proposed addition)*
+    - <span class="cr">:material-snowflake: **Winter:** A frozen or blinded insert without a working overflow will pond water on the
+      pavement, where it freezes. Check that the overflow cannot freeze shut.</span>
 - Size and design inserts to the manufacturer's specifications. Inserts only treat flow that actually reaches them
   from the surface. <span class="em em-essential">Essential</span>
 
@@ -288,8 +290,7 @@ No sizing procedure is given for intake inserts. They depend on the manufacturer
     5.06 prints the 4 ft diameter depth as **3.4 ft** (43.1 / 12.57 = 3.43 ft). A 3.4 ft sump holds 42.7 cf, just under
     the 43.1 cf target, so round minimum depths up (3.5 ft). All other example values check.
 
-!!! note "Proposed addition (not in 5.06)"
-
+!!! note cr "Additional guidance"
     The "Iowa Section 4" rainfall region in the example does not match the region numbering used elsewhere in ISWMM.
     The example should name the rainfall table and region on [Iowa design rainfall](../hydrology/rainfall.md) once that
     page is final.
@@ -361,9 +362,9 @@ at least:
 | Remove sediment from the sump. | When {{ v('cbs_cleanout_trigger_pct') }} of the sediment capacity is filled. Typically {{ v('cbs_typical_cleanouts_per_year') }}. |
 | Clean out and remove debris. | When observed. |
 | Follow any other manufacturer's recommendations. | As applicable. |
-| :material-snowflake: **Late fall:** clear leaves from grates, screens and inserts; check insert overflows are open; mark inlets so plow crews and snow storage avoid them. *(proposed addition)* | Before the first snow. |
-| :material-snowflake: **Spring:** inspect and vacuum out winter sand and grit. *(proposed addition)* | Right after snowmelt. |
-| :material-snowflake: **Winter:** clear ice or snow blocking grates and inserts where ponding causes icing. *(proposed addition)* | As needed after storms and thaws. |
+| <span class="cr">:material-snowflake: **Late fall:** clear leaves from grates, screens and inserts; check insert overflows are open; mark inlets so plow crews and snow storage avoid them.</span> | Before the first snow. |
+| <span class="cr">:material-snowflake: **Spring:** inspect and vacuum out winter sand and grit.</span> | Right after snowmelt. |
+| <span class="cr">:material-snowflake: **Winter:** clear ice or snow blocking grates and inserts where ponding causes icing.</span> | As needed after storms and thaws. |
 
 **Sediment disposal**
 
@@ -416,11 +417,15 @@ Regenerated from the tagged criteria above. Use it to review plans.
 - [ ] Design flow passes with a {{ v('cbs_clogging_factor_pct') }} clogging factor on outlet covers, baffles and screens (or the manufacturer's stricter factor).
 - [ ] Lid opening large enough for entry if crews will enter the structure.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] No snow storage on or next to sump inlets.
 - [ ] Insert overflow and weep holes, if used, cannot easily freeze shut.
 - [ ] Maintenance plan includes a spring cleanout after snowmelt.
+
+</div>
 
 ??? info "How this checklist differs from the 5.06 appendix"
 

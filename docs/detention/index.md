@@ -33,7 +33,7 @@ compares the practice types and lists what to settle before design starts.
     | **Practices** | [Dry and extended dry detention](dry-detention.md), [wet ponds](wet-ponds.md), [stormwater wetlands](wetlands.md), [underground detention](underground.md), [retrofits and hybrids](retrofits.md). [Infiltration basins](../infiltration/basins.md) can also detain. |
     | **First step** | [Estimate the storage needed](storage-estimating.md) early, so enough land is set aside. |
     | **Shared components** | [Outlet structures](../components/outlets.md), [embankments and spillways](../components/embankments.md), [outfalls](../components/outfalls.md), [storage routing](../components/storage-routing.md). |
-    | **Winter** | Basins are often used for snow storage, and ponds and wetlands collect salty meltwater. Plan for both from the start (see [Planning](#site-location-and-properties)). *(proposed addition)* |
+    | **Winter** | <span class="cr">Basins are often used for snow storage, and ponds and wetlands collect salty meltwater. Plan for both from the start (see [Planning](#site-location-and-properties)).</span> |
 
 ## Why detention is needed
 
@@ -371,14 +371,12 @@ Prepare a detailed map of watersheds and sub-watersheds for the models. Include 
 - Is the site near a stream, or in a flood-prone area on FEMA flood insurance rate maps?
 - What vegetation is wanted in and around the practice?
 - Has a [preliminary storage estimate](storage-estimating.md) been made? It shows how much land to set aside.
-- :material-snowflake: **Winter:** Where will snow from nearby streets and parking go? Dry basins are often used for
+- <span class="cr">:material-snowflake: **Winter:** Where will snow from nearby streets and parking go? Dry basins are often used for
   snow storage. Decide early whether that is allowed, and if so, set a dedicated storage pad above the CPv high water,
   away from the outlet, forebays and native planting zones. Meltwater from snow piles and salted pavement is high in
   chloride, which harms native plants and can build up in the bottom of ponds and wetlands. Reducing salt use on the
-  drainage area is the only real control. See [Winter operations and low-salt design](../planning/principles/winter.md).
-  *(proposed addition)*
-- Check the effect of the project downstream; see [Downstream hydrologic assessment](../hydrology/downstream-assessment.md).
-  *(proposed addition: link to 9.07)*
+  drainage area is the only real control. See [Winter operations and low-salt design](../planning/principles/winter.md).</span>
+- <span class="cr">Check the effect of the project downstream; see [Downstream hydrologic assessment](../hydrology/downstream-assessment.md).</span>
 
 ### Public access and aesthetics
 
@@ -470,9 +468,9 @@ eyesore. <span class="em em-advisory">Advisory</span>
   <figcaption>Figure 9.1-18. Retaining walls used to fit more storage into a small footprint. The walls limit access and make maintenance harder.</figcaption>
 </figure>
 
-:material-snowflake: **Winter:** A short-circuited or passive system also sends salty snowmelt straight downstream.
+<span class="cr">:material-snowflake: **Winter:** A short-circuited or passive system also sends salty snowmelt straight downstream.
 Where meltwater passes through vegetation and soil, some of the sediment and grit from winter sanding is caught,
-although chloride is not. *(proposed addition)*
+although chloride is not.</span>
 
 !!! warning "Correction"
 

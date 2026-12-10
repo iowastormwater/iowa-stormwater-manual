@@ -99,8 +99,7 @@ Shape the apron to HEC-14 Figure 10.4 (below).
   <figcaption>Figure 11.10-2. Placed riprap at culvert outlets (HEC-14 Figure 10.4, FHWA detail). The small table and dimensions on this detail are metric and differ from the class table above; use the class table for length and depth.</figcaption>
 </figure>
 
-??? example "Worked example: 12 in outlet pipe from underground detention *(proposed addition)*"
-
+??? example cr "Worked example: 12 in outlet pipe from underground detention"
     The [underground detention](../detention/underground.md) example releases 6.6 cfs in the 100-year storm through a
     12 in pipe (velocity 8.4 fps). Suppose it discharges to the ground surface with unknown tailwater.
 
@@ -138,9 +137,9 @@ filter strips (including the flow rate per foot of spreader) is on [Filter strip
 - Pipe outfalls taller than {{ v('sh_outfall_rail_height_in') }} may need a fence or railing to reduce fall risk.
   <span class="em em-essential">Essential</span>
 - Large pipe outfalls that people could enter may need a grate. See [Safety and access](../planning/principles/safety.md).
-- :material-snowflake: **Winter:** Ice can build up at surface outfalls that carry base flow or meltwater, blocking the
+- <span class="cr">:material-snowflake: **Winter:** Ice can build up at surface outfalls that carry base flow or meltwater, blocking the
   pipe end or spreading ice onto nearby walks and trails. Keep outfalls away from paths where icing would be a hazard,
-  and check pipe ends for ice blockage after thaws. *(proposed addition)*
+  and check pipe ends for ice blockage after thaws.</span>
 
 ## Inspection and maintenance
 
@@ -164,9 +163,13 @@ filter strips (including the flow rate per foot of spreader) is on [Filter strip
 - [ ] Riprap aprons sized with HEC-14 Eq. 10.4 (Q, not W), with class, length and depth from the class table; tailwater assumed {{ v('dx_riprap_tw_default_ratio', 'value') }}D if unknown.
 - [ ] Permits checked for work in flood plains and streambanks.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] Surface outfalls placed where ice buildup will not affect walks or trails.
+
+</div>
 
 ## References
 

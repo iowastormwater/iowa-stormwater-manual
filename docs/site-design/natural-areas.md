@@ -15,7 +15,7 @@ prairie, and weedy, overgrazed or overcrowded woods to healthy woodland through 
     No ISWMM chapter gives protection rules or a credit for natural areas. 1.04 (2024) lists woodland, savanna, prairie
     remnants and wetlands in the natural resource inventory; 2.07 (legacy) notes that woods curve numbers are "an
     incentive to save more trees"; Chapter 11 (2024 draft) gives the meadow curve number for native plantings. The
-    protection measures and the credit below are **proposed for committee review**. They use the manual's existing
+    protection measures and the credit below are new. They use the manual's existing
     WQv, Rev and curve-number methods; no new equations are needed.
 
 !!! abstract "At a glance"
@@ -23,12 +23,12 @@ prairie, and weedy, overgrazed or overcrowded woods to healthy woodland through 
     | | |
     | --- | --- |
     | **Function** | [Site design](index.md). Keeps runoff from forming; slows and spreads what does form. |
-    | **Unified Sizing Criteria** | Rev and WQv: preserved or restored natural cover counts as 0% impervious. Larger storms: natural-cover curve numbers. *(proposed)* |
+    | **Unified Sizing Criteria** | <span class="cr">Rev and WQv: preserved or restored natural cover counts as 0% impervious. Larger storms: natural-cover curve numbers.</span> |
     | **Typical uses** | Woodlots, savanna and prairie remnants, wetlands, stream and wetland buffers, floodplains, steep slopes; outlots and common areas in subdivisions; parks; corporate campuses. |
-    | **Site limits** | Natural areas must be protected for good (easement, outlot or deed restriction) to earn credit. At least {{ v('sd_na_min_area_ac') }} and {{ v('sd_na_min_width_ft') }} wide. *(proposed)* |
+    | **Site limits** | <span class="cr">Natural areas must be protected for good (easement, outlot or deed restriction) to earn credit. At least {{ v('sd_na_min_area_ac') }} and {{ v('sd_na_min_width_ft') }} wide.</span> |
     | **Relative cost** | Preservation: often negative (less clearing, grading and topsoil work). Restoration: native seed {{ v('veg_mix_cost_range_usd_ac') }} for seed alone, plus site preparation and 3 years of establishment care. |
     | **Maintenance effort** | Low once established: invasive species control, prescribed burning or mowing for prairie, periodic timber stand work. |
-    | **Winter performance** | Natural soils freeze less deeply under leaf litter and standing plants than bare or mowed ground, but still store little when frozen. Keep snow storage and salty runoff out. *(proposed addition)* |
+    | **Winter performance** | <span class="cr">Natural soils freeze less deeply under leaf litter and standing plants than bare or mowed ground, but still store little when frozen. Keep snow storage and salty runoff out.</span> |
 
 ## When to use it
 
@@ -51,8 +51,8 @@ prairie, and weedy, overgrazed or overcrowded woods to healthy woodland through 
 
 **Less suited for credit**
 
-- **Natural wetlands as treatment practices.** Do not route untreated runoff into a natural wetland and count it as a
-  water quality practice; treat runoff before it reaches the wetland. *(proposed addition)*
+- <span class="cr">**Natural wetlands as treatment practices.** Do not route untreated runoff into a natural wetland and count it as a
+  water quality practice; treat runoff before it reaches the wetland.</span>
 - **Small or narrow fragments** (under {{ v('sd_na_min_area_ac') }} or {{ v('sd_na_min_width_ft') }} wide): they are
   often trampled, mowed or invaded. They still count as pervious under the open-space rule if their soil is healthy.
 
@@ -83,8 +83,8 @@ All criteria on this page are proposed. Badges show the proposed [emphasis level
   <span class="em em-essential">Essential</span>
 - Put silt fence or other perimeter control on the uphill side so construction sediment does not bury the area.
   <span class="em em-target">Target</span>
-- :material-snowflake: **Winter:** Fencing tends to come down in winter and get plowed over. Inspect it after each
-  snow, and do not let snow storage or equipment staging creep into protected areas. *(proposed addition)*
+- <span class="cr">:material-snowflake: **Winter:** Fencing tends to come down in winter and get plowed over. Inspect it after each
+  snow, and do not let snow storage or equipment staging creep into protected areas.</span>
 
 See [Construction and protection](../planning/principles/construction.md#protecting-practices-during-construction).
 
@@ -97,10 +97,9 @@ See [Construction and protection](../planning/principles/construction.md#protect
   <span class="em em-target">Target</span>
 - Prepare a **management plan** for restored areas and for woods credited at an improved condition: goals, tasks,
   schedule, who does the work, and how it is paid for. <span class="em em-essential">Essential</span>
-- :material-snowflake: **Winter:** Do not use natural areas for snow storage. Keep plow casting and salty runoff out of
+- <span class="cr">:material-snowflake: **Winter:** Do not use natural areas for snow storage. Keep plow casting and salty runoff out of
   wetlands and buffers; chloride harms wetland plants and animals and moves into groundwater. Along salted roads, plant
-  the edge with salt-tolerant natives (see [Tolerance for salt and ice melt](../planning/vegetation.md#tolerance-for-salt-and-ice-melt)).
-  *(proposed addition)*
+  the edge with salt-tolerant natives (see [Tolerance for salt and ice melt](../planning/vegetation.md#tolerance-for-salt-and-ice-melt)).</span>
 
 ### Restoring prairie and meadow
 
@@ -134,9 +133,9 @@ brush covering the soil. The work:
 - To be credited as **good** condition: invasive woody cover no more than {{ v('sd_tsi_invasive_max_pct') }} and
   ground cover (plants plus litter) at least {{ v('sd_tsi_ground_cover_min_pct') }}, confirmed by the forester.
   <span class="em em-essential">Essential</span> (for credit)
-- :material-snowflake: **Winter:** Cutting and removal is often best done in late fall and winter, on frozen ground,
+- <span class="cr">:material-snowflake: **Winter:** Cutting and removal is often best done in late fall and winter, on frozen ground,
   which limits rutting and compaction. Honeysuckle and buckthorn keep their leaves late in fall, which makes them easy
-  to find. *(proposed addition)*
+  to find.</span>
 - **Safety:** remove or reduce hazard trees next to trails, homes and play areas. Prescribed fire needs a burn plan
   and notice to the local fire department. See [Safety and access](../planning/principles/safety.md).
 
@@ -149,9 +148,9 @@ brush covering the soil. The work:
 
 ## Cost
 
-- **Preservation** usually saves money: less clearing and grubbing, less grading, less topsoil handling, less erosion
+- <span class="cr">**Preservation** usually saves money: less clearing and grubbing, less grading, less topsoil handling, less erosion
   control and less turf to install and mow. The land does have value; clustering lots elsewhere usually keeps the lot
-  count. *(proposed addition)*
+  count.</span>
 - **Prairie restoration:** seed for the example mixes runs about {{ v('veg_mix_cost_range_usd_ac') }} (2024), plus site
   preparation and 3 years of establishment care. Lower maintenance usually repays the higher cost compared with turf in
   {{ v('veg_payback_years') }}.
@@ -162,16 +161,14 @@ More cost data is planned; see [Cost and life-cycle](../planning/principles/cost
 
 ## What it earns
 
-!!! warning "Proposed for committee review"
-
-    Everything in this section is a proposed method. It applies the manual's existing WQv, Rev and curve-number methods
-    to natural cover; no new equations are introduced.
+The credit applies the manual's existing WQv, Rev and curve-number methods to natural cover; no new equations are
+introduced.
 
 ### Rev and WQv
 
-**Proposed rule:** preserved or restored natural cover that meets the [conditions below](#conditions-to-earn-the-credit)
+<span class="cr">**Rule:** preserved or restored natural cover that meets the [conditions below](#conditions-to-earn-the-credit)
 counts as **0% impervious** and is **exempt from the open-space rule**, without the shovel and penetrometer testing
-required for restored lawns.
+required for restored lawns.</span>
 
 Under today's rule, an undisturbed woods with healthy topsoil already counts as pervious, but only if the soil is shown
 to be healthy. The proposed rule accepts protected natural cover as proof of healthy soil, and gives the same credit to
@@ -187,8 +184,8 @@ wetlands.
 
 ### Curve numbers for larger storms
 
-**Proposed rule:** model natural areas with the TR-55 curve number for their cover and **verified** condition. Credit
-for restoration is the change from the existing to the restored cover or condition.
+<span class="cr">**Rule:** model natural areas with the TR-55 curve number for their cover and **verified** condition. Credit
+for restoration is the change from the existing to the restored cover or condition.</span>
 
 | Cover and condition | HSG A | HSG B | HSG C | HSG D |
 | --- | :-: | :-: | :-: | :-: |
@@ -242,7 +239,7 @@ Try your own site in the [Site design and BMP calculator](../tools/bmp-calculato
 
 ## Design checklist
 
-**Essential** *(proposed)*
+<span class="cr">**Essential**</span>
 
 - [ ] Natural areas mapped in the natural resource inventory before layout.
 - [ ] Protected areas shown on the grading plan, SWPPP and soil management plan.
@@ -251,18 +248,22 @@ Try your own site in the [Site design and BMP calculator](../tools/bmp-calculato
 - [ ] Management plan for restored areas and for woods credited at improved condition.
 - [ ] Woods credited as "good" after timber stand improvement confirmed by a forester.
 
-**Target** *(proposed)*
+<span class="cr">**Target**</span>
 
 - [ ] Layout fits around natural areas; no grade changes at the edge of preserved woods.
 - [ ] Natural drainage kept; new runoff enters as sheet flow.
 - [ ] Perimeter sediment control on the uphill side.
 - [ ] Boundary marked on the ground.
 
-**Winter** *(proposed addition)*
+<div class="cr" markdown>
+
+**Winter**
 
 - [ ] No snow storage in natural areas or buffers; plow casting and salty runoff kept out of wetlands.
 - [ ] Salt-tolerant natives along salted roads.
 - [ ] Fence inspected after snow events during construction.
+
+</div>
 
 ## References
 

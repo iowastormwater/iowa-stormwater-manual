@@ -172,7 +172,7 @@ natural condition, per the [Unified Sizing Criteria](../hydrology/unified-sizing
 
 **F. Existing site conditions.** Land uses and impervious cover, especially anything that drives the choice of loss
 parameters. See [Curve number and TR-55](../hydrology/curve-number-tr55.md) and
-[Soil health](../planning/soil-health.md). Details in Appendices A and E. Complete Table 1.05-3.4, one per watershed
+[Soil health](../planning/principles/soil-health.md). Details in Appendices A and E. Complete Table 1.05-3.4, one per watershed
 where the site drains to more than one outlet or BMP.
 
 ??? info "Table 1.05-3.4. Existing site conditions"
@@ -254,7 +254,7 @@ the design.
 ### IV. Proposed site conditions
 
 **A. Overall site.** Describe the proposed conditions, including planned soil management and restoration, which sets
-the curve numbers for open space (see [Soil health](../planning/soil-health.md)). Details in Appendices A and E.
+the curve numbers for open space (see [Soil health](../planning/principles/soil-health.md)). Details in Appendices A and E.
 Complete Table 1.05-3.7, one per watershed where needed.
 
 - <span class="cr">:material-snowflake: **Winter:** Show where plowed snow will be stored and where its meltwater goes. Keep snow
@@ -277,7 +277,7 @@ Complete Table 1.05-3.7, one per watershed where needed.
 !!! note cr "Soil management plan"
     1.04 (2024) and 3.01 ask for a **soil management plan** showing which areas are protected and how disturbed soils
     are restored. 1.05 has no appendix for it. Add it as an appendix (or attach it to Appendix A, where the open-space
-    curve numbers are justified). See [Soil health and soil quality restoration](../planning/soil-health.md). Use the
+    curve numbers are justified). See [Soil quality restoration](../site-design/soil-quality-restoration.md). Use the
     [Topsoil management plan](../tools/topsoil-management-plan.md) for the topsoil part.
 
 **B. Direct discharge areas.** Describe any parts of the site that leave without passing through a practice. The

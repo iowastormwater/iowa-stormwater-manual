@@ -142,7 +142,7 @@ support wildlife, improve soil and water quality, store carbon and absorb noise.
 
 - **Soil.** Native plants suit almost any soil with enough topsoil and organic matter, and little enough compaction,
   for seed or plants to establish. Deeper topsoil or more organic matter often speeds establishment. Native trees and
-  shrubs may need deeper topsoil. See [Soil health and soil quality restoration](soil-health.md).
+  shrubs may need deeper topsoil. See [Soil quality restoration](../site-design/soil-quality-restoration.md).
 - **Soil testing.** If the project reuses soil already on site, test the topsoil at a scale suited to the site to
   learn its properties, chemistry and nutrients. Soil surveys help, but disturbed sites are usually a mix of soils.
   Soil quality restoration (SQR) can improve disturbed soils before seeding.
@@ -555,7 +555,7 @@ page:
 | Concentrated flow path through a native area | Evaluate as a grass swale. | [Grass swales](../pretreatment/grass-swales.md) |
 | Native area receiving evenly spread sheet flow | Can be considered a filter strip. | [Vegetative filter strips](../pretreatment/filter-strips.md) |
 | Native plantings on rooftops | Evaluate with the green roof methods. | [Green roofs](../reuse/green-roofs.md) |
-| Soil quality restoration areas | Runoff must be spread evenly over the area counted as a water quality practice, as for filter strips. | [Soil health and soil quality restoration](soil-health.md) |
+| Soil quality restoration areas | Runoff must be spread evenly over the area counted as a water quality practice, as for filter strips. | [Soil quality restoration](../site-design/soil-quality-restoration.md) |
 | Planter boxes on sites and in street right-of-way | | [Planters and tree trenches](../filtration/planters-tree-trenches.md) |
 | Bioretention cells and bioswales | Natives are the most common permanent vegetation. Seed mixes can suit bioretention in less developed areas or within larger native landscapes, but live plants are often used because they establish faster and handle changing water levels better than germinating seed. | [Bioretention](../filtration/bioretention.md), [Bioswales](../conveyance/bioswales.md) |
 | Rain gardens | Similar to bioretention but smaller, rely more on infiltration into subsoils, usually for homeowners and not engineer-designed. Use the Iowa Rain Garden Design and Installation Guide (and the Iowa Rain Garden Manual) for plant selection. | [Rain gardens](../filtration/rain-gardens.md) |
@@ -612,7 +612,7 @@ which can shrink downstream storm sewers and detention. See [Curve number and TR
 
     The point of the example: on the same soil, native cover produces less runoff than even good turf, and far less
     than compacted, poor-condition turf. Much of the difference between good and poor turf is soil condition, which
-    [soil quality restoration](soil-health.md) addresses.
+    [soil quality restoration](../site-design/soil-quality-restoration.md) addresses.
 
 !!! note cr "Additional guidance"
     Chapter 11's only credit mechanism is the meadow CN. A credit method for converting turf or cropland to native
@@ -662,7 +662,7 @@ follow the practice page's sequencing.
 
 - Remove debris, gravel and concrete from the subgrade before placing topsoil.
 - Place topsoil to the depth on the plans over all open space. SUDAS Section 2010, Part 3.02 can be cited for
-  topsoil placement. See also [Soil health and soil quality restoration](soil-health.md).
+  topsoil placement. See also [Soil quality restoration](../site-design/soil-quality-restoration.md).
 - Do not dig, move or place topsoil when it is wet.
 - Make sure the surface is within tolerance of the proposed grades, and repair rills, uneven areas and low spots.
 - Leave the surface free of clods, lumps, roots, litter, debris and stones larger than
@@ -683,7 +683,7 @@ Part 3.04.C can be cited.
 !!! info "Open issue: compaction test (C-043)"
 
     The SQR section of the [Specifications](../plans/specifications.md) verifies tillage with a rod penetrometer.
-    One verification method should be chosen for [Soil health](soil-health.md), the specification and this page.
+    One verification method should be chosen for [Soil quality restoration](../site-design/soil-quality-restoration.md), the specification and this page.
 
 #### Remove weeds and invasive plants
 

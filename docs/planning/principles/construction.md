@@ -141,7 +141,7 @@ permanent vegetation**. During construction, runoff carries far more sediment. P
   during construction or after. Snow piles compact soil, and their melt carries sand, sediment and salt into the
   practice.</span>
 
-See also [Soil health and soil quality restoration](../soil-health.md) and the
+See also [Soil health and soil quality restoration](soil-health.md) and the
 [site evaluation for infiltration](../../infiltration/site-evaluation.md).
 
 ## Construction sequencing
@@ -166,7 +166,7 @@ stages (9.09-9.11):
     moving on.
 7. **Soil quality restoration (SQR).** Re-spread the stockpiled topsoil, free of rocks, debris and rubble, loosely
     placed. A depth of at least {{ v('sqr_target_depth_in') }} is strongly recommended. If there is not enough topsoil, compost can be used to build
-    the needed depth of healthy soil. See [Soil health](../soil-health.md).
+    the needed depth of healthy soil. See [Soil health](soil-health.md).
 8. **Surface roughening (again).** Repeat after topsoil placement to loosen compacted soil and limit erosion.
 9. **Landscaping.** Prepare the seedbed and install temporary and permanent seed, plugs, shrubs and trees as specified.
     - Install specified RECPs or TRMs after seeding. If they must go in earlier to control erosion, prepare the

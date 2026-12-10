@@ -760,7 +760,7 @@ to dry basins:
     allowing for the soil quality restoration still to come, and adjust grading before that work.
 7. **Soil quality restoration.** Re-spread stockpiled topsoil, free of rocks, debris and rubble, loosely; a depth of at
     least {{ v('sqr_target_depth_in') }} is strongly recommended. Do not move, grade or place wet topsoil. If topsoil is short, compost can build
-    organic matter. See [Soil health and soil quality restoration](../planning/soil-health.md).
+    organic matter. See [Soil quality restoration](../site-design/soil-quality-restoration.md).
 8. **Surface roughening** again after topsoil placement.
 9. **Landscaping.** Seedbed preparation, temporary and permanent seeding, plugs, shrubs and trees.
 10. **Establishment and maintenance period.** See [Operation and maintenance](#operation-and-maintenance).

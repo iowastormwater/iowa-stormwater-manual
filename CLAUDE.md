@@ -65,6 +65,8 @@ prefer to give instructions first and react to a concrete prototype.
   banner, dashboard and old-to-new lookup come from here. Change status here, not on pages.
 - `data/values/*.yml`: design values. `data/conflicts.yml`: contradictions. `data/glossary.yml`:
   glossary and hover definitions. See `data/README.md` for formats.
+- Retiring or moving a page: keep the old file in `docs/archive/` (same subpath, notice at top, out of the menu),
+  add a `redirect_maps` entry in `mkdocs.yml`, and log it on `docs/review/structure-changes.md`.
 - `scripts/check_data.py` runs before every build; `scripts/make_outline_pages.py` creates outline
   pages for new entries in pages.yml (never overwrites).
 - Pushing to `main` builds and publishes via `.github/workflows/deploy.yml` (`mkdocs build --strict`).

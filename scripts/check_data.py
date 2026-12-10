@@ -4,6 +4,8 @@ Checks the data files before every build (run automatically on GitHub):
 - design value ids are unique, and every value in conflict points to a real contradiction
 - every value used on a page with {{ v('...') }} exists
 - every page in data/pages.yml exists in docs/ and every source id exists in sources.yml
+- every page listed under pages: in data/conflicts.yml exists in docs/ (so a moved page keeps its open issues)
+- no page in data/pages.yml is in docs/archive/ (retired pages are kept out of the menu and the status lists)
 Run from the repo root: python scripts/check_data.py
 """
 import glob
@@ -48,6 +50,17 @@ for path, meta in pages.items():
     for sid in meta.get("sources", []):
         if str(sid) not in sources:
             errors.append(f"{path}: source {sid} not in sources.yml")
+
+for c in conflicts:
+    for path in c.get("pages", []) or []:
+        if path not in pages and not os.path.exists(os.path.join(ROOT, "docs", path)):
+            errors.append(f"conflicts.yml {c['id']} lists page {path}, which is not in docs/ or pages.yml")
+        elif path.startswith("archive/"):
+            errors.append(f"conflicts.yml {c['id']} lists retired page {path}; point it to the page that replaced it")
+
+for path in pages:
+    if path.startswith("archive/"):
+        errors.append(f"pages.yml lists retired page {path}; move its formerly codes and sources to the page that replaced it")
 
 for md in glob.glob(os.path.join(ROOT, "docs", "**", "*.md"), recursive=True):
     text = open(md, encoding="utf-8").read()

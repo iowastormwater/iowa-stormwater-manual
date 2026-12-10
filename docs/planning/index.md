@@ -13,7 +13,7 @@ what should be done, and when.
 
 1. **Natural resource inventory**: soils, topography, drainage ways, wetlands, floodplains, woods and
    prairie, karst, wells, high groundwater and receiving waters, with a data-source table.
-2. **Soil management plan**: started before layout, per [soil health](soil-health.md).
+2. **Soil management plan**: started before layout, per [soil health](principles/soil-health.md) and the [topsoil management plan](../tools/topsoil-management-plan.md).
 3. **Layout with [better site design](better-site-design.md)**: preserve natural areas and good
    soils, limit disturbance and impervious cover, and plan snow storage and low-salt surfaces now. The [site design
    practices](../site-design/index.md) set out the credit this earns.
@@ -111,7 +111,7 @@ what should be done, and when.
 ## Related pages
 
 - [Better site design and natural areas](better-site-design.md)
-- [Soil health and soil quality restoration](soil-health.md)
+- [Soil quality restoration](../site-design/soil-quality-restoration.md)
 - [Choosing practices](choosing-practices.md)
 - [Design principles in every practice](principles/index.md)
 - [Stormwater management plan](../plans/stormwater-management-plan.md)

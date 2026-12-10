@@ -23,29 +23,41 @@ boards and grant programs can use it to choose practices they can afford to keep
 
 <div class="cr" markdown>
 
-Costs are in the dollars of the year shown. They are not adjusted for inflation; use the
-[inflation helper](#adjust-an-older-cost-for-inflation) to bring a number forward. Construction costs leave out land,
-design, permitting and contingency unless noted.
+Each row keeps the source's range in the dollars of its source year. The last column escalates that range to March
+2026 dollars with the Engineering News-Record Construction Cost Index (ENR CCI), so rows can be compared; see
+[Adjust an older cost for inflation](#adjust-an-older-cost-for-inflation). Rows whose source does not state a dollar
+year are not converted. Construction costs leave out land, design, permitting and contingency unless noted.
 
-| Practice | Construction cost | Annual maintenance | Source (dollar year) |
-| --- | --- | --- | --- |
-| Rain garden, basic (residential) | {{ v('cost_raingarden_basic_usd_sf') }} | Mostly owner labor | Iowa Rain Garden Guide (2021) |
-| Rain garden, enhanced | {{ v('cost_raingarden_enhanced_usd_sf') }} | Mostly owner labor | Iowa Rain Garden Guide (2021) |
-| Bioretention | {{ v('cost_bioretention_usd_cf') }} of WQv (models); {{ v('cost_bioretention_collected_usd_cf') }} average of built projects | {{ v('cost_om_pct_bioretention') }} of construction cost; {{ v('cost_maint_unh_bioretention_usd_ac_yr') }} of impervious area treated | Minnesota Stormwater Manual (2010; built projects, year not stated); USEPA (1999); UNH Stormwater Center (2016) |
-| Permeable pavement | {{ v('cost_permeable_iowacity_usd_sf') }} (permeable pavers, Iowa City); {{ v('cost_permeable_collected_usd_cf') }} of WQv average of built projects | Vacuum sweeping at least once a year; see [Permeable pavement](../../infiltration/permeable-pavement.md) | University of Iowa IISC study (about 2015); Minnesota Stormwater Manual (year not stated) |
-| Infiltration trench | {{ v('cost_infil_trench_usd_cf') }} of WQv | Up to {{ v('cost_om_pct_infil_trench') }} of construction cost | Minnesota Stormwater Manual (2010); USEPA (1999) |
-| Infiltration basin | No current range found | {{ v('cost_om_pct_infil_basin') }} of construction cost | USEPA (1999) |
-| Sand filter | {{ v('cost_sand_filter_usd_cf') }} of WQv | No current range found | Minnesota Stormwater Manual (2010) |
-| Wet pond | {{ v('cost_wet_pond_usd_cf') }} of WQv | {{ v('cost_om_pct_pond') }} of construction cost; forebay clean-out every {{ v('cost_pond_forebay_cleanout_yr') }} | Minnesota Stormwater Manual (2010); USEPA (1999) |
-| Dry detention basin | {{ v('cost_dry_pond_usd_cf') }} of storage | Less than {{ v('cost_om_pct_dry_pond') }} of construction cost | Minnesota Stormwater Manual (2010); USEPA (1999) |
-| Constructed wetland | {{ v('cost_wetland_usd_cf') }} of WQv | {{ v('cost_om_pct_wetland') }} of construction cost | Minnesota Stormwater Manual (2010); USEPA (1999); Weiss et al. (2007) |
-| Grass swale | {{ v('cost_swale_usd_sf') }} | {{ v('cost_om_pct_bioretention') }} of construction cost | USEPA (1997 dollars, published 1999) |
-| Filter strip | {{ v('cost_filter_strip_usd_sf') }} (existing vegetation to sod) | Mowing; see [Filter strips](../../pretreatment/filter-strips.md) | USEPA (1997 dollars, published 1999) |
-| Tree trench (integrated with street work) | {{ v('cost_tree_trench_usd_tree') }} | No current range found | Minnesota Stormwater Manual case studies (about 2009-2013) |
-| Rainwater harvesting (storage only) | {{ v('cost_cistern_usd_gal') }} of storage | Pumps, filters and controls: see [Rainwater harvesting](../../reuse/rainwater-harvesting.md) | Minnesota Stormwater Manual, Twin Cities survey (2016) |
-| Soil quality restoration (aeration, compost, overseeding) | {{ v('sd_sqr_m8_cost_per_sf') }} | None beyond normal lawn care | Polk County program bids (2022) |
-| Native planting, seed only | {{ v('veg_mix_cost_range_usd_ac') }} | Prairie vs. turf: {{ v('cost_prairie_maint_usd_ac_yr') }}; 20-year total {{ v('cost_prairie_20yr_usd_ac') }} | This manual, 3.4 (2024); Chicago-region sourcebook (undated); USEPA Greenacres (late 1990s) |
-| Hydrodynamic separator | {{ v('cost_hds_usd_cfs') }} of treatment capacity | About {{ v('cost_hds_cleanout_usd_yr') }} per structure for cleaning | USEPA fact sheet (1999) |
+!!! note "Most cost data are not from Iowa"
+    Most ranges below are national and Minnesota data. They will be replaced when Iowa bid tabulations and maintenance
+    records are available. The committee is asked to help collect them; see
+    [Gaps and updates needed](#gaps-and-updates-needed).
+
+| Practice | Construction cost | Annual maintenance | Source | Dollar year | In 2026 dollars (ENR CCI) |
+| --- | --- | --- | --- | --- | --- |
+| Rain garden, basic (residential) | {{ v('cost_raingarden_basic_usd_sf') }} | Mostly owner labor | Iowa Rain Garden Guide | 2021 | {{ v('cost_2026_raingarden_basic_usd_sf') }} |
+| Rain garden, enhanced | {{ v('cost_raingarden_enhanced_usd_sf') }} | Mostly owner labor | Iowa Rain Garden Guide | 2021 | {{ v('cost_2026_raingarden_enhanced_usd_sf') }} |
+| Bioretention (estimator models) | {{ v('cost_bioretention_usd_cf') }} of WQv | {{ v('cost_om_pct_bioretention') }} of construction cost (USEPA 1999) | Minnesota Stormwater Manual; USEPA (1999) | 2010 | {{ v('cost_2026_bioretention_usd_cf') }} of WQv |
+| Bioretention (built projects) | {{ v('cost_bioretention_collected_usd_cf') }} of WQv, average | | Minnesota Stormwater Manual (from Weiss et al. 2005) | Not stated | Dollar year not stated |
+| Bioretention maintenance | | {{ v('cost_maint_unh_bioretention_usd_ac_yr') }} of impervious area treated | UNH Stormwater Center | 2016 | {{ v('cost_2026_maint_unh_bioretention_usd_ac_yr') }} maintenance |
+| Permeable pavement (pavers, Iowa City) | {{ v('cost_permeable_iowacity_usd_sf') }} | Vacuum sweeping at least once a year; see [Permeable pavement](../../infiltration/permeable-pavement.md) | University of Iowa IISC study | About 2015 | {{ v('cost_2026_permeable_iowacity_usd_sf') }} |
+| Permeable pavement (built projects) | {{ v('cost_permeable_collected_usd_cf') }} of WQv, average | | Minnesota Stormwater Manual | Not stated | Dollar year not stated |
+| Infiltration trench | {{ v('cost_infil_trench_usd_cf') }} of WQv | Up to {{ v('cost_om_pct_infil_trench') }} of construction cost (USEPA 1999) | Minnesota Stormwater Manual; USEPA (1999) | 2010 | {{ v('cost_2026_infil_trench_usd_cf') }} of WQv |
+| Infiltration basin | No current range found | {{ v('cost_om_pct_infil_basin') }} of construction cost | USEPA (1999) | | |
+| Sand filter | {{ v('cost_sand_filter_usd_cf') }} of WQv | No current range found | Minnesota Stormwater Manual | 2010 | {{ v('cost_2026_sand_filter_usd_cf') }} of WQv |
+| Wet pond | {{ v('cost_wet_pond_usd_cf') }} of WQv | {{ v('cost_om_pct_pond') }} of construction cost (USEPA 1999); forebay clean-out every {{ v('cost_pond_forebay_cleanout_yr') }} | Minnesota Stormwater Manual; USEPA (1999) | 2010 | {{ v('cost_2026_wet_pond_usd_cf') }} of WQv |
+| Dry detention basin | {{ v('cost_dry_pond_usd_cf') }} of storage | Less than {{ v('cost_om_pct_dry_pond') }} of construction cost (USEPA 1999) | Minnesota Stormwater Manual; USEPA (1999) | 2010 | {{ v('cost_2026_dry_pond_usd_cf') }} of storage |
+| Constructed wetland | {{ v('cost_wetland_usd_cf') }} of WQv | {{ v('cost_om_pct_wetland') }} of construction cost | Minnesota Stormwater Manual; USEPA (1999); Weiss et al. (2007) | 2010 | {{ v('cost_2026_wetland_usd_cf') }} of WQv |
+| Grass swale | {{ v('cost_swale_usd_sf') }} | {{ v('cost_om_pct_bioretention') }} of construction cost | USEPA (published 1999) | 1997 | {{ v('cost_2026_swale_usd_sf') }} |
+| Filter strip | {{ v('cost_filter_strip_usd_sf') }} (existing vegetation to sod) | Mowing; see [Filter strips](../../pretreatment/filter-strips.md) | USEPA (published 1999) | 1997 | {{ v('cost_2026_filter_strip_usd_sf') }} |
+| Tree trench (integrated with street work) | {{ v('cost_tree_trench_usd_tree') }} | No current range found | Minnesota Stormwater Manual case studies | About 2009-2013, varies by project | Not converted (dollar year differs by project) |
+| Rainwater harvesting (storage only) | {{ v('cost_cistern_usd_gal') }} of storage | Pumps, filters and controls: see [Rainwater harvesting](../../reuse/rainwater-harvesting.md) | Minnesota Stormwater Manual, Twin Cities survey | 2016 | {{ v('cost_2026_cistern_usd_gal') }} of storage |
+| Soil quality restoration (aeration, compost, overseeding) | {{ v('sd_sqr_m8_cost_per_sf') }} | None beyond normal lawn care | Polk County program bids | 2022 | {{ v('cost_2026_sqr_usd_sf') }} |
+| Native planting, seed only | {{ v('veg_mix_cost_range_usd_ac') }} | See next row | This manual, 3.4 | 2024 | {{ v('cost_2026_seed_mix_usd_ac') }} |
+| Native planting, maintenance compared with turf | | {{ v('cost_prairie_maint_usd_ac_yr') }}; 20-year total {{ v('cost_prairie_20yr_usd_ac') }} | Chicago-region sourcebook; USEPA Greenacres | Not stated (undated; late 1990s) | Dollar year not stated |
+| Hydrodynamic separator | {{ v('cost_hds_usd_cfs') }} of treatment capacity | About {{ v('cost_hds_cleanout_usd_yr') }} per structure for cleaning | USEPA fact sheet | 1999 | {{ v('cost_2026_hds_usd_cfs') }}; cleaning {{ v('cost_2026_hds_cleanout_usd_yr') }} |
+
+Maintenance shares (percent of construction cost) need no conversion.
 
 Maintenance cost across practices, from one New Hampshire study that tracked labor and costs on each system, ranged
 from {{ v('cost_maint_unh_usd_ha_yr') }} of impervious cover treated (vegetated swale low, retention pond high; Houle
@@ -63,9 +75,27 @@ the least costly to build and maintain, but only where land was available.
 <div class="cr" markdown>
 
 Multiply the old cost by the ratio of a construction cost index now to the index in the source's dollar year. This page
-uses the Engineering News-Record Construction Cost Index (ENR CCI): {{ v('cost_enr_cci_2005', 'value') }} in 2005,
-{{ v('cost_enr_cci_2010', 'value') }} in 2010 and {{ v('cost_enr_cci_2026_03', 'value') }} in March 2026. A local index, recent Iowa bid prices or the Iowa DOT bid item averages
-are better where available.
+uses the Engineering News-Record Construction Cost Index (ENR CCI, 1913 = 100). The "In 2026 dollars" column in the
+cost table uses these values, rounded to 2 significant figures:
+
+| Year | ENR CCI |
+| --- | --- |
+| 1997 | {{ v('cost_enr_cci_1997', 'value') }} |
+| 1999 | {{ v('cost_enr_cci_1999', 'value') }} |
+| 2005 | {{ v('cost_enr_cci_2005', 'value') }} |
+| 2010 | {{ v('cost_enr_cci_2010', 'value') }} |
+| 2015 | {{ v('cost_enr_cci_2015', 'value') }} |
+| 2016 | {{ v('cost_enr_cci_2016', 'value') }} |
+| 2021 | {{ v('cost_enr_cci_2021', 'value') }} |
+| 2022 | {{ v('cost_enr_cci_2022', 'value') }} |
+| 2024 | {{ v('cost_enr_cci_2024', 'value') }} |
+| March 2026 (base) | {{ v('cost_enr_cci_2026_03', 'value') }} |
+
+<span class="cr">The 1997, 2015, 2016, 2021, 2022 and 2024 index values have not yet been checked against ENR's
+published index. Check them, and the 2026-dollar column, before the page is final.</span>
+
+Annual averages are used for past years. A local index, recent Iowa bid prices or the Iowa DOT bid item averages are
+better where available.
 
 <div class="calc" id="lcc-inflation" markdown="0">
   <label for="lcc-inf-cost">Cost in the source's dollar year ($)</label>
@@ -141,7 +171,7 @@ different construction and maintenance costs can be compared.
 **Discount rate: {{ v('cost_discount_rate_real_pct') }} real.** Comparing practices that do the same job is a
 cost-effectiveness analysis. Federal guidance (OMB Circular A-94, Appendix C) sets the rates for cost-effectiveness
 analysis each year from Treasury yields. The 2026 real rate for 20- and 30-year analyses is
-{{ v('cost_discount_rate_real_pct') }}. This rate is updated each year; change the value in the
+{{ v('cost_discount_rate_real_pct') }}. This manual updates the rate each year when OMB publishes new rates; change the value in the
 [design values register](../../reference/design-values.md#cost_discount_rate_real_pct) and the page and calculator
 follow. For reference, the federal rate for water resources project planning for fiscal year 2026 is
 {{ v('cost_water_resources_rate_pct') }}, and OMB's base rate for benefit-cost analysis of public investments is
@@ -164,7 +194,8 @@ follow. For reference, the federal rate for water resources project planning for
 <div class="cr" markdown>
 
 Enter costs in today's dollars. The example is a {{ v('cost_calc_example_size_sf') }} bioretention cell; replace the
-numbers with your own.
+numbers with your own. The example's major maintenance cost ({{ v('cost_calc_example_major_usd') }} every
+{{ v('cost_calc_example_major_interval_yr') }}) is an assumed example value with no Iowa source.
 
 </div>
 
@@ -209,12 +240,19 @@ happens at year 0. Annual costs and savings happen at the end of each year.
 
 <div class="cr" markdown>
 
-- Cost data are shown in the dollars of their source year and are not adjusted for inflation.
+- Cost data keep the range and dollar year of their source. Before comparing, each range is escalated to March 2026
+  dollars: source value x (ENR CCI for March 2026 / ENR CCI annual average for the dollar year), rounded to 2
+  significant figures. The index values are listed under
+  [Adjust an older cost for inflation](#adjust-an-older-cost-for-inflation). Rows with no stated dollar year are not
+  converted. Rows with an approximate dollar year ("about 2015") use that year.
+- The cost ranges are national and Minnesota data, plus a few Iowa sources, until Iowa bid tabulations and
+  maintenance records are available.
 - Construction costs in the table do not include land, design, permitting or contingency unless noted. Add
   {{ v('cost_design_contingency_pct') }} for design, permitting and contingency.
 - The calculator uses constant (today's) dollars and a real discount rate. Do not add inflation to future costs.
 - Default real discount rate: {{ v('cost_discount_rate_real_pct') }} (OMB Circular A-94 Appendix C, 2026, 20- and
-  30-year real rate). Sensitivity check: {{ v('cost_discount_rate_high_pct') }}.
+  30-year real rate). This rate is updated each year when OMB publishes new rates. Sensitivity check:
+  {{ v('cost_discount_rate_high_pct') }}.
 - Default analysis period: {{ v('cost_analysis_period_yr') }} for every option compared.
 - No salvage value is counted at the end of the analysis period.
 - Construction is paid at year 0; annual costs at the end of each year; major maintenance at the end of each interval.
@@ -223,7 +261,7 @@ happens at year 0. Annual costs and savings happen at the end of each year.
   {{ v('cost_calc_example_annual_usd') }} for routine maintenance (within the USEPA range of
   {{ v('cost_om_pct_bioretention') }} of construction cost), and
   {{ v('cost_calc_example_major_usd') }} every {{ v('cost_calc_example_major_interval_yr') }} for new mulch, the top
-  layer of media and replanting. The major maintenance figure is an estimate with no published Iowa source.
+  layer of media and replanting. The major maintenance figure is an assumed example value with no Iowa source.
 - Costs per cubic foot are per cubic foot of water quality volume or storage, as the source reports.
 
 </div>
@@ -261,7 +299,8 @@ or stormwater utility fee should cover the equivalent annual cost from the calcu
 - **Missing practices.** No current published range was found for infiltration basins, sand filter maintenance, tree
   trench maintenance, underground detention, green roofs or bioswales in Iowa.
 - **Dated sources.** Most of the national data are from 1997 to 2016. Replace them with Iowa data as it is collected.
-- **Committee decisions.** Confirm the default discount rate, analysis period and planning design lives.
+- **Iowa cost data.** The committee is asked to help collect Iowa bid tabulations and maintenance records; see the
+  two items above.
 - **Links.** Each practice's "At a glance" card and "Cost" section should link here instead of repeating numbers.
 - **Calculator.** Link it to practice sizes from the [site design and BMP calculator](../../tools/bmp-calculator.md),
   and add the winter cost-benefit comparison described on [Winter operations and low-salt design](winter.md).
@@ -307,7 +346,7 @@ or stormwater utility fee should cover the equivalent annual cost from the calcu
 - [Maintenance and ownership](maintenance.md)
 - [Choosing practices](../choosing-practices.md)
 - [Better site design and natural areas](../better-site-design.md)
-- [Soil health and soil quality restoration](../soil-health.md)
+- [Soil health and soil quality restoration](soil-health.md)
 - [Native landscaping and vegetation](../vegetation.md)
 - [Winter operations and low-salt design](winter.md)
 - [For HOA boards and property owners](../hoa-guide.md)

@@ -64,9 +64,8 @@ what shows that its stormwater standards have been met. For example:
 The full checklist for writing local ordinances and policies is on
 [For local jurisdictions](../stormwater-in-iowa/jurisdictions.md).
 
-**Include a "state and federal law" clause.** When a jurisdiction adopts or amends an ordinance or policy based on
-this manual, it should state that the standards will be enforced "to the extent allowed under state and federal
-law". Then a change in state or federal law does not force the jurisdiction to rewrite its own rules each time.
+Ordinances based on this manual should include a "state and federal law" clause; see
+[State and federal limits](../stormwater-in-iowa/jurisdictions.md#state-and-federal-limits).
 
 ## Grant programs
 
@@ -76,18 +75,10 @@ completed Excel design checklists. See [Design review checklists](../plans/check
 ## Other permits still apply
 
 Following this manual, or preparing a stormwater management plan, **does not waive or satisfy any other federal,
-state or local permit**. Owners and designers are responsible for getting every permit that applies, for example:
-
-- NPDES General Permit No. 2 coverage and a stormwater pollution prevention plan (SWPPP) for construction (see
-  [Construction and protection of practices](../planning/principles/construction.md));
-- floodplain permits;
-- dam safety permits for embankments that meet state thresholds (see
-  [Embankments, spillways and dam safety](../components/embankments.md)). Nothing in this manual waives any dam
-  safety or permitting requirement of the State of Iowa;
-- Section 404 and 401 permits for work in wetlands and streams;
-- local permits.
-
-These permits are summarized on [Regulations and permits](../stormwater-in-iowa/regulations.md).
+state or local permit**, including State of Iowa dam safety requirements. The permits that may apply are listed on
+[Regulations and permits](../stormwater-in-iowa/regulations.md); see also
+[Construction and protection of practices](../planning/principles/construction.md) and
+[Embankments, spillways and dam safety](../components/embankments.md).
 
 ## Scope
 

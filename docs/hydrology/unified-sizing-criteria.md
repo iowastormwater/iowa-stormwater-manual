@@ -41,7 +41,7 @@ Local adoption choices are on [For local jurisdictions](../stormwater-in-iowa/ju
 !!! tip "Other ways to comply"
     Some cities and counties may offer alternatives to site-by-site compliance, such as a local design storm
     of record, a city- or watershed-wide model that developers plug into, or regional facilities funded by a
-    fee in lieu. See [Alternative compliance approaches](alternative-approaches.md).
+    fee in lieu. See [Alternative compliance approaches](../stormwater-in-iowa/alternative-approaches.md).
 
 ## Why the criteria matter
 
@@ -72,7 +72,7 @@ What this means:
   days or weeks, that volume still adds to flooding. Subdrains and footing drains reduce groundwater recharge further.
 
 **Reducing runoff volume should be the first priority.** Start with [better site design](../planning/better-site-design.md)
-and [soil health](../planning/soil-health.md), then size practices for what is left.
+and [soil health](../planning/principles/soil-health.md), then size practices for what is left.
 
 ??? info "A second example from 3.01: a 20-acre site, peak rates"
 
@@ -103,7 +103,7 @@ Rev is the volume of runoff a site should keep from leaving as surface runoff. 1
 **runoff reduction**: the goal is not only groundwater recharge but using every practical method to reduce runoff
 volume. It is met by:
 
-- [Soil quality restoration](../planning/soil-health.md), with runoff from roofs and pavement directed onto the
+- [Soil quality restoration](../site-design/soil-quality-restoration.md), with runoff from roofs and pavement directed onto the
   restored open space.
 - [Rainwater harvesting and reuse](../reuse/rainwater-harvesting.md).
 - Infiltration practices, and permeable pavement with raised subdrains, that hold a set volume to soak into the
@@ -122,7 +122,7 @@ Rev\ (\text{cf}) = {{ v('rev_impervious_factor', 'value') }} \times \text{imperv
   (1.04). Whatever the local rule, designers should reduce runoff as much as they can; it is the first line of
   defense.
 - Sites, or parts of sites, with less than {{ v('sqr_min_depth_in') }} of topsoil or
-  [soil quality restoration](../planning/soil-health.md) count as {{ v('unrestored_open_space_impervious_pct') }}
+  [soil quality restoration](../site-design/soil-quality-restoration.md) count as {{ v('unrestored_open_space_impervious_pct') }}
   impervious when computing Rev. Compacted or poor soils make runoff even in small storms.
 
 ### Rules
@@ -148,7 +148,7 @@ Rev\ (\text{cf}) = {{ v('rev_impervious_factor', 'value') }} \times \text{imperv
 | Practice | Volume credited |
 | --- | --- |
 | [Rainwater harvesting and reuse](../reuse/rainwater-harvesting.md) | Volume expected to be used on site within a typical {{ v('rev_drawdown_hr') }} period |
-| [Soil quality restoration](../planning/soil-health.md) | Volume held by the restored soil |
+| [Soil quality restoration](../site-design/soil-quality-restoration.md) | Volume held by the restored soil |
 | [Bioretention](../filtration/bioretention.md), [tree trenches and planters](../filtration/planters-tree-trenches.md) | Aggregate below the subdrain that can drain into the subsoil within {{ v('rev_drawdown_hr') }}, plus water held in the voids of the soil and aggregate by internal water storage |
 | [Infiltration trenches](../infiltration/trenches.md) and [bioswales](../conveyance/bioswales.md) | Aggregate below the subdrain that can drain within {{ v('rev_drawdown_hr') }} |
 | [Permeable pavement](../infiltration/permeable-pavement.md) | Aggregate below the subdrain that can infiltrate within {{ v('rev_drawdown_hr') }} |
@@ -236,7 +236,7 @@ site. Practices that treat the WQv can typically be expected to reduce total sus
 
 How to calculate the WQv, the runoff coefficient Rv, the rule for unrestored open space, the adjusted curve number
 and the WQv peak flow are on one page: **[Water quality volume](water-quality-volume.md)**. Try the
-[WQv calculator](../tools/wqv-calculator.md).
+[Site design and BMP calculator](../tools/bmp-calculator.md).
 
 - Compliance is shown by designing practices for the WQv and showing, with calculations, how the practices together
   treat it. See [Showing compliance](#showing-compliance).
@@ -476,7 +476,7 @@ Practices work in different ways. Some are better at water quality, some have mo
 | --- | --- | --- | --- | --- | --- |
 | [Green roofs](../reuse/green-roofs.md) ¹ | Primary | Primary | Possible | Reduces | Reduces |
 | [Rainwater harvesting](../reuse/rainwater-harvesting.md) ¹ | Primary | Primary | Possible | Reduces | Reduces |
-| [Soil quality management and restoration](../planning/soil-health.md) ¹ | Primary | Primary | Reduces | Reduces | Reduces |
+| [Soil quality management and restoration](../site-design/soil-quality-restoration.md) ¹ | Primary | Primary | Reduces | Reduces | Reduces |
 | [Native landscaping](../planning/vegetation.md) ¹ | Primary | Primary | Reduces | Reduces | Reduces |
 | [Tree filter systems](../filtration/planters-tree-trenches.md) ¹ | Primary | Primary | Reduces | Reduces | Reduces |
 | [Infiltration trenches](../infiltration/trenches.md) ¹ | Primary | Primary | Possible | Reduces | Reduces |

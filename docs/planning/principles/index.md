@@ -34,7 +34,7 @@ sections, rather than in a paragraph at the end.
 
     Construction and maintenance cost ranges.
 
--   :material-sprout: **[Soil health](../soil-health.md)** and **[native vegetation](../vegetation.md)**
+-   :material-sprout: **[Soil health](soil-health.md)** and **[native vegetation](../vegetation.md)**
 
     Soil quality restoration and zone-based native planting.
 

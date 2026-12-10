@@ -17,7 +17,7 @@ Use this page to:
   swales and bioswales.
 
 The criterion itself, and how to show a site meets it, are on [Unified Sizing Criteria](unified-sizing-criteria.md).
-Try the [WQv calculator](../tools/wqv-calculator.md).
+Try the [Site design and BMP calculator](../tools/bmp-calculator.md).
 
 !!! abstract "At a glance"
 
@@ -55,7 +55,7 @@ written as a percentage (for 73% impervious, \( I = 73 \)).
 
 Open spaces with compacted soil or too little organic matter to grow good vegetation without heavy watering make
 runoff even in small storms. So **areas without at least {{ v('sqr_min_depth_in') }} of topsoil or
-[soil quality restoration](../planning/soil-health.md) count as {{ v('unrestored_open_space_impervious_pct') }}
+[soil quality restoration](../site-design/soil-quality-restoration.md) count as {{ v('unrestored_open_space_impervious_pct') }}
 impervious**:
 
 \[
@@ -248,8 +248,8 @@ Unified Sizing Criteria.**
 ## Related pages
 
 - [Unified Sizing Criteria](unified-sizing-criteria.md): all five criteria and how to show compliance
-- [WQv calculator](../tools/wqv-calculator.md)
-- [Soil health and soil quality restoration](../planning/soil-health.md)
+- [Site design and BMP calculator](../tools/bmp-calculator.md)
+- [Soil quality restoration](../site-design/soil-quality-restoration.md)
 - [Credits for site design](credits.md)
 - [Curve number and TR-55](curve-number-tr55.md)
 - [Flow splitters and diversions](../components/flow-splitters.md)

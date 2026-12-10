@@ -76,7 +76,7 @@ helps designers, city staff and developers decide when infiltration fits and whi
     [Underdrains, aggregates and media](../components/underdrains-media.md);
     [Larger storms and changing rainfall](../planning/principles/larger-storms.md);
     [Construction and protection](../planning/principles/construction.md);
-    [Soil health and soil quality restoration](../planning/soil-health.md).
+    [Soil quality restoration](../site-design/soil-quality-restoration.md).
 
     **2009 rules replaced or dropped:** 25 ft from buildings, slopes and pavement; 100 ft from wells
     and bridges; no fill; slopes under 15%. Rawls 1982 rates (sand 8.27, loam 0.52, silt loam 0.27,

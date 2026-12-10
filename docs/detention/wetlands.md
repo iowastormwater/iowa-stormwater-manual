@@ -317,7 +317,7 @@ topography as follows. <span class="em em-essential">Essential</span>
 - **Safety bench:** around every deep pool, provide a bench 0 to {{ v('dx_wetland_bench_depth_ft') }} deep and at
   least {{ v('safety_bench_width_ft') }} wide. <span class="em em-target">Target</span>
 - Show contours at {{ v('dx_wetland_contour_interval_ft') }} intervals on grading plans.
-- Where a liner is needed, place topsoil or [soil quality restoration](../planning/soil-health.md) carefully in a layer
+- Where a liner is needed, place topsoil or [soil quality restoration](../site-design/soil-quality-restoration.md) carefully in a layer
   over the liner outside the deep pool.
 - Build microtopography with low-ground-pressure equipment (tracks preferred over tires) to avoid over-compaction.
   Roughen the surface, restore soil quality and prepare the seedbed outside the deep pool.
@@ -419,7 +419,7 @@ separate WQv outlet is needed. It also assumes evapotranspiration is **not** cou
    WQv. Dam safety is checked in step 8.
 3. **Compute runoff volumes and allowable release rates.**
     1. **WQv:** see [Water quality volume](../hydrology/water-quality-volume.md). Open space with less than
-       {{ v('sqr_min_depth_in') }} of [soil quality restoration](../planning/soil-health.md) counts as
+       {{ v('sqr_min_depth_in') }} of [soil quality restoration](../site-design/soil-quality-restoration.md) counts as
        {{ v('unrestored_open_space_impervious_pct') }} impervious. If any WQv is held as extended detention, also
        find the WQv peak with the adjusted curve number.
     2. **CPv and larger storms:** build [TR-55](../hydrology/curve-number-tr55.md) models for natural, existing and

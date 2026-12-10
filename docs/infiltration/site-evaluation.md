@@ -155,7 +155,7 @@ factor above, govern final design.
 
 - [Infiltration overview](index.md)
 - [Groundwater protection](../planning/principles/groundwater.md)
-- [Soil health and soil quality restoration](../planning/soil-health.md)
+- [Soil quality restoration](../site-design/soil-quality-restoration.md)
 - [Permeable pavement](permeable-pavement.md) (source of the adopted values)
 - [Design values register](../reference/design-values.md) and [Contradictions register](../reference/contradictions.md)
 

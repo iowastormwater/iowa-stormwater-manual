@@ -8,6 +8,23 @@ selection tool will go here.
     updated section will cover. Where the old text conflicts with a current chapter, the current
     chapter governs.
 
+## Practices by function
+
+- [Site design practices](../site-design/index.md): soil quality restoration, natural areas (including timber stand
+  improvement), trees and impervious area disconnection. Listed first because runoff they prevent needs no practice
+  downstream.
+- [Pretreatment](../pretreatment/index.md): grass swales, filter strips, forebays, hydrodynamic separators and catch
+  basin sumps.
+- [Conveyance](../conveyance/index.md): regenerative conveyance, bioswales and open channels.
+- [Infiltration](../infiltration/index.md): trenches, basins and permeable pavement.
+- [Biofiltration and filtration](../filtration/index.md): rain gardens, bioretention, planters and tree trenches, sand
+  and media filters, and manufactured filter systems.
+- [Storage and detention](../detention/index.md): dry detention, wet ponds, wetlands, underground detention and
+  retrofits.
+- [Capture and reuse](../reuse/index.md): green roofs and rainwater harvesting.
+- [Shared design components](../components/index.md): hydraulics, outlets, flow splitters and other parts used by
+  many practices.
+
 ## Proposed outline
 
 1. **How practices work**: the eight removal processes in a short table, and why the manual credits
@@ -69,7 +86,7 @@ selection tool will go here.
     - [Pretreatment](../pretreatment/index.md), [conveyance](../conveyance/index.md),
       [infiltration](../infiltration/index.md), [filtration](../filtration/index.md),
       [storage and detention](../detention/index.md), [reuse](../reuse/index.md), plus
-      [soil health](soil-health.md), [better site design](better-site-design.md) and
+      [soil health](principles/soil-health.md), [better site design](better-site-design.md) and
       [native vegetation](vegetation.md).
     - The Georgia list includes practices not in this manual (organic filters, submerged gravel
       wetlands, alum treatment) and omits current ones (pretreatment, bioswales, permeable pavement,
@@ -130,7 +147,6 @@ selection tool will go here.
 
 ## Related pages
 
-- [Practices by function](../practices/index.md)
 - [Credits for site design](../hydrology/credits.md)
 - [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
 - [Flow splitters](../components/flow-splitters.md)

@@ -2,7 +2,8 @@
 
 Look up NOAA Atlas 14 rainfall depths for any Iowa county: every duration from 5 minutes to 60 days,
 for storms from the 1-year to the 1,000-year. The storms used by the
-[Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md) are highlighted.
+[Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md) are highlighted. How design rainfall is chosen
+and used is on [Iowa design rainfall](../hydrology/rainfall.md).
 
 <div class="calc rain" id="rain-tool" markdown="0">
   <label for="rain-county">County</label>

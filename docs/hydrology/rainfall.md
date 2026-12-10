@@ -3,6 +3,10 @@
 Design rainfall depths and intensities for every page and calculator in the manual. Designers look
 up the storm they must design for; reviewers check the numbers.
 
+!!! tip "Look up current rainfall depths"
+    Use the [Iowa design rainfall lookup](../tools/rainfall.md) for NOAA Atlas 14 depths for any Iowa county. The
+    tables in the old text below have known errors.
+
 !!! warning "Not yet updated"
     This section still relies on the old text (2.02; data from 2013-2015, re-issued 2023). The
     proposed outline below shows what the updated section will cover. Where the old text conflicts

@@ -199,7 +199,7 @@ No sizing procedure is given for intake inserts. They depend on the manufacturer
     quality restoration (or existing soil quality).
 2. **Find the pretreatment volume.**
     1. Calculate the WQv for that area. See [Water quality volume](../hydrology/water-quality-volume.md). Areas with
-       less than {{ v('sqr_min_depth_in') }} of topsoil (or equivalent [soil quality restoration](../planning/soil-health.md))
+       less than {{ v('sqr_min_depth_in') }} of topsoil (or equivalent [soil quality restoration](../site-design/soil-quality-restoration.md))
        count as {{ v('unrestored_open_space_impervious_pct') }} impervious.
     2. Multiply by the target share from [Storage volume](#storage-volume): {{ v('cbs_volume_pct_ponds') }} ahead of
        basins and wetlands, or {{ v('cbs_volume_pct_small_infiltration') }} ahead of small infiltration practices.

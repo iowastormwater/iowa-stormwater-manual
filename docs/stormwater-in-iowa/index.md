@@ -62,7 +62,7 @@ as well as design engineers.
     - Use the Iowa example from 1.04 (guidelines #2 and #4, 2024) as the centerpiece: the same site as
       native prairie/meadow, row crop and developed land, for the {{ v('wq_rainfall_in') }} storm and
       the {{ v('rainfall_24hr_100yr_central_in') }} 100-year storm (central Iowa, NOAA Atlas 14).
-    - Link [soil health](../planning/soil-health.md) for compacted urban soils.
+    - Link [soil health](../planning/principles/soil-health.md) for compacted urban soils.
     - Add the 1.04 photo gallery of Iowa stream erosion case studies.
 
     **Pollutants**

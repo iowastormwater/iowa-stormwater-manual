@@ -134,7 +134,7 @@ behind the site design credits and the BMP comparison calculator.
 - [Unified Sizing Criteria](unified-sizing-criteria.md)
 - [Modeling software](modeling-software.md)
 - [Runoff hydrographs](hydrographs.md)
-- [Soil health and soil quality restoration](../planning/soil-health.md)
+- [Soil quality restoration](../site-design/soil-quality-restoration.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

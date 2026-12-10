@@ -13,7 +13,7 @@ Guidance for planning, designing, building and maintaining stormwater practices 
 
 <div class="iswmm-hero__actions">
 <label class="md-button md-button--primary iswmm-hero__search" for="__search">Search the manual</label>
-<a class="md-button iswmm-hero__btn" href="practices/">Browse practices</a>
+<a class="md-button iswmm-hero__btn" href="planning/choosing-practices/">Browse practices</a>
 <a class="md-button iswmm-hero__btn" href="hydrology/unified-sizing-criteria/">Sizing criteria</a>
 </div>
 
@@ -53,7 +53,7 @@ Guidance for planning, designing, building and maintaining stormwater practices 
 
     Siting, design criteria, sizing, construction and maintenance for each practice.
 
-    [:octicons-arrow-right-24: Practices by function](practices/index.md)
+    [:octicons-arrow-right-24: Practices by function](planning/choosing-practices.md#practices-by-function)
 
 -   :material-file-document-check-outline:{ .lg } **Prepare or review a plan**
 
@@ -119,7 +119,7 @@ Guidance for planning, designing, building and maintaining stormwater practices 
 <div class="iswmm-principles" markdown>
 
 [:material-snowflake: Winter and low-salt design](planning/principles/winter.md){ .iswmm-chip }
-[:material-shovel: Soil health](planning/soil-health.md){ .iswmm-chip }
+[:material-shovel: Soil health](planning/principles/soil-health.md){ .iswmm-chip }
 [:material-flower-tulip-outline: Native vegetation](planning/vegetation.md){ .iswmm-chip }
 [:material-wrench-outline: Maintenance and ownership](planning/principles/maintenance.md){ .iswmm-chip }
 [:material-excavator: Construction](planning/principles/construction.md){ .iswmm-chip }

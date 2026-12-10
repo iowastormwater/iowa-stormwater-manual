@@ -64,7 +64,7 @@ planners use this page at the layout stage; councils use it to see why site desi
 
     - Trees and woods today get credit only through the woods CN. Credits to add: SQR, preserved
       natural areas, trees, disconnection, conservation design. Link
-      [soil health](../planning/soil-health.md) and [better site design](../planning/better-site-design.md).
+      [soil health](../planning/principles/soil-health.md) and [better site design](../planning/better-site-design.md).
 
     <span class="cr">**Winter** :material-snowflake:</span>
 
@@ -83,7 +83,7 @@ planners use this page at the layout stage; councils use it to see why site desi
 - [Credits for site design](credits.md)
 - [Curve number and TR-55](curve-number-tr55.md)
 - [Better site design and natural areas](../planning/better-site-design.md)
-- [Soil health and soil quality restoration](../planning/soil-health.md)
+- [Soil quality restoration](../site-design/soil-quality-restoration.md)
 - [Unified Sizing Criteria](unified-sizing-criteria.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->

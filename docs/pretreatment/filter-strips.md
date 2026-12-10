@@ -11,7 +11,7 @@ and lets some of it soak in.
 
 Filter strips are used as pretreatment upstream of other practices, at the edge of small paved areas, below roof
 downspouts (with a level spreader), and as lawn buffers around stormwater ponds and wetlands. With
-[soil quality restoration](../planning/soil-health.md), a filter strip can also treat part of the water quality volume
+[soil quality restoration](../site-design/soil-quality-restoration.md), a filter strip can also treat part of the water quality volume
 for the pavement draining to it.
 
 <figure markdown>
@@ -207,7 +207,7 @@ often. See [Underdrains, aggregates and media](../components/underdrains-media.m
 
 Soil quality restoration (SQR) can help meet the WQv where runoff from adjacent pavement spreads evenly across an area
 with restored soil of the right depth and organic matter content. The conditions in
-[Soil health and soil quality restoration](../planning/soil-health.md) must be met, including:
+[Soil quality restoration](../site-design/soil-quality-restoration.md) must be met, including:
 <span class="em em-essential">Essential</span>
 
 - Runoff spreads evenly as sheet flow across the area, so it can soak into the soil.
@@ -376,7 +376,7 @@ Items specific to filter strips:
 - Any underdrain is the specified material and perforation type and is installed properly.
 - The strip is graded to the planned dimensions, location and elevations, and is level across the slope.
 - Soil quality restoration, surface roughening and seedbed preparation are complete before seeding. Where the strip
-  earns SQR credit, the soil is verified as required on the [soil health page](../planning/soil-health.md).
+  earns SQR credit, the soil is verified as required on the [soil quality restoration page](../site-design/soil-quality-restoration.md).
 
 **As-built records**
 

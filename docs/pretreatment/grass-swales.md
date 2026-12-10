@@ -37,7 +37,7 @@ connected. Pair them with other practices as needed to meet the site's water qua
 - **Rear-yard swales in residential areas, within an easement.** Impervious cover in these areas is generally less
   than {{ v('pt_swale_rear_yard_imp_max_pct') }} of the drainage area, and roofs and patios usually drain across lawn
   and landscaping before reaching the swale. <span class="em em-target">Target</span>
-    - Use a swale for pretreatment where [soil quality restoration](../planning/soil-health.md) (SQR) is not already
+    - Use a swale for pretreatment where [soil quality restoration](../site-design/soil-quality-restoration.md) (SQR) is not already
       planned to meet the WQv in the drainage area. SQR used to meet the WQv may already satisfy the need for
       pretreatment in the area where it is applied.
 - **Commercial and industrial areas:** the total impervious cover draining to the swale should not exceed
@@ -438,7 +438,7 @@ see [Cost and life-cycle](../planning/principles/cost.md).
   [Sizing and credit](index.md#sizing-and-credit).
 - **Other Unified Sizing Criteria elements:** none.
 - **Soil quality restoration** in the drainage area can earn WQv credit on its own; see
-  [Soil health and soil quality restoration](../planning/soil-health.md).
+  [Soil quality restoration](../site-design/soil-quality-restoration.md).
 
 ## Design checklist
 

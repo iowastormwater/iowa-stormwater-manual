@@ -5,7 +5,6 @@ the text, so a number is never entered in two places.
 
 | Tool | Status |
 | --- | --- |
-| [WQv calculator](wqv-calculator.md) | Demo |
 | [Iowa design rainfall lookup](rainfall.md) | Available (NOAA Atlas 14 by county) |
 | Unified Sizing Criteria suite (Rev, WQv, CPv, allowable release) | Planned |
 | [Topsoil management plan](topsoil-management-plan.md) | Available: guidance, printable form and Word download |

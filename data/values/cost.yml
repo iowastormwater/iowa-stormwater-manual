@@ -1,6 +1,9 @@
 # Cost and life-cycle values (page 3.6.7, docs/planning/principles/cost.md).
-# Published cost data are shown in the dollars of the year the source reports; nothing here is
-# inflation-adjusted. All values are proposed: none come from the original manual.
+# Published cost data are kept in the dollars of the year the source reports. The "In 2026 dollars"
+# values (cost_2026_*) are those ranges escalated with the ENR Construction Cost Index:
+# value x (CCI March 2026 / CCI annual average of the dollar year), rounded to 2 significant figures.
+# If an index value or a source range changes, recompute the matching cost_2026_* value.
+# All values are proposed: none come from the original manual.
 
 # ---------- Life-cycle method defaults (calculator) ----------
 - id: cost_discount_rate_real_pct
@@ -11,7 +14,7 @@
   status: proposed
   applies_to: ['3.6.7']
   source: "OMB Memorandum M-26-09, 2026 Discount Rates for OMB Circular No. A-94 (Mar. 2026), Appendix C real interest rates (not in the original manual)"
-  notes: "Appendix C real Treasury rates are the federal rates for cost-effectiveness analysis, which is what a comparison of practices that do the same job is. 2026 real rates: 3-yr 1.1%, 5-yr 1.3%, 7-yr 1.4%, 10-yr 1.6%, 20-yr 2.0%, 30-yr 2.0%. 2025 30-yr real rate was 2.3%. Update each year when OMB publishes new rates."
+  notes: "Adopted by the project lead 2026-12-10 (with the 7% check). Appendix C real Treasury rates are the federal rates for cost-effectiveness analysis, which is what a comparison of practices that do the same job is. 2026 real rates: 3-yr 1.1%, 5-yr 1.3%, 7-yr 1.4%, 10-yr 1.6%, 20-yr 2.0%, 30-yr 2.0%. 2025 30-yr real rate was 2.3%. Update each year when OMB publishes new rates."
 
 - id: cost_discount_rate_high_pct
   name: Higher real discount rate used as a sensitivity check (OMB Circular A-94, 1992 base-case rate for benefit-cost analysis)
@@ -41,7 +44,7 @@
   status: proposed
   applies_to: ['3.6.7']
   source: "Proposed (not in the original manual). Matches the longest OMB Appendix C maturity and falls inside the 20- to 50-year design lives used in published stormwater life-cycle studies."
-  notes: "Use the same period for every option being compared. Practices with a shorter life get a major rebuild inside the period."
+  notes: "Adopted by the project lead 2026-12-10. Use the same period for every option being compared. Practices with a shorter life get a major rebuild inside the period."
 
 - id: cost_design_contingency_pct
   name: Allowance for design, permitting and contingency added to construction cost
@@ -84,7 +87,7 @@
   units: $
   status: proposed
   applies_to: ['3.6.7']
-  source: Example only (about 20% of construction cost; no published Iowa figure)
+  source: Example only (about 20% of construction cost). Assumed example value; no Iowa source.
 - id: cost_calc_example_major_interval_yr
   name: Calculator example - interval between major maintenance events
   group: Cost - calculator example
@@ -330,6 +333,62 @@
   notes: "One New Hampshire parking lot over several winters. Pervious concrete did not show the same savings in that study."
 
 # ---------- Cost indexes ----------
+- id: cost_enr_cci_1997
+  name: ENR Construction Cost Index, 1997 annual average (1913 = 100)
+  group: Cost - indexes
+  value: 5826
+  units: ''
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "ENR Construction Cost Index history (annual average). Not checked against ENR in this session (enr.com was not reachable); confirm before final."
+- id: cost_enr_cci_1999
+  name: ENR Construction Cost Index, 1999 annual average (1913 = 100)
+  group: Cost - indexes
+  value: 6059
+  units: ''
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Engineering News-Record, Construction Cost Index history (1999 annual average 6,059)"
+- id: cost_enr_cci_2015
+  name: ENR Construction Cost Index, 2015 annual average (1913 = 100)
+  group: Cost - indexes
+  value: 10035
+  units: ''
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "ENR Construction Cost Index history (annual average). Not checked against ENR in this session (enr.com was not reachable); confirm before final."
+- id: cost_enr_cci_2016
+  name: ENR Construction Cost Index, 2016 annual average (1913 = 100)
+  group: Cost - indexes
+  value: 10338
+  units: ''
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "ENR Construction Cost Index history (annual average). Not checked against ENR in this session (enr.com was not reachable); confirm before final."
+- id: cost_enr_cci_2021
+  name: ENR Construction Cost Index, 2021 annual average (1913 = 100)
+  group: Cost - indexes
+  value: 12133
+  units: ''
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "ENR Construction Cost Index history (annual average). Not checked against ENR in this session (enr.com was not reachable); confirm before final."
+- id: cost_enr_cci_2022
+  name: ENR Construction Cost Index, 2022 annual average (1913 = 100)
+  group: Cost - indexes
+  value: 13006
+  units: ''
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "ENR Construction Cost Index history (annual average). Not checked against ENR in this session (enr.com was not reachable); confirm before final."
+- id: cost_enr_cci_2024
+  name: ENR Construction Cost Index, 2024 annual average (1913 = 100)
+  group: Cost - indexes
+  value: 13515
+  units: ''
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "ENR Construction Cost Index history (annual average). Not checked against ENR in this session (enr.com was not reachable); confirm before final."
 - id: cost_enr_cci_2005
   name: ENR Construction Cost Index, 2005 annual average (1913 = 100)
   group: Cost - indexes
@@ -354,6 +413,146 @@
   status: proposed
   applies_to: ['3.6.7']
   source: "Engineering News-Record, March 2026 cost indexes (14,156.75)"
+
+# ---------- Published costs escalated to 2026 dollars (ENR CCI) ----------
+# Each value = source value x (cost_enr_cci_2026_03 / cost_enr_cci_<dollar year>), 2 significant figures.
+# Rows whose dollar year is not stated are not converted.
+- id: cost_2026_raingarden_basic_usd_sf
+  name: Cost of basic residential rain garden, escalated from 2021 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "4.7-12"
+  units: $/sf
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: cost_raingarden_basic_usd_sf x cost_enr_cci_2026_03 / cost_enr_cci_2021"
+- id: cost_2026_raingarden_enhanced_usd_sf
+  name: Cost of enhanced rain garden, escalated from 2021 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "12-23"
+  units: $/sf
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: cost_raingarden_enhanced_usd_sf x cost_enr_cci_2026_03 / cost_enr_cci_2021"
+- id: cost_2026_bioretention_usd_cf
+  name: Cost of bioretention per cubic foot of WQv (estimator models), escalated from 2010 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "16-18"
+  units: $/cf
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: cost_bioretention_usd_cf x cost_enr_cci_2026_03 / cost_enr_cci_2010"
+- id: cost_2026_maint_unh_bioretention_usd_ac_yr
+  name: Cost of annual bioretention maintenance per acre of impervious cover treated, escalated from 2016 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "2,500"
+  units: $/ac/yr
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: cost_maint_unh_bioretention_usd_ac_yr x cost_enr_cci_2026_03 / cost_enr_cci_2016"
+- id: cost_2026_permeable_iowacity_usd_sf
+  name: Cost of permeable paver system, Iowa City study, escalated from 2015 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "14-17"
+  units: $/sf
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: cost_permeable_iowacity_usd_sf x cost_enr_cci_2026_03 / cost_enr_cci_2015"
+- id: cost_2026_infil_trench_usd_cf
+  name: Cost of infiltration trenches per cubic foot of WQv, escalated from 2010 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "10-18"
+  units: $/cf
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: cost_infil_trench_usd_cf x cost_enr_cci_2026_03 / cost_enr_cci_2010"
+- id: cost_2026_sand_filter_usd_cf
+  name: Cost of sand filters per cubic foot of WQv, escalated from 2010 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "5.5-27"
+  units: $/cf
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: cost_sand_filter_usd_cf x cost_enr_cci_2026_03 / cost_enr_cci_2010"
+- id: cost_2026_wet_pond_usd_cf
+  name: Cost of wet ponds per cubic foot of WQv, escalated from 2010 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "0.48-6.0"
+  units: $/cf
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: cost_wet_pond_usd_cf x cost_enr_cci_2026_03 / cost_enr_cci_2010"
+- id: cost_2026_dry_pond_usd_cf
+  name: Cost of dry detention per cubic foot of storage, escalated from 2010 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "0.48-8.0"
+  units: $/cf
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: cost_dry_pond_usd_cf x cost_enr_cci_2026_03 / cost_enr_cci_2010"
+- id: cost_2026_wetland_usd_cf
+  name: Cost of constructed wetlands per cubic foot of WQv, escalated from 2010 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "0.32-3.9"
+  units: $/cf
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: cost_wetland_usd_cf x cost_enr_cci_2026_03 / cost_enr_cci_2010"
+- id: cost_2026_swale_usd_sf
+  name: Cost of grass swale, escalated from 1997 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "1.2"
+  units: $/sf
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: cost_swale_usd_sf x cost_enr_cci_2026_03 / cost_enr_cci_1997"
+- id: cost_2026_filter_strip_usd_sf
+  name: Cost of filter strip, escalated from 1997 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "0-3.2"
+  units: $/sf
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: cost_filter_strip_usd_sf x cost_enr_cci_2026_03 / cost_enr_cci_1997"
+- id: cost_2026_cistern_usd_gal
+  name: Cost of rainwater harvesting storage, escalated from 2016 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "2.0"
+  units: $/gal
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: cost_cistern_usd_gal x cost_enr_cci_2026_03 / cost_enr_cci_2016"
+- id: cost_2026_sqr_usd_sf
+  name: Cost of soil quality restoration (Method 8), escalated from 2022 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "0.23"
+  units: $/sf
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: sd_sqr_m8_cost_per_sf x cost_enr_cci_2026_03 / cost_enr_cci_2022"
+- id: cost_2026_seed_mix_usd_ac
+  name: Cost of native seed mix, escalated from 2024 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "730-890"
+  units: $/ac
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: veg_mix_cost_range_usd_ac x cost_enr_cci_2026_03 / cost_enr_cci_2024"
+- id: cost_2026_hds_usd_cfs
+  name: Cost of hydrodynamic separators per cfs of treatment capacity, escalated from 1999 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "5,400-17,000"
+  units: $/cfs
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: cost_hds_usd_cfs x cost_enr_cci_2026_03 / cost_enr_cci_1999"
+- id: cost_2026_hds_cleanout_usd_yr
+  name: Cost of hydrodynamic separator cleaning per structure, escalated from 1999 to 2026 dollars with the ENR CCI
+  group: Cost - 2026 dollars
+  value: "2,300"
+  units: $/yr
+  status: proposed
+  applies_to: ['3.6.7']
+  source: "Calculated: cost_hds_cleanout_usd_yr x cost_enr_cci_2026_03 / cost_enr_cci_1999"
 
 # ---------- Planning design lives (before a major rebuild) ----------
 - id: cost_life_vegetated_yr

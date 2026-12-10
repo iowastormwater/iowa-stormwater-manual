@@ -1,6 +1,6 @@
 # Alternative compliance approaches
 
-The [Unified Sizing Criteria](unified-sizing-criteria.md) are written for the most common case: each
+The [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md) are written for the most common case: each
 site manages its own runoff with practices on the site, sized for standard design storms. Some
 cities and counties may want to offer other ways to meet the same goals. Below are options
 a local jurisdiction may choose to offer. None is required by this manual. Whether an
@@ -26,7 +26,7 @@ option is available, and how it works, depends on the city or county.
 
 A **design storm of record** is an actual historical storm, usually one that caused local flooding,
 used as an additional design check. It does not replace the standard NOAA Atlas 14 design storms
-used for the [Unified Sizing Criteria](unified-sizing-criteria.md); it adds a local, recognizable
+used for the [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md); it adds a local, recognizable
 event to them.
 
 Content to develop:
@@ -38,7 +38,7 @@ Content to develop:
   distribution, the area it covered, and how its depth compares with Atlas 14 depths (its
   approximate return period). Document the source data so every designer uses the same storm.
 - **How designers use it:** typically as a check on overflow paths, freeboard and the
-  [extreme flood](unified-sizing-criteria.md) protection (Qf) element, not as a sizing storm for water quality
+  [extreme flood](../hydrology/unified-sizing-criteria.md) protection (Qf) element, not as a sizing storm for water quality
   or channel protection.
 - **Relationship to changing rainfall:** a storm of record can show that design storms are being
   exceeded in practice; link to [Larger storms and changing rainfall](../planning/principles/larger-storms.md).
@@ -55,20 +55,20 @@ site to the city's model, and the model shows the effect on the whole system.
 
 Content to develop:
 
-- **What it replaces:** the site-by-site [downstream hydrologic assessment](downstream-assessment.md)
+- **What it replaces:** the site-by-site [downstream hydrologic assessment](../hydrology/downstream-assessment.md)
   (the ten-percent rule), and in some cases the choice of release rates, which the model can set by
   subwatershed based on downstream capacity.
 - **Benefits:** shows cumulative effects of many developments, finds where detention helps or hurts
   (timing of peaks), lets the city plan regional practices, and gives consistent answers to every
   applicant.
 - **What the city needs:** a model custodian; software and version (for example HEC-HMS, SWMM,
-  PCSWMM, ICPR or similar; see [Modeling software](modeling-software.md)); calibration data; an
+  PCSWMM, ICPR or similar; see [Modeling software](../hydrology/modeling-software.md)); calibration data; an
   update cycle; data and submittal standards (subcatchment format, curve numbers, time of
   concentration method, rainfall); and a policy on who pays for model runs.
 - **What the developer submits:** site subcatchments and practices in the model's format, and the
   model results showing the required performance at specified points.
 - **Limits:** a model shows peak flows and volumes; it does not replace on-site
-  [water quality volume](water-quality-volume.md) and channel protection practices unless the city's
+  [water quality volume](../hydrology/water-quality-volume.md) and channel protection practices unless the city's
   policy says so.
 
 ## Regional facilities and fee in lieu
@@ -103,7 +103,7 @@ Content to develop:
 - **Stormwater utility credits:** reduced utility fees for properties that manage runoff on site.
 - **Waivers:** 1.04 lets a jurisdiction waive channel protection where a site discharges directly to
   a lake, and relax flood control where downstream capacity allows, based on a downstream analysis.
-  See [For local jurisdictions](../stormwater-in-iowa/jurisdictions.md).
+  See [For local jurisdictions](jurisdictions.md).
 
 ## How a city or county sets up an option
 
@@ -114,9 +114,9 @@ Content to develop:
 
 ## Related pages
 
-- [Unified Sizing Criteria](unified-sizing-criteria.md)
-- [Downstream hydrologic assessment](downstream-assessment.md)
-- [Off-site flow](offsite-flow.md)
-- [For local jurisdictions](../stormwater-in-iowa/jurisdictions.md)
-- [Credits for site design](credits.md)
-- [Modeling software](modeling-software.md)
+- [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
+- [Downstream hydrologic assessment](../hydrology/downstream-assessment.md)
+- [Off-site flow](../hydrology/offsite-flow.md)
+- [For local jurisdictions](jurisdictions.md)
+- [Credits for site design](../hydrology/credits.md)
+- [Modeling software](../hydrology/modeling-software.md)

@@ -17,6 +17,21 @@ Updated at the end of every session.
   restoration because it is cheaper and reduces downstream practices; the tool should make that visible.
   (Lead, 2026-12-10)
 
+## 2026-12-10 (night): structure round 1; rain gardens follow the 2021 Iowa guide
+
+- Structure round 1 done and logged on docs/review/structure-changes.md: redirects plugin (mkdocs-redirects 1.2.2,
+  pinned; 1.2.3 pulls in properdocs), anchor checks in the build, retired pages kept in docs/archive/ with a notice
+  and a redirect (WQv demo calculator, page status, practices hub, old soil health page), new principle page
+  planning/principles/soil-health.md, alternative approaches moved to stormwater-in-iowa/, About under Home,
+  city/county group and HOA guide in Stormwater in Iowa, credits relabeled draft, legal status trimmed.
+- Rain gardens: soil test and sizing table follow the 2021 Iowa guide (12/24 h readings averaged, repeat fill,
+  21/14/10% and 10/7/5% sizing). A 2026 reprint exists on Box (not read; Box downloads blocked).
+- Cost: 2026-dollar column; Iowa cost data is a major committee item; several ENR index values unverified (flagged).
+- Coralville requirements verified (scratchpad notes); open questions for city staff listed in the lead summary.
+- Next (Day 2): restructure round 2, winter Q&A questions, Coralville jurisdiction preset prototype.
+- Open questions from round 1: retitle the proprietary filters page heading too? Old 7.03 points to soil quality
+  restoration (OK?). Move the HOA guide file to stormwater-in-iowa/ with a redirect?
+
 ## 2026-12-10 (evening): lead's materials; more decisions
 
 - New pages: stormwater-in-iowa/city-gi-program.md (from the lead's city GI planning guide, city unnamed),

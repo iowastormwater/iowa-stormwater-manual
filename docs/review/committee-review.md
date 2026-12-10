@@ -21,5 +21,13 @@ These need a decision by the full committee before the manual is final.
 | Item | Why it matters | Where |
 | --- | --- | --- |
 | Rainwater reuse credit ([C-065](../reference/contradictions.md#c-065)) | 6.03 (2025) credits reuse from a multi-year daily simulation; 3.01 (2019) has no reuse credit. The committee needs to decide whether 6.03's method is the official credit and how it fits the Unified Sizing Criteria. The calculator uses 6.03's formula when simulation results are entered, and a one-storm screening estimate otherwise. | [Rainwater harvesting](../reuse/rainwater-harvesting.md#credit-toward-the-unified-sizing-criteria), [Calculator methods](../tools/calculator-methods.md#rainwater-reuse) |
+| Iowa cost data | The cost ranges on the cost page are national and Minnesota data, many 10 to 25 years old. Iowa bid tabulations and maintenance records are needed before the ranges can be used with confidence for Iowa projects. The committee is asked to help collect them. | [Cost and life-cycle](../planning/principles/cost.md#cost-ranges-by-practice) |
+
+## Other discussion items
+
+| Item | Question | Where |
+| --- | --- | --- |
+| Rain garden soil test safety factor | Should the homeowner soil test rate be divided by a safety factor before sizing? The page follows the Iowa rain garden guide, which does not divide it. Small test holes tend to read faster than the soil under a whole garden. | [Rain gardens](../filtration/rain-gardens.md#simple-soil-test) |
+| Shallow rain gardens on slow soils | Should shallow rain gardens be allowed on soils that drain 0.25 to 0.5 in/hr? The page follows the Iowa guide minimum of 0.5 in/hr. | [Rain gardens](../filtration/rain-gardens.md#simple-soil-test) |
 
 {{ committee_review_register() }}

@@ -6,7 +6,7 @@ lists each credit rule, where it is stated, whether it is current or proposed, a
 explains it. The [Site design and BMP calculator](../tools/bmp-calculator.md) applies the same
 rules.
 
-!!! warning "Not yet updated"
+!!! note "Draft"
     No current chapter gathers the credit rules. Today they are spread across 3.01, 5.03, 7.03, 7.04,
     6.03 and the IDALS design spreadsheets, and some exist only in spreadsheet formulas. The methods
     for natural areas, timber stand improvement, planted and preserved trees and disconnection are new. They are on the

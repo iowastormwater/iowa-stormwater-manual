@@ -1,7 +1,11 @@
 # WQv calculator (demo)
 
+!!! info "Retired page"
+    Retired from the menu on 2026-12-10. Its content now lives on [Site design and BMP calculator](../../tools/bmp-calculator.md). Kept here for the committee's review; it can be restored.
+    See [Structure changes](../../review/structure-changes.md).
+
 This demo calculates the water quality volume (WQv) for a site. It reads its numbers from the
-[design values register](../reference/design-values.md), as the text does, so a change to the water
+[design values register](../../reference/design-values.md), as the text does, so a change to the water
 quality storm depth there updates this calculator and every page.
 
 {{ values_json('wq_rainfall_in', 'rv_intercept', 'rv_slope', 'unrestored_open_space_impervious_pct', 'sqr_min_depth_in') }}

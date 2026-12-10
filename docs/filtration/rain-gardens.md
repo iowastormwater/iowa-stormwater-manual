@@ -44,12 +44,11 @@ method.
 
 A rain garden works only if water soaks into the soil under it within about a day. This test checks
 that by timing how fast water drains from a hole dug where the garden will go. It is the percolation
-test in the Iowa rain garden guide, with a presoak and a measured reading added.
+test in the Iowa Rain Garden Design & Installation Guide (ISWEP, 3rd edition, 2021).
 
 **When to test.** Test between spring thaw and fall freeze-up, on a day without rain.
 :material-snowflake: **Winter:** Do not test frozen or partly frozen soil; frozen soil gives a false
-fail. Wait until the ground has thawed all the way down. Do not test where snow has been piled. If
-the soil is very dry after a drought, the presoak in step 4 matters more; do not skip it.
+fail. Wait until the ground has thawed all the way down. Do not test where snow has been piled.
 
 **You need** a shovel or clamshell posthole digger, a ruler or tape measure, a straight stick or board
 longer than the hole is wide, a garden hose or buckets of water, and a watch.
@@ -60,18 +59,19 @@ longer than the hole is wide, a garden hose or buckets of water, and a watch.
    {{ v('rg_test_large_area_sqft') }}, such as an HOA common-area garden, dig
    {{ v('rg_test_holes_large') }} or more, spread across the area.
 3. **Dig each hole** about {{ v('rg_test_hole_width_in') }} across and {{ v('rg_test_hole_depth_in') }}
-   deep from the existing ground. Remove the sod first. As you dig, look at the soil. Note any layer
-   that is sticky clay, gray or mottled (spotted gray and orange), or rock. Scrape the sides of the
-   hole with a trowel if the shovel smeared them smooth.
-4. **Presoak.** Fill each hole with {{ v('rg_test_water_depth_in') }} of water and let it drain.
-   If water is still standing after {{ v('rg_presoak_max_hr') }}, the spot fails; skip to
-   [If the soil fails](#if-the-soil-fails).
-5. **Refill and measure.** After the presoak water is gone, and within the same day or the next
-   morning, fill the hole again with {{ v('rg_test_water_depth_in') }} of water. Lay the stick across
-   the top of the hole and measure from the stick down to the water. Write down the time.
-6. **Measure again** after 1 hour. If the water dropped less than 1 inch, measure again at 4 hours.
-7. **Work out the rate.** Rate (inches per hour) = drop in inches ÷ hours. Example: the water dropped
-   3 inches in 4 hours, so the rate is 0.75 in/hr. Use the slowest hole.
+   deep from the existing ground, so it reaches below the planned garden bottom. Remove the sod first.
+   As you dig, look at the soil. Note any layer that is sticky clay, gray or mottled (spotted gray and
+   orange), or rock.
+4. **Pre-wet dry soil.** If the soil is dry, pour in a pail of water and let it drain for a couple of
+   hours.
+5. **Fill** each hole with {{ v('rg_test_water_depth_in') }} of water. Lay the stick across the top of
+   the hole and measure from the stick down to the water. Write down the time.
+6. **Measure the drop** after 12 hours and again after 24 hours.
+7. **Work out the rate.** Rate (inches per hour) = inches drained ÷ hours. Work it out for 12 hours and
+   for 24 hours, then average the two. Example from the guide: 8 inches drained in 12 hours
+   (0.67 in/hr) and 11 inches in 24 hours (0.46 in/hr), so the average is 0.57 in/hr.
+8. **Repeat to check.** After 24 hours, refill the hole with {{ v('rg_test_water_depth_in') }} of water
+   and repeat steps 5 to 7. If the holes give different results, use the slowest one.
 
 If water flows into the hole from the sides or bottom, groundwater is too close to the surface for a
 rain garden at that spot.
@@ -80,11 +80,25 @@ rain garden at that spot.
 
 | Measured rate (slowest hole) | What to do |
 | --- | --- |
-| Faster than {{ v('rg_test_rate_fast_in_hr') }} (12 inches gone in about 1.5 hours) | Very sandy soil. Build the garden, and mix compost into the bottom so it holds water long enough for the plants and soil to filter it. See [Soil health](../planning/soil-health.md). |
-| {{ v('rg_test_rate_good_in_hr') }} or more | Good. Build the garden at the smaller size for well-drained soil in the Iowa rain garden guide. |
-| {{ v('rg_test_rate_min_in_hr') }} to {{ v('rg_test_rate_good_in_hr') }} | Acceptable. Build the garden at the larger size for slower soil in the Iowa rain garden guide. |
-| {{ v('rg_test_rate_shallow_in_hr') }} to {{ v('rg_test_rate_min_in_hr') }} | Slow. See [If the soil fails](#if-the-soil-fails). A shallow garden can still work. |
-| Slower than {{ v('rg_test_rate_shallow_in_hr') }}, or presoak water still there after {{ v('rg_presoak_max_hr') }} | Not a rain garden spot. See [If the soil fails](#if-the-soil-fails). |
+| Faster than {{ v('rg_test_rate_fast_in_hr') }} (12 inches gone in about 1.5 hours) | Very sandy soil. Build the garden, and mix compost into the bottom so it holds water long enough for the plants and soil to filter it. See [Soil health](../planning/principles/soil-health.md). |
+| {{ v('rg_test_rate_good_in_hr') }} or more (water gone within 12 hours) | Good. Use the smaller garden sizes below. |
+| {{ v('rg_test_rate_min_in_hr') }} to {{ v('rg_test_rate_good_in_hr') }} (water gone within 24 hours) | Acceptable. Use the larger garden sizes below. |
+| Slower than {{ v('rg_test_rate_min_in_hr') }} (water still there after 24 hours) | Not a rain garden spot. See [If the soil fails](#if-the-soil-fails). |
+
+**Garden size** (Iowa Rain Garden Design & Installation Guide, 2021). Drainage area = roof and pavement
+area + half the lawn area that drains to the garden (roof and pavement only, if the lawn has had
+[soil quality restoration](../site-design/soil-quality-restoration.md)). Garden area = drainage area ×
+the percentage below.
+
+| Soil rate | 6 in deep | 9 in deep | 12 in deep |
+| --- | --- | --- | --- |
+| 1 in/hr or more | 10% | 7% | 5% (large sites only) |
+| 0.5 to 1 in/hr | 21% | 14% | 10% (large sites only) |
+
+The 6 and 9 in depths are for drainage from one home. The guide's enhanced rain garden (with a
+prepared soil mix) is 5% where the soil drains faster than 0.5 in/hr. Example from the guide: 652 sf of
+roof plus half of 1,137 sf of lawn is 1,221 sf; at 0.8 in/hr and 6 in deep, the garden is 21% of that,
+about 256 sf.
 
 ### If the soil fails
 
@@ -92,15 +106,11 @@ Try these in order:
 
 1. **Move the garden.** Test another spot. Soil can change a lot within a yard, and low spots where
    water already stands for days are often the worst places.
-2. **Build a shallow garden** (for rates from {{ v('rg_test_rate_shallow_in_hr') }} to
-   {{ v('rg_test_rate_min_in_hr') }}). Keep the ponding depth to {{ v('rg_shallow_ponding_max_in') }} or
-   less so the water is gone within about a day, make the garden larger to hold the same runoff, and
-   use deep-rooted native plants that tolerate wet soil.
-3. **Loosen and amend the soil.** If the slow layer is compacted topsoil or fill from home
+2. **Loosen and amend the soil.** If the slow layer is compacted topsoil or fill from home
    construction, loosen the bottom of the garden, mix in compost, then test again. See
-   [Soil health](../planning/soil-health.md). This does not help when the slow layer is dense clay
+   [Soil health](../planning/principles/soil-health.md). This does not help when the slow layer is dense clay
    below the depth you can dig.
-4. **Use a different practice.** A native planting bed without a ponding area, a
+3. **Use a different practice.** A native planting bed without a ponding area, a
    [rain barrel](../reuse/rainwater-harvesting.md), or turning a downspout out onto a wide lawn area
    all keep some runoff on the lot. A garden with an underdrain pipe is
    [bioretention](bioretention.md) and needs design help; ask the county Soil and Water Conservation
@@ -109,18 +119,24 @@ Try these in order:
 ??? info "Why this test (for designers and reviewers)"
     - The lead decided on 2026-12-10 that a homeowner test is enough for residential rain gardens,
       using the best simple test that research supports.
-    - The test is the percolation test in the Iowa rain garden guide (2008; 3rd edition 2021): two
-      holes, 12 inches of water, a second fill after the first drains, and a minimum of 0.5 in/hr.
-      Three changes come from research. A measured drop over a known time replaces judging drain time
-      only. The slowest hole governs, because rates vary widely across one small area (Minnesota
-      Stormwater Manual; Welker et al. 2025). The hole goes about a foot below the garden bottom and
-      the digger notes any dense layer, because a restrictive layer under the topsoil made one
-      Minnesota rain garden drain far slower than predicted (Asleson et al. 2009).
+    - The steps, rates and sizes follow the Iowa Rain Garden Design & Installation Guide (ISWEP, 3rd
+      edition, March 2021): 12 inches of water, readings at 12 and 24 hours averaged, a repeat fill to
+      check, and a minimum of 0.5 in/hr. Two points from research are added as tips: the slowest hole
+      governs, because rates vary widely across one small area (Minnesota Stormwater Manual; Welker et
+      al. 2025), and the hole reaches below the garden bottom with any dense layer noted, because a
+      restrictive layer under the topsoil made one Minnesota rain garden drain far slower than
+      predicted (Asleson et al. 2009).
     - Small hole tests let water out the sides as well as the bottom, so they tend to read higher than
       the rate under a full garden (San Diego County BMP Design Manual, Appendix D; the Minnesota
-      Stormwater Manual does not accept borehole percolation tests for design). The Iowa guide sizing
-      holds the whole runoff from the {{ v('wq_rainfall_in') }} water quality rain at once, which gives a margin, so the homeowner rate
-      is not divided by the {{ v('infil_safety_factor') }} safety factor used for engineered practices.
+      Stormwater Manual does not accept borehole percolation tests for design). The lead decided on
+      2026-12-10 to use the Iowa guide sizing method as written: the measured rate is not divided by
+      the {{ v('infil_safety_factor') }} safety factor used for engineered practices. The guide sizing
+      holds the whole runoff from the {{ v('wq_rainfall_in') }} water quality rain at once, which gives
+      some margin. Whether a safety factor should apply is a
+      [committee discussion item](../review/committee-review.md#other-discussion-items).
+    - The minimum rate is the Iowa guide's {{ v('rg_test_rate_min_in_hr') }} (lead decision
+      2026-12-10). Whether to allow shallow gardens on slower soils (0.25 to 0.5 in/hr) is a
+      [committee discussion item](../review/committee-review.md#other-discussion-items).
     - Single-ring and Modified Philip-Dunne infiltrometer tests give better numbers; the geometric mean
       of six spot tests matched garden-wide rates in five rain gardens (Welker et al. 2025). Use them,
       or the [Site evaluation](../infiltration/site-evaluation.md) method, for HOA gardens a designer
@@ -192,7 +208,7 @@ Legacy summary; the original manual has no rain garden design section.
       against drawdown. Calculator inputs: roof area, soil test rate, depth; output: area. See
       [Tools](../tools/index.md).
     - <span class="cr">Plants from the [plant database](../planning/vegetation.md); soil amendment where compacted
-      ([Soil health](../planning/soil-health.md)). :material-snowflake: Leave stems standing over
+      ([Soil health](../planning/principles/soil-health.md)). :material-snowflake: Leave stems standing over
       winter for habitat and snow catch; use less salt on nearby walks; replace salt-damaged plants
       with tolerant species.</span>
     - Construction steps: locate, call before digging, lay out, dig and level, amend, plant, mulch,

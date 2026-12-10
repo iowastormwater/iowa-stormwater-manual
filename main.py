@@ -386,13 +386,13 @@ def define_env(env):
         rows, n = [], 0
         for path in sorted(glob.glob("docs/**/*.md", recursive=True)):
             src = os.path.relpath(path, "docs").replace(os.sep, "/")
-            if src.startswith("review/"):
+            if src.startswith(("review/", "archive/")):
                 continue
             text = open(path, encoding="utf-8").read()
             if "cr" not in text:
                 continue
             lines = text.split("\n")
-            title, heading, items = src, "", []
+            title, heading, hid, items = src, "", "", []
             i = 0
             while i < len(lines):
                 line = lines[i]
@@ -402,9 +402,12 @@ def define_env(env):
                         title = plain(h.group(2))
                     else:
                         heading = plain(re.sub(r"\{.*?\}$", "", h.group(2)))
+                        # an explicit id such as { #wetlands } replaces the generated anchor
+                        m_id = re.search(r"\{[^}]*#([\w-]+)[^}]*\}\s*$", h.group(2))
+                        hid = m_id.group(1) if m_id else ""
                 a = re.match(r'^\s*(?:!!!|\?\?\?\+?) [\w-]+ (?:[\w-]+ )*cr(?: [\w-]+)*(?: "(.*)")?', line)
                 if a:
-                    items.append((heading, plain(a.group(1) or "(box)")))
+                    items.append((heading, hid, plain(a.group(1) or "(box)")))
                 for mm in re.finditer(r'class="cr"[^>]*>', line):
                     # text after the tag, up to the closing tag (may span lines)
                     rest = line[mm.end():]
@@ -413,15 +416,15 @@ def define_env(env):
                         j += 1
                         rest += " " + lines[j]
                     rest = re.split(r"</span>|</div>", rest)[0]
-                    items.append((heading, plain(rest)))
+                    items.append((heading, hid, plain(rest)))
                 i += 1
             if not items:
                 continue
             page_url = md(src)
-            for heading, excerpt in items:
+            for heading, hid, excerpt in items:
                 n += 1
                 ex = excerpt if len(excerpt) <= 220 else excerpt[:217].rsplit(" ", 1)[0] + "..."
-                anchor = f"#{slugify(heading, '-')}" if heading and "[value]" not in heading else ""
+                anchor = (f"#{hid}" if hid else f"#{slugify(heading, '-')}") if heading and "[value]" not in heading else ""
                 link = f"[{title}]({page_url}{anchor})"
                 where = link + (f"<br><small>{heading}</small>" if heading else "")
                 rows.append(f"| {n} | {where} | {ex.replace('|', '/')} |")

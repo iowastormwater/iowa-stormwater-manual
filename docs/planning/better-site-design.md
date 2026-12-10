@@ -88,7 +88,7 @@ soils will be restored to good health. It should:
 - be built into the site's stormwater pollution prevention plan (SWPPP).
 
 Consider soil conditions when laying out the site and when choosing and designing practices. Restoration methods and
-specifications are on [Soil health and soil quality restoration](soil-health.md).
+specifications are on [Soil quality restoration](../site-design/soil-quality-restoration.md).
 
 ### 3. Limit the area disturbed
 
@@ -123,12 +123,12 @@ downstream.</span>
 
 Early in concept design, pick the practices that fit the site's natural resources. Make preliminary sizing
 calculations so enough space is reserved, including access paths for long-term maintenance. See
-[Choosing practices](choosing-practices.md) and the [WQv calculator](../tools/wqv-calculator.md).
+[Choosing practices](choosing-practices.md) and the [Site design and BMP calculator](../tools/bmp-calculator.md).
 
 ### 7. Treat runoff close to the source
 
 Practices that capture rain where it lands, or close to it, work best: rain barrels, [green roofs](../reuse/green-roofs.md),
-permeable pavers and [soil quality restoration](soil-health.md). Deal with runoff upstream before the "snowball" gets
+permeable pavers and [soil quality restoration](../site-design/soil-quality-restoration.md). Deal with runoff upstream before the "snowball" gets
 too large.
 
 ### 8. Use a treatment train
@@ -181,7 +181,7 @@ See [Cost and life-cycle](principles/cost.md).
 ## Related pages
 
 - [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md)
-- [Soil health and soil quality restoration](soil-health.md)
+- [Soil quality restoration](../site-design/soil-quality-restoration.md)
 - [Credits for site design](../hydrology/credits.md)
 - [Low impact development hydrology](../hydrology/lid-hydrology.md) (legacy)
 - [Choosing practices](choosing-practices.md)

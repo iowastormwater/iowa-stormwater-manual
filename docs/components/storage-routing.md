@@ -67,7 +67,7 @@ The curve number sets how much rainfall becomes runoff. It depends on soils and 
 - **Land cover.** Do **not** pick curve numbers from a land-use type. Land-use curve numbers assume a level of
   impervious cover and open-space condition. Instead, set each subarea's curve number from its actual (or future)
   impervious cover and the condition of its open space: depth of topsoil and any
-  [soil quality restoration](../planning/soil-health.md).
+  [soil quality restoration](../site-design/soil-quality-restoration.md).
 - Base the analysis on the **fully developed** condition of the area the practice will serve. If the future impervious
   cover is not known, assume a value and give evidence for it.
 

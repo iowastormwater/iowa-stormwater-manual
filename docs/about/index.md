@@ -25,14 +25,15 @@ programs require it. See [Legal status](legal-status.md).
 
 ## How the manual is organized
 
-1. **[Stormwater in Iowa](../stormwater-in-iowa/index.md):** why stormwater matters, permits, and guidance for
-   local jurisdictions.
+1. **[Stormwater in Iowa](../stormwater-in-iowa/index.md):** why stormwater matters, permits, guidance for cities and counties
+   (local ordinances, alternative compliance approaches, green infrastructure programs), and a guide for HOA boards
+   and property owners.
 2. **[Planning and site design](../planning/index.md):** the design process, better site design, soil health,
    vegetation, and the [design principles](../planning/principles/index.md) that apply to every practice
    (winter and low-salt design, maintenance, construction, groundwater, larger storms, safety, cost).
 3. **[Hydrology and criteria](../hydrology/index.md):** rainfall, the Unified Sizing Criteria, the water quality
    volume and the calculation methods.
-4. **[Practices](../practices/index.md)**, grouped by what they do: pretreatment, conveyance, infiltration,
+4. **[Practices](../planning/choosing-practices.md)**, starting with how to choose practices, then grouped by what they do: pretreatment, conveyance, infiltration,
    filtration, storage and detention, and capture and reuse. Shared design components (outlets, spillways,
    underdrains) have their own pages.
 5. **[Plans and review](../plans/index.md):** the stormwater management plan, design review checklists and
@@ -44,7 +45,7 @@ programs require it. See [Legal status](legal-status.md).
 
 - **Status box.** The colored box under each page title shows whether the content is current (committee-updated),
   legacy (2009 text, needs updating), draft or planned, and how far the web conversion has gone. It also links the
-  original PDF section the page came from. See [Page status labels](page-status.md).
+  original PDF section the page came from. See [Page status labels](../review/index.md#page-status-labels).
 - **Design values.** Every design number (depths, slopes, percentages) comes from one list, the
   [design values register](../reference/design-values.md). Numbers on pages are links to that list. A number with a
   **!** flag is in dispute between original chapters and waits for a committee decision.

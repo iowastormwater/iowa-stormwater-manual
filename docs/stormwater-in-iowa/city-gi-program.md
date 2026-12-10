@@ -364,7 +364,7 @@ Tracking results shows which practices work and where to build next.
 - **Modeling.** Use the stormwater master plan model, soil survey, land use and impervious mapping, and flood mapping
   (including Base Level Engineering mapping where available) to find opportunities and test the combined effect of
   many practices. Some cities keep a citywide model that developers can use early in planning. See
-  [Alternative compliance approaches](../hydrology/alternative-approaches.md#city-or-watershed-wide-model) and
+  [Alternative compliance approaches](alternative-approaches.md#city-or-watershed-wide-model) and
   [Modeling software](../hydrology/modeling-software.md).
 - **Goals.** Set measurable goals (for example, impervious acres treated or practices built per year) and report on
   them.
@@ -385,7 +385,7 @@ Tracking results shows which practices work and where to build next.
 
 - [For local jurisdictions](jurisdictions.md)
 - [Regulations and permits](regulations.md)
-- [Alternative compliance approaches](../hydrology/alternative-approaches.md)
+- [Alternative compliance approaches](alternative-approaches.md)
 - [Better site design and natural areas](../planning/better-site-design.md)
 - [Choosing practices](../planning/choosing-practices.md)
 - [Winter operations and low-salt design](../planning/principles/winter.md)

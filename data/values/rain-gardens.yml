@@ -60,16 +60,6 @@
   applies_to: ['8.2']
   source: 'Iowa Rain Garden Design and Installation Manual (ISWEP, 2008), p. 5'
 
-- id: rg_presoak_max_hr
-  name: Longest time the presoak water may stand before the spot fails the homeowner soil test
-  group: Rain gardens
-  value: 24
-  units: hr
-  status: proposed
-  applies_to: ['8.2']
-  source: 'Iowa Rain Garden Design and Installation Manual (ISWEP, 2008), p. 5; Iowa Rain Garden Design and Installation Guide, 3rd ed. (ISWEP, 2021)'
-  notes: 12 in of water still standing after 24 hr means the rate is under 0.5 in/hr.
-
 - id: rg_test_rate_min_in_hr
   name: Minimum measured rate for a basic homeowner rain garden
   group: Rain gardens
@@ -78,7 +68,7 @@
   status: proposed
   applies_to: ['8.2']
   source: 'Iowa Rain Garden Design and Installation Manual (ISWEP, 2008), p. 4-5; Iowa Rain Garden Design and Installation Guide, 3rd ed. (ISWEP, 2021)'
-  notes: Measured with the homeowner hole test, not divided by infil_safety_factor; the Iowa guide sizing holds the whole 1.25-inch runoff volume at once, which gives its own margin. Engineered practices use the Site evaluation method.
+  notes: Measured with the homeowner hole test, not divided by infil_safety_factor (lead decision 2026-12-10, Iowa guide method as written; safety factor is a committee discussion item). Below this rate the spot is not used for a rain garden. Engineered practices use the Site evaluation method.
 
 - id: rg_test_rate_good_in_hr
   name: Measured rate at or above which a rain garden can use the smaller size
@@ -88,25 +78,6 @@
   status: proposed
   applies_to: ['8.2']
   source: 'Iowa Rain Garden Design and Installation Manual (ISWEP, 2008), p. 4-5 and sizing steps; Iowa Rain Garden Design and Installation Guide, 3rd ed. (ISWEP, 2021)'
-
-- id: rg_test_rate_shallow_in_hr
-  name: Lowest measured rate for a shallow homeowner rain garden
-  group: Rain gardens
-  value: 0.25
-  units: in/hr
-  status: proposed
-  applies_to: ['8.2']
-  source: 'Missouri Botanical Garden Rainscaping Guide (0.25 in/hr floor); set so rg_shallow_ponding_max_in drains in about 24 hr'
-  notes: New; not in the Iowa guide, which sets 0.5 in/hr as its minimum.
-
-- id: rg_shallow_ponding_max_in
-  name: Maximum ponding depth for a shallow rain garden on slow soil
-  group: Rain gardens
-  value: 6
-  units: in
-  status: proposed
-  applies_to: ['8.2']
-  source: 'Calculated: 0.25 in/hr x 24 hr; 6 in is the shallowest depth in the Iowa guide sizing steps (ISWEP, 2008)'
 
 - id: rg_test_rate_fast_in_hr
   name: Measured rate above which rain garden soil should be amended with compost

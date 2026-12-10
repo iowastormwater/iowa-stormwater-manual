@@ -21,7 +21,7 @@ MAP = {
     "stormwater-in-iowa/index.md": [("7380", 1, 9, "Old Ch 1 Sec 1 General Information (2009)")],
     "planning/index.md": [("7380", 10, 25, "Old Ch 1 Sec 2 Planning and Design Principles (2009)")],
     "stormwater-in-iowa/regulations.md": [("7380", 26, 35, "Old Ch 1 Sec 3 Stormwater Regulations and Permitting (2009)")],
-    "planning/soil-health.md": [("8642", 1, 99, "7.03 Soil Quality Management and Restoration (2016)")],
+    "archive/planning/soil-health.md": [("8642", 1, 99, "7.03 Soil Quality Management and Restoration (2016)")],
     "planning/vegetation.md": [("4883", 1, 99, "11 Native Landscaping (2024, draft 3)")],
     "planning/choosing-practices.md": [("7396", 1, 99, "Old Ch 4 Secs 1-3: BMPs, Non-structural BMPs, Selecting Structural BMPs (2009)")],
     "hydrology/index.md": [("7381", 1, 99, "2.01 Overview of Stormwater Hydrology (2009 text)")],

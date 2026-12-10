@@ -392,7 +392,7 @@ Points more than {{ v('sd_tmp_verify_short_in') }} short need more checks around
 ## Related pages
 
 - [Soil quality restoration](../site-design/soil-quality-restoration.md): methods, verification tests and credits
-- [Soil health and soil quality restoration](../planning/soil-health.md)
+- [Soil health in every design](../planning/principles/soil-health.md)
 - [Construction and protection of practices](../planning/principles/construction.md)
 - [Stormwater management plan](../plans/stormwater-management-plan.md)
 - [Native landscaping and vegetation](../planning/vegetation.md): seeding dates and temporary cover

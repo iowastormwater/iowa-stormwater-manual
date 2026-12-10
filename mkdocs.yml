@@ -66,6 +66,22 @@ plugins:
       module_name: main
       include_dir: includes
       on_error_fail: true
+  # Old addresses of moved or retired pages send readers to the new page.
+  # Every change is listed on docs/review/structure-changes.md.
+  - redirects:
+      redirect_maps:
+        tools/wqv-calculator.md: tools/bmp-calculator.md
+        about/page-status.md: review/index.md
+        practices/index.md: planning/choosing-practices.md
+        planning/soil-health.md: planning/principles/soil-health.md
+        hydrology/alternative-approaches.md: stormwater-in-iowa/alternative-approaches.md
+
+validation:
+  anchors: warn
+
+# Retired pages are kept (out of the menu) so the committee can review or restore them.
+not_in_nav: |
+  /archive/
 
 markdown_extensions:
   - abbr
@@ -104,23 +120,25 @@ exclude_docs: |
   tools/calculator-app/WQv-Open-Issues.md
 
 nav:
-  - Home: index.md
-  - About:
-      - about/index.md
-      - Legal status: about/legal-status.md
-      - Design emphasis levels: about/emphasis-levels.md
-      - What's new: about/whats-new.md
+  - Home:
+      - index.md
+      - About:
+          - about/index.md
+          - Legal status: about/legal-status.md
+          - Design emphasis levels: about/emphasis-levels.md
+          - What's new: about/whats-new.md
   - Stormwater in Iowa:
       - stormwater-in-iowa/index.md
       - Regulations and permits: stormwater-in-iowa/regulations.md
-      - For local jurisdictions: stormwater-in-iowa/jurisdictions.md
-      - Green infrastructure programs for cities and counties: stormwater-in-iowa/city-gi-program.md
+      - For cities and counties:
+          - Local ordinances and policies: stormwater-in-iowa/jurisdictions.md
+          - Alternative compliance approaches: stormwater-in-iowa/alternative-approaches.md
+          - Green infrastructure programs: stormwater-in-iowa/city-gi-program.md
+      - For HOA boards and property owners: planning/hoa-guide.md
   - Planning & Site Design:
       - planning/index.md
       - Better site design and natural areas: planning/better-site-design.md
-      - Soil health and soil quality restoration: planning/soil-health.md
       - Native landscaping and vegetation: planning/vegetation.md
-      - Choosing practices: planning/choosing-practices.md
       - Design principles in every practice:
           - planning/principles/index.md
           - Winter operations and low-salt design: planning/principles/winter.md
@@ -130,12 +148,11 @@ nav:
           - Larger storms and changing rainfall: planning/principles/larger-storms.md
           - Safety and access: planning/principles/safety.md
           - Cost and life-cycle: planning/principles/cost.md
-      - For HOA boards and property owners: planning/hoa-guide.md
+          - Soil health in every design: planning/principles/soil-health.md
   - Hydrology & Criteria:
       - hydrology/index.md
       - Iowa design rainfall: hydrology/rainfall.md
       - Unified Sizing Criteria: hydrology/unified-sizing-criteria.md
-      - Alternative compliance approaches: hydrology/alternative-approaches.md
       - Water quality volume and small storms: hydrology/water-quality-volume.md
       - Credits for site design: hydrology/credits.md
       - Methods:
@@ -148,7 +165,7 @@ nav:
       - Downstream hydrologic assessment: hydrology/downstream-assessment.md
       - Modeling software: hydrology/modeling-software.md
   - Practices:
-      - practices/index.md
+      - Choosing practices: planning/choosing-practices.md
       - Site Design Practices:
           - site-design/index.md
           - Soil quality restoration: site-design/soil-quality-restoration.md
@@ -179,7 +196,7 @@ nav:
           - Bioretention: filtration/bioretention.md
           - Stormwater planters and tree trenches: filtration/planters-tree-trenches.md
           - Sand and media filters: filtration/sand-filters.md
-          - Proprietary filters: filtration/proprietary-filters.md
+          - Manufactured filter systems (proprietary): filtration/proprietary-filters.md
       - Storage & Detention:
           - detention/index.md
           - Estimating detention storage: detention/storage-estimating.md
@@ -214,7 +231,6 @@ nav:
       - Calculator methods and equations: tools/calculator-methods.md
       - Calculator worked example (10-acre site): tools/calculator-example.md
       - Iowa design rainfall lookup: tools/rainfall.md
-      - WQv calculator (demo): tools/wqv-calculator.md
       - Topsoil management plan: tools/topsoil-management-plan.md
   - Reference:
       - reference/index.md
@@ -228,6 +244,6 @@ nav:
       - Questions for the project lead: review/questions.md
       - Decisions made: review/decisions.md
       - Items for committee review: review/committee-review.md
+      - Structure changes: review/structure-changes.md
       - Contradictions register: reference/contradictions.md
       - Project status dashboard: reference/status-dashboard.md
-      - Page status labels: about/page-status.md

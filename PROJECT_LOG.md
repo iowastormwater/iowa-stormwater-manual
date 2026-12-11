@@ -16,6 +16,20 @@ Updated at the end of every session.
   from the manual's guidance; nothing more for now. Prototype: Coralville Ch. 159. Developers report using soil quality
   restoration because it is cheaper and reduces downstream practices; the tool should make that visible.
   (Lead, 2026-12-10)
+  Status 2026-12-11: prototype built (js/jurisdictions.js). Waiting on the lead's review and on Coralville staff
+  answers: (1) how the "greater of" pre-development wording in 159.05(19) is applied; (2) which rule governs sites
+  under 1 acre with more than 5,000 sf impervious (159.03 trigger vs the 43,560 sf exemption); (3) the waiver cost
+  threshold per impervious acre (159.07); (4) whether the codified Ch. 159 differs from the 2014 ordinance; (5)
+  whether regional (development-wide) detention for the large storms is accepted; (6) drawdown time beyond the
+  24-hour extended detention.
+- **Merge candidates (round 3), waiting on the lead:** section lookup + status dashboard; Plans & Review and
+  Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
+  Listed in the Planned table on docs/review/structure-changes.md.
+
+## 2026-12-11: day 2 check-in
+
+- Main builds and deployed (6be18fa). No lead messages overnight; round 3 merges wait for approval.
+- Prepared the Coralville review list and city staff questions (Open tasks above).
 
 ## 2026-12-10 (late night): merges and Coralville prototype
 

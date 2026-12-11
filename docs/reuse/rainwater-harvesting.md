@@ -82,7 +82,8 @@ supplier, to limit errors and gaps in scope.
     barrel placement under a downspout, a screened lid against mosquitoes, an overflow directed away from the
     foundation (for example, to a [rain garden](../filtration/rain-gardens.md)), draining and disconnecting the
     barrel before the first freeze, and why small barrels earn little or no credit. The committee would need to
-    decide whether rain barrels earn any credit.
+    decide whether rain barrels earn any credit. The calculator's proposed method credits only barrels with a slow
+    drain to lawn or a planting bed, at 50% of their volume ([lot practices](../tools/calculator-methods.md#lot-practices)).
 
 ## Design criteria
 

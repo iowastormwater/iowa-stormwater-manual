@@ -188,16 +188,17 @@ must treat it.
 | --- | --- | --- |
 | Street runoff goes to | Curb-cut bioretention or tree trenches along the street | Cells in the terrace at curb cuts, with a sump ahead of each for winter sand |
 | Practice 1: bioretention | 1.68 ac at 60% impervious, 4,498 cf, does not keep water | Added by the street choice. "Use 4,498 cf as the volume" set the volume to the WQv of the right-of-way |
-| Practice 2: rain garden | 1.0 ac at 30% impervious, 800 cf, keeps water | In the common area; takes front yards and front roofs of nearby lots |
+| Practice 2: bioretention | 1.0 ac at 30% impervious, 800 cf, does not keep water | In the common area (HOA land); takes front yards and front roofs of nearby lots. Bioretention, since developers rarely build rain gardens; owners add those later |
 
 The street practice's own WQv (4,498 cf) is larger than the streets' share above (4,116 cf). The practice drains the
-whole right-of-way, grass terrace included, and its WQv uses the runoff coefficient of that area. The rain garden
-provides 55% of its 1,452 cf WQv, more than the {{ v('treatment_min_pct_wqv') }} minimum, so no note appears.
+whole right-of-way, grass terrace included, and its WQv uses the runoff coefficient of that area. The common-area
+cell provides 55% of its 1,452 cf WQv, more than the {{ v('treatment_min_pct_wqv') }} minimum, so no note appears.
 
-**What the calculator shows.** Practices treat 5,458 cf (160 cf of reuse, 4,498 cf of bioretention, 800 cf of rain
-garden) and keep 960 cf toward the Rev. Still to treat: 5,974 cf. The rough sizes for the rest are about 3,983 sf of
+**What the calculator shows.** Practices treat 5,458 cf (160 cf of reuse, 4,498 cf of street bioretention, 800 cf of
+common-area bioretention) and keep 160 cf toward the Rev (the reuse tanks; neither bioretention cell keeps water).
+Still to treat: 5,974 cf. The rough sizes for the rest are about 3,983 sf of
 bioretention or 4,979 sf of infiltration trench. The tally reads 5,974 cf still to treat (conventional 27,163 cf) and
-6,879 cf of Rev still to keep (conventional 21,022 cf). Site design handles 58% of the conventional WQv and
+7,679 cf of Rev still to keep (conventional 21,022 cf). Site design handles 58% of the conventional WQv and
 practices 20%.
 
 [How this is calculated: practices accounting](calculator-methods.md#practices) ·
@@ -241,9 +242,9 @@ drops 45% for the same reason as the WQv. [Method (open question)](calculator-me
 **Recharge volume practices must keep.** The Rev less the Rev held in the soil (3,206 cf) and the tree credit
 (493 cf). If practices kept all of it, the WQv would be met too. [Method](calculator-methods.md#whole-site)
 
-**Still to treat after practices.** What is left after the reuse tanks, the street bioretention and the rain garden:
-5,974 cf. The design still needs about that much more treatment, for example a larger rain garden or a second
-bioretention cell. Conventional has no practices entered, so its row repeats its WQv.
+**Still to treat after practices.** What is left after the reuse tanks, the street bioretention and the common-area
+bioretention: 5,974 cf. The design still needs about that much more treatment, for example a larger common-area
+cell or a second bioretention cell. Conventional has no practices entered, so its row repeats its WQv.
 [Method](calculator-methods.md#practices)
 
 **Curve number.** For storms larger than the WQv. Today the site is crops (78) with woods (60) and creek meadow and

@@ -285,12 +285,13 @@ outputs").
   step 1, 4 downspouts, 50% to lawn, 27 driveways × 400 sf, 50 ft path, 20 ft width, limits ticked) and clicks **Use
   this estimate** (29,700 + 10,800 sf onto 1.24 ac), fills the reuse walk-through (4,400 sf, 1,200 gal, 6,000 sf at
   1 in per week) and clicks it (160 cf), chooses curb-cut bioretention for street runoff and uses the street WQv as
-  its volume (4,498 cf), and adds a rain garden (1 ac, 30%, 800 cf). It also answers the "Help me choose" helpers
+  its volume (4,498 cf), and adds bioretention in the common area (1 ac, 30%, 800 cf, does not keep water; a rain
+  garden until 2026-12-11). It also answers the "Help me choose" helpers
   (`G.answerHelpers`; left closed). The development type helper is left blank: its lot rule (developed area ÷ lots,
   streets included) suggests 1/3-acre lots for 27 lots on 8.4 ac, while the lot count in step 1 takes the street
   right-of-way out first.
 - Results (default methods): WQv 27,163 cf conventional, 15,933 cf this design; 11,432 cf left after site design;
-  5,974 cf still to treat; Rev to keep 7,839 cf after site design, 6,879 cf after practices; curve numbers 76.3, 84.4,
+  5,974 cf still to treat; Rev to keep 7,839 cf after site design, 7,679 cf after practices; curve numbers 76.3, 84.4,
   73.9; 10-year detention 29,000 and 13,000 cf. Every step and result is explained on the manual page
   `docs/tools/calculator-example.md` (Calculator worked example, `tools/calculator-example/`), linked beside the Load
   example button.
@@ -404,3 +405,42 @@ The lead's requests of 2026-12-11.
   guided step is shown).
 - **Validation: 207 tests.** New: street choices never add a rain garden; lot practice rows, areas and volumes, the
   rain barrel cap, credited in full and kept, and replacing rows. Cache tags `?v=2026-12-11a`.
+
+## Homeowner rain gardens, rain barrel credit, roof budget, stale results, ISWEP logo (2026-12-11, second round)
+
+The lead's feedback of 2026-12-11.
+
+- **Rain gardens are a homeowner practice:** the type hint says owners and businesses usually add them on their own lot
+  after development, developers rarely build them, and they are not for street runoff. The 10-acre example's common-area
+  practice (`G.EXAMPLE.morePractices`) is now bioretention (1 ac, 30%, 800 cf, retains No). Its Rev still to keep after
+  practices changes from 6,879 to 7,679 cf (the 800 cf no longer counts as kept); the WQv still to treat stays 5,974 cf.
+- **Lot practices box:** inputs in the order rain barrels, permeable patio or walk, rain garden (last, with "rarely built
+  by developers; usually added later by the owner"). Rows are added in the same order (`rwh`, `perm-pave`,
+  `rain-garden`). `G.readLots`, `G.LOT_CHECKS`.
+- **Rain barrel credit (proposed):** only with the "Barrels have a slow drain to lawn or planting bed" box ticked
+  (`#gd-lot-rb-drain`, off by default); otherwise no row and a message. Volume = lots × barrels × gallons ÷ 7.48 ×
+  `CONFIG.lotPractices.barrelCreditPct` (50, `G.barrelCreditPct()`), capped at the WQv of the roof. Editable on the
+  Assumptions tab (`#cfg-lp-barrel`, in the Assumed values card); listed in the report's assumed values when lot barrel
+  rows exist (`lotPractices.` is in the report's SKIP list so it is not listed twice).
+- **Roof budget:** `G.lotRoofBudget(inp, land, lots)` = roofs from step 1 (or lots × roof per lot when step 1 has no
+  roofs) − roofs disconnected in step 4 − roof to the rainwater tank − roofs to barrels (slow drain only) − roofs to rain
+  gardens. Shown live in `#gd-lot-budget` (`renderLots`). When the lot roofs exceed what is left after step 4, the button
+  is disabled with `#gd-lot-block` and `G.addLotPractices` adds nothing. Lot rows carry `data-lot-roof` (sf, all lots),
+  kept by `G.formState`/`G.fill`; `G.read` passes their sum as `lotRoofSf`, and `G.landUse` warns when lot roofs + step 4
+  roofs exceed the site roofs. The warning shows in step 5 (`#gd-prac-result`), step 4, the summary and the report.
+- **Advanced tab, results out of date:** `TR55.UI.markStale` / `clearStale` / `isStale`. After a calculation
+  (`TR55.UI._hasResults`), any input or change on the Advanced tab (Tc helper excepted), a click on a scenario card
+  button, the county rainfall fill, Assumptions Apply or Reset, and "Open in advanced view" show `#calc-stale` beside the
+  button, `#results-stale` at the top of the Results tab and the `.is-stale` button style. Calculate & Compare clears
+  them. No auto-calculation. `runCalculation` in main.js is exposed as `TR55.UI.runCalculation(opts)` (`quiet`: no
+  alerts; `stay`: do not switch tabs) for the validation test.
+- **Retains volume wording:** stone below a raised underdrain (internal water storage) counts as Yes only where
+  infiltration tests show the native soil drains it within the drawdown time and the practice is not lined; enter only
+  the storage below the underdrain outlet as its own Yes row. Header title, `.practices-hint`, `.pr-retains-note` (links
+  to the bioretention IWS section and infiltration site evaluation).
+- **Header logo:** the ISWEP logo (`img/iswep_logo_160.png`, 44 px; 36 px on small screens) replaces the Iowa DNR logo
+  for now (lead, 2026-12-11). The main site theme is unchanged.
+- **Validation: 213 tests.** Changed: the example tally (7,679 cf Rev), the example practice is bioretention, the rain
+  garden hint, lot practice rows on the 10-acre example (order, 50% barrel credit). New: no barrel row without a slow
+  drain, roof budget, blocked button, warning when step 4 grows, the barrel credit on the Assumptions tab and in the
+  report, and the "Inputs changed" notice. Cache tags `?v=2026-12-11b`.

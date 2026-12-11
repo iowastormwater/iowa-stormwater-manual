@@ -67,9 +67,12 @@ each step and result. "Clear" empties the form.
    the storm sewer, so streets cannot be disconnected onto lawn (unless they have no curb and drain to
    swales); "Where does street runoff go?" adds a practice row for the street drainage (curb-cut
    bioretention or tree trenches, a downstream basin, or swales) or records that it is not treated
-   on site. Rain gardens are for roofs and yards on private property, not street runoff.
-   <span class="cr">A collapsed box, "Practices the developer builds on lots (optional)", adds rain gardens, rain
-   barrels and permeable patios built on each lot as practice rows: a proposed credit for committee review
+   on site. A rain garden is a practice homeowners and businesses usually add on their own lot after
+   development; developers rarely build them, and they are not for street runoff.
+   <span class="cr">A collapsed box, "Practices the developer builds on lots (optional)", adds rain barrels,
+   permeable patios and (rarely) rain gardens built on each lot as practice rows: a proposed credit for committee
+   review. Rain barrels count only with a slow drain to lawn or a planting bed, at 50% of their volume. A roof area
+   line shows the roofs left after step 4, and the box will not add rows for more roof than is left
    ([how it works](calculator-methods.md#lot-practices)).</span>
 6. **Summary:** existing, conventional and proposed design compared for WQv, Rev, practice volume,
    curve number, 1- and 10-year runoff and peak flow, and detention storage. **Print report** gives a
@@ -125,9 +128,13 @@ trains. For each practice the calculator:
    {{ v('pretreat_credit_cap_pct_wqv') }} of the WQv of their area (5.01; sections disagree, so the cap is
    editable).
 4. Counts volume kept by "retains" practices toward the Rev. Retains is Yes when the water soaks into the
-   ground (no underdrain, or an underdrain raised above a stone storage layer) or is reused, and No when an
-   underdrain or outlet releases the treated water. A practice that keeps the full Rev of its area meets the
-   WQv of that area.
+   ground (no underdrain) or is reused, and No when an underdrain or outlet releases the treated water. Stone
+   below a raised underdrain
+   ([internal water storage](../filtration/bioretention.md#6-bioretention-cell-design-option-internal-water-storage))
+   soaks in only if infiltration tests show the native soil drains it within the practice's drawdown time and the
+   practice is not lined ([site evaluation](../infiltration/site-evaluation.md)). Enter only the storage below the
+   underdrain outlet as its own Yes row; otherwise it is No. A practice that keeps the full Rev of its area meets
+   the WQv of that area.
 5. Notes any practice that treats less than {{ v('treatment_min_pct_wqv') }} of its WQv, the IDALS
    spreadsheets' minimum-treatment rule, which is still under committee review.
 

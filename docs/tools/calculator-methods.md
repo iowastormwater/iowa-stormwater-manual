@@ -2,7 +2,7 @@
 
 This page lists the equations, methods and assumed values used by the
 [Site design and BMP calculator](bmp-calculator.md), with the source of each. It describes what the calculator code
-does (calculator version 2026-12-10). Where the code and a manual page differ, a Caution box says so.
+does (calculator version 2026-12-11). Where the code and a manual page differ, a Caution box says so.
 
 Worked numbers come from the 10-acre example ("Load example (10-acre site)" in the calculator), explained step by
 step on [Calculator worked example (10-acre site)](calculator-example.md). It is a farmed site in Polk County:
@@ -11,7 +11,7 @@ step on [Calculator worked example (10-acre site)](calculator-example.md). It is
 developed, with 0.7 ac of stream buffer kept. 4.5 ac of lawn is restored to 8 in at 5%
 organic matter, 0.7 ac is converted to prairie, 40 trees are planted and 6 kept, and 40,500 sf of roofs and drives
 is disconnected onto 1.24 ac of restored lawn. Four homes have rain tanks (160 cf). Street runoff goes to curb-cut
-bioretention, and a rain garden takes part of the lots. Times of concentration are 29.3 min today and 14.6 min after
+bioretention, and a bioretention cell in the common area takes part of the lots. Times of concentration are 29.3 min today and 14.6 min after
 development. Methods the example does not use have a short hand example.
 
 ## How the calculator works { #how-the-calculator-works }
@@ -657,10 +657,15 @@ reuses it) and which practice it drains to. Practices are taken upstream first. 
 
 \[ \text{credit}_i = \min(V_i,\ \text{remaining}_i) \qquad \text{pretreatment: credit}_i \le \tfrac{ {{ v('pretreat_credit_cap_pct_wqv', 'value') }} }{100}\, WQv_i \]
 
-- **Retains volume?** Yes when the water soaks into the ground (no underdrain, or an underdrain raised above a stone
-  storage layer so the volume below it soaks in) or is reused. No when an underdrain or outlet releases the treated
-  water (filter and discharge). Only a Yes practice counts toward the Rev, and in the [city check](#city-check) only
-  Yes practices count as infiltration.
+- **Retains volume?** Yes when the water soaks into the ground (no underdrain) or is reused. No when an underdrain
+  or outlet releases the treated water (filter and discharge). Only a Yes practice counts toward the Rev, and in the
+  [city check](#city-check) only Yes practices count as infiltration.
+- **Stone below a raised underdrain** ([internal water storage](../filtration/bioretention.md#6-bioretention-cell-design-option-internal-water-storage)):
+  this storage soaks in only if the native soil below drains it, as shown by infiltration tests
+  ([site evaluation](../infiltration/site-evaluation.md)), and the practice is not lined. Count only the storage
+  below the underdrain outlet as Yes, entered as its own row (same drainage area, set to drain to the main row),
+  and only where the tests show the soil drains it within the practice's drawdown time. Otherwise it is No. The
+  volume above the outlet stays in the main row as No.
 - A practice that keeps water adds \(\min(V_i, \text{remaining}_i)\) to the volume kept toward the Rev.
 - If a practice that keeps water (with what is kept upstream) holds the full Rev of its area
   (\(0.95 \times I_i/100 \times A_i \times 43{,}560 \times d/12\)), its credit is the whole remaining WQv.
@@ -688,23 +693,41 @@ infiltrates 3,500 cf instead, it keeps more than the 3,449 cf Rev, so the WQv is
 <div class="cr" markdown>
 
 **Proposed credit for committee review** (lead, 2026-12-11). Step 5 has a collapsed box, "Practices the developer
-builds on lots (optional)". It takes the number of lots (filled from step 1 for residential lots) and, per lot, the
-roof area to a rain garden, rain barrels (number and gallons each) with the roof area draining to them, and a
-permeable patio or walk area. "Add these as practice rows" adds ordinary rows to the Practices table, all set to
-retain volume, with \(n\) lots:
+builds on lots (optional)". It takes the number of lots (filled from step 1 for residential lots) and, per lot, rain
+barrels (number and gallons each) with the roof area draining to them and whether they have a slow drain, a
+permeable patio or walk area, and the roof area to a rain garden. Rain gardens are listed last: developers rarely
+build them, and owners usually add them after the lots are sold (lead, 2026-12-11). "Add these as practice rows"
+adds ordinary rows to the Practices table, all set to retain volume, with \(n\) lots:
 
 | Practice | Area draining to it | Impervious | Volume |
 | --- | --- | --- | --- |
-| Rain garden | \(n \times\) roof area | 100% | WQv of that area |
-| Rainwater harvesting (rain barrels) | \(n \times\) roof area to the barrels | 100% | \(\min(n \times \text{barrels} \times \text{gal} / 7.48,\ WQv)\) |
+| Rainwater harvesting (rain barrels, slow drain only) | \(n \times\) roof area to the barrels | 100% | \(\min(n \times \text{barrels} \times \text{gal} / 7.48 \times c_b,\ WQv)\) |
 | Permeable pavement | \(n \times\) patio area | 100% | WQv of that area |
+| Rain garden | \(n \times\) roof area | 100% | WQv of that area |
 
-Example (Validation tests): 20 lots with 1,000 sf of roof to a rain garden: 0.4591 ac, volume
-\(0.95 \times 1.25 \times 0.4591 \times 3{,}630 = 1{,}979\) cf. Two 55-gallon barrels per lot: \(20 \times 2 \times
-55 / 7.48 = 294\) cf.
+**Rain barrels.** A barrel is credited only if it has a slow drain: a small always-open outlet or drip line that
+empties it onto lawn or a planting bed between storms. Without one, no row is added, and the box says why. With one,
+the credit \(c_b\) is 50% of the barrel volume (assumed value
+`CONFIG.lotPractices.barrelCreditPct`, editable on the Assumptions tab and listed in the report), still capped at the
+WQv of the roof the barrels drain. Reasons: barrels are often full or disconnected when it rains; manuals differ, and
+some give no credit; a slow drain keeps space free for the next storm; 50% allows for barrels that are full or
+removed.
 
-Open for the committee: homeowner upkeep is not assured once lots are sold, and rain barrels only help if they are
-emptied between storms. See [Committee review](../review/committee-review.md).
+**Roof area budget.** The box shows the roofs from step 1, less the roofs disconnected and draining to the rainwater
+tank in step 4, less the roofs entered for barrels and rain gardens, and updates as you type. If the roofs entered are
+more than the roof area left after step 4, the button is disabled with the reason and no rows are added. If step 4
+disconnection is raised after the rows exist so that the roofs no longer fit, a warning shows in step 5, the summary
+and the report. The same roof is never counted twice.
+
+Example (Validation tests, 10-acre example): 27 lots × 2,200 sf = 59,400 sf of roofs, less 29,700 sf disconnected and
+4,400 sf to the rainwater tank, leaves 25,300 sf. Per lot, two 55-gallon barrels with a slow drain on 500 sf of roof:
+\(27 \times 2 \times 55 / 7.48 \times 0.50 = 199\) cf (below the 1,336 cf WQv of 13,500 sf of roof). 400 sf of roof
+to a rain garden: 0.2479 ac, volume \(0.95 \times 1.25 \times 0.2479 \times 3{,}630 = 1{,}069\) cf. Roof left:
+\(25{,}300 - 13{,}500 - 10{,}800 = 1{,}000\) sf. With 500 sf to the rain garden (27,000 sf in all) the button is
+disabled.
+
+Open for the committee: homeowner upkeep is not assured once lots are sold, and whether rain barrels earn any credit.
+See [Committee review](../review/committee-review.md).
 
 </div>
 
@@ -873,10 +896,13 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
   method named in the report and spreadsheet;
 - the city requirement check for Coralville (meadow CN, the 5-year cap, WQv still to infiltrate, detention estimate,
   when Chapter 159 applies);
-- street runoff choices never adding a rain garden, and the lot practices rows and volumes (rain garden, rain
-  barrels with the WQv cap, permeable patio).
+- street runoff choices never adding a rain garden, and the lot practices rows and volumes (rain barrels only with a
+  slow drain, at 50% and with the WQv cap; permeable patio; rain garden), the roof area budget, the disabled button
+  when the roofs do not fit, and the warning when step 4 disconnection grows after the rows exist;
+- the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
+  Compare.
 
-On 2026-12-11 the result was **207/207 tests passed**.
+On 2026-12-11 the result was **213/213 tests passed**.
 
 ## Related pages { #related-pages }
 

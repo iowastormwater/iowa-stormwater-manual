@@ -6,7 +6,7 @@ window.TR55 = window.TR55 || {};
 
 // Calculator version, shown on the printed report and in the spreadsheet export.
 // Change it here when the methods or defaults change.
-TR55.VERSION = '2026-12-10';
+TR55.VERSION = '2026-12-11';
 
 // ---------------------------------------------------------------------------
 // Curve Number Tables (TR-55 Table 2-2)
@@ -403,6 +403,15 @@ TR55.CONFIG = {
     streetPavedPct: 60     // share of the street right-of-way that is paved (%)
   },
 
+  // --- Practices the developer builds on lots (proposed, committee review) --
+  // barrelCreditPct: share of the rain barrel volume credited, only for barrels
+  // with a slow drain to lawn or a planting bed (lead, 2026-12-11). Allows for
+  // barrels that are full or removed when it rains. Barrels without a slow
+  // drain get no credit. Editable on the Assumptions tab.
+  lotPractices: {
+    barrelCreditPct: 50
+  },
+
   // --- Jurisdiction options (defaults reproduce current behavior) ----------
   jurisdiction: {
     // Override impervious % for residential lot covers (used in the Rv-based
@@ -495,7 +504,7 @@ TR55.TREE_SIZES = [
 //   pretreatment: credited at most CONFIG.methods.pretreatCapPct of its WQv
 //   retains: default for "retains volume (infiltrates or reuses)"
 //   url: manual page, relative to this app (tools/calculator-app/)
-//   hint: optional short note shown under the type (lead, 2026-12-11: rain gardens are for private lots)
+//   hint: optional short note shown under the type (lead, 2026-12-11: rain gardens are a homeowner practice)
 // ---------------------------------------------------------------------------
 TR55.PRACTICE_GROUPS = ['Pretreatment', 'Infiltration', 'Biofiltration', 'Filtration', 'Storage', 'Reuse'];
 TR55.PRACTICE_TYPES = [
@@ -508,7 +517,7 @@ TR55.PRACTICE_TYPES = [
   { id: 'inf-basin', label: 'Infiltration basin', group: 'Infiltration', retains: true, url: '../../infiltration/basins/' },
   { id: 'perm-pave', label: 'Permeable pavement', group: 'Infiltration', retains: true, url: '../../infiltration/permeable-pavement/' },
   { id: 'rain-garden', label: 'Rain garden', group: 'Biofiltration', retains: true, url: '../../filtration/rain-gardens/',
-    hint: 'For roofs and yards on private property (homes, businesses, common areas), not street runoff.' },
+    hint: 'Usually added by a homeowner or business on their own lot after development; rarely built by developers. Not for street runoff.' },
   { id: 'bioretention', label: 'Bioretention', group: 'Biofiltration', retains: false, url: '../../filtration/bioretention/' },
   { id: 'planter', label: 'Stormwater planter / tree trench', group: 'Biofiltration', retains: false, url: '../../filtration/planters-tree-trenches/' },
   { id: 'bioswale', label: 'Bioswale', group: 'Biofiltration', retains: false, url: '../../conveyance/bioswales/' },

@@ -56,7 +56,7 @@
   // Assumed values and values changed from the register or the defaults
   // ---------------------------------------------------------------------------
   // Paths reported elsewhere in the report (methods, organic matter) or not used by the guided mode.
-  var SKIP = /^(methods\.(volumeRule|revDepthOption|treeMethod|soilStorageCredit)|jurisdiction\.openSpaceConditionBasis|topsoil\.somPercent|assumed\.)/;
+  var SKIP = /^(methods\.(volumeRule|revDepthOption|treeMethod|soilStorageCredit)|jurisdiction\.openSpaceConditionBasis|topsoil\.somPercent|assumed\.|lotPractices\.)/;
   var LABELS = {
     'soilRestoration.perviousCnCredit.4-8 in': 'Curve number credit, 4–8 in (points)',
     'soilRestoration.perviousCnCredit.8+ in': 'Curve number credit, 8 in or more (points)',
@@ -111,6 +111,12 @@
       var v = asNow[x[0]], b = asBase[x[0]] !== undefined ? asBase[x[0]] : G.ASSUMED_DEFAULTS[x[0]];
       out.push({ name: x[1], value: v, base: b, status: +v === +b ? 'default' : 'changed', source: 'Assumed (no Iowa data yet)' });
     });
+    // Rain barrel credit (proposed): listed when lot practice rows include rain barrels.
+    if (Array.prototype.some.call(document.querySelectorAll('#practices-gd tbody tr[data-lot="1"] .pr-type'), function (x) { return x.value === 'rwh'; })) {
+      var bNow = G.barrelCreditPct(), bBase = base.lotPractices ? base.lotPractices.barrelCreditPct : 50;
+      out.push({ name: 'Rain barrel credit, share of barrel volume (%)', value: bNow, base: bBase, status: +bNow === +bBase ? 'default' : 'changed',
+        source: 'Proposed (committee review)' });
+    }
     if (inp && $('gd-roof-lot') && $('gd-roof-lot').dataset.user === '1' && inp.areas.some(function (a) { return !!G.LOT_AC[a.dev]; })) {
       out.push({ name: 'Roof area per lot, typed in step 1 (sf)', value: inp.roofSfPerLot, base: asNow.roofSf, status: 'changed', source: 'Step 1' });
     }

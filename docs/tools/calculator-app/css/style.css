@@ -849,3 +849,12 @@ details.fold { margin-top: 14px; border-top: 1px solid #EEF2F5; padding-top: 8px
 details.fold > summary > h4 { margin: 0; }
 details.fold[open] > summary { margin-bottom: 8px; }
 @media print { details.card-fold, details.fold { display: block; } }
+
+/* Advanced tab: results out of date (lead, 2026-12-11). */
+.calc-stale { display: inline-block; margin: 16px 0 0; padding: 8px 14px; background: #FFF6E5; border-left: 4px solid var(--iswep-gold);
+  color: #6B3A00; font-weight: 600; font-size: 14px; }
+.btn-calculate.is-stale { background: #F5A623; color: #1F2A44; box-shadow: 0 0 0 4px rgba(245, 166, 35, 0.35); }
+.btn-calculate.is-stale:hover { background: #E0951A; }
+.calc-stale-card { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.calc-stale-card[hidden], .calc-stale[hidden] { display: none; }
+@media print { .calc-stale, .calc-stale-card { display: none !important; } }

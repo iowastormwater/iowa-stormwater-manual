@@ -68,6 +68,7 @@
         var v = countySel.value;
         if (v === '__builtin') fillDepths(TR55.IOWA_RAINFALL);
         else if (v) fillDepths(TR55.Manual.countyDepths(TR55.Manual.rainfall, v) || {});
+        TR55.UI.markStale();
       });
       // Typing a depth by hand switches the selector back to manual entry.
       TR55.RETURN_PERIODS.forEach(function (rp) {
@@ -113,6 +114,22 @@
 
     document.getElementById('btn-calculate').addEventListener('click', runCalculation);
 
+    // Results out of date: any change on the Advanced tab after a calculation (the Tc helper excepted)
+    // shows a notice near the button and on the Results tab until Calculate & Compare is pressed again.
+    var tabIn = document.getElementById('tab-input');
+    var onAdvChange = function (ev) { if (!ev.target.closest('#tc-helper-card')) TR55.UI.markStale(); };
+    tabIn.addEventListener('input', onAdvChange);
+    tabIn.addEventListener('change', onAdvChange);
+    tabIn.addEventListener('click', function (ev) {
+      if (ev.target.closest('#scenarios-container button')) TR55.UI.markStale();
+    });
+    document.getElementById('results-stale-go').addEventListener('click', function () {
+      document.querySelector('[data-tab="tab-input"]').click();
+      var b = document.getElementById('btn-calculate');
+      b.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      b.focus();
+    });
+
     var valBtn = document.getElementById('btn-validate');
     if (valBtn) valBtn.addEventListener('click', TR55.UI.runValidation);
 
@@ -127,7 +144,10 @@
     TR55.UI.showTcMin();
   });
 
-  function runCalculation() {
+  // opts.quiet: no alerts (returns false instead); opts.stay: stay on the current tab (validation tests).
+  function runCalculation(opts) {
+    opts = opts && opts.type === undefined ? opts : {};
+    var say = function (m) { if (!opts.quiet) alert(m); };
     var entries = TR55.UI.SCENARIOS.map(function (s) {
       var params = TR55.UI.readScenarioParams(s.key);
       return { meta: s, params: params, name: TR55.UI.scenarioName(s.key), res: null };
@@ -137,16 +157,16 @@
     var posts = entries.filter(function (e) { return !e.meta.ref; });
     var havePost = posts.some(function (e) { return e.params.subareas.length > 0; });
     if (!havePost) {
-      alert('Add at least one post-development scenario (Scenario 1 or 2) with sub-areas.');
-      return;
+      say('Add at least one post-development scenario (Scenario 1 or 2) with sub-areas.');
+      return false;
     }
 
     // Any scenario with sub-areas needs a Tc.
     for (var i = 0; i < entries.length; i++) {
       var e = entries[i];
       if (e.params.subareas.length > 0 && e.params.tcOverride === null) {
-        alert(e.name + ': enter a Tc (minutes) value.');
-        return;
+        say(e.name + ': enter a Tc (minutes) value.');
+        return false;
       }
     }
 
@@ -168,6 +188,10 @@
 
     TR55.UI.displayResults(entries);
     TR55.UI.renderCharts(entries);
-    document.querySelector('[data-tab="tab-results"]').click();
+    TR55.UI._hasResults = true;
+    TR55.UI.clearStale();
+    if (!opts.stay) document.querySelector('[data-tab="tab-results"]').click();
+    return true;
   }
+  TR55.UI.runCalculation = runCalculation;
 })();

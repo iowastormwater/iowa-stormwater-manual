@@ -48,7 +48,7 @@ to lawn and leaves the lawns compacted. The site design:
 
 Restored lawn counts as pervious instead of {{ v('unrestored_open_space_impervious_pct') }} impervious, and its spare
 soil storage holds the WQv of the disconnected roofs and drives (4,008 cf); the trees earn 493 cf. Street runoff
-still needs a practice. The tanks, curb-cut bioretention along the streets and a rain garden treat 5,458 cf, leaving
+still needs a practice. The tanks, curb-cut bioretention along the streets and a bioretention cell in the common area treat 5,458 cf, leaving
 5,974 cf. Each step, input and result is
 explained on [Calculator worked example (10-acre site)](../tools/calculator-example.md). In the calculator, click
 "Load example (10-acre site)".

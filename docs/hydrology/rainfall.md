@@ -78,7 +78,7 @@ For hydrographs and detention, use the 24-hour storm with an NRCS rainfall distr
 
 **Single storm or continuous record.** Most designs use a single design storm. For systems draining more than
 {{ v('continuous_sim_area_sqmi') }} and for regional detention, a continuous simulation of the rainfall record
-(SWMM, HEC-HMS) shows better how the system performs. See [Modeling software](modeling-software.md).
+(SWMM, HEC-HMS) shows better how the system performs. See [Choosing a hydrology method and software](index.md#which-software-fits).
 
 </div>
 
@@ -103,5 +103,5 @@ For hydrographs and detention, use the 24-hour storm with an NRCS rainfall distr
 - [Water quality volume and small storms](water-quality-volume.md)
 - [Unified Sizing Criteria](unified-sizing-criteria.md)
 - [Larger storms and changing rainfall](../planning/principles/larger-storms.md)
-- [Hydrology overview and method selection](index.md)
+- [Choosing a hydrology method and software](index.md)
 - [Design values register](../reference/design-values.md)

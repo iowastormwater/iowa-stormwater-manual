@@ -25,7 +25,7 @@ the original chapters, and the status of every page. It would not be part of the
 ## Page status labels
 
 Each page has a colored box under its title. It shows how current the **source content** is and how far the
-**web conversion** has gone. The [status dashboard](../reference/status-dashboard.md) lists every page.
+**web conversion** has gone. The [status dashboard](status-dashboard.md) lists every page.
 
 ### Source status
 
@@ -83,10 +83,9 @@ Each page lists its open review items at the bottom. All of them are in the
 - [Questions for the project lead](questions.md): choices waiting on a decision, with the default in use.
 - [Decisions made](decisions.md): what has been decided so far.
 - [Contradictions register](../reference/contradictions.md): every disagreement and error, with recommendations.
-- [Project status dashboard](../reference/status-dashboard.md): the status of every page.
+- [Project status and old section numbers](status-dashboard.md): the status of every page, and where each section of the PDF manual now lives.
 - [Items for committee review](committee-review.md): proposed additions, credit methods and design values.
 - [Structure changes](structure-changes.md): pages moved, merged or retired, and why.
-- [Old-to-new section numbers](section-numbers.md): where each section of the PDF manual now lives.
 
 ## How to comment
 

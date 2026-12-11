@@ -76,13 +76,17 @@ plugins:
         planning/soil-health.md: planning/principles/soil-health.md
         hydrology/alternative-approaches.md: stormwater-in-iowa/alternative-approaches.md
         planning/hoa-guide.md: stormwater-in-iowa/hoa-guide.md
-        reference/section-numbers.md: review/section-numbers.md
+        reference/section-numbers.md: review/status-dashboard.md
+        review/section-numbers.md: review/status-dashboard.md
+        reference/status-dashboard.md: review/status-dashboard.md
+        reference/index.md: reference/glossary.md
         planning/index.md: planning/better-site-design.md
         hydrology/lid-hydrology.md: hydrology/credits.md
-        hydrology/hydrographs.md: hydrology/modeling-software.md#how-models-build-a-hydrograph
+        hydrology/hydrographs.md: hydrology/index.md#how-models-build-a-hydrograph
         components/channel-routing.md: hydrology/downstream-assessment.md#channel-routing
         conveyance/open-channels.md: conveyance/index.md#where-sudas-governs
         tools/rainfall.md: hydrology/rainfall.md#rainfall-lookup
+        hydrology/modeling-software.md: hydrology/index.md
 
 validation:
   anchors: warn
@@ -168,7 +172,6 @@ nav:
           - Curve number and TR-55: hydrology/curve-number-tr55.md
       - Off-site flow: hydrology/offsite-flow.md
       - Downstream hydrologic assessment: hydrology/downstream-assessment.md
-      - Modeling software: hydrology/modeling-software.md
   - Practices:
       - Choosing practices: planning/choosing-practices.md
       - Site Design Practices:
@@ -235,7 +238,6 @@ nav:
       - Calculator worked example (10-acre site): tools/calculator-example.md
       - Topsoil management plan: tools/topsoil-management-plan.md
   - Reference:
-      - reference/index.md
       - Glossary: reference/glossary.md
       - Design values: reference/design-values.md
       - References: reference/references.md
@@ -246,6 +248,5 @@ nav:
       - Decisions made: review/decisions.md
       - Items for committee review: review/committee-review.md
       - Structure changes: review/structure-changes.md
-      - Old-to-new section numbers: review/section-numbers.md
       - Contradictions register: reference/contradictions.md
-      - Project status dashboard: reference/status-dashboard.md
+      - Project status and old section numbers: review/status-dashboard.md

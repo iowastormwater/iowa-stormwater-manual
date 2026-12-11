@@ -1,5 +1,9 @@
 # Modeling software
 
+!!! info "Retired page"
+    Retired from the menu on 2026-12-11. Its content now lives on [Choosing a hydrology method and software](../../hydrology/index.md). Kept here for the committee's review; it can be restored.
+    See [Structure changes](../../review/structure-changes.md).
+
 Most stormwater designs are now modeled in software rather than by hand. This page will list the
 acceptable programs and the settings they must use, so results are consistent across the
 state. Designers use it to set up models; reviewers use it as a checklist.
@@ -26,15 +30,15 @@ state. Designers use it to set up models; reviewers use it as a checklist.
 
 | Setting | Requirement | Source |
 | --- | --- | --- |
-| Rainfall depths | NOAA Atlas 14 from [Iowa design rainfall](rainfall.md) (not TP-40 or Bulletin 71) | Lead's rule; 2.02 |
+| Rainfall depths | NOAA Atlas 14 from [Iowa design rainfall](../../hydrology/rainfall.md) (not TP-40 or Bulletin 71) | Lead's rule; 2.02 |
 | Rainfall distribution | To be decided: NRCS Type II or the Atlas-14-based NRCS distribution (open issue) | 2.02; 2.05 |
 | Hydrograph time step | {{ v('time_step_small_min') }} for subareas under 10 ac; {{ v('time_step_large_min') }} otherwise | 3.01; 9.03 |
-| Minimum Tc | {{ v('tc_min_min') }} (open issue) | [Time of concentration](time-of-concentration.md) |
+| Minimum Tc | {{ v('tc_min_min') }} (open issue) | [Time of concentration](../../hydrology/time-of-concentration.md) |
 | Unit hydrograph peak rate factor | {{ v('peak_rate_factor') }} (proposed) | 2.06 |
 | Initial abstraction | {{ v('ia_ratio', 'value') }} S | 2.05 |
-| Natural condition | Meadow in good condition, CN cap per the [Unified Sizing Criteria](unified-sizing-criteria.md) | 3.01 |
+| Natural condition | Meadow in good condition, CN cap per the [Unified Sizing Criteria](../../hydrology/unified-sizing-criteria.md) | 3.01 |
 | Stage-storage interval | {{ v('stage_storage_interval_ft') }} | 9.03 |
-| Water quality storm | Do not model the {{ v('wq_rainfall_in') }} storm with the standard CN; use the adjusted CN | [Water quality volume](water-quality-volume.md) |
+| Water quality storm | Do not model the {{ v('wq_rainfall_in') }} storm with the standard CN; use the adjusted CN | [Water quality volume](../../hydrology/water-quality-volume.md) |
 
 ## How models build a hydrograph
 
@@ -46,7 +50,7 @@ worksheets and example) are not carried forward; use software.*
 A hydrograph shows how runoff rises and falls during a storm. Detention, channel protection and downstream checks
 need the whole hydrograph, not only the peak. Programs that use the NRCS method build it from a **unit hydrograph**:
 the runoff from 1 in of excess rain spread evenly over the subarea in one time step. The program finds the excess
-rain in each time step with the [curve number method](curve-number-tr55.md), scales the unit hydrograph by it, lags
+rain in each time step with the [curve number method](../../hydrology/curve-number-tr55.md), scales the unit hydrograph by it, lags
 each piece by its time step, and adds the pieces together.
 
 The NRCS unit hydrograph peak is
@@ -55,7 +59,7 @@ The NRCS unit hydrograph peak is
 
 where \(q_p\) is the peak (cfs), \(K\) the peak rate factor ({{ v('peak_rate_factor', 'value') }} for Iowa,
 proposed), \(A\) the area (sq mi), \(Q\) the excess rain (1 in), \(t_p\) the time to peak (hr), \(D\) the
-time step (hr) and \(T_c\) the [time of concentration](time-of-concentration.md) (hr). The lag, about
+time step (hr) and \(T_c\) the [time of concentration](../../hydrology/time-of-concentration.md) (hr). The lag, about
 \(0.6\,T_c\), is the time from the center of the excess rain to the peak. The triangular form of the unit
 hydrograph has a base of \(8/3\) times the time to peak; 2.06 prints "3/8" (C-078).
 
@@ -66,7 +70,7 @@ Checks for reviewers:
 - The peak rate factor is left at {{ v('peak_rate_factor', 'value') }} unless the jurisdiction approves another
   value.
 - Subareas are small enough that one Tc describes each of them, and the routing between them is shown (storage
-  routing for basins; [channel routing](downstream-assessment.md#channel-routing) for long reaches).
+  routing for basins; [channel routing](../../hydrology/downstream-assessment.md#channel-routing) for long reaches).
 
 </div>
 
@@ -80,7 +84,7 @@ Checks for reviewers:
   {{ v('continuous_sim_area_sqmi') }} and regional detention.
 - Old 9.06 (channel routing, re-issued 2023): WinTR-20 and HEC-HMS route flows through channel reaches with the
   Muskingum-Cunge method. The method is summarized, with corrected equations, on
-  [Downstream hydrologic assessment](downstream-assessment.md#channel-routing).
+  [Downstream hydrologic assessment](../../hydrology/downstream-assessment.md#channel-routing).
 - Old 9.07 names HEC-1 and TR-20, which are superseded.
 
 ## Main updates needed
@@ -103,16 +107,16 @@ Checks for reviewers:
 
     **Routing**
 
-    - Link [storage routing](../components/storage-routing.md),
-      [channel routing](downstream-assessment.md#channel-routing) and the
-      [downstream assessment](downstream-assessment.md), which uses the same models.
+    - Link [storage routing](../../components/storage-routing.md),
+      [channel routing](../../hydrology/downstream-assessment.md#channel-routing) and the
+      [downstream assessment](../../hydrology/downstream-assessment.md), which uses the same models.
 
     <div class="cr" markdown>
 
     **Credits in models**
 
     - How to enter SQR curve numbers, disconnection, preserved areas, tree credits and
-      volume-reduction practices in each program, so credits from the [credits](credits.md) page carry
+      volume-reduction practices in each program, so credits from the [credits](../../hydrology/credits.md) page carry
       into the detention model.
 
     </div>
@@ -120,7 +124,7 @@ Checks for reviewers:
     **Submittals**
 
     - Version, settings table, subarea map, input tables, results for each design storm. Link the
-      [stormwater management plan](../plans/stormwater-management-plan.md).
+      [stormwater management plan](../../plans/stormwater-management-plan.md).
 
     <span class="cr">**Winter** :material-snowflake:</span>
 
@@ -129,7 +133,7 @@ Checks for reviewers:
 
 ## Related pages
 
-- [Curve number and TR-55](curve-number-tr55.md)
-- [Iowa design rainfall](rainfall.md)
-- [Storage routing](../components/storage-routing.md)
-- [Downstream hydrologic assessment](downstream-assessment.md)
+- [Curve number and TR-55](../../hydrology/curve-number-tr55.md)
+- [Iowa design rainfall](../../hydrology/rainfall.md)
+- [Storage routing](../../components/storage-routing.md)
+- [Downstream hydrologic assessment](../../hydrology/downstream-assessment.md)

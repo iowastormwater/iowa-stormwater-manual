@@ -59,7 +59,7 @@ such areas.
 ### Inflow rates and volumes
 
 Calculate the peak inflow and runoff volume for each storm for the **fully developed** watershed the practice will
-serve. See [Modeling software](../hydrology/modeling-software.md#how-models-build-a-hydrograph) and [Storage routing](../components/storage-routing.md).
+serve. See [How models build a hydrograph](../hydrology/index.md#how-models-build-a-hydrograph) and [Storage routing](../components/storage-routing.md).
 Special cases may need more analysis; see [Off-site flow](../hydrology/offsite-flow.md).
 
 ## Procedure
@@ -87,7 +87,7 @@ rest of the site around that area.
         Most software running TR-55 methods can use this time step. The original WinTR-20 and WinTR-55 programs are
         limited to {{ v('db_wintr_step_min') }}. Do not use such software for watersheds under
         {{ v('db_coarse_step_min_area_ac') }}: the true peak can fall between time steps, so the peak flow is
-        underestimated. See [Modeling software](../hydrology/modeling-software.md).
+        underestimated. See [Choosing a hydrology method and software](../hydrology/index.md#values-in-use).
 
     The natural condition sets the allowable release rate; the existing condition sets it in some cases; the proposed
     condition gives the inflow.
@@ -233,7 +233,7 @@ on the practice pages; see the note on [Storage and detention overview](index.md
     - 9.02 refers to "Section 2.03" for the adjusted curve number and to "Sections 2.05 and 9.03" for inflows. The
       adjusted CN is on [Water quality volume and small storms](../hydrology/water-quality-volume.md) (3.02), and
       inflow hydrographs are on [Curve number and TR-55](../hydrology/curve-number-tr55.md) and
-      [Modeling software](../hydrology/modeling-software.md). The links above are corrected.
+      [Choosing a hydrology method and software](../hydrology/index.md#how-models-build-a-hydrograph). The links above are corrected.
     - Rainfall for this example is labeled "Section 1 (Northwest Iowa)" in 9.02, while the practice examples use
       "Region 8". Use the region names and tables on [Iowa design rainfall](../hydrology/rainfall.md).
       (Contradictions register: C-052.)

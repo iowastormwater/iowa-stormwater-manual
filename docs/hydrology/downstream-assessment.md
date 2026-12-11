@@ -57,7 +57,7 @@ regional facilities and waivers.
 A flood peak gets lower and later as it moves down a channel. In a downstream assessment, route each hydrograph
 through the channel reaches between the site and the ten-percent point, so peaks are compared at the right time at
 each junction. WinTR-20 and HEC-HMS do this with the Muskingum-Cunge method; SWMM uses kinematic or dynamic wave
-routing. See [Modeling software](modeling-software.md).
+routing. See [Choosing a hydrology method and software](index.md#which-software-fits).
 
 The Muskingum equation gives the outflow \(O_2\) at the end of each time step from the inflows \(I_1\), \(I_2\) and
 the previous outflow \(O_1\):
@@ -148,7 +148,7 @@ where \(L\) is the reach length, \(V_0\) the velocity at a reference flow \(Q_0\
 ## Related pages
 
 - [Unified Sizing Criteria](unified-sizing-criteria.md)
-- [Modeling software](modeling-software.md)
+- [Choosing a hydrology method and software](index.md)
 - [Storage and detention overview](../detention/index.md)
 - [For local jurisdictions](../stormwater-in-iowa/jurisdictions.md)
 

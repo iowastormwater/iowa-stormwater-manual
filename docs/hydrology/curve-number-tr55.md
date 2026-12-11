@@ -22,7 +22,7 @@ behind the site design credits and the BMP comparison calculator.
 5. **Curve number adjustments for credits**: soil restoration, compaction, preserved woods and
    prairie, tree canopy and disconnected impervious area.
 6. **Peak flow**: the TR-55 graphical method as a check for simple sites; hydrographs are built in
-   software (see [Modeling software](modeling-software.md#how-models-build-a-hydrograph)).
+   software (see [How models build a hydrograph](index.md#how-models-build-a-hydrograph)).
 7. **Software settings**: Atlas 14 depths, rainfall distribution, time step and minimum Tc.
 8. **Worked examples**: an Iowa lot vs its natural condition, then with restored soil and preserved
    trees.
@@ -90,10 +90,10 @@ behind the site design credits and the BMP comparison calculator.
 
     **Peak flow and hydrographs**
 
-    - The unit hydrograph is explained on [modeling software](modeling-software.md#how-models-build-a-hydrograph);
+    - The unit hydrograph is explained in [How models build a hydrograph](index.md#how-models-build-a-hydrograph);
       channel routing is on [downstream assessment](downstream-assessment.md#channel-routing).
 
-    **Software settings** (detail on [modeling software](modeling-software.md))
+    **Software settings** (detail in [values in use](index.md#values-in-use))
 
     - WinTR-55 version 1.0.08 (2004) and TP-40 defaults are obsolete.
     - Require Atlas 14 depths from [Iowa design rainfall](rainfall.md), the committee's NRCS
@@ -132,7 +132,7 @@ behind the site design credits and the BMP comparison calculator.
 - [Credits for site design](credits.md)
 - [Water quality volume and small storms](water-quality-volume.md)
 - [Unified Sizing Criteria](unified-sizing-criteria.md)
-- [Modeling software](modeling-software.md)
+- [Choosing a hydrology method and software](index.md)
 - [Soil quality restoration](../site-design/soil-quality-restoration.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->

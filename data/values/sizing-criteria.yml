@@ -106,7 +106,7 @@
   units: ac
   status: conflict
   conflict: C-032
-  applies_to: ['4.3', '4.13']
+  applies_to: ['4.3', '4.1']
   source: 3.01-4 (2019); 9.03 (2019)
   notes: 9.02 uses 20 ac. See C-032.
 

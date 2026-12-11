@@ -1,25 +1,15 @@
-# Hydrology overview and method selection
+# Choosing a hydrology method and software
 
-The basic ideas of stormwater hydrology, and which method to use for which job. Reviewers use it to
-check that the right method was used.
+Which hydrology method to use for each design purpose (the rational method, TR-55 or a computer
+model), which program fits the job, and the settings every model must use. Designers use it to pick
+a method and set up a model; reviewers use it to check that the right method and settings were used.
 
 !!! warning "Not yet updated"
     This section still relies on the old text (2.01; re-issued 2023 without content changes). The
-    proposed outline below shows what the updated section will cover. Where the old text conflicts
-    with a current chapter, the current chapter governs.
-
-## Proposed outline
-
-1. **Basic ideas**: what controls runoff, and the main processes (interception,
-   depression storage, infiltration, rainfall excess).
-2. **Small storms and large storms**: water quality problems come from frequent small storms;
-   flooding from rare large ones.
-3. **Which method do I use?**: one table matching each purpose to a method and page, and an
-   interactive helper.
-4. **Methods and the Unified Sizing Criteria**: which method serves Rev, WQv, CPv, Qp and Qf.
-5. **Design storms and rainfall**: link Iowa design rainfall and larger storms.
-6. **Winter hydrology**: snowmelt, rain on snow and frozen ground, which acts almost like pavement.
-7. **Terms**: definitions move to the glossary with hover text.
+    software guidance is new: scattered statements are now in 3.01 (2019), 9.03 (2019) and the old
+    hydrology text. The tables below can be used now; the rest of the page is an outline of what the
+    updated section will cover. Where an old chapter conflicts with a current one, the current
+    chapter governs.
 
 ## Which method to use
 
@@ -28,10 +18,96 @@ check that the right method was used.
 | Water quality volume (WQv) and recharge (Rev) | Small storm hydrology, Rv | [Water quality volume](water-quality-volume.md) |
 | Peak flow for small conveyance (pipes, inlets, culverts) | Rational method, area up to {{ v('rational_max_area_ac') }} | [Rational method](rational-method.md) |
 | Runoff volume and peak for larger storms | NRCS curve number and TR-55 | [Curve number and TR-55](curve-number-tr55.md) |
-| Hydrographs for detention, CPv, Qp, Qf | NRCS unit hydrograph in modeling software | [Modeling software](modeling-software.md#how-models-build-a-hydrograph) |
+| Hydrographs for detention, CPv, Qp, Qf | NRCS unit hydrograph in modeling software | [How models build a hydrograph](#how-models-build-a-hydrograph) |
 | Storage design | Never the Rational or Modified Rational method | [Estimating detention storage](../detention/storage-estimating.md) |
-| Large or complex systems, regional detention | Continuous simulation (SWMM, HEC-HMS) | [Modeling software](modeling-software.md) |
+| Large or complex systems, regional detention | Continuous simulation (SWMM, HEC-HMS) | [Which software fits](#which-software-fits) |
 | <span class="cr">Ungaged streams, larger watersheds</span> | <span class="cr">USGS regression equations and StreamStats</span> | Not yet covered |
+
+## Which software fits
+
+<div class="cr" markdown>
+
+*Proposed for committee review. Any program that runs the NRCS methods or an accepted equivalent may be used;
+commercial packages built on these programs are included.*
+
+| Job | Programs |
+| --- | --- |
+| Simple sites within its limits | WinTR-55 |
+| Larger sites, multi-pond systems | WinTR-20 or HEC-HMS |
+| Continuous simulation, systems over {{ v('continuous_sim_area_sqmi') }}, regional detention | SWMM or HEC-HMS |
+| Complex overland flow | 2-D models |
+
+</div>
+
+## How models build a hydrograph { #how-models-build-a-hydrograph }
+
+<div class="cr" markdown>
+
+*Carried over from 2.06 (legacy) for committee review. The hand methods in 2.06 (the TR-55 tabular method, its
+worksheets and example) are not carried forward; use software.*
+
+A hydrograph shows how runoff rises and falls during a storm. Detention, channel protection and downstream checks
+need the whole hydrograph, not only the peak. Programs that use the NRCS method build it from a **unit hydrograph**:
+the runoff from 1 in of excess rain spread evenly over the subarea in one time step. The program finds the excess
+rain in each time step with the [curve number method](curve-number-tr55.md), scales the unit hydrograph by it, lags
+each piece by its time step, and adds the pieces together.
+
+The NRCS unit hydrograph peak is
+
+\[ q_p = \frac{K\,A\,Q}{t_p}, \qquad t_p = \frac{D}{2} + 0.6\,T_c \]
+
+where \(q_p\) is the peak (cfs), \(K\) the peak rate factor ({{ v('peak_rate_factor', 'value') }} for Iowa,
+proposed), \(A\) the area (sq mi), \(Q\) the excess rain (1 in), \(t_p\) the time to peak (hr), \(D\) the
+time step (hr) and \(T_c\) the [time of concentration](time-of-concentration.md) (hr). The lag, about
+\(0.6\,T_c\), is the time from the center of the excess rain to the peak. The triangular form of the unit
+hydrograph has a base of \(8/3\) times the time to peak; 2.06 prints "3/8" (C-078).
+
+Checks for reviewers:
+
+- The time step meets the [values in use](#values-in-use). 2.06 also gives a ratio of time step to time to
+  peak of {{ v('uh_dt_tp_ratio') }} as a check.
+- The peak rate factor is left at {{ v('peak_rate_factor', 'value') }} unless the jurisdiction approves another
+  value.
+- Subareas are small enough that one Tc describes each of them, and the routing between them is shown (storage
+  routing for basins; [channel routing](downstream-assessment.md#channel-routing) for long reaches).
+
+</div>
+
+## Values in use
+
+Settings every model must use.
+
+| Setting | Requirement | Source |
+| --- | --- | --- |
+| Rainfall depths | NOAA Atlas 14 from [Iowa design rainfall](rainfall.md) (not TP-40 or Bulletin 71) | Lead's rule; 2.02 |
+| Rainfall distribution | To be decided: NRCS Type II or the Atlas-14-based NRCS distribution (open issue) | 2.02; 2.05 |
+| Hydrograph time step | {{ v('time_step_small_min') }} for subareas under 10 ac; {{ v('time_step_large_min') }} otherwise | 3.01; 9.03 |
+| Minimum Tc | {{ v('tc_min_min') }} (open issue) | [Time of concentration](time-of-concentration.md) |
+| Unit hydrograph peak rate factor | {{ v('peak_rate_factor') }} (proposed) | 2.06 |
+| Initial abstraction | {{ v('ia_ratio', 'value') }} S | 2.05 |
+| Natural condition | Meadow in good condition, CN cap per the [Unified Sizing Criteria](unified-sizing-criteria.md) | 3.01 |
+| Stage-storage interval | {{ v('stage_storage_interval_ft') }} | 9.03 |
+| Water quality storm | Do not model the {{ v('wq_rainfall_in') }} storm with the standard CN; use the adjusted CN | [Water quality volume](water-quality-volume.md) |
+
+## What the updated section should cover
+
+1. **Basic ideas**: keep what controls runoff and the main processes (interception, depression
+   storage, infiltration, rainfall excess), in short form.
+2. **Small storms and large storms**: keep the idea that water quality problems come from frequent
+   small storms and flooding from rare large ones.
+3. **Method and software choice**: keep the two tables above as one decision; add an interactive
+   "which method?" helper and the USGS regression equations (or drop them).
+4. **Methods and the Unified Sizing Criteria**: update which method serves Rev, WQv, CPv, Qp and Qf.
+5. **Design storms and rainfall**: link Iowa design rainfall and larger storms.
+6. **Required settings**: keep the values table; settle the open issues.
+7. **Routing**: link storage and channel routing and the downstream assessment.
+8. **Credits in models**: add how to enter site design credits so they carry into the detention
+   model.
+9. **What to submit**: add model files and a filled-in settings summary.
+10. **Winter hydrology**: add snowmelt, rain on snow and frozen ground, which acts almost like
+    pavement, and which programs can model them. :material-snowflake:
+11. **Keeping current**: add current program versions with a "last checked" date.
+12. **Terms**: move definitions to the glossary with hover text.
 
 ## What the current text says
 
@@ -46,13 +122,27 @@ check that the right method was used.
   are over 10-year.
 - Replaced by a current chapter: overbank control is the {{ v('qp_storms_yr') }} storms held to the
   natural rate (3.01, 2019; 1.04, 2024), not "Qp5".
+- 3.01 (2019): any software that runs the TR-20/TR-55 methods may be used. Subareas under 10 acres
+  need a 1-minute time step (open contradiction with other time-step guidance).
+- Old 2.05 (re-issued 2023) describes WinTR-55 version 1.0.08 (2004) with TP-40 (1961) rainfall;
+  replaced by NOAA Atlas 14.
+- Old 2.02: continuous simulation (SWMM5, HEC-HMS) is recommended for systems over
+  {{ v('continuous_sim_area_sqmi') }} and regional detention.
+- Old 9.06 (channel routing, re-issued 2023): WinTR-20 and HEC-HMS route flows through channel reaches with the
+  Muskingum-Cunge method. The method is summarized, with corrected equations, on
+  [Downstream hydrologic assessment](downstream-assessment.md#channel-routing).
+- Old 9.07 names HEC-1 and TR-20, which are superseded.
 
-## Main updates needed
+## Updates needed
 
 - Medium priority: short and conceptual, but its conflicting area limits spread into other pages.
 - Set one area limit for the Rational method (open contradiction).
+- Committee decisions: rainfall distribution, minimum Tc and time step (open issues).
 - Explain the USGS regression equations (link StreamStats and the current Iowa USGS report) or drop
   them.
+- Write the software guidance; no source text exists for it.
+- Check current NRCS releases of WinTR-55 and WinTR-20 and how they load Atlas 14 depths and
+  distributions (confirm with NRCS Iowa).
 - Add winter hydrology and larger storms.
 - Move repeated definitions (also in 2.03, 2.04 and 2.06) to the glossary.
 
@@ -67,7 +157,28 @@ check that the right method was used.
     **Tools**
 
     - <span class="cr">"Which method?" helper: inputs are area, purpose (peak, volume or storage) and imperviousness;
-      output is the method and links.</span>
+      output is the method, the program and links.</span>
+
+    **Routing**
+
+    - Link [storage routing](../components/storage-routing.md),
+      [channel routing](downstream-assessment.md#channel-routing) and the
+      [downstream assessment](downstream-assessment.md), which uses the same models.
+
+    <div class="cr" markdown>
+
+    **Credits in models**
+
+    - How to enter SQR curve numbers, disconnection, preserved areas, tree credits and
+      volume-reduction practices in each program, so credits from the [credits](credits.md) page carry
+      into the detention model.
+
+    </div>
+
+    **Submittals**
+
+    - Version, settings table, subarea map, input tables, results for each design storm. Link the
+      [stormwater management plan](../plans/stormwater-management-plan.md).
 
     **Definitions**
 
@@ -78,6 +189,8 @@ check that the right method was used.
 
     - Infiltration credits do not hold when the ground is frozen; spring runoff can exceed design
       assumptions. Link [winter](../planning/principles/winter.md).
+    - Event models do not represent snowmelt or frozen ground. Continuous SWMM or HEC-HMS with
+      snowmelt can.
 
     **Rainfall**
 
@@ -97,7 +210,8 @@ check that the right method was used.
 - [Water quality volume and small storms](water-quality-volume.md)
 - [Time of concentration](time-of-concentration.md)
 - [Curve number and TR-55](curve-number-tr55.md)
-- [Modeling software](modeling-software.md)
+- [Storage routing](../components/storage-routing.md)
+- [Downstream hydrologic assessment](downstream-assessment.md)
 
 <!-- ORIGINAL-TEXT:START (generated; do not edit by hand) -->
 

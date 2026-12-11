@@ -35,5 +35,5 @@ content** is, and how far the **web conversion** has gone.
 - **Additions** that are not in the source are marked "Proposed addition" until approved.
 - **Numbers** come from the [design values register](../../reference/design-values.md), never typed into the page.
 
-All statuses are kept in one file, `data/pages.yml`. The [status dashboard](../../reference/status-dashboard.md)
+All statuses are kept in one file, `data/pages.yml`. The [status dashboard](../../review/status-dashboard.md)
 is generated from it.

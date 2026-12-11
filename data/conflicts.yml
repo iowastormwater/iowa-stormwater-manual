@@ -552,7 +552,7 @@
     where: 9.02 (2019)
   - value: 2 min or less
     where: Engineering Technical Documents
-  recommendation: State one time-step rule on the modeling software page (4.13).
+  recommendation: State one time-step rule on Choosing a hydrology method and software (4.1).
   decision: null
 
 - id: C-033

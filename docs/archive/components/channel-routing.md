@@ -1,7 +1,7 @@
 # Channel routing
 
 !!! info "Retired page"
-    Retired from the menu on 2026-12-10. A corrected short method now lives on [Downstream hydrologic assessment](../../hydrology/downstream-assessment.md#channel-routing), and the software on [Modeling software](../../hydrology/modeling-software.md). Kept here for the committee's review; it can be restored.
+    Retired from the menu on 2026-12-10. A corrected short method now lives on [Downstream hydrologic assessment](../../hydrology/downstream-assessment.md#channel-routing), and the software on [Choosing a hydrology method and software](../../hydrology/index.md#which-software-fits). Kept here for the committee's review; it can be restored.
     See [Structure changes](../../review/structure-changes.md).
 
 Channel routing tracks how a flood peak gets lower and later as it moves down a channel. Designers
@@ -48,7 +48,7 @@ the reviewers who check their models.
 - Add the calculator.
 
 ??? info "Detailed notes for the writers"
-    - Software: link [Modeling software](../../hydrology/modeling-software.md). Calculator: see
+    - Software: link [Modeling software](../../hydrology/index.md#which-software-fits). Calculator: see
       [Tools](../../tools/index.md).
     - Storage routing, stage-storage, stage-discharge and the detention procedure from the same old
       section now live on [Storage routing](../../components/storage-routing.md), [Outlet structures](../../components/outlets.md) and

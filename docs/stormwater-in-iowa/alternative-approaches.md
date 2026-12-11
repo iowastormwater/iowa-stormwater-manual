@@ -62,7 +62,7 @@ Content to develop:
   (timing of peaks), lets the city plan regional practices, and gives consistent answers to every
   applicant.
 - **What the city needs:** a model custodian; software and version (for example HEC-HMS, SWMM,
-  PCSWMM, ICPR or similar; see [Modeling software](../hydrology/modeling-software.md)); calibration data; an
+  PCSWMM, ICPR or similar; see [Choosing a hydrology method and software](../hydrology/index.md#which-software-fits)); calibration data; an
   update cycle; data and submittal standards (subcatchment format, curve numbers, time of
   concentration method, rainfall); and a policy on who pays for model runs.
 - **What the developer submits:** site subcatchments and practices in the model's format, and the
@@ -119,4 +119,4 @@ Content to develop:
 - [Off-site flow](../hydrology/offsite-flow.md)
 - [For local jurisdictions](jurisdictions.md)
 - [Credits for site design](../hydrology/credits.md)
-- [Modeling software](../hydrology/modeling-software.md)
+- [Choosing a hydrology method and software](../hydrology/index.md)

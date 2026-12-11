@@ -48,7 +48,7 @@ Many software packages run TR-55 / TR-20 calculations, so designers will rarely 
 are not limited to WinTR-55 or any one package; any software that runs the TR-20 or TR-55 calculations may be used.
 Designers should still understand the calculations behind the software (see
 [How storage-indication routing works](#how-storage-indication-routing-works) and [Outlet structures](outlets.md)).
-See also [Modeling software](../hydrology/modeling-software.md).
+See also [Choosing a hydrology method and software](../hydrology/index.md).
 
 The model must reflect real-world conditions as closely as possible. Before building it, prepare a map of the
 watershed showing each input below.
@@ -89,7 +89,7 @@ The model computes flows and volumes at each time step. On small watersheds a lo
 
 The NRCS unit hydrograph peak rate factor is usually left at the default, {{ v('peak_rate_factor') }}. A 9.03 software
 screenshot notes it as "always 484 for central Iowa" without explanation; see
-[Modeling software](../hydrology/modeling-software.md#how-models-build-a-hydrograph).
+[How models build a hydrograph](../hydrology/index.md#how-models-build-a-hydrograph).
 
 ### 5. Stage-storage
 

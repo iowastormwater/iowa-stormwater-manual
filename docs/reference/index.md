@@ -1,6 +1,0 @@
-# Reference
-
-- [Glossary](glossary.md): terms used in the manual. Terms show their definition when you hover over them anywhere on the site.
-- [Design values](design-values.md): every design number the criteria depend on.
-- [References](references.md): works cited.
-- [Original PDFs](original-pdfs.md): every original file, with its date and format.

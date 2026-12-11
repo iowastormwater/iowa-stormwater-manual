@@ -1,7 +1,7 @@
 # Runoff hydrographs
 
 !!! info "Retired page"
-    Retired from the menu on 2026-12-10. The unit hydrograph concepts now live on [Modeling software](../../hydrology/modeling-software.md#how-models-build-a-hydrograph). The hand methods are not carried forward. Kept here for the committee's review; it can be restored.
+    Retired from the menu on 2026-12-10. The unit hydrograph concepts now live on [Choosing a hydrology method and software](../../hydrology/index.md#how-models-build-a-hydrograph). The hand methods are not carried forward. Kept here for the committee's review; it can be restored.
     See [Structure changes](../../review/structure-changes.md).
 
 A hydrograph shows how runoff rises and falls during a storm. Detention, channel protection and
@@ -34,7 +34,7 @@ behind the NRCS method helps designers set up models correctly and reviewers che
   300-600).
 - (old text) The ratio of unit duration to time to peak should be 0.2-0.25.
 - Time step: {{ v('time_step_small_min') }} for subareas under 10 acres, {{ v('time_step_large_min') }}
-  otherwise (see [modeling software](../../hydrology/modeling-software.md)).
+  otherwise (see [modeling software](../../hydrology/index.md#values-in-use)).
 - Replaced by a current chapter: design depths from Bulletin 71; NOAA Atlas 14 is adopted.
 
 ## Main updates needed
@@ -78,7 +78,7 @@ behind the NRCS method helps designers set up models correctly and reviewers che
 ## Related pages
 
 - [Curve number and TR-55](../../hydrology/curve-number-tr55.md)
-- [Modeling software](../../hydrology/modeling-software.md)
+- [Choosing a hydrology method and software](../../hydrology/index.md)
 - [Storage routing](../../components/storage-routing.md)
 - [Channel routing](../components/channel-routing.md)
 - [Time of concentration](../../hydrology/time-of-concentration.md)

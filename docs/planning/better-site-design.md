@@ -91,6 +91,9 @@ soils will be restored to good health. It should:
 Consider soil conditions when laying out the site and when choosing and designing practices. Restoration methods and
 specifications are on [Soil quality restoration](../site-design/soil-quality-restoration.md).
 
+<span class="cr">Use the [topsoil management plan](../tools/topsoil-management-plan.md) (guidance, printable form and Word
+download) to record topsoil depths, protected areas, stockpiles and the replacement plan.</span>
+
 ### 3. Limit the area disturbed
 
 Once land is disturbed, it is hard and costly to stop erosion and re-establish vegetation. Lay out the site to
@@ -224,7 +227,7 @@ See [Cost and life-cycle](principles/cost.md).
 ## Checklist for concept plans
 
 - [ ] Natural resource inventory completed; sensitive areas mapped and a buildable footprint defined.
-- [ ] Soil management plan prepared: undisturbed areas, topsoil depth and replacement, stockpiles, restoration method, infiltration tests where needed; built into the SWPPP.
+- [ ] Soil management plan prepared ([topsoil management plan](../tools/topsoil-management-plan.md)): undisturbed areas, topsoil depth and replacement, stockpiles, restoration method, infiltration tests where needed; built into the SWPPP.
 - [ ] Disturbed area kept to the minimum; phased projects disturb only each phase.
 - [ ] Layout follows existing topography; cut, fill and steep-slope disturbance minimized; finished slopes short and gentle.
 - [ ] Impervious area minimized; permeable pavement considered where paving is needed.

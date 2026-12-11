@@ -365,7 +365,7 @@ Tracking results shows which practices work and where to build next.
   (including Base Level Engineering mapping where available) to find opportunities and test the combined effect of
   many practices. Some cities keep a citywide model that developers can use early in planning. See
   [Alternative compliance approaches](alternative-approaches.md#city-or-watershed-wide-model) and
-  [Modeling software](../hydrology/modeling-software.md).
+  [Choosing a hydrology method and software](../hydrology/index.md#which-software-fits).
 - **Goals.** Set measurable goals (for example, impervious acres treated or practices built per year) and report on
   them.
 - **Feedback.** Use what is learned to update site ranking, standard details and the plant list.

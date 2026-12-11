@@ -173,7 +173,7 @@ TR55.Jurisdictions.evaluate = function (key, inp, out) {
       '<h4>Next step: routed design</h4><p>These are screening estimates. For the concept and final plans, model the practices and outlets in ' +
       'routing software (stage, storage and discharge) for the 1- to 100-year, 24-hour storms with NOAA Atlas 14 rainfall: check the ' +
       J.cpvEdHours + '-hour extended detention, the peak at each storm against the ' + f(r.allowableCfs, 2) + ' cfs limit, and the 100-year overflow route. See ' +
-      link('../../components/storage-routing/', 'Storage routing') + ' and ' + link('../../hydrology/modeling-software/', 'Modeling software') +
+      link('../../components/storage-routing/', 'Storage routing') + ' and ' + link('../../hydrology/#which-software-fits', 'Choosing a hydrology method and software') +
       '. The city also requires soil borings where infiltration is proposed, a pre-application meeting, a maintenance agreement and security.</p>' +
       '<details><summary>Open questions for the city</summary><ul>' + J.openQuestions.map(function (q) { return '<li>' + q + '</li>'; }).join('') +
       '</ul></details></section>';

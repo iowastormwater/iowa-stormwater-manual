@@ -82,7 +82,7 @@ Central Iowa (Section 5) 24-hour depths, NOAA Atlas 14:
 
     - Rewrite the Poisson table as plain "chance in N years" statements.
     - Atlas-14-based NRCS distributions exist; confirm which to use with NRCS Iowa (open issue).
-    - Link continuous simulation to [modeling software](../../hydrology/modeling-software.md).
+    - Link continuous simulation to [modeling software](../../hydrology/index.md#which-software-fits).
 
     **Water quality storm** (move to [water quality volume](../../hydrology/water-quality-volume.md))
 

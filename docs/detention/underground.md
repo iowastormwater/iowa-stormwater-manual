@@ -259,7 +259,7 @@ Size underground storage, which is costly per cubic foot, for the volume left af
    [Water quality volume](../hydrology/water-quality-volume.md).
 3. **Build a TR-55 model** of the drainage area for proposed conditions, and for natural and existing conditions to
    find the allowable release rates. See [Curve numbers and TR-55](../hydrology/curve-number-tr55.md) and
-   [Modeling software](../hydrology/modeling-software.md). Adjust allowable rates for off-site flow and direct
+   [Choosing a hydrology method and software](../hydrology/index.md). Adjust allowable rates for off-site flow and direct
    discharge areas; see [Off-site flow](../hydrology/offsite-flow.md).
 4. **Estimate the storage** for the CPv through the 100-year storm, early in planning, with the method on
    [Estimating detention storage](storage-estimating.md). Add at least the usual {{ v('detention_storage_fs') }}

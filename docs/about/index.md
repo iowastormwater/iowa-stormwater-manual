@@ -38,7 +38,7 @@ programs require it. See [Legal status](legal-status.md).
    underdrains) have their own pages.
 5. **[Plans and review](../plans/index.md):** the stormwater management plan, design review checklists and
    specifications.
-6. **[Tools](../tools/index.md)** and **[Reference](../reference/index.md)**: calculators, registers, glossary and
+6. **[Tools](../tools/index.md)** and **[Reference](../reference/glossary.md)**: calculators, registers, glossary and
    the original PDFs.
 
 ## How to use the web edition

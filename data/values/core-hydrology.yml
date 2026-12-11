@@ -235,7 +235,7 @@
   value: 484
   units: ''
   status: proposed
-  applies_to: ['4.13', '11.5']
+  applies_to: ['4.1', '11.5']
   source: 2.06; 2.05 (WinTR-55); Engineering Technical Documents
   notes: Stated only in legacy sections and the template.
 
@@ -278,7 +278,7 @@
   units: min
   status: conflict
   conflict: C-032
-  applies_to: ['4.13', '11.5', '4.3']
+  applies_to: ['4.1', '11.5', '4.3']
   source: 3.01 (2019); 9.03 (2019)
   notes: Placeholder from the newest current section; see C-032. 9.02 applies the 1-min step below 20 ac.
 
@@ -288,7 +288,7 @@
   value: 2
   units: min
   status: adopted
-  applies_to: ['4.13', '11.5', '4.3']
+  applies_to: ['4.1', '11.5', '4.3']
   source: 3.01 (2019); 9.03 (2019)
 
 - id: stage_storage_interval_ft
@@ -436,7 +436,7 @@
   value: 1
   units: sq mi
   status: proposed
-  applies_to: ['4.2', '4.13']
+  applies_to: ['4.2', '4.1']
   source: 2.02 (legacy)
   notes: Also recommended for regional detention. Kept from 2.02 pending committee review.
 
@@ -446,7 +446,7 @@
   value: 0.2 to 0.25
   units: ''
   status: proposed
-  applies_to: ['4.13']
+  applies_to: ['4.1']
   source: 2.06 (legacy)
   notes: Kept from 2.06 as a reviewer check pending committee review. The required time steps are time_step_small_min and time_step_large_min.
 

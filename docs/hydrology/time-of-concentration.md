@@ -96,7 +96,7 @@ check the flow path and inputs.
 
 - [Rational method](rational-method.md)
 - [Curve number and TR-55](curve-number-tr55.md)
-- [Modeling software](modeling-software.md)
+- [Choosing a hydrology method and software](index.md)
 - [Iowa design rainfall](rainfall.md)
 - [Hydraulics](../components/hydraulics.md)
 

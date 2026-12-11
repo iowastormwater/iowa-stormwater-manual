@@ -302,7 +302,7 @@ Appendix C. Complete Table 1.05-3.8.
 
 **A. Models used.** List the software. Detention routing models should use NRCS TR-55 computational methods unless the
 jurisdiction approves another model. See [Storage routing](../components/storage-routing.md) and
-[Modeling software](../hydrology/modeling-software.md).
+[Choosing a hydrology method and software](../hydrology/index.md#which-software-fits).
 
 **B. Parameters**
 

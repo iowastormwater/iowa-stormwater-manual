@@ -671,7 +671,7 @@ For CPv, Qp and Qf, give a summary table for each practice that provides tempora
 
 **Software.** Any software running the TR-20 or TR-55 methods may be used. Where subareas are smaller than
 {{ v('usc_time_step_subarea_ac') }}, compute hydrographs at intervals of {{ v('time_step_small_min') }} or less; for
-larger subareas {{ v('time_step_large_min') }} intervals may be used. See [Modeling software](modeling-software.md).
+larger subareas {{ v('time_step_large_min') }} intervals may be used. See [Choosing a hydrology method and software](index.md#values-in-use).
 
 **Overland flow and floodplains.** Describe how the design meets the
 [overland flow and floodplain](#overland-flow-and-floodplains) items, and give the jurisdiction the required easements.

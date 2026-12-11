@@ -26,6 +26,23 @@ Updated at the end of every session.
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
 
+## 2026-12-11: day 2 work
+
+- Lead approved merges 1-3: status dashboard and old-number lookup combined (Draft Review); Reference landing page
+  archived (tab opens on Glossary); Hydrology overview and Modeling software merged. #4 (drop the Capture and reuse
+  overview) explained; waiting on the lead's answer.
+- Committee items added: channel design and SUDAS (deeper discussion), typical design storms, bioretention vs
+  biofiltration with media mix and internal water storage, smart salting training, developer-built lot practices.
+- Winter page topic 1 drafted (audience, how it works with practice pages, public works planning, training). Next:
+  topic 2 (Q78-Q80: snow storage on practices, sizing rule, credit for low-salt layout).
+- Site planning links the topsoil management plan.
+- Calculator (version 2026-12-11, 213/213 tests): Retains volume explained; rain gardens described as owner
+  practices added later; developer lot practices in a collapsed box (barrels credited only with a slow drain, 50%
+  of volume, capped at the roof WQv; roof budget blocks double counting); collapsible sections; Advanced tab
+  "Inputs changed" notice; ISWEP logo replaces the DNR logo until DNR review.
+- Defaults used in the calculator, for the lead to confirm: roof budget also subtracts the step 4 rainwater tank roof;
+  barrel rows keep the under-30% note; 50% barrel credit is a calculator assumption, not in data/values.
+
 ## 2026-12-11: day 2 check-in
 
 - Main builds and deployed (6be18fa). No lead messages overnight; round 3 merges wait for approval.

@@ -1,12 +1,63 @@
 # Winter operations and low-salt design
 
 Iowa practices spend a third of the year cold, frozen or snow-covered. This page covers snow
-storage, salt use, salt-tolerant materials and frozen inlets and outlets for every practice. It is
-written for designers, property managers, plow contractors and city staff.
+storage, salt use, salt-tolerant materials and frozen inlets and outlets for every practice.
 
 !!! warning "Not yet updated"
-    This is a new section. The proposed outline below shows what it will cover. The original manual
-    has almost no winter guidance.
+    This is a new section, being drafted with the project lead one topic at a time. The proposed
+    outline below shows what it will cover. The original manual has almost no winter guidance.
+
+## Who this page is for
+
+<div class="cr" markdown>
+
+This page is written for designers and municipal stormwater staff. Public works staff who plan and run
+winter operations will find a short section below, and more on
+[Planning a green infrastructure program for a city or county](../../stormwater-in-iowa/city-gi-program.md#winter-operations-and-low-salt-streets).
+
+</div>
+
+## How this page works with the practice pages
+
+<div class="cr" markdown>
+
+- **Recommendations, with a few Essential items.** Most of this page recommends. A few items are marked
+  <span class="em em-essential">Essential</span>, for example: do not store plowed snow on an infiltration practice.
+- **Practice design stays on the practice pages.** Each practice page covers its own winter design, marked
+  :material-snowflake: **Winter:** in its siting, design, materials and maintenance sections: slopes that keep
+  meltwater off walks, sun and shade orientation, snow storage near the practice, salt-tolerant plants and
+  freeze-proof outlets.
+- **This page covers what applies across a whole site or a whole city:** site layout to need less salt, snow
+  storage, chloride and groundwater, and public works planning and operations.
+
+</div>
+
+## Public works planning and operations
+
+<div class="cr" markdown>
+
+Winter operations decide how much salt reaches stormwater practices. Points for public works planning:
+
+- Plan snow storage areas when streets, parking and practices are planned, not after the first storm.
+- Match plow routes and equipment to the practices along them: curb cuts, bioretention edges and permeable
+  pavement need plow guards, raised blades or marked edges.
+- Calibrate spreaders and track salt use by route, so savings from low-salt design can be measured.
+- Give crews the locations of stormwater practices and the winter care each one needs.
+
+More on streets, brine and maintenance capacity is on
+[Planning a green infrastructure program](../../stormwater-in-iowa/city-gi-program.md#winter-operations-and-low-salt-streets).
+
+</div>
+
+## Smart salting training
+
+<div class="cr" markdown>
+
+Training for plow operators, property managers and contractors is the main tool for using less salt. Iowa options
+include programs from APWA and ISWEP. Which programs this manual points to, and whether Iowa should develop its own
+program, is a committee discussion item.
+
+</div>
 
 ## Proposed outline
 

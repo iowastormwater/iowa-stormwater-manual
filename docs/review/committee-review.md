@@ -31,5 +31,6 @@ These need a decision by the full committee before the manual is final.
 | Rain garden soil test safety factor | Should the homeowner soil test rate be divided by a safety factor before sizing? The page follows the Iowa rain garden guide, which does not divide it. Small test holes tend to read faster than the soil under a whole garden. | [Rain gardens](../filtration/rain-gardens.md#simple-soil-test) |
 | Shallow rain gardens on slow soils | Should shallow rain gardens be allowed on soils that drain 0.25 to 0.5 in/hr? The page follows the Iowa guide minimum of 0.5 in/hr. | [Rain gardens](../filtration/rain-gardens.md#simple-soil-test) |
 | Typical design storms | Keep the old 2.02 typical return periods (storm sewers 2 to 10 years, culverts 25 to 50 years, 5-minute minimum duration) on the rainfall page, labeled "SUDAS and local codes govern", or remove them and point only to SUDAS? Two sources for the same values can drift apart. | [Iowa design rainfall](../hydrology/rainfall.md#choosing-a-design-storm) |
+| Smart salting training | Which winter training programs should the manual point to (APWA and ISWEP offer programs), and should Iowa develop its own program for plow operators, property managers and contractors? | [Winter operations](../planning/principles/winter.md#smart-salting-training) |
 
 {{ committee_review_register() }}

@@ -104,7 +104,7 @@ Section numbers in brackets are the original ISWMM sections.
 74. ~~**Street runoff:**~~ *Answered 2026-12-07: yes, work it in lightly.* streets drain straight to the storm sewer, so the calculator never credits them through disconnection onto lawn (unless the user marks the streets as curbless with swales) and shows how much of the remaining WQv comes from streets. Should the manual say more about treating street runoff (curb-cut bioretention, tree trenches, swales, end-of-pipe practices)? *Default: yes, on the site design and conveyance pages.*
 
 ### Calculator vs manual differences (added 2026-12-07)
-75. ~~**Calculator vs manual differences:**~~ *Answered 2026-12-10: match the manual (central Iowa rainfall, minimum Tc 5 min, 1-minute time step for small areas, detention coefficient 0.683, soil storage the manual's way); document such values on the Assumptions tab or the page.* The [methods page](../tools/calculator-methods.md) flags where the calculator differs from the manual. Which should the calculator change to match the manual? *Default: fix 1-4 and 8 to match the manual; leave the rest as flagged until the committee decides.*
+75. *Answered 2026-12-11: designers and municipal stormwater staff; public works operations get a short section linking to the city program page.* ~~**Calculator vs manual differences:**~~ *Answered 2026-12-10: match the manual (central Iowa rainfall, minimum Tc 5 min, 1-minute time step for small areas, detention coefficient 0.683, soil storage the manual's way); document such values on the Assumptions tab or the page.* The [methods page](../tools/calculator-methods.md) flags where the calculator differs from the manual. Which should the calculator change to match the manual? *Default: fix 1-4 and 8 to match the manual; leave the rest as flagged until the committee decides.*
     1. Built-in "central Iowa" rainfall differs from the design values register (county values from NOAA Atlas 14 already match).
     2. Time of concentration: sheet flow limit 100 ft in the guided mode, 300 ft in the advanced tab; minimum Tc 6 min vs 5 min in the register (C-011).
     3. Hydrograph time step 2 min; the manual asks for 1 min.
@@ -126,9 +126,9 @@ proposed content until then. Each question has the default the draft would use.
 
 **Scope and audience**
 
-76. Who is the page mainly for: designers, property managers and plow contractors, or city street staff? Default: designers and
+76. *Answered 2026-12-11: recommendations with a few Essential items; practice-level design (slopes, sun orientation) goes on each practice page; this page adds broader public works planning and operations.* Who is the page mainly for: designers, property managers and plow contractors, or city street staff? Default: designers and
    property managers; city street operations link to the [city green infrastructure program](../stormwater-in-iowa/city-gi-program.md) page.
-77. Should the page set design rules (for example, "no snow storage on an infiltration practice") or only recommend? Default:
+77. *Answered 2026-12-11: APWA and ISWEP have programs; Iowa could develop one; committee discussion item.* Should the page set design rules (for example, "no snow storage on an infiltration practice") or only recommend? Default:
    recommend, with a few rules marked Essential.
 78. Which Iowa programs or trainings should it point to for smart salting (for example, a state or ISWEP winter
    maintenance training)? Default: none named until you confirm which are current.

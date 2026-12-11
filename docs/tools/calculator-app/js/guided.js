@@ -138,6 +138,7 @@ TR55.Guided = {
     });
     $('gd-add-practice').addEventListener('click', function () { TR55.UI.addPractice('gd'); G.update(); });
     $('gd-add-suggested').addEventListener('click', G.addSuggested);
+    $('gd-lot-add').addEventListener('click', function () { G.addLotPractices(); });
     $('gd-street-dest').addEventListener('change', function (ev) { ev.stopPropagation(); G.setStreetDest($('gd-street-dest').value); });
     $('gd-change-methods').addEventListener('click', function () {
       document.querySelector('[data-tab="tab-input"]').click();
@@ -194,6 +195,8 @@ TR55.Guided = {
     $('gd-next').hidden = n === G.STEPS.length - 1;
     $('gd-next').innerHTML = n === G.STEPS.length - 2 ? 'See the summary &rarr;' : 'Next &rarr;';
     G.update();
+    // Collapsed blocks in the step just shown open when they hold a warning.
+    TR55.UI.openFoldsWithWarnings(document.querySelector('#tab-guided .gd-step[data-step="' + n + '"]'));
     if (focus) {
       var h = document.querySelector('#tab-guided .gd-step[data-step="' + n + '"] h3');
       if (h) h.focus();
@@ -233,7 +236,7 @@ TR55.Guided = {
     // "Help me choose" answers: [radio group, value].
     helpers: [['gd-hc-hsg-g', 'B'], ['gd-hc-cover-u', 'crops'], ['gd-hc-cover-cc', 'good'], ['gd-hc-woods-l', 'fair'],
       ['gd-hc-depth-w', 'deep'], ['gd-hc-tree-s', 'mlarge']],
-    // Added after the street practice: a rain garden in the common area.
+    // Added after the street practice: a common-area rain garden for nearby roofs and lawn (HOA land, not streets).
     morePractices: [{ type: 'rain-garden', area: 1, impPct: 30, volume: 800, retains: true }]
   };
 
@@ -289,7 +292,9 @@ TR55.Guided = {
       G._deOpened = false;
       G.resetTcWalks();
       $('gd-de-pa').value = 400;
-      ['gd-tcw-pre-box', 'gd-tcw-post-box', 'gd-de-box', 'gd-re-box'].forEach(function (id) { $(id).open = false; });
+      ['gd-tcw-pre-box', 'gd-tcw-post-box', 'gd-de-box', 'gd-re-box', 'gd-lots'].forEach(function (id) { $(id).open = false; });
+      G.LOT_IDS.forEach(function (id) { $(id).value = ''; });
+      $('gd-lot-msg').textContent = '';
       if (G.resetHelpers) G.resetHelpers();
     }
     G.go(0, false);
@@ -839,7 +844,7 @@ TR55.Guided = {
   G.ASSUMED_FIELDS = [['gd-roof-lot', 'roofSf'], ['gd-de-ds', 'downspouts'], ['gd-de-pct', 'pctToLawn'], ['gd-de-w', 'spreadWidthFt'],
     ['gd-de-len', 'flowPathFt'], ['gd-re-days', 'reuseDays'], ['gd-re-irrin', 'irrigationInWk']];
   // Walk-through boxes filled from the step 1 site area (buildings = lots, roof area per building).
-  G.PREFILL_IDS = ['gd-de-n', 'gd-de-roof', 'gd-roof-lot', 'gd-de-ds', 'gd-de-pct', 'gd-de-w', 'gd-de-len', 'gd-re-days', 'gd-re-irrin'];
+  G.PREFILL_IDS = ['gd-lot-n', 'gd-de-n', 'gd-de-roof', 'gd-roof-lot', 'gd-de-ds', 'gd-de-pct', 'gd-de-w', 'gd-de-len', 'gd-re-days', 'gd-re-irrin'];
 
   /**
    * Time of concentration from flow segments, with the Advanced tab's helper
@@ -1239,6 +1244,10 @@ TR55.Guided = {
     var lots = dA && dA.lots !== null && dA.D > 0 ? dA.lots : null;
     follow('gd-de-n', lots);
     follow('gd-de-roof', inp.roofSfPerLot);
+    // Step 5 lot practices: number of lots on the whole site.
+    var allLots = 0, anyLots = false;
+    L.areas.forEach(function (la) { if (la.lots !== null && la.lots !== undefined && la.D > 0) { allLots += la.lots; anyLots = true; } });
+    follow('gd-lot-n', anyLots ? allLots : null);
     // Open the walk-through the first time lots are available, so the prefilled numbers are seen.
     if (lots && !G._deOpened && $('gd-de-box')) { $('gd-de-box').open = true; G._deOpened = true; }
   }
@@ -1666,8 +1675,12 @@ TR55.Guided = {
       html = '<p class="practice-warn">Street runoff is not treated on this site: its ' + f(S.streetsCf) + ' cf stays in the WQv still to treat.</p>';
     } else if (v && tr) {
       var area = parseFloat(tr.querySelector('.pr-area').value) || 0, imp = parseFloat(tr.querySelector('.pr-imp').value) || 0;
+      if (tr.querySelector('.pr-type').value === 'rain-garden') {
+        html += '<p class="practice-warn">A rain garden is for roofs and yards on private property, not street runoff. ' +
+          'Choose bioretention, a stormwater planter or tree trench, a bioswale or a pond for the street row.</p>';
+      }
       var sw = TR55.WQ.wqvCf(area, imp);
-      html = '<p class="gd-live">Practice row ' + (Array.prototype.indexOf.call(tr.parentNode.children, tr) + 1) + ' takes the street drainage: ' +
+      html += '<p class="gd-live">Practice row ' + (Array.prototype.indexOf.call(tr.parentNode.children, tr) + 1) + ' takes the street drainage: ' +
         f(area, 2) + ' ac of right-of-way, ' + f(imp) + '% paved. Credited: <strong>' + f(credited) + ' cf</strong>.</p>' +
         '<details class="gd-help"><summary>Help me calculate this<span class="sr-only"> (street practice volume)</span></summary><div class="gd-help-body">' +
         '<p>The WQv of the street drainage is ' + f(sw) + ' cf (' + f(area, 2) + ' ac at ' + f(imp) + '% impervious). A practice that provides at least ' +
@@ -1695,6 +1708,65 @@ TR55.Guided = {
     var impDev = L.D > 0 ? Math.min(100, des.effImpPct * L.A / L.D) : des.effImpPct;
     TR55.UI.addPractice('gd', { type: 'bioretention', area: +L.D.toFixed(2), impPct: Math.round(impDev), volume: left, retains: false });
     G.update();
+  };
+
+  // -------------------------------------------------------------------------
+  // Practices the developer builds on lots (step 5, optional; proposed credit for
+  // committee review, lead 2026-12-11). Each practice becomes an ordinary Practices row.
+  // -------------------------------------------------------------------------
+  G.LOT_IDS = ['gd-lot-n', 'gd-lot-rg', 'gd-lot-rb-n', 'gd-lot-rb-gal', 'gd-lot-rb-roof', 'gd-lot-pp'];
+
+  /**
+   * Rows for lot practices. o: { lots, rgRoofSf, barrels, gallons, barrelRoofSf, patioSf } (per lot).
+   * Rain garden: drainage = lots × roof, 100% impervious, volume = its WQv. Rain barrels (rainwater harvesting):
+   * volume = lots × barrels × gallons ÷ 7.48, capped at the WQv of the roofs they drain. Permeable patio:
+   * area = lots × patio, 100% impervious, volume = its WQv. All retain volume.
+   */
+  G.lotPracticeRows = function (o) {
+    var n = Math.max(0, Math.round(o.lots || 0)), rows = [], msgs = [];
+    if (!(n > 0)) return { rows: rows, msgs: ['Enter the number of lots.'] };
+    var ac = function (sf) { return +(n * sf / 43560).toFixed(4); };
+    var wqv = function (a) { return Math.round(TR55.WQ.wqvCf(a, 100)); };
+    if (o.rgRoofSf > 0) {
+      var ra = ac(o.rgRoofSf);
+      rows.push({ type: 'rain-garden', area: ra, impPct: 100, volume: wqv(ra), retains: true });
+    }
+    if (o.barrels > 0 && o.gallons > 0) {
+      if (o.barrelRoofSf > 0) {
+        var ba = ac(o.barrelRoofSf), store = n * o.barrels * o.gallons / 7.48;
+        rows.push({ type: 'rwh', area: ba, impPct: 100, volume: Math.round(Math.min(store, TR55.WQ.wqvCf(ba, 100))), retains: true });
+      } else {
+        msgs.push('Enter the roof area draining to the barrels.');
+      }
+    }
+    if (o.patioSf > 0) {
+      var pa = ac(o.patioSf);
+      rows.push({ type: 'perm-pave', area: pa, impPct: 100, volume: wqv(pa), retains: true });
+    }
+    return { rows: rows, msgs: msgs };
+  };
+
+  /** Read the step 5 lot boxes, replace any earlier lot rows with new ones, and update. */
+  G.addLotPractices = function () {
+    var v = function (id) { return Math.max(0, parseFloat($(id).value) || 0); };
+    var res = G.lotPracticeRows({ lots: v('gd-lot-n'), rgRoofSf: v('gd-lot-rg'), barrels: v('gd-lot-rb-n'),
+      gallons: v('gd-lot-rb-gal'), barrelRoofSf: v('gd-lot-rb-roof'), patioSf: v('gd-lot-pp') });
+    var roofLot = parseFloat($('gd-roof-lot').value) || 0;
+    if (roofLot > 0 && v('gd-lot-rg') + v('gd-lot-rb-roof') > roofLot) {
+      res.msgs.push('The roof areas add up to more than the roof area per lot in step 1 (' + f(roofLot) + ' sf).');
+    }
+    document.querySelectorAll('#practices-gd tbody tr[data-lot="1"]').forEach(function (tr) { tr.remove(); });
+    var added = 0;
+    res.rows.forEach(function (r) {
+      var tr = TR55.UI.addPractice('gd', r);
+      if (tr) { tr.dataset.lot = '1'; added++; }
+    });
+    TR55.UI.refreshPracticeRows('gd');
+    if (added < res.rows.length) res.msgs.push('The Practices table is full (12 rows).');
+    $('gd-lot-msg').textContent = (added ? added + ' practice row' + (added > 1 ? 's' : '') + ' added (proposed credit). ' :
+      (res.msgs.length ? '' : 'Enter a roof area, rain barrels or a patio area per lot. ')) + res.msgs.join(' ');
+    G.update();
+    return res;
   };
 
   // -------------------------------------------------------------------------
@@ -1946,6 +2018,7 @@ TR55.Guided = {
   G.openAdvanced = function () {
     if (G.missing(G.read()).summary.length) return;
     G.writeAdvanced(G.toSnapshot(G.read()));
+    TR55.UI.openFilledFolds($('scenarios-container'));
     document.querySelector('[data-tab="tab-input"]').click();
     var sc = $('scenarios-container');
     if (sc) sc.scrollIntoView({ behavior: 'smooth', block: 'start' });

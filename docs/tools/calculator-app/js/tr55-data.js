@@ -495,6 +495,7 @@ TR55.TREE_SIZES = [
 //   pretreatment: credited at most CONFIG.methods.pretreatCapPct of its WQv
 //   retains: default for "retains volume (infiltrates or reuses)"
 //   url: manual page, relative to this app (tools/calculator-app/)
+//   hint: optional short note shown under the type (lead, 2026-12-11: rain gardens are for private lots)
 // ---------------------------------------------------------------------------
 TR55.PRACTICE_GROUPS = ['Pretreatment', 'Infiltration', 'Biofiltration', 'Filtration', 'Storage', 'Reuse'];
 TR55.PRACTICE_TYPES = [
@@ -506,7 +507,8 @@ TR55.PRACTICE_TYPES = [
   { id: 'inf-trench', label: 'Infiltration trench', group: 'Infiltration', retains: true, url: '../../infiltration/trenches/' },
   { id: 'inf-basin', label: 'Infiltration basin', group: 'Infiltration', retains: true, url: '../../infiltration/basins/' },
   { id: 'perm-pave', label: 'Permeable pavement', group: 'Infiltration', retains: true, url: '../../infiltration/permeable-pavement/' },
-  { id: 'rain-garden', label: 'Rain garden', group: 'Biofiltration', retains: true, url: '../../filtration/rain-gardens/' },
+  { id: 'rain-garden', label: 'Rain garden', group: 'Biofiltration', retains: true, url: '../../filtration/rain-gardens/',
+    hint: 'For roofs and yards on private property (homes, businesses, common areas), not street runoff.' },
   { id: 'bioretention', label: 'Bioretention', group: 'Biofiltration', retains: false, url: '../../filtration/bioretention/' },
   { id: 'planter', label: 'Stormwater planter / tree trench', group: 'Biofiltration', retains: false, url: '../../filtration/planters-tree-trenches/' },
   { id: 'bioswale', label: 'Bioswale', group: 'Biofiltration', retains: false, url: '../../conveyance/bioswales/' },

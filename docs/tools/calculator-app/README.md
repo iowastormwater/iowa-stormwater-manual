@@ -378,3 +378,29 @@ The lead's decisions of 2026-12-10.
 - **Validation: 191 tests.** New: both reuse paths (50% used → 50 / 69.67 = 71.8% of the roof WQv, 142.0 cf; Rev
   136.9 cf at 1 in; cap at 100%; 0.5 in local depth; screening 120 cf; guided row; report and CSV method), and no
   wetland in the example. Cache tags `?v=2026-12-10c`.
+
+## Retains volume, rain gardens, lot practices and collapsed sections (2026-12-11)
+
+The lead's requests of 2026-12-11.
+
+- **Retains volume:** the Practices table header, the "How the practices table works" text and a short note above
+  each Practices table (`.pr-retains-note`, filled by `TR55.UI.refreshMethodText`) say what Yes and No mean: Yes = the
+  water soaks in (no underdrain, or an underdrain raised above a stone storage layer) or is reused; No = an underdrain
+  or outlet releases it. Only Yes counts toward the Rev and as infiltration in the city check.
+- **Rain gardens:** `PRACTICE_TYPES` entries may carry a `hint`, shown under the type select (`.pr-type-hint`) and as
+  the option's title. Rain garden: for roofs and yards on private property, not street runoff. The street choices
+  (`G.STREET_DEST`) and "Add bioretention sized for what is left" never add a rain garden; a street row changed to a
+  rain garden gets a warning in step 5.
+- **Lot practices (proposed):** collapsed box `#gd-lots` in step 5. `G.lotPracticeRows` and `G.addLotPractices` add
+  rain garden, rainwater harvesting (barrels; volume capped at the WQv of their roof) and permeable pavement rows
+  (100% impervious, retain yes, `data-lot="1"`; clicking again replaces them). The number of lots follows step 1
+  (`gd-lot-n` is in `G.PREFILL_IDS`).
+- **Collapsed sections:** `details.card-fold` (a card whose heading is the summary) and `details.fold` (a block in a
+  card), styled in `css/style.css`. `TR55.UI.foldCards` folds the Assumptions tab cards (first open; cards the user
+  opened stay open on a rebuild) and the worked example. Results tab: charts, detention estimate, pollutant loads and
+  detailed hydraulic parameters. Advanced tab: Tc helper, and on each scenario card the tree and site design credit
+  blocks (`fold-auto`: `TR55.UI.openFilledFolds` opens them when they hold a number above zero, after "Open in
+  advanced view") and the land cover tips. `TR55.UI.openFoldsWithWarnings` opens folds holding a warning (also when a
+  guided step is shown).
+- **Validation: 207 tests.** New: street choices never add a rain garden; lot practice rows, areas and volumes, the
+  rain barrel cap, credited in full and kept, and replacing rows. Cache tags `?v=2026-12-11a`.

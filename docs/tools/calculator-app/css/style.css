@@ -830,3 +830,22 @@ textarea:focus {
 @media print { .gd-how, .gd-methods-link { display: none !important; } }
 .gd-city { margin-top: 18px; border-top: 2px solid var(--dnr-pale); padding-top: 10px; }
 .gd-city h4 { margin-top: 10px; }
+
+/* Collapsible sections (2026-12-11). Cards whose summary is the card heading
+   (details.card.card-fold) and blocks inside a card (details.fold). */
+details.card-fold > summary, details.fold > summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 8px; }
+details.card-fold > summary::-webkit-details-marker, details.fold > summary::-webkit-details-marker { display: none; }
+details.card-fold > summary::before, details.fold > summary::before {
+  content: ""; flex: none; width: 0; height: 0; border-style: solid; border-width: 5px 0 5px 7px;
+  border-color: transparent transparent transparent var(--dnr-blue); transition: transform 0.15s; position: relative; top: -1px; }
+details.card-fold[open] > summary::before, details.fold[open] > summary::before { transform: rotate(90deg); }
+details.card-fold > summary > h3 { flex: 1; margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+details.card-fold[open] > summary { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--color-border); }
+details.card-fold:not([open]) { padding-top: 14px; padding-bottom: 14px; }
+details.card-fold > summary:hover > h3, details.fold > summary:hover { color: var(--dnr-blue); }
+details.card-fold > summary:focus-visible, details.fold > summary:focus-visible { outline: 2px solid var(--dnr-cyan, #00ADEF); outline-offset: 2px; }
+.fold-note { font-family: var(--font-body); font-size: 12px; font-weight: 400; color: var(--color-muted); text-transform: none; letter-spacing: 0; }
+details.fold { margin-top: 14px; border-top: 1px solid #EEF2F5; padding-top: 8px; }
+details.fold > summary > h4 { margin: 0; }
+details.fold[open] > summary { margin-bottom: 8px; }
+@media print { details.card-fold, details.fold { display: block; } }

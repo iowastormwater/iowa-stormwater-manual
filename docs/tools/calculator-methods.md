@@ -657,6 +657,10 @@ reuses it) and which practice it drains to. Practices are taken upstream first. 
 
 \[ \text{credit}_i = \min(V_i,\ \text{remaining}_i) \qquad \text{pretreatment: credit}_i \le \tfrac{ {{ v('pretreat_credit_cap_pct_wqv', 'value') }} }{100}\, WQv_i \]
 
+- **Retains volume?** Yes when the water soaks into the ground (no underdrain, or an underdrain raised above a stone
+  storage layer so the volume below it soaks in) or is reused. No when an underdrain or outlet releases the treated
+  water (filter and discharge). Only a Yes practice counts toward the Rev, and in the [city check](#city-check) only
+  Yes practices count as infiltration.
 - A practice that keeps water adds \(\min(V_i, \text{remaining}_i)\) to the volume kept toward the Rev.
 - If a practice that keeps water (with what is kept upstream) holds the full Rev of its area
   (\(0.95 \times I_i/100 \times A_i \times 43{,}560 \times d/12\)), its credit is the whole remaining WQv.
@@ -678,6 +682,31 @@ Example (hand, matches Validation tests): 1 ac of parking (100% impervious), WQv
 (3,000 cf, does not keep water). Forebay credit \(= \min(600, 0.10 \times 4{,}311) = 431\) cf. Bioretention
 credit \(= \min(3{,}000, 4{,}311 - 431) = 3{,}000\) cf (70% of its WQv). Still to treat: 880 cf. If the cell
 infiltrates 3,500 cf instead, it keeps more than the 3,449 cf Rev, so the WQv is met.
+
+### Practices the developer builds on lots { #lot-practices }
+
+<div class="cr" markdown>
+
+**Proposed credit for committee review** (lead, 2026-12-11). Step 5 has a collapsed box, "Practices the developer
+builds on lots (optional)". It takes the number of lots (filled from step 1 for residential lots) and, per lot, the
+roof area to a rain garden, rain barrels (number and gallons each) with the roof area draining to them, and a
+permeable patio or walk area. "Add these as practice rows" adds ordinary rows to the Practices table, all set to
+retain volume, with \(n\) lots:
+
+| Practice | Area draining to it | Impervious | Volume |
+| --- | --- | --- | --- |
+| Rain garden | \(n \times\) roof area | 100% | WQv of that area |
+| Rainwater harvesting (rain barrels) | \(n \times\) roof area to the barrels | 100% | \(\min(n \times \text{barrels} \times \text{gal} / 7.48,\ WQv)\) |
+| Permeable pavement | \(n \times\) patio area | 100% | WQv of that area |
+
+Example (Validation tests): 20 lots with 1,000 sf of roof to a rain garden: 0.4591 ac, volume
+\(0.95 \times 1.25 \times 0.4591 \times 3{,}630 = 1{,}979\) cf. Two 55-gallon barrels per lot: \(20 \times 2 \times
+55 / 7.48 = 294\) cf.
+
+Open for the committee: homeowner upkeep is not assured once lots are sold, and rain barrels only help if they are
+emptied between storms. See [Committee review](../review/committee-review.md).
+
+</div>
 
 ### WQv by source { #wqv-by-source }
 
@@ -843,9 +872,11 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the rainwater reuse credit by both methods (6.03: 50% used gives 71.8% of the roof WQv; screening estimate) and the
   method named in the report and spreadsheet;
 - the city requirement check for Coralville (meadow CN, the 5-year cap, WQv still to infiltrate, detention estimate,
-  when Chapter 159 applies).
+  when Chapter 159 applies);
+- street runoff choices never adding a rain garden, and the lot practices rows and volumes (rain garden, rain
+  barrels with the WQv cap, permeable patio).
 
-On 2026-12-10 the result was **198/198 tests passed**.
+On 2026-12-11 the result was **207/207 tests passed**.
 
 ## Related pages { #related-pages }
 

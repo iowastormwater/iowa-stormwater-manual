@@ -81,14 +81,14 @@ TR55.UI.buildScenarioCards = function () {
   TR55.UI.SCENARIOS.forEach(function (s) {
     TR55.UI.subareaCount[s.key] = 0;
 
-    var preGuide = '<div class="guidance" style="margin-top:12px">' +
+    var preGuide = '<details class="fold"><summary>Tips on land cover choices</summary><div class="guidance" style="margin-top:4px">' +
       'Include existing natural areas here. If the project preserves or restores existing woods or ' +
       'timber, that woodland already exists in the pre-development case, so enter it in its ' +
       'current condition (often Woods &mdash; Poor for degraded or unmanaged stands). The ' +
       'post-development scenarios then show the effect of keeping it and improving its condition ' +
-      '(Poor to Fair to Good).</div>';
+      '(Poor to Fair to Good).</div></details>';
 
-    var naturalGuide = '<div class="guidance" style="margin-top:12px">' +
+    var naturalGuide = '<details class="fold"><summary>Tips on land cover choices</summary><div class="guidance" style="margin-top:4px">' +
       '<strong>Preserved or restored natural areas:</strong> pick a Woods (Poor / Fair / Good), Meadow (use it for ' +
       'prairie) or Brush cover from the &ldquo;Natural areas&rdquo; group. Use Poor for degraded or pre-restoration, ' +
       'Good for preserved or restored. Natural covers are not counted as impervious, so they also keep the water ' +
@@ -100,7 +100,7 @@ TR55.UI.buildScenarioCards = function () {
       '<strong>Decompacted?</strong> Construction traffic compacts the soil and closes the pore space ' +
       'that lets water soak in, so an un-decompacted sub-area (<em>No</em>) is modeled one soil group ' +
       'worse, raising its curve number. Decompaction (ripping or tilling the subsoil) keeps the soil ' +
-      'group you entered, and is the first step before any topsoil is placed.</div>';
+      'group you entered, and is the first step before any topsoil is placed.</div></details>';
 
     var sizeOpts = function (sel) {
       return TR55.TREE_SIZES.map(function (z) {
@@ -108,7 +108,8 @@ TR55.UI.buildScenarioCards = function () {
       }).join('');
     };
     var newTreesBlock = s.ref ? '' :
-      '<h4 style="margin-top:14px">Newly Planted Trees</h4>' +
+      '<details class="fold fold-auto"><summary><h4>Newly Planted Trees</h4>' +
+        '<span class="fold-note">optional</span></summary>' +
       '<div class="form-row">' +
         '<div class="form-group" style="flex:1"><label>New Deciduous</label>' +
           '<input type="number" id="newtree-decid-' + s.key + '" value="0" min="0" step="1"></div>' +
@@ -119,10 +120,12 @@ TR55.UI.buildScenarioCards = function () {
         '<div class="form-group tree-size-group" style="flex:1"><label>Evergreen mature size</label>' +
           '<select id="newtree-ever-size-' + s.key + '">' + sizeOpts('medium') + '</select></div>' +
       '</div>' +
-      '<div class="hint tree-hint"></div>' +
+      '<div class="hint tree-hint"></div></details>' +
       TR55.UI.siteCreditsHtml(s.key) +
       '<h4 style="margin-top:16px">Practices (water quality volume)</h4>' +
-      '<div class="hint practices-hint" style="margin-bottom:6px"></div>' +
+      '<details class="gd-details"><summary>How the practices table works</summary>' +
+        '<div class="hint practices-hint" style="margin:6px 0"></div></details>' +
+      '<p class="hint pr-retains-note"></p>' +
       TR55.UI.practicesTableHtml(s.key) +
       '<button class="btn btn-sm btn-outline" data-add-practice="' + s.key + '" style="margin-top:6px">+ Add Practice</button>';
 
@@ -165,15 +168,69 @@ TR55.UI.practicesTableHtml = function (key) {
   return '<div class="practices-wrap"><table class="practices-table" id="practices-' + key + '">' +
     '<thead><tr><th scope="col">#</th><th scope="col" style="min-width:210px">Practice type</th><th scope="col">Area draining to it (ac)</th>' +
     '<th scope="col">Impervious % of that area</th><th scope="col">Volume provided (cf)<br><span style="text-transform:none;font-weight:400">storage/treatment volume below the overflow</span></th>' +
-    '<th scope="col">Retains volume?<br><span style="text-transform:none;font-weight:400">infiltrates or reuses</span></th>' +
+    '<th scope="col" title="Yes: the water soaks into the ground or is reused. No: an underdrain or outlet releases the treated water.">Retains volume?<br><span style="text-transform:none;font-weight:400">Yes = soaks in or reused. No = underdrain or outlet</span></th>' +
     '<th scope="col">Drains to</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead><tbody></tbody></table></div>';
+};
+
+// ---------------------------------------------------------------------------
+// Collapsible sections (lead, 2026-12-11). Secondary blocks are native
+// <details>, collapsed by default; they open when they hold a warning or,
+// for details.fold-auto, a number above zero.
+// ---------------------------------------------------------------------------
+// Turn each .card in `container` that starts with an h3 into <details class="card card-fold">.
+// The first `openCount` cards stay open, and so do cards whose heading is in `keepOpen`.
+TR55.UI.foldCards = function (container, openCount, keepOpen) {
+  if (!container) return;
+  keepOpen = keepOpen || [];
+  var i = 0;
+  Array.prototype.slice.call(container.querySelectorAll('div.card')).forEach(function (card) {
+    var h = null;
+    for (var k = 0; k < card.children.length; k++) {
+      if (card.children[k].tagName === 'H3') { h = card.children[k]; break; }
+    }
+    if (!h || card.firstElementChild !== h) return;
+    var d = document.createElement('details');
+    d.className = card.className + ' card-fold';
+    if (card.id) d.id = card.id;
+    var s = document.createElement('summary');
+    card.parentNode.insertBefore(d, card);
+    s.appendChild(h);
+    d.appendChild(s);
+    while (card.firstChild) d.appendChild(card.firstChild);
+    card.parentNode.removeChild(card);
+    if (i < openCount || keepOpen.indexOf(h.textContent) >= 0) d.open = true;
+    i++;
+  });
+  TR55.UI.openFoldsWithWarnings(container);
+};
+// Headings of the open folded cards in `container` (to keep them open on a rebuild).
+TR55.UI.openFoldNames = function (container) {
+  if (!container) return [];
+  return Array.prototype.map.call(container.querySelectorAll('details.card-fold[open] > summary > h3'),
+    function (h) { return h.textContent; });
+};
+TR55.UI.openFoldsWithWarnings = function (root) {
+  if (!root) return;
+  root.querySelectorAll('details.card-fold, details.fold').forEach(function (d) {
+    if (d.querySelector('.practice-warn, input:invalid')) d.open = true;
+  });
+};
+TR55.UI.openFilledFolds = function (root) {
+  if (!root) return;
+  root.querySelectorAll('details.fold-auto').forEach(function (d) {
+    var filled = Array.prototype.some.call(d.querySelectorAll('input[type="number"]'), function (x) {
+      return parseFloat(x.value) > 0;
+    });
+    if (filled) d.open = true;
+  });
 };
 
 // Site design credits on a post-development scenario card: preserved trees and
 // impervious disconnection (both proposed methods).
 TR55.UI.siteCreditsHtml = function (key) {
   var id = function (n) { return n + '-' + key; };
-  return '<h4 style="margin-top:14px">Site design credits <span class="proposed-tag">proposed</span></h4>' +
+  return '<details class="fold fold-auto"><summary><h4>Site design credits <span class="proposed-tag">proposed</span></h4>' +
+      '<span class="fold-note">optional: preserved trees, disconnection</span></summary>' +
     '<div class="form-row">' +
       '<div class="form-group" style="flex:1"><label for="' + id('pretree') + '">Preserved existing trees</label>' +
         '<input type="number" id="' + id('pretree') + '" value="0" min="0" step="1">' +
@@ -187,7 +244,7 @@ TR55.UI.siteCreditsHtml = function (key) {
       '<div class="form-group" style="flex:1.2;display:flex;align-items:end"><label class="check-label" for="' + id('disc-ok') + '">' +
         '<input type="checkbox" id="' + id('disc-ok') + '" checked> Meets the disconnection limits</label></div>' +
     '</div>' +
-    '<div class="hint disc-hint"></div>';
+    '<div class="hint disc-hint"></div></details>';
 };
 
 // ---------------------------------------------------------------------------
@@ -199,7 +256,8 @@ TR55.UI.buildPracticeTypeOptions = function (selected) {
     html += '<optgroup label="' + g + '">';
     TR55.PRACTICE_TYPES.forEach(function (t) {
       if (t.group !== g) return;
-      html += '<option value="' + t.id + '"' + (t.id === selected ? ' selected' : '') + '>' + t.label + '</option>';
+      html += '<option value="' + t.id + '"' + (t.id === selected ? ' selected' : '') +
+        (t.hint ? ' title="' + t.hint + '"' : '') + '>' + t.label + '</option>';
     });
     html += '</optgroup>';
   });
@@ -220,7 +278,8 @@ TR55.UI.addPractice = function (scenario, opts) {
   tr.innerHTML =
     '<td class="pr-num"></td>' +
     '<td><select class="pr-type">' + TR55.UI.buildPracticeTypeOptions(type) + '</select>' +
-      '<a class="pr-link" href="' + t.url + '" target="_top">Manual page</a></td>' +
+      '<a class="pr-link" href="' + t.url + '" target="_top">Manual page</a>' +
+      '<div class="hint pr-type-hint"' + (t.hint ? '' : ' hidden') + '>' + (t.hint || '') + '</div></td>' +
     '<td><input type="number" class="pr-area" min="0" step="0.01" placeholder="ac"' +
       (opts.area !== undefined ? ' value="' + opts.area + '"' : '') + '></td>' +
     '<td><input type="number" class="pr-imp" min="0" max="100" step="1" placeholder="site %"' +
@@ -244,6 +303,8 @@ TR55.UI.addPractice = function (scenario, opts) {
     var tt = TR55.practiceType(typeSel.value);
     tr.querySelector('.pr-retains').value = tt.retains ? 'yes' : 'no';
     tr.querySelector('.pr-link').href = tt.url;
+    tr.querySelector('.pr-type-hint').textContent = tt.hint || '';
+    tr.querySelector('.pr-type-hint').hidden = !tt.hint;
     tr.querySelector('.pr-used-wrap').hidden = typeSel.value !== 'rwh';
   });
   tr.querySelector('.btn-remove').addEventListener('click', function () {
@@ -466,11 +527,19 @@ TR55.UI.refreshMethodText = function () {
     'A practice gets credit for the smaller of its volume and the WQv of its area not already treated upstream. ' +
     '<strong>Pretreatment</strong> practices are credited at most ' + m.pretreatCapPct + '% of the WQv of their area. ' +
     'This replaces the old &ldquo;pretreatment credit %&rdquo; box: add a pretreatment row instead. ' +
-    'Set <strong>Retains volume</strong> to Yes when the practice soaks the water into the ground or reuses it; that volume ' +
-    'also counts toward the recharge volume, and a practice that keeps ' + target + ' of its area meets the WQv of that area. ' +
+    'Set <strong>Retains volume</strong> to Yes when the water soaks into the ground (no underdrain, or an underdrain raised above ' +
+    'a stone storage layer so the volume below it soaks in) or is reused. Set it to No when an underdrain or outlet releases the ' +
+    'treated water (filter and discharge). A Yes volume also counts toward the recharge volume, and a practice that keeps ' +
+    target + ' of its area meets the WQv of that area. ' +
     'Practices that receive street runoff need pretreatment for winter sand and salt (' +
     '<a href="../../planning/principles/winter/" target="_top">winter operations and low-salt design</a>).';
   document.querySelectorAll('.practices-hint').forEach(function (h) { h.innerHTML = pHint; });
+  // Short note under the Practices heading (lead, 2026-12-11).
+  var rNote = '<strong>Retains volume?</strong> Yes: the water soaks into the ground (no underdrain, or an underdrain raised ' +
+    'above a stone storage layer) or is reused. No: an underdrain or outlet releases the treated water. Only Yes volume counts ' +
+    'toward the recharge volume (Rev), and in a city check such as Coralville only Yes practices count as infiltration. ' +
+    '<a href="../calculator-methods/#practices" target="_top">Practices method</a>';
+  document.querySelectorAll('.pr-retains-note').forEach(function (h) { h.innerHTML = rNote; });
 
   var dHint = (m.soilStorageCredit === 'all')
     ? 'Soil storage credit method: <strong>all surplus storage</strong>, so the disconnection entries above are not used; ' +
@@ -1045,7 +1114,7 @@ TR55.UI.displayResults = function (entries) {
   document.getElementById('wq-results').innerHTML = TR55.UI.buildWQSection(entries, ref, posts);
 
   // Detail tables
-  var detail = '<h4>Detailed Hydraulic Parameters</h4><div class="grid-3">';
+  var detail = '<div class="grid-3">';
   entries.forEach(function (e) {
     if (!e.res) return;
     detail += '<div><h4 style="color:' + TR55.UI.colorFor(e.meta.cls) + '">' +
@@ -1627,7 +1696,7 @@ TR55.UI.buildWQSection = function (entries, ref, posts) {
   });
   html += '</table></div>';
 
-  html += '<h4 style="margin-top:16px">Estimated annual pollutant loads</h4>' +
+  html += '<details class="fold"><summary><h4>Estimated annual pollutant loads</h4><span class="fold-note">Simple Method, planning level</span></summary>' +
     '<p class="hint" style="margin-bottom:10px">' +
     'Simple Method concentrations (EMCs) applied to each scenario’s own runoff (from its curve ' +
     'numbers at the ' + wqStorm + ' storm), scaled to an annual figure, so imperviousness, cover type, ' +
@@ -1657,6 +1726,7 @@ TR55.UI.buildWQSection = function (entries, ref, posts) {
     html += '<p style="margin-top:10px"><strong>' + alt.name + ' vs ' + base.name +
       ' (load reduction):</strong> ' + parts.join(' · ') + '</p>';
   }
+  html += '</details>';
 
   return html;
 };
@@ -2248,7 +2318,11 @@ TR55.UI.buildAssumptionsPanel = function () {
   // re-render it in place.
   html += '<div id="worked-example">' + TR55.UI.buildWorkedExample() + '</div>';
 
-  document.getElementById('assumptions-container').innerHTML = html;
+  // Long tab: the first card stays open, the rest are collapsed (cards the user opened stay open on a rebuild).
+  var ac = document.getElementById('assumptions-container');
+  var keepOpen = TR55.UI.openFoldNames(ac);
+  ac.innerHTML = html;
+  TR55.UI.foldCards(ac, keepOpen.length ? 0 : 1, keepOpen.length ? keepOpen : null);
 
   document.getElementById('btn-apply-assumptions').addEventListener('click', TR55.UI.applyAssumptions);
 
@@ -2484,7 +2558,11 @@ TR55.UI.applyAssumptions = function () {
   if (TR55.Guided && TR55.Guided.refresh) TR55.Guided.refresh();
   // Refresh the worked example so it reflects the just-applied assumptions.
   var we = document.getElementById('worked-example');
-  if (we) we.innerHTML = TR55.UI.buildWorkedExample();
+  if (we) {
+    var weOpen = !!we.querySelector('details[open]');
+    we.innerHTML = TR55.UI.buildWorkedExample();
+    TR55.UI.foldCards(we, weOpen ? 1 : 0);
+  }
   document.getElementById('assumptions-msg').textContent =
     'Assumptions applied. Re-run "Calculate & Compare" to update results.';
 };
@@ -3562,6 +3640,42 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     results.push({ name: 'Coralville: 0.5 ac developed with 8,712 sf of impervious area is flagged as unclear (5,000 sf trigger versus the 1-acre exemption)',
       pass: sr.applies === 'unclear', actual: 0, expected: 0 });
     results.push({ name: 'Coralville: no preset chosen gives no city section', pass: JZ.evaluate('', cin, G.compute(cin)) === null, actual: 0, expected: 0 });
+
+    // Rain gardens are never suggested for street runoff (lead, 2026-12-11).
+    var stTypes = Object.keys(G.STREET_DEST).map(function (k) { return G.STREET_DEST[k]; });
+    results.push({ name: 'Street runoff choices add bioretention, a wet pond or a bioswale, never a rain garden; the rain garden type says it is for private lots',
+      pass: stTypes.indexOf('rain-garden') < 0 && /private property/.test(TR55.practiceType('rain-garden').hint || ''), actual: 0, expected: 0 });
+
+    // Practices the developer builds on lots (step 5, proposed): 20 lots, 1,000 sf of roof to a rain garden,
+    // 2 × 55-gal barrels on 500 sf of roof, 300 sf permeable patio. WQv of 100% impervious = 0.95 × 1.25 in / 12 per sf.
+    G.fill(TR55.UI.FIXED_CASE, { resetWalks: true, quiet: true });
+    var setL = function (id, val) { $(id).value = val; if (id === 'gd-lot-n') $(id).dataset.user = '1'; };
+    setL('gd-lot-n', 20); setL('gd-lot-rg', 1000); setL('gd-lot-rb-n', 2); setL('gd-lot-rb-gal', 55); setL('gd-lot-rb-roof', 500); setL('gd-lot-pp', 300);
+    var rv100 = 0.95 * 1.25 / 12;
+    G.addLotPractices();
+    var lotRows = Array.prototype.slice.call(document.querySelectorAll('#practices-gd tbody tr[data-lot="1"]'));
+    var lr = function (i, cls) { return lotRows[i] ? lotRows[i].querySelector(cls).value : ''; };
+    results.push({ name: 'Lot practices: the button adds three rows (rain garden, rainwater harvesting, permeable pavement), 100% impervious, all retain volume',
+      pass: lotRows.length === 3 && lr(0, '.pr-type') === 'rain-garden' && lr(1, '.pr-type') === 'rwh' && lr(2, '.pr-type') === 'perm-pave' &&
+        lotRows.every(function (tr) { return tr.querySelector('.pr-imp').value === '100' && tr.querySelector('.pr-retains').value === 'yes'; }),
+      actual: lotRows.length, expected: 3 });
+    check('Lot practices: rain garden drains 20 × 1,000 sf = 0.4591 ac', parseFloat(lr(0, '.pr-area')), 0.4591, 1e-9);
+    check('Lot practices: rain garden volume = WQv of 20,000 sf of roof = 1,979 cf', parseFloat(lr(0, '.pr-vol')), rv100 * 20000, 1 / 1979);
+    check('Lot practices: rain barrels = 20 × 2 × 55 gal ÷ 7.48 = 294 cf (below the 990 cf WQv of their roofs)', parseFloat(lr(1, '.pr-vol')), Math.round(20 * 2 * 55 / 7.48), 1e-9);
+    check('Lot practices: permeable patio 20 × 300 sf = 0.1377 ac, volume = its WQv (594 cf)', parseFloat(lr(2, '.pr-vol')), Math.round(TR55.WQ.wqvCf(0.1377, 100)), 1e-9);
+    var lotAcct = G._last.acc.design.acct.practices.filter(function (r) { return r.type === 'rain-garden' || r.type === 'perm-pave'; });
+    results.push({ name: 'Lot practices: the rain garden and patio rows are credited in full and kept toward the recharge volume',
+      pass: lotAcct.length === 2 && lotAcct.every(function (r) { return r.retains && Math.abs(r.treated - r.volume) < 1 && r.retained > 0; }),
+      actual: lotAcct.length, expected: 2 });
+    G.addLotPractices();
+    results.push({ name: 'Lot practices: clicking the button again replaces the lot rows instead of adding more',
+      pass: document.querySelectorAll('#practices-gd tbody tr[data-lot="1"]').length === 3, actual: document.querySelectorAll('#practices-gd tbody tr[data-lot="1"]').length, expected: 3 });
+    var cap = G.lotPracticeRows({ lots: 20, barrels: 4, gallons: 100, barrelRoofSf: 200 }).rows[0];
+    check('Lot practices: 20 × 4 × 100 gal = 1,070 cf of barrels on 200 sf of roof each is capped at the roofs’ WQv (396 cf)',
+      cap.volume, Math.round(TR55.WQ.wqvCf(+(20 * 200 / 43560).toFixed(4), 100)), 1e-9);
+    delete $('gd-lot-n').dataset.user;
+    G.LOT_IDS.forEach(function (id) { $(id).value = ''; });
+    $('gd-lot-msg').textContent = '';
   } finally {
     C.jurisdiction.openSpaceConditionBasis = basis0; C.methods.treeMethod = tree0; C.assumed.roofSf = roof0;
     ['hsg', 'cover', 'woods'].forEach(function (k) { $('gd-hc-' + k + '-box').open = false; $('gd-hc-' + k + '-msg').textContent = ''; });

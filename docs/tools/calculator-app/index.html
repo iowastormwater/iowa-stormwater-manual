@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-10d">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-11a">
 </head>
 <body>
 
@@ -304,9 +304,33 @@
       <button type="button" class="btn btn-sm btn-outline" id="gd-add-suggested">Add bioretention sized for what is left</button></p>
     <details class="gd-details"><summary>How the practices table works</summary>
       <div class="hint practices-hint" style="margin:6px 0"></div></details>
+    <p class="hint pr-retains-note"></p>
     <div id="gd-practices-wrap"></div>
     <button type="button" class="btn btn-sm btn-outline" id="gd-add-practice" style="margin-top:6px">+ Add practice</button>
     <div id="gd-prac-result" style="margin-top:10px"></div>
+    <details class="gd-details gd-lots" id="gd-lots"><summary>Practices the developer builds on lots (optional)</summary>
+      <div class="gd-help-body">
+        <p class="hint"><span class="proposed-tag">proposed</span> A proposed credit for committee review. Upkeep by each
+          homeowner is not assured, and rain barrels only help if they are emptied between storms. Do not count a roof here
+          that is already disconnected in step 4.
+          <a class="gd-how" href="../calculator-methods/#lot-practices" target="_top">How this is calculated</a></p>
+        <div class="gd-grid">
+          <div class="form-group"><label for="gd-lot-n">Number of lots</label>
+            <input type="number" id="gd-lot-n" min="0" step="1"><div class="hint">Filled from step 1 for residential lots.</div></div>
+          <div class="form-group"><label for="gd-lot-rg">Roof area to a rain garden, per lot (sf)</label>
+            <input type="number" id="gd-lot-rg" min="0" step="50"></div>
+          <div class="form-group"><label for="gd-lot-rb-n">Rain barrels per lot</label>
+            <input type="number" id="gd-lot-rb-n" min="0" step="1"></div>
+          <div class="form-group"><label for="gd-lot-rb-gal">Gallons per barrel</label>
+            <input type="number" id="gd-lot-rb-gal" min="0" step="5" placeholder="e.g. 55"></div>
+          <div class="form-group"><label for="gd-lot-rb-roof">Roof area to the barrels, per lot (sf)</label>
+            <input type="number" id="gd-lot-rb-roof" min="0" step="50"><div class="hint">Caps the barrel credit at the WQv of this roof.</div></div>
+          <div class="form-group"><label for="gd-lot-pp">Permeable patio or walk, per lot (sf)</label>
+            <input type="number" id="gd-lot-pp" min="0" step="10"></div>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline" id="gd-lot-add">Add these as practice rows</button>
+        <p class="hint" id="gd-lot-msg" aria-live="polite"></p>
+      </div></details>
   </section>
 
   <!-- Step 6 -->
@@ -461,8 +485,8 @@
   </div>
 
   <!-- Tc Calculator helper tool -->
-  <div class="card" style="margin-top:20px">
-    <h3>Tc Calculator (helper tool)</h3>
+  <details class="card card-fold" style="margin-top:20px">
+    <summary><h3>Tc Calculator (helper tool)</h3></summary>
     <div class="hint" style="margin-bottom:12px">
       Compute a Time of Concentration from flow-path segments, then enter the result into the Tc (min)
       field for the appropriate scenario above.
@@ -475,7 +499,7 @@
       <button class="btn btn-sm btn-primary" id="btn-compute-tc" style="margin-left:auto">Compute Tc</button>
     </div>
     <div id="tc-helper-result" style="margin-top:10px;font-weight:600;font-size:15px"></div>
-  </div>
+  </details>
 
 </div>
 
@@ -505,35 +529,39 @@
     <div class="chart-container chart-short"><canvas id="chart-wqv"></canvas></div>
   </div>
 
-  <div class="grid-2">
-    <div class="card">
-      <h3>Runoff Depth Comparison</h3>
-      <div class="chart-container"><canvas id="chart-runoff"></canvas></div>
+  <details class="card card-fold">
+    <summary><h3>Runoff depth and peak flow charts</h3></summary>
+    <div class="grid-2">
+      <div>
+        <h4>Runoff Depth Comparison</h4>
+        <div class="chart-container"><canvas id="chart-runoff"></canvas></div>
+      </div>
+      <div>
+        <h4>Peak Flow Comparison</h4>
+        <div class="chart-container"><canvas id="chart-peak"></canvas></div>
+      </div>
     </div>
-    <div class="card">
-      <h3>Peak Flow Comparison</h3>
-      <div class="chart-container"><canvas id="chart-peak"></canvas></div>
-    </div>
-  </div>
+  </details>
 
   <div class="card">
     <h3>Comparison to Pre-Development (target)</h3>
     <div id="gap-results"><p style="color:var(--color-muted)">Run a calculation to compare against pre-development.</p></div>
   </div>
 
-  <div class="card">
-    <h3>Detention Storage Estimate</h3>
+  <details class="card card-fold">
+    <summary><h3>Detention Storage Estimate</h3><span class="fold-note">screening</span></summary>
     <div id="detention-results"><p style="color:var(--color-muted)">Run a calculation to estimate the detention needed to reach pre-development peaks.</p></div>
-  </div>
+  </details>
 
   <div class="card">
     <h3>Water Quality</h3>
     <div id="wq-results"><p style="color:var(--color-muted)">Run a calculation to see annual pollutant loads.</p></div>
   </div>
 
-  <div class="card">
+  <details class="card card-fold">
+    <summary><h3>Detailed hydraulic parameters</h3></summary>
     <div id="detail-results"><p style="color:var(--color-muted)">Detailed hydraulic parameters appear here after calculation.</p></div>
-  </div>
+  </details>
 
 </div>
 
@@ -662,20 +690,20 @@
 <!-- Scripts -->
 <div id="gd-report" class="gd-report" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script src="js/tr55-data.js?v=2026-12-10d"></script>
-<script src="js/manual-values.js?v=2026-12-10d"></script>
-<script src="js/tr55-engine.js?v=2026-12-10d"></script>
-<script src="js/tr55-hydrograph.js?v=2026-12-10d"></script>
-<script src="js/bmp.js?v=2026-12-10d"></script>
-<script src="js/water-quality.js?v=2026-12-10d"></script>
-<script src="js/detention.js?v=2026-12-10d"></script>
-<script src="js/canopy-credit.js?v=2026-12-10d"></script>
-<script src="js/jurisdictions.js?v=2026-12-10d"></script>
-<script src="js/ui.js?v=2026-12-10d"></script>
-<script src="js/guided.js?v=2026-12-10d"></script>
-<script src="js/guided-help.js?v=2026-12-10d"></script>
-<script src="js/guided-report.js?v=2026-12-10d"></script>
-<script src="js/main.js?v=2026-12-10d"></script>
+<script src="js/tr55-data.js?v=2026-12-11a"></script>
+<script src="js/manual-values.js?v=2026-12-11a"></script>
+<script src="js/tr55-engine.js?v=2026-12-11a"></script>
+<script src="js/tr55-hydrograph.js?v=2026-12-11a"></script>
+<script src="js/bmp.js?v=2026-12-11a"></script>
+<script src="js/water-quality.js?v=2026-12-11a"></script>
+<script src="js/detention.js?v=2026-12-11a"></script>
+<script src="js/canopy-credit.js?v=2026-12-11a"></script>
+<script src="js/jurisdictions.js?v=2026-12-11a"></script>
+<script src="js/ui.js?v=2026-12-11a"></script>
+<script src="js/guided.js?v=2026-12-11a"></script>
+<script src="js/guided-help.js?v=2026-12-11a"></script>
+<script src="js/guided-report.js?v=2026-12-11a"></script>
+<script src="js/main.js?v=2026-12-11a"></script>
 
 <!-- Populate reference tables on load -->
 <script>

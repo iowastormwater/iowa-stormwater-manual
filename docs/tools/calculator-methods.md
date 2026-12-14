@@ -24,6 +24,19 @@ functions, so both tabs give the same numbers. Each scenario is one drainage are
 and one outlet. Runoff is not routed through ponds or pipes. Results are screening estimates for planning and for
 comparing site designs, not a permit design.
 
+## Units and conversions { #units }
+
+Areas are in acres (ac) or square feet (sf), rain and storage depths in inches (in), and volumes in cubic feet (cf).
+The equations below show the units of each term. These constants are unit conversions:
+
+| Number | What it is | Units |
+| --- | --- | --- |
+| 43,560 | square feet in 1 acre | sf/ac |
+| 12 | inches in 1 foot (a depth in inches ÷ 12 = feet) | in/ft |
+| 3,630 | cubic feet in 1 in of water over 1 ac: 43,560 ÷ 12 | cf/(ac·in) |
+| 7.48 | gallons in 1 cubic foot | gal/cf |
+| 0.2266 | pounds of pollutant in 1 in of runoff over 1 ac at 1 mg/L | lb/(in·ac·mg/L) |
+
 ## Rainfall { #rainfall }
 
 The calculator computes the 24-hour storms for the 1- to 500-year return periods, plus an optional storm of record.
@@ -77,7 +90,7 @@ impervious area:
 
 \[ A_{ROW} = A_{dev} \times \frac{s_{ROW}}{100} \qquad N_{lots} = \text{round}\!\left(\frac{A_{dev} - A_{ROW}}{a_{lot}}\right) \]
 
-\[ A_{roofs} = \min\!\left(A_{imp},\ \frac{N_{lots} \times R}{43{,}560}\right) \qquad A_{streets} = \min\!\left(A_{ROW} \times \frac{s_{paved}}{100},\ A_{imp} - A_{roofs}\right) \]
+\[ A_{roofs} = \min\!\left(A_{imp},\ \frac{N_{lots} \times R\ (\text{sf})}{43{,}560\ \text{sf/ac}}\right) \qquad A_{streets} = \min\!\left(A_{ROW} \times \frac{s_{paved}}{100},\ A_{imp} - A_{roofs}\right) \]
 
 \[ A_{drives} = A_{imp} - A_{roofs} - A_{streets} \]
 
@@ -190,7 +203,7 @@ NRCS runoff equation (TR-55 Chapter 2; [Curve number and TR-55](../hydrology/cur
 
 \[ S = \frac{1000}{CN} - 10 \qquad I_a = {{ v('ia_ratio', 'value') }}\,S \qquad Q = \frac{(P - I_a)^2}{P - I_a + S} \ \text{ for } P > I_a,\ \text{else } 0 \]
 
-\[ V\ (\text{cf}) = Q \times A \times 3{,}630 \]
+\[ V\ (\text{cf}) = Q\ (\text{in}) \times A\ (\text{ac}) \times 3{,}630\ \tfrac{\text{cf}}{\text{ac·in}} \]
 
 | Variable | Meaning | Units |
 | --- | --- | --- |
@@ -199,7 +212,7 @@ NRCS runoff equation (TR-55 Chapter 2; [Curve number and TR-55](../hydrology/cur
 | \(P\) | storm depth | in |
 | \(Q\) | runoff depth | in |
 | \(A\) | scenario area | ac |
-| 3,630 | cubic feet in 1 in over 1 ac | cf/(ac·in) |
+| 3,630 | cubic feet in 1 in of water over 1 ac: 43,560 sf/ac ÷ 12 in/ft | cf/(ac·in) |
 
 The CN is the composite for the whole scenario (not run part by part).
 
@@ -380,12 +393,12 @@ Conventional: \(r = 0.56\), 29,000 cf.
 
 **Water quality volume:**
 
-\[ WQv\ (\text{cf}) = R_v \times P_{WQ} \times A \times 3{,}630 \qquad P_{WQ} = {{ v('wq_rainfall_in', 'value') }} \text{ in} \]
+\[ WQv\ (\text{cf}) = R_v \times P_{WQ}\ (\text{in}) \times A\ (\text{ac}) \times 3{,}630\ \tfrac{\text{cf}}{\text{ac·in}} \qquad P_{WQ} = {{ v('wq_rainfall_in', 'value') }} \text{ in} \]
 
 **Recharge volume (default: ISWMM 3.01,
 [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md#recharge-volume-rev-runoff-reduction)):**
 
-\[ Rev\ (\text{cf}) = {{ v('rev_impervious_factor', 'value') }} \times \frac{I}{100} \times A \times 43{,}560 \times \frac{d}{12} \]
+\[ Rev\ (\text{cf}) = {{ v('rev_impervious_factor', 'value') }} \times \frac{I\ (\%)}{100} \times A\ (\text{ac}) \times 43{,}560\ \tfrac{\text{sf}}{\text{ac}} \times \frac{d\ (\text{in})}{12\ \text{in/ft}} \]
 
 with \(d\) = {{ v('rev_depth_in') }} (manual default) or {{ v('usc_rev_local_depth_in') }} (local option on the
 Advanced tab). If the volume kept on site (soaked in or reused) is at least the Rev, the WQv for that area is met.
@@ -393,7 +406,7 @@ Advanced tab). If the volume kept on site (soaked in or reused) is at least the 
 | Method (Advanced tab) | Recharge | Volume that meets the WQv when kept |
 | --- | --- | --- |
 | Default: ISWMM 3.01 | Rev as above | Rev |
-| Alternative: calculator's original method | \(R_v \times 0.5 \text{ in} \times A \times 3{,}630\) | runoff reduction volume RRv \(= R_v \times 1.0 \text{ in} \times A \times 3{,}630\) |
+| Alternative: calculator's original method | \(R_v \times 0.5 \text{ in} \times A\ (\text{ac}) \times 3{,}630\ \tfrac{\text{cf}}{\text{ac·in}}\) | runoff reduction volume RRv \(= R_v \times 1.0 \text{ in} \times A\ (\text{ac}) \times 3{,}630\ \tfrac{\text{cf}}{\text{ac·in}}\) |
 
 Example (10-acre):
 
@@ -401,8 +414,8 @@ Example (10-acre):
 | --- | --: | --: |
 | Effective impervious | \(3.19 + 0.5 \times 5.81 = 6.10\) ac, 61.0% | \(3.19 + 0.5 \times 0.31 = 3.35\) ac, 33.5% |
 | \(R_v\) | 0.599 | 0.351 |
-| WQv | \(0.599 \times 1.25 \times 10 \times 3{,}630 = 27{,}163\) cf | 15,933 cf |
-| Rev | \(0.95 \times 0.610 \times 10 \times 43{,}560 / 12 = 21{,}022\) cf | 11,539 cf |
+| WQv | \(0.599 \times 1.25\ \text{in} \times 10\ \text{ac} \times 3{,}630\ \tfrac{\text{cf}}{\text{ac·in}} = 27{,}163\) cf | 15,933 cf |
+| Rev | \(0.95 \times 0.610 \times 10\ \text{ac} \times 43{,}560\ \tfrac{\text{sf}}{\text{ac}} \times \tfrac{1\ \text{in}}{12\ \text{in/ft}} = 21{,}022\) cf | 11,539 cf |
 
 The creek corridor (1 ac) counts as pervious in both. Unrestored lawn: all 5.81 ac conventional, 0.31 ac in this
 design.
@@ -433,7 +446,7 @@ can hold runoff from roofs and pavement that sheet-flows across it
 
 \[ S_{soil} = \frac{S_8}{8} \times d \qquad E = \max(0,\ S_{soil} - {{ v('wq_rainfall_in', 'value') }}) \]
 
-\[ A_{imp,max}\ (\text{sf}) = A_{restored} \times \frac{E}{ {{ v('sqr_adjacent_divisor_in', 'value') }} } \qquad V_{soil}\ (\text{cf}) = \frac{A_{restored} \times E}{12} \]
+\[ A_{imp,max}\ (\text{sf}) = A_{restored}\ (\text{sf}) \times \frac{E\ (\text{in})}{ {{ v('sqr_adjacent_divisor_in', 'value') }}\ \text{in} } \qquad V_{soil}\ (\text{cf}) = A_{restored}\ (\text{sf}) \times \frac{E\ (\text{in})}{12\ \text{in/ft}} \]
 
 | Variable | Meaning | Units |
 | --- | --- | --- |
@@ -478,18 +491,18 @@ Example (hand): 0.5 ac (21,780 sf) of lawn restored with 8 in of silt loam at 5%
 
 - Rain on the lawn: the {{ v('wq_rainfall_in') }} that falls on it fits in the soil. The lawn counts as 0% impervious
   instead of {{ v('unrestored_open_space_impervious_pct') }}, so its WQv drops from
-  \(0.50 \times 1.25/12 \times 21{,}780 = 1{,}134\) cf to \(0.05 \times 1.25/12 \times 21{,}780 = 113\) cf. Its open
+  \(0.50 \times 1.25\ \text{in} / 12\ \text{in/ft} \times 21{,}780\ \text{sf} = 1{,}134\) cf to \(0.05 \times 1.25\ \text{in} / 12\ \text{in/ft} \times 21{,}780\ \text{sf} = 113\) cf. Its open
   space curve number (HSG B) drops from {{ v('sqr_cn_poor_hsg_b', 'value') }} to
   {{ v('sqr_cn_good_hsg_b', 'value') }}. Both methods give this.
-- Spare storage: \(2.22 - 1.25 = 0.97\) in, or \(21{,}780 \times 0.97 / 12 = 1{,}761\) cf. That is enough for the WQv
-  of \(21{,}780 \times 0.97 / 1.1875 = 17{,}791\) sf of roofs and pavement.
-- Routed (default): 10,000 sf of roof drains across the lawn. Roof WQv \(= 0.95 \times 1.25 \times 10{,}000 / 12 =
+- Spare storage: \(2.22 - 1.25 = 0.97\) in, or \(21{,}780\ \text{sf} \times 0.97\ \text{in} / 12\ \text{in/ft} = 1{,}761\) cf. That is enough for the WQv
+  of \(21{,}780\ \text{sf} \times 0.97\ \text{in} / 1.1875\ \text{in} = 17{,}791\) sf of roofs and pavement.
+- Routed (default): 10,000 sf of roof drains across the lawn. Roof WQv \(= 0.95 \times 1.25\ \text{in} \times 10{,}000\ \text{sf} / 12\ \text{in/ft} =
   990\) cf, less than 1,761 cf, so the credit is 990 cf. With no roof or pavement routed to the lawn, the credit for
   spare storage is 0 cf.
 - All surplus storage: the credit is 1,761 cf whether or not any runoff reaches the lawn.
 
 Example (10-acre): \(S_{soil} = 2.22\) in (8 in at 5%, Table 2); \(E = 0.97\) in; the 1.24 ac receiving lawn can take
-\(54{,}014 \times 0.97 / 1.1875 = 44{,}121\) sf of roofs and pavement and holds \(54{,}014 \times 0.97 / 12 = 4{,}366\) cf.
+\(54{,}014\ \text{sf} \times 0.97\ \text{in} / 1.1875\ \text{in} = 44{,}121\) sf of roofs and pavement and holds \(54{,}014\ \text{sf} \times 0.97\ \text{in} / 12\ \text{in/ft} = 4{,}366\) cf.
 
 !!! note "Soil storage: profile totals from the manual"
 
@@ -511,7 +524,7 @@ Roofs and drives, walks and parking disconnected onto restored lawn (*proposed*,
 [Impervious area disconnection](../site-design/disconnection.md#what-it-earns)) are credited with the soil storage of
 the receiving lawn, only when "the layout meets the limits" is ticked:
 
-\[ WQv_{disc} = 0.95 \times 1.25 \times \frac{A_{disc}}{12} \qquad Rev_{disc} = 0.95 \times A_{disc} \times \frac{d}{12} \]
+\[ WQv_{disc}\ (\text{cf}) = 0.95 \times 1.25\ \text{in} \times A_{disc}\ (\text{sf}) \times \frac{1}{12\ \text{in/ft}} \qquad Rev_{disc}\ (\text{cf}) = 0.95 \times d\ (\text{in}) \times A_{disc}\ (\text{sf}) \times \frac{1}{12\ \text{in/ft}} \]
 
 \[ WQv_{held} = \min(WQv_{disc},\ V_{soil}) \qquad Rev_{held} = \min(WQv_{held},\ Rev_{disc}) \]
 
@@ -525,8 +538,8 @@ Limits shown in step 4 (all *proposed*): receiving slope {{ v('sqr_adjacent_max_
 pervious flow path. The calculator does not check them; the user ticks the box.
 
 Example (10-acre): 29,700 sf of roofs and 10,800 sf of drives, 40,500 sf in all, onto 1.24 ac.
-\(WQv_{disc} = 0.95 \times 1.25 \times 40{,}500 / 12 = 4{,}008\) cf, less than the 4,366 cf the lawn holds, so all of it
-is held. \(Rev_{held} = 0.95 \times 40{,}500 / 12 = 3{,}206\) cf. With the 493 cf tree credit, WQv left for practices:
+\(WQv_{disc} = 0.95 \times 1.25\ \text{in} \times 40{,}500\ \text{sf} / 12\ \text{in/ft} = 4{,}008\) cf, less than the 4,366 cf the lawn holds, so all of it
+is held. \(Rev_{held} = 0.95 \times 1\ \text{in} \times 40{,}500\ \text{sf} / 12\ \text{in/ft} = 3{,}206\) cf. With the 493 cf tree credit, WQv left for practices:
 \(15{,}933 - 4{,}008 - 493 = 11{,}432\) cf. Rev left: \(11{,}539 - 3{,}206 - 493 = 7{,}839\) cf.
 
 ### Walk-through estimate { #disconnection-estimate }
@@ -553,7 +566,7 @@ lawn. 10-acre example: 27 lots × 2,200 sf × 50% = 29,700 sf; 27 driveways × 4
 **Default: canopy interception** (IDALS; 7.04 appendix A;
 [Tree canopy interception credit](../filtration/planters-tree-trenches.md#tree-canopy-interception-credit)):
 
-\[ V_{tree}\ (\text{cf}) = \frac{I_c}{12} \times A_{canopy} \]
+\[ V_{tree}\ (\text{cf}) = \frac{I_c\ (\text{in})}{12\ \text{in/ft}} \times A_{canopy}\ (\text{sf}) \]
 
 | Variable | Value |
 | --- | --- |
@@ -600,7 +613,7 @@ Each practice row has a type, the whole area draining to it (including areas tha
 the impervious share of that area, the volume it provides below its overflow, whether it keeps the water (soaks in or
 reuses it) and which practice it drains to. Practices are taken upstream first. For each practice \(i\):
 
-\[ WQv_i = R_v(I_i) \times {{ v('wq_rainfall_in', 'value') }} \times A_i \times 3{,}630 \qquad \text{remaining}_i = WQv_i - \text{treated upstream} \]
+\[ WQv_i\ (\text{cf}) = R_v(I_i) \times {{ v('wq_rainfall_in', 'value') }} \times A_i\ (\text{ac}) \times 3{,}630\ \tfrac{\text{cf}}{\text{ac·in}} \qquad \text{remaining}_i = WQv_i - \text{treated upstream} \]
 
 \[ \text{credit}_i = \min(V_i,\ \text{remaining}_i) \qquad \text{pretreatment: credit}_i \le \tfrac{ {{ v('pretreat_credit_cap_pct_wqv', 'value') }} }{100}\, WQv_i \]
 
@@ -615,7 +628,7 @@ reuses it) and which practice it drains to. Practices are taken upstream first. 
   volume above the outlet stays in the main row as No.
 - A practice that keeps water adds \(\min(V_i, \text{remaining}_i)\) to the volume kept toward the Rev.
 - If a practice that keeps water (with what is kept upstream) holds the full Rev of its area
-  (\(0.95 \times I_i/100 \times A_i \times 43{,}560 \times d/12\)), its credit is the whole remaining WQv.
+  (\(0.95 \times I_i/100 \times A_i\ (\text{ac}) \times 43{,}560\ \text{sf/ac} \times d\ (\text{in}) / 12\ \text{in/ft}\)), its credit is the whole remaining WQv.
 - A practice that treats less than {{ v('treatment_min_pct_wqv') }} of its WQv gets a note. It is still credited.
 - Pretreatment cap: 5.01 ([Pretreatment](../pretreatment/index.md#how-credit-works)); sections disagree
   ([C-060](../reference/contradictions.md#c-060)).
@@ -629,8 +642,8 @@ reuses it) and which practice it drains to. Practices are taken upstream first. 
 
 The WQv still to treat is what is left after soil, trees and practices, or zero when the Rev is kept.
 
-Example (hand, matches Validation tests): 1 ac of parking (100% impervious), WQv \(= 0.95 \times 1.25 \times 3{,}630
-= 4{,}311\) cf, Rev \(= 0.95 \times 43{,}560 / 12 = 3{,}449\) cf. A forebay (600 cf) drains to bioretention
+Example (hand, matches Validation tests): 1 ac of parking (100% impervious), WQv \(= 0.95 \times 1.25\ \text{in} \times 1\ \text{ac} \times 3{,}630\ \tfrac{\text{cf}}{\text{ac·in}}
+= 4{,}311\) cf, Rev \(= 0.95 \times 1\ \text{in} \times 43{,}560\ \text{sf} / 12\ \text{in/ft} = 3{,}449\) cf. A forebay (600 cf) drains to bioretention
 (3,000 cf, does not keep water). Forebay credit \(= \min(600, 0.10 \times 4{,}311) = 431\) cf. Bioretention
 credit \(= \min(3{,}000, 4{,}311 - 431) = 3{,}000\) cf (70% of its WQv). Still to treat: 880 cf. If the cell
 infiltrates 3,500 cf instead, it keeps more than the 3,449 cf Rev, so the WQv is met.
@@ -648,7 +661,7 @@ adds ordinary rows to the Practices table, all set to retain volume, with \(n\) 
 
 | Practice | Area draining to it | Impervious | Volume |
 | --- | --- | --- | --- |
-| Rain barrels (slow drain only) | \(n \times\) roof area to the barrels | 100% | \(\min(n \times \text{barrels} \times \text{gal} / 7.48 \times c_b,\ WQv)\) |
+| Rain barrels (slow drain only) | \(n \times\) roof area to the barrels | 100% | \(\min(n \times \text{barrels} \times \text{gal} \div 7.48\ \text{gal/cf} \times c_b,\ WQv)\) |
 | Permeable pavement | \(n \times\) patio area | 100% | WQv of that area |
 | Rain garden | \(n \times\) roof area | 100% | WQv of that area |
 
@@ -716,14 +729,14 @@ Annual loads of total suspended solids (TSS), total phosphorus (TP) and total ni
 The calculator uses the Simple Method (Schueler, 1987) with a runoff ratio from each scenario's own 1-year CN runoff,
 so cover, soil restoration and trees change the result:
 
-\[ R_v = \frac{Q_{1yr} - V_{trees}/(3{,}630\,A)}{P_{1yr}} \qquad L\ (\text{lb/yr}) = 0.2266 \times P_{annual} \times P_j \times R_v \times C \times A \]
+\[ R_v = \frac{Q_{1yr} - V_{trees}\ (\text{cf}) / (3{,}630\ \tfrac{\text{cf}}{\text{ac·in}} \times A\ (\text{ac}))}{P_{1yr}\ (\text{in})} \qquad L\ (\text{lb/yr}) = 0.2266 \times P_{annual} \times P_j \times R_v \times C \times A \]
 
 | Variable | Meaning | Default |
 | --- | --- | --- |
 | \(P_{annual}\) | annual rainfall | 35.0 in (central Iowa, approximate) |
 | \(P_j\) | share of storms that make runoff | 0.9 |
 | \(C\) | event mean concentration | TSS 80 mg/L, TP 0.26 mg/L, TN 2.00 mg/L |
-| 0.2266 | unit conversion (in × mg/L × ac to lb) | |
+| 0.2266 | unit conversion: 1 in of runoff over 1 ac at 1 mg/L carries 0.2266 lb (3,630 cf × 28.32 L/cf ÷ 453,592 mg/lb) | lb/(in·ac·mg/L) |
 
 Example (this design): \(R_v = (0.695 - 493/36{,}300) / 2.66 = 0.256\); TSS \(= 0.2266 \times 35 \times 0.9 \times
 0.256 \times 80 \times 10 = 1{,}463\) lb/yr. Existing 1,735 lb/yr; conventional 2,715 lb/yr. TP: 5.6, 8.8 and

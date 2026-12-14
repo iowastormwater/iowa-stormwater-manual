@@ -8,6 +8,18 @@ Updated at the end of every session.
 
 ## Open tasks with the lead
 
+- **Calculator as a city submittal (lead, 2026-12-14).** Prototype for Coralville, from the 10-acre example split into
+  two drainage areas: drainage areas with outlets (pre- and post-development area to each outlet), off-site flow passed
+  through and added to the allowable release and the overflow check (pass-through only; more is "strongly
+  recommended"), results and city check per outlet, a summary page for the city (status per requirement, one block per
+  drainage area in the layout of the Shadow Creek master plan, the gap with rough practice and basin sizes). Next: a
+  follow-up checklist built from the credits claimed. Water quality shown by another model (e.g. WinSLAMM) is an
+  optional note beside the volume accounting, never a replacement (option A; city-dependent).
+- **Possible later step: routed results and routing.** No tool input needs a routed model; detention is the TR-55
+  storage-chart estimate. Options later: (1) the engineer types in routed results (release, storage, freeboard per
+  storm per basin) to fill the city table; (2) built-in routing of one basin per outlet (stage-storage from basin
+  geometry, orifice and overflow weir, storage-indication routing on the existing hydrographs), checked against
+  HydroCAD or hand examples. Not at the concept stage.
 - **Winter operations and low-salt design (working session).** The winter page stays proposed content (outline) for
   now. It is new material and needs a lot of committee input. Plan a working session where Claude asks the lead
   questions and drafts from the answers; then the HOA, city and vegetation pages can shrink their winter sections to

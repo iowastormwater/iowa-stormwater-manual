@@ -32,6 +32,11 @@ Updated at the end of every session.
   disconnection only; the Advanced type is "Rain barrels (lot practice)"; the 6.03 share-used field and the reuse
   assumed values are gone. 6.03 credit code stays in the library for C-065. Example: 6,134 cf still to treat.
   207/207 tests. Open: whether the manual's Rainwater harvesting page and its "Planned calculator" note change too.
+- Methods page: units and conversions table; units on each equation term (199 expressions checked with a local
+  MathJax: no errors). New section "How the restored soil credits fit together": WQv storm uses the 50% impervious
+  rule and spare storage, larger storms only the lower CN; no double count; WQv credit about 4x the CN's for 1.25 in;
+  not credited: roof runoff onto restored lawn in larger storms (Fig. 2-4 or spare storage), depth/OM beyond 8 in.
+  Lead (2026-12-14): keep as is (conservative); committee item added.
 
 ## 2026-12-11: day 2 work
 

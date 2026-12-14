@@ -504,6 +504,41 @@ Example (hand): 0.5 ac (21,780 sf) of lawn restored with 8 in of silt loam at 5%
 Example (10-acre): \(S_{soil} = 2.22\) in (8 in at 5%, Table 2); \(E = 0.97\) in; the 1.24 ac receiving lawn can take
 \(54{,}014\ \text{sf} \times 0.97\ \text{in} / 1.1875\ \text{in} = 44{,}121\) sf of roofs and pavement and holds \(54{,}014\ \text{sf} \times 0.97\ \text{in} / 12\ \text{in/ft} = 4{,}366\) cf.
 
+### How the restored soil credits fit together { #soil-credits-by-storm }
+
+Restored soil earns credit in three ways. Each storm uses only one method, so nothing is counted twice.
+
+| Storm | Method the calculator uses | Restored soil credit |
+| --- | --- | --- |
+| Water quality storm ({{ v('wq_rainfall_in') }}) | Rv and effective impervious area | Restored lawn counts as pervious instead of {{ v('unrestored_open_space_impervious_pct') }} impervious ([effective impervious area](#effective-impervious)); spare storage holds runoff from disconnected roofs and pavement ([soil storage credit](#soil-storage-credit)) |
+| 1- to 100-year storms (runoff, peaks, detention) | Curve number | Lower curve number for the restored lawn ([soil restoration curve number](#restoration-cn)) |
+
+The {{ v('wq_rainfall_in') }} set aside for rain on the lawn itself applies only in the water quality storm. In larger
+storms the soil's benefit for its own rain is in its lower curve number. The spare storage that could hold roof runoff
+is not carried into larger storms.
+
+The two methods give different amounts of credit for the same rain. For {{ v('wq_rainfall_in') }} of rain on HSG B lawn:
+
+| | Effective impervious rule (WQv) | Curve number |
+| --- | --- | --- |
+| Lawn, no restoration | counts as {{ v('unrestored_open_space_impervious_pct') }} impervious: \(R_v = 0.50\), runoff \(0.50 \times 1.25\ \text{in} = 0.63\) in | CN 79: runoff 0.15 in |
+| Lawn, restored 8 in or more | pervious: \(R_v = 0.05\), runoff 0.06 in | CN 61: runoff 0 in (rain is less than \(I_a = 1.28\) in) |
+
+So in the water quality storm, restoration earns about four times more credit than the curve number alone would give.
+The effective impervious rule is the manual's (3.01), not a measurement.
+
+Not credited:
+
+- **Larger storms, roof runoff onto restored lawn.** Neither the TR-55 Figure 2-4 adjustment for impervious area that
+  drains onto pervious ground ([disconnection](../site-design/disconnection.md#curve-number-for-larger-storms)) nor
+  the spare storage is applied in the 1- to 100-year storms.
+- **Depth and organic matter beyond 8 in.** The curve number is "open space, good" whatever the depth or organic
+  matter. Deeper or richer topsoil earns more soil storage credit in the water quality storm only.
+
+The project lead chose to keep this setup (2026-12-14). It is conservative for detention sizing and still gives credit
+in larger storms through the lower curve number. Whether to add large-storm credit for roof runoff onto restored lawn
+is listed on [Items for committee review](../review/committee-review.md).
+
 !!! note "Soil storage: profile totals from the manual"
 
     The calculator uses the profile totals in Table 2 on

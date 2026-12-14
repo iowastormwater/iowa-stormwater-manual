@@ -423,7 +423,7 @@ The lead's feedback of 2026-12-11.
   Assumptions tab (`#cfg-lp-barrel`, in the Assumed values card); listed in the report's assumed values when lot barrel
   rows exist (`lotPractices.` is in the report's SKIP list so it is not listed twice).
 - **Roof budget:** `G.lotRoofBudget(inp, land, lots)` = roofs from step 1 (or lots × roof per lot when step 1 has no
-  roofs) − roofs disconnected in step 4 − roof to the rainwater tank − roofs to barrels (slow drain only) − roofs to rain
+  roofs) − roofs disconnected in step 4 − roofs to barrels (slow drain only) − roofs to rain
   gardens. Shown live in `#gd-lot-budget` (`renderLots`). When the lot roofs exceed what is left after step 4, the button
   is disabled with `#gd-lot-block` and `G.addLotPractices` adds nothing. Lot rows carry `data-lot-roof` (sf, all lots),
   kept by `G.formState`/`G.fill`; `G.read` passes their sum as `lotRoofSf`, and `G.landUse` warns when lot roofs + step 4
@@ -444,3 +444,22 @@ The lead's feedback of 2026-12-11.
   garden hint, lot practice rows on the 10-acre example (order, 50% barrel credit). New: no barrel row without a slow
   drain, roof budget, blocked button, warning when step 4 grows, the barrel credit on the Assumptions tab and in the
   report, and the "Inputs changed" notice. Cache tags `?v=2026-12-11b`.
+
+## Rainwater tanks removed (2026-12-14)
+
+- The lead asked that rainwater harvesting be removed from the calculator except the optional rain barrel credit.
+  Step 4 is disconnection only: the "Rainwater reuse" boxes (`gd-rwh-*`), the reuse walk-through (`gd-re-*`,
+  `G.reuseEstimate`, `G.readReuseHelp`, `G.useReuseHelp`, `G.reuseText`), the guided reuse practice row, its warnings,
+  report rows and the roof budget's tank term are gone. Saved files that hold `rwhCf`, `rwhRoofSf` or `rwhUsedPct`
+  load without error; those values are ignored.
+- The Advanced Practices type `rwh` is now "Rain barrels (lot practice)" in a "Lot practices" group, with a hint to
+  add it from the step 5 lot box. The 6.03 "share of harvested rain used" field (`.pr-used`) is removed. Rows note
+  "Rain barrels (proposed): credited volume is the volume entered."
+- Assumed values `reuseDays` and `irrigationInWk` are removed from `CONFIG.assumed` and the Assumptions tab.
+- `TR55.WQ.rwhCredit` and the 6.03 branch of `TR55.WQ.practiceAccounting` stay in the library (C-065 is open), with
+  their tests, but nothing in the tool sets `usedPct`.
+- The 10-acre example no longer has rain tanks: still to treat 6,134 cf (was 5,974), Rev still to keep 7,839 cf (was
+  7,679). Lot practice tests use a 29,700 sf roof budget after step 4.
+- **Validation: 207 tests.** Removed: the reuse walk-through, guided 6.03 row and "Use this estimate" reuse tests.
+  Cache tags `?v=2026-12-14`; `TR55.VERSION` 2026-12-14.
+

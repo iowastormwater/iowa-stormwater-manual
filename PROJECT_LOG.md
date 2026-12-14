@@ -26,6 +26,13 @@ Updated at the end of every session.
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
 
+## 2026-12-14: rainwater tanks removed from the calculator
+
+- Lead: remove rainwater harvesting from the calculator except the optional rain barrel credit. Step 4 is
+  disconnection only; the Advanced type is "Rain barrels (lot practice)"; the 6.03 share-used field and the reuse
+  assumed values are gone. 6.03 credit code stays in the library for C-065. Example: 6,134 cf still to treat.
+  207/207 tests. Open: whether the manual's Rainwater harvesting page and its "Planned calculator" note change too.
+
 ## 2026-12-11: day 2 work
 
 - Lead approved merges 1-3: status dashboard and old-number lookup combined (Draft Review); Reference landing page

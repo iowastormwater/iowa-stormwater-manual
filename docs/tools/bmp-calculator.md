@@ -50,17 +50,13 @@ each step and result. "Clear" empties the form.
    woods, in addition to the woods credit. "Help me choose" helpers explain the restoration depths and
    the tree size classes (mature height, canopy area, example species).
 4. **Reduce:** roofs, drives, walks and parking [disconnected](../site-design/disconnection.md) onto restored lawn
-   (*proposed*; credited only within the limits shown), and rainwater reuse. The number of lots and
+   (*proposed*; credited only within the limits shown). The number of lots and
    roof area from step 1 fill the walk-through, and disconnected roofs cannot exceed the area's roofs.
    Each can be typed in, or
    estimated with "Help me calculate this": buildings × roof area × share of downspouts to lawn, and
-   the lawn the water crosses; for reuse, the smallest of the tank volume, the roof's WQv and the water
-   used between storms (a screening estimate). If a 6.03 daily simulation gives the share of harvested
-   rain used, enter it and the calculator uses the
-   [6.03 credit](../reuse/rainwater-harvesting.md#credit-toward-the-unified-sizing-criteria) instead. Which
-   method the manual uses is a major open item for the committee
-   ([C-065](../reference/contradictions.md#c-065); [both methods](calculator-methods.md#rainwater-reuse)). The walk-through starting values (roof area, downspouts, share to lawn, spread
-   width, flow path, days of use between storms, irrigation) are assumptions with no Iowa data yet, listed on
+   the lawn the water crosses. The calculator does not credit rainwater tanks or cisterns; rain barrels
+   are an optional lot practice in step 5 (lead, 2026-12-14). The walk-through starting values (roof area,
+   downspouts, share to lawn, spread width, flow path) are assumptions with no Iowa data yet, listed on
    the Assumptions tab.
 5. **Treat what's left:** remaining WQv and Rev, the WQv by source (roofs, streets, drives, walks and
    parking, lawn), approximate practice sizes, and the practices table. Street runoff goes straight to
@@ -83,9 +79,9 @@ each step and result. "Clear" empties the form.
    advanced view** loads the three scenarios into the scenario cards.
 
 "Conventional" is the same development with natural areas graded to lawn and no soil restoration,
-trees, disconnection or reuse. Each site area keeps its soil group in all three scenarios. The guided
+trees or disconnection. Each site area keeps its soil group in all three scenarios. The guided
 and advanced views use the same calculations and method settings. For the 10-acre example, the WQv is 27,163 cf
-conventional and 15,933 cf with site design, leaving 11,432 cf for practices after site design and 5,974 cf after
+conventional and 15,933 cf with site design, leaving 11,432 cf for practices after site design and 6,134 cf after
 the practices entered ([worked example](calculator-example.md)).
 
 ## Advanced view
@@ -123,8 +119,7 @@ trains. For each practice the calculator:
 
 1. Works out the WQv of the area draining to it.
 2. Subtracts what practices upstream of it have already treated.
-3. Credits the smaller of its volume and what is left. A Rainwater harvesting row with the share of
-   harvested rain used filled uses the [6.03 credit](calculator-methods.md#rainwater-reuse) instead. Pretreatment practices are credited at most
+3. Credits the smaller of its volume and what is left. Pretreatment practices are credited at most
    {{ v('pretreat_credit_cap_pct_wqv') }} of the WQv of their area (5.01; sections disagree, so the cap is
    editable).
 4. Counts volume kept by "retains" practices toward the Rev. Retains is Yes when the water soaks into the

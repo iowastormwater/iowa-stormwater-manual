@@ -143,27 +143,10 @@ not added to the 1.24 ac; the downspout paths alone hold all of it.
 pavement. The 40,500 sf is within that, so its WQv (4,008 cf) and Rev (3,206 cf) are held in the soil. Roofs still
 connected: 0.68 ac.
 
-**Rainwater reuse.** Four homes have a 300-gallon tank on the front downspouts and water their gardens from it:
-
-| Walk-through entry | Value |
-| --- | --- |
-| Roof area draining to the tanks | 4,400 sf (4 × 1,100 sf) |
-| Tank size | 1,200 gal (4 × 300 gal) |
-| Area irrigated | 6,000 sf at 1 in per week |
-| Indoor use | none |
-| Days of use between storms | 3 (assumed value) |
-
-**Use this estimate** fills 160 cf from 4,400 sf. The tanks hold 160 cf, the roof's WQv is 435 cf, and 3 days of
-watering use 214 cf; the tank size governs. This is the screening estimate. The example has no 6.03 daily simulation,
-so the box for the share of harvested rain used is left blank. The tanks take the front-yard downspouts, so they do not share roof with
-the disconnected back-yard downspouts.
-
-With steps 1 to 4 filled, the tally shows 11,272 cf to treat and 7,679 cf of Rev to keep. The reuse volume counts as a
-practice that keeps water.
+With steps 1 to 4 filled, the tally shows 11,432 cf to treat and 7,839 cf of Rev to keep.
 
 [How this is calculated: disconnection (proposed)](calculator-methods.md#disconnection) ·
-[walk-through (assumed values)](calculator-methods.md#disconnection-estimate) ·
-[rainwater reuse (open question)](calculator-methods.md#rainwater-reuse)
+[walk-through (assumed values)](calculator-methods.md#disconnection-estimate)
 
 ## Step 5. Treat what's left { #step-5-treat }
 
@@ -194,11 +177,11 @@ The street practice's own WQv (4,498 cf) is larger than the streets' share above
 whole right-of-way, grass terrace included, and its WQv uses the runoff coefficient of that area. The common-area
 cell provides 55% of its 1,452 cf WQv, more than the {{ v('treatment_min_pct_wqv') }} minimum, so no note appears.
 
-**What the calculator shows.** Practices treat 5,458 cf (160 cf of reuse, 4,498 cf of street bioretention, 800 cf of
-common-area bioretention) and keep 160 cf toward the Rev (the reuse tanks; neither bioretention cell keeps water).
-Still to treat: 5,974 cf. The rough sizes for the rest are about 3,983 sf of
-bioretention or 4,979 sf of infiltration trench. The tally reads 5,974 cf still to treat (conventional 27,163 cf) and
-7,679 cf of Rev still to keep (conventional 21,022 cf). Site design handles 58% of the conventional WQv and
+**What the calculator shows.** Practices treat 5,298 cf (4,498 cf of street bioretention, 800 cf of common-area
+bioretention). Neither bioretention cell keeps water, so none counts toward the Rev.
+Still to treat: 6,134 cf. The rough sizes for the rest are about 4,090 sf of
+bioretention or 5,112 sf of infiltration trench. The tally reads 6,134 cf still to treat (conventional 27,163 cf) and
+7,839 cf of Rev still to keep (conventional 21,022 cf). Site design handles 58% of the conventional WQv and
 practices 20%.
 
 [How this is calculated: practices accounting](calculator-methods.md#practices) ·
@@ -208,7 +191,7 @@ practices 20%.
 ## Results { #results }
 
 The Summary step compares three scenarios. Existing is the site today. Conventional is the same 27 lots with the
-woods graded to lawn, no soil restoration, trees, disconnection or reuse. This design is the plan above. The creek
+woods graded to lawn, no soil restoration, trees or disconnection. This design is the plan above. The creek
 corridor is the same in all three.
 
 | Result | Existing | Conventional | This design |
@@ -217,7 +200,7 @@ corridor is the same in all three.
 | Recharge volume (Rev) | | 21,022 cf | 11,539 cf |
 | Volume practices must treat | | 27,163 cf | 11,432 cf |
 | Recharge volume practices must keep | | 21,022 cf | 7,839 cf |
-| Still to treat after practices | | 27,163 cf | 5,974 cf |
+| Still to treat after practices | | 27,163 cf | 6,134 cf |
 | Curve number | 76.3 | 84.4 | 73.9 |
 | 1-year runoff volume (2.66 in of rain) | 29,344 cf | 45,902 cf | 25,233 cf |
 | 1-year peak flow | 6.7 cfs | 15.1 cfs | 7.9 cfs |
@@ -242,8 +225,8 @@ drops 45% for the same reason as the WQv. [Method (open question)](calculator-me
 **Recharge volume practices must keep.** The Rev less the Rev held in the soil (3,206 cf) and the tree credit
 (493 cf). If practices kept all of it, the WQv would be met too. [Method](calculator-methods.md#whole-site)
 
-**Still to treat after practices.** What is left after the reuse tanks, the street bioretention and the common-area
-bioretention: 5,974 cf. The design still needs about that much more treatment, for example a larger common-area
+**Still to treat after practices.** What is left after the street bioretention and the common-area
+bioretention: 6,134 cf. The design still needs about that much more treatment, for example a larger common-area
 cell or a second bioretention cell. Conventional has no practices entered, so its row repeats its WQv.
 [Method](calculator-methods.md#practices)
 
@@ -277,7 +260,7 @@ Conventional development would need 29,000 cf. The 100-year estimate is 29,200 c
 - the site areas table: area, soil group, land cover today, development type, impervious area, roofs, streets,
   drives, lots, lawn, natural areas kept, restored area and prairie conversion for Homes and Creek corridor;
 - site design measures: natural areas and woods condition, restoration depth and organic matter, trees and their
-  credit, disconnection with the WQv held in the soil, rainwater reuse, and the street right-of-way and where its
+  credit, disconnection with the WQv held in the soil, and the street right-of-way and where its
   runoff goes;
 - the practices table with the volume credited to each;
 - methods in use and assumed values, each marked default or changed. The walk-through entries typed for this site

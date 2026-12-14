@@ -224,27 +224,7 @@
       m('Disconnection', 'Layout meets the limits', inp.discOk ? 'yes' : 'no', '');
       if (dsc) m('Disconnection', 'WQv held in the soil', round(dsc.heldWqvCf), 'cf', dsc.meetsLimits ? '' : 'not credited');
     }
-    var rw = des.acct.practices.filter(function (r) { return r.guidedReuse; })[0];
-    if (rw) {
-      var six = rw.rwhMethod === '6.03';
-      m('Rainwater reuse', 'Credit method', six ? '6.03 (share of harvested rain used, daily simulation)' : 'Screening estimate (volume used between storms)', '',
-        'credit method open for the committee (C-065)');
-      m('Rainwater reuse', 'Roof draining to the tank', inp.rwhRoofSf, 'sf');
-      if (six) {
-        var c6 = rw.rwh;
-        m('Rainwater reuse', 'Share of harvested rain used', round(c6.usedPct, 2), '%', 'from a 6.03 daily simulation');
-        m('Rainwater reuse', 'Share of the roof WQv treated', round(c6.wqvSharePct, 1), '%', round(c6.usedPct, 2) + ' / ' + c6.wqvDivisorPct + ', up to 100%');
-        m('Rainwater reuse', 'Share of the roof Rev kept', c6.revDivisorPct ? round(c6.revSharePct, 1) : 'none', c6.revDivisorPct ? '%' : '',
-          c6.revDivisorPct ? round(c6.usedPct, 2) + ' / ' + c6.revDivisorPct + ' (Rev depth ' + c6.revDepth + ' in), up to 100%'
-            : 'no 6.03 divisor for a ' + c6.revDepth + ' in Rev depth; WQv credit only');
-      } else {
-        m('Rainwater reuse', 'Volume used between storms', inp.rwhCf, 'cf');
-      }
-      m('Rainwater reuse', 'WQv credited', round(rw.treated), 'cf');
-      m('Rainwater reuse', 'Kept toward the Rev', round(rw.retained), 'cf');
-    }
     des.acct.practices.forEach(function (r) {
-      if (r.guidedReuse) return;
       D.practices.push({ type: r.label, area: r.area, impPct: r.impPct, volume: r.volume, credited: r.treated,
         retains: r.retains ? 'yes' : 'no', note: [r.capped ? 'pretreatment cap' : '', r.belowMin ? 'below ' + c.methods.minTreatmentPct + '% of its WQv' : ''].filter(Boolean).join('; ') });
     });

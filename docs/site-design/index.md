@@ -33,8 +33,7 @@ to lawn and leaves the lawns compacted. The site design:
 - keeps the woodlot (with timber stand improvement), the wetland and the stream buffer;
 - restores 4.5 ac of lawn with {{ v('sqr_target_depth_in') }} of topsoil at 5% organic matter, converts 0.7 ac to
   prairie, and plants 40 trees near streets and drives;
-- sends back-yard downspouts and part of each driveway across restored lawn (40,500 sf onto 1.24 ac), and collects
-  roof water from four homes in 300-gallon tanks for garden watering.
+- sends back-yard downspouts and part of each driveway across restored lawn (40,500 sf onto 1.24 ac).
 
 | | Conventional | Site design | Change |
 | --- | --: | --: | --: |
@@ -48,8 +47,8 @@ to lawn and leaves the lawns compacted. The site design:
 
 Restored lawn counts as pervious instead of {{ v('unrestored_open_space_impervious_pct') }} impervious, and its spare
 soil storage holds the WQv of the disconnected roofs and drives (4,008 cf); the trees earn 493 cf. Street runoff
-still needs a practice. The tanks, curb-cut bioretention along the streets and a bioretention cell in the common area treat 5,458 cf, leaving
-5,974 cf. Each step, input and result is
+still needs a practice. Curb-cut bioretention along the streets and a bioretention cell in the common area treat 5,298 cf, leaving
+6,134 cf. Each step, input and result is
 explained on [Calculator worked example (10-acre site)](../tools/calculator-example.md). In the calculator, click
 "Load example (10-acre site)".
 

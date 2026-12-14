@@ -6,7 +6,7 @@ window.TR55 = window.TR55 || {};
 
 // Calculator version, shown on the printed report and in the spreadsheet export.
 // Change it here when the methods or defaults change.
-TR55.VERSION = '2026-12-11';
+TR55.VERSION = '2026-12-14';
 
 // ---------------------------------------------------------------------------
 // Curve Number Tables (TR-55 Table 2-2)
@@ -397,8 +397,6 @@ TR55.CONFIG = {
     pctToLawn: 50,         // share of downspouts sent to lawn (%)
     spreadWidthFt: 10,     // width the water spreads per downspout (ft)
     flowPathFt: 25,        // flow path across the lawn (ft)
-    reuseDays: 3,          // days of water use between storms that draw the rainwater tank down
-    irrigationInWk: 1,     // irrigation from a rainwater tank (in per week)
     streetSharePct: 20,    // share of developed land in street right-of-way, NRCS residential lot types (%)
     streetPavedPct: 60     // share of the street right-of-way that is paved (%)
   },
@@ -506,7 +504,7 @@ TR55.TREE_SIZES = [
 //   url: manual page, relative to this app (tools/calculator-app/)
 //   hint: optional short note shown under the type (lead, 2026-12-11: rain gardens are a homeowner practice)
 // ---------------------------------------------------------------------------
-TR55.PRACTICE_GROUPS = ['Pretreatment', 'Infiltration', 'Biofiltration', 'Filtration', 'Storage', 'Reuse'];
+TR55.PRACTICE_GROUPS = ['Pretreatment', 'Infiltration', 'Biofiltration', 'Filtration', 'Storage', 'Reuse', 'Lot practices'];
 TR55.PRACTICE_TYPES = [
   { id: 'grass-swale', label: 'Grass swale', group: 'Pretreatment', pretreatment: true, retains: false, url: '../../pretreatment/grass-swales/' },
   { id: 'filter-strip', label: 'Vegetative filter strip', group: 'Pretreatment', pretreatment: true, retains: false, url: '../../pretreatment/filter-strips/' },
@@ -527,7 +525,8 @@ TR55.PRACTICE_TYPES = [
   { id: 'wet-pond', label: 'Wet pond', group: 'Storage', retains: false, url: '../../detention/wet-ponds/' },
   { id: 'wetland', label: 'Constructed wetland', group: 'Storage', retains: false, url: '../../detention/wetlands/' },
   { id: 'underground', label: 'Underground detention', group: 'Storage', retains: false, url: '../../detention/underground/' },
-  { id: 'rwh', label: 'Rainwater harvesting', group: 'Reuse', retains: true, url: '../../reuse/rainwater-harvesting/' },
+  { id: 'rwh', label: 'Rain barrels (lot practice)', group: 'Lot practices', retains: true, url: '../../reuse/rainwater-harvesting/',
+    hint: 'Add from the lot practices box in step 5 of the Guided design tab. Credited only with a slow drain, at part of the barrel volume.' },
   { id: 'green-roof', label: 'Green roof', group: 'Reuse', retains: true, url: '../../reuse/green-roofs/' }
 ];
 TR55.practiceType = function (id) {

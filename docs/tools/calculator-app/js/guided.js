@@ -226,12 +226,11 @@ TR55.Guided = {
     woodsCond: 'Fair', tsi: true, sqrDepth: '8+ in', om: 5,
     newDecid: 30, newEver: 10, sizeDecid: 'mlarge', sizeEver: 'medium', preservedTrees: 6,
     discArea: 0, streetDest: 'curbcut',
-    // Walk-through inputs (ids without the gd-tcw-pre-, gd-tcw-post-, gd-de- and gd-re- prefixes).
+    // Walk-through inputs (ids without the gd-tcw-pre-, gd-tcw-post- and gd-de- prefixes).
     walks: {
       tcPre: { sn: '0.17', sl: 100, ss: 1.5, hp: '0', hl: 900, hs: 1, cl: 600, cs: 0.5, cn: 0.05, cr: 0.5 },
       tcPost: { sn: '0.24', sl: 60, ss: 2, hp: '1', hl: 350, hs: 1.5, cl: 900, cs: 1, cn: 0.013, cr: 0.375 },
-      disc: { ds: 4, pct: 50, pn: 27, pa: 400, len: 50, w: 20 },
-      reuse: { roof: 4400, tank: 1200, irr: 6000, irrin: 1, indoor: 0, days: 3 }
+      disc: { ds: 4, pct: 50, pn: 27, pa: 400, len: 50, w: 20 }
     },
     // "Help me choose" answers: [radio group, value].
     helpers: [['gd-hc-hsg-g', 'B'], ['gd-hc-cover-u', 'crops'], ['gd-hc-cover-cc', 'good'], ['gd-hc-woods-l', 'fair'],
@@ -242,7 +241,7 @@ TR55.Guided = {
   };
 
   var setBox = function (id, v) { var el = $(id); if (el) el.value = v > 0 ? +(+v).toFixed(4) : ''; };
-  var WALK_COUNTS = ['gd-de-n', 'gd-de-pn', 'gd-re-roof', 'gd-re-tank', 'gd-re-irr', 'gd-re-indoor', 'gd-re-used'];
+  var WALK_COUNTS = ['gd-de-n', 'gd-de-pn'];
 
   /**
    * Fill the guided inputs from plain data (missing values are left blank).
@@ -276,7 +275,6 @@ TR55.Guided = {
     $('gd-disc-ok').checked = o.discOk !== false;
     $('gd-disc-streets').checked = !!o.streetsToSwale;
     $('gd-street-dest').value = o.streetDest || '';
-    setBox('gd-rwh-cf', o.rwhCf); setBox('gd-rwh-roof', o.rwhRoofSf); setBox('gd-rwh-used', o.rwhUsedPct);
     setBox('gd-roof-lot', o.roofSfPerLot);
     if (o.roofLotUser) $('gd-roof-lot').dataset.user = '1'; else delete $('gd-roof-lot').dataset.user;
     var tb = document.querySelector('#practices-gd tbody');
@@ -293,11 +291,11 @@ TR55.Guided = {
       WALK_COUNTS.forEach(function (id) { $(id).value = ''; });
       G.PREFILL_IDS.forEach(function (id) { delete $(id).dataset.user; });
       ['gd-de-c1', 'gd-de-c2', 'gd-de-c3', 'gd-de-c4'].forEach(function (id) { $(id).checked = false; });
-      ['gd-de-msg', 'gd-re-msg', 'gd-tcw-pre-msg', 'gd-tcw-post-msg'].forEach(function (id) { $(id).textContent = ''; });
+      ['gd-de-msg', 'gd-tcw-pre-msg', 'gd-tcw-post-msg'].forEach(function (id) { $(id).textContent = ''; });
       G._deOpened = false;
       G.resetTcWalks();
       $('gd-de-pa').value = 400;
-      ['gd-tcw-pre-box', 'gd-tcw-post-box', 'gd-de-box', 'gd-re-box', 'gd-lots'].forEach(function (id) { $(id).open = false; });
+      ['gd-tcw-pre-box', 'gd-tcw-post-box', 'gd-de-box', 'gd-lots'].forEach(function (id) { $(id).open = false; });
       G.LOT_IDS.forEach(function (id) { $(id).value = ''; });
       G.LOT_CHECKS.forEach(function (id) { $(id).checked = false; });
       $('gd-lot-msg').textContent = '';
@@ -311,7 +309,7 @@ TR55.Guided = {
     var inp = G.read();
     var o = {};
     ['name', 'tcPre', 'tcPost', 'woodsCond', 'tsi', 'sqrDepth', 'newDecid', 'newEver', 'sizeDecid', 'sizeEver', 'preservedTrees', 'discArea',
-      'discRoofSf', 'discPavedSf', 'discRecvAc', 'discOk', 'streetsToSwale', 'rwhCf', 'rwhRoofSf', 'rwhUsedPct'].forEach(function (k) { o[k] = inp[k]; });
+      'discRoofSf', 'discPavedSf', 'discRecvAc', 'discOk', 'streetsToSwale'].forEach(function (k) { o[k] = inp[k]; });
     o.areas = G.readAreas().map(function (a, i) {
       a.hsg = aEl(i, 'hsg').value; a.existing = aEl(i, 'existing').value; a.dev = aEl(i, 'dev').value;
       return a;
@@ -356,10 +354,6 @@ TR55.Guided = {
     G.update();
     $('gd-de-box').open = true;
     G.useDiscHelp();
-    // Step 4: rainwater reuse, "Use this estimate".
-    for (var r in W.reuse) put('gd-re-' + r, W.reuse[r]);
-    $('gd-re-box').open = true;
-    G.useReuseHelp();
     // Step 5: street runoff to curb-cut bioretention sized with the street WQv, then one more practice.
     $('gd-street-dest').value = E.streetDest;
     G.setStreetDest(E.streetDest);
@@ -550,9 +544,6 @@ TR55.Guided = {
       discRecvAc: num('gd-disc-recv'),
       discOk: $('gd-disc-ok').checked,
       streetsToSwale: $('gd-disc-streets').checked,
-      rwhCf: num('gd-rwh-cf'),
-      rwhRoofSf: num('gd-rwh-roof'),
-      rwhUsedPct: num('gd-rwh-used'),
       practices: TR55.UI.readPractices('gd'),
       lotRoofSf: G.lotRowsRoofSf ? G.lotRowsRoofSf() : 0,
       rainfall: TR55.UI.readRainfall(),
@@ -592,9 +583,6 @@ TR55.Guided = {
     o.discPavedSf = o.discSplit ? inp.discPavedSf || 0 : 0;
     o.discSf = o.discSplit ? o.discRoofSf + o.discPavedSf : inp.discSf || 0;
     o.discRecvAc = inp.discRecvAc || 0;
-    o.rwhCf = inp.rwhCf || 0;
-    o.rwhRoofSf = inp.rwhRoofSf || 0;
-    o.rwhUsedPct = Math.max(0, Math.min(100, inp.rwhUsedPct || 0));
     o.lotRoofSf = inp.lotRoofSf || 0;
     o.discArea = Math.max(0, Math.min(o.areas.length - 1, parseInt(inp.discArea, 10) || 0));
     return o;
@@ -681,21 +669,14 @@ TR55.Guided = {
     if (discIn > dA.imp * 43560 + 1) warn.push(multi
       ? dPre + 'Disconnected roofs and pavement are more than the impervious area in this area.'
       : 'Disconnected roofs and pavement are more than the total impervious area.');
-    if ((inp.rwhCf > 0 || inp.rwhUsedPct > 0) && !(inp.rwhRoofSf > 0)) warn.push('Enter the roof area that drains to the rainwater tank, or the reuse is not counted.');
-    // Reuse roof and disconnected roofs must not overlap: checked against the roofs when every developed area has them.
+    // Lot practice roofs and disconnected roofs must not overlap: checked against the roofs when every developed area has them.
     var roofsKnown = T.areas.every(function (la) { return !(la.imp > 0) || la.roofs !== null; });
     var siteRoofSf = T.areas.reduce(function (s, la) { return s + (la.roofs || 0); }, 0) * 43560;
     var discRoofUsed = inp.discSplit ? Math.min(dRoof, discImpSf) : discImpSf;
-    if (inp.rwhRoofSf > 0 && roofsKnown && T.imp > 0) {
-      if (inp.rwhRoofSf + discRoofUsed > siteRoofSf + 1) warn.push('Roof draining to the tank plus disconnected roofs (' +
-        f(inp.rwhRoofSf + discRoofUsed) + ' sf) is more than the roofs on the site (' + f(siteRoofSf) + ' sf); do not count the same roof twice.');
-    } else if (inp.rwhRoofSf + discImpSf > T.imp * 43560 + 1) {
-      warn.push('Roof draining to the tank plus disconnected area is more than the total impervious area; do not count the same roof twice.');
-    }
-    // Roofs sent to the lot practices in step 5 must not overlap the roofs used in step 4 (disconnection, tank).
-    if (inp.lotRoofSf > 0 && roofsKnown && siteRoofSf > 0 && inp.lotRoofSf + discRoofUsed + inp.rwhRoofSf > siteRoofSf + 1) {
-      warn.push('Roofs sent to lot practices in step 5 (' + f(inp.lotRoofSf) + ' sf) plus roofs disconnected or draining to the tank in step 4 (' +
-        f(discRoofUsed + inp.rwhRoofSf) + ' sf) are more than the roofs on the site (' + f(siteRoofSf) + ' sf); do not count the same roof twice. ' +
+    // Roofs sent to the lot practices in step 5 must not overlap the roofs disconnected in step 4.
+    if (inp.lotRoofSf > 0 && roofsKnown && siteRoofSf > 0 && inp.lotRoofSf + discRoofUsed > siteRoofSf + 1) {
+      warn.push('Roofs sent to lot practices in step 5 (' + f(inp.lotRoofSf) + ' sf) plus roofs disconnected in step 4 (' +
+        f(discRoofUsed) + ' sf) are more than the roofs on the site (' + f(siteRoofSf) + ' sf); do not count the same roof twice. ' +
         'Lower the step 4 disconnection or the lot practices.');
     }
     T.recv = recv;
@@ -770,12 +751,6 @@ TR55.Guided = {
     var conv = withArea(extend(extend(common(inp.tcPost), none), { subareas: keep(convS) }));
 
     var practices = [];
-    // Rainwater reuse: with the share of harvested rain used (6.03 daily simulation) the 6.03 credit is used;
-    // otherwise the volume entered (screening estimate). Open item C-065.
-    if ((inp.rwhCf > 0 || inp.rwhUsedPct > 0) && inp.rwhRoofSf > 0) {
-      practices.push({ row: 1, type: 'rwh', area: inp.rwhRoofSf / 43560, impPct: 100, volume: inp.rwhCf,
-                       usedPct: inp.rwhUsedPct, retains: true, drainsTo: -1, guidedReuse: true });
-    }
     var off = practices.length;
     (inp.practices || []).forEach(function (p) {
       var c = extend({}, p);
@@ -831,12 +806,12 @@ TR55.Guided = {
   // -------------------------------------------------------------------------
   // Optional walk-throughs ("Help me calculate this")
   // -------------------------------------------------------------------------
-  // Each box in step 1 (times of concentration) and step 4 (disconnection,
-  // rainwater reuse) can be typed in directly. The walk-throughs are collapsed
+  // Each box in step 1 (times of concentration) and step 4 (disconnection)
+  // can be typed in directly. The walk-throughs are collapsed
   // helpers that estimate a value and fill the box only when the user clicks
   // the button; typing in the box afterwards overrides them. The Tc math is the
   // Advanced tab's (TR55.Engine sheet, shallow and channel flow); the step 4
-  // estimates are simple products of the user's counts and areas.
+  // estimate is a simple product of the user's counts and areas.
   var reg = function (id, fb) {
     var it = TR55.Manual.values && TR55.Manual.values[id];
     var v = it ? parseFloat(it.value) : NaN;
@@ -848,7 +823,7 @@ TR55.Guided = {
   /** Minimum time of concentration (min): the manual's value (register tc_min_min, 5 min). */
   G.tcMin = function () { return TR55.tcMinMin(); };
   /** Assumed value from the Assumptions tab (CONFIG.assumed), with the built-in default. */
-  G.ASSUMED_DEFAULTS = { roofSf: 2200, downspouts: 4, pctToLawn: 50, spreadWidthFt: 10, flowPathFt: 25, reuseDays: 3, irrigationInWk: 1,
+  G.ASSUMED_DEFAULTS = { roofSf: 2200, downspouts: 4, pctToLawn: 50, spreadWidthFt: 10, flowPathFt: 25,
     streetSharePct: 20, streetPavedPct: 60 };
   G.assumed = function (k) {
     var a = TR55.CONFIG.assumed, v = a ? parseFloat(a[k]) : NaN;
@@ -857,9 +832,9 @@ TR55.Guided = {
   G.roofDefault = function () { return G.assumed('roofSf'); };
   // Walk-through boxes that follow the Assumptions tab until the user types in them.
   G.ASSUMED_FIELDS = [['gd-roof-lot', 'roofSf'], ['gd-de-ds', 'downspouts'], ['gd-de-pct', 'pctToLawn'], ['gd-de-w', 'spreadWidthFt'],
-    ['gd-de-len', 'flowPathFt'], ['gd-re-days', 'reuseDays'], ['gd-re-irrin', 'irrigationInWk']];
+    ['gd-de-len', 'flowPathFt']];
   // Walk-through boxes filled from the step 1 site area (buildings = lots, roof area per building).
-  G.PREFILL_IDS = ['gd-lot-n', 'gd-de-n', 'gd-de-roof', 'gd-roof-lot', 'gd-de-ds', 'gd-de-pct', 'gd-de-w', 'gd-de-len', 'gd-re-days', 'gd-re-irrin'];
+  G.PREFILL_IDS = ['gd-lot-n', 'gd-de-n', 'gd-de-roof', 'gd-roof-lot', 'gd-de-ds', 'gd-de-pct', 'gd-de-w', 'gd-de-len'];
 
   /**
    * Time of concentration from flow segments, with the Advanced tab's helper
@@ -914,37 +889,6 @@ TR55.Guided = {
     };
   };
 
-  /**
-   * Rainwater reuse estimate (simple; the manual's credit needs a daily
-   * simulation the tool does not have): the smallest of the tank volume, the
-   * water quality volume of the roof, and the water used in `days` after a
-   * storm. o: { roofSf, tankGal, irrSf, irrInWk, indoorGpd, days }.
-   */
-  G.reuseEstimate = function (o) {
-    var roofWqv = TR55.WQ.wqvCf((o.roofSf || 0) / 43560, 100);
-    // With the share of harvested rain used from a 6.03 daily simulation: the 6.03 credit (TR55.WQ.rwhCredit).
-    var c603 = o.usedPct > 0 && o.roofSf > 0 ? TR55.WQ.rwhCredit(o.roofSf / 43560, 100, o.usedPct) : null;
-    var tank = (o.tankGal || 0) / GAL_PER_CF;
-    var useGpd = (o.irrSf || 0) * (o.irrInWk || 0) / 12 / 7 * GAL_PER_CF + (o.indoorGpd || 0);
-    var drawn = useGpd * (o.days || 0) / GAL_PER_CF;
-    var cf = Math.min(tank, roofWqv, drawn);
-    return { roofWqvCf: roofWqv, tankCf: tank, useGpd: useGpd, drawnCf: drawn, cf: Math.max(0, cf),
-             limit: cf === tank ? 'tank' : (cf === roofWqv ? 'roof' : 'use'), c603: c603 };
-  };
-
-  /** One line on the reuse credit of an accounting row (guided reuse row): method, credit, open item. */
-  G.reuseText = function (r) {
-    if (r.rwhMethod === '6.03') {
-      var c = r.rwh;
-      return f(r.area * 43560) + ' sf of roof, ' + f(c.usedPct, 1) + '% of harvested rain used (6.03 method): ' + f(c.usedPct, 1) + ' / ' +
-        c.wqvDivisorPct + ' = ' + f(c.wqvSharePct, 1) + '% of the roof&rsquo;s ' + f(c.wqvCf) + ' cf water quality volume, <strong>' + f(r.treated) + ' cf</strong>' +
-        (c.revDivisorPct ? '; recharge ' + f(c.revSharePct, 1) + '% of ' + f(c.revCf) + ' cf, ' + f(r.retained) + ' cf kept'
-          : '; no 6.03 recharge divisor for a ' + c.revDepth + ' in recharge depth, so the recharge volume gets no credit');
-    }
-    return f(r.area * 43560) + ' sf of roof, ' + f(r.volume) + ' cf used between storms (screening estimate): <strong>' + f(r.treated) +
-      ' cf</strong> credited, ' + f(r.retained) + ' cf kept toward the recharge volume';
-  };
-
   var fld = function (id, label, input, hint, cls) {
     return '<div class="form-group' + (cls ? ' ' + cls : '') + '"><label for="' + id + '">' + label + '</label>' + input +
       (hint ? '<div class="hint">' + hint + '</div>' : '') + '</div>';
@@ -952,7 +896,7 @@ TR55.Guided = {
   var nIn = function (id, v, step, extra) {
     return '<input type="number" id="' + id + '" min="0" step="' + (step || 'any') + '" value="' + (v === '' || v === null ? '' : v) + '"' + (extra || '') + '>';
   };
-  var ASSUMED_NOTE = '<p class="hint">Roof area, downspouts, share to lawn, spread width, flow path, irrigation and days of use between storms ' +
+  var ASSUMED_NOTE = '<p class="hint">Roof area, downspouts, share to lawn, spread width and flow path ' +
     'start from assumed values with no Iowa data yet (Assumptions tab).</p>';
   var helpSummary = function (what) {
     return '<summary>Help me calculate this<span class="sr-only"> (' + what + ')</span></summary>';
@@ -1029,28 +973,6 @@ TR55.Guided = {
       '</div></details>';
   }
 
-  function reuseHelpHtml() {
-    return '<details class="gd-help" id="gd-re-box">' + helpSummary('rainwater reuse') +
-      '<div class="gd-help-body">' + ASSUMED_NOTE +
-      '<div class="gd-help-grid gd-al">' +
-        fld('gd-re-roof', 'Roof area draining to the tank (sf)', nIn('gd-re-roof', '', '100')) +
-        fld('gd-re-tank', 'Tank size (gal)', nIn('gd-re-tank', '', '100')) +
-        fld('gd-re-irr', 'Area irrigated (sf)', nIn('gd-re-irr', '', '100'), 'Lawn or landscape watered from the tank.') +
-        fld('gd-re-irrin', 'Irrigation (in per week)', nIn('gd-re-irrin', G.assumed('irrigationInWk'), '0.1'), 'Native plantings need little once established.') +
-        fld('gd-re-indoor', 'Indoor use (gal per day)', nIn('gd-re-indoor', '', '10'), 'Toilet flushing and similar. From the plumbing designer.') +
-        fld('gd-re-days', 'Days of use between storms', nIn('gd-re-days', G.assumed('reuseDays'), '1'), 'Days between storms during which water use draws the tank down. Only water used in that time frees space for the next storm.') +
-        fld('gd-re-used', 'Share of harvested rain used (%), from a 6.03 daily simulation', nIn('gd-re-used', '', '0.01', ' max="100"'),
-          'Optional. When filled, the 6.03 credit is used instead of the screening estimate.') +
-      '</div>' +
-      '<p class="hint">Screening estimate ' + PROPOSED + ': the smallest of the tank volume, the roof&rsquo;s water quality volume, and the water used ' +
-        'in the days of use between storms. Irrigation counts only in the growing season. ' +
-        '6.03 method: the roof&rsquo;s water quality volume &times; (share used &divide; ' + TR55.Manual.valueText('rwh_wqv_credit_divisor_pct', 69.67, '%') +
-        '), up to 100%, from a daily simulation done outside this tool. Which method the manual uses is open for the committee (C-065).</p>' +
-      '<div class="gd-help-out" id="gd-re-out"></div>' +
-      '<button type="button" class="btn btn-sm btn-outline" id="gd-re-use">Use this estimate</button> <span class="hint" id="gd-re-msg" aria-live="polite"></span>' +
-      '</div></details>';
-  }
-
   var val = function (id) { var el = $(id); var v = el ? parseFloat(el.value) : NaN; return isFinite(v) && v > 0 ? v : 0; };
 
   /** Read one Tc walk-through ('pre' or 'post') as engine segments. */
@@ -1072,11 +994,6 @@ TR55.Guided = {
              restoredAc: dA ? dA.sqr : 0,
              roofCapSf: dA && dA.roofs !== null ? dA.roofs * 43560 : null,
              pavedCapSf: dA && dA.drives !== null ? (dA.drives + (inp.streetsToSwale ? dA.streets : 0)) * 43560 : null };
-  };
-
-  G.readReuseHelp = function () {
-    return { roofSf: val('gd-re-roof'), tankGal: val('gd-re-tank'), irrSf: val('gd-re-irr'), irrInWk: val('gd-re-irrin'),
-             indoorGpd: val('gd-re-indoor'), days: val('gd-re-days'), usedPct: Math.min(100, val('gd-re-used')) };
   };
 
   var NAMES = { sheet: 'Sheet flow', shallow: 'Shallow concentrated flow', channel: 'Channel or pipe flow' };
@@ -1137,23 +1054,6 @@ TR55.Guided = {
       $('gd-de-out').innerHTML = html;
       $('gd-de-use').disabled = !(d.sf > 0);
     }
-
-    if ($('gd-re-out')) {
-      var ro = G.readReuseHelp(), re = G.reuseEstimate(ro);
-      var why = { tank: 'limited by the tank size', roof: 'limited by the roof&rsquo;s water quality volume', use: 'limited by how much water is used' };
-      var c6 = re.c603;
-      $('gd-re-out').innerHTML = (ro.roofSf > 0 && ro.tankGal > 0
-        ? '<p>Screening estimate: tank ' + f(re.tankCf) + ' cf; roof water quality volume ' + f(re.roofWqvCf) + ' cf; use ' + f(re.useGpd) + ' gal per day &times; ' +
-          f(ro.days) + ' days = ' + f(re.drawnCf) + ' cf. Volume used between storms: <strong>' + f(re.cf) + ' cf</strong> (' + why[re.limit] + ').' +
-          (c6 ? '' : how('rainwater-reuse', 'assumed')) + '</p>'
-        : '<div class="hint">Enter the roof area and tank size' + (c6 ? ' for the screening estimate' : '') + '.</div>') +
-        (c6 ? '<p>6.03 method: ' + f(c6.usedPct, 1) + '% &divide; ' + c6.wqvDivisorPct + '% = ' + f(c6.wqvSharePct, 1) + '% of the roof&rsquo;s ' + f(c6.wqvCf) +
-          ' cf water quality volume = <strong>' + f(c6.wqvCreditCf) + ' cf</strong>' +
-          (c6.revDivisorPct ? '; recharge ' + f(c6.usedPct, 1) + '% &divide; ' + c6.revDivisorPct + '% = ' + f(c6.revSharePct, 1) + '% of ' + f(c6.revCf) + ' cf = ' + f(c6.revCreditCf) + ' cf'
-            : '; no 6.03 recharge divisor for a ' + c6.revDepth + ' in recharge depth, so only the water quality volume is credited') +
-          '. This is used instead of the screening estimate.' + how('rainwater-reuse', 'open') + '</p>' : '');
-      $('gd-re-use').disabled = !(ro.roofSf > 0 && (ro.tankGal > 0 || ro.usedPct > 0));
-    }
   }
 
   // Fill a box and let the tally update (same path as typing in it).
@@ -1186,16 +1086,6 @@ TR55.Guided = {
       '. Limits ' + (ok ? 'met.' : 'not all met, so the box below the limits is cleared.');
   };
 
-  G.useReuseHelp = function () {
-    var ro = G.readReuseHelp(), re = G.reuseEstimate(ro);
-    if (!(ro.roofSf > 0 && (ro.tankGal > 0 || ro.usedPct > 0))) return;
-    fill('gd-rwh-roof', Math.round(ro.roofSf));
-    fill('gd-rwh-cf', ro.tankGal > 0 ? Math.round(re.cf) : '');
-    fill('gd-rwh-used', ro.usedPct > 0 ? +ro.usedPct.toFixed(2) : '');
-    $('gd-re-msg').textContent = 'Filled in ' + (ro.tankGal > 0 ? f(re.cf) + ' cf, ' : '') + f(ro.roofSf) + ' sf' +
-      (ro.usedPct > 0 ? ' and ' + f(ro.usedPct, 1) + '% used (6.03 method).' : '.');
-  };
-
   /** Put both time of concentration walk-throughs back to their starting values. */
   G.resetTcWalks = function () {
     ['pre', 'post'].forEach(function (k) {
@@ -1213,11 +1103,9 @@ TR55.Guided = {
     $('gd-tcw-pre-wrap').innerHTML = tcWalkHtml('pre');
     $('gd-tcw-post-wrap').innerHTML = tcWalkHtml('post');
     $('gd-de-wrap').innerHTML = discHelpHtml();
-    $('gd-re-wrap').innerHTML = reuseHelpHtml();
     $('gd-tcw-pre-use').addEventListener('click', function () { G.useTcWalk('pre'); });
     $('gd-tcw-post-use').addEventListener('click', function () { G.useTcWalk('post'); });
     $('gd-de-use').addEventListener('click', G.useDiscHelp);
-    $('gd-re-use').addEventListener('click', G.useReuseHelp);
   };
 
   // -------------------------------------------------------------------------
@@ -1505,14 +1393,13 @@ TR55.Guided = {
     if (dA && dA.A > 0 && inp.areas[inp.discArea].dev && dA.imp > 0) {
       var nmA = esc(G.areaLabel(inp.areas[inp.discArea], inp.discArea));
       var single = inp.areas.length === 1;
-      var discRoofAc = L.discRoofSf / 43560, rwhAc = single ? inp.rwhRoofSf / 43560 : 0;
+      var discRoofAc = L.discRoofSf / 43560;
       if (dA.roofs !== null) {
         info = nmA + ': ' + (dA.lots !== null ? 'about ' + f(dA.lots) + ' lots, ' : '') + f(dA.roofs, 2) + ' ac of roofs, ' + f(dA.streets, 2) +
-          ' ac of streets and ' + f(dA.drives, 2) + ' ac of drives, walks and parking. Roofs still connected: ' + f(Math.max(0, dA.roofs - discRoofAc - rwhAc), 2) + ' ac' +
-          (rwhAc > 0 ? ' (after disconnection and the roof to the tank)' : '') + '.' + how('lot-split', 'assumed');
+          ' ac of streets and ' + f(dA.drives, 2) + ' ac of drives, walks and parking. Roofs still connected: ' + f(Math.max(0, dA.roofs - discRoofAc), 2) + ' ac.' + how('lot-split', 'assumed');
       } else {
         info = nmA + ': ' + f(dA.imp, 2) + ' ac of impervious area (roofs not split out in step 1). Still connected: ' +
-          f(Math.max(0, dA.imp - L.discImpSf / 43560 - rwhAc), 2) + ' ac.';
+          f(Math.max(0, dA.imp - L.discImpSf / 43560), 2) + ' ac.';
       }
     }
     $('gd-disc-from1').hidden = !info;
@@ -1540,10 +1427,7 @@ TR55.Guided = {
               ' cf water quality volume; the rest goes to practices. Add receiving lawn or disconnect less.') + how('disconnection', 'proposed') + '</p>';
       }
     }
-    $('gd-disc-result').innerHTML = html + warnHtml(L.warn.filter(function (w) { return /receiving lawn|Disconnected|tank|same roof/.test(w); }));
-    var rw = a.design.acct.practices.filter(function (r) { return r.guidedReuse; })[0];
-    $('gd-rwh-result').innerHTML = rw ? '<p class="gd-live">' + G.reuseText(rw) + '.' +
-      how('rainwater-reuse', rw.rwhMethod === '6.03' ? 'open' : 'assumed') + '</p>' : '';
+    $('gd-disc-result').innerHTML = html + warnHtml(L.warn.filter(function (w) { return /receiving lawn|Disconnected|same roof/.test(w); }));
   }
 
   function renderStep5(inp, a) {
@@ -1790,18 +1674,18 @@ TR55.Guided = {
 
   /**
    * Roof area budget for the lot practices (sf). roofs: the roofs from step 1 (or lots × roof area per lot when
-   * step 1 has no roofs); less the roofs disconnected and draining to the rainwater tank in step 4; less the roofs
+   * step 1 has no roofs); less the roofs disconnected in step 4; less the roofs
    * entered in the lot boxes (to barrels with a slow drain, and to rain gardens). over: the lot roofs do not fit.
    */
   G.lotRoofBudget = function (inp, L, o) {
     o = o || G.readLots();
     var n = Math.max(0, Math.round(o.lots || 0));
     var roofs = L && L.roofsKnown && L.roofSf > 0 ? L.roofSf : n * (inp.roofSfPerLot || 0);
-    var disc = L ? L.discRoofSf || 0 : 0, tank = inp.rwhRoofSf || 0;
+    var disc = L ? L.discRoofSf || 0 : 0;
     var rb = o.barrels > 0 && o.gallons > 0 && o.barrelDrain ? n * o.barrelRoofSf : 0;
     var rg = n * o.rgRoofSf;
-    var afterStep4 = roofs - disc - tank;
-    return { roofs: roofs, disc: disc, tank: tank, rb: rb, rg: rg, afterStep4: afterStep4, left: afterStep4 - rb - rg,
+    var afterStep4 = roofs - disc;
+    return { roofs: roofs, disc: disc, rb: rb, rg: rg, afterStep4: afterStep4, left: afterStep4 - rb - rg,
       over: roofs > 0 && rb + rg > Math.max(0, afterStep4) + 1 };
   };
 
@@ -1814,7 +1698,6 @@ TR55.Guided = {
     if (b.roofs > 0) {
       html = '<p class="hint"><strong>Roof area:</strong> ' + f(b.roofs) + ' sf of roofs' +
         (b.disc > 0 ? ' − ' + f(b.disc) + ' sf disconnected in step 4' : '') +
-        (b.tank > 0 ? ' − ' + f(b.tank) + ' sf to the rainwater tank in step 4' : '') +
         (b.rb > 0 ? ' − ' + f(b.rb) + ' sf to rain barrels' : '') +
         (b.rg > 0 ? ' − ' + f(b.rg) + ' sf to rain gardens' : '') +
         ' = <strong>' + f(b.left) + ' sf</strong> left.</p>';
@@ -1957,9 +1840,7 @@ TR55.Guided = {
     if (dsc) add('Disconnection ' + PROPOSED + ': ' + f(dsc.impSf) + ' sf onto ' + f(dsc.receivingAc, 2) + ' ac of restored lawn' +
       (multi ? ' in ' + esc(G.areaLabel(inp.areas[inp.discArea], inp.discArea)) : '') +
       (dsc.meetsLimits ? '; ' + f(dsc.heldWqvCf) + ' cf held in the soil.' : '; not credited (limits not confirmed).'));
-    var rwhRow = dA.practices.filter(function (r) { return r.guidedReuse; })[0];
-    if (rwhRow) add('Rainwater reuse: ' + G.reuseText(rwhRow) + '.');
-    dA.practices.forEach(function (r) { if (!r.guidedReuse) add('Practice: ' + r.label + ', ' + f(r.area, 2) + ' ac, ' + f(r.volume) + ' cf provided, ' + f(r.treated) + ' cf credited.'); });
+    dA.practices.forEach(function (r) { add('Practice: ' + r.label + ', ' + f(r.area, 2) + ' ac, ' + f(r.volume) + ' cf provided, ' + f(r.treated) + ' cf credited.'); });
 
     var sumWarn = L.warn.filter(function (w) { return /lot practices/.test(w); });
     box.innerHTML =
@@ -1969,7 +1850,7 @@ TR55.Guided = {
         (p10c && p10d ? bar('10-year runoff volume', p10c.vol.cubicFeet, p10d.vol.cubicFeet, ' cf') : '') + '</div>' +
       '<div><h4>' + (inp.name ? inp.name.replace(/</g, '&lt;') + ': ' : '') + 'what this design includes</h4><ul class="gd-inputs">' + items.join('') + '</ul>' +
       '<p class="hint">Conventional = the same development with no site design: natural areas graded to lawn, no soil restoration, no trees, ' +
-      'no disconnection, no reuse' + (inp.areas.some(function (ar) { return ar.dev === 'none'; }) ? '; areas not developed are the same in all three' : '') +
+      'no disconnection' + (inp.areas.some(function (ar) { return ar.dev === 'none'; }) ? '; areas not developed are the same in all three' : '') +
       '. Existing = the site today, for the detention estimate.</p></div></div>' +
       '<div style="overflow-x:auto"><table class="results-table gd-sum-table"><thead><tr><th scope="col" class="td-left">Result</th>' +
       '<th scope="col">Existing</th><th scope="col">Conventional</th><th scope="col">This design</th><th scope="col">Change</th></tr></thead><tbody>' +

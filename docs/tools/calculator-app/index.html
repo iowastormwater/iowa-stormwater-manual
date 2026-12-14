@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-11b">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-14">
 </head>
 <body>
 
@@ -237,9 +237,8 @@
   <!-- Step 4 -->
   <section class="card gd-step" data-step="3" aria-labelledby="gd-h-3" hidden>
     <h3 id="gd-h-3" tabindex="-1">Step 4. Reduce</h3>
-    <p class="gd-lede">Counts roofs and pavement that drain onto restored lawn, and roof water collected and used on site.
-      <a href="../../site-design/disconnection/" target="_top">Disconnection</a> &middot;
-      <a href="../../reuse/rainwater-harvesting/" target="_top">Rainwater harvesting</a></p>
+    <p class="gd-lede">Counts roofs and pavement that drain onto restored lawn.
+      <a href="../../site-design/disconnection/" target="_top">Disconnection</a></p>
     <h4>Disconnect roofs and pavement <span class="proposed-tag">proposed</span></h4>
     <p class="gd-lede">Send downspouts and pavement edges across restored lawn instead of into pipes. The lawn&rsquo;s spare
       soil storage holds the runoff. <a href="../../site-design/disconnection/#what-it-earns" target="_top">Disconnection method</a></p>
@@ -264,22 +263,6 @@
       <label class="check-label" for="gd-disc-ok"><input type="checkbox" id="gd-disc-ok" checked> The layout meets these limits</label>
     </div>
     <div id="gd-disc-result"></div>
-    <h4 style="margin-top:14px">Rainwater reuse</h4>
-    <p class="gd-lede">Water collected from roofs and used on site (irrigation, toilet flushing) between storms.
-      <a href="../../reuse/rainwater-harvesting/" target="_top">Rainwater harvesting</a>
-      <span class="hint" style="display:block">Counted as a reuse practice that keeps water. With the share of harvested rain used from a
-      6.03 daily simulation, the 6.03 credit is used; without it, the volume entered (screening estimate). The credit method is open for the committee (C-065).
-      <a class="gd-how" href="../calculator-methods/#rainwater-reuse" target="_top">Open question &mdash; how this is calculated</a></span></p>
-    <div class="gd-grid">
-      <div class="form-group"><label for="gd-rwh-cf">Volume used between storms (cf)</label>
-        <input type="number" id="gd-rwh-cf" min="0" step="10"></div>
-      <div class="form-group"><label for="gd-rwh-roof">Roof area draining to the tank (sf)</label>
-        <input type="number" id="gd-rwh-roof" min="0" step="100"><div class="hint">Not the same roof as above.</div></div>
-      <div class="form-group"><label for="gd-rwh-used">Share of harvested rain used (%), from a 6.03 daily simulation</label>
-        <input type="number" id="gd-rwh-used" min="0" max="100" step="0.01"><div class="hint">Optional. When filled, the 6.03 credit is used and the volume box is not.</div></div>
-    </div>
-    <div id="gd-rwh-result"></div>
-    <div id="gd-re-wrap"></div>
   </section>
 
   <!-- Step 5 -->
@@ -701,20 +684,20 @@
 <!-- Scripts -->
 <div id="gd-report" class="gd-report" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script src="js/tr55-data.js?v=2026-12-11b"></script>
-<script src="js/manual-values.js?v=2026-12-11b"></script>
-<script src="js/tr55-engine.js?v=2026-12-11b"></script>
-<script src="js/tr55-hydrograph.js?v=2026-12-11b"></script>
-<script src="js/bmp.js?v=2026-12-11b"></script>
-<script src="js/water-quality.js?v=2026-12-11b"></script>
-<script src="js/detention.js?v=2026-12-11b"></script>
-<script src="js/canopy-credit.js?v=2026-12-11b"></script>
-<script src="js/jurisdictions.js?v=2026-12-11b"></script>
-<script src="js/ui.js?v=2026-12-11b"></script>
-<script src="js/guided.js?v=2026-12-11b"></script>
-<script src="js/guided-help.js?v=2026-12-11b"></script>
-<script src="js/guided-report.js?v=2026-12-11b"></script>
-<script src="js/main.js?v=2026-12-11b"></script>
+<script src="js/tr55-data.js?v=2026-12-14"></script>
+<script src="js/manual-values.js?v=2026-12-14"></script>
+<script src="js/tr55-engine.js?v=2026-12-14"></script>
+<script src="js/tr55-hydrograph.js?v=2026-12-14"></script>
+<script src="js/bmp.js?v=2026-12-14"></script>
+<script src="js/water-quality.js?v=2026-12-14"></script>
+<script src="js/detention.js?v=2026-12-14"></script>
+<script src="js/canopy-credit.js?v=2026-12-14"></script>
+<script src="js/jurisdictions.js?v=2026-12-14"></script>
+<script src="js/ui.js?v=2026-12-14"></script>
+<script src="js/guided.js?v=2026-12-14"></script>
+<script src="js/guided-help.js?v=2026-12-14"></script>
+<script src="js/guided-report.js?v=2026-12-14"></script>
+<script src="js/main.js?v=2026-12-14"></script>
 
 <!-- Populate reference tables on load -->
 <script>

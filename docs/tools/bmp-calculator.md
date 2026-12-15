@@ -82,13 +82,14 @@ each step and result. "Clear" empties the form.
    review. Rain barrels count only with a slow drain to lawn or a planting bed, at 50% of their volume. A roof area
    line shows the roofs left after step 4, and the box will not add rows for more roof than is left
    ([how it works](calculator-methods.md#lot-practices)).</span>
-6. **Summary:** existing, conventional and proposed design compared for WQv, Rev, practice volume,
-   curve number, 1- and 10-year runoff, peak flow at each outlet, and detention storage to the allowable release,
-   then a table for each outlet (allowable release, off-site flow, peaks and detention by storm) and a list of what
-   the design still needs. A table at the top shows where the design stands on each of the Unified Sizing Criteria
-   (meets, short by, or show on the plans). A collapsed construction and long-term checklist lists what to check for
-   each credit claimed ([how](calculator-methods.md#review-summary)). "Large storms and safety" shows where water is held at each outlet, drawdown times, the 500-year
-   peak and the spillway check ([how](calculator-methods.md#large-storms)). **Print report** gives a
+6. **Summary:** opens with the buttons (save, open, compare, print, spreadsheet, advanced view) and the
+   requirement summaries. Water quality and recharge volume each start from the amount required, then list what
+   site design reduces and what practices treat or keep (click a line to see each measure), and what remains.
+   Channel protection and detention follow the same pattern, with the allowable release and the overflow and
+   500-year peaks ([how](calculator-methods.md#requirement-summaries)). The rest is in collapsed sections: all
+   results (existing, conventional and this design), allowable release and detention by storm, what the design
+   still needs, large storms and safety, and the construction and long-term checklist. A section opens by itself
+   when it needs attention. **Print report** gives a
    reviewer report (project, date, calculator version, rainfall, site areas, site design measures,
    practices, methods with defaults marked, assumed and changed values, results, outlets, what the design still
    needs, WQv by source and warnings). An optional line records water quality shown by another model, such as

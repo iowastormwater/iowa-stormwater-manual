@@ -281,7 +281,9 @@ infiltrate or hold for 24 hours, about 49,100 cf of detention, and an overflow r
 **Print report** and **Download spreadsheet (CSV)** on the Summary step hold the same content, for a reviewer:
 
 - project name, location, applicant, engineer, stage, date and calculator version;
-- where the design stands on each of the Unified Sizing Criteria (here: Rev short by 7,839 cf, WQv short by
+- how the design meets the requirements: water quality and recharge volume from required to remaining, line by line,
+  then channel protection and detention ([requirement summaries](calculator-methods.md#requirement-summaries));
+- in the spreadsheet, where the design stands on each of the Unified Sizing Criteria (here: Rev short by 7,839 cf, WQv short by
   6,134 cf, extended detention for 25,233 cf, detention about 28,900 cf for the 2- to 10-year storms (18,900 cf
   required, the rest strongly recommended) and 49,100 cf for the 25- to 100-year storms, overflow route to show);
 - values changed from the defaults (none for this example);

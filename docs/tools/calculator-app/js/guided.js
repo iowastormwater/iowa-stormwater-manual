@@ -1890,25 +1890,42 @@ TR55.Guided = {
     dA.practices.forEach(function (r) { add('Practice: ' + r.label + ', ' + f(r.area, 2) + ' ac, ' + f(r.volume) + ' cf provided, ' + f(r.treated) + ' cf credited.'); });
 
     var sumWarn = L.warn.filter(function (w) { return /lot practices/.test(w); });
+    // Keep sections and detail lines open across updates.
+    var openIds = Array.prototype.filter.call(box.querySelectorAll('details[id]'), function (d) { return d.open; }).map(function (d) { return d.id; });
+    var openLed = Array.prototype.filter.call(box.querySelectorAll('.gd-led-toggle'), function (b) { return b.getAttribute('aria-expanded') === 'true'; }).map(function (b) { return b.dataset.led; });
+    var sec = function (id, title, html, open) {
+      return '<details class="gd-details gd-sec" id="' + id + '"' + (open ? ' open' : '') + '><summary>' + title + '</summary>' + html + '</details>';
+    };
+    var needs = G.needsList(inp, out);
+    var planShort = (out.outlets || []).some(function (R) { return R.plan && G.planVerdict(R.plan).status === 'short'; });
     box.innerHTML =
-      '<div class="summary-callout gd-sentence">' + sentence + '</div>' + warnHtml(sumWarn) + G.requirementsHtml(inp, out) + (G.compareHtml ? G.compareHtml(inp, out) : '') +
-      '<div class="gd-sum-grid"><div>' + bar('Volume practices must treat', needC, needD, ' cf') +
-        bar('Recharge volume practices must keep', revC, revD, ' cf') +
-        (p10c && p10d ? bar('10-year runoff volume', p10c.vol.cubicFeet, p10d.vol.cubicFeet, ' cf') : '') + '</div>' +
-      '<div><h4>' + (inp.name ? inp.name.replace(/</g, '&lt;') + ': ' : '') + 'what this design includes</h4><ul class="gd-inputs">' + items.join('') + '</ul>' +
-      '<p class="hint">Conventional = the same development with no site design: natural areas graded to lawn, no soil restoration, no trees, ' +
-      'no disconnection' + (inp.areas.some(function (ar) { return ar.dev === 'none'; }) ? '; areas not developed are the same in all three' : '') +
-      '. Existing = the site today.</p></div></div>' +
-      '<div style="overflow-x:auto"><table class="results-table gd-sum-table"><thead><tr><th scope="col" class="td-left">Result</th>' +
-      '<th scope="col">Existing</th><th scope="col">Conventional</th><th scope="col">This design</th><th scope="col">Change</th></tr></thead><tbody>' +
-      rows.join('') + '</tbody></table></div>' +
-      '<p class="hint" style="margin-top:8px">Methods: ' + $('gd-methods').textContent + ' Proposed credit methods (natural areas, timber stand ' +
-      'improvement, flat and preserved tree credits, disconnection) are drafts for committee review: ' +
-      link('../../hydrology/credits/', 'Credits for site design') + '. Screening estimates, not a routed design.</p>' +
-      G.outletsSummaryHtml(inp, out) +
+      '<div class="summary-callout gd-sentence">' + sentence + '</div>' + warnHtml(sumWarn) +
+      (G.ledgerHtml ? G.ledgerHtml(inp, out) : G.requirementsHtml(inp, out)) + (G.compareHtml ? G.compareHtml(inp, out) : '') +
+      sec('gd-allres', 'All results: existing, conventional and this design',
+        '<div class="gd-sum-grid"><div>' + bar('Volume practices must treat', needC, needD, ' cf') +
+          bar('Recharge volume practices must keep', revC, revD, ' cf') +
+          (p10c && p10d ? bar('10-year runoff volume', p10c.vol.cubicFeet, p10d.vol.cubicFeet, ' cf') : '') + '</div>' +
+        '<div><h4>' + (inp.name ? inp.name.replace(/</g, '&lt;') + ': ' : '') + 'what this design includes</h4><ul class="gd-inputs">' + items.join('') + '</ul>' +
+        '<p class="hint">Conventional: the same site built without the site design practices (woods graded, soil not restored, no trees or disconnection)' +
+        (inp.areas.some(function (ar) { return ar.dev === 'none'; }) ? '; areas not developed are the same in all three' : '') +
+        '. Existing: the site today.</p></div></div>' +
+        '<div style="overflow-x:auto"><table class="results-table gd-sum-table"><thead><tr><th scope="col" class="td-left">Result</th>' +
+        '<th scope="col" title="The site today.">Existing</th><th scope="col" title="The same site built without the site design practices (woods graded, soil not restored, no trees or disconnection). Used for the required amounts, to measure how much site design helps meet each requirement.">Conventional</th>' +
+        '<th scope="col">This design</th><th scope="col">Change</th></tr></thead><tbody>' +
+        rows.join('') + '</tbody></table></div>' +
+        '<p class="hint" style="margin-top:8px">Methods: ' + $('gd-methods').textContent + ' Proposed credit methods (natural areas, timber stand ' +
+        'improvement, flat and preserved tree credits, disconnection) are drafts for committee review: ' +
+        link('../../hydrology/credits/', 'Credits for site design') + '.</p>', false) +
+      sec('gd-outlets-box', 'Allowable release and detention by storm' + ((out.outlets || []).length > 1 ? ', each outlet' : ''), G.outletsSummaryHtml(inp, out, { noTitle: true, noNeeds: true }), planShort) +
+      sec('gd-needs-box', 'What this design still needs (' + needs.length + ')', '<ul class="gd-inputs">' + needs.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>', false) +
       (G.safetyHtml ? G.safetyHtml(inp, out) : '') +
       G.checklistHtml(inp, out) +
       (inp.jur && TR55.Jurisdictions ? TR55.Jurisdictions.summaryHtml(TR55.Jurisdictions.evaluate(inp.jur, inp, out)) : '');
+    openIds.forEach(function (id) { var d = $(id); if (d) d.open = true; });
+    openLed.forEach(function (k) {
+      var b = box.querySelector('.gd-led-toggle[data-led="' + k + '"]');
+      if (b) { b.setAttribute('aria-expanded', 'true'); box.querySelectorAll('tr[data-led="' + k + '"]').forEach(function (tr) { tr.hidden = false; }); }
+    });
   }
 
   // -------------------------------------------------------------------------

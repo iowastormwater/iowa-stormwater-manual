@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-15j">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-15l">
 </head>
 <body>
 
@@ -156,14 +156,16 @@
       <div class="hint">Splits residential lots into roofs and streets, drives and walks. Assumed value, no Iowa data yet (Assumptions tab).</div></div>
     <ul class="gd-hints">
       <li><strong>Soil group:</strong> from the NRCS Web Soil Survey. <div id="gd-hc-hsg-wrap"></div></li>
-      <li><strong>Land cover today:</strong> the pre-development condition that detention is sized to. Local rules set it; check
-        with the city or county. Natural areas you keep are entered in step 2. <div id="gd-hc-cover-wrap"></div></li>
-      <li><strong>Development type:</strong> sets the impervious area from the NRCS TR-55 percentage for that type, applied to the
-        developed part of the area. For residential lots, the number of lots and the roofs are estimated from the lot size.
-        For other areas you can enter the roofs. Typing a number switches the row to &ldquo;Enter impervious area myself&rdquo;. The rest of the developed part is
-        lawn. Lawn that is not restored is treated as compacted, so its curve number is higher than the TR-55 lot table.
-        TR-55 does not say whether its lot percentages include streets; they are commonly read to include local streets and walks,
-        so part of each lot area is set aside as street right-of-way (Assumptions tab).
+      <li><strong>Land cover today:</strong> the condition before development, which detention is sized to. Local rules may set
+        it. Natural areas you keep are entered in step 2. <div id="gd-hc-cover-wrap"></div></li>
+      <li><strong>Development type:</strong> sets the impervious area from the NRCS TR-55 percentage for that type.
+        <details class="gd-more"><summary>More about development types</summary>
+        <p class="hint">The percentage applies to the developed part of the area. For residential lots, the number of lots and the
+        roofs are estimated from the lot size; for other areas you can enter the roofs. Typing a number switches the row to
+        &ldquo;Enter impervious area myself&rdquo;. The rest of the developed part is lawn. Lawn that is not restored is treated as
+        compacted, so its curve number is higher than the TR-55 lot table. TR-55 does not say whether its lot percentages
+        include streets; they are commonly read to include local streets and walks, so part of each lot area is set aside as
+        street right-of-way (Assumptions tab).</p></details>
         <div id="gd-hc-dev-wrap"></div></li>
       <li><strong>Impervious area:</strong> roofs, streets, drives, walks and parking.</li>
     </ul>
@@ -179,10 +181,10 @@
     <p class="hint">Minimum <span class="tc-min-text">5</span> min (manual value, register <code>tc_min_min</code>).
       <a href="../../hydrology/time-of-concentration/" target="_top">Time of concentration</a>
       <a class="gd-how" href="../calculator-methods/#time-of-concentration" target="_top">Open question &mdash; how this is calculated</a></p>
-    <h4 style="margin-top:14px">Outlets and allowable release</h4>
+    <h4 style="margin-top:14px">Where the site drains</h4>
+    <p class="gd-lede" id="gd-outlet-lede">The whole site drains to one outlet. Add an outlet if parts of the site drain to different points.</p>
     <div id="gd-outlets"></div>
-    <div class="gd-area-tools"><button type="button" class="btn btn-sm btn-outline" id="gd-add-outlet">+ Add an outlet</button>
-      <span class="hint">Where part of the site drains to another point (another pipe, channel or property line).</span></div>
+    <div class="gd-area-tools"><button type="button" class="btn btn-sm btn-outline" id="gd-add-outlet">+ Add an outlet</button></div>
     <label class="check-label gd-wet-wrap" for="gd-wet" title="Raises the curve numbers to wet-ground values (AMC III) for the 100-year storm, as after back-to-back storms. Shown in the large storms and safety section of the summary.">
       <input type="checkbox" id="gd-wet"> Also check the 100-year storm on wet ground <span class="proposed-tag">proposed</span></label>
     <div id="gd-s1-note"></div>
@@ -340,7 +342,18 @@
 
   <!-- Step 6 -->
   <section class="card gd-step gd-summary-step" data-step="5" aria-labelledby="gd-h-5" hidden>
-    <h3 id="gd-h-5" tabindex="-1">Step 6. Summary: conventional vs this design</h3>
+    <h3 id="gd-h-5" tabindex="-1">Step 6. Summary: how this design meets the requirements</h3>
+    <div class="gd-actions">
+      <button type="button" class="btn btn-outline" id="gd-save" title="Download a file with every input. Open it later to keep working, or send it with the report.">Save design</button>
+      <button type="button" class="btn btn-outline" id="gd-open">Open design</button>
+      <input type="file" id="gd-open-file" accept=".json,application/json" hidden>
+      <button type="button" class="btn btn-link" id="gd-compare" title="Choose an earlier saved file to list the inputs and results that changed.">Compare with an earlier file</button>
+      <input type="file" id="gd-compare-file" accept=".json,application/json" hidden>
+      <button type="button" class="btn btn-primary" id="gd-print" title="The report lists the inputs, methods, changed values, results and warnings for a reviewer.">Print report</button>
+      <button type="button" class="btn btn-outline" id="gd-csv">Download spreadsheet (CSV)</button>
+      <button type="button" class="btn btn-outline" id="gd-open-adv" title="Loads Pre-Development = existing, Scenario 1 = conventional, Scenario 2 = this design.">Open in advanced view</button>
+      <div class="hint gd-file-msg" id="gd-file-msg" role="status"></div>
+    </div>
     <div id="gd-summary"></div>
     <details class="gd-details" id="gd-wqm-box"><summary>Water quality shown by another model (optional)</summary>
       <p class="hint">For cities that accept a pollutant model (for example WinSLAMM). The volumes above are still shown; this adds a line to the summary and report.</p>
@@ -348,19 +361,6 @@
         <div class="form-group"><label for="gd-wqm-model">Model</label><input type="text" id="gd-wqm-model" placeholder="e.g. WinSLAMM"></div>
         <div class="form-group"><label for="gd-wqm-result">Result</label><input type="text" id="gd-wqm-result" placeholder="e.g. 80% TSS removal"></div>
       </div></details>
-    <div class="gd-actions">
-      <button type="button" class="btn btn-outline" id="gd-save" title="Download a file with every input. Open it later to keep working, or send it with the report.">Save design</button>
-      <button type="button" class="btn btn-outline" id="gd-open">Open design</button>
-      <input type="file" id="gd-open-file" accept=".json,application/json" hidden>
-      <button type="button" class="btn btn-link" id="gd-compare" title="Choose an earlier saved file to list the inputs and results that changed.">Compare with an earlier file</button>
-      <input type="file" id="gd-compare-file" accept=".json,application/json" hidden>
-      <button type="button" class="btn btn-primary" id="gd-print">Print report</button>
-      <button type="button" class="btn btn-outline" id="gd-csv">Download spreadsheet (CSV)</button>
-      <button type="button" class="btn btn-outline" id="gd-open-adv">Open in advanced view</button>
-      <div class="hint gd-file-msg" id="gd-file-msg" role="status"></div>
-      <span class="hint">The report lists the inputs, methods, changed values, results and warnings for a reviewer.
-        Advanced view loads Pre-Development = existing, Scenario 1 = conventional, Scenario 2 = this design.</span>
-    </div>
   </section>
 
   <div class="gd-nav">
@@ -379,9 +379,9 @@
   <!-- How to use -->
   <div class="card guidance-card">
     <h3>Advanced: build the scenarios yourself</h3>
-    <p style="margin-bottom:8px">New to the calculator? Start on the <strong>Guided design</strong> tab, which builds these three
-      scenarios for you and can load them here with &ldquo;Open in advanced view&rdquo;. The printable report and the
-      spreadsheet (CSV) are on the Guided design tab, step 6; this tab does not produce them.</p>
+    <p style="margin-bottom:8px">Scenario inputs, methods and results, entered directly for each scenario. The
+      <strong>Guided design</strong> tab builds the three scenarios and loads them here with &ldquo;Open in advanced view&rdquo;.
+      The printed report, the spreadsheet (CSV) and the design file come from the Guided design tab, step 6.</p>
     <ol style="margin:0 0 0 18px;line-height:1.7">
       <li>Choose the methods below (the defaults follow the manual), then pick your county to fill the 24-hour rainfall depths. Each sub-area has its own hydrologic soil group.</li>
       <li>Define the Pre-Development scenario. This is the target everything is compared to.</li>
@@ -663,7 +663,7 @@
 <div id="tab-assumptions" class="tab-content">
   <div class="card guidance-card">
     <h3>Assumptions &amp; Settings</h3>
-    <p>Every value here is an editable assumption. Change one, click Apply, then re-run the comparison. Use Reset to Defaults to restore the standard values. <a class="gd-methods-link" href="../calculator-methods/#assumptions" target="_top">Methods and equations</a> lists each value with its source.</p>
+    <p>Methods, coefficients and assumed values used in the calculations. Change a value and click Apply; Reset to Defaults restores the manual's values. <a class="gd-methods-link" href="../calculator-methods/#assumptions" target="_top">Methods and equations</a> lists each value with its source.</p>
   </div>
   <div id="assumptions-container"></div>
 </div>
@@ -713,23 +713,24 @@
 <!-- Scripts -->
 <div id="gd-report" class="gd-report" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script src="js/tr55-data.js?v=2026-12-15j"></script>
-<script src="js/manual-values.js?v=2026-12-15j"></script>
-<script src="js/tr55-engine.js?v=2026-12-15j"></script>
-<script src="js/tr55-hydrograph.js?v=2026-12-15j"></script>
-<script src="js/bmp.js?v=2026-12-15j"></script>
-<script src="js/water-quality.js?v=2026-12-15j"></script>
-<script src="js/detention.js?v=2026-12-15j"></script>
-<script src="js/canopy-credit.js?v=2026-12-15j"></script>
-<script src="js/jurisdictions.js?v=2026-12-15j"></script>
-<script src="js/ui.js?v=2026-12-15j"></script>
-<script src="js/guided.js?v=2026-12-15j"></script>
-<script src="js/guided-help.js?v=2026-12-15j"></script>
-<script src="js/guided-outlets.js?v=2026-12-15j"></script>
-<script src="js/guided-safety.js?v=2026-12-15j"></script>
-<script src="js/guided-report.js?v=2026-12-15j"></script>
-<script src="js/guided-file.js?v=2026-12-15j"></script>
-<script src="js/main.js?v=2026-12-15j"></script>
+<script src="js/tr55-data.js?v=2026-12-15l"></script>
+<script src="js/manual-values.js?v=2026-12-15l"></script>
+<script src="js/tr55-engine.js?v=2026-12-15l"></script>
+<script src="js/tr55-hydrograph.js?v=2026-12-15l"></script>
+<script src="js/bmp.js?v=2026-12-15l"></script>
+<script src="js/water-quality.js?v=2026-12-15l"></script>
+<script src="js/detention.js?v=2026-12-15l"></script>
+<script src="js/canopy-credit.js?v=2026-12-15l"></script>
+<script src="js/jurisdictions.js?v=2026-12-15l"></script>
+<script src="js/ui.js?v=2026-12-15l"></script>
+<script src="js/guided.js?v=2026-12-15l"></script>
+<script src="js/guided-help.js?v=2026-12-15l"></script>
+<script src="js/guided-outlets.js?v=2026-12-15l"></script>
+<script src="js/guided-safety.js?v=2026-12-15l"></script>
+<script src="js/guided-report.js?v=2026-12-15l"></script>
+<script src="js/guided-file.js?v=2026-12-15l"></script>
+<script src="js/guided-ledger.js?v=2026-12-15l"></script>
+<script src="js/main.js?v=2026-12-15l"></script>
 
 <!-- Populate reference tables on load -->
 <script>

@@ -570,12 +570,55 @@ The list appears in step 6 and as "Changes since the last submittal" after "Wher
 the spreadsheet. A result can change because of a design change or, between calculator versions, a method change;
 the note gives both versions.
 
+## Requirement summaries { #requirement-summaries }
+
+Step 6 and page 1 of the report open with one summary for each requirement. Each starts from the amount
+**required** for the conventional development: the same lots and streets, with the woods graded, the soil not
+restored and no trees or disconnection. ISWMM computes WQv and Rev from impervious cover, so site design lowers
+them; that drop is listed as a reduction. Totals are the same as computing the design's own WQv and Rev; only the
+presentation differs (lead decision, 2026-12-15).
+
+**Water quality volume and recharge volume:** required, then *reduced by site design* (one line for each measure),
+*treated by practices* (WQv) or *soaked in or reused by practices* (Rev, only practices that keep water), then what
+remains. For the 10-acre example:
+
+| WQv | cf | Rev | cf |
+| --- | --: | --- | --: |
+| Required | 27,163 | Required | 21,022 |
+| Soil quality restoration, 4.50 ac | 9,188 | Soil quality restoration | 7,759 |
+| Woods preserved, with timber stand improvement, 0.60 ac | 1,225 | Woods preserved | 1,035 |
+| Converted to native prairie, 0.40 ac | 817 | Converted to native prairie | 690 |
+| Disconnection: downspouts and drives directed to restored soil | 4,008 | Disconnection | 3,206 |
+| Trees | 493 | Trees | 493 |
+| Bioretention along the streets | 4,498 | Practices that keep water | 0 |
+| Bioretention in the common area | 800 | | |
+| **Remaining to treat** | **6,134** | **Remaining to keep** | **7,839** |
+
+The site design reduction (27,163 − 15,933 = 11,230 cf of WQv) is split among the measures by the lawn area each
+turns pervious, because WQv (\(P \times R_v \times A\), with \(R_v\) linear in impervious percent) and Rev
+(\(0.95 \times\) impervious area \(\times 1\) in) are linear in effective impervious area. Each acre that would have
+been unrestored lawn changes the same amount, so the split is exact and does not depend on order. Areas not
+developed are the same in every scenario and add nothing. If practices keep the full Rev, the line "Met by keeping
+the full recharge volume" shows the rest of the WQv met under ISWMM 3.01.
+
+**Channel protection:** required (conventional 1-year runoff), reduced by site design, soaked in or reused by
+practices, remaining to hold 24 hours or infiltrate.
+
+**Peak flows and detention:** for the 2- to 10-year and 25- to 100-year storms (governing storm of each group, each
+outlet): allowable release, detention required (conventional), reduced by site design and practices, remaining,
+and the planned basin result. For the example: 51,000 − 22,100 = 28,900 cf and 72,500 − 23,400 = 49,100 cf. The
+overflow line gives the 100- and 500-year peaks.
+
+The spreadsheet lists the same lines; the earlier status table ("Where this design stands", below) stays in the
+spreadsheet and in the saved design file.
+
 ## Review summary and checklist { #review-summary }
 
 **Project information** (step 1, optional, collapsed): location or parcel, applicant, engineer and stage (concept,
 preliminary or final plan). Shown at the top of the printed report and the spreadsheet. Nothing leaves the browser.
 
-**Where this design stands** (top of step 6 and of the report): the manual's Unified Sizing Criteria.
+**Where this design stands** (spreadsheet and design file; on screen and in the report it is replaced by the
+[requirement summaries](#requirement-summaries)): the manual's Unified Sizing Criteria.
 
 | Criterion | This design | Status |
 | --- | --- | --- |
@@ -1134,6 +1177,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the tree credit on detention storage through the 50-year storm and none in the 100-year;
 - the practice design details: footprint × depth, the minimum rate, the drawdown estimate, the checklist rows and
   the report table, and the entries kept on save and reload;
+- requirement summaries: the WQv and Rev lines add up to the totals and the example's figures;
 - disturbed soils: group C not restored, B restored, the report mark and the checklist row;
 - where the outlet drains: the site share and the 10% point, guidance by type, the impaired water note;
 - practice retention on detention: the 10-year estimate drops by the volume kept and the 25- to 100-year
@@ -1152,7 +1196,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
   Compare.
 
-On 2026-12-15 the result was **231/231 tests passed**.
+On 2026-12-15 the result was **232/232 tests passed**.
 
 ## Related pages { #related-pages }
 

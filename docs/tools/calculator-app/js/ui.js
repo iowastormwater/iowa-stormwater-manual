@@ -253,7 +253,7 @@ TR55.UI.openFilledFolds = function (root) {
 TR55.UI.siteCreditsHtml = function (key) {
   var id = function (n) { return n + '-' + key; };
   return '<details class="fold fold-auto"><summary><h4>Site design credits <span class="proposed-tag">proposed</span></h4>' +
-      '<span class="fold-note">optional: preserved trees, disconnection</span></summary>' +
+      '<span class="fold-note">preserved trees, disconnection</span></summary>' +
     '<div class="form-row">' +
       '<div class="form-group" style="flex:1"><label for="' + id('pretree') + '">Preserved existing trees</label>' +
         '<input type="number" id="' + id('pretree') + '" value="0" min="0" step="1">' +
@@ -3830,6 +3830,17 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
         TR55.Detention.practiceCreditFor('10-yr', 800) === 800 && TR55.Detention.practiceCreditFor('25-yr', 800) === 0,
       actual: pkS(pkB, '10-yr'), expected: 28100 });
     G.loadExample({ quiet: true });
+    // Requirement summaries (guided-ledger.js): lines add up and match the example's figures.
+    G.loadExample({ quiet: true });
+    var lgI = G.read(), lgD = G.ledger(lgI, G.computeAll(lgI));
+    var lgSum = function (a) { return a.reduce(function (s, x) { return s + x.cf; }, 0); };
+    var lgW = lgD.wqv, lgR = lgD.rev;
+    results.push({ name: 'Requirement summaries: WQv 27,163 - 15,731 (site design, 5 lines) - 5,298 (practices) = 6,134 cf; Rev 21,022 - 13,183 - 0 = 7,839 cf; detention 51,000 - 22,100 = 28,900 and 72,500 - 23,400 = 49,100 cf',
+      pass: Math.round(lgW.required) === 27163 && Math.round(lgW.siteTotal) === 15731 && lgW.site.length === 5 && Math.round(lgW.pracTotal) === 5298 &&
+        Math.abs(lgW.required - lgW.siteTotal - lgW.pracTotal - lgW.remaining) < 1 && Math.abs(lgSum(lgW.site) - lgW.siteTotal) < 1e-6 &&
+        Math.round(lgR.required) === 21022 && Math.round(lgR.siteTotal) === 13183 && Math.abs(lgR.required - lgR.siteTotal - lgR.pracTotal - lgR.remaining) < 1 &&
+        lgD.det.length === 2 && lgD.det[0].required === 51000 && lgD.det[0].remaining === 28900 && lgD.det[1].reduced === 23400,
+      actual: Math.round(lgW.remaining), expected: 6134 });
     // Disturbed or unknown soils: the soil group helper sets C (not restored) or B (restored, verified) and marks the area.
     G.loadExample({ quiet: true });
     var dsPick = function (name, v) { var r = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); };

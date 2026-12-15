@@ -898,3 +898,28 @@ details.fold[open] > summary { margin-bottom: 8px; }
 .gd-store { width: 100%; }
 .gd-check-group th { background: #f1f6fb; font-weight: 700; color: var(--dnr-blue, #2A3E92); }
 #gd-safety-box h5 { margin: 8px 0 4px; color: var(--dnr-blue); }
+/* Step 6 requirement summaries (guided-ledger.js) */
+.gd-summary-step > .gd-actions { margin: 4px 0 14px; }
+.gd-ledgers { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 6px 24px; align-items: start; }
+.gd-ledger { width: 100%; margin-bottom: 10px; }
+.gd-ledger caption { caption-side: top; text-align: left; font-weight: 700; color: var(--dnr-blue, #2A3E92); padding: 4px 0; text-transform: uppercase; font-size: 0.85em; letter-spacing: 0.03em; }
+.gd-ledger .gd-led-item th { padding-left: 22px; font-weight: 400; }
+.gd-ledger .gd-led-sum th, .gd-ledger .gd-led-rem th, .gd-ledger .gd-led-req th { font-weight: 700; }
+.gd-ledger .gd-led-rem td { font-weight: 700; }
+.gd-led-toggle { background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: var(--dnr-blue, #2A3E92); cursor: pointer; text-align: left; }
+.gd-led-toggle::before { content: "\25B8\00a0"; }
+.gd-led-toggle[aria-expanded="true"]::before { content: "\25BE\00a0"; }
+.gd-how { font-size: 0.8em; font-weight: 400; margin-left: 4px; }
+.gd-led-note { margin: 6px 0; }
+.gd-sec { margin-top: 10px; }
+.gd-report .gd-ledgers { grid-template-columns: 1fr 1fr; gap: 4px 18px; }
+.gd-report .gd-ledger caption { font-size: 0.8em; }
+.gd-report .gd-led-item th { padding-left: 14px; }
+.gd-more { margin: 2px 0 4px; }
+.gd-more > summary { cursor: pointer; font-size: 0.85em; color: var(--dnr-blue, #2A3E92); }
+.gd-ledger th { position: static; }
+.gd-led-wrap { overflow-x: auto; }
+@media (max-width: 640px) {
+  .gd-ledgers { grid-template-columns: minmax(0, 1fr); }
+  .gd-led-det .hint { display: none; }
+}

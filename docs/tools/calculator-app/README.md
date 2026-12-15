@@ -528,3 +528,17 @@ Outlet fields `recvType` (`G.RECEIVING`), `recvSqmi`, `impaired`, `pollutant`; b
 `G.receivingNotes(o, ac)` (site share against `downstream_ten_pct`, guidance by type, impaired water). Shown in step 1,
 the outlet notes in the summary and report, the CSV outlet section and the design file.
 
+## Usability pass and requirement summaries (2026-12-15)
+
+- `js/guided-ledger.js`: `G.ledger(inp, out)` (WQv and Rev from required to remaining with one line per measure and
+  practice; channel protection; detention per storm group and outlet; overflow) and `G.ledgerHtml` (screen with
+  expandable lines, or report). Measures split the WQv and Rev reduction by the lawn area each turns pervious.
+- Step 6 (`renderSummary` in guided.js): actions bar moved to the top; ledger, then collapsed sections `#gd-allres`,
+  `#gd-outlets-box`, `#gd-needs-box`, `#gd-safety-box`, `#gd-check-box`; open sections and expanded lines are kept
+  across updates. `G.outletsSummaryHtml(inp, out, { noTitle, noNeeds })`.
+- Step 1: "Where the site drains" with `#gd-outlet-lede` (text follows the number of outlets); development type help
+  in a collapsed "More about development types".
+- Report page 1: "How this design meets the requirements" (ledger) replaces the status table; CSV adds the ledger
+  section and keeps the status table.
+- Ledger tables use non-sticky headers (`.gd-ledger th`) and scroll sideways on phones (`.gd-led-wrap`).
+

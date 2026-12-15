@@ -203,6 +203,8 @@
     D.inp = inp;
     D.outlets = out.outlets;
     D.reqHtml = G.requirementsHtml(inp, out, { report: true });
+    D.ledgerHtml = G.ledgerHtml ? G.ledgerHtml(inp, out, { report: true }) : '';
+    D.ledger = G.ledger ? G.ledger(inp, out) : null;
     D.compare = G.comparison ? G.comparison(inp, out) : null;
     D.compareHtml = G.compareHtml ? G.compareHtml(inp, out, { report: true }) : '';
     D._entries = out.entries;
@@ -222,7 +224,7 @@
     var m = function (group, item, value, unit, note) { D.measures.push({ group: group, item: item, value: value, unit: unit || '', note: note || '' }); };
     var P = 'proposed';
     if (L.protectedAc > 0) {
-      m('Natural areas kept', 'Woods kept', inp.woodsAc, 'ac', P);
+      m('Natural areas kept', 'Woods preserved', inp.woodsAc, 'ac', P);
       if (inp.woodsAc > 0) m('Natural areas kept', 'Woods condition', inp.woodsCond + (inp.tsi ? ', good after timber stand improvement' : ''), '', inp.tsi ? P : '');
       if (inp.prairieAc) m('Natural areas kept', 'Prairie or meadow kept', inp.prairieAc, 'ac', P);
       if (inp.bufferAc) m('Natural areas kept', 'Stream buffer kept', inp.bufferAc, 'ac', P);
@@ -291,7 +293,8 @@
       '% less than conventional).</p>';
 
     // Review summary: where the design stands, the city check, outlets, what is still needed, values changed.
-    h += '<h2>Where this design stands</h2>' + D.reqHtml + (D.compareHtml || '');
+    h += D.ledgerHtml ? '<h2>How this design meets the requirements</h2>' + D.ledgerHtml + (D.compareHtml || '')
+      : '<h2>Where this design stands</h2>' + D.reqHtml + (D.compareHtml || '');
     if (D.city) h += TR55.Jurisdictions.reportHtml(D.city, esc);
     h += '<h2>' + (D.outlets.length > 1 ? 'Outlets: allowable release and detention' : 'Allowable release and detention') + '</h2>' +
       D.outlets.map(function (R) { return G.outletBlockHtml(R, D.inp, { report: true }); }).join('') +
@@ -456,6 +459,24 @@
       sec('Changes since the earlier file (saved ' + String(D.compare.file.saved).slice(0, 10) + ')');
       rows.push(['Item', 'Earlier', 'Now']);
       D.compare.inputs.concat(D.compare.results).forEach(function (r) { rows.push([r.label, r.was, r.now]); });
+    }
+    if (D.ledger) {
+      sec('How this design meets the requirements');
+      rows.push(['Requirement', 'Line', 'Volume (cf)']);
+      [['Water quality volume (WQv)', D.ledger.wqv, 'Reduced by site design', 'Treated by practices'], ['Recharge volume (Rev)', D.ledger.rev, 'Reduced by site design', 'Soaked in or reused by practices']].forEach(function (x) {
+        var L = x[1];
+        rows.push([x[0], 'Required', round(L.required)]);
+        rows.push([x[0], x[2], round(L.siteTotal)]);
+        L.site.forEach(function (y) { rows.push([x[0], '  ' + y.label, round(y.cf)]); });
+        rows.push([x[0], x[3], round(L.pracTotal)]);
+        L.prac.forEach(function (y) { rows.push([x[0], '  ' + y.label, round(y.cf)]); });
+        rows.push([x[0], 'Remaining', round(L.remaining)]);
+      });
+      if (D.ledger.cpv) [['Required', 'required'], ['Reduced by site design', 'site'], ['Soaked in or reused by practices', 'prac'], ['Remaining', 'remaining']].forEach(function (k) {
+        rows.push(['Channel protection (1-year runoff)', k[0], round(D.ledger.cpv[k[1]])]);
+      });
+      rows.push(['Detention', 'Outlet', 'Storms', 'Governing storm', 'Allowable release (cfs)', 'Detention required (cf)', 'Reduced by site design and practices (cf)', 'Remaining (cf)', 'Planned basin']);
+      D.ledger.det.forEach(function (x) { rows.push(['Detention', x.outlet || 'Site outlet', x.group, x.rp, x.allow === null || x.allow === undefined ? '' : round(x.allow, 3), round(x.required), round(x.reduced), round(x.remaining), x.plan ? x.plan.text : '']); });
     }
     sec('Where this design stands (Unified Sizing Criteria)');
     rows.push(['Criterion', 'Target', 'This design', 'Status']);

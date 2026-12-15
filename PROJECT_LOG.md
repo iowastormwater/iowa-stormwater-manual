@@ -19,8 +19,8 @@ Updated at the end of every session.
   Coralville check per outlet, "what this design still needs" and the WinSLAMM note are built (js/guided-outlets.js).
   Status 2026-12-15 (later): requirement status table (Unified Sizing Criteria), project information and stage,
   values changed from the defaults, and the construction and long-term checklist are built.
-  Planned basin check, practice design details, saved design file and comparison built 2026-12-15. Next (scheduled
-  build): large-storm safety, where each outlet drains, disturbed soils, usability pass. Lead to review the outlets on the live site.
+  Built 2026-12-15 (scheduled build): saved design file and comparison, large-storm safety, practice retention on
+  detention, where each outlet drains, disturbed soils, usability pass with requirement summaries. Next: lead review. Lead to review the outlets on the live site.
 - **Possible later step: routed results and routing.** No tool input needs a routed model; detention is the TR-55
   storage-chart estimate. Options later: (1) the engineer types in routed results (release, storage, freeboard per
   storm per basin) to fill the city table; (2) built-in routing of one basin per outlet (stage-storage from basin
@@ -43,6 +43,14 @@ Updated at the end of every session.
 - **Merge candidates (round 3), waiting on the lead:** section lookup + status dashboard; Plans & Review and
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
+
+## 2026-12-15: usability pass
+
+- Lead's rule added to CLAUDE.md ("Calculator usability"). Step 6: actions at the top; requirement summaries
+  (`js/guided-ledger.js`); everything else collapsed (all results, allowable release by storm, still needs, large
+  storms, checklist). Step 1: "Where the site drains" with a one-line lede; development type help collapsed.
+  Advanced and Assumptions tab intros rewritten without meta remarks. Report page 1 uses the summaries. Phone layout
+  checked (non-sticky ledger headers, sideways scroll for the detention table). Tests 232/232; alignment check clean.
 
 ## 2026-12-15: disturbed or unknown soils
 

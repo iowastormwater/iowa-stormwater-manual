@@ -119,6 +119,20 @@ Avoid AI-style phrasing (lead, 2026-12-03), across the whole site, the calculato
 - Sparing bold. UI hints are one short sentence, or none if the label is clear.
 - Say what the thing is or does, then stop.
 
+## Calculator usability (lead, 2026-12-15)
+
+- Keep the tool streamlined, easy to understand and straightforward to use, for an engineer who is new to it.
+- Main path visible; optional and advanced items in collapsed sections with clear labels. More complex topics go
+  behind a drop-down. Results first, then detail. A section opens by itself when it needs attention.
+- Use drop-downs, tooltips (title text) and links to the methods page instead of long hints. Hints are one short
+  sentence or none. Consistent labels and units.
+- Remove nothing: place inputs, results and options where they belong.
+- No meta remarks about the user or the tool in public text ("most users don't need this", "you can skip this",
+  "for experienced users"). Say what the thing is or does, then stop.
+- Check every output after a change: screen, phone width, printed report (PDF) and spreadsheet. Run the table
+  alignment check (header cells line up with their columns) and look at each PDF page. Do not reuse an existing
+  class name for a new element.
+
 ## Sources
 
 - Original files: https://www.iowadnr.gov/environmental-protection/water-quality/stormwater-program/iswmm-manual

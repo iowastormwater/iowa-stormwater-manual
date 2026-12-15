@@ -438,6 +438,9 @@
     var row = document.querySelector('#tab-guided .gd-tc-row');
     if (row) row.classList.toggle('multi', multi);
     if ($('gd-tc-multi-note')) $('gd-tc-multi-note').hidden = !multi;
+    if ($('gd-outlet-lede')) $('gd-outlet-lede').textContent = multi
+      ? 'The site drains to ' + n + ' outlets. Choose the outlet for each site area in the "Drains to" column above.'
+      : 'The whole site drains to one outlet. Add an outlet if parts of the site drain to different points.';
     if ($('gd-add-outlet')) $('gd-add-outlet').disabled = n >= G.MAX_OUTLETS;
     $('gd-areas').classList.toggle('one-outlet', !multi);
     G._outletSig = null;
@@ -697,16 +700,17 @@
     return items;
   };
 
-  G.outletsSummaryHtml = function (inp, out) {
+  G.outletsSummaryHtml = function (inp, out, opts) {
+    opts = opts || {};
     var outs = out.outlets || [];
-    var h = '<section class="gd-outlets-sum" aria-labelledby="gd-out-h"><h4 id="gd-out-h">' + (outs.length > 1 ? 'Outlets: allowable release and detention' : 'Allowable release and detention') + '</h4>';
+    var h = '<section class="gd-outlets-sum"' + (opts.noTitle ? '' : ' aria-labelledby="gd-out-h"><h4 id="gd-out-h">' + (outs.length > 1 ? 'Outlets: allowable release and detention' : 'Allowable release and detention') + '</h4>') + (opts.noTitle ? '>' : '');
     outs.forEach(function (R) { h += G.outletBlockHtml(R, inp); });
     var T = G.outletTotals(outs);
     if (outs.length > 1 && T.ok) h += '<p><strong>All outlets:</strong> detention about ' + f(T.storage) + ' cf (conventional ' + f(T.storageConv) + ' cf)' +
       (T.storage > T.storageReq ? '; to the required rates only, ' + f(T.storageReq) + ' cf' : '') + '.</p>';
     h += '<p class="hint">Screening estimates (TR-55 Ch. 6 storage, safety factor ' + f(TR55.CONFIG.detentionSafetyFactor || 1, 2) +
       ', less the tree credit up to the ' + (TR55.CONFIG.treeCreditDetentionMaxYr || 50) + '-year storm). Confirm with a routed design. ' + G.how('outlets', 'estimate') + '</p>';
-    h += '<h4>What this design still needs</h4><ul class="gd-inputs">' + G.needsList(inp, out).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+    if (!opts.noNeeds) h += '<h4>What this design still needs</h4><ul class="gd-inputs">' + G.needsList(inp, out).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
     if (inp.wqModel) h += '<p>Water quality also shown by ' + esc(inp.wqModel) + (inp.wqResult ? ': ' + esc(inp.wqResult) : '') + ' (attached; for the city or county to confirm).</p>';
     return h + '</section>';
   };

@@ -264,6 +264,7 @@ TR55.Guided = {
     G.renderAreas((o.areas && o.areas.length ? o.areas : [G.blankArea()]).map(function (a) { return G.newArea(a); }), o.discArea || 0);
     setBox('gd-tc-pre', o.tcPre); setBox('gd-tc-post', o.tcPost);
     if ($('gd-wqm-model')) { $('gd-wqm-model').value = o.wqModel || ''; $('gd-wqm-result').value = o.wqResult || ''; }
+    if ($('gd-wet')) $('gd-wet').checked = !!o.wetCheck;
     if (G.fillProject) G.fillProject(o.project);
     $('gd-woods-cond').value = o.woodsCond || 'Fair';
     $('gd-tsi').checked = !!o.tsi;
@@ -316,6 +317,7 @@ TR55.Guided = {
     ['name', 'tcPre', 'tcPost', 'woodsCond', 'tsi', 'sqrDepth', 'newDecid', 'newEver', 'sizeDecid', 'sizeEver', 'preservedTrees', 'discArea',
       'discRoofSf', 'discPavedSf', 'discRecvAc', 'discOk', 'streetsToSwale', 'jur', 'wqModel', 'wqResult', 'project'].forEach(function (k) { o[k] = inp[k]; });
     o.outlets = G.readOutlets();
+    o.wetCheck = !!($('gd-wet') && $('gd-wet').checked);
     o.areas = G.readAreas().map(function (a, i) {
       a.hsg = aEl(i, 'hsg').value; a.existing = aEl(i, 'existing').value; a.dev = aEl(i, 'dev').value;
       return a;
@@ -542,6 +544,7 @@ TR55.Guided = {
       tcPre: num('gd-tc-pre'),
       tcPost: num('gd-tc-post'),
       outlets: G.readOutlets ? G.readOutlets() : null,
+      wetCheck: !!($('gd-wet') && $('gd-wet').checked),
       wqModel: $('gd-wqm-model') ? ($('gd-wqm-model').value || '').trim() : '',
       wqResult: $('gd-wqm-result') ? ($('gd-wqm-result').value || '').trim() : '',
       project: G.readProject ? G.readProject() : {},
@@ -1890,6 +1893,7 @@ TR55.Guided = {
       'improvement, flat and preserved tree credits, disconnection) are drafts for committee review: ' +
       link('../../hydrology/credits/', 'Credits for site design') + '. Screening estimates, not a routed design.</p>' +
       G.outletsSummaryHtml(inp, out) +
+      (G.safetyHtml ? G.safetyHtml(inp, out) : '') +
       G.checklistHtml(inp, out) +
       (inp.jur && TR55.Jurisdictions ? TR55.Jurisdictions.summaryHtml(TR55.Jurisdictions.evaluate(inp.jur, inp, out)) : '');
   }

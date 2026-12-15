@@ -44,8 +44,9 @@ each step and result. "Clear" empties the form.
    condition by default, land cover today, the city's rule, or rates you enter) and optional off-site flow that
    drains across the site. "Add an outlet" splits the site where parts drain to different points; each site area
    and practice then picks its outlet ([how](calculator-methods.md#outlets)). "Planned detention basin" takes the
-   storage and, if known, the routed peak releases; the summary says whether it meets the allowable release
-   ([how](calculator-methods.md#planned-basin)).</span>
+   storage and, if known, the routed peak releases, drawdown time, spillway capacity, embankment height and permanent
+   pool; the summary says whether it meets the allowable release ([how](calculator-methods.md#planned-basin)). A check
+   box adds a wet-ground run of the 100-year storm (*proposed*).</span>
 2. **Protect:** woods, prairie and stream buffer kept out of grading, and timber stand
    improvement ([natural areas](../site-design/natural-areas.md), *proposed*). Existing wetlands are not
    modeled: they may need federal and state permits, so leave them out of the areas entered
@@ -84,7 +85,8 @@ each step and result. "Clear" empties the form.
    then a table for each outlet (allowable release, off-site flow, peaks and detention by storm) and a list of what
    the design still needs. A table at the top shows where the design stands on each of the Unified Sizing Criteria
    (meets, short by, or show on the plans). A collapsed construction and long-term checklist lists what to check for
-   each credit claimed ([how](calculator-methods.md#review-summary)). **Print report** gives a
+   each credit claimed ([how](calculator-methods.md#review-summary)). "Large storms and safety" shows where water is held at each outlet, drawdown times, the 500-year
+   peak and the spillway check ([how](calculator-methods.md#large-storms)). **Print report** gives a
    reviewer report (project, date, calculator version, rainfall, site areas, site design measures,
    practices, methods with defaults marked, assumed and changed values, results, outlets, what the design still
    needs, WQv by source and warnings). An optional line records water quality shown by another model, such as

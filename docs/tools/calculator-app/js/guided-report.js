@@ -294,7 +294,8 @@
     h += '<h2>Where this design stands</h2>' + D.reqHtml + (D.compareHtml || '');
     if (D.city) h += TR55.Jurisdictions.reportHtml(D.city, esc);
     h += '<h2>' + (D.outlets.length > 1 ? 'Outlets: allowable release and detention' : 'Allowable release and detention') + '</h2>' +
-      D.outlets.map(function (R) { return G.outletBlockHtml(R, D.inp, { report: true }); }).join('');
+      D.outlets.map(function (R) { return G.outletBlockHtml(R, D.inp, { report: true }); }).join('') +
+      (G.safetyHtml ? G.safetyHtml(D.inp, { outlets: D.outlets }, { report: true }) : '');
     h += '<h2>What this design still needs</h2><ul class="rp-p">' + D.needs.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
     if (D.inp.wqModel) h += '<p class="rp-p">Water quality also shown by ' + esc(D.inp.wqModel) + (D.inp.wqResult ? ': ' + esc(D.inp.wqResult) : '') +
       ' (attached; for the city or county to confirm).</p>';
@@ -474,6 +475,19 @@
       rows.push([R.name, 'Detention estimate (governing storm)', '', '', '', '', '', round(R.check.storage), R.check.sr ? 'required only: ' + round(R.check.storageReq) : '']);
       if (R.plan) rows.push([R.name, 'Planned basin' + (R.plan.vol ? ', storage ' + round(R.plan.vol) + ' cf' : ''), '', '', '', '', '', '', '', '', '', G.planVerdict(R.plan).text]);
     });
+    if (G.safetyCheck) {
+      sec('Large storms and safety');
+      rows.push(['Outlet', 'Where water is held', 'Volume (cf)', 'Watershed inches', 'Depth (ft)', 'Drains in (hr)', 'Flow (cfs)']);
+      D.outlets.forEach(function (R) {
+        var S = G.safetyCheck(R, D.inp);
+        if (!S) return;
+        S.stored.forEach(function (s) { rows.push([R.name, s.what, s.cf === null ? '' : round(s.cf), s.inches === null ? '' : round(s.inches, 2), s.depthFt || '', s.drawHr ? round(s.drawHr, 1) : '', s.flow ? round(s.flow, 2) : '']); });
+        rows.push([R.name, '100-year peak, no detention (cfs)', '', '', '', '', round(S.p100, 2)]);
+        if (S.p500 !== null) rows.push([R.name, '500-year peak, no detention (cfs)', '', '', '', '', round(S.p500, 2)]);
+        if (S.wet) rows.push([R.name, 'Wet ground, 100-year (proposed): curve number ' + round(S.wet.cn, 1) + ', detention (cf)', round(S.wet.store), '', '', '', round(S.wet.qp, 2)]);
+        S.flags.forEach(function (x) { rows.push([R.name, strip(x.text)]); });
+      });
+    }
     sec('What this design still needs');
     D.needs.forEach(function (t) { rows.push([strip(t)]); });
     if (D.inp.wqModel) rows.push(['Water quality also shown by', D.inp.wqModel, D.inp.wqResult]);

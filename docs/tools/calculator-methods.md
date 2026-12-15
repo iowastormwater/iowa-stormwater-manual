@@ -476,6 +476,49 @@ Example (10-acre example, storage only): 40,000 cf meets the allowable release i
 estimated 50-year release is 17.09 cfs against 15.80 cfs, and the storage is 9,100 cf less than the 49,100 cf
 estimate. 50,000 cf meets every storm.
 
+## Large storms and safety { #large-storms }
+
+For each outlet, step 6 has a "Large storms and safety" section, collapsed unless something needs attention.
+
+**Where water is held:** each practice that drains to the outlet and the planned basin, with volume, watershed inches,
+storage depth and drawdown time where entered. Watershed inches = volume ÷ (drainage area × 3,630 cf per acre-inch),
+over the practice's own drainage area or, for the basin, the outlet's area. The overflow route carries the 500-year
+peak with no detention.
+
+| Check | Flag |
+| --- | --- |
+| Basin storage against the outlet's 100-year runoff | Note when the basin holds more than the runoff |
+| Drawdown of a practice or the basin | Longer than {{ v('cpv_drawdown_max_hr') }}: it may still be full when the next storm comes |
+| DNR dam permit (embankment height, flood storage plus permanent pool) | Embankment {{ v('dx_dam_permit_height_ft') }} or taller with {{ v('dx_dam_permit_total_storage_acft') }} in all (emergency spillway), {{ v('dx_dam_permit_total_storage_no_spillway_acft') }} (no spillway), or {{ v('dx_dam_permit_permanent_storage_acft') }} of permanent pool |
+| Emergency spillway capacity | Less than the {{ v('aux_spillway_design_storm_yr') }} peak ([C-039](../reference/contradictions.md#c-039), open) |
+
+Flood storage is counted above any permanent pool and above the extended detention volume, which may still be full
+from an earlier storm. The planned basin box takes the flood storage, drawdown time, spillway capacity, embankment
+height and permanent pool.
+
+**Wet ground** (*proposed*, step 1 check box): the 100-year storm with each curve number raised to its wet-ground
+value, as after back-to-back storms:
+
+\[ CN_{wet} = \frac{23\, CN}{10 + 0.13\, CN} \]
+
+(NRCS antecedent moisture condition III, NEH 630 Chapter 10; Chow, Maidment and Mays 1988). The 10-acre example goes
+from CN 73.9 to 85.2; its 100-year peak from 46.7 to 58.7 cfs and its detention estimate from 49,100 to about
+74,500 cf. Shown for comparison; it does not change the requirement table.
+
+The overflow row of "Where this design stands" gives the 100- and 500-year peaks, and reads "Emergency spillway
+smaller than the 500-year peak" when the spillway entered is too small.
+
+**Checklist rows for every design:** conveyance into, out of and between practices (pipes, inlets and channels sized
+for their design storm, swales and their overflow, safe flow depth and speed); overflow routes and easements
+(emergency spillway, armoring if it flows in the {{ v('dx_spillway_armor_storm_yr') }} storm, embankment crest
+{{ v('dam_freeboard_ft') }} above the 100-year high water); flood elevations (lowest openings at least
+{{ v('structure_freeboard_100yr_ft') }} above the 100-year high water, {{ v('structure_freeboard_floodplain_ft') }} in a
+FEMA floodplain or where more than {{ v('usc_freeboard_watershed_ac') }} drains there); and openings next to flow paths,
+checked lot by lot ([safety](../planning/principles/safety.md#openings-next-to-flow-paths)). The tool cannot know
+elevations, so these are items for the engineer to compute and show on the plans. Bioretention rows add the ponding
+limits ({{ v('bio_ponding_10yr_max_in') }} in the 10-year, {{ v('bio_ponding_100yr_max_in') }} in the 100-year storm);
+wet pond and wetland rows add the safety bench ({{ v('safety_bench_width_ft') }}).
+
 ## Saved design file and comparison { #saved-file }
 
 **Save design** (step 6) downloads a file with every input: site areas, outlets and planned basin, site design
@@ -1059,6 +1102,8 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the tree credit on detention storage through the 50-year storm and none in the 100-year;
 - the practice design details: footprint × depth, the minimum rate, the drawdown estimate, the checklist rows and
   the report table, and the entries kept on save and reload;
+- large storms and safety: the 500-year peak, drawdown and spillway flags, the overflow row, the wet-ground run and
+  the four safety rows of the checklist;
 - the saved design file: compare lists the changed practice volume and the WQv status, the report has the changes
   section, and opening the file restores every input and result;
 - the planned basin check: storage only (40,000 cf short, 50,000 cf meets), routed releases with a rate that meets
@@ -1071,7 +1116,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
   Compare.
 
-On 2026-12-15 the result was **227/227 tests passed**.
+On 2026-12-15 the result was **228/228 tests passed**.
 
 ## Related pages { #related-pages }
 

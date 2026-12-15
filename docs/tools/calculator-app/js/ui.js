@@ -3775,7 +3775,7 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
         $('gd-areas').classList.contains('one-outlet') && !!document.querySelector('#gd-tc-pre-home #gd-tc-pre'),
       actual: exO.outlets.length, expected: 1 });
     var exAll = G.computeAll(G.read());
-    var ck = G.checklist(G.read(), exAll).map(function (x) { return x.credit; });
+    var ck = G.checklist(G.read(), exAll).filter(function (x) { return !x.group; }).map(function (x) { return x.credit; });
     var reqK = G.requirementRows(G.read(), exAll);
     results.push({ name: 'Example: the construction and long-term checklist has one row per credit claimed (restoration, natural areas, prairie, disconnection, trees, bioretention, detention); requirement table: WQv short by 6,134 cf',
       pass: ['Soil quality restoration', 'Natural areas kept', 'Converted to native prairie', 'Disconnection', 'Trees', 'Bioretention', 'Detention'].every(function (c) { return ck.indexOf(c) >= 0; }) &&
@@ -3812,6 +3812,23 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     results.push({ name: 'Tree credit: subtracted from detention storage through the 50-yr storm, not in the 100-yr (example: 100-yr 49,100 cf, 50-yr 42,100 cf)',
       pass: TR55.Detention.treeCreditFor('50-yr', 493) === 493 && TR55.Detention.treeCreditFor('100-yr', 493) === 0 && s100.store === 49100 && s50.store === 42100,
       actual: s100.store, expected: 49100 });
+    // Large storms and safety (guided-safety.js): 500-year peak, drawdown, spillway, wet ground, checklist rows.
+    G.loadExample({ quiet: true });
+    var setS = function (id, v) { var el = $(id); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
+    setS('gdo-planVol-0', 50000); setS('gdo-planDrawHr-0', 96); setS('gdo-planSpillCfs-0', 40);
+    $('gd-wet').checked = true;
+    G.update();
+    var sIn = G.read(), sOut = G.computeAll(sIn), sS = G.safetyCheck(sOut.outlets[0], sIn);
+    var sOv = G.requirementRows(sIn, sOut).filter(function (r) { return r.key === 'overflow'; })[0];
+    var sCk = G.checklist(sIn, sOut).filter(function (x) { return x.group === 'safety'; }).map(function (x) { return x.credit; });
+    results.push({ name: 'Large storms and safety: 500-year peak above the 100-year; a 96-hr basin drawdown and a spillway smaller than the 500-year peak are flagged; the overflow row says so; wet ground needs more detention; four safety rows in the checklist',
+      pass: sS.p500 > sS.p100 && sS.flags.filter(function (x) { return x.level === 'warn'; }).length === 2 && sOv.status === 'short' && /500-year peak/.test(sOv.design) &&
+        sS.wet && sS.wet.store > sS.wet.base && sS.wet.cn > sOut.entries[2].res.CN &&
+        sCk.join('|') === 'Conveyance into, out of and between practices|Overflow routes and easements|Flood elevations|Openings next to flow paths, lot by lot' &&
+        Math.abs(G.cnWet(70) - 23 * 70 / (10 + 0.13 * 70)) < 1e-9,
+      actual: sS.flags.length, expected: 2 });
+    $('gd-wet').checked = false;
+    G.loadExample({ quiet: true });
     // Saved design file: save, change, compare, open again (guided-file.js).
     G.loadExample({ quiet: true });
     var fA = JSON.parse(JSON.stringify(G.designFile()));
@@ -3856,7 +3873,7 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
       actual: dNotes.length, expected: 3 });
     G.loadExample({ quiet: true });
     var bare = oIn({ areas: [G.newArea({ area: 2, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 0.5 })], sqrDepth: '8+ in' });
-    var bareCk = G.checklist(bare, G.computeAll(bare)).map(function (x) { return x.credit; });
+    var bareCk = G.checklist(bare, G.computeAll(bare)).filter(function (x) { return !x.group; }).map(function (x) { return x.credit; });
     results.push({ name: 'Checklist: a design that claims no site design credit lists only detention',
       pass: bareCk.length === 1 && bareCk[0] === 'Detention', actual: bareCk.length, expected: 1 });
     $('gd-add-outlet').click();

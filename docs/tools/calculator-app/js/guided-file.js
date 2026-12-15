@@ -103,7 +103,7 @@
     discArea: 'Site area receiving disconnected runoff', discRoofSf: 'Roofs directed to restored soil (sf)',
     discPavedSf: 'Drives and walks directed to restored soil (sf)', discRecvAc: 'Restored lawn receiving it (ac)',
     discOk: 'Disconnection meets the limits', streetsToSwale: 'Streets drain to swales', streetDest: 'Street runoff goes to',
-    roofSfPerLot: 'Roof area per lot (sf)', wqModel: 'Water quality model', wqResult: 'Water quality model result'
+    roofSfPerLot: 'Roof area per lot (sf)', wetCheck: 'Wet-ground check of the 100-year storm', wqModel: 'Water quality model', wqResult: 'Water quality model result'
   };
   var AREA_LABELS = { name: 'name', area: 'area (ac)', hsg: 'soil group', existing: 'land cover today', dev: 'development type',
     impAc: 'impervious area (ac)', woodsAc: 'woods kept (ac)', bufferAc: 'stream buffer kept (ac)', sqrAc: 'restored (ac)',
@@ -111,7 +111,8 @@
   var PR_LABELS = { type: 'type', area: 'drainage area (ac)', impPct: 'impervious (%)', volume: 'volume (cf)', retains: 'retains volume',
     outlet: 'outlet' };
   var OUT_LABELS = { name: 'name', basis: 'allowable release basis', tcPre: 'Tc today (min)', tcPost: 'Tc after (min)', offAc: 'off-site area (ac)',
-    offHsg: 'off-site soil group', offCover: 'off-site cover', offTc: 'off-site Tc (min)', offMode: 'off-site flow', planVol: 'planned basin storage (cf)' };
+    offHsg: 'off-site soil group', offCover: 'off-site cover', offTc: 'off-site Tc (min)', offMode: 'off-site flow', planVol: 'planned basin storage (cf)',
+    planDrawHr: 'planned basin drawdown (hr)', planSpillCfs: 'emergency spillway capacity (cfs)', planDamFt: 'embankment height (ft)', planPoolCf: 'permanent pool (cf)' };
   var show = function (v) {
     if (v === true) return 'yes';
     if (v === false) return 'no';
@@ -132,7 +133,7 @@
       var nm = 'Outlet ' + (i + 1) + (o.name ? ' (' + o.name + ')' : '');
       Object.keys(OUT_LABELS).forEach(function (k) {
         if (!(k in o) || k === 'name') return;
-        add('out' + i + '.' + k, nm + ': ' + OUT_LABELS[k], (k === 'planVol' || k === 'offAc' || k === 'offTc') && !o[k] ? '' : o[k]);
+        add('out' + i + '.' + k, nm + ': ' + OUT_LABELS[k], /^plan|^offAc$|^offTc$/.test(k) && !o[k] ? '' : o[k]);
       });
       Object.keys(o.planRates || {}).forEach(function (rp) { add('out' + i + '.prate.' + rp, nm + ': planned release, ' + rp + ' (cfs)', o.planRates[rp]); });
       Object.keys(o.rates || {}).forEach(function (rp) { add('out' + i + '.rate.' + rp, nm + ': allowable release entered, ' + rp + ' (cfs)', o.rates[rp]); });

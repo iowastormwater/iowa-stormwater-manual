@@ -512,3 +512,13 @@ routing is left for later.
   `G.diffResults`; shown in step 6 and as "Changes since the last submittal" in the report and CSV.
 - Nothing is sent anywhere; the file is written and read in the browser.
 
+## Large storms and safety (2026-12-15)
+
+`js/guided-safety.js` (loaded after `guided-outlets.js`). `G.safetyCheck(R, inp)` returns the storage list (practices
+at the outlet, planned basin, overflow route), the 100- and 500-year peaks with off-site flow, the 100-year runoff
+depth and flags (drawdown over `cpv_drawdown_max_hr`, DNR dam permit thresholds `dx_dam_permit_*`, spillway below
+the `aux_spillway_design_storm_yr` peak). `G.wetRun(R)` reruns the design with `G.cnWet` (AMC III) when
+`inp.wetCheck`. `G.safetyHtml` (summary and report), `G.safetyChecklist` (four rows with `group: 'safety'` appended
+to `G.checklist`). New outlet fields: `planDrawHr`, `planSpillCfs`, `planDamFt`, `planPoolCf`. The overflow row of
+`G.requirementRows` gives the 500-year peak.
+

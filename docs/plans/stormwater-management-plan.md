@@ -527,6 +527,9 @@ The plan should give the city:
    it on the schedule the jurisdiction sets.
 4. **Changes to the approved plan** made during construction, submitted for review before the change is built, as
    the jurisdiction's procedure requires. Update the inventory sheet to match.
+5. <span class="cr">*Proposed addition:* **Minimum lowest opening elevations** for lots next to flow paths, swales,
+   practices and basins, so building permits and lot inspections can check window wells, walkouts and other openings
+   lot by lot ([openings next to flow paths](../planning/principles/safety.md#openings-next-to-flow-paths)).</span>
 
 ??? info "Practice inventory sheet (one row per practice)"
 

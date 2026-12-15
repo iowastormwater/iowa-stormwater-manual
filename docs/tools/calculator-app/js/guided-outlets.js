@@ -41,7 +41,7 @@
 
   G.newOutlet = function (o) {
     var x = { name: '', tcPre: 0, tcPost: 0, basis: '', rates: {}, offAc: 0, offHsg: 'B', offCover: 'Cultivated — Straight row, good',
-              offTc: 0, offMode: 'pass', planVol: 0, planRates: {} };
+              offTc: 0, offMode: 'pass', planVol: 0, planRates: {}, planDrawHr: 0, planSpillCfs: 0, planDamFt: 0, planPoolCf: 0 };
     for (var k in (o || {})) if (o[k] !== undefined) x[k] = o[k];
     x.rates = JSON.parse(JSON.stringify(x.rates || {}));
     x.planRates = JSON.parse(JSON.stringify(x.planRates || {}));
@@ -336,7 +336,8 @@
         offAc: val(oEl(k, 'offAc')), offHsg: oEl(k, 'offHsg') ? oEl(k, 'offHsg').value : 'B',
         offCover: oEl(k, 'offCover') ? oEl(k, 'offCover').value : '', offTc: val(oEl(k, 'offTc')),
         offMode: oEl(k, 'offMode') ? oEl(k, 'offMode').value : 'pass',
-        planVol: val(oEl(k, 'planVol'))
+        planVol: val(oEl(k, 'planVol')), planDrawHr: val(oEl(k, 'planDrawHr')), planSpillCfs: val(oEl(k, 'planSpillCfs')),
+        planDamFt: val(oEl(k, 'planDamFt')), planPoolCf: val(oEl(k, 'planPoolCf'))
       });
       G.OUTLET_STORMS.forEach(function (rp) {
         var el = oEl(k, 'rate-' + rp); if (el && el.value !== '') o.rates[rp] = parseFloat(el.value);
@@ -392,10 +393,15 @@
           '<option value="detain"' + (o.offMode === 'detain' ? ' selected' : '') + '>Detained with the site&rsquo;s runoff</option></select>',
           'Passed through: its peak is added to the allowable release. Detaining it is strongly recommended, not required.') +
         '</div><div class="hint gdo-off-out" data-o="' + k + '"></div></details>';
-      var hasPlan = o.planVol > 0 || Object.keys(o.planRates || {}).length > 0;
+      var hasPlan = o.planVol > 0 || o.planDrawHr > 0 || o.planSpillCfs > 0 || o.planDamFt > 0 || o.planPoolCf > 0 || Object.keys(o.planRates || {}).length > 0;
       var basin = '<details class="gd-details gdo-basin"' + (hasPlan ? ' open' : '') + '><summary>Planned detention basin (optional)</summary>' +
         '<p class="hint">Checked against the allowable release in the summary (step 6). With storage only, the release is a screening estimate.</p>' +
-        '<div class="gd-grid">' + fg('gdo-planVol-' + k, 'Storage below the emergency spillway (cf)', numIn(k, 'planVol', o.planVol, '', '100')) + '</div>' +
+        '<div class="gd-grid">' + fg('gdo-planVol-' + k, 'Flood storage below the emergency spillway (cf)', numIn(k, 'planVol', o.planVol, '', '100'),
+          'Above any permanent pool and extended detention volume.') +
+          fg('gdo-planDrawHr-' + k, 'Drawdown time (hr)', numIn(k, 'planDrawHr', o.planDrawHr, '', '1')) +
+          fg('gdo-planSpillCfs-' + k, 'Emergency spillway capacity (cfs)', numIn(k, 'planSpillCfs', o.planSpillCfs, '', '0.1')) +
+          fg('gdo-planDamFt-' + k, 'Embankment height (ft)', numIn(k, 'planDamFt', o.planDamFt, '', '0.1')) +
+          fg('gdo-planPoolCf-' + k, 'Permanent pool (cf)', numIn(k, 'planPoolCf', o.planPoolCf, '', '100')) + '</div>' +
         '<div class="hint">Peak release at the outlet from the routed design (cfs), if known:</div><div class="gdo-rate-grid">' +
         G.OUTLET_STORMS.map(function (rp) {
           return '<label>' + rp + ' ' + numIn(k, 'prate-' + rp, o.planRates[rp] !== undefined ? o.planRates[rp] : '', nm + ': planned peak release, ' + rp + ' (cfs)', '0.01') + '</label>';
@@ -695,8 +701,19 @@
       var x = R.check.storms.filter(function (s) { return s.rp === '100-yr'; })[0];
       return x ? (multi ? R.name + ' ' : '') + f(x.atOutlet, 1) + ' cfs' : null;
     }).filter(Boolean);
-    rows.push({ key: 'overflow', label: 'Overflow and the 500-year check', target: 'Safe overflow route that keeps water away from buildings',
-      design: q100.length ? '100-year peak: ' + q100.join(', ') : '—', status: 'plan', text: 'Show the overflow route on the plans' });
+    var q500 = outs.map(function (R) {
+      var p = R.run.entries[2].res.periods['500-yr'];
+      if (!p) return null;
+      var o = R.off && R.off.res.periods['500-yr'] ? R.off.res.periods['500-yr'].qp : 0;
+      return (multi ? R.name + ' ' : '') + f(p.qp + o, 1) + ' cfs';
+    }).filter(Boolean);
+    var spillShort = outs.some(function (R) {
+      var S = G.safetyCheck ? G.safetyCheck(R, inp) : null;
+      return S && R.outlet.planSpillCfs > 0 && S.p500 !== null && R.outlet.planSpillCfs + 0.005 < S.p500;
+    });
+    rows.push({ key: 'overflow', label: 'Overflow and the 500-year check', target: 'Safe overflow route and emergency spillway that keep water away from buildings',
+      design: (q100.length ? '100-year peak: ' + q100.join(', ') : '—') + (q500.length ? '; 500-year peak: ' + q500.join(', ') : ''),
+      status: spillShort ? 'short' : 'plan', text: spillShort ? 'Emergency spillway smaller than the 500-year peak' : 'Show the overflow route and spillway on the plans' });
     return rows;
   };
 
@@ -812,6 +829,8 @@
           : (b.untested ? 'Infiltration rate tested at the practice location before final design. ' : '') +
             'Area protected from compaction and sediment; built after the area draining to it is stabilized.',
         done: lot ? 'Installed with the slow drain.' : 'As-built volume and elevations; media or stone as specified' +
+          (/bioretention|rain-garden/.test(b.type) ? '; ponding no more than ' + V('bio_ponding_10yr_max_in', 30, 'in') + ' in the 10-year and ' + V('bio_ponding_100yr_max_in', 60, 'in') + ' in the 100-year storm' : '') +
+          (/wet-pond|wetland/.test(b.type) ? '; safety bench (' + V('safety_bench_width_ft', 10, 'ft') + ') around the deep pool' : '') +
           (b.pre.length ? '; pretreatment (' + b.pre.join(', ') + ') in place' : '') + '; drawdown seen after a storm.',
         ongoing: lot ? 'Owner upkeep; how this is assured is a committee item.' : 'Maintenance agreement and inspection schedule' +
           (b.own.length ? '. Maintained by: ' + b.own.join(', ') + '.' : ', and who is responsible.'),
@@ -822,6 +841,7 @@
       before: 'Outlet sizes and elevations as designed; basin used as a sediment basin only if cleaned out before it is finished.',
       done: 'As-built storage and outlet elevations; emergency spillway and overflow route built as shown.',
       ongoing: 'Sediment removal and outlet and trash rack clearing on a schedule.', link: link('../../plans/stormwater-management-plan/#what-the-city-needs-after-construction', 'What the city needs after construction') });
+    if (G.safetyChecklist) G.safetyChecklist(inp, out).forEach(add);
     return items;
   };
 
@@ -829,17 +849,25 @@
     opts = opts || {};
     var items = G.checklist(inp, out);
     if (!items.length) return '';
+    var firstSafety = true;
     var rows = items.map(function (x) {
-      return '<tr><th scope="row" class="td-left l">' + esc(x.credit) + '<div class="' + (opts.report ? 'rp-n' : 'hint') + '">' + x.amount +
+      var head = '';
+      if (x.group === 'safety' && firstSafety) {
+        firstSafety = false;
+        head = '<tr class="gd-check-group"><th colspan="4" class="td-left l">Conveyance, overflow and flood safety (every design)</th></tr>';
+      }
+      return head + '<tr><th scope="row" class="td-left l">' + esc(x.credit) + '<div class="' + (opts.report ? 'rp-n' : 'hint') + '">' + x.amount +
         (x.link && !opts.report ? '<br>' + x.link : '') + '</div></th><td class="td-left l">' + x.before + '</td><td class="td-left l">' + x.done +
         '</td><td class="td-left l">' + x.ongoing + '</td></tr>';
     }).join('');
     var t = '<table class="' + (opts.report ? 'rp-t' : 'results-table gd-sum-table') + ' gd-checklist"><thead><tr><th scope="col" class="td-left l">Credit claimed</th>' +
       '<th scope="col" class="td-left l">Before and during construction</th><th scope="col" class="td-left l">At completion</th><th scope="col" class="td-left l">After completion</th></tr></thead><tbody>' +
       rows + '</tbody></table>';
-    if (opts.report) return '<h2>Construction and long-term checklist</h2><p class="rp-p">One row for each credit this design claims.</p>' + t;
-    return '<details class="gd-details" id="gd-check-box"><summary>Construction and long-term checklist (' + items.length + ' credits)</summary>' +
-      '<p class="hint">One row for each credit this design claims. Printed with the report. ' +
+    var nC = items.filter(function (x) { return !x.group; }).length;
+    var lede = 'One row for each credit this design claims, then the conveyance, overflow and flood safety checks every design needs.';
+    if (opts.report) return '<h2>Construction and long-term checklist</h2><p class="rp-p">' + lede + '</p>' + t;
+    return '<details class="gd-details" id="gd-check-box"><summary>Construction and long-term checklist (' + nC + ' credits, ' + (items.length - nC) + ' safety checks)</summary>' +
+      '<p class="hint">' + lede + ' ' +
       link('../../plans/stormwater-management-plan/#what-the-city-needs-after-construction', 'What the city needs after construction') + '</p>' +
       '<div style="overflow-x:auto">' + t + '</div></details>';
   };

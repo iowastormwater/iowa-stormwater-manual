@@ -14,7 +14,11 @@ It applies to every project and explains flood risk for councils and the public.
 1. **Design for failure as well as the design storm**: show where water goes when a practice is full,
    clogged or frozen, including ice-covered inlets and rain on frozen ground.
 2. **Overflow paths and freeboard**: one set of overland flow and freeboard rules, with easements,
-   linked from every practice.
+   linked from every practice. <span class="cr">*Proposed addition:* openings next to a swale, overflow route or
+   practice (window and egress wells, basement windows, walkout and garage doors) need a curb, raised rim or wall
+   above the drainage grade and flow depth, or other protection, and the lowest opening at least
+   {{ v('structure_freeboard_100yr_ft') }} above the 100-year high water. Houses are designed after the subdivision,
+   so this is checked lot by lot ([safety](safety.md#openings-next-to-flow-paths)).</span>
 3. **Spillways**: auxiliary spillway design storms for detention and storage practices.
 4. **Beyond the 100-year storm**: a stress test with the 500-year storm, or a future-climate depth.
 5. **Rainfall data: Atlas 14 now, Atlas 15 next**: who decides when to adopt Atlas 15, current vs

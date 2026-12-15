@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-15f">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-15g">
 </head>
 <body>
 
@@ -183,6 +183,8 @@
     <div id="gd-outlets"></div>
     <div class="gd-area-tools"><button type="button" class="btn btn-sm btn-outline" id="gd-add-outlet">+ Add an outlet</button>
       <span class="hint">Where part of the site drains to another point (another pipe, channel or property line).</span></div>
+    <label class="check-label gd-wet-wrap" for="gd-wet" title="Raises the curve numbers to wet-ground values (AMC III) for the 100-year storm, as after back-to-back storms. Shown in the large storms and safety section of the summary.">
+      <input type="checkbox" id="gd-wet"> Also check the 100-year storm on wet ground <span class="proposed-tag">proposed</span></label>
     <div id="gd-s1-note"></div>
   </section>
 
@@ -711,22 +713,23 @@
 <!-- Scripts -->
 <div id="gd-report" class="gd-report" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script src="js/tr55-data.js?v=2026-12-15f"></script>
-<script src="js/manual-values.js?v=2026-12-15f"></script>
-<script src="js/tr55-engine.js?v=2026-12-15f"></script>
-<script src="js/tr55-hydrograph.js?v=2026-12-15f"></script>
-<script src="js/bmp.js?v=2026-12-15f"></script>
-<script src="js/water-quality.js?v=2026-12-15f"></script>
-<script src="js/detention.js?v=2026-12-15f"></script>
-<script src="js/canopy-credit.js?v=2026-12-15f"></script>
-<script src="js/jurisdictions.js?v=2026-12-15f"></script>
-<script src="js/ui.js?v=2026-12-15f"></script>
-<script src="js/guided.js?v=2026-12-15f"></script>
-<script src="js/guided-help.js?v=2026-12-15f"></script>
-<script src="js/guided-outlets.js?v=2026-12-15f"></script>
-<script src="js/guided-report.js?v=2026-12-15f"></script>
-<script src="js/guided-file.js?v=2026-12-15f"></script>
-<script src="js/main.js?v=2026-12-15f"></script>
+<script src="js/tr55-data.js?v=2026-12-15g"></script>
+<script src="js/manual-values.js?v=2026-12-15g"></script>
+<script src="js/tr55-engine.js?v=2026-12-15g"></script>
+<script src="js/tr55-hydrograph.js?v=2026-12-15g"></script>
+<script src="js/bmp.js?v=2026-12-15g"></script>
+<script src="js/water-quality.js?v=2026-12-15g"></script>
+<script src="js/detention.js?v=2026-12-15g"></script>
+<script src="js/canopy-credit.js?v=2026-12-15g"></script>
+<script src="js/jurisdictions.js?v=2026-12-15g"></script>
+<script src="js/ui.js?v=2026-12-15g"></script>
+<script src="js/guided.js?v=2026-12-15g"></script>
+<script src="js/guided-help.js?v=2026-12-15g"></script>
+<script src="js/guided-outlets.js?v=2026-12-15g"></script>
+<script src="js/guided-safety.js?v=2026-12-15g"></script>
+<script src="js/guided-report.js?v=2026-12-15g"></script>
+<script src="js/guided-file.js?v=2026-12-15g"></script>
+<script src="js/main.js?v=2026-12-15g"></script>
 
 <!-- Populate reference tables on load -->
 <script>

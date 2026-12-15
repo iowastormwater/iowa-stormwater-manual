@@ -44,6 +44,15 @@ Updated at the end of every session.
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
 
+## 2026-12-15: large storms and safety
+
+- `js/guided-safety.js`: per outlet, where water is held (volume, watershed inches, depth, drawdown), 500-year peak,
+  drawdown / dam permit / spillway flags, optional wet-ground (AMC III) run of the 100-year storm (proposed;
+  committee-review row). Planned basin box adds drawdown, spillway capacity, embankment height, permanent pool.
+  Checklist adds conveyance, overflow routes and easements, flood elevations, openings next to flow paths (lot by
+  lot); bioretention ponding limits and wet pond safety bench. Manual: safety page section "Openings next to flow
+  paths", larger-storms outline and SWMP after-construction item (proposed additions). Tests 228/228.
+
 ## 2026-12-15: saved design file and comparison
 
 - `js/guided-file.js`: Save design (JSON with inputs, boxes, changed assumptions, results, version, date), Open

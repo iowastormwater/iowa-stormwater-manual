@@ -170,6 +170,19 @@
     }, 0);
   };
 
+  /**
+   * Site design storage credited against the channel protection volume (1-year runoff), when the Assumptions tab
+   * switch is on (CONFIG.cpvSiteStorageCredit, proposed): tree interception (treeCreditCf) and the WQv held in
+   * restored soil from disconnection (soilCredit.disc.heldWqvCf, only when the layout meets the limits).
+   * The soil storage is computed for the WQv storm, so counting it in the larger 1-year storm is conservative.
+   */
+  G.cpvSiteStorage = function (e) {
+    var on = TR55.CONFIG.cpvSiteStorageCredit !== false;
+    var d = e && e.soilCredit && e.soilCredit.disc;
+    var tree = on ? (e && e.treeCreditCf) || 0 : 0, disc = on && d && d.meetsLimits ? d.heldWqvCf || 0 : 0;
+    return { on: on, tree: tree, disc: disc, total: tree + disc };
+  };
+
   G.peakCheck = function (run, rates, ot, off) {
     var pre = run.entries[0], conv = run.entries[1], des = run.entries[2];
     var sf = TR55.CONFIG.detentionSafetyFactor || 1;
@@ -315,7 +328,8 @@
       var a = des.acct || {};
       var p1 = des.res.periods['1-yr'];
       R.wq = { wqv: a.wqvRequired || 0, left: des.acct ? des.acct.stillNeeded : 0,
-        cpv: p1 ? p1.vol.cubicFeet : null, cpvLeft: p1 ? Math.max(0, p1.vol.cubicFeet - (a.practicesRetainedCf || 0)) : null };
+        cpv: p1 ? p1.vol.cubicFeet : null, cpvSite: G.cpvSiteStorage(des).total,
+        cpvLeft: p1 ? Math.max(0, p1.vol.cubicFeet - G.cpvSiteStorage(des).total - (a.practicesRetainedCf || 0)) : null };
       return R;
     });
   };

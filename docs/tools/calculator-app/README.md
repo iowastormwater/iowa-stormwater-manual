@@ -541,4 +541,7 @@ the outlet notes in the summary and report, the CSV outlet section and the desig
 - Report page 1: "How this design meets the requirements" (ledger) replaces the status table; CSV adds the ledger
   section and keeps the status table.
 - Ledger tables use non-sticky headers (`.gd-ledger th`) and scroll sideways on phones (`.gd-led-wrap`).
+- Channel protection (2026-12-15): `G.cpvSiteStorage(e)` = tree credit + disconnection soil storage (WQv held) when
+  `CONFIG.cpvSiteStorageCredit` (Assumptions tab `#cfg-cpv-site`) is on; subtracted in `R.wq.cpvLeft`, the ledger and
+  `TR55.Jurisdictions.evaluate`.
 

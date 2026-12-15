@@ -84,7 +84,8 @@ TR55.Jurisdictions.evaluate = function (key, inp, out) {
     var infil = Math.min(wqv, (a.soilTreesCf || 0) + (a.practicesRetainedCf || 0));
     var p1 = e.res.periods[J.cpvStorm];
     var cpv = p1 ? p1.vol.cubicFeet : null;
-    var cpvLeft = cpv === null ? null : Math.max(0, cpv - (a.practicesRetainedCf || 0));
+    var cpvSite = TR55.Guided && TR55.Guided.cpvSiteStorage ? TR55.Guided.cpvSiteStorage(e).total : 0;
+    var cpvLeft = cpv === null ? null : Math.max(0, cpv - cpvSite - (a.practicesRetainedCf || 0));
     var storms = [], storage = 0, worst = null;
     J.peakStorms.forEach(function (rp) {
       var p = e.res.periods[rp];

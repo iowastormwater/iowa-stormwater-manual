@@ -273,7 +273,7 @@ detention to the required rates only is also 49,100 cf. [Method (screening estim
 [Outlets and allowable release](calculator-methods.md#outlets)
 
 **What this design still needs.** The summary ends with a list: 6,134 cf of WQv still to treat (about 4,090 sf of
-bioretention or 5,112 sf of infiltration trench), 7,839 cf of Rev still to keep, 25,233 cf of 1-year runoff to
+bioretention or 5,112 sf of infiltration trench), 7,839 cf of Rev still to keep, 20,731 cf of 1-year runoff to
 infiltrate or hold for 24 hours, about 49,100 cf of detention, and an overflow route for 46.7 cfs.
 
 ## What the report and spreadsheet contain { #report-and-spreadsheet }
@@ -284,7 +284,7 @@ infiltrate or hold for 24 hours, about 49,100 cf of detention, and an overflow r
 - how the design meets the requirements: water quality and recharge volume from required to remaining, line by line,
   then channel protection and detention ([requirement summaries](calculator-methods.md#requirement-summaries));
 - in the spreadsheet, where the design stands on each of the Unified Sizing Criteria (here: Rev short by 7,839 cf, WQv short by
-  6,134 cf, extended detention for 25,233 cf, detention about 28,900 cf for the 2- to 10-year storms (18,900 cf
+  6,134 cf, extended detention for 20,731 cf (the 1-year runoff less the tree and restored-soil storage), detention about 28,900 cf for the 2- to 10-year storms (18,900 cf
   required, the rest strongly recommended) and 49,100 cf for the 25- to 100-year storms, overflow route to show);
 - values changed from the defaults (none for this example);
 - the construction and long-term checklist, one row for each credit claimed (restoration, natural areas kept,

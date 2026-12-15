@@ -489,7 +489,9 @@ TR55.CONFIG = {
   // Tree credit subtracted from detention storage only up to this storm (yr); none in the 100-yr and larger.
   treeCreditDetentionMaxYr: 50,
   // Practices that soak in or reuse water reduce detention storage only up to this storm (yr).
-  practiceCreditDetentionMaxYr: 10
+  practiceCreditDetentionMaxYr: 10,
+  // Channel protection: count tree interception and the restored-soil storage from disconnection (proposed).
+  cpvSiteStorageCredit: true
 };
 
 // ---------------------------------------------------------------------------

@@ -601,8 +601,25 @@ been unrestored lawn changes the same amount, so the split is exact and does not
 developed are the same in every scenario and add nothing. If practices keep the full Rev, the line "Met by keeping
 the full recharge volume" shows the rest of the WQv met under ISWMM 3.01.
 
-**Channel protection:** required (conventional 1-year runoff), reduced by site design, soaked in or reused by
-practices, remaining to hold 24 hours or infiltrate.
+### Channel protection { #channel-protection }
+
+Required (conventional 1-year runoff), reduced by site design, soaked in or reused by practices, remaining to hold
+24 hours or infiltrate.
+
+\[ CPv_{remaining} = V_{1yr,conv} - (V_{1yr,conv} - V_{1yr,design}) - V_{trees} - V_{soil,disc} - V_{kept} \]
+
+| Term | Meaning | Example |
+| --- | --- | --: |
+| \(V_{1yr,conv} - V_{1yr,design}\) | less 1-year runoff from the lower curve number (restored soil, woods preserved, prairie) | 20,669 cf |
+| \(V_{trees}\) | tree interception (the [tree credit](#trees)) | 493 cf |
+| \(V_{soil,disc}\) | WQv held in restored soil from roofs and drives directed onto it ([disconnection](#soil-storage-routed)), only when the layout meets the limits | 4,008 cf |
+| \(V_{kept}\) | volume kept by practices that soak in or reuse water | 0 cf |
+
+The tree and soil storage terms are *proposed* (lead, 2026-12-15) and can be turned off on the Assumptions tab
+("Channel protection: count tree and disconnection storage"). The soil storage is computed for the
+{{ v('wq_rainfall_in') }} water quality storm, so counting it in the larger 1-year storm is conservative. For the example
+the remaining volume is 45,902 − 20,669 − 493 − 4,008 − 0 = 20,731 cf (25,233 cf with the switch off). The same
+remaining volume is used in the needs list and the city check.
 
 **Peak flows and detention:** for the 2- to 10-year and 25- to 100-year storms (governing storm of each group, each
 outlet): allowable release, detention required (conventional), reduced by site design and practices, remaining,
@@ -1177,6 +1194,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the tree credit on detention storage through the 50-year storm and none in the 100-year;
 - the practice design details: footprint × depth, the minimum rate, the drawdown estimate, the checklist rows and
   the report table, and the entries kept on save and reload;
+- channel protection with the tree and disconnection storage switch on (20,731 cf) and off (25,233 cf);
 - requirement summaries: the WQv and Rev lines add up to the totals and the example's figures;
 - disturbed soils: group C not restored, B restored, the report mark and the checklist row;
 - where the outlet drains: the site share and the 10% point, guidance by type, the impaired water note;
@@ -1196,7 +1214,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
   Compare.
 
-On 2026-12-15 the result was **232/232 tests passed**.
+On 2026-12-15 the result was **233/233 tests passed**.
 
 ## Related pages { #related-pages }
 

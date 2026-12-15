@@ -85,8 +85,11 @@
     var p1c = conv.res.periods['1-yr'], p1d = des.res.periods['1-yr'];
     if (p1c && p1d) {
       var outs = (out.outlets || []).filter(function (R) { return !R.empty && R.check && (R.run.built.land.D || 0) > 0 && R.wq.cpvLeft !== null; });
-      var rem = outs.length ? outs.reduce(function (s, R) { return s + R.wq.cpvLeft; }, 0) : Math.max(0, p1d.vol.cubicFeet - kept);
-      D.cpv = { required: p1c.vol.cubicFeet, site: Math.max(0, p1c.vol.cubicFeet - p1d.vol.cubicFeet), prac: Math.min(kept, p1d.vol.cubicFeet), remaining: rem };
+      var stor = G.cpvSiteStorage ? G.cpvSiteStorage(des) : { on: false, tree: 0, disc: 0, total: 0 };
+      var rem = outs.length ? outs.reduce(function (s, R) { return s + R.wq.cpvLeft; }, 0) : Math.max(0, p1d.vol.cubicFeet - stor.total - kept);
+      var runoffCut = Math.max(0, p1c.vol.cubicFeet - p1d.vol.cubicFeet);
+      D.cpv = { required: p1c.vol.cubicFeet, runoffCut: runoffCut, storage: stor, site: runoffCut + Math.min(stor.total, p1d.vol.cubicFeet),
+        prac: Math.min(kept, Math.max(0, p1d.vol.cubicFeet - stor.total)), remaining: rem };
     }
 
     // Detention: governing storm of each group, per outlet.
@@ -143,7 +146,9 @@
     if (D.cpv) {
       h += '<div class="gd-led-wrap"><table class="' + tcls + ' gd-led-row"><caption>Channel protection (1-year runoff held 24 hours or infiltrated) ' + (rep ? '' : how('runoff')) + '</caption><thead><tr>' +
         '<th scope="col">Required</th><th scope="col">Reduced by site design</th><th scope="col">Soaked in or reused by practices</th><th scope="col">Remaining</th></tr></thead><tbody><tr>' +
-        '<td>' + f(D.cpv.required) + ' cf</td><td>' + f(D.cpv.site) + ' cf</td><td>' + f(D.cpv.prac) + ' cf</td><td>' +
+        '<td>' + f(D.cpv.required) + ' cf</td><td' + tip('Less runoff from the lower curve number: ' + f(D.cpv.runoffCut) + ' cf' +
+          (D.cpv.storage.on ? '; held by trees: ' + f(D.cpv.storage.tree) + ' cf; held in restored soil from disconnection: ' + f(D.cpv.storage.disc) + ' cf (proposed)' : '; tree and disconnection storage not counted (Assumptions tab)')) +
+          '>' + f(D.cpv.site) + ' cf' + (D.cpv.storage.total > 0.5 ? '<div class="' + (rep ? 'rp-n' : 'hint') + '">' + f(D.cpv.runoffCut) + ' less runoff + ' + f(D.cpv.storage.total) + ' held by trees and restored soil</div>' : '') + '</td><td>' + f(D.cpv.prac) + ' cf</td><td>' +
         (D.cpv.remaining <= 0.5 ? '<span class="row-diff">Meets</span>' : '<span class="gdo-plan">' + f(D.cpv.remaining) + ' cf to hold 24 hours or infiltrate</span>') + '</td></tr></tbody></table></div>';
     }
     if (D.det.length) {

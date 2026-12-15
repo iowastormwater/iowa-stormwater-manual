@@ -2373,7 +2373,10 @@ TR55.UI.buildAssumptionsPanel = function () {
     '<div class="form-group" style="max-width:280px"><label>Practice retention on storage up to the storm of (yr)</label>' +
     '<select id="cfg-det-pracyr">' + [0, 2, 5, 10, 25, 50, 100].map(function (y) {
       return '<option value="' + y + '"' + (y === (c.practiceCreditDetentionMaxYr || 0) ? ' selected' : '') + '>' + (y ? y + '-yr' : 'No storm') + '</option>'; }).join('') + '</select>' +
-    '<div class="hint">Proposed: 10-yr (lead 2026-12-15). Only practices that soak in or reuse water.</div></div></div>' +
+    '<div class="hint">Proposed: 10-yr (lead 2026-12-15). Only practices that soak in or reuse water.</div></div>' +
+    '<div class="form-group" style="max-width:300px;display:flex;flex-direction:column;justify-content:center"><label class="check-label" for="cfg-cpv-site">' +
+    '<input type="checkbox" id="cfg-cpv-site"' + (c.cpvSiteStorageCredit !== false ? ' checked' : '') + '> Channel protection: count tree and disconnection storage</label>' +
+    '<div class="hint">Proposed (lead 2026-12-15). Tree interception and the WQv held in restored soil reduce the 1-year runoff to hold.</div></div></div>' +
     '<h4>Type II / III</h4><div class="form-row">' +
     '<div class="form-group"><label>C0</label>' + num('cfg-d2-c0', d2.C0) + '</div>' +
     '<div class="form-group"><label>C1</label>' + num('cfg-d2-c1', d2.C1) + '</div>' +
@@ -2630,6 +2633,7 @@ TR55.UI.applyAssumptions = function () {
   c.detentionSafetyFactor = g('cfg-det-sf');
   if (document.getElementById('cfg-det-treeyr')) c.treeCreditDetentionMaxYr = parseInt(document.getElementById('cfg-det-treeyr').value, 10) || 0;
   if (document.getElementById('cfg-det-pracyr')) c.practiceCreditDetentionMaxYr = parseInt(document.getElementById('cfg-det-pracyr').value, 10) || 0;
+  if (document.getElementById('cfg-cpv-site')) c.cpvSiteStorageCredit = document.getElementById('cfg-cpv-site').checked;
   var sfMax = g('cfg-hy-sheetmax');
   if (sfMax > 0) c.hydrology.sheetFlowMaxFt = Math.min(sfMax, TR55.SHEET_FLOW_TR55_MAX_FT);
   var sfEl = document.getElementById('cfg-hy-sheetmax');
@@ -3841,6 +3845,16 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
         Math.round(lgR.required) === 21022 && Math.round(lgR.siteTotal) === 13183 && Math.abs(lgR.required - lgR.siteTotal - lgR.pracTotal - lgR.remaining) < 1 &&
         lgD.det.length === 2 && lgD.det[0].required === 51000 && lgD.det[0].remaining === 28900 && lgD.det[1].reduced === 23400,
       actual: Math.round(lgW.remaining), expected: 6134 });
+    // Channel protection credits tree and disconnection storage when the Assumptions switch is on (proposed).
+    G.loadExample({ quiet: true });
+    var cpI = G.read(), cpOn = G.ledger(cpI, G.computeAll(cpI)).cpv;
+    TR55.CONFIG.cpvSiteStorageCredit = false;
+    var cpOff = G.ledger(G.read(), G.computeAll(G.read())).cpv;
+    TR55.CONFIG.cpvSiteStorageCredit = true;
+    results.push({ name: 'Channel protection: with the switch on, trees (493 cf) and restored-soil storage from disconnection (4,008 cf) lower the 1-year runoff to hold from 25,233 to 20,731 cf; off, it is 25,233 cf',
+      pass: Math.round(cpOn.storage.tree) === 493 && Math.round(cpOn.storage.disc) === 4008 && Math.round(cpOn.remaining) === 20731 &&
+        Math.round(cpOff.remaining) === 25233 && cpOff.storage.total === 0 && Math.round(cpOn.runoffCut) === 20669,
+      actual: Math.round(cpOn.remaining), expected: 20731 });
     // Disturbed or unknown soils: the soil group helper sets C (not restored) or B (restored, verified) and marks the area.
     G.loadExample({ quiet: true });
     var dsPick = function (name, v) { var r = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); };

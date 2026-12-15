@@ -49,6 +49,12 @@ Updated at the end of every session.
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
 
+## 2026-12-15: channel protection credit
+
+- Lead: credit tree and disconnection storage toward channel protection, stated clearly, with an on/off switch.
+  `CONFIG.cpvSiteStorageCredit` (Assumptions tab check box, proposed), `G.cpvSiteStorage`; used in the outlet CPv,
+  ledger, needs list and Coralville check. Example 25,233 -> 20,731 cf. Committee row. Tests 233/233.
+
 ## 2026-12-15: usability pass
 
 - Lead's rule added to CLAUDE.md ("Calculator usability"). Step 6: actions at the top; requirement summaries

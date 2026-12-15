@@ -425,6 +425,33 @@ and off-site flow passed through.
 practice sizes (as in step 5), the Rev still to keep, and for each outlet the 1-year runoff to infiltrate or hold
 for 24 hours (outlets with developed land), the detention estimate and the 100-year flow for the overflow route.
 
+### Planned detention basin { #planned-basin }
+
+Optional, in each outlet's box in step 1: the storage below the emergency spillway, and the peak release at the
+outlet from a routed design for any storm. The outlet table in the summary then adds the planned release and a
+status for each storm.
+
+| Entered | Release used for each storm |
+| --- | --- |
+| Routed release for the storm | The release entered |
+| Storage only | Screening estimate: the [storage curve](#detention) solved for the outflow that the storage gives, \(V_s = (V_{planned} + V_{trees}) / SF\). Marked "est." |
+
+The estimate stays within the curve's range, \(r\) = 0.1 to 0.9. Storage that holds more than the curve needs at
+\(r\) = 0.1 shows "≤" that release. Storage too small for \(r\) = 0.9 shows "n/a". Off-site flow passed through
+is added to the release; off-site flow detained is part of the inflow.
+
+Status for each storm: **Meets** (at or below the allowable release), **Meets required rate** with SR (above a
+strongly recommended rate, at or below the required rate), or **Over by** the difference. The storage entered is
+also compared with the screening estimate. A routed release that meets governs over that comparison.
+
+When every outlet that needs detention has a planned basin, the overbank (2- to 10-year) and extreme flood (25- to
+100-year) rows of "Where this design stands" show the basin result instead of "Detention about … (estimate)", and
+the needs list says whether the basin meets.
+
+Example (10-acre example, storage only): 40,000 cf meets the allowable release in the 2- to 25-year storms, but the
+estimated 50-year release is 17.09 cfs against 15.80 cfs, and the storage is 8,600 cf less than the 48,600 cf
+estimate. 50,000 cf meets every storm.
+
 ## Review summary and checklist { #review-summary }
 
 **Project information** (step 1, optional, collapsed): location or parcel, applicant, engineer and stage (concept,
@@ -983,6 +1010,8 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
   the strongly recommended marking, off-site flow passed through or detained, the split of areas, practices and trees
   between two outlets, the summary rows, the example's single outlet, adding an outlet and removing one;
 - the wet pond pool credited at half (pool ≥ 2 × WQv) and a constructed wetland pool in full;
+- the planned basin check: storage only (40,000 cf short, 50,000 cf meets), routed releases with a rate that meets
+  the required rate only (SR), and the entries kept on save and reload;
 - the checklist rows for the example's credits, none for credits not claimed, and the WQv status in the
   requirement table;
 - street runoff choices never adding a rain garden, and the lot practices rows and volumes (rain barrels only with a
@@ -991,7 +1020,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
   Compare.
 
-On 2026-12-15 the result was **222/222 tests passed**.
+On 2026-12-15 the result was **224/224 tests passed**.
 
 ## Related pages { #related-pages }
 

@@ -3729,6 +3729,31 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
       pass: ['Soil quality restoration', 'Natural areas kept', 'Converted to native prairie', 'Disconnection', 'Trees', 'Bioretention', 'Detention'].every(function (c) { return ck.indexOf(c) >= 0; }) &&
         ck.length === 7 && reqK.filter(function (r) { return r.key === 'wqv'; })[0].text === 'Short by 6,134 cf',
       actual: ck.length, expected: 7 });
+    // Planned detention basin (step 1, each outlet): storage only gives a screening estimate of the release; routed
+    // releases entered replace it.
+    var setO = function (id, val) { var el = $(id); el.value = val; el.dispatchEvent(new Event('input', { bubbles: true })); };
+    var planRun = function (vol, rates) {
+      G.loadExample({ quiet: true });
+      setO('gdo-planVol-0', vol || '');
+      Object.keys(rates || {}).forEach(function (rp) { setO('gdo-prate-' + rp + '-0', rates[rp]); });
+      G.update();
+      var i = G.read(), o = G.computeAll(i);
+      return { inp: i, out: o, P: o.outlets[0].plan, req: G.requirementRows(i, o) };
+    };
+    var b40 = planRun(40000), b50 = planRun(50000);
+    var qf40 = b40.req.filter(function (r) { return r.key === 'qf'; })[0], qf50 = b50.req.filter(function (r) { return r.key === 'qf'; })[0];
+    results.push({ name: 'Planned basin, storage only: 40,000 cf is 8,600 cf less than the 48,600 cf estimate and the estimated release is above the allowable release in the 50- and 100-yr storms; 50,000 cf meets',
+      pass: b40.P.short === 8600 && b40.P.over.join() === '50-yr,100-yr' && b40.P.storms.every(function (x) { return x.est; }) && qf40.status === 'short' &&
+        b50.P.ok && qf50.status === 'ok' && /Planned basin meets/.test(qf50.text),
+      actual: b40.P.short, expected: 8600 });
+    var bR = planRun(30000, { '2-yr': 1.5, '5-yr': 5, '10-yr': 6.5, '25-yr': 11, '50-yr': 15, '100-yr': 20 });
+    var stR = G.formState();
+    G.fill(stR, { quiet: true });
+    var reR = G.read().outlets[0];
+    results.push({ name: 'Planned basin, routed releases: a 5-yr release above the natural-condition rate but below the existing 5-yr peak meets the required rate only (SR); entries survive save and reload',
+      pass: bR.P.ok && bR.P.srOnly.join() === '5-yr' && !bR.P.est && reR.planVol === 30000 && reR.planRates['100-yr'] === 20,
+      actual: bR.P.srOnly.length, expected: 1 });
+    G.loadExample({ quiet: true });
     var bare = oIn({ areas: [G.newArea({ area: 2, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 0.5 })], sqrDepth: '8+ in' });
     var bareCk = G.checklist(bare, G.computeAll(bare)).map(function (x) { return x.credit; });
     results.push({ name: 'Checklist: a design that claims no site design credit lists only detention',

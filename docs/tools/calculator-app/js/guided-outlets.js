@@ -41,9 +41,10 @@
 
   G.newOutlet = function (o) {
     var x = { name: '', tcPre: 0, tcPost: 0, basis: '', rates: {}, offAc: 0, offHsg: 'B', offCover: 'Cultivated — Straight row, good',
-              offTc: 0, offMode: 'pass' };
+              offTc: 0, offMode: 'pass', planVol: 0, planRates: {} };
     for (var k in (o || {})) if (o[k] !== undefined) x[k] = o[k];
     x.rates = JSON.parse(JSON.stringify(x.rates || {}));
+    x.planRates = JSON.parse(JSON.stringify(x.planRates || {}));
     return x;
   };
   G.outletLabel = function (o, k) { return o && o.name ? o.name : 'Outlet ' + (k + 1); };
@@ -195,6 +196,77 @@
   };
 
   /**
+   * Planned detention basin (optional, each outlet): storage entered, and the peak release at the outlet from a
+   * routed design for any storm. A storm with no release entered gets a screening estimate: the TR-55 Ch. 6 curve
+   * solved for the outflow that the storage gives (storage + tree credit, ÷ safety factor). Release at the outlet
+   * includes off-site flow passed through. Estimates are kept within r = 0.1 to 0.9. Status for each storm: ok (at or below the allowable release), sr (at or
+   * below the required rate only), over. Returns null when nothing is entered.
+   */
+  G.planCheck = function (R) {
+    var ot = R.outlet, C = R.check;
+    var hasRate = G.OUTLET_STORMS.some(function (rp) { return ot.planRates && ot.planRates[rp] >= 0; });
+    if (!C || !(ot.planVol > 0) && !hasRate) return null;
+    var des = R.run.entries[2], type = des.params.stormType;
+    var sf = TR55.CONFIG.detentionSafetyFactor || 1, tree = des.treeCreditCf || 0;
+    var need = function (qi, qo, v) { return TR55.Detention.requiredStorage(qi, qo, v, type).storageCubicFeet * sf - tree; };
+    var P = { vol: ot.planVol || 0, storms: [], over: [], srOnly: [], est: false, small: [] };
+    C.storms.forEach(function (s) {
+      if (s.allow === null) return;
+      var qi = s.qDes + (C.detain ? s.off : 0), v = s.volDes + (C.detain ? s.offVol : 0), pass = C.detain ? 0 : s.off;
+      var x = { rp: s.rp, rel: null, est: false, status: null };
+      var typed = ot.planRates ? ot.planRates[s.rp] : undefined;
+      if (typed >= 0) x.rel = typed;
+      else if (P.vol > 0) {
+        x.est = true; P.est = true;
+        var qo;
+        // Below r = 0.1 the curve is outside its range: report "at most 10% of the peak".
+        if (need(qi, 0.1 * qi, v) <= P.vol) { qo = 0.1 * qi; x.atMost = true; }
+        else if (need(qi, 0.9 * qi, v) > P.vol) { qo = qi; x.small = true; P.small.push(s.rp); }
+        else {
+          var lo = 0.1 * qi, hi = 0.9 * qi;
+          for (var i = 0; i < 50; i++) { var mid = (lo + hi) / 2; if (need(qi, mid, v) > P.vol) lo = mid; else hi = mid; }
+          qo = hi;
+        }
+        x.rel = qo + pass;
+      }
+      if (x.rel !== null) {
+        x.status = x.rel <= s.allow + 0.005 ? 'ok' : x.rel <= s.allowReq + 0.005 ? 'sr' : 'over';
+        if (x.status === 'over') P.over.push(s.rp);
+        if (x.status === 'sr') P.srOnly.push(s.rp);
+      }
+      P.storms.push(x);
+    });
+    P.short = P.vol > 0 ? Math.max(0, C.storage - P.vol) : 0;
+    P.shortReq = P.vol > 0 ? Math.max(0, C.storageReq - P.vol) : 0;
+    P.complete = P.storms.every(function (x) { return x.rel !== null; });
+    P.ok = P.complete && !P.over.length;
+    return P;
+  };
+
+  /** Planned basin result for a set of storms: { status: 'ok' | 'short' | null, text }. */
+  G.planVerdict = function (P, storms) {
+    if (!P) return null;
+    var xs = P.storms.filter(function (x) { return !storms || storms.indexOf(x.rp) >= 0; });
+    var pick = function (fn) { return xs.filter(fn).map(function (x) { return x.rp; }); };
+    var list = function (a) { return a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] + ' storms' : a[0] + ' storm'; };
+    var over = pick(function (x) { return x.status === 'over'; }), sr = pick(function (x) { return x.status === 'sr'; });
+    var miss = pick(function (x) { return x.rel === null; }), est = xs.some(function (x) { return x.est; });
+    var V = { over: over, sr: sr, miss: miss, est: est };
+    if (over.length) {
+      V.status = 'short';
+      V.text = 'Planned basin: peak release above the allowable release in the ' + list(over) + (est && P.short > 0 ? '; storage ' + f(P.short) + ' cf less than the estimate' : '');
+    } else if (miss.length) {
+      V.status = 'plan';
+      V.text = 'Planned basin: enter the storage, or the release for the ' + list(miss);
+    } else {
+      V.status = 'ok';
+      V.text = 'Planned basin meets ' + (sr.length ? 'the required rates; strongly recommended rate not met in the ' + list(sr) : 'the allowable release') +
+        (est ? ' (release estimated from the storage)' : '');
+    }
+    return V;
+  };
+
+  /**
    * Every outlet's run and checks. siteOut: G.compute(inp) for the whole site (used as is with one outlet).
    * Returns [{ k, name, ac, areas (names), run, empty, missingTc, basis, basisInfo, off, check, city, wq }].
    */
@@ -216,6 +288,7 @@
       R.basisInfo = br.info; R.rates = br.rates;
       R.off = offsiteRun(pre, ot);
       R.check = G.peakCheck(run, br.rates, ot, R.off);
+      R.plan = G.planCheck(R);
       if (inp.jur && TR55.Jurisdictions && TR55.Jurisdictions.LIST[inp.jur]) {
         var cb = R.basis === 'city' ? br : basisRates('city', ot, pre, inp.jur);
         R.city = { info: cb.info, rates: cb.rates, check: R.basis === 'city' ? R.check : G.peakCheck(run, cb.rates, ot, R.off) };
@@ -261,9 +334,13 @@
         basis: bs && bs.dataset.user === '1' ? bs.value : '',
         offAc: val(oEl(k, 'offAc')), offHsg: oEl(k, 'offHsg') ? oEl(k, 'offHsg').value : 'B',
         offCover: oEl(k, 'offCover') ? oEl(k, 'offCover').value : '', offTc: val(oEl(k, 'offTc')),
-        offMode: oEl(k, 'offMode') ? oEl(k, 'offMode').value : 'pass'
+        offMode: oEl(k, 'offMode') ? oEl(k, 'offMode').value : 'pass',
+        planVol: val(oEl(k, 'planVol'))
       });
-      G.OUTLET_STORMS.forEach(function (rp) { var el = oEl(k, 'rate-' + rp); if (el && el.value !== '') o.rates[rp] = parseFloat(el.value); });
+      G.OUTLET_STORMS.forEach(function (rp) {
+        var el = oEl(k, 'rate-' + rp); if (el && el.value !== '') o.rates[rp] = parseFloat(el.value);
+        var pe = oEl(k, 'prate-' + rp); if (pe && pe.value !== '' && parseFloat(pe.value) >= 0) o.planRates[rp] = parseFloat(pe.value);
+      });
       out.push(o);
     }
     return out;
@@ -280,7 +357,7 @@
     for (var g in TR55.COVER_GROUPS) covers = covers.concat(TR55.COVER_GROUPS[g]);
     var numIn = function (k, key, v, label, step) {
       return '<input type="number" min="0" step="' + (step || '0.1') + '" data-o="' + k + '" data-ok="' + key + '" id="gdo-' + key + '-' + k + '" value="' +
-        (v > 0 || v === 0 && key.indexOf('rate-') === 0 ? v : '') + '"' + (label ? ' aria-label="' + esc(label) + '"' : '') + '>';
+        (v > 0 || v === 0 && /rate-/.test(key) ? v : '') + '"' + (label ? ' aria-label="' + esc(label) + '"' : '') + '>';
     };
     var fg = function (id, label, input, hint) {
       return '<div class="form-group"><label for="' + id + '">' + label + '</label>' + input + (hint ? '<div class="hint">' + hint + '</div>' : '') + '</div>';
@@ -314,11 +391,19 @@
           '<option value="detain"' + (o.offMode === 'detain' ? ' selected' : '') + '>Detained with the site&rsquo;s runoff</option></select>',
           'Passed through: its peak is added to the allowable release. Detaining it is strongly recommended, not required.') +
         '</div><div class="hint gdo-off-out" data-o="' + k + '"></div></details>';
+      var hasPlan = o.planVol > 0 || Object.keys(o.planRates || {}).length > 0;
+      var basin = '<details class="gd-details gdo-basin"' + (hasPlan ? ' open' : '') + '><summary>Planned detention basin (optional)</summary>' +
+        '<p class="hint">Checked against the allowable release in the summary (step 6). With storage only, the release is a screening estimate.</p>' +
+        '<div class="gd-grid">' + fg('gdo-planVol-' + k, 'Storage below the emergency spillway (cf)', numIn(k, 'planVol', o.planVol, '', '100')) + '</div>' +
+        '<div class="hint">Peak release at the outlet from the routed design (cfs), if known:</div><div class="gdo-rate-grid">' +
+        G.OUTLET_STORMS.map(function (rp) {
+          return '<label>' + rp + ' ' + numIn(k, 'prate-' + rp, o.planRates[rp] !== undefined ? o.planRates[rp] : '', nm + ': planned peak release, ' + rp + ' (cfs)', '0.01') + '</label>';
+        }).join('') + '</div></details>';
       return '<div class="gdo' + (multi ? ' multi' : '') + '" data-o="' + k + '">' + head + tc +
         '<div class="gd-grid"><div class="form-group"><label for="gdo-basis-' + k + '">Allowable release based on</label>' +
         '<select id="gdo-basis-' + k + '" data-o="' + k + '" data-ok="basis"' + (basis ? ' data-user="1"' : '') + '>' +
           basisOptions(basis || G.outletBasis(o, jur), jur) + '</select>' +
-        '<div class="hint gdo-basis-hint" data-o="' + k + '"></div></div></div>' + rates + off + '</div>';
+        '<div class="hint gdo-basis-hint" data-o="' + k + '"></div></div></div>' + rates + off + basin + '</div>';
     }).join('');
     if (multi) {
       ['pre', 'post'].forEach(function (k) { var s = box.querySelector('.gdo-slot[data-slot="' + k + '"]'); if (s) s.appendChild($('gd-tc-' + k)); });
@@ -437,7 +522,7 @@
     var title = (multi ? esc(R.name) : 'Site outlet') + (R.ac ? ' (' + f(R.ac, 2) + ' ac' + (multi && R.areas.length ? ': ' + esc(R.areas.join(', ')) : '') + ')' : '');
     if (R.empty) return '<h4>' + title + '</h4><p class="hint">No site area drains to this outlet.</p>';
     if (!R.check) return '<h4>' + title + '</h4><p class="practice-warn">' + (R.missingTc ? 'Enter the times of concentration for this outlet in step 1.' : 'Not enough inputs to run the storms.') + '</p>';
-    var C = R.check, ot = R.outlet, hasOff = !!R.off;
+    var C = R.check, ot = R.outlet, hasOff = !!R.off, P = R.plan;
     var bText = R.basis === 'city' ? TR55.Jurisdictions.LIST[inp.jur].name + ' rule' : G.BASES[R.basis].short;
     var cnText = R.basisInfo.cn !== null && R.basis !== 'user' ? ', CN ' + f(R.basisInfo.cn, 1) + (R.basisInfo.capped ? ' (capped)' : '') : '';
     var head = '<p' + (opts.report ? ' class="rp-p"' : '') + '>Allowable release: ' + bText + cnText + '. Time of concentration ' + f(ot.tcPre, 1) + ' min today, ' +
@@ -446,13 +531,24 @@
     var th = function (t) { return '<th scope="col">' + t + '</th>'; };
     var h = head + '<div style="overflow-x:auto"><table class="' + cls + ' gdo-table"><thead><tr><th scope="col" class="td-left l">Storm</th>' +
       th('Allowable on-site (cfs)') + (hasOff ? th('Off-site peak (cfs)') + th('Allowable release (cfs)') : '') +
-      th('Peak, this design, before detention (cfs)') + (hasOff ? th('Peak at the outlet (cfs)') : '') + th('Detention estimate (cf)') + '</tr></thead><tbody>';
+      th('Peak, this design, before detention (cfs)') + (hasOff ? th('Peak at the outlet (cfs)') : '') + th('Detention estimate (cf)') +
+      (P ? th('Planned release (cfs)') + th('Planned basin') : '') + '</tr></thead><tbody>';
+    var pCell = function (rp) {
+      var x = P ? P.storms.filter(function (y) { return y.rp === rp; })[0] : null;
+      if (!P) return '';
+      if (!x || x.rel === null) return '<td>—</td><td>—</td>';
+      var allow = C.storms.filter(function (y) { return y.rp === rp; })[0].allow;
+      var st = x.status === 'ok' ? '<span class="row-diff">Meets</span>'
+        : x.status === 'sr' ? '<span class="gdo-plan">Meets required rate</span> ' + SR
+        : '<span class="row-diff-neg">Over by ' + f(x.rel - allow, 2) + ' cfs</span>';
+      return '<td>' + (x.small ? 'n/a' : (x.atMost ? '≤ ' : '') + f(x.rel, 2) + (x.est ? ' est.' : '')) + '</td><td>' + st + '</td>';
+    };
     C.storms.forEach(function (s) {
       var dash = '—';
       h += '<tr><th scope="row" class="td-left l">' + s.rp + '</th><td>' + (s.basisQ === null ? dash : f(s.basisQ, 2) + (s.srRate ? ' ' + SR : '')) + '</td>' +
         (hasOff ? '<td>' + f(s.off, 2) + '</td><td>' + (s.allow === null ? dash : f(s.allow, 2) + (s.srOff ? ' ' + SR : '')) + '</td>' : '') +
         '<td>' + f(s.qDes, 2) + (s.over ? ' <span class="row-diff-neg">over</span>' : '') + '</td>' + (hasOff ? '<td>' + f(s.atOutlet, 2) + '</td>' : '') +
-        '<td>' + (s.store === null ? dash : f(s.store)) + '</td></tr>';
+        '<td>' + (s.store === null ? dash : f(s.store)) + '</td>' + pCell(s.rp) + '</tr>';
     });
     h += '</tbody></table></div>';
     var notes = [];
@@ -462,6 +558,14 @@
       (C.storms.some(function (s) { return s.srRate; }) ? 'a rate for the 5- to 100-year storms below the existing 5-year peak (' + f(C.exist5, 2) + ' cfs)' : '') +
       (C.storms.some(function (s) { return s.srRate; }) && C.detain ? '; ' : '') + (C.detain ? 'detaining off-site flow beyond passing it through' : '') +
       (C.storage > C.storageReq ? '. Detention to the required rates only: ' + f(C.storageReq) + ' cf' : '') + '.');
+    if (P) {
+      var pv = G.planVerdict(P);
+      notes.push('<strong>' + pv.text + '.</strong>' + (P.vol > 0 ? ' Storage entered: ' + f(P.vol) + ' cf' +
+        (P.short > 0 ? ', ' + f(P.short) + ' cf less than the screening estimate' + (P.shortReq < P.short ? ' (' + (P.shortReq > 0 ? f(P.shortReq) + ' cf less than' : 'meets') + ' the estimate to the required rates)' : '')
+          : ', at least the screening estimate') + '.' : '') +
+        (P.est ? ' Releases marked est. are solved from the storage with the same TR-55 curve; enter the routed release to replace them.' : '') +
+        (P.small.length ? ' n/a: too little storage for the curve to estimate a release.' : ''));
+    }
     var s100 = C.storms.filter(function (s) { return s.rp === '100-yr'; })[0];
     if (s100) notes.push('100-year peak at the outlet with no detention: ' + f(s100.atOutlet, 1) + ' cfs' + (hasOff ? ' (on-site plus off-site peaks)' : '') +
       '. The overflow route must pass it safely.');
@@ -497,7 +601,11 @@
       var lab = function (t) { return multi ? nm + t : t.charAt(0).toUpperCase() + t.slice(1); };
       var devAc = R.run.built.land.D || 0;
       if (devAc > 0 && R.wq.cpvLeft > 0.5) items.push(lab('channel protection: ' + f(R.wq.cpvLeft) + ' cf of 1-year runoff to infiltrate or hold for 24 hours (extended detention).'));
-      if (R.check.storage > 0) items.push(lab('detention about ' + f(R.check.storage) + ' cf (' + f(R.check.storage / 43560, 2) + ' ac-ft)' +
+      var pv = R.plan ? G.planVerdict(R.plan) : null;
+      if (R.check.storage > 0 && pv && pv.status === 'ok') items.push(lab('detention: planned basin' + (R.plan.vol > 0 ? ' of ' + f(R.plan.vol) + ' cf' : '') + ' meets ' +
+        (pv.sr.length ? 'the required rates' : 'the allowable release') + ' (screening estimate ' + f(R.check.storage) + ' cf' + (pv.est ? '; release estimated from the storage' : '') + ').'));
+      else if (R.check.storage > 0 && pv) items.push(lab('detention about ' + f(R.check.storage) + ' cf (screening estimate). ' + pv.text + '.'));
+      else if (R.check.storage > 0) items.push(lab('detention about ' + f(R.check.storage) + ' cf (' + f(R.check.storage / 43560, 2) + ' ac-ft)' +
         (R.check.worst ? ', ' + R.check.worst + ' storm governs' : '') + (R.check.storage > R.check.storageReq ? '; ' + f(R.check.storageReq) + ' cf of it is required, the rest strongly recommended' : '') + '.'));
       else items.push(lab('no detention needed to meet the allowable release.'));
       var s100 = R.check.storms.filter(function (s) { return s.rp === '100-yr'; })[0];
@@ -566,10 +674,21 @@
       ? (outs[0].basis === 'city' ? TR55.Jurisdictions.LIST[inp.jur].name + ' rule' : G.BASES[outs[0].basis].short) : 'basis chosen for each outlet';
     [['qp', 'Overbank flood (Qp), 2- to 10-year', ['2-yr', '5-yr', '10-yr']], ['qf', 'Extreme flood (Qf), 25- to 100-year', ['25-yr', '50-yr', '100-yr']]].forEach(function (q) {
       var d = det(q[2]);
-      rows.push({ key: q[0], label: q[1], target: 'Peak release no more than the allowable release (' + basisWord + ')' + (multi ? ' at each outlet' : ''),
+      var row = { key: q[0], label: q[1], target: 'Peak release no more than the allowable release (' + basisWord + ')' + (multi ? ' at each outlet' : ''),
         design: d.over.length ? 'Peaks above the allowable release before detention' : 'Peaks at or below the allowable release',
         status: d.cf <= 0 ? 'ok' : 'plan',
-        text: d.cf <= 0 ? 'Meets' : 'Detention about ' + f(d.cf) + ' cf (estimate)' + (d.req < d.cf ? '; ' + f(d.req) + ' cf required, the rest strongly recommended' : '') });
+        text: d.cf <= 0 ? 'Meets' : 'Detention about ' + f(d.cf) + ' cf (estimate)' + (d.req < d.cf ? '; ' + f(d.req) + ' cf required, the rest strongly recommended' : '') };
+      // A planned basin at every outlet that needs detention: its check replaces "show it on the plans".
+      var needs = outs.filter(function (R) { return R.check.storms.some(function (x) { return q[2].indexOf(x.rp) >= 0 && x.store > 0; }); });
+      if (d.cf > 0 && needs.length && needs.every(function (R) { return R.plan; })) {
+        var vs = needs.map(function (R) { var v = G.planVerdict(R.plan, q[2]); v.name = R.name; return v; });
+        var worst = vs.filter(function (v) { return v.status === 'short'; })[0] || vs.filter(function (v) { return v.status === 'plan'; })[0] || vs[0];
+        row.design = 'Planned basin' + (needs.length > 1 ? 's' : '') + ': ' + needs.map(function (R) { return (multi ? R.name + ' ' : '') + (R.plan.vol > 0 ? f(R.plan.vol) + ' cf' : 'release entered'); }).join(', ') +
+          '; screening estimate ' + f(d.cf) + ' cf';
+        row.status = worst.status;
+        row.text = (multi && worst.status !== 'ok' ? worst.name + ': ' : '') + (worst.status === 'ok' && multi ? 'Planned basins meet' : worst.text);
+      }
+      rows.push(row);
     });
     var q100 = outs.map(function (R) {
       var x = R.check.storms.filter(function (s) { return s.rp === '100-yr'; })[0];

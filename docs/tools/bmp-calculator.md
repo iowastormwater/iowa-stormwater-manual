@@ -43,7 +43,9 @@ each step and result. "Clear" empties the form.
    <span class="cr">**Outlets and allowable release:** each outlet has an allowable release basis (natural
    condition by default, land cover today, the city's rule, or rates you enter) and optional off-site flow that
    drains across the site. "Add an outlet" splits the site where parts drain to different points; each site area
-   and practice then picks its outlet ([how](calculator-methods.md#outlets)).</span>
+   and practice then picks its outlet ([how](calculator-methods.md#outlets)). "Planned detention basin" takes the
+   storage and, if known, the routed peak releases; the summary says whether it meets the allowable release
+   ([how](calculator-methods.md#planned-basin)).</span>
 2. **Protect:** woods, prairie and stream buffer kept out of grading, and timber stand
    improvement ([natural areas](../site-design/natural-areas.md), *proposed*). Existing wetlands are not
    modeled: they may need federal and state permits, so leave them out of the areas entered

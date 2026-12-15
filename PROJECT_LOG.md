@@ -19,7 +19,7 @@ Updated at the end of every session.
   Coralville check per outlet, "what this design still needs" and the WinSLAMM note are built (js/guided-outlets.js).
   Status 2026-12-15 (later): requirement status table (Unified Sizing Criteria), project information and stage,
   values changed from the defaults, and the construction and long-term checklist are built.
-  Next, in order: planned basin check (volume and release entered, meets or short by); practice row fields
+  Planned basin check built 2026-12-15. Next, in order: practice row fields
   (footprint, depth, underdrain, tested rate, drawdown, pretreatment, owner); saved input file and revision
   comparison. Lead to review the outlets on the live site.
 - **Possible later step: routed results and routing.** No tool input needs a routed model; detention is the TR-55
@@ -44,6 +44,16 @@ Updated at the end of every session.
 - **Merge candidates (round 3), waiting on the lead:** section lookup + status dashboard; Plans & Review and
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
+
+## 2026-12-15: planned basin check; example back to one outlet
+
+- Lead: keep the 10-acre example simple, so no off-site flow and no creek corridor outlet. Example detention
+  48,600 cf (conventional 72,500 cf); docs updated.
+- Planned detention basin in each outlet box (storage below the emergency spillway; routed peak releases if known).
+  Storage only: release solved from the TR-55 curve (r = 0.1 to 0.9), marked est. Status for each storm: meets,
+  meets required rate (SR), or over by. Requirement table and needs list use it when every outlet that needs
+  detention has one. Report and CSV columns added.
+- Tests 224/224.
 
 ## 2026-12-15: review summary and checklist
 

@@ -470,7 +470,7 @@ The lead's feedback of 2026-12-11.
 yes; the allowable release basis is a user choice with guidance for each jurisdiction; off-site flow is an input;
 routing is left for later.
 
-- `inp.outlets`: `[{ name, tcPre, tcPost, basis, rates, offAc, offHsg, offCover, offTc, offMode }]`. Outlet 1's
+- `inp.outlets`: `[{ name, tcPre, tcPost, basis, rates, offAc, offHsg, offCover, offTc, offMode, planVol, planRates }]`. Outlet 1's
   times of concentration are the step 1 boxes (`gd-tc-pre`, `gd-tc-post`); with two or more outlets those inputs
   are moved into outlet 1's box and moved back when only one is left. Each site area has `outlet`; each practice
   row has an Outlet select (`.pr-outlet`, shown only with two or more outlets).
@@ -487,4 +487,7 @@ routing is left for later.
   Existing scenario. The Advanced tab still compares with its Pre-Development card.
 - Example: one outlet, no off-site flow (lead, 2026-12-15: keep the example simple). WQv and Rev unchanged;
   detention 48,600 cf (conventional 72,500 cf). Two-outlet and off-site cases are covered by the tests.
-- Tests: 218/218 (219 after the wet pond fix).
+- Planned basin (`planVol`, `planRates`): `G.planCheck(R)` gives the release for each storm (entered, or solved
+  from the storage with `TR55.Detention.requiredStorage` by bisection, r = 0.1 to 0.9) and a status (ok, sr,
+  over); `G.planVerdict(P, storms)` gives the text used in the requirement table and the needs list.
+- Tests: 218/218 (219 after the wet pond fix; 224 with the planned basin).

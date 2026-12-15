@@ -429,14 +429,18 @@
     G.requirementRows(D.inp, { entries: D._entries, outlets: D.outlets }).forEach(function (r) { rows.push([r.label, r.target, r.design, r.text]); });
     sec('Outlets: allowable release and detention');
     rows.push(['Outlet', 'Storm', 'Allowable on-site (cfs)', 'Off-site peak (cfs)', 'Allowable release (cfs)', 'Peak, this design, before detention (cfs)',
-      'Peak at the outlet (cfs)', 'Detention estimate (cf)', 'Strongly recommended, not required']);
+      'Peak at the outlet (cfs)', 'Detention estimate (cf)', 'Strongly recommended, not required', 'Planned release (cfs)', 'Planned release estimated from storage', 'Planned basin']);
     D.outlets.forEach(function (R) {
       if (!R.check) { rows.push([R.name, R.empty ? 'no site area drains here' : 'not run']); return; }
       R.check.storms.forEach(function (x) {
         var v = function (q, d) { return q === null || q === undefined ? '' : round(q, d); };
-        rows.push([R.name, x.rp, v(x.basisQ, 3), v(x.off, 3), v(x.allow, 3), v(x.qDes, 3), v(x.atOutlet, 3), v(x.store), x.srRate || x.srOff ? 'yes' : '']);
+        var px = R.plan ? R.plan.storms.filter(function (y) { return y.rp === x.rp; })[0] : null;
+        var pst = { ok: 'meets', sr: 'meets the required rate only', over: 'over the allowable release' };
+        rows.push([R.name, x.rp, v(x.basisQ, 3), v(x.off, 3), v(x.allow, 3), v(x.qDes, 3), v(x.atOutlet, 3), v(x.store), x.srRate || x.srOff ? 'yes' : '']
+          .concat(px && px.rel !== null && !px.small ? [round(px.rel, 3), px.est ? 'yes' : '', pst[px.status]] : px && px.small ? ['', 'too little storage to estimate', ''] : []));
       });
       rows.push([R.name, 'Detention estimate (governing storm)', '', '', '', '', '', round(R.check.storage), R.check.sr ? 'required only: ' + round(R.check.storageReq) : '']);
+      if (R.plan) rows.push([R.name, 'Planned basin' + (R.plan.vol ? ', storage ' + round(R.plan.vol) + ' cf' : ''), '', '', '', '', '', '', '', '', '', G.planVerdict(R.plan).text]);
     });
     sec('What this design still needs');
     D.needs.forEach(function (t) { rows.push([strip(t)]); });

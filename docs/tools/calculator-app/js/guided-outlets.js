@@ -917,6 +917,11 @@
       before: 'Outlet sizes and elevations as designed; basin used as a sediment basin only if cleaned out before it is finished.',
       done: 'As-built storage and outlet elevations; emergency spillway and overflow route built as shown.',
       ongoing: 'Sediment removal and outlet and trash rack clearing on a schedule.', link: link('../../plans/stormwater-management-plan/#what-the-city-needs-after-construction', 'What the city needs after construction') });
+    var assumed = (inp.areas || []).map(function (a, i) { return /unrestored|restored/.test(a.soilBasis || '') ? G.areaLabel(a, i) + ' (' + a.hsg + ')' : null; }).filter(Boolean);
+    if (assumed.length) add({ credit: 'Soil investigation confirms the soil group used', amount: 'Assumed soil group: ' + esc(assumed.join(', ')),
+      before: 'Test pits or borings, texture and compaction checks where the soil was disturbed; infiltration tested at each practice that soaks in water.',
+      done: 'Soil group and infiltration rates confirmed or the design updated; restored areas verified (depth, organic matter, compaction).',
+      ongoing: 'Records kept with the stormwater management plan.', link: link('../../infiltration/site-evaluation/#disturbed-soils', 'Disturbed or unknown soils') });
     if (G.safetyChecklist) G.safetyChecklist(inp, out).forEach(add);
     return items;
   };

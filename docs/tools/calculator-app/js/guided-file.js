@@ -128,7 +128,9 @@
     Object.keys(LABELS).forEach(function (k) { if (k in s) add(k, LABELS[k], s[k]); });
     (s.areas || []).forEach(function (a, i) {
       var nm = 'Site area ' + (i + 1) + (a.name ? ' (' + a.name + ')' : '');
-      Object.keys(AREA_LABELS).forEach(function (k) { if (k in a && k !== 'name') add('area' + i + '.' + k, nm + ': ' + AREA_LABELS[k], a[k]); });
+      Object.keys(AREA_LABELS).forEach(function (k) {
+        if (k in a && k !== 'name') add('area' + i + '.' + k, nm + ': ' + AREA_LABELS[k], k === 'soilBasis' ? (G.SOIL_BASIS[a[k] || ''] || a[k]) : a[k]);
+      });
     });
     (s.outlets || []).forEach(function (o, i) {
       var nm = 'Outlet ' + (i + 1) + (o.name ? ' (' + o.name + ')' : '');

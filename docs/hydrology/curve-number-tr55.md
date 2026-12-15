@@ -51,6 +51,11 @@ behind the site design credits and the BMP comparison calculator.
 
 ## Main updates needed
 
+- <span class="cr">*Proposed addition:* after construction, choose the soil group and hydrologic condition for the
+  soil as it will be, not as mapped. Compaction and cut and fill can make soil act like a slower group, and new lawn
+  on compacted soil is in poor condition; restored and verified soil can use good condition. See
+  [disturbed or unknown soils](../infiltration/site-evaluation.md#disturbed-soils).</span>
+
 - **High priority** (on the lead's priority list as 2.05 TR-55): equation error, obsolete rainfall and
   software references, and it is the foundation of the credit methods.
 - State the curve-number adjustments for credits (soil restoration, compaction, trees, natural areas)

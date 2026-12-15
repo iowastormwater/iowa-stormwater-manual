@@ -2481,3 +2481,25 @@
   hover: Native seed with ICIA-certified origin.
   source: '11'
   hover_enabled: true
+- term: Urban land
+  abbreviations: []
+  definition: A Web Soil Survey map unit for land covered by buildings, pavement or other works, where the natural
+    soil cannot be identified. It is often given no hydrologic soil group; the soil has to be checked on site.
+  hover: Soil map unit for built-over land; often no hydrologic soil group, so check the soil on site.
+  source: NRCS Web Soil Survey (proposed addition)
+  hover_enabled: true
+- term: Udorthents
+  abbreviations: []
+  definition: Soils that have been cut, filled or mixed by earthmoving, so the natural layers are gone. Their
+    properties vary from place to place, and Web Soil Survey often gives them no single hydrologic soil group.
+  hover: Cut, filled or mixed soils; properties vary, so check the soil on site.
+  source: NRCS Web Soil Survey (proposed addition)
+  hover_enabled: true
+- term: Hydrologic condition
+  abbreviations: []
+  definition: The state of the vegetation and soil surface (good, fair or poor) used with the hydrologic soil group
+    to choose a curve number. Thick cover on loose soil is good; thin cover on compacted soil is poor.
+  hover: 'Good, fair or poor state of the cover and soil surface, used to choose a curve number.'
+  source: NRCS TR-55 (proposed addition)
+  hover_enabled: true
+

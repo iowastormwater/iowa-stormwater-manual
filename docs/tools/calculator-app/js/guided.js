@@ -394,8 +394,12 @@ TR55.Guided = {
   G.lotLabel = function (dev) { var m = /^Residential (\S+) acre/.exec(dev || ''); return m ? m[1] + ' ac' : ''; };
 
   // roofAc: roofs only, optional, for areas that are not residential lots (entered by hand).
+  /** How each site area's soil group was set (stored on the soil group select by the "Help me choose" helper). */
+  G.SOIL_BASIS = { '': 'as entered', survey: 'soil survey', field: 'field investigation', unrestored: 'assumed: disturbed, not restored',
+    restored: 'assumed: disturbed, restored and verified' };
+
   G.newArea = function (o) {
-    var a = { name: '', area: 0, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 0, roofAc: 0, outlet: 0,
+    var a = { name: '', area: 0, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 0, roofAc: 0, outlet: 0, soilBasis: '',
               woodsAc: 0, prairieAc: 0, bufferAc: 0, sqrAc: 0, prairieConvAc: 0 };
     for (var k in (o || {})) if (o[k] !== undefined) a[k] = o[k];
     return a;
@@ -431,6 +435,8 @@ TR55.Guided = {
     for (var i = 0; i < n; i++) {
       var a = G.newArea({ name: (aEl(i, 'name').value || '').trim(), hsg: aEl(i, 'hsg').value,
                           existing: aEl(i, 'existing').value, dev: aEl(i, 'dev').value });
+      var hs = aEl(i, 'hsg');
+      a.soilBasis = hs && hs.dataset.basis && hs.dataset.basisHsg === hs.value ? hs.dataset.basis : '';
       var oSel = aEl(i, 'outlet');
       a.outlet = oSel ? parseInt(oSel.value || oSel.dataset.v || '0', 10) || 0 : 0;
       G.AREA_KEYS.forEach(function (k) {
@@ -460,8 +466,10 @@ TR55.Guided = {
         '<td class="gda-c-name"><input type="text" data-a="' + i + '" data-k="name" value="' + esc(a.name) + '" placeholder="' + nm +
           '" aria-label="' + nm + ' name (optional)"></td>' +
         '<td class="gda-c-num">' + numIn(i, 'area', a.area, nm + ': area (ac)') + '</td>' +
-        '<td><select data-a="' + i + '" data-k="hsg" aria-label="' + nm + ': soil group">' + choose(a.hsg) + TR55.HSG_LIST.map(function (g) {
-          return '<option value="' + g + '"' + (g === a.hsg ? ' selected' : '') + '>' + TR55.HSG_LABEL[g] + '</option>'; }).join('') + '</select></td>' +
+        '<td><select data-a="' + i + '" data-k="hsg" aria-label="' + nm + ': soil group"' + (a.soilBasis ? ' data-basis="' + a.soilBasis + '" data-basis-hsg="' + esc(a.hsg) + '"' : '') + '>' +
+          choose(a.hsg) + TR55.HSG_LIST.map(function (g) {
+          return '<option value="' + g + '"' + (g === a.hsg ? ' selected' : '') + '>' + TR55.HSG_LABEL[g] + '</option>'; }).join('') + '</select>' +
+          '<div class="hint gda-basis" data-a="' + i + '">' + (G.SOIL_BASIS[a.soilBasis] && a.soilBasis !== 'survey' ? G.SOIL_BASIS[a.soilBasis] : '') + '</div></td>' +
         '<td><select data-a="' + i + '" data-k="existing" aria-label="' + nm + ': land cover today">' + choose(a.existing) + natural.map(function (c) {
           return '<option value="' + c + '"' + (c === a.existing ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></td>' +
         '<td><select data-a="' + i + '" data-k="dev" aria-label="' + nm + ': development type">' + devOptions(a.dev) + '</select></td>' +
@@ -1193,6 +1201,11 @@ TR55.Guided = {
     G._last = { inp: inp, acc: a, miss: G.missing(inp) };
     prefillDisc(inp, a.built.land);
     G.syncOutletChoices(inp.outlets);
+    G.readAreas().forEach(function (ar, i) {
+      var t = document.querySelector('#gd-areas-body .gda-basis[data-a="' + i + '"]');
+      var txt = ar.soilBasis && ar.soilBasis !== 'survey' ? G.SOIL_BASIS[ar.soilBasis] : '';
+      if (t && t.textContent !== txt) t.textContent = txt;
+    });
     G.renderOutletState(inp);
     renderMethods();
     renderTally(inp, a);

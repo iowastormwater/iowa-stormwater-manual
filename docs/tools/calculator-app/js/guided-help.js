@@ -56,12 +56,23 @@
   /** Soil group from the survey letter and, for dual groups, whether drainage stays. */
   G.hsgChoice = function (a) {
     if (!a.group) return null;
-    if (/^[ABCD]$/.test(a.group)) return { value: a.group, text: 'Soil group ' + a.group + '.' };
+    if (/^(urban|graded)$/.test(a.group)) {
+      var reg = function (id, fb) { var it = TR55.Manual.values[id]; return it && /^[ABCD]$/.test(String(it.value)) ? String(it.value) : fb; };
+      var more = ' ' + link('../../infiltration/site-evaluation/#disturbed-soils', 'Disturbed or unknown soils');
+      if (!a.restored) return { value: '', text: 'The mapped group may not fit soil that has been graded, filled or compacted.' + more };
+      if (a.restored === 'field') return { value: '', text: 'Choose the group the investigation found in the soil group column, and keep the investigation with the plans.' + more };
+      var g = a.restored === 'restored' ? reg('disturbed_restored_hsg', 'B') : reg('disturbed_unrestored_hsg', 'C');
+      return a.restored === 'restored'
+        ? { value: g, basis: 'restored', text: 'Soil group ' + g + ' (proposed assumption for restored soil). Enter the restored area in step 3 so the lawn counts in good condition; ' +
+            'the credit depends on the restoration being verified.' + more }
+        : { value: g, basis: 'unrestored', text: 'Soil group ' + g + ' (proposed assumption for disturbed soil that is not restored). Test the soil before relying on infiltration.' + more };
+    }
+    if (/^[ABCD]$/.test(a.group)) return { value: a.group, basis: 'survey', text: 'Soil group ' + a.group + '.' };
     if (/^[ABC]\/D$/.test(a.group)) {
       if (!a.drained) return null;
       return a.drained === 'yes'
-        ? { value: a.group.charAt(0), text: 'Soil group ' + a.group.charAt(0) + ': the first letter applies where drainage keeps the water table down.' }
-        : { value: 'D', text: 'Soil group D: without drainage the soil stays wet and acts as D.' };
+        ? { value: a.group.charAt(0), basis: 'survey', text: 'Soil group ' + a.group.charAt(0) + ': the first letter applies where drainage keeps the water table down.' }
+        : { value: 'D', basis: 'survey', text: 'Soil group D: without drainage the soil stays wet and acts as D.' };
     }
     if (a.group === 'mixed') return { value: '', text: 'If one group covers most of the area, choose that one. If the groups are split more evenly, ' +
       'add a site area for each group (+ Add an area), so each part gets its own curve number.' };
@@ -143,7 +154,10 @@
       '<li><strong>C:</strong> sandy clay loam, or soil with a dense layer. Water soaks in slowly.</li>' +
       '<li><strong>D:</strong> clay, a high water table or shallow bedrock. The most runoff.</li></ul>' +
       radios('gd-hc-hsg-g', [['A', 'A'], ['B', 'B'], ['C', 'C'], ['D', 'D'], ['A/D', 'A/D'], ['B/D', 'B/D'], ['C/D', 'C/D'],
-        ['mixed', 'Mixed: no group covers most of the area'], ['unknown', 'Not looked up yet']], 'What does the survey show for most of this area?') +
+        ['mixed', 'Mixed: no group covers most of the area'], ['urban', 'Urban land, Udorthents or no group shown'],
+        ['graded', 'Site already graded, filled or built on'], ['unknown', 'Not looked up yet']], 'What does the survey show for most of this area?') +
+      '<div id="gd-hc-hsg-dist" hidden>' + radios('gd-hc-hsg-r', [['restored', 'Yes, restored and verified (soil quality restoration, step 3)'],
+        ['no', 'No, or not known'], ['field', 'A field investigation found the group']], 'The soil is disturbed. Will this area be restored?') + '</div>' +
       '<div id="gd-hc-hsg-dual" hidden>' + radios('gd-hc-hsg-d', [['yes', 'Yes, drainage tile or other drainage stays in place'],
         ['no', 'No, or not known']], 'Dual group: will drainage keep the water table down after development?') + '</div>', true);
   }
@@ -222,7 +236,7 @@
   // Reading answers and showing the suggestion
   // ---------------------------------------------------------------------------
   var HELPERS = {
-    hsg: { field: 'hsg', read: function () { return { group: picked('gd-hc-hsg-g'), drained: picked('gd-hc-hsg-d') }; }, decide: function (a) { return G.hsgChoice(a); } },
+    hsg: { field: 'hsg', read: function () { return { group: picked('gd-hc-hsg-g'), drained: picked('gd-hc-hsg-d'), restored: picked('gd-hc-hsg-r') }; }, decide: function (a) { return G.hsgChoice(a); } },
     cover: { field: 'existing', read: function () {
       var u = picked('gd-hc-cover-u');
       var map = { crops: 'gd-hc-cover-cc', pasture: 'gd-hc-cover-cp', woods: 'gd-hc-cover-cw', brush: 'gd-hc-cover-cb' };
@@ -252,7 +266,7 @@
     var out = $('gd-hc-' + k + '-out');
     if (!out) return;
     var a = h.read();
-    if (k === 'hsg') $('gd-hc-hsg-dual').hidden = !/\/D$/.test(a.group);
+    if (k === 'hsg') { $('gd-hc-hsg-dual').hidden = !/\/D$/.test(a.group); $('gd-hc-hsg-dist').hidden = !/^(urban|graded)$/.test(a.group); }
     if (k === 'cover') ['crops', 'pasture', 'woods', 'brush'].forEach(function (u) { $('gd-hc-cover-c-' + u).hidden = a.use !== u; });
     if (k === 'dev') {
       $('gd-hc-dev-lots').hidden = a.build !== 'houses';
@@ -290,6 +304,7 @@
       label = inp && inp.areas.length > 1 ? G.areaLabel(inp.areas[i], i) + ': ' : '';
       setSelect(areaSel(i, h.field), r.value);
       var el = areaSel(i, h.field);
+      if (k === 'hsg' && el) { el.dataset.basis = r.basis || ''; el.dataset.basisHsg = r.value; G.update(); }
       msg.textContent = 'Set ' + label + (el ? el.options[el.selectedIndex].textContent : r.value) + '.';
     } else if (k === 'tree') {
       var id = which === 'e' ? 'gd-tree-ever-size' : 'gd-tree-decid-size';

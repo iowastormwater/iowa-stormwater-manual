@@ -44,6 +44,14 @@ Updated at the end of every session.
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
 
+## 2026-12-15: disturbed or unknown soils
+
+- Manual (proposed additions): site-evaluation "Disturbed or unknown soils"; curve-number note; SQR research table
+  (Gregory 2006; Pitt 2003, 2008; Olson 2010; Iowa State studies; NCDOT RP2019-06) and references; glossary Urban land,
+  Udorthents, Hydrologic condition. Register: disturbed_unrestored_hsg C, disturbed_restored_hsg B (proposed;
+  committee row). Calculator: soil group helper answers, area soilBasis, report and CSV, checklist row.
+  Tests 231/231.
+
 ## 2026-12-15: where each outlet drains
 
 - Optional box per outlet: receiving water, drainage area at the receiving point (typed from StreamStats), impaired

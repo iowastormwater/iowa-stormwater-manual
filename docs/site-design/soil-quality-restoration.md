@@ -597,15 +597,44 @@ Regenerated from the tagged criteria above. Badges are proposed (7.03 has none).
 
 </div>
 
+## Research on compaction and restoration { #research }
+
+<div class="cr" markdown>
+
+*Proposed addition.* Construction traffic cuts infiltration sharply, and restoring the soil with compost
+consistently loosens it and lets water in again. Results for runoff vary between studies, which is why the credit
+depends on verifying the work ([verification](#verification)).
+
+| Study | Finding |
+| --- | --- |
+| Gregory and others, 2006, *Journal of Soil and Water Conservation* 61(3) | Construction sites on sandy soils in Florida: even the lightest compaction cut infiltration significantly, and traffic raised soil density. |
+| Pitt and others, 2003, *Journal of Water Management Modeling* R215-12 | Disturbed urban soils do not infiltrate the way most stormwater models assume, which can undermine infiltration and bioretention practices. |
+| Pitt and others, 2008, *Journal of Irrigation and Drainage Engineering* 134(5) | Compaction can cut infiltration about tenfold in sandy soils and about fiftyfold in clayey soils (cited in the Minnesota Stormwater Manual). |
+| Olson, 2010, University of Minnesota thesis | Compost lowered soil density by 18 to 37% and improved infiltration; tilling alone did little. |
+| Iowa State University studies (simulated construction site; lawns in Ames and Ankeny, *Water* 9(4), 2017; compost on highway embankments, Persyn and others) | Compost lowered surface soil density; compost with prairie grasses infiltrated faster with less runoff; compost blankets needed more rain before runoff began. |
+| North Carolina Department of Transportation, project RP2019-06 | Mixing compost into tilled soil did not change runoff amount or quality compared with tilling alone. |
+
+</div>
+
 ## References
 
+- Gregory, J. H., M. D. Dukes, P. H. Jones and G. L. Miller. Effect of urban soil compaction on infiltration rate.
+  *Journal of Soil and Water Conservation* 61(3), 117-128. 2006.
 - Hudson, B. D. "Soil organic matter and available water capacity." *Journal of Soil and Water Conservation* 49(2),
   189-194. 1994.
 - Langner, A. N., A. Manu and D. Nath. Changes in soil properties with the age of development, Ankeny, Iowa.
   *Soil Science Society of America Journal*. 2012.
 - Minnesota Pollution Control Agency. *Minnesota Stormwater Manual*: soil amendments and decompaction.
   <https://stormwater.pca.state.mn.us/>
+- North Carolina Department of Transportation. Research project RP2019-06, final report (compost incorporation and
+  runoff).
 - NRCS. *Urban Hydrology for Small Watersheds* (TR-55). 1986.
+- Olson. Quantifying the effectiveness of soil remediation techniques in compact urban soils. Thesis, University of
+  Minnesota. 2010. <https://conservancy.umn.edu/>
+- Pitt, R., S.-E. Chen, S. E. Clark and others. Infiltration through compacted urban soils and effects on
+  biofiltration design. *Journal of Water Management Modeling* R215-12. 2003.
+- Pitt, R., S.-E. Chen, S. E. Clark, J. Swenson and C. K. Ong. Compaction's impact on urban storm-water infiltration.
+  *Journal of Irrigation and Drainage Engineering* 134(5), 652-658. 2008.
 - NRCS. Web Soil Survey. <https://websoilsurvey.nrcs.usda.gov/>
 - Singer, M. J., and D. N. Munns. *Soils: An Introduction*. Macmillan, 1987.
 - Plaster, E. J. *Soil Science and Management*, 5th ed. Delmar, 2009.

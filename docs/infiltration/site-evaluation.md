@@ -151,6 +151,35 @@ factor above, govern final design.
     - 7.01 refers to "Chapter 5, section 7" for final site evaluation; it is 7.02, now this page
       (C-114).
 
+## Disturbed or unknown soils { #disturbed-soils }
+
+<div class="cr" markdown>
+
+*Proposed addition.* Web Soil Survey maps the soil that formed naturally. On a site that has been graded, filled or
+built on, that soil may be stripped, compacted, mixed or buried, and the mapped group may no longer apply.
+
+- **Signs in Web Soil Survey:** map units named "Urban land", "Udorthents", or cut and fill. These are often given no
+  hydrologic soil group, or a wide range. Check the map unit, not only the color on the map. The mapped soil around
+  the site is a clue to what lies under any fill.
+- **Records:** historical aerial photos, past grading and site plans, utility records, and geotechnical reports for
+  nearby buildings and roads show where cuts, fills, buildings and pavement were.
+- **Field checks:** test pits or a hand auger for topsoil depth, texture, fill, rubble and signs of a high water
+  table; a rod penetrometer for compacted layers.
+- **Setting the group:** NRCS calls for an onsite investigation of disturbed soils (National Engineering Handbook
+  Part 630, Chapter 7). TR-55 (1986), Appendix A, assigns a group from the texture of a disturbed profile.
+- **When it is not known:** assume a slower group, {{ v('disturbed_unrestored_hsg') }}, in poor condition, and give no
+  infiltration credit until the rate is tested at the practice location and depth. Plan for an underdrain.
+- **Restored soil:** where the design restores the soil ([soil quality restoration](../site-design/soil-quality-restoration.md))
+  and the work is verified, the restored area may use group {{ v('disturbed_restored_hsg') }}, or the group its
+  texture supports, in good condition.
+- **Show the basis:** list, for each area, what the map showed, what the records and field checks found, and the
+  group and condition used.
+
+Both assumed groups are placeholders for the committee. The calculator's soil group helper offers them and marks
+the area "assumed" in the report.
+
+</div>
+
 ## Related pages
 
 - [Infiltration overview](index.md)

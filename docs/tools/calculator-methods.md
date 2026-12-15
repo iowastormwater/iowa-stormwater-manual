@@ -477,6 +477,21 @@ Example (10-acre example, storage only): 40,000 cf meets the allowable release i
 estimated 50-year release is 17.09 cfs against 15.80 cfs, and the storage is 9,100 cf less than the 49,100 cf
 estimate. 50,000 cf meets every storm.
 
+## Disturbed or unknown soils { #disturbed-soils }
+
+The soil group helper in step 1 adds two answers: "Urban land, Udorthents or no group shown" and "Site already graded,
+filled or built on". It then asks whether the area will be restored:
+
+| Answer | Soil group set | Shown as |
+| --- | --- | --- |
+| Not restored, or not known | {{ v('disturbed_unrestored_hsg') }} (*proposed*) | assumed: disturbed, not restored |
+| Restored and verified (step 3) | {{ v('disturbed_restored_hsg') }} (*proposed*); restored lawn also counts in good condition | assumed: disturbed, restored and verified |
+| A field investigation found the group | the group the user chooses | as entered |
+
+The basis is kept with the area (and in the design file). It shows under the soil group in step 1 and the report, in
+a spreadsheet column, and adds the checklist row "Soil investigation confirms the soil group used". Changing the soil
+group by hand clears it. See [disturbed or unknown soils](../infiltration/site-evaluation.md#disturbed-soils).
+
 ## Where each outlet drains { #receiving-water }
 
 An optional box in each outlet records the receiving water (storm sewer, ditch or drainage district tile, stream,
@@ -1119,6 +1134,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the tree credit on detention storage through the 50-year storm and none in the 100-year;
 - the practice design details: footprint × depth, the minimum rate, the drawdown estimate, the checklist rows and
   the report table, and the entries kept on save and reload;
+- disturbed soils: group C not restored, B restored, the report mark and the checklist row;
 - where the outlet drains: the site share and the 10% point, guidance by type, the impaired water note;
 - practice retention on detention: the 10-year estimate drops by the volume kept and the 25- to 100-year
   estimates do not change;
@@ -1136,7 +1152,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
   Compare.
 
-On 2026-12-15 the result was **230/230 tests passed**.
+On 2026-12-15 the result was **231/231 tests passed**.
 
 ## Related pages { #related-pages }
 

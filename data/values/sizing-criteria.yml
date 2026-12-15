@@ -81,6 +81,26 @@
   applies_to: ['4.3']
   source: '1.04 #4 (2024)'
 
+- id: disturbed_unrestored_hsg
+  name: Hydrologic soil group assumed for disturbed soil with no investigation, not restored
+  group: Soils
+  value: C
+  units: ''
+  status: proposed
+  applies_to: ['4.2', '7.1']
+  source: Lead decision 2026-12-15 (calculator); NRCS NEH 630 Ch. 7 calls for an onsite investigation of disturbed soils
+  notes: Placeholder for the committee. Used when Web Soil Survey shows Urban land, Udorthents or no group, or the site was graded, filled or built on, and no investigation set the group.
+
+- id: disturbed_restored_hsg
+  name: Hydrologic soil group assumed for disturbed soil restored with verification (soil quality restoration)
+  group: Soils
+  value: B
+  units: ''
+  status: proposed
+  applies_to: ['4.2', '7.1', '7.3']
+  source: Lead decision 2026-12-15 (calculator); TR-55 (1986) Appendix A texture method for disturbed soils
+  notes: Placeholder for the committee, or the group the restored soil's texture supports. Restored lawn also uses good condition.
+
 - id: usc_freeboard_watershed_ac
   name: Watershed size above which structures need the larger flood protection elevation
   group: Overland flow and buffers

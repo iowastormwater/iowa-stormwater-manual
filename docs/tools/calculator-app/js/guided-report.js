@@ -214,7 +214,7 @@
     D.needs = G.needsList(inp, out);
     inp.areas.forEach(function (a, i) {
       var la = L.areas[i];
-      D.areas.push({ name: G.areaLabel(a, i), area: a.area, hsg: a.hsg, existing: a.existing,
+      D.areas.push({ name: G.areaLabel(a, i), area: a.area, hsg: a.hsg, basis: G.SOIL_BASIS[a.soilBasis || ''], existing: a.existing,
         dev: a.dev === 'none' ? 'Not developed (kept as is)' : a.dev === 'manual' ? 'Impervious area entered' : TR55.UI.devTypeLabel(a.dev) + ' (' + la.pct + '% impervious)',
         imp: la.imp, roofs: la.roofs, streets: la.streets, drives: la.drives, lots: la.lots, lawn: la.lawn,
         woods: a.woodsAc, prairie: a.prairieAc, buffer: a.bufferAc, restored: la.sqr, prairieConv: la.pc });
@@ -330,7 +330,7 @@
       '<th class="l">Development type</th><th>Impervious area (ac)</th><th>Roofs (ac)</th><th>Streets (ac)</th><th>Drives, walks, parking (ac)</th><th>Natural areas kept (ac)</th><th>Restored (ac)</th></tr></thead><tbody>';
     D.areas.forEach(function (a) {
       var nat = (a.woods || 0) + (a.prairie || 0) + (a.buffer || 0);
-      h += '<tr><th class="l">' + esc(a.name) + '</th><td>' + f(a.area, 2) + '</td><td>' + esc(a.hsg) + '</td><td class="l">' + esc(a.existing) +
+      h += '<tr><th class="l">' + esc(a.name) + '</th><td>' + f(a.area, 2) + '</td><td>' + esc(a.hsg) + (a.basis && a.basis !== 'as entered' && a.basis !== 'soil survey' ? '<div class="rp-n">' + esc(a.basis) + '</div>' : '') + '</td><td class="l">' + esc(a.existing) +
         '</td><td class="l">' + esc(a.dev) + (a.lots ? ', about ' + f(a.lots) + ' lots' : '') + '</td><td>' + f(a.imp, 2) + '</td><td>' +
         (a.roofs === null ? '—' : f(a.roofs, 2)) + '</td><td>' + (a.streets === null ? '—' : f(a.streets, 2)) + '</td><td>' +
         (a.drives === null ? '—' : f(a.drives, 2)) + '</td><td>' + f(nat, 2) + '</td><td>' + f(a.restored, 2) + '</td></tr>';
@@ -417,10 +417,10 @@
     D.rainfall.forEach(function (r) { rows.push([r.rp, round(r.depth, 3)]); });
     rows.push(['Time of concentration today (min)', D.tc.pre], ['Time of concentration after development (min)', D.tc.post]);
     sec('Site areas');
-    rows.push(['Site area', 'Area (ac)', 'Soil group', 'Land cover today', 'Development type', 'Impervious area (ac)', 'Roofs (ac)', 'Streets (ac)', 'Drives, walks and parking (ac)', 'Lots',
+    rows.push(['Site area', 'Area (ac)', 'Soil group', 'Soil group basis', 'Land cover today', 'Development type', 'Impervious area (ac)', 'Roofs (ac)', 'Streets (ac)', 'Drives, walks and parking (ac)', 'Lots',
       'Lawn and open space (ac)', 'Woods kept (ac)', 'Prairie kept (ac)', 'Stream buffer kept (ac)', 'Restored (ac)', 'Converted to prairie (ac)']);
     D.areas.forEach(function (a) {
-      rows.push([a.name, round(a.area, 3), a.hsg, a.existing, a.dev, round(a.imp, 3), a.roofs === null ? '' : round(a.roofs, 3), a.streets === null ? '' : round(a.streets, 3), a.drives === null ? '' : round(a.drives, 3), a.lots === null ? '' : a.lots,
+      rows.push([a.name, round(a.area, 3), a.hsg, a.basis, a.existing, a.dev, round(a.imp, 3), a.roofs === null ? '' : round(a.roofs, 3), a.streets === null ? '' : round(a.streets, 3), a.drives === null ? '' : round(a.drives, 3), a.lots === null ? '' : a.lots,
         round(a.lawn, 3), round(a.woods, 3), round(a.prairie, 3), round(a.buffer, 3), round(a.restored, 3), round(a.prairieConv, 3)]);
     });
     sec('Site design measures');

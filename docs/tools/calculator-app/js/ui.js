@@ -3830,6 +3830,19 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
         TR55.Detention.practiceCreditFor('10-yr', 800) === 800 && TR55.Detention.practiceCreditFor('25-yr', 800) === 0,
       actual: pkS(pkB, '10-yr'), expected: 28100 });
     G.loadExample({ quiet: true });
+    // Disturbed or unknown soils: the soil group helper sets C (not restored) or B (restored, verified) and marks the area.
+    G.loadExample({ quiet: true });
+    var dsPick = function (name, v) { var r = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); };
+    dsPick('gd-hc-hsg-g', 'graded'); dsPick('gd-hc-hsg-r', 'no'); G.useHelper('hsg');
+    var dsA = G.read().areas[0], dsCk = G.checklist(G.read(), G.computeAll(G.read())).map(function (x) { return x.credit; });
+    var dsRep = G.reportHtml(G.reportData());
+    dsPick('gd-hc-hsg-r', 'restored'); G.useHelper('hsg');
+    var dsB = G.read().areas[0];
+    results.push({ name: 'Disturbed soils: "site already graded" and not restored sets group C, assumed; restored sets B; the report marks the area and the checklist asks for a soil investigation',
+      pass: dsA.hsg === 'C' && dsA.soilBasis === 'unrestored' && dsB.hsg === 'B' && dsB.soilBasis === 'restored' &&
+        dsCk.indexOf('Soil investigation confirms the soil group used') >= 0 && /assumed: disturbed, not restored/.test(dsRep),
+      actual: dsA.hsg === 'C' ? 1 : 0, expected: 1 });
+    G.loadExample({ quiet: true });
     // Where the outlet drains: site share of the watershed at the receiving point and guidance by type.
     var rcvN = G.receivingNotes({ recvType: 'ditch', recvSqmi: 0.1, impaired: true, pollutant: 'E. coli' }, 10);
     var rcvM = G.receivingNotes({ recvType: 'stream', recvSqmi: 0.5 }, 10);

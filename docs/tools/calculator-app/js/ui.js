@@ -2369,7 +2369,11 @@ TR55.UI.buildAssumptionsPanel = function () {
     '<div class="form-group" style="max-width:280px"><label>Tree credit on storage up to the storm of (yr)</label>' +
     '<select id="cfg-det-treeyr">' + [0, 2, 5, 10, 25, 50, 100].map(function (y) {
       return '<option value="' + y + '"' + (y === (c.treeCreditDetentionMaxYr || 0) ? ' selected' : '') + '>' + (y ? y + '-yr' : 'Every storm') + '</option>'; }).join('') + '</select>' +
-    '<div class="hint">Proposed: 50-yr (lead 2026-12-15). No tree credit on detention storage in larger storms.</div></div></div>' +
+    '<div class="hint">Proposed: 50-yr (lead 2026-12-15). No tree credit on detention storage in larger storms.</div></div>' +
+    '<div class="form-group" style="max-width:280px"><label>Practice retention on storage up to the storm of (yr)</label>' +
+    '<select id="cfg-det-pracyr">' + [0, 2, 5, 10, 25, 50, 100].map(function (y) {
+      return '<option value="' + y + '"' + (y === (c.practiceCreditDetentionMaxYr || 0) ? ' selected' : '') + '>' + (y ? y + '-yr' : 'No storm') + '</option>'; }).join('') + '</select>' +
+    '<div class="hint">Proposed: 10-yr (lead 2026-12-15). Only practices that soak in or reuse water.</div></div></div>' +
     '<h4>Type II / III</h4><div class="form-row">' +
     '<div class="form-group"><label>C0</label>' + num('cfg-d2-c0', d2.C0) + '</div>' +
     '<div class="form-group"><label>C1</label>' + num('cfg-d2-c1', d2.C1) + '</div>' +
@@ -2625,6 +2629,7 @@ TR55.UI.applyAssumptions = function () {
   });
   c.detentionSafetyFactor = g('cfg-det-sf');
   if (document.getElementById('cfg-det-treeyr')) c.treeCreditDetentionMaxYr = parseInt(document.getElementById('cfg-det-treeyr').value, 10) || 0;
+  if (document.getElementById('cfg-det-pracyr')) c.practiceCreditDetentionMaxYr = parseInt(document.getElementById('cfg-det-pracyr').value, 10) || 0;
   var sfMax = g('cfg-hy-sheetmax');
   if (sfMax > 0) c.hydrology.sheetFlowMaxFt = Math.min(sfMax, TR55.SHEET_FLOW_TR55_MAX_FT);
   var sfEl = document.getElementById('cfg-hy-sheetmax');
@@ -3812,6 +3817,19 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     results.push({ name: 'Tree credit: subtracted from detention storage through the 50-yr storm, not in the 100-yr (example: 100-yr 49,100 cf, 50-yr 42,100 cf)',
       pass: TR55.Detention.treeCreditFor('50-yr', 493) === 493 && TR55.Detention.treeCreditFor('100-yr', 493) === 0 && s100.store === 49100 && s50.store === 42100,
       actual: s100.store, expected: 49100 });
+    // Practices that soak in or reuse water reduce detention storage in the 2- to 10-yr storms only (lead 2026-12-15).
+    G.loadExample({ quiet: true });
+    var pkA = G.computeAll(G.read()).outlets[0].check.storms;
+    var pkRows = document.querySelectorAll('#practices-gd tbody tr'), pkR = pkRows[pkRows.length - 1].querySelector('.pr-retains');
+    pkR.value = 'yes'; pkR.dispatchEvent(new Event('change', { bubbles: true }));
+    G.update();
+    var pkB = G.computeAll(G.read()).outlets[0].check.storms;
+    var pkS = function (st, rp) { return st.filter(function (x) { return x.rp === rp; })[0].store; };
+    results.push({ name: 'Detention credit for practices: the 800 cf common-area cell set to keep water lowers the 10-yr estimate by 800 cf (28,900 -> 28,100) and leaves the 100-yr at 49,100 cf',
+      pass: pkS(pkA, '10-yr') === 28900 && pkS(pkB, '10-yr') === 28100 && pkS(pkB, '100-yr') === 49100 && pkS(pkB, '25-yr') === pkS(pkA, '25-yr') &&
+        TR55.Detention.practiceCreditFor('10-yr', 800) === 800 && TR55.Detention.practiceCreditFor('25-yr', 800) === 0,
+      actual: pkS(pkB, '10-yr'), expected: 28100 });
+    G.loadExample({ quiet: true });
     // Large storms and safety (guided-safety.js): 500-year peak, drawdown, spillway, wet ground, checklist rows.
     G.loadExample({ quiet: true });
     var setS = function (id, v) { var el = $(id); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };

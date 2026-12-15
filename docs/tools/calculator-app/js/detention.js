@@ -26,6 +26,12 @@ TR55.Detention.treeCreditFor = function (rp, treeCf) {
   return max > 0 && parseInt(rp, 10) > max ? 0 : (treeCf || 0);
 };
 
+/** Practice retention (cf) subtracted from detention storage for storm rp: none above CONFIG.practiceCreditDetentionMaxYr. */
+TR55.Detention.practiceCreditFor = function (rp, cf) {
+  var max = TR55.CONFIG.practiceCreditDetentionMaxYr;
+  return max > 0 && parseInt(rp, 10) <= max ? (cf || 0) : 0;
+};
+
 TR55.Detention.requiredStorage = function (qiCfs, qoCfs, vrCubicFeet, stormType) {
   var none = {
     needed: false, ratioQ: null, vsVr: 0,

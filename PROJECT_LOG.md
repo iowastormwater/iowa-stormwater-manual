@@ -44,6 +44,12 @@ Updated at the end of every session.
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
 
+## 2026-12-15: practice retention on detention
+
+- `practice_credit_detention_max_yr` = 10 (proposed); `TR55.Detention.practiceCreditFor`, `G.practiceKeptCf`
+  (retaining practices, drawdown within the maximum). Peak check and planned basin check. Assumptions tab drop-down.
+  Example unchanged. Committee-review row. Tests 229/229.
+
 ## 2026-12-15: large storms and safety
 
 - `js/guided-safety.js`: per outlet, where water is held (volume, watershed inches, depth, drawdown), 500-year peak,

@@ -346,7 +346,7 @@ For each storm, the storage needed to bring the post-development peak down to th
 
 \[ r = \frac{q_o}{q_i} \ (\text{limited to } 0 \text{ to } 0.9) \qquad \frac{V_s}{V_r} = C_0 + C_1 r + C_2 r^2 + C_3 r^3 \]
 
-\[ V_{storage} = \text{round}_{100}\big(\tfrac{V_s}{V_r} \times V_r \times SF - V_{trees}\big) \]
+\[ V_{storage} = \text{round}_{100}\big(\tfrac{V_s}{V_r} \times V_r \times SF - V_{trees} - V_{kept}\big) \]
 
 | Variable | Meaning | Value or units |
 | --- | --- | --- |
@@ -356,6 +356,7 @@ For each storm, the storage needed to bring the post-development peak down to th
 | \(C_0 \ldots C_3\), Type II, III, MSE3, MSE4 | {{ v('db_vsvr_a', 'value') }}, −{{ v('db_vsvr_b', 'value') }}, {{ v('db_vsvr_c', 'value') }}, −{{ v('db_vsvr_d', 'value') }} | register (9.02) |
 | \(C_0 \ldots C_3\), Type I and IA | 0.660, −1.76, 1.96, −0.730 | TR-55 Chapter 6 |
 | \(SF\) | safety factor | {{ v('detention_storage_fs') }} |
+| \(V_{kept}\) | volume kept by practices that soak in or reuse water (credited retained volume; none for a practice whose drawdown is longer than {{ v('cpv_drawdown_max_hr') }}), in storms up to the {{ v('practice_credit_detention_max_yr') }} storm only (*proposed*, lead 2026-12-15: conservative; they are taken as full in larger storms). Practices that drain through an underdrain or outlet get none | cf |
 | \(V_{trees}\) | tree credit, in storms up to the {{ v('tree_credit_detention_max_yr') }} storm only; none in the 100-year and larger storms (*proposed*, lead 2026-12-15: the canopy fills early in a large storm, so err on the conservative side). Woods kept, prairie and restored soil still lower the curve number in every storm | cf |
 
 No storage is needed when \(q_i \le q_o\). MSE3 and MSE4 have no published coefficients, so they use the Type II set.
@@ -1023,6 +1024,7 @@ groups are in quotes.
 | Minimum treatment (note only) | {{ v('treatment_min_pct_wqv') }} | Methods card | 9.12; 7.04; IDALS spreadsheets | Manual value (C-062) |
 | Detention storage coefficients, Type II | {{ v('db_vsvr_a', 'value') }}, −{{ v('db_vsvr_b', 'value') }}, {{ v('db_vsvr_c', 'value') }}, −{{ v('db_vsvr_d', 'value') }} | "Detention Storage Coefficients" | 9.02; TR-55 Ch. 6 | Manual value |
 | Detention safety factor | {{ v('detention_storage_fs') }} | "Detention Storage Coefficients" | 9.02 | Manual value (C-024) |
+| Largest storm with practice retention on detention storage | {{ v('practice_credit_detention_max_yr') }} | "Detention Storage Coefficients" | Lead decision 2026-12-15 | Proposed |
 | Largest storm with the tree credit on detention storage | {{ v('tree_credit_detention_max_yr') }} | "Detention Storage Coefficients" | Lead decision 2026-12-15 | Proposed |
 | Peak rate factor | {{ v('peak_rate_factor', 'value') }} | fixed | 2.06; NEH 630 | Manual value |
 | Built-in central Iowa rainfall, 1-, 2-, 10-, 100-yr | {{ v('rainfall_24hr_1yr_central_in') }}, {{ v('rainfall_24hr_2yr_central_in') }}, {{ v('rainfall_24hr_10yr_central_in') }}, {{ v('rainfall_24hr_100yr_central_in') }} | "Hydrology values from the manual" | 2.02; register | Manual value |
@@ -1102,6 +1104,8 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the tree credit on detention storage through the 50-year storm and none in the 100-year;
 - the practice design details: footprint × depth, the minimum rate, the drawdown estimate, the checklist rows and
   the report table, and the entries kept on save and reload;
+- practice retention on detention: the 10-year estimate drops by the volume kept and the 25- to 100-year
+  estimates do not change;
 - large storms and safety: the 500-year peak, drawdown and spillway flags, the overflow row, the wet-ground run and
   the four safety rows of the checklist;
 - the saved design file: compare lists the changed practice volume and the WQv status, the report has the changes
@@ -1116,7 +1120,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
   Compare.
 
-On 2026-12-15 the result was **228/228 tests passed**.
+On 2026-12-15 the result was **229/229 tests passed**.
 
 ## Related pages { #related-pages }
 

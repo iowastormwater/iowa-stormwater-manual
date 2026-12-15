@@ -487,7 +487,9 @@ TR55.CONFIG = {
   // Required detention storage is multiplied by this and rounded to 100 cf.
   detentionSafetyFactor: 1.15,
   // Tree credit subtracted from detention storage only up to this storm (yr); none in the 100-yr and larger.
-  treeCreditDetentionMaxYr: 50
+  treeCreditDetentionMaxYr: 50,
+  // Practices that soak in or reuse water reduce detention storage only up to this storm (yr).
+  practiceCreditDetentionMaxYr: 10
 };
 
 // ---------------------------------------------------------------------------

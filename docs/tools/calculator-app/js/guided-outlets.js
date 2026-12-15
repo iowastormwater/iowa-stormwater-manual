@@ -156,6 +156,19 @@
    * design), rounded to 100 cf, as TR55.UI.detentionCf. rec = to the allowable rates; req = with rates
    * for the 5- to 100-yr storms no lower than the existing 5-yr peak and off-site flow passed through.
    */
+  /**
+   * Volume kept by practices that soak in or reuse water (credited retained volume), for the detention credit. A
+   * practice with a drawdown time (entered or estimated) longer than the maximum gets none.
+   */
+  G.practiceKeptCf = function (des) {
+    var maxD = (function () { var it = TR55.Manual.values.cpv_drawdown_max_hr; var v = it ? parseFloat(it.value) : NaN; return isFinite(v) ? v : 72; })();
+    return ((des.acct && des.acct.practices) || []).reduce(function (t, r) {
+      if (!r.retains || !(r.retained > 0)) return t;
+      var dd = G.practiceDrawdown ? G.practiceDrawdown(r.detail) : null;
+      return dd && dd.hr > maxD + 0.05 ? t : t + r.retained;
+    }, 0);
+  };
+
   G.peakCheck = function (run, rates, ot, off) {
     var pre = run.entries[0], conv = run.entries[1], des = run.entries[2];
     var sf = TR55.CONFIG.detentionSafetyFactor || 1;
@@ -166,12 +179,13 @@
     var e5 = pre.res.periods['5-yr'], exist5 = e5 ? e5.qp : null;
     var detain = ot.offMode === 'detain' && !!off;
     var tree = des.treeCreditCf || 0;
+    var kept = G.practiceKeptCf(des);
     var storms = [];
     G.OUTLET_STORMS.forEach(function (rp) {
       var pd = des.res.periods[rp], pc = conv.res.periods[rp], pe = pre.res.periods[rp];
       if (!pd || !pc) return;
       var b = rates[rp];
-      var treeRp = TR55.Detention.treeCreditFor(rp, tree);
+      var treeRp = TR55.Detention.treeCreditFor(rp, tree) + TR55.Detention.practiceCreditFor(rp, kept);
       var op = off ? off.res.periods[rp] : null, oq = op ? op.qp : 0, ov = op ? op.vol.cubicFeet : 0;
       var law = G.LAW_STORMS.indexOf(rp) >= 0 && exist5 !== null;
       var checked = b !== null && b !== undefined;
@@ -209,7 +223,10 @@
     if (!C || !(ot.planVol > 0) && !hasRate) return null;
     var des = R.run.entries[2], type = des.params.stormType;
     var sf = TR55.CONFIG.detentionSafetyFactor || 1, tree = des.treeCreditCf || 0;
-    var need = function (qi, qo, v, rp) { return TR55.Detention.requiredStorage(qi, qo, v, type).storageCubicFeet * sf - TR55.Detention.treeCreditFor(rp, tree); };
+    var kept = G.practiceKeptCf(des);
+    var need = function (qi, qo, v, rp) {
+      return TR55.Detention.requiredStorage(qi, qo, v, type).storageCubicFeet * sf - TR55.Detention.treeCreditFor(rp, tree) - TR55.Detention.practiceCreditFor(rp, kept);
+    };
     var P = { vol: ot.planVol || 0, storms: [], over: [], srOnly: [], est: false, small: [] };
     C.storms.forEach(function (s) {
       if (s.allow === null) return;

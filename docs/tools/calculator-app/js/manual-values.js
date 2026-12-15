@@ -89,6 +89,7 @@ TR55.Manual.MAP = [
   { id: 'time_step_small_min', use: 'Hydrograph time step for drainage areas under 10 ac', paths: [['hydrology', 'timeStepSmallMin']] },
   { id: 'time_step_large_min', use: 'Largest hydrograph time step for drainage areas of 10 ac or more', paths: [['hydrology', 'timeStepLargeMin']] },
   { id: 'detention_storage_fs', use: 'Safety factor on the detention storage estimate', paths: [['detentionSafetyFactor']] },
+  { id: 'practice_credit_detention_max_yr', use: 'Largest storm with practice retention subtracted from detention storage', paths: [['practiceCreditDetentionMaxYr']] },
   { id: 'tree_credit_detention_max_yr', use: 'Largest storm with the tree credit subtracted from detention storage', paths: [['treeCreditDetentionMaxYr']] },
   { id: 'db_vsvr_a', use: 'Detention storage curve (Type II shapes): constant a', coeff: 'C0', sign: 1 },
   { id: 'db_vsvr_b', use: 'Detention storage curve (Type II shapes): coefficient b', coeff: 'C1', sign: -1 },

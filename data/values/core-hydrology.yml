@@ -312,6 +312,16 @@
   source: 9.02 (2019); 9.08 (2021); 9.10 (2019)
   notes: Placeholder from the newest current section; see C-024. Permeable pavement workbooks use 1.2.
 
+- id: practice_credit_detention_max_yr
+  name: Largest storm in which practices that soak in or reuse water reduce the detention storage estimate
+  group: Detention storage
+  value: 10
+  units: yr
+  status: proposed
+  applies_to: ['9.2']
+  source: Lead decision 2026-12-15 (calculator; conservative)
+  notes: Only practices that keep water (infiltration or reuse) count, by the volume they retain, and only if they drain within the maximum drawdown time. In the 25- to 100-year storms they are taken as full, as after back-to-back storms. Practices that drain through an underdrain or outlet get no detention credit.
+
 - id: tree_credit_detention_max_yr
   name: Largest storm in which the tree credit is subtracted from the detention storage estimate
   group: Detention storage

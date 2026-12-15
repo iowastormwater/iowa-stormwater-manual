@@ -1330,7 +1330,7 @@ TR55.UI.detentionCf = function (e, refPeriod, rp) {
   if (!p || !refPeriod) return 0;
   var sf = TR55.CONFIG.detentionSafetyFactor || 1;
   var det = TR55.Detention.requiredStorage(p.qp, refPeriod.qp, p.vol.cubicFeet, e.params.stormType);
-  var netCf = Math.max(0, det.storageCubicFeet * sf - (e.treeCreditCf || 0));
+  var netCf = Math.max(0, det.storageCubicFeet * sf - TR55.Detention.treeCreditFor(rp, e.treeCreditCf));
   return Math.round(netCf / 100) * 100;
 };
 
@@ -2365,7 +2365,11 @@ TR55.UI.buildAssumptionsPanel = function () {
     'TR-55 Chapter 6 prints 0.682 for C0 and the calculator uses the manual&rsquo;s 0.683. Type I / IA follow TR-55.</p>' +
     '<div class="form-row"><div class="form-group" style="max-width:240px"><label>Safety factor (ISWMM = 1.15)</label>' +
     num('cfg-det-sf', c.detentionSafetyFactor, '0.05') +
-    '<div class="hint">Required storage is multiplied by this and rounded to 100 cf. Set 1 to disable.</div></div></div>' +
+    '<div class="hint">Required storage is multiplied by this and rounded to 100 cf. Set 1 to disable.</div></div>' +
+    '<div class="form-group" style="max-width:280px"><label>Tree credit on storage up to the storm of (yr)</label>' +
+    '<select id="cfg-det-treeyr">' + [0, 2, 5, 10, 25, 50, 100].map(function (y) {
+      return '<option value="' + y + '"' + (y === (c.treeCreditDetentionMaxYr || 0) ? ' selected' : '') + '>' + (y ? y + '-yr' : 'Every storm') + '</option>'; }).join('') + '</select>' +
+    '<div class="hint">Proposed: 50-yr (lead 2026-12-15). No tree credit on detention storage in larger storms.</div></div></div>' +
     '<h4>Type II / III</h4><div class="form-row">' +
     '<div class="form-group"><label>C0</label>' + num('cfg-d2-c0', d2.C0) + '</div>' +
     '<div class="form-group"><label>C1</label>' + num('cfg-d2-c1', d2.C1) + '</div>' +
@@ -2620,6 +2624,7 @@ TR55.UI.applyAssumptions = function () {
     c.detentionStorageCoeff[k] = { C0: g('cfg-d1-c0'), C1: g('cfg-d1-c1'), C2: g('cfg-d1-c2'), C3: g('cfg-d1-c3') };
   });
   c.detentionSafetyFactor = g('cfg-det-sf');
+  if (document.getElementById('cfg-det-treeyr')) c.treeCreditDetentionMaxYr = parseInt(document.getElementById('cfg-det-treeyr').value, 10) || 0;
   var sfMax = g('cfg-hy-sheetmax');
   if (sfMax > 0) c.hydrology.sheetFlowMaxFt = Math.min(sfMax, TR55.SHEET_FLOW_TR55_MAX_FT);
   var sfEl = document.getElementById('cfg-hy-sheetmax');
@@ -3789,10 +3794,10 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     };
     var b40 = planRun(40000), b50 = planRun(50000);
     var qf40 = b40.req.filter(function (r) { return r.key === 'qf'; })[0], qf50 = b50.req.filter(function (r) { return r.key === 'qf'; })[0];
-    results.push({ name: 'Planned basin, storage only: 40,000 cf is 8,600 cf less than the 48,600 cf estimate and the estimated release is above the allowable release in the 50- and 100-yr storms; 50,000 cf meets',
-      pass: b40.P.short === 8600 && b40.P.over.join() === '50-yr,100-yr' && b40.P.storms.every(function (x) { return x.est; }) && qf40.status === 'short' &&
+    results.push({ name: 'Planned basin, storage only: 40,000 cf is 9,100 cf less than the 49,100 cf estimate and the estimated release is above the allowable release in the 50- and 100-yr storms; 50,000 cf meets',
+      pass: b40.P.short === 9100 && b40.P.over.join() === '50-yr,100-yr' && b40.P.storms.every(function (x) { return x.est; }) && qf40.status === 'short' &&
         b50.P.ok && qf50.status === 'ok' && /Planned basin meets/.test(qf50.text),
-      actual: b40.P.short, expected: 8600 });
+      actual: b40.P.short, expected: 9100 });
     var bR = planRun(30000, { '2-yr': 1.5, '5-yr': 5, '10-yr': 6.5, '25-yr': 11, '50-yr': 15, '100-yr': 20 });
     var stR = G.formState();
     G.fill(stR, { quiet: true });
@@ -3801,6 +3806,12 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
       pass: bR.P.ok && bR.P.srOnly.join() === '5-yr' && !bR.P.est && reR.planVol === 30000 && reR.planRates['100-yr'] === 20,
       actual: bR.P.srOnly.length, expected: 1 });
     G.loadExample({ quiet: true });
+    // Tree credit on detention storage: through the 50-yr storm only (lead 2026-12-15, tree_credit_detention_max_yr).
+    var exT2 = G.computeAll(G.read()).outlets[0].check.storms;
+    var s50 = exT2.filter(function (x) { return x.rp === '50-yr'; })[0], s100 = exT2.filter(function (x) { return x.rp === '100-yr'; })[0];
+    results.push({ name: 'Tree credit: subtracted from detention storage through the 50-yr storm, not in the 100-yr (example: 100-yr 49,100 cf, 50-yr 42,100 cf)',
+      pass: TR55.Detention.treeCreditFor('50-yr', 493) === 493 && TR55.Detention.treeCreditFor('100-yr', 493) === 0 && s100.store === 49100 && s50.store === 42100,
+      actual: s100.store, expected: 49100 });
     // Practice design details (step 5, optional): checks, checklist, report, save and reload.
     G.loadExample({ quiet: true });
     var pRows = document.querySelectorAll('#practices-gd tbody tr');

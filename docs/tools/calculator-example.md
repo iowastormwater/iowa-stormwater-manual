@@ -213,7 +213,7 @@ corridor is the same in all three.
 | 1-year peak flow | 6.7 cfs | 15.1 cfs | 7.9 cfs |
 | 10-year peak flow | 17.9 cfs | 32.0 cfs | 22.2 cfs |
 | 100-year peak flow | 36.8 cfs | 57.9 cfs | 46.7 cfs |
-| Detention storage to the allowable release | | 72,500 cf | 48,600 cf |
+| Detention storage to the allowable release | | 72,500 cf | 49,100 cf |
 
 **Water quality volume.** Runoff from the {{ v('wq_rainfall_in') }} storm that practices must capture and treat. Conventional
 development counts the 5.81 ac of compacted lawn as half impervious, so its effective impervious cover is 61%. This
@@ -259,22 +259,22 @@ reaches the outlet in 14.6 min instead of 29.3 min, so the peak of this design i
 | 10-yr | 6.67 cfs SR | 22.19 cfs | 28,900 cf |
 | 25-yr | 11.39 cfs SR | 30.95 cfs | 36,100 cf |
 | 50-yr | 15.80 cfs | 38.45 cfs | 42,100 cf |
-| 100-yr | 20.92 cfs | 46.70 cfs | 48,600 cf |
+| 100-yr | 20.92 cfs | 46.70 cfs | 49,100 cf |
 
 Detention is a TR-55 Chapter 6 screening estimate of the storage that brings the peak down to the allowable release,
-times the safety factor ({{ v('detention_storage_fs') }}), less the tree credit. For the 10-year storm: outflow ÷
+times the safety factor ({{ v('detention_storage_fs') }}), less the tree credit (storms up to the {{ v('tree_credit_detention_max_yr') }} storm only). For the 10-year storm: outflow ÷
 inflow = 6.67 ÷ 22.19 = 0.30, storage ÷ runoff = 0.38, 0.38 × 67,397 cf × 1.15 − 493 cf ≈ 28,900 cf. The 100-year
-storm governs: 48,600 cf (1.12 ac-ft), against 72,500 cf for conventional development. The overflow route must carry
+storm governs: 49,100 cf (1.13 ac-ft; no tree credit in the 100-year storm), against 72,500 cf for conventional development. The overflow route must carry
 the 100-year peak, 46.7 cfs.
 
 SR marks a rate that is strongly recommended, not required: the natural-condition rates for the 5- to 25-year
 storms are below the site's existing 5-year peak (13.58 cfs). Here the 100-year storm governs either way, so the
-detention to the required rates only is also 48,600 cf. [Method (screening estimate)](calculator-methods.md#detention) ·
+detention to the required rates only is also 49,100 cf. [Method (screening estimate)](calculator-methods.md#detention) ·
 [Outlets and allowable release](calculator-methods.md#outlets)
 
 **What this design still needs.** The summary ends with a list: 6,134 cf of WQv still to treat (about 4,090 sf of
 bioretention or 5,112 sf of infiltration trench), 7,839 cf of Rev still to keep, 25,233 cf of 1-year runoff to
-infiltrate or hold for 24 hours, about 48,600 cf of detention, and an overflow route for 46.7 cfs.
+infiltrate or hold for 24 hours, about 49,100 cf of detention, and an overflow route for 46.7 cfs.
 
 ## What the report and spreadsheet contain { #report-and-spreadsheet }
 
@@ -283,7 +283,7 @@ infiltrate or hold for 24 hours, about 48,600 cf of detention, and an overflow r
 - project name, location, applicant, engineer, stage, date and calculator version;
 - where the design stands on each of the Unified Sizing Criteria (here: Rev short by 7,839 cf, WQv short by
   6,134 cf, extended detention for 25,233 cf, detention about 28,900 cf for the 2- to 10-year storms (18,900 cf
-  required, the rest strongly recommended) and 48,600 cf for the 25- to 100-year storms, overflow route to show);
+  required, the rest strongly recommended) and 49,100 cf for the 25- to 100-year storms, overflow route to show);
 - values changed from the defaults (none for this example);
 - the construction and long-term checklist, one row for each credit claimed (restoration, natural areas kept,
   prairie, disconnection, trees, bioretention, detention);

@@ -341,7 +341,8 @@ The example site is 10 ac, so \(D = 2\) min. For this design, \(T_p = 1/60 + 0.6
 ## Detention storage estimate { #detention }
 
 For each storm, the storage needed to bring the post-development peak down to the outlet's allowable release
-([Outlets and allowable release](#outlets)), from the TR-55 Chapter 6 storage curve ([Estimating detention storage](../detention/storage-estimating.md#procedure)):
+([Outlets and allowable release](#outlets)), from the TR-55 Chapter 6 storage curve as given in 9.02, Equation
+9.02-3-1 ([Estimating detention storage](../detention/storage-estimating.md#procedure)):
 
 \[ r = \frac{q_o}{q_i} \ (\text{limited to } 0 \text{ to } 0.9) \qquad \frac{V_s}{V_r} = C_0 + C_1 r + C_2 r^2 + C_3 r^3 \]
 
@@ -355,7 +356,7 @@ For each storm, the storage needed to bring the post-development peak down to th
 | \(C_0 \ldots C_3\), Type II, III, MSE3, MSE4 | {{ v('db_vsvr_a', 'value') }}, −{{ v('db_vsvr_b', 'value') }}, {{ v('db_vsvr_c', 'value') }}, −{{ v('db_vsvr_d', 'value') }} | register (9.02) |
 | \(C_0 \ldots C_3\), Type I and IA | 0.660, −1.76, 1.96, −0.730 | TR-55 Chapter 6 |
 | \(SF\) | safety factor | {{ v('detention_storage_fs') }} |
-| \(V_{trees}\) | tree credit | cf |
+| \(V_{trees}\) | tree credit, in storms up to the {{ v('tree_credit_detention_max_yr') }} storm only; none in the 100-year and larger storms (*proposed*, lead 2026-12-15: the canopy fills early in a large storm, so err on the conservative side). Woods kept, prairie and restored soil still lower the curve number in every storm | cf |
 
 No storage is needed when \(q_i \le q_o\). MSE3 and MSE4 have no published coefficients, so they use the Type II set.
 
@@ -363,7 +364,7 @@ Example (10-acre, this design, 10-year, natural condition): \(r = 6.67 / 22.19 =
 \(V_s/V_r = 0.683 - 1.43(0.301) + 1.64(0.301)^2 - 0.804(0.301)^3 = 0.379\);
 \(0.379 \times 67{,}397 = 25{,}570\) cf; \(\times 1.15 = 29{,}410\) cf; less 493 cf of tree credit, rounded:
 28,900 cf. Conventional: 51,000 cf. The largest storage over the 2- to 100-year storms is the estimate shown
-(48,600 cf, the 100-year storm).
+(49,100 cf, the 100-year storm, with no tree credit).
 
 !!! note "Detention constant: 0.683"
 
@@ -378,7 +379,9 @@ Example (10-acre, this design, 10-year, natural condition): \(r = 6.67 / 22.19 =
       ([Allowable release rates](../hydrology/unified-sizing-criteria.md#allowable-release-rates)). Check the local
       rule.
     - **Trees.** Subtracting the tree credit from detention storage is an ISWEP calculator method; no manual section
-      gives it.
+      gives it. The calculator subtracts it in the 2- to {{ v('tree_credit_detention_max_yr') }} storms only, not in the
+      100-year and larger storms (*proposed*, lead 2026-12-15), because the canopy fills early in a large storm.
+      The safety factor applies before the tree credit is subtracted.
     - The safety factor is under committee review ([C-024](../reference/contradictions.md#c-024)).
     - Use care: this is a screening estimate for each outlet. Size the basin by routing the storms through the
       outlet, and check which storms and release rates the local rule requires.
@@ -455,7 +458,7 @@ status for each storm.
 | Entered | Release used for each storm |
 | --- | --- |
 | Routed release for the storm | The release entered |
-| Storage only | Screening estimate: the [storage curve](#detention) solved for the outflow that the storage gives, \(V_s = (V_{planned} + V_{trees}) / SF\). Marked "est." |
+| Storage only | Screening estimate: the [storage curve](#detention) solved for the outflow that the storage gives, \(V_s = (V_{planned} + V_{trees}) / SF\), with \(V_{trees}\) only in the 2- to 50-year storms. Marked "est." |
 
 The estimate stays within the curve's range, \(r\) = 0.1 to 0.9. Storage that holds more than the curve needs at
 \(r\) = 0.1 shows "≤" that release. Storage too small for \(r\) = 0.9 shows "n/a". Off-site flow passed through
@@ -470,7 +473,7 @@ When every outlet that needs detention has a planned basin, the overbank (2- to 
 the needs list says whether the basin meets.
 
 Example (10-acre example, storage only): 40,000 cf meets the allowable release in the 2- to 25-year storms, but the
-estimated 50-year release is 17.09 cfs against 15.80 cfs, and the storage is 8,600 cf less than the 48,600 cf
+estimated 50-year release is 17.09 cfs against 15.80 cfs, and the storage is 9,100 cf less than the 49,100 cf
 estimate. 50,000 cf meets every storm.
 
 ## Review summary and checklist { #review-summary }
@@ -749,7 +752,8 @@ deciduous tree and {{ v('sd_tree_flat_evergreen_cf') }} per new evergreen, any s
 **Preserved trees** (both methods, *proposed*): {{ v('sd_tree_flat_preserved_cf') }} per tree outside the kept
 woods.
 
-The tree credit counts toward the WQv and the Rev, and is subtracted from the detention storage estimate.
+The tree credit counts toward the WQv and the Rev, and is subtracted from the detention storage estimate in the 2- to
+50-year storms only ([detention](#detention)).
 
 Example (hand): 10 medium deciduous trees and 4 medium conifers, plus 6 preserved trees. Canopy method:
 \(10 \times 0.14/12 \times 490 + 4 \times 0.40/12 \times 490 = 57.2 + 65.3 = 122.5\) cf, plus \(6 \times 20 = 120\)
@@ -956,6 +960,7 @@ groups are in quotes.
 | Minimum treatment (note only) | {{ v('treatment_min_pct_wqv') }} | Methods card | 9.12; 7.04; IDALS spreadsheets | Manual value (C-062) |
 | Detention storage coefficients, Type II | {{ v('db_vsvr_a', 'value') }}, −{{ v('db_vsvr_b', 'value') }}, {{ v('db_vsvr_c', 'value') }}, −{{ v('db_vsvr_d', 'value') }} | "Detention Storage Coefficients" | 9.02; TR-55 Ch. 6 | Manual value |
 | Detention safety factor | {{ v('detention_storage_fs') }} | "Detention Storage Coefficients" | 9.02 | Manual value (C-024) |
+| Largest storm with the tree credit on detention storage | {{ v('tree_credit_detention_max_yr') }} | "Detention Storage Coefficients" | Lead decision 2026-12-15 | Proposed |
 | Peak rate factor | {{ v('peak_rate_factor', 'value') }} | fixed | 2.06; NEH 630 | Manual value |
 | Built-in central Iowa rainfall, 1-, 2-, 10-, 100-yr | {{ v('rainfall_24hr_1yr_central_in') }}, {{ v('rainfall_24hr_2yr_central_in') }}, {{ v('rainfall_24hr_10yr_central_in') }}, {{ v('rainfall_24hr_100yr_central_in') }} | "Hydrology values from the manual" | 2.02; register | Manual value |
 | Minimum Tc | {{ v('tc_min_min') }} | "Hydrology values from the manual" | register `tc_min_min` | Manual value (C-011) |
@@ -1031,6 +1036,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
   the strongly recommended marking, off-site flow passed through or detained, the split of areas, practices and trees
   between two outlets, the summary rows, the example's single outlet, adding an outlet and removing one;
 - the wet pond pool credited at half (pool ≥ 2 × WQv) and a constructed wetland pool in full;
+- the tree credit on detention storage through the 50-year storm and none in the 100-year;
 - the practice design details: footprint × depth, the minimum rate, the drawdown estimate, the checklist rows and
   the report table, and the entries kept on save and reload;
 - the planned basin check: storage only (40,000 cf short, 50,000 cf meets), routed releases with a rate that meets
@@ -1043,7 +1049,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
   Compare.
 
-On 2026-12-15 the result was **225/225 tests passed**.
+On 2026-12-15 the result was **226/226 tests passed**.
 
 ## Related pages { #related-pages }
 

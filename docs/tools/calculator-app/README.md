@@ -292,7 +292,7 @@ outputs").
   right-of-way out first.
 - Results (default methods): WQv 27,163 cf conventional, 15,933 cf this design; 11,432 cf left after site design;
   5,974 cf still to treat; Rev to keep 7,839 cf after site design, 7,679 cf after practices; curve numbers 76.3, 84.4,
-  73.9; 10-year detention 29,000 and 13,000 cf (before outlets; since 2026-12-15 the detention estimate is to the allowable release at each outlet: 72,500 and 48,600 cf). Every step and result is explained on the manual page
+  73.9; 10-year detention 29,000 and 13,000 cf (before outlets; since 2026-12-15 the detention estimate is to the allowable release at each outlet: 72,500 and 49,100 cf). Every step and result is explained on the manual page
   `docs/tools/calculator-example.md` (Calculator worked example, `tools/calculator-example/`), linked beside the Load
   example button.
 - **Clear** (`G.fill` with `resetWalks`) now also resets the Tc walk-throughs (`G.resetTcWalks`), the driveway area,
@@ -486,7 +486,7 @@ routing is left for later.
 - Detention in the summary now compares with the allowable release (natural condition by default), not the
   Existing scenario. The Advanced tab still compares with its Pre-Development card.
 - Example: one outlet, no off-site flow (lead, 2026-12-15: keep the example simple). WQv and Rev unchanged;
-  detention 48,600 cf (conventional 72,500 cf). Two-outlet and off-site cases are covered by the tests.
+  detention 49,100 cf (conventional 72,500 cf; 48,600 before the tree credit was dropped for the 100-yr storm). Two-outlet and off-site cases are covered by the tests.
 - Planned basin (`planVol`, `planRates`): `G.planCheck(R)` gives the release for each storm (entered, or solved
   from the storage with `TR55.Detention.requiredStorage` by bisection, r = 0.1 to 0.9) and a status (ok, sr,
   over); `G.planVerdict(P, storms)` gives the text used in the requirement table and the needs list.

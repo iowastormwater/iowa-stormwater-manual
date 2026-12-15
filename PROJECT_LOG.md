@@ -44,6 +44,12 @@ Updated at the end of every session.
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
 
+## 2026-12-15: tree credit and large storms
+
+- Lead: don't credit trees too heavily in large storms; keep the credit through the 50-yr. New register value
+  `tree_credit_detention_max_yr` = 50 (proposed); `TR55.Detention.treeCreditFor`. Applies to the outlet tables,
+  planned basin check and Advanced tab detention. Example detention 48,600 -> 49,100 cf. Tests 226/226.
+
 ## 2026-12-15: practice design details
 
 - Step 5 practice rows: collapsed "Design details" (footprint, storage depth, underdrain, infiltration rate and

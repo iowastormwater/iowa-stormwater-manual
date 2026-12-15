@@ -312,6 +312,16 @@
   source: 9.02 (2019); 9.08 (2021); 9.10 (2019)
   notes: Placeholder from the newest current section; see C-024. Permeable pavement workbooks use 1.2.
 
+- id: tree_credit_detention_max_yr
+  name: Largest storm in which the tree credit is subtracted from the detention storage estimate
+  group: Detention storage
+  value: 50
+  units: yr
+  status: proposed
+  applies_to: ['9.2']
+  source: Lead decision 2026-12-15 (calculator; err on the conservative side in large storms)
+  notes: Tree canopy holds a fixed volume that fills early in a large storm, so the 100-year and larger storms get no tree credit on detention storage (credit kept through the 50-year storm). Woods kept, prairie and restored soil still lower the curve number in every storm.
+
 - id: downstream_ten_pct
   name: Downstream analysis extends to the point where the site is this share of the drainage area
   group: Downstream assessment

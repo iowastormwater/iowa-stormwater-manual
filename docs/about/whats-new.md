@@ -2,6 +2,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-15 | Calculator: no tree credit on detention storage in the 100-year and larger storms (kept through the 50-year storm). The 10-acre example's detention estimate is now 49,100 cf ([how it works](../tools/calculator-methods.md#detention)). |
 | 2026-12-15 | Calculator: design details for each practice (footprint, storage depth, underdrain, infiltration rate and its source, drawdown time, pretreatment, who maintains it). They are checked (volume fits, minimum rate, drawdown time), printed in the report and spreadsheet, and used in the construction and long-term checklist ([how it works](../tools/calculator-methods.md#practice-details)). |
 | 2026-12-15 | Calculator: planned detention basin check. Enter the storage and, if known, the routed peak releases for an outlet; the summary and report show, storm by storm, whether the release meets the allowable release, and how the storage compares with the screening estimate ([how it works](../tools/calculator-methods.md#planned-basin)). The 10-acre example has one outlet again, with no off-site flow. |
 | 2026-12-15 | Calculator: the summary and report open with where the design stands on each of the Unified Sizing Criteria (meets, short by, or show on the plans). Optional project information (location, applicant, engineer, plan stage) for a submittal. The report lists values changed from the defaults and a construction and long-term checklist with one row for each credit claimed ([how it works](../tools/calculator-methods.md#review-summary)). |

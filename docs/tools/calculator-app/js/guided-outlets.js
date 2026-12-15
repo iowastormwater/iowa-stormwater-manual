@@ -171,6 +171,7 @@
       var pd = des.res.periods[rp], pc = conv.res.periods[rp], pe = pre.res.periods[rp];
       if (!pd || !pc) return;
       var b = rates[rp];
+      var treeRp = TR55.Detention.treeCreditFor(rp, tree);
       var op = off ? off.res.periods[rp] : null, oq = op ? op.qp : 0, ov = op ? op.vol.cubicFeet : 0;
       var law = G.LAW_STORMS.indexOf(rp) >= 0 && exist5 !== null;
       var checked = b !== null && b !== undefined;
@@ -180,8 +181,8 @@
         srRate: checked && law && b < exist5 - 0.005, srOff: checked && detain && oq > 0,
         qConv: pc.qp, qDes: pd.qp, atOutlet: pd.qp + oq, volDes: pd.vol.cubicFeet,
         over: checked && pd.qp + (detain ? oq : 0) > b + 0.005,
-        store: !checked ? null : detain ? S(pd.qp + oq, b, pd.vol.cubicFeet + ov, des, tree) : S(pd.qp, b, pd.vol.cubicFeet, des, tree),
-        storeReq: !checked ? null : S(pd.qp, reqOn, pd.vol.cubicFeet, des, tree),
+        store: !checked ? null : detain ? S(pd.qp + oq, b, pd.vol.cubicFeet + ov, des, treeRp) : S(pd.qp, b, pd.vol.cubicFeet, des, treeRp),
+        storeReq: !checked ? null : S(pd.qp, reqOn, pd.vol.cubicFeet, des, treeRp),
         storeConv: !checked ? null : detain ? S(pc.qp + oq, b, pc.vol.cubicFeet + ov, conv, 0) : S(pc.qp, b, pc.vol.cubicFeet, conv, 0) };
       storms.push(x);
     });
@@ -198,7 +199,7 @@
   /**
    * Planned detention basin (optional, each outlet): storage entered, and the peak release at the outlet from a
    * routed design for any storm. A storm with no release entered gets a screening estimate: the TR-55 Ch. 6 curve
-   * solved for the outflow that the storage gives (storage + tree credit, ÷ safety factor). Release at the outlet
+   * solved for the outflow that the storage gives (storage + tree credit up to the 50-yr storm, ÷ safety factor). Release at the outlet
    * includes off-site flow passed through. Estimates are kept within r = 0.1 to 0.9. Status for each storm: ok (at or below the allowable release), sr (at or
    * below the required rate only), over. Returns null when nothing is entered.
    */
@@ -208,7 +209,7 @@
     if (!C || !(ot.planVol > 0) && !hasRate) return null;
     var des = R.run.entries[2], type = des.params.stormType;
     var sf = TR55.CONFIG.detentionSafetyFactor || 1, tree = des.treeCreditCf || 0;
-    var need = function (qi, qo, v) { return TR55.Detention.requiredStorage(qi, qo, v, type).storageCubicFeet * sf - tree; };
+    var need = function (qi, qo, v, rp) { return TR55.Detention.requiredStorage(qi, qo, v, type).storageCubicFeet * sf - TR55.Detention.treeCreditFor(rp, tree); };
     var P = { vol: ot.planVol || 0, storms: [], over: [], srOnly: [], est: false, small: [] };
     C.storms.forEach(function (s) {
       if (s.allow === null) return;
@@ -220,11 +221,11 @@
         x.est = true; P.est = true;
         var qo;
         // Below r = 0.1 the curve is outside its range: report "at most 10% of the peak".
-        if (need(qi, 0.1 * qi, v) <= P.vol) { qo = 0.1 * qi; x.atMost = true; }
-        else if (need(qi, 0.9 * qi, v) > P.vol) { qo = qi; x.small = true; P.small.push(s.rp); }
+        if (need(qi, 0.1 * qi, v, s.rp) <= P.vol) { qo = 0.1 * qi; x.atMost = true; }
+        else if (need(qi, 0.9 * qi, v, s.rp) > P.vol) { qo = qi; x.small = true; P.small.push(s.rp); }
         else {
           var lo = 0.1 * qi, hi = 0.9 * qi;
-          for (var i = 0; i < 50; i++) { var mid = (lo + hi) / 2; if (need(qi, mid, v) > P.vol) lo = mid; else hi = mid; }
+          for (var i = 0; i < 50; i++) { var mid = (lo + hi) / 2; if (need(qi, mid, v, s.rp) > P.vol) lo = mid; else hi = mid; }
           qo = hi;
         }
         x.rel = qo + pass;
@@ -622,7 +623,7 @@
     if (outs.length > 1 && T.ok) h += '<p><strong>All outlets:</strong> detention about ' + f(T.storage) + ' cf (conventional ' + f(T.storageConv) + ' cf)' +
       (T.storage > T.storageReq ? '; to the required rates only, ' + f(T.storageReq) + ' cf' : '') + '.</p>';
     h += '<p class="hint">Screening estimates (TR-55 Ch. 6 storage, safety factor ' + f(TR55.CONFIG.detentionSafetyFactor || 1, 2) +
-      ', less the tree credit). Confirm with a routed design. ' + G.how('outlets', 'estimate') + '</p>';
+      ', less the tree credit up to the ' + (TR55.CONFIG.treeCreditDetentionMaxYr || 50) + '-year storm). Confirm with a routed design. ' + G.how('outlets', 'estimate') + '</p>';
     h += '<h4>What this design still needs</h4><ul class="gd-inputs">' + G.needsList(inp, out).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
     if (inp.wqModel) h += '<p>Water quality also shown by ' + esc(inp.wqModel) + (inp.wqResult ? ': ' + esc(inp.wqResult) : '') + ' (attached; for the city or county to confirm).</p>';
     return h + '</section>';

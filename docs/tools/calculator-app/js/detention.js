@@ -20,6 +20,12 @@ TR55.Detention = {};
  * @param {string} stormType    'I' | 'IA' | 'II' | 'III'
  * @returns {Object} { needed, ratioQ, vsVr, storageCubicFeet, storageAcreFeet }
  */
+/** Tree credit (cf) subtracted from detention storage for storm rp: none above CONFIG.treeCreditDetentionMaxYr. */
+TR55.Detention.treeCreditFor = function (rp, treeCf) {
+  var max = TR55.CONFIG.treeCreditDetentionMaxYr;
+  return max > 0 && parseInt(rp, 10) > max ? 0 : (treeCf || 0);
+};
+
 TR55.Detention.requiredStorage = function (qiCfs, qoCfs, vrCubicFeet, stormType) {
   var none = {
     needed: false, ratioQ: null, vsVr: 0,

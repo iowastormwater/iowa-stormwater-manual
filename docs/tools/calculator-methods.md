@@ -941,7 +941,7 @@ reuses it) and which practice it drains to. Practices are taken upstream first. 
 
 \[ \text{credit}_i = \min(V_i,\ \text{remaining}_i) \qquad \text{pretreatment: credit}_i \le \tfrac{ {{ v('pretreat_credit_cap_pct_wqv', 'value') }} }{100}\, WQv_i \]
 
-- **Retains volume?** Yes when the water soaks into the ground (no underdrain) or is reused. No when an underdrain
+- <span id="retains-volume"></span>**Retains volume?** Yes when the water soaks into the ground (no underdrain) or is reused. No when an underdrain
   or outlet releases the treated water (filter and discharge). Only a Yes practice counts toward the Rev, and in the
   [city check](#city-check) only Yes practices count as infiltration.
 - **Stone below a raised underdrain** ([internal water storage](../filtration/bioretention.md#6-bioretention-cell-design-option-internal-water-storage)):
@@ -954,9 +954,10 @@ reuses it) and which practice it drains to. Practices are taken upstream first. 
 - If a practice that keeps water (with what is kept upstream) holds the full Rev of its area
   (\(0.95 \times I_i/100 \times A_i\ (\text{ac}) \times 43{,}560\ \text{sf/ac} \times d\ (\text{in}) / 12\ \text{in/ft}\)), its credit is the whole remaining WQv.
 - A practice that treats less than {{ v('treatment_min_pct_wqv') }} of its WQv gets a note. It is still credited.
-- Pretreatment cap: 5.01 ([Pretreatment](../pretreatment/index.md#how-credit-works)); sections disagree
+- <span id="pretreatment-cap"></span>**Pretreatment** practices (forebays, filter strips, grass channels and similar):
+  credit no more than the cap above. Cap: 5.01 ([Pretreatment](../pretreatment/index.md#how-credit-works)); sections disagree
   ([C-060](../reference/contradictions.md#c-060)).
-- **Wet ponds.** The volume entered is the permanent pool. The pool must be at least
+- <span id="wet-pond-credit"></span>**Wet ponds and constructed wetlands.** The volume entered is the permanent pool. The pool must be at least
   {{ v('pond_pool_wqv_multiple', 'value') }} × the WQv it treats ([Wet ponds](../detention/wet-ponds.md); register
   `pond_pool_wqv_multiple`), so \(V_i\) above is the pool ÷ {{ v('pond_pool_wqv_multiple', 'value') }}. The pool
   treats by displacement and settling: each storm pushes out water that has already settled. It is not empty

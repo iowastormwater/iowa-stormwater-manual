@@ -49,6 +49,14 @@ Updated at the end of every session.
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
 
+## 2026-12-15: method links land on the explanation
+
+- Each practice row has "How it is credited" next to "Manual page", linking to that type's explanation on the
+  methods page (wet ponds and wetlands, pretreatment, lot practices, or practices accounting); new inline anchors
+  `retains-volume`, `pretreatment-cap`, `wet-pond-credit` with scroll margin under the sticky header. The methods
+  page returns to the anchor after the equations render (unless the reader has scrolled). All calculator method
+  links checked against the page's anchors.
+
 ## 2026-12-15: channel protection credit
 
 - Lead: credit tree and disconnection storage toward channel protection, stated clearly, with an on/off switch.

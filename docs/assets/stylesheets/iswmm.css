@@ -205,3 +205,6 @@
   .md-typeset table.tmp-grid tr { break-inside: avoid; }
   .md-typeset .tmp-form h4 { break-after: avoid; }
 }
+
+/* Inline anchors (calculator "How it's credited" links) stop below the sticky header, like headings. */
+.md-typeset span[id] { scroll-margin-top: 5rem; }

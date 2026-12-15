@@ -332,6 +332,13 @@ TR55.UI.readPracticeDetail = function (tr) {
   return null;
 };
 
+// Where the methods page explains how a practice type is credited.
+TR55.UI.practiceMethodHref = function (type) {
+  var t = TR55.practiceType(type) || {};
+  var a = /^(wet-pond|wetland)$/.test(type) ? 'wet-pond-credit' : type === 'rwh' ? 'lot-practices' : t.pretreatment ? 'pretreatment-cap' : 'practices';
+  return '../calculator-methods/#' + a;
+};
+
 // Add a practice row. `opts` (optional): { type, area, impPct, volume, retains, drainsTo, outlet, detail }
 TR55.UI.addPractice = function (scenario, opts) {
   opts = opts || {};
@@ -347,6 +354,7 @@ TR55.UI.addPractice = function (scenario, opts) {
     '<td class="pr-num"></td>' +
     '<td><select class="pr-type">' + TR55.UI.buildPracticeTypeOptions(type) + '</select>' +
       '<a class="pr-link" href="' + t.url + '" target="_top">Manual page</a>' +
+      ' <span class="hint">·</span> <a class="pr-how" href="' + TR55.UI.practiceMethodHref(type) + '" target="_top">How it is credited</a>' +
       '<div class="hint pr-type-hint"' + (t.hint ? '' : ' hidden') + '>' + (t.hint || '') + '</div>' +
       (scenario === 'gd' ? '<label class="pr-outlet-wrap" hidden>Outlet <select class="pr-outlet" data-v="' + (parseInt(opts.outlet, 10) || 0) + '"></select></label>' +
         TR55.UI.practiceDetailHtml(opts.detail) : '') +
@@ -371,6 +379,7 @@ TR55.UI.addPractice = function (scenario, opts) {
     var tt = TR55.practiceType(typeSel.value);
     tr.querySelector('.pr-retains').value = tt.retains ? 'yes' : 'no';
     tr.querySelector('.pr-link').href = tt.url;
+    tr.querySelector('.pr-how').setAttribute('href', TR55.UI.practiceMethodHref(typeSel.value));
     tr.querySelector('.pr-type-hint').textContent = tt.hint || '';
     tr.querySelector('.pr-type-hint').hidden = !tt.hint;
   });

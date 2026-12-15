@@ -2,6 +2,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-15 | Calculator: each practice row has a "How it is credited" link that opens the methods page at that practice type's explanation. |
 | 2026-12-15 | Calculator: channel protection now counts tree interception and the water held in restored soil from disconnection (*proposed*; switch on the Assumptions tab). The 10-acre example's 1-year runoff to hold drops from 25,233 to 20,731 cf ([how it works](../tools/calculator-methods.md#channel-protection)). |
 | 2026-12-15 | Calculator layout: step 6 opens with the buttons and one summary for each requirement, from the amount required to what site design reduces, what practices treat or keep, and what remains ([how it works](../tools/calculator-methods.md#requirement-summaries)). All other results are in collapsed sections that open when they need attention. Step 1 groups the outlet settings under "Where the site drains"; long hints are shorter or collapsed. The printed report's first page uses the same summaries. |
 | 2026-12-15 | Disturbed or unknown soils: new section on [site evaluation](../infiltration/site-evaluation.md#disturbed-soils) (Web Soil Survey on graded or built-over land, records, field checks, assumed groups), a note on the curve number page, a [research summary](../site-design/soil-quality-restoration.md#research) on compaction and restoration, and three glossary terms (proposed additions). The calculator's soil group helper handles disturbed soil and marks assumed groups in the report. |

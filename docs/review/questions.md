@@ -168,3 +168,8 @@ proposed content until then. Each question has the default the draft would use.
 
 88. Winter cost calculator: compare salt, sand, labor and clean-out for two layouts, or add winter costs to the
     existing life-cycle cost calculator? Default: add winter costs to the [life-cycle cost](../planning/principles/cost.md) calculator.
+89. **City-wide or jurisdiction-wide model (future topic, lead 2026-12-15):** the calculator's saved design files could
+    be collected by a city or county to build a picture of the whole jurisdiction: an inventory of practices by
+    subwatershed, total storage upstream of each problem spot, the cumulative effect of many developments on a stream,
+    and inspection and maintenance tracking from the construction and long-term checklists. Ties to the map features
+    in question 66. Should the committee scope this, and who would keep the data?

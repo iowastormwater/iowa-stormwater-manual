@@ -21,6 +21,11 @@ Updated at the end of every session.
   values changed from the defaults, and the construction and long-term checklist are built.
   Built 2026-12-15 (scheduled build): saved design file and comparison, large-storm safety, practice retention on
   detention, where each outlet drains, disturbed soils, usability pass with requirement summaries. Next: lead review. Lead to review the outlets on the live site.
+- **Future topic: city-wide or jurisdiction-wide model** (lead 2026-12-15): built from saved design files
+  (practice inventory by subwatershed, total upstream storage, cumulative effects on streams, inspection and
+  maintenance tracking from the checklists). Ties to GIS question 66; question 89 for the committee. Still open on
+  the hydrology overview: explain USGS regression equations and StreamStats, link the current Iowa USGS report, and
+  the 10% point finder tool.
 - **Possible later step: routed results and routing.** No tool input needs a routed model; detention is the TR-55
   storage-chart estimate. Options later: (1) the engineer types in routed results (release, storage, freeboard per
   storm per basin) to fill the city table; (2) built-in routing of one basin per outlet (stage-storage from basin

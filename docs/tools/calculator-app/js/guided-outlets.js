@@ -41,7 +41,8 @@
 
   G.newOutlet = function (o) {
     var x = { name: '', tcPre: 0, tcPost: 0, basis: '', rates: {}, offAc: 0, offHsg: 'B', offCover: 'Cultivated — Straight row, good',
-              offTc: 0, offMode: 'pass', planVol: 0, planRates: {}, planDrawHr: 0, planSpillCfs: 0, planDamFt: 0, planPoolCf: 0 };
+              offTc: 0, offMode: 'pass', planVol: 0, planRates: {}, planDrawHr: 0, planSpillCfs: 0, planDamFt: 0, planPoolCf: 0,
+              recvType: '', recvSqmi: 0, impaired: false, pollutant: '' };
     for (var k in (o || {})) if (o[k] !== undefined) x[k] = o[k];
     x.rates = JSON.parse(JSON.stringify(x.rates || {}));
     x.planRates = JSON.parse(JSON.stringify(x.planRates || {}));
@@ -354,7 +355,9 @@
         offCover: oEl(k, 'offCover') ? oEl(k, 'offCover').value : '', offTc: val(oEl(k, 'offTc')),
         offMode: oEl(k, 'offMode') ? oEl(k, 'offMode').value : 'pass',
         planVol: val(oEl(k, 'planVol')), planDrawHr: val(oEl(k, 'planDrawHr')), planSpillCfs: val(oEl(k, 'planSpillCfs')),
-        planDamFt: val(oEl(k, 'planDamFt')), planPoolCf: val(oEl(k, 'planPoolCf'))
+        planDamFt: val(oEl(k, 'planDamFt')), planPoolCf: val(oEl(k, 'planPoolCf')),
+        recvType: oEl(k, 'recvType') ? oEl(k, 'recvType').value : '', recvSqmi: val(oEl(k, 'recvSqmi')),
+        impaired: !!(oEl(k, 'impaired') && oEl(k, 'impaired').checked), pollutant: oEl(k, 'pollutant') ? (oEl(k, 'pollutant').value || '').trim() : ''
       });
       G.OUTLET_STORMS.forEach(function (rp) {
         var el = oEl(k, 'rate-' + rp); if (el && el.value !== '') o.rates[rp] = parseFloat(el.value);
@@ -427,7 +430,7 @@
         '<div class="gd-grid"><div class="form-group"><label for="gdo-basis-' + k + '">Allowable release based on</label>' +
         '<select id="gdo-basis-' + k + '" data-o="' + k + '" data-ok="basis"' + (basis ? ' data-user="1"' : '') + '>' +
           basisOptions(basis || G.outletBasis(o, jur), jur) + '</select>' +
-        '<div class="hint gdo-basis-hint" data-o="' + k + '"></div></div></div>' + rates + off + basin + '</div>';
+        '<div class="hint gdo-basis-hint" data-o="' + k + '"></div></div></div>' + rates + off + basin + G.receivingHtml(o, k) + '</div>';
     }).join('');
     if (multi) {
       ['pre', 'post'].forEach(function (k) { var s = box.querySelector('.gdo-slot[data-slot="' + k + '"]'); if (s) s.appendChild($('gd-tc-' + k)); });
@@ -481,6 +484,12 @@
       if (!J && b !== 'user') hint += ' Local rules may set another basis; check with the city or county.';
       var hEl = document.querySelector('#gd-outlets .gdo-basis-hint[data-o="' + k + '"]');
       if (hEl && hEl.innerHTML !== hint) hEl.innerHTML = hint;
+      var rcv = document.querySelector('#gd-outlets .gdo-recv-out[data-o="' + k + '"]');
+      if (rcv) {
+        var acK = inp.areas.reduce(function (t, a) { return t + ((a.outlet || 0) === k || !multi ? (a.area || 0) : 0); }, 0);
+        var rh = G.receivingNotes(o, acK).map(function (t) { return '<p>' + t + '</p>'; }).join('');
+        if (rcv.innerHTML !== rh) rcv.innerHTML = rh;
+      }
       var rEl = document.querySelector('#gd-outlets .gdo-rates[data-o="' + k + '"]');
       if (rEl) rEl.hidden = b !== 'user';
       var aEl = document.querySelector('#gd-outlets .gdo-areas[data-o="' + k + '"]');
@@ -490,6 +499,54 @@
         if (aEl.textContent !== t) aEl.textContent = t;
       }
     });
+  };
+
+  // -------------------------------------------------------------------------
+  // Where the outlet drains (receiving water)
+  // -------------------------------------------------------------------------
+  G.RECEIVING = [['storm', 'Storm sewer'], ['ditch', 'Ditch or drainage district tile'], ['stream', 'Stream'], ['lake', 'Lake or pond'],
+    ['wetland', 'Wetland'], ['karst', 'Sinkhole or karst area']];
+  G.receivingHtml = function (o, k) {
+    var any = o.recvType || o.recvSqmi > 0 || o.impaired;
+    return '<details class="gd-details gdo-recv"' + (any ? ' open' : '') + '><summary>Where this outlet drains (optional)</summary><div class="gd-grid">' +
+      '<div class="form-group"><label for="gdo-recvType-' + k + '">Receiving water</label><select id="gdo-recvType-' + k + '" data-o="' + k + '" data-ok="recvType">' +
+        '<option value="">—</option>' + G.RECEIVING.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === o.recvType ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') +
+      '</select></div>' +
+      '<div class="form-group"><label for="gdo-recvSqmi-' + k + '">Drainage area at the receiving point (sq mi)</label>' +
+        '<input type="number" min="0" step="0.01" id="gdo-recvSqmi-' + k + '" data-o="' + k + '" data-ok="recvSqmi" value="' + (o.recvSqmi > 0 ? o.recvSqmi : '') + '">' +
+        '<div class="hint">From <a href="https://streamstats.usgs.gov/ss/" target="_blank" rel="noopener">USGS StreamStats</a>.</div></div>' +
+      '<div class="form-group"><label class="check-label" for="gdo-impaired-' + k + '"><input type="checkbox" id="gdo-impaired-' + k + '" data-o="' + k + '" data-ok="impaired"' +
+        (o.impaired ? ' checked' : '') + '> Drains to an impaired water</label>' +
+        '<input type="text" id="gdo-pollutant-' + k + '" data-o="' + k + '" data-ok="pollutant" value="' + esc(o.pollutant || '') + '" placeholder="Pollutant of concern" aria-label="Pollutant of concern"></div>' +
+      '</div><div class="hint gdo-recv-out" data-o="' + k + '"></div></details>';
+  };
+  /** Guidance for the receiving water: [text, ...] (HTML). ac = the outlet's site area. */
+  G.receivingNotes = function (o, ac) {
+    var n = [];
+    var L = function (href, t) { return link(href, t); };
+    var guide = {
+      storm: 'Storm sewer: confirm the pipe has room for this outlet’s release and where the sewer discharges.',
+      ditch: 'Drainage district ditch or tile: check with the drainage district before connecting; the ditch or tile capacity can limit the release.',
+      stream: 'Stream: check the reach downstream to the 10% point. Work in the stream or its floodplain may need permits.',
+      lake: 'Lake or pond: sediment and phosphorus matter most; check whether the water is listed as impaired.',
+      wetland: 'Wetland: keep its water supply and keep sediment out; work in the wetland may need federal and state permits.',
+      karst: 'Sinkhole or karst area: do not send concentrated runoff into sinkholes or infiltrate it next to them; line practices where needed. ' +
+        L('../../planning/principles/groundwater/', 'Groundwater')
+    };
+    if (guide[o.recvType]) n.push(guide[o.recvType]);
+    if (o.recvSqmi > 0 && ac > 0) {
+      var pct = TR55.Manual.values.downstream_ten_pct ? parseFloat(TR55.Manual.values.downstream_ten_pct.value) : 10;
+      if (!isFinite(pct)) pct = 10;
+      var share = ac / (o.recvSqmi * 640) * 100;
+      n.push('This outlet’s ' + f(ac, 2) + ' ac is ' + f(share, share < 1 ? 2 : 1) + '% of the ' + f(o.recvSqmi, 2) + ' sq mi draining to the receiving point. ' +
+        (share > pct ? 'The ' + f(pct) + '% point is farther downstream; a downstream assessment, where the local authority asks for one, runs at least to the first tributary junction beyond it.'
+          : 'The ' + f(pct) + '% point is at or above the receiving point; a downstream assessment, where asked for, ends at the first tributary junction at or beyond it.') + ' ' +
+        L('../../hydrology/downstream-assessment/', 'Downstream assessment'));
+      if (share < 5) n.push('In a large watershed, holding water back near the bottom can delay the site’s peak until the main stream peaks and raise the downstream flow; check timing in the downstream assessment.');
+    }
+    if (o.impaired) n.push('Impaired water' + (o.pollutant ? ' (' + esc(o.pollutant) + ')' : '') + ': choose practices that remove that pollutant and show the removal; a TMDL may set limits. ' +
+      L('../../stormwater-in-iowa/regulations/', 'Regulations'));
+    return n;
   };
 
   G.initOutlets = function () {
@@ -590,6 +647,8 @@
         (P.est ? ' Releases marked est. are solved from the storage with the same TR-55 curve; enter the routed release to replace them.' : '') +
         (P.small.length ? ' n/a: too little storage for the curve to estimate a release.' : ''));
     }
+    var recv = G.RECEIVING.filter(function (x) { return x[0] === ot.recvType; })[0];
+    if (recv || ot.recvSqmi > 0 || ot.impaired) notes.push('<strong>Drains to: ' + (recv ? recv[1].toLowerCase() : 'not given') + '.</strong> ' + G.receivingNotes(ot, R.ac).join(' '));
     var s100 = C.storms.filter(function (s) { return s.rp === '100-yr'; })[0];
     if (s100) notes.push('100-year peak at the outlet with no detention: ' + f(s100.atOutlet, 1) + ' cfs' + (hasOff ? ' (on-site plus off-site peaks)' : '') +
       '. The overflow route must pass it safely.');

@@ -46,7 +46,9 @@ each step and result. "Clear" empties the form.
    and practice then picks its outlet ([how](calculator-methods.md#outlets)). "Planned detention basin" takes the
    storage and, if known, the routed peak releases, drawdown time, spillway capacity, embankment height and permanent
    pool; the summary says whether it meets the allowable release ([how](calculator-methods.md#planned-basin)). A check
-   box adds a wet-ground run of the 100-year storm (*proposed*).</span>
+   box adds a wet-ground run of the 100-year storm (*proposed*). "Where this outlet drains" records the receiving
+   water, its drainage area from USGS StreamStats and any impairment, and gives the site's share of that watershed
+   for the downstream assessment ([how](calculator-methods.md#receiving-water)).</span>
 2. **Protect:** woods, prairie and stream buffer kept out of grading, and timber stand
    improvement ([natural areas](../site-design/natural-areas.md), *proposed*). Existing wetlands are not
    modeled: they may need federal and state permits, so leave them out of the areas entered

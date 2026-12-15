@@ -44,6 +44,12 @@ Updated at the end of every session.
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
 
+## 2026-12-15: where each outlet drains
+
+- Optional box per outlet: receiving water, drainage area at the receiving point (typed from StreamStats), impaired
+  water and pollutant. Site share against the 10% point; guidance by type. Summary, report, CSV, design file.
+  Tests 230/230.
+
 ## 2026-12-15: practice retention on detention
 
 - `practice_credit_detention_max_yr` = 10 (proposed); `TR55.Detention.practiceCreditFor`, `G.practiceKeptCf`

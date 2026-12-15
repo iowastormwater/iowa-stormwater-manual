@@ -477,6 +477,21 @@ Example (10-acre example, storage only): 40,000 cf meets the allowable release i
 estimated 50-year release is 17.09 cfs against 15.80 cfs, and the storage is 9,100 cf less than the 49,100 cf
 estimate. 50,000 cf meets every storm.
 
+## Where each outlet drains { #receiving-water }
+
+An optional box in each outlet records the receiving water (storm sewer, ditch or drainage district tile, stream,
+lake or pond, wetland, sinkhole or karst area), the drainage area at the receiving point (typed from
+[USGS StreamStats](https://streamstats.usgs.gov/ss/); the calculator does not connect to it), and whether the water is
+impaired, with its pollutant of concern. The summary, report, spreadsheet and design file show it.
+
+Site share = outlet area ÷ (drainage area × 640 ac per sq mi). Above {{ v('downstream_ten_pct') }}, the 10% point is
+farther downstream and a [downstream assessment](../hydrology/downstream-assessment.md), where the local authority
+asks for one, runs at least to the first tributary junction beyond it; at or below, it ends at the first junction
+at or beyond the receiving point. Below 5% a note says that detention near the bottom of a large watershed can delay
+the site's peak until the main stream peaks (a reminder, not a rule). Each receiving water type adds a short note:
+sewer capacity, drainage district permission and capacity, stream and floodplain permits, phosphorus and sediment
+for lakes, wetland water supply and permits, and no concentrated infiltration near sinkholes.
+
 ## Large storms and safety { #large-storms }
 
 For each outlet, step 6 has a "Large storms and safety" section, collapsed unless something needs attention.
@@ -1104,6 +1119,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the tree credit on detention storage through the 50-year storm and none in the 100-year;
 - the practice design details: footprint × depth, the minimum rate, the drawdown estimate, the checklist rows and
   the report table, and the entries kept on save and reload;
+- where the outlet drains: the site share and the 10% point, guidance by type, the impaired water note;
 - practice retention on detention: the 10-year estimate drops by the volume kept and the 25- to 100-year
   estimates do not change;
 - large storms and safety: the 500-year peak, drawdown and spillway flags, the overflow row, the wet-ground run and
@@ -1120,7 +1136,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
   Compare.
 
-On 2026-12-15 the result was **229/229 tests passed**.
+On 2026-12-15 the result was **230/230 tests passed**.
 
 ## Related pages { #related-pages }
 

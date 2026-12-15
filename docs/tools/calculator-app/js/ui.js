@@ -3830,6 +3830,13 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
         TR55.Detention.practiceCreditFor('10-yr', 800) === 800 && TR55.Detention.practiceCreditFor('25-yr', 800) === 0,
       actual: pkS(pkB, '10-yr'), expected: 28100 });
     G.loadExample({ quiet: true });
+    // Where the outlet drains: site share of the watershed at the receiving point and guidance by type.
+    var rcvN = G.receivingNotes({ recvType: 'ditch', recvSqmi: 0.1, impaired: true, pollutant: 'E. coli' }, 10);
+    var rcvM = G.receivingNotes({ recvType: 'stream', recvSqmi: 0.5 }, 10);
+    results.push({ name: 'Where the outlet drains: 10 ac of 0.1 sq mi (15.6%) is above the 10% point and of 0.5 sq mi (3.1%) is not; drainage district and impaired water guidance shown; large-watershed timing note below 5%',
+      pass: /drainage district/.test(rcvN[0]) && /15\.6% of the 0\.10 sq mi/.test(rcvN[1]) && /farther downstream/.test(rcvN[1]) && /E\. coli/.test(rcvN[2]) &&
+        /3\.1%/.test(rcvM[1]) && /at or above the receiving point/.test(rcvM[1]) && /holding water back near the bottom/.test(rcvM[2]),
+      actual: rcvN.length, expected: 3 });
     // Large storms and safety (guided-safety.js): 500-year peak, drawdown, spillway, wet ground, checklist rows.
     G.loadExample({ quiet: true });
     var setS = function (id, v) { var el = $(id); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };

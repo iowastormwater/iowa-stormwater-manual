@@ -473,6 +473,9 @@
           .concat(px && px.rel !== null && !px.small ? [round(px.rel, 3), px.est ? 'yes' : '', pst[px.status]] : px && px.small ? ['', 'too little storage to estimate', ''] : []));
       });
       rows.push([R.name, 'Detention estimate (governing storm)', '', '', '', '', '', round(R.check.storage), R.check.sr ? 'required only: ' + round(R.check.storageReq) : '']);
+      if (R.outlet.recvType || R.outlet.recvSqmi > 0 || R.outlet.impaired) rows.push([R.name, 'Drains to: ' + ((G.RECEIVING.filter(function (x) { return x[0] === R.outlet.recvType; })[0] || ['', 'not given'])[1]) +
+        (R.outlet.recvSqmi > 0 ? ', ' + R.outlet.recvSqmi + ' sq mi at the receiving point' : '') + (R.outlet.impaired ? ', impaired' + (R.outlet.pollutant ? ' (' + R.outlet.pollutant + ')' : '') : ''),
+        '', '', '', '', '', '', '', '', '', strip(G.receivingNotes(R.outlet, R.ac).join(' '))]);
       if (R.plan) rows.push([R.name, 'Planned basin' + (R.plan.vol ? ', storage ' + round(R.plan.vol) + ' cf' : ''), '', '', '', '', '', '', '', '', '', G.planVerdict(R.plan).text]);
     });
     if (G.safetyCheck) {

@@ -522,3 +522,9 @@ the `aux_spillway_design_storm_yr` peak). `G.wetRun(R)` reruns the design with `
 to `G.checklist`). New outlet fields: `planDrawHr`, `planSpillCfs`, `planDamFt`, `planPoolCf`. The overflow row of
 `G.requirementRows` gives the 500-year peak.
 
+## Where each outlet drains (2026-12-15)
+
+Outlet fields `recvType` (`G.RECEIVING`), `recvSqmi`, `impaired`, `pollutant`; box `G.receivingHtml`, notes
+`G.receivingNotes(o, ac)` (site share against `downstream_ten_pct`, guidance by type, impaired water). Shown in step 1,
+the outlet notes in the summary and report, the CSV outlet section and the design file.
+

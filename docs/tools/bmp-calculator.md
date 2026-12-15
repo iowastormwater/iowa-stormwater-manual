@@ -40,6 +40,10 @@ each step and result. "Clear" empties the form.
    ([why](calculator-methods.md#sheet-flow-limit)).
    <span class="cr">"City or county code" (prototype, Coralville only) adds a check against that city's
    requirements to the summary and the report ([how](calculator-methods.md#city-check)).</span>
+   <span class="cr">**Outlets and allowable release:** each outlet has an allowable release basis (natural
+   condition by default, land cover today, the city's rule, or rates you enter) and optional off-site flow that
+   drains across the site. "Add an outlet" splits the site where parts drain to different points; each site area
+   and practice then picks its outlet ([how](calculator-methods.md#outlets)).</span>
 2. **Protect:** woods, prairie and stream buffer kept out of grading, and timber stand
    improvement ([natural areas](../site-design/natural-areas.md), *proposed*). Existing wetlands are not
    modeled: they may need federal and state permits, so leave them out of the areas entered
@@ -71,10 +75,13 @@ each step and result. "Clear" empties the form.
    line shows the roofs left after step 4, and the box will not add rows for more roof than is left
    ([how it works](calculator-methods.md#lot-practices)).</span>
 6. **Summary:** existing, conventional and proposed design compared for WQv, Rev, practice volume,
-   curve number, 1- and 10-year runoff and peak flow, and detention storage. **Print report** gives a
+   curve number, 1- and 10-year runoff, peak flow at each outlet, and detention storage to the allowable release,
+   then a table for each outlet (allowable release, off-site flow, peaks and detention by storm) and a list of what
+   the design still needs. **Print report** gives a
    reviewer report (project, date, calculator version, rainfall, site areas, site design measures,
-   practices, methods with defaults marked, assumed and changed values, results, WQv by source and
-   warnings) on 2 to 3 pages. **Download spreadsheet (CSV)** saves the same content for Excel. There
+   practices, methods with defaults marked, assumed and changed values, results, outlets, what the design still
+   needs, WQv by source and warnings). An optional line records water quality shown by another model, such as
+   WinSLAMM. **Download spreadsheet (CSV)** saves the same content for Excel. There
    is no save-and-reopen yet. The report and spreadsheet come from the guided tab only. **Open in
    advanced view** loads the three scenarios into the scenario cards.
 

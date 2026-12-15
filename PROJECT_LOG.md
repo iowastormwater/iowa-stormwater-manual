@@ -15,6 +15,16 @@ Updated at the end of every session.
   drainage area in the layout of the Shadow Creek master plan, the gap with rough practice and basin sizes). Next: a
   follow-up checklist built from the credits claimed. Water quality shown by another model (e.g. WinSLAMM) is an
   optional note beside the volume accounting, never a replacement (option A; city-dependent).
+  Status 2026-12-15: outlets, allowable release basis (user choice), off-site flow, per-outlet results, the
+  Coralville check per outlet, "what this design still needs" and the WinSLAMM note are built (js/guided-outlets.js).
+  Next, in order: city summary page and project information (applicant, engineer, stage: concept or final); planned
+  basin check (volume and release entered, meets or short by); follow-up checklist from the credits claimed;
+  practice row fields (footprint, depth, underdrain, tested rate, drawdown, pretreatment, owner); saved input file
+  and revision comparison.
+- **Wet pond credit fix (found 2026-12-15).** The calculator credits a wet pond's permanent pool 1:1 against the
+  WQv, and step 5's rough size says a pool of 1 × WQv. The manual (wet ponds page, `pond_pool_wqv_multiple` = 2)
+  asks for a pool of at least 2 × WQv. Fix: credit pool ÷ 2 and size the pool at 2 × WQv. The 10-acre example uses
+  no wet pond.
 - **Possible later step: routed results and routing.** No tool input needs a routed model; detention is the TR-55
   storage-chart estimate. Options later: (1) the engineer types in routed results (release, storage, freeboard per
   storm per basin) to fill the city table; (2) built-in routing of one basin per outlet (stage-storage from basin
@@ -37,6 +47,20 @@ Updated at the end of every session.
 - **Merge candidates (round 3), waiting on the lead:** section lookup + status dashboard; Plans & Review and
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
+
+## 2026-12-15: outlets, allowable release and off-site flow in the calculator
+
+- New js/guided-outlets.js; step 1 "Outlets and allowable release"; areas table "Drains to"; practice rows "Outlet"
+  (shown only with two or more outlets). Basis per outlet: natural condition (meadow good, CN cap natural_cn_max,
+  C-009 open), land cover today, city rule, or rates entered. Off-site flow passed through or detained.
+- SR marking (strongly recommended, not required) for 5- to 100-yr rates below the existing 5-yr peak and for
+  detaining off-site flow; the required-only detention is shown when it differs. The law is not named.
+- Summary detention now compares with the allowable release (natural condition by default), not Existing. Example:
+  Homes to Pond (north) with 2 ac off-site cropland; Creek corridor to its own outlet. Detention 46,200 cf
+  (conventional 73,000 cf); WQv and Rev unchanged.
+- Coralville check per outlet; new open question (meadow cap at an outlet that drains only undisturbed land).
+- Docs: calculator-methods #outlets, detention and peak flow examples, calculator-example, bmp-calculator,
+  site-design index, README. Tests 218/218. Version 2026-12-15.
 
 ## 2026-12-14: rainwater tanks removed from the calculator
 

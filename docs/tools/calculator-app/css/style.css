@@ -858,3 +858,22 @@ details.fold[open] > summary { margin-bottom: 8px; }
 .calc-stale-card { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .calc-stale-card[hidden], .calc-stale[hidden] { display: none; }
 @media print { .calc-stale, .calc-stale-card { display: none !important; } }
+
+/* Outlets (guided step 1 and summary) */
+.gd-areas.one-outlet .gda-c-out { display: none; }
+.gd-areas .gda-c-out select { min-width: 110px; }
+.gd-tc-row.multi > .gd-tc-col > .form-group { display: none; }
+.gdo { margin: 6px 0 10px; }
+.gdo.multi { border: 1px solid var(--border, #d0d7e2); border-radius: 6px; padding: 8px 12px; }
+.gdo-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+.gdo-head input[type="text"] { font-weight: 600; max-width: 260px; }
+.gdo-rate-grid { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 8px; }
+.gdo-rate-grid label { font-size: 0.9em; }
+.gdo-rate-grid input { width: 80px; margin-left: 4px; }
+.gdo-off summary { font-size: 0.95em; }
+.pr-outlet-wrap { display: block; font-size: 0.85em; margin-top: 4px; }
+.pr-outlet-wrap[hidden] { display: none; }
+.gdo-sr { display: inline-block; font-size: 0.75em; font-weight: 700; color: #6a4a00; background: #fff3cd; border-radius: 3px; padding: 0 4px; cursor: help; }
+.gdo-notes { margin: 6px 0 12px 18px; }
+.gd-outlets-sum h4 { margin-top: 14px; }
+.gdo-head input[type="text"] { padding: 6px 10px; border: 1px solid #c8d0dc; border-radius: 4px; font: inherit; font-weight: 600; }

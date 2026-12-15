@@ -302,7 +302,9 @@ TR55.UI.addPractice = function (scenario, opts) {
     '<td class="pr-num"></td>' +
     '<td><select class="pr-type">' + TR55.UI.buildPracticeTypeOptions(type) + '</select>' +
       '<a class="pr-link" href="' + t.url + '" target="_top">Manual page</a>' +
-      '<div class="hint pr-type-hint"' + (t.hint ? '' : ' hidden') + '>' + (t.hint || '') + '</div></td>' +
+      '<div class="hint pr-type-hint"' + (t.hint ? '' : ' hidden') + '>' + (t.hint || '') + '</div>' +
+      (scenario === 'gd' ? '<label class="pr-outlet-wrap" hidden>Outlet <select class="pr-outlet" data-v="' + (parseInt(opts.outlet, 10) || 0) + '"></select></label>' : '') +
+      '</td>' +
     '<td><input type="number" class="pr-area" min="0" step="0.01" placeholder="ac"' +
       (opts.area !== undefined ? ' value="' + opts.area + '"' : '') + '></td>' +
     '<td><input type="number" class="pr-imp" min="0" max="100" step="1" placeholder="site %"' +
@@ -380,6 +382,7 @@ TR55.UI.readPractices = function (scenario) {
       impPct: (imp === null || isNaN(imp)) ? null : imp,
       volume: Math.max(0, parseFloat(tr.querySelector('.pr-vol').value) || 0),
       retains: tr.querySelector('.pr-retains').value === 'yes',
+      outlet: tr.querySelector('.pr-outlet') ? parseInt(tr.querySelector('.pr-outlet').value || tr.querySelector('.pr-outlet').dataset.v || '0', 10) || 0 : 0,
       _drainUid: tr.querySelector('.pr-drains').value
     });
   });
@@ -3632,6 +3635,68 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
       pass: sr.applies === 'unclear', actual: 0, expected: 0 });
     results.push({ name: 'Coralville: no preset chosen gives no city section', pass: JZ.evaluate('', cin, G.compute(cin)) === null, actual: 0, expected: 0 });
 
+    // Outlets and allowable release (lead, 2026-12-14).
+    var oIn = function (o) {
+      var x = cityIn(o); x.jur = '';
+      x.rainfall = { '1-yr': 2.67, '2-yr': 3.05, '5-yr': 3.7, '10-yr': 4.46, '25-yr': 5.6, '50-yr': 6.5, '100-yr': 7.2 };
+      return G.normalize(x);
+    };
+    var one = function (inpX) { var out = G.compute(inpX); return G.outletRun(inpX, out)[0]; };
+    var dIn = oIn({ areas: [G.newArea({ area: 10, hsg: 'D', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 3 })] });
+    var dR = one(dIn);
+    var cap = TR55.Engine.calculateScenario({ subareas: [{ coverType: 'Meadow (continuous grass)', area: 10, cn: G.naturalCnMax() }], totalArea: 10,
+      tcOverride: 0.5, tcSegments: [], stormType: 'II', rainfall: { '10-yr': 4.46 }, pctPondSwamp: 0 });
+    results.push({ name: 'Outlets: natural condition on soil group D uses meadow capped at CN ' + G.naturalCnMax() + ' (meadow D is 78); allowable 10-yr = that run\'s peak',
+      pass: dR.basis === 'natural' && dR.basisInfo.cn === G.naturalCnMax() && dR.basisInfo.capped &&
+        Math.abs(dR.rates['10-yr'] - cap.periods['10-yr'].qp) < 1e-6, actual: dR.basisInfo.cn, expected: G.naturalCnMax() });
+    var bIn = oIn({ areas: [G.newArea({ area: 10, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 3.5 })] });
+    var bR = one(bIn);
+    var s5 = bR.check.storms.filter(function (x) { return x.rp === '5-yr'; })[0], s2 = bR.check.storms.filter(function (x) { return x.rp === '2-yr'; })[0];
+    results.push({ name: 'Outlets: cropland site, natural basis: the 5-yr rate is below the existing 5-yr peak, so it is marked strongly recommended; the 2-yr rate is not',
+      pass: s5.srRate && !s2.srRate && bR.check.sr && bR.check.storageReq <= bR.check.storage && bR.check.storage > 0,
+      actual: s5.basisQ, expected: bR.check.exist5 });
+    var eIn = oIn({ areas: bIn.areas, outlets: [{ basis: 'existing' }] });
+    var eR = one(eIn);
+    results.push({ name: 'Outlets: existing basis = the land cover today, same storm; nothing marked strongly recommended',
+      pass: eR.basis === 'existing' && Math.abs(eR.rates['10-yr'] - eR.run.entries[0].res.periods['10-yr'].qp) < 1e-9 && !eR.check.sr,
+      actual: eR.rates['10-yr'], expected: eR.run.entries[0].res.periods['10-yr'].qp });
+    var uR = one(oIn({ areas: bIn.areas, outlets: [{ basis: 'user', rates: { '10-yr': 4, '100-yr': 9 } }] }));
+    var u10 = uR.check.storms.filter(function (x) { return x.rp === '10-yr'; })[0], u25 = uR.check.storms.filter(function (x) { return x.rp === '25-yr'; })[0];
+    results.push({ name: 'Outlets: rates entered by the user are used; a storm left blank is not checked',
+      pass: u10.basisQ === 4 && u25.basisQ === null && u25.store === null && uR.check.storage > 0, actual: u10.basisQ, expected: 4 });
+    var offO = { offAc: 3, offHsg: 'B', offCover: 'Cultivated — Straight row, good', offTc: 20 };
+    var pR = one(oIn({ areas: bIn.areas, outlets: [offO] }));
+    var p10 = pR.check.storms.filter(function (x) { return x.rp === '10-yr'; })[0];
+    var b10 = bR.check.storms.filter(function (x) { return x.rp === '10-yr'; })[0];
+    results.push({ name: 'Outlets: off-site flow passed through is added to the allowable release and to the peak at the outlet; on-site detention is unchanged',
+      pass: p10.off > 0 && Math.abs(p10.allow - (p10.basisQ + p10.off)) < 1e-9 && Math.abs(p10.atOutlet - (p10.qDes + p10.off)) < 1e-9 &&
+        pR.check.storage === bR.check.storage && !p10.srOff, actual: p10.allow, expected: p10.basisQ + p10.off });
+    var tR = one(oIn({ areas: bIn.areas, outlets: [{ offAc: 3, offHsg: 'B', offCover: 'Cultivated — Straight row, good', offTc: 20, offMode: 'detain' }] }));
+    var t10 = tR.check.storms.filter(function (x) { return x.rp === '10-yr'; })[0];
+    results.push({ name: 'Outlets: detaining off-site flow holds it to the site\'s rate, needs more storage, and is marked strongly recommended (required: pass-through)',
+      pass: t10.srOff && Math.abs(t10.allow - t10.basisQ) < 1e-9 && tR.check.storage > pR.check.storage && tR.check.storageReq === pR.check.storageReq,
+      actual: tR.check.storage, expected: pR.check.storage });
+    var twoIn = oIn({ areas: [G.newArea({ area: 6, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 2, sqrAc: 2 }),
+        G.newArea({ area: 4, hsg: 'C', existing: 'Pasture — Good', dev: 'manual', impAc: 1.5, outlet: 1 })],
+      outlets: [{ name: 'North' }, { name: 'East', tcPre: 20, tcPost: 10 }], newDecid: 10,
+      practices: [{ type: 'bioretention', area: 1, impPct: 50, volume: 500, retains: true, drainsTo: 1, outlet: 0 },
+        { type: 'wet-pond', area: 3, impPct: 40, volume: 1000, retains: false, drainsTo: -1, outlet: 1 }] });
+    var twoOut = G.computeAll(twoIn), parts = G.outletInputs(twoIn);
+    var wqSum = twoOut.outlets.reduce(function (t, R) { return t + R.wq.wqv; }, 0);
+    results.push({ name: 'Outlets: two outlets split the site areas, practices (a link to another outlet is dropped) and trees by area; the outlets\' WQv add up to the site WQv',
+      pass: parts[0].inp.areas.length === 1 && parts[1].inp.areas.length === 1 && parts[0].inp.practices.length === 1 && parts[0].inp.practices[0].drainsTo === -1 &&
+        parts[0].cutLinks === 1 && Math.abs(parts[0].inp.newDecid - 6) < 1e-9 && Math.abs(wqSum - twoOut.entries[2].acct.wqvRequired) < 1 &&
+        twoOut.outlets[1].run.entries[0].params.tcOverride === 20 / 60,
+      actual: wqSum, expected: twoOut.entries[2].acct.wqvRequired });
+    var twoRows = G.summaryRows(twoOut).map(function (r) { return r.label || ''; });
+    results.push({ name: 'Outlets: with two outlets the summary shows the peak flows at each outlet and the detention for all outlets',
+      pass: twoRows.indexOf('10-year peak flow, North') >= 0 && twoRows.indexOf('10-year peak flow, East') >= 0 &&
+        twoRows.indexOf('Detention storage to the allowable release, all outlets') >= 0 && twoRows.indexOf('10-year peak flow') < 0, actual: 0, expected: 0 });
+    var twoCity = JZ.evaluate('coralville', twoIn, twoOut);
+    results.push({ name: 'Coralville with two outlets: a meadow limit at each outlet; detention = the sum of the outlets',
+      pass: twoCity.multi && twoCity.outlets.length === 2 && twoCity.outlets[0].allowCfs > 0 && Math.abs(twoCity.design.storageCf - twoCity.outlets[0].storageCf - twoCity.outlets[1].storageCf) < 1,
+      actual: twoCity.design.storageCf, expected: 0 });
+
     // Rain gardens are a homeowner practice, never suggested for street runoff (lead, 2026-12-11).
     var stTypes = Object.keys(G.STREET_DEST).map(function (k) { return G.STREET_DEST[k]; });
     var rgHint = TR55.practiceType('rain-garden').hint || '';
@@ -3643,6 +3708,17 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     // (59,400 sf), 29,700 sf of roofs disconnected in step 4 (29,700 sf left).
     // Per lot: 2 × 55-gal barrels on 500 sf of roof, 300 sf permeable patio, 400 sf of roof to a rain garden.
     // WQv of 100% impervious = 0.95 × 1.25 in / 12 per sf.
+    G.loadExample({ quiet: true });
+    var exO = G.read();
+    results.push({ name: 'Example: two outlets (pond with 2 ac of off-site cropland passed through; creek corridor straight to the creek); the creek corridor drains to outlet 2',
+      pass: exO.outlets.length === 2 && exO.areas[0].outlet === 0 && exO.areas[1].outlet === 1 && exO.outlets[0].offAc === 2 &&
+        exO.outlets[1].tcPre === 12 && !$('gd-areas').classList.contains('one-outlet') && !!document.querySelector('#gd-outlets .gdo-slot #gd-tc-pre'),
+      actual: exO.outlets.length, expected: 2 });
+    G.removeOutlet(1);
+    var exR = G.read();
+    results.push({ name: 'Removing an outlet sends its site areas to outlet 1 and puts the step 1 Tc boxes back',
+      pass: exR.outlets.length === 1 && exR.areas[1].outlet === 0 && $('gd-areas').classList.contains('one-outlet') && !!document.querySelector('#gd-tc-pre-home #gd-tc-pre'),
+      actual: exR.outlets.length, expected: 1 });
     G.loadExample({ quiet: true });
     var setL = function (id, val) { $(id).value = val; $(id).dispatchEvent(new Event('input', { bubbles: true })); };
     var lotRowsNow = function () { return Array.prototype.slice.call(document.querySelectorAll('#practices-gd tbody tr[data-lot="1"]')); };

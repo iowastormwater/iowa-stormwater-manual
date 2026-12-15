@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-14">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-15">
 </head>
 <body>
 
@@ -126,13 +126,14 @@
     <p class="gd-lede">Everything inside the property line, including natural areas you keep. Add an area only where the
       soil group, land cover today or development type changes.</p>
     <div class="gd-table-wrap">
-      <table class="gd-areas single" id="gd-areas">
+      <table class="gd-areas single one-outlet" id="gd-areas">
         <thead><tr>
           <th scope="col" class="gda-c-name">Area name</th>
           <th scope="col" class="gda-c-num">Area (ac)</th>
           <th scope="col" class="gda-c-hsg">Soil group (HSG)</th>
           <th scope="col">Land cover today</th>
           <th scope="col">Development type</th>
+          <th scope="col" class="gda-c-out">Drains to</th>
           <th scope="col" class="gda-c-imp">Impervious area (ac)</th>
           <th scope="col" class="gda-c-rm"><span class="sr-only">Remove</span></th>
         </tr></thead>
@@ -159,15 +160,20 @@
     </ul>
     <div class="gd-tc-row">
       <div class="gd-tc-col"><div class="form-group"><label for="gd-tc-pre">Time of concentration today (min)</label>
-        <input type="number" id="gd-tc-pre" min="5" step="0.1"><div class="hint">Travel time from the farthest point to the outlet.</div></div>
+        <span id="gd-tc-pre-home"><input type="number" id="gd-tc-pre" min="5" step="0.1"></span><div class="hint">Travel time from the farthest point to the outlet.</div></div>
         <div id="gd-tcw-pre-wrap"></div></div>
       <div class="gd-tc-col"><div class="form-group"><label for="gd-tc-post">Time of concentration after development (min)</label>
-        <input type="number" id="gd-tc-post" min="5" step="0.1"><div class="hint">Used for both conventional and this design.</div></div>
+        <span id="gd-tc-post-home"><input type="number" id="gd-tc-post" min="5" step="0.1"></span><div class="hint">Used for both conventional and this design.</div></div>
         <div id="gd-tcw-post-wrap"></div></div>
     </div>
-    <p class="hint">The site is modeled as one drainage area with one outlet. Minimum <span class="tc-min-text">5</span> min (manual value, register <code>tc_min_min</code>).
+    <p class="hint" id="gd-tc-multi-note" hidden>The walk-throughs fill outlet 1. Enter the times for the other outlets in their boxes below.</p>
+    <p class="hint">Minimum <span class="tc-min-text">5</span> min (manual value, register <code>tc_min_min</code>).
       <a href="../../hydrology/time-of-concentration/" target="_top">Time of concentration</a>
       <a class="gd-how" href="../calculator-methods/#time-of-concentration" target="_top">Open question &mdash; how this is calculated</a></p>
+    <h4 style="margin-top:14px">Outlets and allowable release</h4>
+    <div id="gd-outlets"></div>
+    <div class="gd-area-tools"><button type="button" class="btn btn-sm btn-outline" id="gd-add-outlet">+ Add an outlet</button>
+      <span class="hint">Where part of the site drains to another point (another pipe, channel or property line).</span></div>
     <div id="gd-s1-note"></div>
   </section>
 
@@ -325,6 +331,12 @@
   <section class="card gd-step gd-summary-step" data-step="5" aria-labelledby="gd-h-5" hidden>
     <h3 id="gd-h-5" tabindex="-1">Step 6. Summary: conventional vs this design</h3>
     <div id="gd-summary"></div>
+    <details class="gd-details" id="gd-wqm-box"><summary>Water quality shown by another model (optional)</summary>
+      <p class="hint">For cities that accept a pollutant model (for example WinSLAMM). The volumes above are still shown; this adds a line to the summary and report.</p>
+      <div class="gd-grid">
+        <div class="form-group"><label for="gd-wqm-model">Model</label><input type="text" id="gd-wqm-model" placeholder="e.g. WinSLAMM"></div>
+        <div class="form-group"><label for="gd-wqm-result">Result</label><input type="text" id="gd-wqm-result" placeholder="e.g. 80% TSS removal"></div>
+      </div></details>
     <div class="gd-actions">
       <button type="button" class="btn btn-primary" id="gd-print">Print report</button>
       <button type="button" class="btn btn-outline" id="gd-csv">Download spreadsheet (CSV)</button>
@@ -684,20 +696,21 @@
 <!-- Scripts -->
 <div id="gd-report" class="gd-report" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script src="js/tr55-data.js?v=2026-12-14"></script>
-<script src="js/manual-values.js?v=2026-12-14"></script>
-<script src="js/tr55-engine.js?v=2026-12-14"></script>
-<script src="js/tr55-hydrograph.js?v=2026-12-14"></script>
-<script src="js/bmp.js?v=2026-12-14"></script>
-<script src="js/water-quality.js?v=2026-12-14"></script>
-<script src="js/detention.js?v=2026-12-14"></script>
-<script src="js/canopy-credit.js?v=2026-12-14"></script>
-<script src="js/jurisdictions.js?v=2026-12-14"></script>
-<script src="js/ui.js?v=2026-12-14"></script>
-<script src="js/guided.js?v=2026-12-14"></script>
-<script src="js/guided-help.js?v=2026-12-14"></script>
-<script src="js/guided-report.js?v=2026-12-14"></script>
-<script src="js/main.js?v=2026-12-14"></script>
+<script src="js/tr55-data.js?v=2026-12-15"></script>
+<script src="js/manual-values.js?v=2026-12-15"></script>
+<script src="js/tr55-engine.js?v=2026-12-15"></script>
+<script src="js/tr55-hydrograph.js?v=2026-12-15"></script>
+<script src="js/bmp.js?v=2026-12-15"></script>
+<script src="js/water-quality.js?v=2026-12-15"></script>
+<script src="js/detention.js?v=2026-12-15"></script>
+<script src="js/canopy-credit.js?v=2026-12-15"></script>
+<script src="js/jurisdictions.js?v=2026-12-15"></script>
+<script src="js/ui.js?v=2026-12-15"></script>
+<script src="js/guided.js?v=2026-12-15"></script>
+<script src="js/guided-help.js?v=2026-12-15"></script>
+<script src="js/guided-outlets.js?v=2026-12-15"></script>
+<script src="js/guided-report.js?v=2026-12-15"></script>
+<script src="js/main.js?v=2026-12-15"></script>
 
 <!-- Populate reference tables on load -->
 <script>

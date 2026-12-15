@@ -153,11 +153,22 @@
     rows.push({ group: 'Larger storms: runoff and peak flow' });
     row('Curve number', pre.res.CN, conv.res.CN, des.res.CN, 1, '', '', ['restoration-cn', 'open']);
     row('1-year runoff volume', per(pre, '1-yr', 'vol'), per(conv, '1-yr', 'vol'), per(des, '1-yr', 'vol'), 0, 'cf', f(per(conv, '1-yr', 'P'), 2) + ' in of rain', ['runoff']);
-    row('1-year peak flow', per(pre, '1-yr', 'qp'), per(conv, '1-yr', 'qp'), per(des, '1-yr', 'qp'), 1, 'cfs', '', ['peak-flow']);
+    var outs = out.outlets || G.outletRun(out.built.inp, out);
+    var multi = outs.length > 1;
+    // Peak flows: one outlet, the site run; several outlets, each outlet's own run (peaks at different outlets do not add).
+    var peakRow = function (rp, R) {
+      var e3 = R ? (R.check ? R.run.entries : null) : out.entries;
+      if (!e3) return;
+      row(rp.replace('-yr', '-year') + ' peak flow' + (R ? ', ' + R.name : ''), per(e3[0], rp, 'qp'), per(e3[1], rp, 'qp'), per(e3[2], rp, 'qp'), 1, 'cfs', '', ['peak-flow']);
+    };
     row('10-year runoff volume', per(pre, '10-yr', 'vol'), per(conv, '10-yr', 'vol'), per(des, '10-yr', 'vol'), 0, 'cf', f(per(conv, '10-yr', 'P'), 2) + ' in of rain', ['runoff']);
-    row('10-year peak flow', per(pre, '10-yr', 'qp'), per(conv, '10-yr', 'qp'), per(des, '10-yr', 'qp'), 1, 'cfs', '', ['peak-flow']);
-    row('Detention storage to hold the 10-year peak to existing', null, det(conv, '10-yr'), det(des, '10-yr'), 0, 'cf', 'screening estimate (TR-55 Ch. 6)', ['detention', 'estimate']);
-    if (pre.res.periods['100-yr']) row('Detention storage, 100-year', null, det(conv, '100-yr'), det(des, '100-yr'), 0, 'cf', '', ['detention', 'estimate']);
+    ['1-yr', '10-yr', '100-yr'].forEach(function (rp) {
+      if (!pre.res.periods[rp]) return;
+      if (multi) outs.forEach(function (R) { if (!R.empty) peakRow(rp, R); }); else peakRow(rp, null);
+    });
+    var T = G.outletTotals(outs);
+    if (T.ok) row('Detention storage to the allowable release' + (multi ? ', all outlets' : ''), null, T.storageConv, T.storage, 0, 'cf',
+      'screening estimate (TR-55 Ch. 6), governing storm' + (multi ? ' at each outlet' : ''), ['detention', 'estimate']);
     return rows;
   };
 
@@ -174,7 +185,7 @@
     inp = inp || G.read();
     var miss = G.missing(inp).summary;
     if (miss.length) return null;
-    var out = G.compute(inp);
+    var out = G.computeAll(inp);
     var pre = out.entries[0], conv = out.entries[1], des = out.entries[2];
     if (!pre.res || !conv.res || !des.res) return null;
     var L = out.built.land, c = TR55.CONFIG, tp = c.treePlanting;
@@ -189,6 +200,9 @@
       methods: G.methodList(), assumptions: G.assumptionList(inp), results: G.summaryRows(out),
       tc: { pre: inp.tcPre, post: inp.tcPost }
     };
+    D.inp = inp;
+    D.outlets = out.outlets;
+    D.needs = G.needsList(inp, out);
     inp.areas.forEach(function (a, i) {
       var la = L.areas[i];
       D.areas.push({ name: G.areaLabel(a, i), area: a.area, hsg: a.hsg, existing: a.existing,
@@ -275,6 +289,11 @@
     });
     h += '</tbody></table>';
     if (D.city) h += TR55.Jurisdictions.reportHtml(D.city, esc);
+    h += '<h2>' + (D.outlets.length > 1 ? 'Outlets: allowable release and detention' : 'Allowable release and detention') + '</h2>' +
+      D.outlets.map(function (R) { return G.outletBlockHtml(R, D.inp, { report: true }); }).join('');
+    h += '<h2>What this design still needs</h2><ul class="rp-p">' + D.needs.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+    if (D.inp.wqModel) h += '<p class="rp-p">Water quality also shown by ' + esc(D.inp.wqModel) + (D.inp.wqResult ? ': ' + esc(D.inp.wqResult) : '') +
+      ' (attached; for the city or county to confirm).</p>';
 
     // WQv by source
     h += '<h2>Water quality volume by source (this design, estimate)</h2><table class="rp-t"><thead><tr><th class="l">Source</th><th>Area (ac)</th><th>WQv (cf)</th><th>Share</th></tr></thead><tbody>' +
@@ -386,6 +405,20 @@
       var v = function (x) { return x === null || x === undefined ? '' : round(x, r.dec); };
       rows.push([r.label, r.unit, v(r.e), v(r.c), v(r.d), r.note]);
     });
+    sec('Outlets: allowable release and detention');
+    rows.push(['Outlet', 'Storm', 'Allowable on-site (cfs)', 'Off-site peak (cfs)', 'Allowable release (cfs)', 'Peak, this design, before detention (cfs)',
+      'Peak at the outlet (cfs)', 'Detention estimate (cf)', 'Strongly recommended, not required']);
+    D.outlets.forEach(function (R) {
+      if (!R.check) { rows.push([R.name, R.empty ? 'no site area drains here' : 'not run']); return; }
+      R.check.storms.forEach(function (x) {
+        var v = function (q, d) { return q === null || q === undefined ? '' : round(q, d); };
+        rows.push([R.name, x.rp, v(x.basisQ, 3), v(x.off, 3), v(x.allow, 3), v(x.qDes, 3), v(x.atOutlet, 3), v(x.store), x.srRate || x.srOff ? 'yes' : '']);
+      });
+      rows.push([R.name, 'Detention estimate (governing storm)', '', '', '', '', '', round(R.check.storage), R.check.sr ? 'required only: ' + round(R.check.storageReq) : '']);
+    });
+    sec('What this design still needs');
+    D.needs.forEach(function (t) { rows.push([strip(t)]); });
+    if (D.inp.wqModel) rows.push(['Water quality also shown by', D.inp.wqModel, D.inp.wqResult]);
     sec('WQv by source (this design, estimate)');
     rows.push(['Source', 'Area (ac)', 'WQv (cf)']);
     D.sources.rows.forEach(function (x) { rows.push([x.label, round(x.ac, 3), round(x.cf)]); });

@@ -6,7 +6,7 @@ window.TR55 = window.TR55 || {};
 
 // Calculator version, shown on the printed report and in the spreadsheet export.
 // Change it here when the methods or defaults change.
-TR55.VERSION = '2026-12-14';
+TR55.VERSION = '2026-12-15';
 
 // ---------------------------------------------------------------------------
 // Curve Number Tables (TR-55 Table 2-2)

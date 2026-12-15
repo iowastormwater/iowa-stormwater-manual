@@ -28,13 +28,15 @@ TR55.Jurisdictions.LIST = {
     peakStorms: ['5-yr', '10-yr', '25-yr', '50-yr', '100-yr'],  // 159.08(4)
     peakCapStorm: '5-yr',      // ... not to exceed the 5-yr, 24-hr pre-development rate
     preCover: 'Meadow (continuous grass)',  // 159.05(19): meadow in good condition
+    basisText: 'Ch. 159: pre-development is meadow in good condition; the 5- to 100-year peaks are held to the 5-year pre-development peak.',
     overflowStorm: '100-yr',   // 159.08(6)
     bufferFt: { residential: 30, other: 50 },  // 159.08(8)
     openQuestions: [
       'Pre-development is "the greater of" the meadow response or the 1-year, 24-hour storm (159.05(19)). The tool uses meadow in good condition for every storm. Ask the city how the "greater of" test applies.',
       'Sites under 1 acre: 159.03 applies the chapter to more than 5,000 sf of new or replaced impervious area, but also exempts sites that disturb no more than 43,560 sf. Ask the city which governs.',
       'Waivers for excessive cost use a dollar amount per impervious acre set by Council resolution (159.07). The amount was not found.',
-      'Redevelopment follows the city\'s 2016 redevelopment policy, with different rules. The tool checks new development only.'
+      'Redevelopment follows the city\'s 2016 redevelopment policy, with different rules. The tool checks new development only.',
+      'The meadow cap is applied at every outlet, including one that drains only undisturbed land (for example a creek corridor left as it is). Ask whether the city applies it there.'
     ]
   }
 };
@@ -98,12 +100,52 @@ TR55.Jurisdictions.evaluate = function (key, inp, out) {
   };
 
   var exist5 = pre.res.periods[J.peakCapStorm];
-  return {
+  var r = {
     J: J, disturbedAc: disturbed, impSf: impSf, applies: applies,
     allowableCfs: allowable, meadowCN: meadow ? meadow.CN : null, existing5Cfs: exist5 ? exist5.qp : null,
     conv: scen(conv), design: scen(des),
     sqrAc: L.sqr || 0, keptAc: L.protectedAc || 0, bufferAc: inp.bufferAc || 0
   };
+
+  // Peak flow and detention per outlet (guided outlets): the city's rate at each outlet, plus off-site flow passed
+  // through; storage from TR55.Guided.peakCheck. Rates below the existing 5-year peak are strongly recommended only.
+  var G = TR55.Guided;
+  var outs = out.outlets && out.outlets.some(function (R) { return R.city; }) ? out.outlets : null;
+  if (!outs && G && G.outletRun) {
+    var ji = {};
+    for (var k in inp) ji[k] = inp[k];
+    ji.jur = key;
+    outs = G.outletRun(ji, out);
+  }
+  if (outs) {
+    var used = outs.filter(function (R) { return R.city; });
+    r.outlets = used.map(function (R) {
+      return { name: R.name, allowCfs: R.city.rates[J.peakCapStorm], cn: R.city.info.cn, exist5: R.city.check.exist5,
+        storageCf: R.city.check.storage, storageReq: R.city.check.storageReq, sr: R.city.check.sr };
+    });
+    r.multi = outs.length > 1;
+    r.sr = used.some(function (R) { return R.city.check.sr; });
+    r.storageReq = used.reduce(function (t, R) { return t + R.city.check.storageReq; }, 0);
+    var merge = function (key) {
+      var storms = J.peakStorms.map(function (rp) {
+        var xs = used.map(function (R) { return R.city.check.storms.filter(function (x) { return x.rp === rp; })[0]; }).filter(Boolean);
+        return xs.length ? { rp: rp, qp: xs.reduce(function (t, x) { return t + (key === 'conv' ? x.qConv : x.qDes); }, 0),
+          over: key === 'design' && xs.some(function (x) { return x.over; }),
+          storageCf: xs.reduce(function (t, x) { return t + ((key === 'conv' ? x.storeConv : x.store) || 0); }, 0) } : null;
+      }).filter(Boolean);
+      return storms;
+    };
+    if (used.length && used.length === outs.filter(function (R) { return !R.empty; }).length) {
+      r.design.storms = merge('design');
+      r.conv.storms = merge('conv');
+      r.design.storageCf = used.reduce(function (t, R) { return t + R.city.check.storage; }, 0);
+      r.conv.storageCf = used.reduce(function (t, R) { return t + R.city.check.storageConv; }, 0);
+      var o100 = used.reduce(function (t, R) { var x = R.city.check.storms.filter(function (s) { return s.rp === J.overflowStorm; })[0]; return t + (x ? x.atOutlet : 0); }, 0);
+      var c100 = used.reduce(function (t, R) { var x = R.city.check.storms.filter(function (s) { return s.rp === J.overflowStorm; })[0]; return t + (x ? x.qConv + x.off : 0); }, 0);
+      if (r.multi || used.some(function (R) { return R.off; })) { r.design.q100 = o100; r.conv.q100 = c100; }
+    }
+  }
+  return r;
 };
 
 (function () {
@@ -125,9 +167,13 @@ TR55.Jurisdictions.evaluate = function (key, inp, out) {
     var over = function (s) { return s.storms.filter(function (x) { return x.over; }).map(function (x) { return x.rp.replace('-yr', ''); }); };
     var ov = over(d);
     rows.push(['Peak flow, 5- to 100-year storms (159.08(4))',
-      'No more than the 5-year, 24-hour pre-development peak, meadow in good condition: ' + (r.allowableCfs === null ? '—' : f(r.allowableCfs, 2) + ' cfs'),
+      'No more than the 5-year, 24-hour pre-development peak, meadow in good condition: ' + (r.multi && r.outlets
+        ? r.outlets.map(function (o) { return o.name + ' ' + f(o.allowCfs, 2) + ' cfs'; }).join(', ')
+        : r.allowableCfs === null ? '—' : f(r.allowableCfs, 2) + ' cfs'),
       f(c.storageCf) + ' cf of detention (estimate)', f(d.storageCf) + ' cf of detention (estimate)',
-      ov.length ? [null, 'Peaks above the limit for the ' + ov.join(', ') + '-year storms; detention or routed infiltration needed'] : [true, 'Peaks at or below the limit']]);
+      ov.length ? [null, 'Peaks above the limit for the ' + ov.join(', ') + '-year storms; detention needed' +
+        (r.sr ? '. Holding peaks below the existing 5-year peak is strongly recommended, not required; detention to the required rates only: ' + f(r.storageReq) + ' cf' : '')]
+        : [true, 'Peaks at or below the limit']]);
     rows.push(['Overflow (159.08(6))', 'Emergency spillway or overflow route that passes the 100-year, 24-hour storm safely',
       c.q100 === null ? '—' : f(c.q100, 1) + ' cfs', d.q100 === null ? '—' : f(d.q100, 1) + ' cfs',
       [null, 'Show the overflow route on the plan']]);
@@ -139,6 +185,14 @@ TR55.Jurisdictions.evaluate = function (key, inp, out) {
       'Not shown', r.bufferAc > 0 ? f(r.bufferAc, 2) + ' ac of stream buffer kept' : 'Not shown',
       r.bufferAc > 0 ? [true, 'Shown; check the width'] : [null, 'Check whether the site needs one']]);
     return rows;
+  };
+
+  /** Pre-development 5-year peak: site, or per outlet. */
+  TR55.Jurisdictions.peakText = function (r) {
+    if (r.multi && r.outlets) return 'Pre-development peak for the 5-year storm, meadow in good condition: ' + r.outlets.map(function (o) {
+      return o.name + ' ' + f(o.allowCfs, 2) + ' cfs (CN ' + f(o.cn, 0) + '; today ' + f(o.exist5, 2) + ' cfs)'; }).join(', ') + '.';
+    return 'Pre-development peak for the 5-year storm: ' + f(r.allowableCfs, 2) + ' cfs as meadow (CN ' + f(r.meadowCN, 0) + '); the site today: ' +
+      f(r.existing5Cfs, 2) + ' cfs.';
   };
 
   TR55.Jurisdictions.summaryHtml = function (r) {
@@ -165,14 +219,13 @@ TR55.Jurisdictions.evaluate = function (key, inp, out) {
     return '<section class="gd-city" aria-labelledby="gd-city-h"><h4 id="gd-city-h">City requirements: ' + J.name + '</h4>' +
       '<p class="hint">' + J.label + '. ' + link(J.codeUrl, 'Ordinance (PDF)') + ' &middot; ' + link(J.checklistUrl, 'Final plan checklist (PDF)') +
       '. Checked ' + J.checked + ' against the adopted 2014 ordinance; confirm the current code with the city.</p>' +
-      '<p>' + appl + ' Pre-development peak for the 5-year storm: ' + f(r.allowableCfs, 2) + ' cfs as meadow (CN ' + f(r.meadowCN, 0) + '); the site today: ' +
-      f(r.existing5Cfs, 2) + ' cfs.</p>' +
+      '<p>' + appl + ' ' + TR55.Jurisdictions.peakText(r) + '</p>' +
       '<div style="overflow-x:auto"><table class="results-table gd-sum-table"><thead><tr><th scope="col" class="td-left">City requirement</th>' +
       '<th scope="col">Conventional</th><th scope="col">This design</th><th scope="col" class="td-left">Where this design stands</th></tr></thead><tbody>' +
       body + '</tbody></table></div>' + sdText +
       '<h4>Next step: routed design</h4><p>These are screening estimates. For the concept and final plans, model the practices and outlets in ' +
       'routing software (stage, storage and discharge) for the 1- to 100-year, 24-hour storms with NOAA Atlas 14 rainfall: check the ' +
-      J.cpvEdHours + '-hour extended detention, the peak at each storm against the ' + f(r.allowableCfs, 2) + ' cfs limit, and the 100-year overflow route. See ' +
+      J.cpvEdHours + '-hour extended detention, the peak at each storm against the limit' + (r.multi ? ' at each outlet' : ' (' + f(r.allowableCfs, 2) + ' cfs)') + ', and the 100-year overflow route. See ' +
       link('../../components/storage-routing/', 'Storage routing') + ' and ' + link('../../hydrology/#which-software-fits', 'Choosing a hydrology method and software') +
       '. The city also requires soil borings where infiltration is proposed, a pre-application meeting, a maintenance agreement and security.</p>' +
       '<details><summary>Open questions for the city</summary><ul>' + J.openQuestions.map(function (q) { return '<li>' + q + '</li>'; }).join('') +
@@ -183,8 +236,7 @@ TR55.Jurisdictions.evaluate = function (key, inp, out) {
     if (!r) return '';
     var J = r.J;
     var h = '<h2>City requirements: ' + esc(J.name) + '</h2><p class="rp-p">' + esc(J.code) + '. Checked ' + J.checked +
-      ' against the adopted 2014 ordinance. Pre-development 5-year peak (meadow, CN ' + f(r.meadowCN, 0) + '): ' + f(r.allowableCfs, 2) +
-      ' cfs. Developed area about ' + f(r.disturbedAc, 2) + ' ac; impervious area ' + f(r.impSf) + ' sf.</p>';
+      ' against the adopted 2014 ordinance. ' + TR55.Jurisdictions.peakText(r) + ' Developed area about ' + f(r.disturbedAc, 2) + ' ac; impervious area ' + f(r.impSf) + ' sf.</p>';
     h += '<table class="rp-t"><thead><tr><th class="l">City requirement</th><th>Conventional</th><th>This design</th><th class="l">Where this design stands</th></tr></thead><tbody>' +
       TR55.Jurisdictions.rows(r).map(function (x) {
         return '<tr><th class="l">' + esc(x[0]) + ' <span class="rp-n">(' + esc(x[1]) + ')</span></th><td>' + x[2] + '</td><td><strong>' + x[3] +

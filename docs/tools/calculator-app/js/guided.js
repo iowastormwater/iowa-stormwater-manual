@@ -51,6 +51,7 @@ TR55.Guided = {
 
     // Site areas: one blank row (no acres, soil group, land cover or development type chosen).
     G.renderAreas([G.blankArea()], 0);
+    G.initOutlets();
     var sizes = TR55.TREE_SIZES.map(function (z) {
       return '<option value="' + z.key + '"' + (z.key === 'medium' ? ' selected' : '') + '>' + z.label + '</option>';
     }).join('');
@@ -221,7 +222,13 @@ TR55.Guided = {
       { name: 'Homes', area: 9, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'Residential 1/4 acre (38% imp)',
         woodsAc: 0.6, sqrAc: 4.5, prairieConvAc: 0.4 },
       { name: 'Creek corridor', area: 1, hsg: 'C', existing: 'Pasture — Good', dev: 'none',
-        bufferAc: 0.7, prairieConvAc: 0.3 }
+        bufferAc: 0.7, prairieConvAc: 0.3, outlet: 1 }
+    ],
+    // Two outlets (lead, 2026-12-14): the homes drain to a pond on the north side, with 2 ac of cropland upstream
+    // passing through; the creek corridor sheet-flows straight to the creek (an undetained edge area).
+    outlets: [
+      { name: 'Pond (north)', offAc: 2, offHsg: 'B', offCover: 'Cultivated — Straight row, good', offTc: 15, offMode: 'pass' },
+      { name: 'Creek corridor', tcPre: 12, tcPost: 12 }
     ],
     woodsCond: 'Fair', tsi: true, sqrDepth: '8+ in', om: 5,
     newDecid: 30, newEver: 10, sizeDecid: 'mlarge', sizeEver: 'medium', preservedTrees: 6,
@@ -258,8 +265,10 @@ TR55.Guided = {
       $('gd-county').value = o.county;
       $('gd-county').dispatchEvent(new Event('change'));
     }
+    if (G.renderOutlets) G.renderOutlets((o.outlets && o.outlets.length ? o.outlets : [{}]).map(function (x) { return G.newOutlet(x); }), o.jur || '');
     G.renderAreas((o.areas && o.areas.length ? o.areas : [G.blankArea()]).map(function (a) { return G.newArea(a); }), o.discArea || 0);
     setBox('gd-tc-pre', o.tcPre); setBox('gd-tc-post', o.tcPost);
+    if ($('gd-wqm-model')) { $('gd-wqm-model').value = o.wqModel || ''; $('gd-wqm-result').value = o.wqResult || ''; }
     $('gd-woods-cond').value = o.woodsCond || 'Fair';
     $('gd-tsi').checked = !!o.tsi;
     $('gd-sqr-depth').value = o.sqrDepth || '8+ in';
@@ -309,7 +318,8 @@ TR55.Guided = {
     var inp = G.read();
     var o = {};
     ['name', 'tcPre', 'tcPost', 'woodsCond', 'tsi', 'sqrDepth', 'newDecid', 'newEver', 'sizeDecid', 'sizeEver', 'preservedTrees', 'discArea',
-      'discRoofSf', 'discPavedSf', 'discRecvAc', 'discOk', 'streetsToSwale'].forEach(function (k) { o[k] = inp[k]; });
+      'discRoofSf', 'discPavedSf', 'discRecvAc', 'discOk', 'streetsToSwale', 'jur', 'wqModel', 'wqResult'].forEach(function (k) { o[k] = inp[k]; });
+    o.outlets = G.readOutlets();
     o.areas = G.readAreas().map(function (a, i) {
       a.hsg = aEl(i, 'hsg').value; a.existing = aEl(i, 'existing').value; a.dev = aEl(i, 'dev').value;
       return a;
@@ -323,7 +333,8 @@ TR55.Guided = {
       return { type: tr.querySelector('.pr-type').value, area: tr.querySelector('.pr-area').value,
                impPct: tr.querySelector('.pr-imp').value === '' ? null : tr.querySelector('.pr-imp').value,
                volume: tr.querySelector('.pr-vol').value, retains: tr.querySelector('.pr-retains').value === 'yes', street: tr.dataset.street === '1',
-               lot: tr.dataset.lot === '1', lotRoofSf: parseFloat(tr.dataset.lotRoof) || 0 };
+               lot: tr.dataset.lot === '1', lotRoofSf: parseFloat(tr.dataset.lotRoof) || 0,
+               outlet: tr.querySelector('.pr-outlet') ? parseInt(tr.querySelector('.pr-outlet').value || '0', 10) || 0 : 0 };
     });
     return o;
   };
@@ -385,7 +396,7 @@ TR55.Guided = {
 
   // roofAc: roofs only, optional, for areas that are not residential lots (entered by hand).
   G.newArea = function (o) {
-    var a = { name: '', area: 0, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 0, roofAc: 0,
+    var a = { name: '', area: 0, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 0, roofAc: 0, outlet: 0,
               woodsAc: 0, prairieAc: 0, bufferAc: 0, sqrAc: 0, prairieConvAc: 0 };
     for (var k in (o || {})) if (o[k] !== undefined) a[k] = o[k];
     return a;
@@ -421,6 +432,8 @@ TR55.Guided = {
     for (var i = 0; i < n; i++) {
       var a = G.newArea({ name: (aEl(i, 'name').value || '').trim(), hsg: aEl(i, 'hsg').value,
                           existing: aEl(i, 'existing').value, dev: aEl(i, 'dev').value });
+      var oSel = aEl(i, 'outlet');
+      a.outlet = oSel ? parseInt(oSel.value || oSel.dataset.v || '0', 10) || 0 : 0;
       G.AREA_KEYS.forEach(function (k) {
         var el = aEl(i, k);
         var v = el ? parseFloat(el.value) : NaN;
@@ -453,15 +466,17 @@ TR55.Guided = {
         '<td><select data-a="' + i + '" data-k="existing" aria-label="' + nm + ': land cover today">' + choose(a.existing) + natural.map(function (c) {
           return '<option value="' + c + '"' + (c === a.existing ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></td>' +
         '<td><select data-a="' + i + '" data-k="dev" aria-label="' + nm + ': development type">' + devOptions(a.dev) + '</select></td>' +
+        '<td class="gda-c-out"><select data-a="' + i + '" data-k="outlet" data-v="' + (a.outlet || 0) + '" aria-label="' + nm + ': drains to outlet"></select></td>' +
         '<td class="gda-c-imp">' + numIn(i, 'impAc', a.impAc, nm + ': impervious area (ac)') + '</td>' +
         '<td class="gda-c-rm"><button type="button" class="btn btn-sm btn-outline gd-rm-area" data-a="' + i + '" aria-label="Remove ' + nm +
           '">Remove</button></td></tr>' +
-        '<tr class="gda-hint-row"><td colspan="7" class="hint"><span class="gda-imp-hint" data-a="' + i + '"></span>' +
+        '<tr class="gda-hint-row"><td colspan="8" class="hint"><span class="gda-imp-hint" data-a="' + i + '"></span>' +
           '<span class="gda-roof" data-a="' + i + '" hidden><label for="gda-roofAc-' + i + '">Of which roofs (ac, optional)</label> ' +
           '<input type="number" min="0" step="0.1" id="gda-roofAc-' + i + '" data-a="' + i + '" data-k="roofAc" value="' + (a.roofAc > 0 ? a.roofAc : '') + '"' +
           (multi ? ' aria-label="' + nm + ': of which roofs (ac, optional)"' : '') + '> <span class="gda-roof-out" data-a="' + i + '"></span></span></td></tr>';
     }).join('');
     $('gd-add-area').disabled = n >= G.MAX_AREAS;
+    if (G.syncOutletChoices && $('gd-outlets')) G.syncOutletChoices(G.readOutlets());
 
     // Step 2: natural areas kept, per site area.
     var NA = [['woodsAc', 'Woods kept (ac)', ''], ['prairieAc', 'Prairie or meadow kept (ac)', 'Modeled as meadow.'],
@@ -529,6 +544,9 @@ TR55.Guided = {
       areas: G.readAreas(),
       tcPre: num('gd-tc-pre'),
       tcPost: num('gd-tc-post'),
+      outlets: G.readOutlets ? G.readOutlets() : null,
+      wqModel: $('gd-wqm-model') ? ($('gd-wqm-model').value || '').trim() : '',
+      wqResult: $('gd-wqm-result') ? ($('gd-wqm-result').value || '').trim() : '',
       woodsCond: $('gd-woods-cond').value,
       tsi: $('gd-tsi').checked,
       sqrDepth: $('gd-sqr-depth').value,
@@ -573,6 +591,14 @@ TR55.Guided = {
     });
     o.hsg = o.areas[0].hsg;
     o.existing = o.areas[0].existing;
+    // Outlets: outlet 1 takes the step 1 times of concentration; areas and practices point to an outlet.
+    o.outlets = (inp.outlets && inp.outlets.length ? inp.outlets : [{}]).map(function (x) { return G.newOutlet(x); });
+    o.outlets[0].tcPre = inp.tcPre || 0;
+    o.outlets[0].tcPost = inp.tcPost || 0;
+    var nO = o.outlets.length;
+    var clampO = function (v) { v = parseInt(v, 10) || 0; return v >= 0 && v < nO ? v : 0; };
+    o.areas.forEach(function (a) { a.outlet = clampO(a.outlet); });
+    o.practices = (inp.practices || []).map(function (p) { var c = {}; for (var q in p) c[q] = p[q]; c.outlet = clampO(p.outlet); return c; });
     o.roofSfPerLot = inp.roofSfPerLot > 0 ? inp.roofSfPerLot : G.roofDefault();
     o.streetSharePct = inp.streetSharePct >= 0 ? inp.streetSharePct : G.assumed('streetSharePct');
     o.streetPavedPct = inp.streetPavedPct >= 0 ? inp.streetPavedPct : G.assumed('streetPavedPct');
@@ -1125,6 +1151,9 @@ TR55.Guided = {
     if (used.some(function (ar) { return !ar.hsg; })) m.summary.push('a soil group');
     if (used.some(function (ar) { return !ar.existing; })) m.summary.push('the land cover today');
     if (!(inp.tcPre > 0) || !(inp.tcPost > 0)) m.summary.push('the times of concentration');
+    else if (inp.outlets && inp.outlets.some(function (o, k) {
+      return k > 0 && (!(o.tcPre > 0) || !(o.tcPost > 0)) && inp.areas.some(function (ar) { return ar.outlet === k && ar.area > 0; });
+    })) m.summary.push('the times of concentration for each outlet');
     m.summary = m.tally.concat(m.summary);
     return m;
   };
@@ -1162,6 +1191,8 @@ TR55.Guided = {
     var a = G.accounting(inp);
     G._last = { inp: inp, acc: a, miss: G.missing(inp) };
     prefillDisc(inp, a.built.land);
+    G.syncOutletChoices(inp.outlets);
+    G.renderOutletState(inp);
     renderMethods();
     renderTally(inp, a);
     renderStep1(inp, a);
@@ -1756,7 +1787,7 @@ TR55.Guided = {
       G._lastRun = null;
       return;
     }
-    var out = G.compute(inp);
+    var out = G.computeAll(inp);
     G._lastRun = out;
     var pre = out.entries[0], conv = out.entries[1], des = out.entries[2];
     if (!pre.res || !conv.res || !des.res) { box.innerHTML = '<p class="practice-warn">Not enough inputs to run the storms.</p>'; return; }
@@ -1851,13 +1882,14 @@ TR55.Guided = {
       '<div><h4>' + (inp.name ? inp.name.replace(/</g, '&lt;') + ': ' : '') + 'what this design includes</h4><ul class="gd-inputs">' + items.join('') + '</ul>' +
       '<p class="hint">Conventional = the same development with no site design: natural areas graded to lawn, no soil restoration, no trees, ' +
       'no disconnection' + (inp.areas.some(function (ar) { return ar.dev === 'none'; }) ? '; areas not developed are the same in all three' : '') +
-      '. Existing = the site today, for the detention estimate.</p></div></div>' +
+      '. Existing = the site today.</p></div></div>' +
       '<div style="overflow-x:auto"><table class="results-table gd-sum-table"><thead><tr><th scope="col" class="td-left">Result</th>' +
       '<th scope="col">Existing</th><th scope="col">Conventional</th><th scope="col">This design</th><th scope="col">Change</th></tr></thead><tbody>' +
       rows.join('') + '</tbody></table></div>' +
       '<p class="hint" style="margin-top:8px">Methods: ' + $('gd-methods').textContent + ' Proposed credit methods (natural areas, timber stand ' +
       'improvement, flat and preserved tree credits, disconnection) are drafts for committee review: ' +
       link('../../hydrology/credits/', 'Credits for site design') + '. Screening estimates, not a routed design.</p>' +
+      G.outletsSummaryHtml(inp, out) +
       (inp.jur && TR55.Jurisdictions ? TR55.Jurisdictions.summaryHtml(TR55.Jurisdictions.evaluate(inp.jur, inp, out)) : '');
   }
 

@@ -18,8 +18,8 @@ It is a planning and comparison tool, not a permit-grade routed model.
 shows the water quality volume still to treat and the recharge volume still to keep, against conventional
 development, and updates as each input changes.
 
-1. **Site:** name, county (fills the 24-hour rainfall), times of concentration (site-wide: one outlet; each box has an
-   optional "Help me calculate this" walk-through, below), and a
+1. **Site:** name, county (fills the 24-hour rainfall), times of concentration (outlet 1; each box has an
+   optional "Help me calculate this" walk-through, below), outlets (`js/guided-outlets.js`, below), and a
    **site areas** table (one row by default; "Add an area" for more, up to 8). Each site area has a name, area, soil
    group, land cover today, **development type** and impervious area (ac). Development types are "Enter impervious area
    myself", the eight NRCS TR-55 types (residential 1/8, 1/4, 1/3, 1/2, 1 and 2 ac lots, commercial,
@@ -36,12 +36,12 @@ development, and updates as each input changes.
 3. **Restore:** lawn restored and turf or cropland converted to prairie, per site area; restoration depth, organic
    matter (shared with the Assumptions tab) and new and preserved trees are site-wide.
 4. **Reduce:** roofs and drives, walks and parking (streets only when they drain to swales) disconnected onto restored lawn in a chosen site area (proposed; credited only when
-   the limits box is ticked, and only what the lawn's surplus storage holds), rainwater reuse (counted as a reuse
-   practice; 6.03 credit when the share of harvested rain used is entered, otherwise the screening estimate). Both have an optional "Help me calculate this" walk-through (below).
+   the limits box is ticked, and only what the lawn's surplus storage holds), with an optional "Help me calculate this" walk-through (below).
 5. **Treat what's left:** the remaining WQv and Rev, rough practice sizes, and the same Practices table as the
    scenario cards.
 6. **Summary:** existing, conventional and this design side by side (WQv, Rev, practice volume, curve number, 1- and
-   10-year runoff and peak, detention estimate), a one-line result, **Print report**, **Download spreadsheet (CSV)** and **Open in advanced view**, which writes
+   10-year runoff, peaks at each outlet, detention to the allowable release), the outlet tables, what the design
+   still needs, a one-line result, **Print report**, **Download spreadsheet (CSV)** and **Open in advanced view**, which writes
    the three scenarios into the scenario cards (Pre-Development = existing, Scenario 1 = conventional, Scenario 2 =
    this design).
 
@@ -292,7 +292,7 @@ outputs").
   right-of-way out first.
 - Results (default methods): WQv 27,163 cf conventional, 15,933 cf this design; 11,432 cf left after site design;
   5,974 cf still to treat; Rev to keep 7,839 cf after site design, 7,679 cf after practices; curve numbers 76.3, 84.4,
-  73.9; 10-year detention 29,000 and 13,000 cf. Every step and result is explained on the manual page
+  73.9; 10-year detention 29,000 and 13,000 cf (before outlets; since 2026-12-15 the detention estimate is to the allowable release at each outlet: 73,000 and 46,200 cf). Every step and result is explained on the manual page
   `docs/tools/calculator-example.md` (Calculator worked example, `tools/calculator-example/`), linked beside the Load
   example button.
 - **Clear** (`G.fill` with `resetWalks`) now also resets the Tc walk-throughs (`G.resetTcWalks`), the driveway area,
@@ -463,3 +463,28 @@ The lead's feedback of 2026-12-11.
 - **Validation: 207 tests.** Removed: the reuse walk-through, guided 6.03 row and "Use this estimate" reuse tests.
   Cache tags `?v=2026-12-14`; `TR55.VERSION` 2026-12-14.
 
+
+## Outlets, allowable release and off-site flow (2026-12-15)
+
+`js/guided-outlets.js` (loaded after `guided-help.js`). Lead's decisions 2026-12-14: drainage areas and outlets
+yes; the allowable release basis is a user choice with guidance for each jurisdiction; off-site flow is an input;
+routing is left for later.
+
+- `inp.outlets`: `[{ name, tcPre, tcPost, basis, rates, offAc, offHsg, offCover, offTc, offMode }]`. Outlet 1's
+  times of concentration are the step 1 boxes (`gd-tc-pre`, `gd-tc-post`); with two or more outlets those inputs
+  are moved into outlet 1's box and moved back when only one is left. Each site area has `outlet`; each practice
+  row has an Outlet select (`.pr-outlet`, shown only with two or more outlets).
+- `basis` empty = default: the city rule when a preset is chosen, else the natural condition. `G.outletBasis`.
+- `G.outletInputs` splits the input per outlet; `G.outletRun` runs each outlet (one outlet: the site run as is);
+  `G.peakCheck` gives the storm table and storage (`store`, `storeReq` with SR rates removed, `storeConv`);
+  `G.computeAll` = `G.compute` + `out.outlets`. The Coralville check (`TR55.Jurisdictions.evaluate`) uses the
+  outlets' city rates.
+- SR (strongly recommended, not required): 5- to 100-year rates below the outlet's existing 5-year peak, and
+  detaining off-site flow beyond pass-through (state law rule, lead 2026-12-03; the law is not named).
+- Summary and report: peaks at each outlet, detention summed, an outlet table each, "What this design still needs"
+  (`G.needsList`), and the optional "water quality also shown by" line (`gd-wqm-model`, `gd-wqm-result`).
+- Detention in the summary now compares with the allowable release (natural condition by default), not the
+  Existing scenario. The Advanced tab still compares with its Pre-Development card.
+- Example: Homes to "Pond (north)" with 2 ac of off-site cropland passed through; Creek corridor to its own outlet.
+  WQv and Rev unchanged; detention 46,200 cf (conventional 73,000 cf).
+- Tests: 218/218.

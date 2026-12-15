@@ -2,7 +2,7 @@
 
 This page lists the equations, methods and assumed values used by the
 [Site design and BMP calculator](bmp-calculator.md), with the source of each. It describes what the calculator code
-does (calculator version 2026-12-14). Where the code and a manual page differ, a Caution box says so.
+does (calculator version 2026-12-15). Where the code and a manual page differ, a Caution box says so.
 
 Worked numbers come from the 10-acre example ("Load example (10-acre site)" in the calculator), explained step by
 step on [Calculator worked example (10-acre site)](calculator-example.md). It is a farmed site in Polk County:
@@ -320,16 +320,16 @@ Peak flows come from the SCS dimensionless unit hydrograph, convolved with the r
 | {{ v('peak_rate_factor', 'value') }} | peak rate factor | |
 | \(q_p\) | unit hydrograph peak | cfs per in of runoff |
 
-Example (10-acre, Type II):
+Example (the 10-acre example's pond outlet, 9 ac, Type II):
 
 | Scenario | Tc | 1-yr peak | 10-yr peak | 100-yr peak |
 | --- | --: | --: | --: | --: |
-| Existing | 29.3 min | 6.7 cfs | 17.9 cfs | 36.8 cfs |
-| Conventional | 14.6 min | 15.1 cfs | 32.0 cfs | 57.9 cfs |
-| This design | 14.6 min | 7.9 cfs | 22.2 cfs | 46.7 cfs |
+| Existing | 29.3 min | 6.3 cfs | 16.7 cfs | 34.2 cfs |
+| Conventional | 14.6 min | 14.9 cfs | 30.6 cfs | 54.5 cfs |
+| This design | 14.6 min | 7.4 cfs | 20.6 cfs | 43.1 cfs |
 
-The example site is 10 ac, so \(D = 2\) min. For this design, \(T_p = 1/60 + 0.6 \times 0.243 = 0.163\) hr and
-\(q_p = 484 \times 0.0156 / 0.163 = 46.5\) cfs per inch.
+The outlet drains 9 ac, so \(D = 1\) min. For this design, \(T_p = 0.5/60 + 0.6 \times 0.243 = 0.154\) hr and
+\(q_p = 484 \times 0.0141 / 0.154 = 44.2\) cfs per inch.
 
 !!! note "Time step"
 
@@ -340,8 +340,8 @@ The example site is 10 ac, so \(D = 2\) min. For this design, \(T_p = 1/60 + 0.6
 
 ## Detention storage estimate { #detention }
 
-For each storm, the storage needed to bring the post-development peak down to the pre-development peak, from the
-TR-55 Chapter 6 storage curve ([Estimating detention storage](../detention/storage-estimating.md#procedure)):
+For each storm, the storage needed to bring the post-development peak down to the outlet's allowable release
+([Outlets and allowable release](#outlets)), from the TR-55 Chapter 6 storage curve ([Estimating detention storage](../detention/storage-estimating.md#procedure)):
 
 \[ r = \frac{q_o}{q_i} \ (\text{limited to } 0 \text{ to } 0.9) \qquad \frac{V_s}{V_r} = C_0 + C_1 r + C_2 r^2 + C_3 r^3 \]
 
@@ -349,7 +349,7 @@ TR-55 Chapter 6 storage curve ([Estimating detention storage](../detention/stora
 
 | Variable | Meaning | Value or units |
 | --- | --- | --- |
-| \(q_o\) | allowed outflow: pre-development peak for the same storm | cfs |
+| \(q_o\) | allowable on-site release for the storm | cfs |
 | \(q_i\) | post-development peak | cfs |
 | \(V_r\) | post-development runoff volume | cf |
 | \(C_0 \ldots C_3\), Type II, III, MSE3, MSE4 | {{ v('db_vsvr_a', 'value') }}, −{{ v('db_vsvr_b', 'value') }}, {{ v('db_vsvr_c', 'value') }}, −{{ v('db_vsvr_d', 'value') }} | register (9.02) |
@@ -359,10 +359,11 @@ TR-55 Chapter 6 storage curve ([Estimating detention storage](../detention/stora
 
 No storage is needed when \(q_i \le q_o\). MSE3 and MSE4 have no published coefficients, so they use the Type II set.
 
-Example (this design, 10-year): \(r = 17.91 / 22.19 = 0.81\);
-\(V_s/V_r = 0.683 - 1.43(0.807) + 1.64(0.807)^2 - 0.804(0.807)^3 = 0.174\);
-\(0.174 \times 67{,}400 = 11{,}760\) cf; \(\times 1.15 = 13{,}520\) cf; less 493 cf of tree credit, rounded: 13,000 cf.
-Conventional: \(r = 0.56\), 29,000 cf.
+Example (the 10-acre example's pond outlet, this design, 10-year, natural condition): \(r = 5.45 / 20.62 = 0.264\);
+\(V_s/V_r = 0.683 - 1.43(0.264) + 1.64(0.264)^2 - 0.804(0.264)^3 = 0.405\);
+\(0.405 \times 61{,}446 = 24{,}870\) cf; \(\times 1.15 = 28{,}600\) cf; less 444 cf of tree credit (the outlet's 90% share of
+the site's 493 cf), rounded: 28,200 cf. Conventional: 50,900 cf. The largest storage over the 2- to 100-year storms is
+the outlet's estimate (46,200 cf, the 100-year storm).
 
 !!! note "Detention constant: 0.683"
 
@@ -372,15 +373,60 @@ Conventional: \(r = 0.56\), 29,000 cf.
 
 !!! caution "Caution: detention estimate"
 
-    - **Release rate.** The calculator matches each storm's pre-development peak, using the land cover entered for
-      today. The manual's basis for allowable release rates is {{ v('release_rate_basis') }}
+    - **Release rate.** The basis is chosen for each outlet in step 1 ([Outlets and allowable release](#outlets)).
+      The manual's basis is {{ v('release_rate_basis') }}
       ([Allowable release rates](../hydrology/unified-sizing-criteria.md#allowable-release-rates)). Check the local
       rule.
     - **Trees.** Subtracting the tree credit from detention storage is an ISWEP calculator method; no manual section
       gives it.
     - The safety factor is under committee review ([C-024](../reference/contradictions.md#c-024)).
-    - Use care: this is a screening estimate for one outlet. Size the basin by routing the storms through the
+    - Use care: this is a screening estimate for each outlet. Size the basin by routing the storms through the
       outlet, and check which storms and release rates the local rule requires.
+    - The Advanced tab's detention section still compares with the Existing scenario.
+
+## Outlets and allowable release { #outlets }
+
+**Outlets.** Step 1 starts with one outlet. **Add an outlet** where part of the site drains to another point, such
+as another pipe, a channel or a property line. Each site area then gets a "Drains to" choice, and each practice row
+an "Outlet" choice. With two or more outlets:
+
+- each outlet is run on its own: its site areas and practices, and its own times of concentration (outlet 1 uses the
+  step 1 boxes and their walk-throughs);
+- a practice linked to a practice at another outlet is run as leaving the site;
+- disconnection goes with the area it drains onto; trees are split by each outlet's share of the site area;
+- the WQv, Rev and runoff volumes stay site totals; peak flows are shown for each outlet, because peaks at
+  different outlets do not add; detention is the sum of the outlets.
+
+**Allowable release basis**, chosen for each outlet:
+
+| Choice | Allowable on-site release for each storm, 2- to 100-year |
+| --- | --- |
+| Natural condition (manual; the default with no city chosen) | Peak of the outlet's site areas as meadow in good condition on their own soil groups, same storm and today's Tc. The area-weighted curve number is capped at CN {{ v('natural_cn_max') }} (register `natural_cn_max`; the IDALS templates use 58, open conflict [C-009](../reference/contradictions.md#c-009)) |
+| Land cover today | Peak of the Existing scenario for the same storm |
+| City or county rule (the default with a city chosen) | The preset's rule. Coralville: the 5-year meadow peak for the 5- to 100-year storms; 2-year not checked |
+| Enter the rates myself | The rates typed for each storm; a storm left blank is not checked |
+
+**Off-site flow** (optional, for each outlet): land upstream that drains across the site. It is run as it is
+today with its own area, soil group, cover and Tc.
+
+- Passed through (default): its peak is added to the allowable release and to the peak at the outlet. The
+  detention estimate is for the site's own runoff.
+- Detained with the site's runoff: the storage is sized for both runoff volumes to the site's allowable rate.
+
+The overflow line adds the 100-year on-site and off-site peaks, which is conservative when the two peaks arrive at
+different times.
+
+**Strongly recommended rates.** Rates for the 5- to 100-year storms below the outlet's existing 5-year peak, and
+detaining off-site flow beyond passing it through, are marked SR: strongly recommended, not required. The
+outlet note then gives the detention to the required rates only: those storms held to the existing 5-year peak,
+and off-site flow passed through.
+
+**What this design still needs.** The summary and the report list what is left: the WQv still to treat with rough
+practice sizes (as in step 5), the Rev still to keep, and for each outlet the 1-year runoff to infiltrate or hold
+for 24 hours (outlets with developed land), the detention estimate and the 100-year flow for the overflow route.
+
+**Water quality by another model** (optional, step 6): for cities that accept a pollutant model such as
+WinSLAMM. The model and result are added as a line to the summary and the report; the volumes are still shown.
 
 ## Recharge and water quality volumes { #recharge-and-water-quality-volumes }
 
@@ -853,7 +899,7 @@ manual's methods or credits. Only Coralville is set up so far, from Chapter 159 
 | Applies at 1 acre disturbed, or under 1 acre with more than 5,000 sf of impervious area (159.03) | Developed area (site areas less natural areas kept and areas left as they are) and the impervious area. Under 1 acre with more than 5,000 sf is shown as unclear, because 159.03 also exempts sites that disturb 43,560 sf or less. |
 | WQv of 1.25 in managed by infiltration (159.08(2)) | WQv less soil storage and practices set to "retains" (infiltrate). Practices that filter and discharge do not count. |
 | 1-year, 24-hour storm infiltrated or held 24 hours (159.08(3)) | The scenario's 1-year runoff volume less the volume practices infiltrate. |
-| 5- to 100-year peaks no higher than the 5-year pre-development peak, meadow in good condition (159.08(4), 159.05(19)) | The site is rerun with every sub-area as meadow in good condition (same soil groups, the "today" time of concentration). Its 5-year peak is the cap for every storm. Detention storage is the TR-55 Chapter 6 estimate for each storm with the [safety factor](#detention), and the largest is shown. |
+| 5- to 100-year peaks no higher than the 5-year pre-development peak, meadow in good condition (159.08(4), 159.05(19)) | Each outlet is rerun with its sub-areas as meadow in good condition (same soil groups, the "today" time of concentration). Its 5-year peak, plus off-site flow passed through, is the cap for every storm at that outlet. Detention storage is the [outlet estimate](#outlets) to that cap, summed over the outlets. A cap below the existing 5-year peak is strongly recommended, not required; the row then also gives the detention to the required rates. |
 | 100-year overflow route (159.08(6)) | The 100-year peak is shown. |
 | Topsoil preserved and reapplied (159.08(1), (7)); stream buffers 30 or 50 ft (159.08(8)) | Shown when the design includes soil quality restoration or a stream buffer. |
 
@@ -861,7 +907,8 @@ Because every storm is held to the 5-year meadow rate, the 10- to 100-year peaks
 above the cap. Most developed sites need detention or routed infiltration for those storms.
 
 Open items for the city: how the "greater of" wording in 159.05(19) applies (the calculator uses meadow for every
-storm), which rule governs sites under 1 acre, and the cost threshold for waivers. Redevelopment follows the
+storm), which rule governs sites under 1 acre, the cost threshold for waivers, and whether the cap applies at an
+outlet that drains only undisturbed land (the example's creek corridor). Redevelopment follows the
 city's 2016 redevelopment policy and is not checked.
 
 </div>
@@ -887,14 +934,17 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the rainwater reuse credit formulas kept for the committee (6.03: 50% used gives 71.8% of the roof WQv; screening
   estimate), not offered in the tool;
 - the city requirement check for Coralville (meadow CN, the 5-year cap, WQv still to infiltrate, detention estimate,
-  when Chapter 159 applies);
+  when Chapter 159 applies, and a meadow cap at each of two outlets);
+- outlets and allowable release: the natural condition with the CN cap, land cover today, rates entered by the user,
+  the strongly recommended marking, off-site flow passed through or detained, the split of areas, practices and trees
+  between two outlets, the summary rows, the example's two outlets and removing an outlet;
 - street runoff choices never adding a rain garden, and the lot practices rows and volumes (rain barrels only with a
   slow drain, at 50% and with the WQv cap; permeable patio; rain garden), the roof area budget, the disabled button
   when the roofs do not fit, and the warning when step 4 disconnection grows after the rows exist;
 - the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
   Compare.
 
-On 2026-12-14 the result was **207/207 tests passed**.
+On 2026-12-15 the result was **218/218 tests passed**.
 
 ## Related pages { #related-pages }
 

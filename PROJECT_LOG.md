@@ -51,7 +51,7 @@ Updated at the end of every session.
   or show on the plans). Project information box in step 1 (location, applicant, engineer, stage). Report: values
   changed from the defaults, then the construction and long-term checklist (G.checklist: one row per credit
   claimed). Committee row added for checklist items (tree replacement period, lot practice assurance).
-- Tests 221/221.
+- Tests 221/221; 222/222 after the example went back to one outlet.
 
 ## 2026-12-15: wet pond credit fixed
 
@@ -68,8 +68,8 @@ Updated at the end of every session.
 - SR marking (strongly recommended, not required) for 5- to 100-yr rates below the existing 5-yr peak and for
   detaining off-site flow; the required-only detention is shown when it differs. The law is not named.
 - Summary detention now compares with the allowable release (natural condition by default), not Existing. Example:
-  Homes to Pond (north) with 2 ac off-site cropland; Creek corridor to its own outlet. Detention 46,200 cf
-  (conventional 73,000 cf); WQv and Rev unchanged.
+  one outlet, no off-site flow (lead, 2026-12-15: keep it simple; first built with two outlets and off-site
+  cropland). Detention 48,600 cf (conventional 72,500 cf); WQv and Rev unchanged.
 - Coralville check per outlet; new open question (meadow cap at an outlet that drains only undisturbed land).
 - Docs: calculator-methods #outlets, detention and peak flow examples, calculator-example, bmp-calculator,
   site-design index, README. Tests 218/218. Version 2026-12-15.

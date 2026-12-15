@@ -43,7 +43,7 @@ to lawn and leaves the lawns compacted. The site design:
 | Recharge volume (Rev) left for practices | 21,022 cf | 7,839 cf | **63% less** |
 | Curve number (today: 76.3) | 84.4 | 73.9 | 10.5 points |
 | 10-year runoff, 4.36 in of rain | 98,845 cf | 67,397 cf | 32% less |
-| Detention estimate, to the allowable release | 73,000 cf | 46,200 cf | 37% less |
+| Detention estimate, to the allowable release | 72,500 cf | 48,600 cf | 33% less |
 
 Restored lawn counts as pervious instead of {{ v('unrestored_open_space_impervious_pct') }} impervious, and its spare
 soil storage holds the WQv of the disconnected roofs and drives (4,008 cf); the trees earn 493 cf. Street runoff

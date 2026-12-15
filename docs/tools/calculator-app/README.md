@@ -292,7 +292,7 @@ outputs").
   right-of-way out first.
 - Results (default methods): WQv 27,163 cf conventional, 15,933 cf this design; 11,432 cf left after site design;
   5,974 cf still to treat; Rev to keep 7,839 cf after site design, 7,679 cf after practices; curve numbers 76.3, 84.4,
-  73.9; 10-year detention 29,000 and 13,000 cf (before outlets; since 2026-12-15 the detention estimate is to the allowable release at each outlet: 73,000 and 46,200 cf). Every step and result is explained on the manual page
+  73.9; 10-year detention 29,000 and 13,000 cf (before outlets; since 2026-12-15 the detention estimate is to the allowable release at each outlet: 72,500 and 48,600 cf). Every step and result is explained on the manual page
   `docs/tools/calculator-example.md` (Calculator worked example, `tools/calculator-example/`), linked beside the Load
   example button.
 - **Clear** (`G.fill` with `resetWalks`) now also resets the Tc walk-throughs (`G.resetTcWalks`), the driveway area,
@@ -485,6 +485,6 @@ routing is left for later.
   (`G.needsList`), and the optional "water quality also shown by" line (`gd-wqm-model`, `gd-wqm-result`).
 - Detention in the summary now compares with the allowable release (natural condition by default), not the
   Existing scenario. The Advanced tab still compares with its Pre-Development card.
-- Example: Homes to "Pond (north)" with 2 ac of off-site cropland passed through; Creek corridor to its own outlet.
-  WQv and Rev unchanged; detention 46,200 cf (conventional 73,000 cf).
+- Example: one outlet, no off-site flow (lead, 2026-12-15: keep the example simple). WQv and Rev unchanged;
+  detention 48,600 cf (conventional 72,500 cf). Two-outlet and off-site cases are covered by the tests.
 - Tests: 218/218 (219 after the wet pond fix).

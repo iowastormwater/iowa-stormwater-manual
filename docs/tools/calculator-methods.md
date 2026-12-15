@@ -320,16 +320,16 @@ Peak flows come from the SCS dimensionless unit hydrograph, convolved with the r
 | {{ v('peak_rate_factor', 'value') }} | peak rate factor | |
 | \(q_p\) | unit hydrograph peak | cfs per in of runoff |
 
-Example (the 10-acre example's pond outlet, 9 ac, Type II):
+Example (10-acre, Type II):
 
 | Scenario | Tc | 1-yr peak | 10-yr peak | 100-yr peak |
 | --- | --: | --: | --: | --: |
-| Existing | 29.3 min | 6.3 cfs | 16.7 cfs | 34.2 cfs |
-| Conventional | 14.6 min | 14.9 cfs | 30.6 cfs | 54.5 cfs |
-| This design | 14.6 min | 7.4 cfs | 20.6 cfs | 43.1 cfs |
+| Existing | 29.3 min | 6.7 cfs | 17.9 cfs | 36.8 cfs |
+| Conventional | 14.6 min | 15.1 cfs | 32.0 cfs | 57.9 cfs |
+| This design | 14.6 min | 7.9 cfs | 22.2 cfs | 46.7 cfs |
 
-The outlet drains 9 ac, so \(D = 1\) min. For this design, \(T_p = 0.5/60 + 0.6 \times 0.243 = 0.154\) hr and
-\(q_p = 484 \times 0.0141 / 0.154 = 44.2\) cfs per inch.
+The example site is 10 ac, so \(D = 2\) min. For this design, \(T_p = 1/60 + 0.6 \times 0.243 = 0.163\) hr and
+\(q_p = 484 \times 0.0156 / 0.163 = 46.5\) cfs per inch.
 
 !!! note "Time step"
 
@@ -359,11 +359,11 @@ For each storm, the storage needed to bring the post-development peak down to th
 
 No storage is needed when \(q_i \le q_o\). MSE3 and MSE4 have no published coefficients, so they use the Type II set.
 
-Example (the 10-acre example's pond outlet, this design, 10-year, natural condition): \(r = 5.45 / 20.62 = 0.264\);
-\(V_s/V_r = 0.683 - 1.43(0.264) + 1.64(0.264)^2 - 0.804(0.264)^3 = 0.405\);
-\(0.405 \times 61{,}446 = 24{,}870\) cf; \(\times 1.15 = 28{,}600\) cf; less 444 cf of tree credit (the outlet's 90% share of
-the site's 493 cf), rounded: 28,200 cf. Conventional: 50,900 cf. The largest storage over the 2- to 100-year storms is
-the outlet's estimate (46,200 cf, the 100-year storm).
+Example (10-acre, this design, 10-year, natural condition): \(r = 6.67 / 22.19 = 0.301\);
+\(V_s/V_r = 0.683 - 1.43(0.301) + 1.64(0.301)^2 - 0.804(0.301)^3 = 0.379\);
+\(0.379 \times 67{,}397 = 25{,}570\) cf; \(\times 1.15 = 29{,}410\) cf; less 493 cf of tree credit, rounded:
+28,900 cf. Conventional: 51,000 cf. The largest storage over the 2- to 100-year storms is the estimate shown
+(48,600 cf, the 100-year storm).
 
 !!! note "Detention constant: 0.683"
 
@@ -952,7 +952,7 @@ above the cap. Most developed sites need detention or routed infiltration for th
 
 Open items for the city: how the "greater of" wording in 159.05(19) applies (the calculator uses meadow for every
 storm), which rule governs sites under 1 acre, the cost threshold for waivers, and whether the cap applies at an
-outlet that drains only undisturbed land (the example's creek corridor). Redevelopment follows the
+outlet that drains only undisturbed land, such as a creek corridor that flows straight to the creek. Redevelopment follows the
 city's 2016 redevelopment policy and is not checked.
 
 </div>
@@ -981,7 +981,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
   when Chapter 159 applies, and a meadow cap at each of two outlets);
 - outlets and allowable release: the natural condition with the CN cap, land cover today, rates entered by the user,
   the strongly recommended marking, off-site flow passed through or detained, the split of areas, practices and trees
-  between two outlets, the summary rows, the example's two outlets and removing an outlet;
+  between two outlets, the summary rows, the example's single outlet, adding an outlet and removing one;
 - the wet pond pool credited at half (pool ≥ 2 × WQv) and a constructed wetland pool in full;
 - the checklist rows for the example's credits, none for credits not claimed, and the WQv status in the
   requirement table;
@@ -991,7 +991,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
   Compare.
 
-On 2026-12-15 the result was **221/221 tests passed**.
+On 2026-12-15 the result was **222/222 tests passed**.
 
 ## Related pages { #related-pages }
 

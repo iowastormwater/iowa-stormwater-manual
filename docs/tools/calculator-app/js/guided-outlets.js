@@ -492,14 +492,16 @@
     if (revLeft > 0.5) items.push('Recharge: ' + f(revLeft) + ' cf still to keep on site (soak in or reuse).');
     (out.outlets || []).forEach(function (R) {
       if (R.empty || !R.check) return;
-      var nm = inp.outlets.length > 1 ? R.name + ': ' : '';
+      var multi = inp.outlets.length > 1;
+      var nm = multi ? R.name + ': ' : '';
+      var lab = function (t) { return multi ? nm + t : t.charAt(0).toUpperCase() + t.slice(1); };
       var devAc = R.run.built.land.D || 0;
-      if (devAc > 0 && R.wq.cpvLeft > 0.5) items.push(nm + 'channel protection: ' + f(R.wq.cpvLeft) + ' cf of 1-year runoff to infiltrate or hold for 24 hours (extended detention).');
-      if (R.check.storage > 0) items.push(nm + 'detention about ' + f(R.check.storage) + ' cf (' + f(R.check.storage / 43560, 2) + ' ac-ft)' +
-        (R.check.worst ? ', ' + R.check.worst + ' storm governs' : '') + (R.check.storage > R.check.storageReq ? '; ' + f(R.check.storageReq) + ' cf of it is required, the rest strongly recommended' : '') + '.');
-      else items.push(nm + 'no detention needed to meet the allowable release.');
+      if (devAc > 0 && R.wq.cpvLeft > 0.5) items.push(lab('channel protection: ' + f(R.wq.cpvLeft) + ' cf of 1-year runoff to infiltrate or hold for 24 hours (extended detention).'));
+      if (R.check.storage > 0) items.push(lab('detention about ' + f(R.check.storage) + ' cf (' + f(R.check.storage / 43560, 2) + ' ac-ft)' +
+        (R.check.worst ? ', ' + R.check.worst + ' storm governs' : '') + (R.check.storage > R.check.storageReq ? '; ' + f(R.check.storageReq) + ' cf of it is required, the rest strongly recommended' : '') + '.'));
+      else items.push(lab('no detention needed to meet the allowable release.'));
       var s100 = R.check.storms.filter(function (s) { return s.rp === '100-yr'; })[0];
-      if (s100) items.push(nm + 'overflow route for ' + f(s100.atOutlet, 1) + ' cfs (100-year).');
+      if (s100) items.push(lab('overflow route for ' + f(s100.atOutlet, 1) + ' cfs (100-year).'));
     });
     return items;
   };

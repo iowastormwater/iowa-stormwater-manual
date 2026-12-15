@@ -3717,10 +3717,11 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     // WQv of 100% impervious = 0.95 × 1.25 in / 12 per sf.
     G.loadExample({ quiet: true });
     var exO = G.read();
-    results.push({ name: 'Example: two outlets (pond with 2 ac of off-site cropland passed through; creek corridor straight to the creek); the creek corridor drains to outlet 2',
-      pass: exO.outlets.length === 2 && exO.areas[0].outlet === 0 && exO.areas[1].outlet === 1 && exO.outlets[0].offAc === 2 &&
-        exO.outlets[1].tcPre === 12 && !$('gd-areas').classList.contains('one-outlet') && !!document.querySelector('#gd-outlets .gdo-slot #gd-tc-pre'),
-      actual: exO.outlets.length, expected: 2 });
+    // One outlet and no off-site flow in the example (lead, 2026-12-15: keep it clean and simple).
+    results.push({ name: 'Example: one outlet, no off-site flow; both site areas drain to it and the Tc boxes stay in step 1',
+      pass: exO.outlets.length === 1 && exO.areas[0].outlet === 0 && exO.areas[1].outlet === 0 && !(exO.outlets[0].offAc > 0) &&
+        $('gd-areas').classList.contains('one-outlet') && !!document.querySelector('#gd-tc-pre-home #gd-tc-pre'),
+      actual: exO.outlets.length, expected: 1 });
     var exAll = G.computeAll(G.read());
     var ck = G.checklist(G.read(), exAll).map(function (x) { return x.credit; });
     var reqK = G.requirementRows(G.read(), exAll);
@@ -3732,6 +3733,14 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     var bareCk = G.checklist(bare, G.computeAll(bare)).map(function (x) { return x.credit; });
     results.push({ name: 'Checklist: a design that claims no site design credit lists only detention',
       pass: bareCk.length === 1 && bareCk[0] === 'Detention', actual: bareCk.length, expected: 1 });
+    $('gd-add-outlet').click();
+    var outSel = document.querySelector('#gd-areas select[data-a="1"][data-k="outlet"]');
+    outSel.value = '1'; outSel.dispatchEvent(new Event('change', { bubbles: true }));
+    var exT = G.read();
+    results.push({ name: 'Add outlet: the second site area can drain to outlet 2 and the Tc boxes move into the outlet rows',
+      pass: exT.outlets.length === 2 && exT.areas[1].outlet === 1 && !$('gd-areas').classList.contains('one-outlet') &&
+        !!document.querySelector('#gd-outlets .gdo-slot #gd-tc-pre'),
+      actual: exT.areas[1].outlet, expected: 1 });
     G.removeOutlet(1);
     var exR = G.read();
     results.push({ name: 'Removing an outlet sends its site areas to outlet 1 and puts the step 1 Tc boxes back',

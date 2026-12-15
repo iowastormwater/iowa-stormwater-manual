@@ -56,16 +56,10 @@ creek corridor is the same in all three scenarios. Site total: 3.19 ac imperviou
 With only step 1 filled, the tally would show 27,629 cf of water quality volume (WQv) to treat and 21,415 cf of
 recharge volume (Rev) to keep, the same as conventional development.
 
-**Outlets and allowable release.** The site drains to two points:
-
-| Outlet | Drains | Time of concentration | Allowable release | Off-site flow |
-| --- | --- | --- | --- | --- |
-| Pond (north) | Homes | 29.3 min today, 14.6 min after (the boxes above) | Natural condition (manual default) | 2 ac of cropland to the west (soil group B, Tc 15 min), passed through |
-| Creek corridor | Creek corridor | 12 min both | Natural condition | None |
-
-The creek corridor sheet-flows straight to the creek, so it has its own outlet and no basin. With no city chosen, the
-allowable release is the manual's natural condition: meadow in good condition on the outlet's soils (CN 58 for
-Homes, 71 for the creek corridor), same storm.
+**Outlets and allowable release.** The whole site drains to one outlet, with no off-site water. With no city chosen,
+the allowable release is the manual's natural condition: meadow in good condition on the site's soils (CN 58 on the
+soil group B homes area, 71 on the soil group C creek corridor; 59.3 for the site), same storm. A site that drains
+to more than one point, or takes water from upstream, adds an outlet or off-site flow here.
 
 [How this is calculated: site areas](calculator-methods.md#site-areas) ·
 [lot split (assumed values)](calculator-methods.md#lot-split) ·
@@ -216,13 +210,10 @@ corridor is the same in all three.
 | Curve number | 76.3 | 84.4 | 73.9 |
 | 1-year runoff volume (2.66 in of rain) | 29,344 cf | 45,902 cf | 25,233 cf |
 | 10-year runoff volume (4.36 in of rain) | 74,159 cf | 98,845 cf | 67,397 cf |
-| 1-year peak flow, Pond (north) | 6.3 cfs | 14.9 cfs | 7.4 cfs |
-| 1-year peak flow, Creek corridor | 0.7 cfs | 0.7 cfs | 0.7 cfs |
-| 10-year peak flow, Pond (north) | 16.7 cfs | 30.6 cfs | 20.6 cfs |
-| 10-year peak flow, Creek corridor | 2.2 cfs | 2.2 cfs | 2.1 cfs |
-| 100-year peak flow, Pond (north) | 34.2 cfs | 54.5 cfs | 43.1 cfs |
-| 100-year peak flow, Creek corridor | 4.8 cfs | 4.8 cfs | 4.7 cfs |
-| Detention storage to the allowable release, all outlets | | 73,000 cf | 46,200 cf |
+| 1-year peak flow | 6.7 cfs | 15.1 cfs | 7.9 cfs |
+| 10-year peak flow | 17.9 cfs | 32.0 cfs | 22.2 cfs |
+| 100-year peak flow | 36.8 cfs | 57.9 cfs | 46.7 cfs |
+| Detention storage to the allowable release | | 72,500 cf | 48,600 cf |
 
 **Water quality volume.** Runoff from the {{ v('wq_rainfall_in') }} storm that practices must capture and treat. Conventional
 development counts the 5.81 ac of compacted lawn as half impervious, so its effective impervious cover is 61%. This
@@ -255,38 +246,35 @@ after timber stand improvement (55) and the creek corridor: 73.9, below today's 
 than the farm field today in both storms, and about a third less than conventional development in the 10-year storm.
 [Method](calculator-methods.md#runoff)
 
-**Peak flow at each outlet.** From the SCS unit hydrograph with each outlet's times of concentration. At the pond,
-water arrives in 14.6 min after development instead of 29.3 min, so the peak of this design is above today's
-(20.6 cfs against 16.7 cfs in the 10-year storm) even though its runoff volume is lower. The creek corridor is not
-built on; its small drop comes from the 0.3 ac converted to prairie. [Method](calculator-methods.md#peak-flow)
+**Peak flow.** From the SCS unit hydrograph with the times of concentration from step 1. After development, water
+reaches the outlet in 14.6 min instead of 29.3 min, so the peak of this design is above today's (22.2 cfs against
+17.9 cfs in the 10-year storm) even though its runoff volume is lower. [Method](calculator-methods.md#peak-flow)
 
-**Allowable release and detention.** The summary has a table for each outlet:
+**Allowable release and detention.** The summary has this table:
 
-| Storm | Allowable on-site | Off-site peak | Allowable release | Peak, this design | Peak at the outlet | Detention estimate |
-| --- | --: | --: | --: | --: | --: | --: |
-| 2-yr | 1.23 cfs | 2.79 cfs | 4.03 cfs | 10.17 cfs | 12.96 cfs | 18,600 cf |
-| 5-yr | 3.15 cfs SR | 4.06 cfs | 7.21 cfs | 15.50 cfs | 19.56 cfs | 23,800 cf |
-| 10-yr | 5.45 cfs SR | 5.25 cfs | 10.70 cfs | 20.62 cfs | 25.87 cfs | 28,200 cf |
-| 25-yr | 9.60 cfs SR | 7.10 cfs | 16.70 cfs | 28.67 cfs | 35.77 cfs | 34,700 cf |
-| 50-yr | 13.50 cfs | 8.66 cfs | 22.16 cfs | 35.55 cfs | 44.21 cfs | 40,200 cf |
-| 100-yr | 18.03 cfs | 10.37 cfs | 28.40 cfs | 43.13 cfs | 53.49 cfs | 46,200 cf |
+| Storm | Allowable release | Peak, this design | Detention estimate |
+| --- | --: | --: | --: |
+| 2-yr | 1.69 cfs | 10.86 cfs | 18,900 cf |
+| 5-yr | 4.00 cfs SR | 16.64 cfs | 24,200 cf |
+| 10-yr | 6.67 cfs SR | 22.19 cfs | 28,900 cf |
+| 25-yr | 11.39 cfs SR | 30.95 cfs | 36,100 cf |
+| 50-yr | 15.80 cfs | 38.45 cfs | 42,100 cf |
+| 100-yr | 20.92 cfs | 46.70 cfs | 48,600 cf |
 
-Detention is a TR-55 Chapter 6 screening estimate of the storage that brings the site's own peak down to the
-allowable on-site rate, times the safety factor ({{ v('detention_storage_fs') }}), less the tree credit. The off-site
-flow passes through. For the 10-year storm: outflow ÷ inflow = 5.45 ÷ 20.62 = 0.26, storage ÷ runoff = 0.40,
-0.40 × 61,446 cf × 1.15 − 444 cf ≈ 28,200 cf. The 100-year storm governs: 46,200 cf (1.06 ac-ft), against 70,800 cf
-for conventional development. The overflow route must carry 53.5 cfs (the on-site and off-site 100-year peaks).
+Detention is a TR-55 Chapter 6 screening estimate of the storage that brings the peak down to the allowable release,
+times the safety factor ({{ v('detention_storage_fs') }}), less the tree credit. For the 10-year storm: outflow ÷
+inflow = 6.67 ÷ 22.19 = 0.30, storage ÷ runoff = 0.38, 0.38 × 67,397 cf × 1.15 − 493 cf ≈ 28,900 cf. The 100-year
+storm governs: 48,600 cf (1.12 ac-ft), against 72,500 cf for conventional development. The overflow route must carry
+the 100-year peak, 46.7 cfs.
 
 SR marks a rate that is strongly recommended, not required: the natural-condition rates for the 5- to 25-year
-storms are below the site's existing 5-year peak (12.72 cfs). Here the 100-year storm governs either way, so the
-detention to the required rates only is also 46,200 cf. The creek corridor needs no detention: its peaks already
-match the natural condition. [Method (screening estimate)](calculator-methods.md#detention) ·
+storms are below the site's existing 5-year peak (13.58 cfs). Here the 100-year storm governs either way, so the
+detention to the required rates only is also 48,600 cf. [Method (screening estimate)](calculator-methods.md#detention) ·
 [Outlets and allowable release](calculator-methods.md#outlets)
 
 **What this design still needs.** The summary ends with a list: 6,134 cf of WQv still to treat (about 4,090 sf of
-bioretention or 5,112 sf of infiltration trench), 7,839 cf of Rev still to keep, 23,180 cf of 1-year runoff at the
-pond to infiltrate or hold for 24 hours, about 46,200 cf of detention at the pond, and overflow routes for 53.5 cfs
-(pond) and 4.7 cfs (creek corridor).
+bioretention or 5,112 sf of infiltration trench), 7,839 cf of Rev still to keep, 25,233 cf of 1-year runoff to
+infiltrate or hold for 24 hours, about 48,600 cf of detention, and an overflow route for 46.7 cfs.
 
 ## What the report and spreadsheet contain { #report-and-spreadsheet }
 
@@ -294,8 +282,8 @@ pond to infiltrate or hold for 24 hours, about 46,200 cf of detention at the pon
 
 - project name, location, applicant, engineer, stage, date and calculator version;
 - where the design stands on each of the Unified Sizing Criteria (here: Rev short by 7,839 cf, WQv short by
-  6,134 cf, extended detention for 23,180 cf, detention about 28,200 cf for the 2- to 10-year storms and 46,200 cf
-  for the 25- to 100-year storms, overflow route to show);
+  6,134 cf, extended detention for 25,233 cf, detention about 28,900 cf for the 2- to 10-year storms (18,900 cf
+  required, the rest strongly recommended) and 48,600 cf for the 25- to 100-year storms, overflow route to show);
 - values changed from the defaults (none for this example);
 - the construction and long-term checklist, one row for each credit claimed (restoration, natural areas kept,
   prairie, disconnection, trees, bioretention, detention);
@@ -308,7 +296,7 @@ pond to infiltrate or hold for 24 hours, about 46,200 cf of detention at the pon
 - the practices table with the volume credited to each;
 - methods in use and assumed values, each marked default or changed. The walk-through entries typed for this site
   (50 ft flow path, 20 ft width) are not assumed values, so the list still shows the defaults (25 ft, 10 ft);
-- the results table above, the table for each outlet, the list of what the design still needs, and the WQv by
+- the results table above, the allowable release table, the list of what the design still needs, and the WQv by
   source;
 - warnings (none for this example).
 

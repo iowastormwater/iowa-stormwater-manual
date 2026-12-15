@@ -222,13 +222,7 @@ TR55.Guided = {
       { name: 'Homes', area: 9, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'Residential 1/4 acre (38% imp)',
         woodsAc: 0.6, sqrAc: 4.5, prairieConvAc: 0.4 },
       { name: 'Creek corridor', area: 1, hsg: 'C', existing: 'Pasture — Good', dev: 'none',
-        bufferAc: 0.7, prairieConvAc: 0.3, outlet: 1 }
-    ],
-    // Two outlets (lead, 2026-12-14): the homes drain to a pond on the north side, with 2 ac of cropland upstream
-    // passing through; the creek corridor sheet-flows straight to the creek (an undetained edge area).
-    outlets: [
-      { name: 'Pond (north)', offAc: 2, offHsg: 'B', offCover: 'Cultivated — Straight row, good', offTc: 15, offMode: 'pass' },
-      { name: 'Creek corridor', tcPre: 12, tcPost: 12 }
+        bufferAc: 0.7, prairieConvAc: 0.3 }
     ],
     woodsCond: 'Fair', tsi: true, sqrDepth: '8+ in', om: 5,
     newDecid: 30, newEver: 10, sizeDecid: 'mlarge', sizeEver: 'medium', preservedTrees: 6,

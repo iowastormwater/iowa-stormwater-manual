@@ -425,6 +425,43 @@ and off-site flow passed through.
 practice sizes (as in step 5), the Rev still to keep, and for each outlet the 1-year runoff to infiltrate or hold
 for 24 hours (outlets with developed land), the detention estimate and the 100-year flow for the overflow route.
 
+## Review summary and checklist { #review-summary }
+
+**Project information** (step 1, optional, collapsed): location or parcel, applicant, engineer and stage (concept,
+preliminary or final plan). Shown at the top of the printed report and the spreadsheet. Nothing leaves the browser.
+
+**Where this design stands** (top of step 6 and of the report): the manual's Unified Sizing Criteria.
+
+| Criterion | This design | Status |
+| --- | --- | --- |
+| Recharge volume (Rev) | Rev kept by site design and practices | Meets, or short by the Rev still to keep |
+| Water quality volume (WQv) | WQv treated or held | Meets, or short by the WQv still to treat |
+| Channel protection (CPv) | 1-year runoff left after infiltration, at outlets with developed land | Meets, or extended detention for that volume |
+| Overbank flood (Qp), 2- to 10-year | Peaks against the allowable release | Meets, or the largest detention estimate for those storms at each outlet, summed; the required part when some rates are strongly recommended |
+| Extreme flood (Qf), 25- to 100-year | Same, for those storms | Same |
+| Overflow and the 500-year check | 100-year peak at each outlet | Show the overflow route on the plans |
+
+With a city chosen, the city's table follows. The report then gives the outlet tables, what the design still needs,
+and **values changed from the defaults** (methods and assumed values), so a reviewer checks those first.
+
+### Construction and long-term checklist { #checklist }
+
+One row for each credit the design claims, with what to check before and during construction, at completion and
+after completion. A credit not claimed adds no row. Shown collapsed in step 6 and in full in the report and the
+spreadsheet.
+
+| Credit claimed | Checks (summary) |
+| --- | --- |
+| Soil quality restoration | Topsoil management plan; topsoil depth, organic matter and rod penetrometer before seeding ({{ v('sqr_penetrometer_tests_per_ac') }} per acre, no more than {{ v('sqr_penetrometer_max_psi') }}, strongly recommended); lots built later checked too |
+| Natural areas kept | Fenced before grading; protection recorded; management plan (timber stand improvement when claimed) |
+| Converted to native prairie | Seed mix on plans; cover established by the third season; not converted back to turf |
+| Disconnection | Downspouts and grading on lot plans; downspouts onto restored lawn; not reconnected |
+| Trees | Landscape plan; planted as shown; survival and replacement (time frame: committee item) |
+| Each practice type | Protected during construction; as-built volume and drawdown; maintenance agreement. Rain barrels: slow drain; owner upkeep (committee item) |
+| Detention | Outlet as designed; as-built storage and spillway; sediment and outlet upkeep |
+
+See also [What the city needs after construction](../plans/stormwater-management-plan.md#what-the-city-needs-after-construction).
+
 **Water quality by another model** (optional, step 6): for cities that accept a pollutant model such as
 WinSLAMM. The model and result are added as a line to the summary and the report; the volumes are still shown.
 
@@ -946,13 +983,15 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
   the strongly recommended marking, off-site flow passed through or detained, the split of areas, practices and trees
   between two outlets, the summary rows, the example's two outlets and removing an outlet;
 - the wet pond pool credited at half (pool ≥ 2 × WQv) and a constructed wetland pool in full;
+- the checklist rows for the example's credits, none for credits not claimed, and the WQv status in the
+  requirement table;
 - street runoff choices never adding a rain garden, and the lot practices rows and volumes (rain barrels only with a
   slow drain, at 50% and with the WQv cap; permeable patio; rain garden), the roof area budget, the disabled button
   when the roofs do not fit, and the warning when step 4 disconnection grows after the rows exist;
 - the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
   Compare.
 
-On 2026-12-15 the result was **219/219 tests passed**.
+On 2026-12-15 the result was **221/221 tests passed**.
 
 ## Related pages { #related-pages }
 

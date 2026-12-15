@@ -292,7 +292,13 @@ pond to infiltrate or hold for 24 hours, about 46,200 cf of detention at the pon
 
 **Print report** and **Download spreadsheet (CSV)** on the Summary step hold the same content, for a reviewer:
 
-- project name, date and calculator version;
+- project name, location, applicant, engineer, stage, date and calculator version;
+- where the design stands on each of the Unified Sizing Criteria (here: Rev short by 7,839 cf, WQv short by
+  6,134 cf, extended detention for 23,180 cf, detention about 28,200 cf for the 2- to 10-year storms and 46,200 cf
+  for the 25- to 100-year storms, overflow route to show);
+- values changed from the defaults (none for this example);
+- the construction and long-term checklist, one row for each credit claimed (restoration, natural areas kept,
+  prairie, disconnection, trees, bioretention, detention);
 - rainfall for Polk County and the times of concentration;
 - the site areas table: area, soil group, land cover today, development type, impervious area, roofs, streets,
   drives, lots, lawn, natural areas kept, restored area and prairie conversion for Homes and Creek corridor;

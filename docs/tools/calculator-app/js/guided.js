@@ -269,6 +269,7 @@ TR55.Guided = {
     G.renderAreas((o.areas && o.areas.length ? o.areas : [G.blankArea()]).map(function (a) { return G.newArea(a); }), o.discArea || 0);
     setBox('gd-tc-pre', o.tcPre); setBox('gd-tc-post', o.tcPost);
     if ($('gd-wqm-model')) { $('gd-wqm-model').value = o.wqModel || ''; $('gd-wqm-result').value = o.wqResult || ''; }
+    if (G.fillProject) G.fillProject(o.project);
     $('gd-woods-cond').value = o.woodsCond || 'Fair';
     $('gd-tsi').checked = !!o.tsi;
     $('gd-sqr-depth').value = o.sqrDepth || '8+ in';
@@ -318,7 +319,7 @@ TR55.Guided = {
     var inp = G.read();
     var o = {};
     ['name', 'tcPre', 'tcPost', 'woodsCond', 'tsi', 'sqrDepth', 'newDecid', 'newEver', 'sizeDecid', 'sizeEver', 'preservedTrees', 'discArea',
-      'discRoofSf', 'discPavedSf', 'discRecvAc', 'discOk', 'streetsToSwale', 'jur', 'wqModel', 'wqResult'].forEach(function (k) { o[k] = inp[k]; });
+      'discRoofSf', 'discPavedSf', 'discRecvAc', 'discOk', 'streetsToSwale', 'jur', 'wqModel', 'wqResult', 'project'].forEach(function (k) { o[k] = inp[k]; });
     o.outlets = G.readOutlets();
     o.areas = G.readAreas().map(function (a, i) {
       a.hsg = aEl(i, 'hsg').value; a.existing = aEl(i, 'existing').value; a.dev = aEl(i, 'dev').value;
@@ -547,6 +548,7 @@ TR55.Guided = {
       outlets: G.readOutlets ? G.readOutlets() : null,
       wqModel: $('gd-wqm-model') ? ($('gd-wqm-model').value || '').trim() : '',
       wqResult: $('gd-wqm-result') ? ($('gd-wqm-result').value || '').trim() : '',
+      project: G.readProject ? G.readProject() : {},
       woodsCond: $('gd-woods-cond').value,
       tsi: $('gd-tsi').checked,
       sqrDepth: $('gd-sqr-depth').value,
@@ -1876,7 +1878,7 @@ TR55.Guided = {
 
     var sumWarn = L.warn.filter(function (w) { return /lot practices/.test(w); });
     box.innerHTML =
-      '<div class="summary-callout gd-sentence">' + sentence + '</div>' + warnHtml(sumWarn) +
+      '<div class="summary-callout gd-sentence">' + sentence + '</div>' + warnHtml(sumWarn) + G.requirementsHtml(inp, out) +
       '<div class="gd-sum-grid"><div>' + bar('Volume practices must treat', needC, needD, ' cf') +
         bar('Recharge volume practices must keep', revC, revD, ' cf') +
         (p10c && p10d ? bar('10-year runoff volume', p10c.vol.cubicFeet, p10d.vol.cubicFeet, ' cf') : '') + '</div>' +
@@ -1891,6 +1893,7 @@ TR55.Guided = {
       'improvement, flat and preserved tree credits, disconnection) are drafts for committee review: ' +
       link('../../hydrology/credits/', 'Credits for site design') + '. Screening estimates, not a routed design.</p>' +
       G.outletsSummaryHtml(inp, out) +
+      G.checklistHtml(inp, out) +
       (inp.jur && TR55.Jurisdictions ? TR55.Jurisdictions.summaryHtml(TR55.Jurisdictions.evaluate(inp.jur, inp, out)) : '');
   }
 

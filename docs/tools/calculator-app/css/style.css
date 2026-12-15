@@ -877,3 +877,7 @@ details.fold[open] > summary { margin-bottom: 8px; }
 .gdo-notes { margin: 6px 0 12px 18px; }
 .gd-outlets-sum h4 { margin-top: 14px; }
 .gdo-head input[type="text"] { padding: 6px 10px; border: 1px solid #c8d0dc; border-radius: 4px; font: inherit; font-weight: 600; }
+.gdo-plan { color: #6a4a00; }
+.gd-req { margin: 8px 0 14px; }
+.rp-proj { margin: 4px 0 8px; }
+.gd-check { width: 100%; }

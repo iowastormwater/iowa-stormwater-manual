@@ -33,7 +33,7 @@
   G.MEADOW_COVER = 'Meadow (continuous grass)';
 
   G.BASES = {
-    natural: { label: 'Natural condition (manual)', short: 'natural condition (meadow, good)' },
+    natural: { label: 'Natural condition (manual)', short: 'natural condition, meadow in good condition' },
     existing: { label: 'Land cover today', short: 'land cover today' },
     city: { label: 'City or county rule', short: 'city or county rule' },
     user: { label: 'Enter the rates myself', short: 'rates entered by the user' }
@@ -516,5 +516,171 @@
     h += '<h4>What this design still needs</h4><ul class="gd-inputs">' + G.needsList(inp, out).map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
     if (inp.wqModel) h += '<p>Water quality also shown by ' + esc(inp.wqModel) + (inp.wqResult ? ': ' + esc(inp.wqResult) : '') + ' (attached; for the city or county to confirm).</p>';
     return h + '</section>';
+  };
+  // -------------------------------------------------------------------------
+  // Where this design stands: the manual's Unified Sizing Criteria (screen and report)
+  // -------------------------------------------------------------------------
+  G.STAGES = { concept: 'Concept plan', prelim: 'Preliminary plan', final: 'Final plan' };
+
+  /**
+   * Rows: { key, label, target, design, status: 'ok' | 'short' | 'plan', text }.
+   * Rev and WQv: site totals. CPv: 1-yr runoff left at outlets with developed land. Qp (2- to 10-yr) and Qf
+   * (25- to 100-yr): the largest detention estimate over those storms at each outlet, summed. Overflow: the
+   * 100-yr peak at each outlet.
+   */
+  G.requirementRows = function (inp, out) {
+    var des = out.entries[2], a = des.acct, sv = des.savings, rows = [];
+    var outs = (out.outlets || []).filter(function (R) { return !R.empty && R.check; });
+    var multi = inp.outlets.length > 1;
+    var revNeed = Math.max(0, sv.withSD.revRequired - sv.withSD.retainedCf);
+    var revLeft = Math.max(0, revNeed - (a.practicesRetainedCf || 0));
+    rows.push({ key: 'rev', label: 'Recharge volume (Rev)', target: f(a.revRequired) + ' cf kept on site',
+      design: f(a.revRequired - revLeft) + ' cf kept (site design and practices)',
+      status: revLeft <= 0.5 ? 'ok' : 'short', text: revLeft <= 0.5 ? 'Meets' : 'Short by ' + f(revLeft) + ' cf' });
+    var left = a.stillNeeded;
+    rows.push({ key: 'wqv', label: 'Water quality volume (WQv)', target: f(a.wqvRequired) + ' cf treated',
+      design: f(a.wqvRequired - left) + ' cf treated or held',
+      status: left <= 0.5 ? 'ok' : 'short', text: left <= 0.5 ? 'Meets' : 'Short by ' + f(left) + ' cf' });
+    var cpv = 0, any = false;
+    outs.forEach(function (R) { if ((R.run.built.land.D || 0) > 0 && R.wq.cpvLeft !== null) { cpv += R.wq.cpvLeft; any = true; } });
+    rows.push({ key: 'cpv', label: 'Channel protection (CPv)', target: '1-year, 24-hour runoff held for at least 24 hours or infiltrated',
+      design: any ? f(cpv) + ' cf of 1-year runoff after infiltration' : '—',
+      status: !any || cpv <= 0.5 ? 'ok' : 'plan', text: !any || cpv <= 0.5 ? 'Meets' : 'Extended detention for ' + f(cpv) + ' cf; show the outlet on the plans' });
+    var det = function (storms) {
+      var t = { cf: 0, req: 0, over: [] };
+      outs.forEach(function (R) {
+        var mx = 0, mr = 0;
+        R.check.storms.forEach(function (x) {
+          if (storms.indexOf(x.rp) < 0 || x.store === null) return;
+          if (x.store > mx) mx = x.store;
+          if (x.storeReq > mr) mr = x.storeReq;
+          if (x.over && t.over.indexOf(x.rp) < 0) t.over.push(x.rp);
+        });
+        t.cf += mx; t.req += mr;
+      });
+      return t;
+    };
+    var basisWord = outs.length && outs.every(function (R) { return R.basis === outs[0].basis; })
+      ? (outs[0].basis === 'city' ? TR55.Jurisdictions.LIST[inp.jur].name + ' rule' : G.BASES[outs[0].basis].short) : 'basis chosen for each outlet';
+    [['qp', 'Overbank flood (Qp), 2- to 10-year', ['2-yr', '5-yr', '10-yr']], ['qf', 'Extreme flood (Qf), 25- to 100-year', ['25-yr', '50-yr', '100-yr']]].forEach(function (q) {
+      var d = det(q[2]);
+      rows.push({ key: q[0], label: q[1], target: 'Peak release no more than the allowable release (' + basisWord + ')' + (multi ? ' at each outlet' : ''),
+        design: d.over.length ? 'Peaks above the allowable release before detention' : 'Peaks at or below the allowable release',
+        status: d.cf <= 0 ? 'ok' : 'plan',
+        text: d.cf <= 0 ? 'Meets' : 'Detention about ' + f(d.cf) + ' cf (estimate)' + (d.req < d.cf ? '; ' + f(d.req) + ' cf required, the rest strongly recommended' : '') });
+    });
+    var q100 = outs.map(function (R) {
+      var x = R.check.storms.filter(function (s) { return s.rp === '100-yr'; })[0];
+      return x ? (multi ? R.name + ' ' : '') + f(x.atOutlet, 1) + ' cfs' : null;
+    }).filter(Boolean);
+    rows.push({ key: 'overflow', label: 'Overflow and the 500-year check', target: 'Safe overflow route that keeps water away from buildings',
+      design: q100.length ? '100-year peak: ' + q100.join(', ') : '—', status: 'plan', text: 'Show the overflow route on the plans' });
+    return rows;
+  };
+
+  G.requirementsHtml = function (inp, out, opts) {
+    opts = opts || {};
+    var cls = { ok: 'row-diff', short: 'row-diff-neg', plan: 'gdo-plan' };
+    var rows = G.requirementRows(inp, out);
+    if (opts.report) {
+      return '<table class="rp-t"><thead><tr><th class="l">Criterion</th><th class="l">Target</th><th class="l">This design</th><th class="l">Status</th></tr></thead><tbody>' +
+        rows.map(function (r) { return '<tr><th class="l">' + r.label + '</th><td class="l">' + r.target + '</td><td class="l">' + r.design + '</td><td class="l"><strong>' + r.text + '</strong></td></tr>'; }).join('') +
+        '</tbody></table>';
+    }
+    return '<div style="overflow-x:auto"><table class="results-table gd-sum-table gd-req"><thead><tr><th scope="col" class="td-left">Unified Sizing Criteria</th>' +
+      '<th scope="col" class="td-left">This design</th><th scope="col" class="td-left">Status</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr><th scope="row" class="td-left">' + r.label + '<div class="hint">' + r.target + '</div></th><td class="td-left">' + r.design +
+          '</td><td class="td-left"><span class="' + cls[r.status] + '">' + r.text + '</span></td></tr>';
+      }).join('') + '</tbody></table></div>';
+  };
+
+  /** Project information (step 1, optional). */
+  G.readProject = function () {
+    var v = function (id) { var el = $(id); return el ? (el.value || '').trim() : ''; };
+    return { location: v('gd-proj-loc'), applicant: v('gd-proj-app'), engineer: v('gd-proj-eng'), stage: v('gd-proj-stage') };
+  };
+  G.fillProject = function (p) {
+    p = p || {};
+    [['gd-proj-loc', 'location'], ['gd-proj-app', 'applicant'], ['gd-proj-eng', 'engineer'], ['gd-proj-stage', 'stage']].forEach(function (x) {
+      var el = $(x[0]); if (el) el.value = p[x[1]] || '';
+    });
+  };
+  // -------------------------------------------------------------------------
+  // Construction and long-term checklist, from the credits this design claims
+  // -------------------------------------------------------------------------
+  /**
+   * One entry per credit claimed: { credit, amount, before, done, ongoing, link }. A credit not claimed adds nothing.
+   * before = before and during construction; done = at completion; ongoing = after completion.
+   */
+  G.checklist = function (inp, out) {
+    var L = out.built.land, des = out.entries[2], items = [];
+    var V = function (id, fb, u) { return TR55.Manual.valueText(id, fb, u); };
+    var add = function (o) { items.push(o); };
+    if (L.sqr > 0) add({ credit: 'Soil quality restoration', amount: f(L.sqr, 2) + ' ac, ' + (TR55.UI.RESTORE_LABEL[inp.sqrDepth] || inp.sqrDepth) +
+        ', ' + TR55.CONFIG.topsoil.somPercent + '% organic matter',
+      before: 'Topsoil management plan approved. Topsoil stripped and stockpiled where shown, stockpiles stabilized. Restored areas kept out of traffic once restored.',
+      done: 'On the restored areas, before seeding: topsoil depth, organic matter (lab test) and rod penetrometer readings (' + V('sqr_penetrometer_tests_per_ac', 10) +
+        ' per acre; no more than ' + V('sqr_penetrometer_max_psi', 200, 'psi') + ' to ' + V('sqr_target_depth_in', 8, 'in') + ', strongly recommended).',
+      ongoing: 'Lots built later are checked the same way; lawn compacted by later construction is restored again.',
+      link: link('../../tools/topsoil-management-plan/', 'Topsoil management plan') + ', ' + link('../../site-design/soil-quality-restoration/#verification', 'verification') });
+    if (L.protectedAc > 0) add({ credit: 'Natural areas kept', amount: f(L.protectedAc, 2) + ' ac' + (inp.woodsAc > 0 ? ' (' + f(inp.woodsAc, 2) + ' ac woods)' : ''),
+      before: 'Fenced before grading. No stockpiles, parking, equipment or fill inside the fence.',
+      done: 'Areas intact as shown. Easement, outlot or deed restriction recorded.',
+      ongoing: 'Kept out of mowing and building. ' + (inp.tsi ? 'Timber stand improvement done as planned and the woods managed to stay in good condition.' : 'Management plan followed.'),
+      link: link('../../site-design/natural-areas/', 'Natural areas') });
+    if (L.pc > 0) add({ credit: 'Converted to native prairie', amount: f(L.pc, 2) + ' ac',
+      before: 'Seed mix and seeding dates on the plans.', done: 'Native cover established (check at the end of the third growing season).',
+      ongoing: 'Mowing or burning schedule followed; not converted back to turf.', link: link('../../site-design/natural-areas/', 'Natural areas') });
+    var dsc = des.soilCredit && des.soilCredit.disc;
+    if (dsc && dsc.meetsLimits) add({ credit: 'Disconnection', amount: f(dsc.impSf) + ' sf onto ' + f(dsc.receivingAc, 2) + ' ac of restored lawn',
+      before: 'Downspout locations and lawn grading shown on each lot plan.',
+      done: 'Downspouts discharge onto restored lawn with the flow path clear; drives slope to lawn where shown.',
+      ongoing: 'Downspouts not tied back into the storm sewer or onto pavement.', link: link('../../site-design/disconnection/', 'Disconnection') });
+    var nT = (inp.newDecid || 0) + (inp.newEver || 0);
+    if (nT > 0 || inp.preservedTrees > 0) add({ credit: 'Trees', amount: (nT ? nT + ' new' : '') + (nT && inp.preservedTrees ? ', ' : '') +
+        (inp.preservedTrees ? inp.preservedTrees + ' kept' : '') + ' (' + f(des.treeCreditCf || 0) + ' cf)',
+      before: 'Species, sizes and locations on the landscape plan. Trees kept are fenced at the drip line.',
+      done: 'Planted as shown; trees kept are alive and undamaged.',
+      ongoing: 'Survival checked and dead trees replaced (time frame is a committee item).', link: link('../../site-design/trees/', 'Trees') });
+    var byType = {};
+    (des.acct.practices || []).forEach(function (r) {
+      var k = r.label; byType[k] = byType[k] || { n: 0, cf: 0, url: r.url, type: r.type };
+      byType[k].n++; byType[k].cf += r.volume;
+    });
+    Object.keys(byType).forEach(function (k) {
+      var b = byType[k], lot = b.type === 'rwh';
+      add({ credit: k, amount: b.n + (b.n > 1 ? ' rows, ' : ' row, ') + f(b.cf) + ' cf entered',
+        before: lot ? 'Shown on the lot plans with a slow drain to lawn or a planting bed.'
+          : 'Area protected from compaction and sediment; built after the area draining to it is stabilized.',
+        done: lot ? 'Installed with the slow drain.' : 'As-built volume and elevations; media or stone as specified; drawdown seen after a storm.',
+        ongoing: lot ? 'Owner upkeep; how this is assured is a committee item.' : 'Maintenance agreement, inspection schedule and who is responsible.',
+        link: b.url ? link(b.url, 'Manual page') : '' });
+    });
+    var store = (out.outlets || []).reduce(function (t, R) { return t + (R.check ? R.check.storage : 0); }, 0);
+    if (store > 0) add({ credit: 'Detention', amount: 'about ' + f(store) + ' cf (estimate)',
+      before: 'Outlet sizes and elevations as designed; basin used as a sediment basin only if cleaned out before it is finished.',
+      done: 'As-built storage and outlet elevations; emergency spillway and overflow route built as shown.',
+      ongoing: 'Sediment removal and outlet and trash rack clearing on a schedule.', link: link('../../plans/stormwater-management-plan/#what-the-city-needs-after-construction', 'What the city needs after construction') });
+    return items;
+  };
+
+  G.checklistHtml = function (inp, out, opts) {
+    opts = opts || {};
+    var items = G.checklist(inp, out);
+    if (!items.length) return '';
+    var rows = items.map(function (x) {
+      return '<tr><th scope="row" class="td-left l">' + esc(x.credit) + '<div class="' + (opts.report ? 'rp-n' : 'hint') + '">' + x.amount +
+        (x.link && !opts.report ? '<br>' + x.link : '') + '</div></th><td class="td-left l">' + x.before + '</td><td class="td-left l">' + x.done +
+        '</td><td class="td-left l">' + x.ongoing + '</td></tr>';
+    }).join('');
+    var t = '<table class="' + (opts.report ? 'rp-t' : 'results-table gd-sum-table') + ' gd-check"><thead><tr><th scope="col" class="td-left l">Credit claimed</th>' +
+      '<th scope="col" class="td-left l">Before and during construction</th><th scope="col" class="td-left l">At completion</th><th scope="col" class="td-left l">After completion</th></tr></thead><tbody>' +
+      rows + '</tbody></table>';
+    if (opts.report) return '<h2>Construction and long-term checklist</h2><p class="rp-p">One row for each credit this design claims.</p>' + t;
+    return '<details class="gd-details" id="gd-check-box"><summary>Construction and long-term checklist (' + items.length + ' credits)</summary>' +
+      '<p class="hint">One row for each credit this design claims. Printed with the report. ' +
+      link('../../plans/stormwater-management-plan/#what-the-city-needs-after-construction', 'What the city needs after construction') + '</p>' +
+      '<div style="overflow-x:auto">' + t + '</div></details>';
   };
 })();

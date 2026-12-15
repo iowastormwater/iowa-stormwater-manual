@@ -3721,6 +3721,17 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
       pass: exO.outlets.length === 2 && exO.areas[0].outlet === 0 && exO.areas[1].outlet === 1 && exO.outlets[0].offAc === 2 &&
         exO.outlets[1].tcPre === 12 && !$('gd-areas').classList.contains('one-outlet') && !!document.querySelector('#gd-outlets .gdo-slot #gd-tc-pre'),
       actual: exO.outlets.length, expected: 2 });
+    var exAll = G.computeAll(G.read());
+    var ck = G.checklist(G.read(), exAll).map(function (x) { return x.credit; });
+    var reqK = G.requirementRows(G.read(), exAll);
+    results.push({ name: 'Example: the construction and long-term checklist has one row per credit claimed (restoration, natural areas, prairie, disconnection, trees, bioretention, detention); requirement table: WQv short by 6,134 cf',
+      pass: ['Soil quality restoration', 'Natural areas kept', 'Converted to native prairie', 'Disconnection', 'Trees', 'Bioretention', 'Detention'].every(function (c) { return ck.indexOf(c) >= 0; }) &&
+        ck.length === 7 && reqK.filter(function (r) { return r.key === 'wqv'; })[0].text === 'Short by 6,134 cf',
+      actual: ck.length, expected: 7 });
+    var bare = oIn({ areas: [G.newArea({ area: 2, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 0.5 })], sqrDepth: '8+ in' });
+    var bareCk = G.checklist(bare, G.computeAll(bare)).map(function (x) { return x.credit; });
+    results.push({ name: 'Checklist: a design that claims no site design credit lists only detention',
+      pass: bareCk.length === 1 && bareCk[0] === 'Detention', actual: bareCk.length, expected: 1 });
     G.removeOutlet(1);
     var exR = G.read();
     results.push({ name: 'Removing an outlet sends its site areas to outlet 1 and puts the step 1 Tc boxes back',

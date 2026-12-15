@@ -17,10 +17,11 @@ Updated at the end of every session.
   optional note beside the volume accounting, never a replacement (option A; city-dependent).
   Status 2026-12-15: outlets, allowable release basis (user choice), off-site flow, per-outlet results, the
   Coralville check per outlet, "what this design still needs" and the WinSLAMM note are built (js/guided-outlets.js).
-  Next, in order: city summary page and project information (applicant, engineer, stage: concept or final); planned
-  basin check (volume and release entered, meets or short by); follow-up checklist from the credits claimed;
-  practice row fields (footprint, depth, underdrain, tested rate, drawdown, pretreatment, owner); saved input file
-  and revision comparison.
+  Status 2026-12-15 (later): requirement status table (Unified Sizing Criteria), project information and stage,
+  values changed from the defaults, and the construction and long-term checklist are built.
+  Next, in order: planned basin check (volume and release entered, meets or short by); practice row fields
+  (footprint, depth, underdrain, tested rate, drawdown, pretreatment, owner); saved input file and revision
+  comparison. Lead to review the outlets on the live site.
 - **Possible later step: routed results and routing.** No tool input needs a routed model; detention is the TR-55
   storage-chart estimate. Options later: (1) the engineer types in routed results (release, storage, freeboard per
   storm per basin) to fill the city table; (2) built-in routing of one basin per outlet (stage-storage from basin
@@ -43,6 +44,14 @@ Updated at the end of every session.
 - **Merge candidates (round 3), waiting on the lead:** section lookup + status dashboard; Plans & Review and
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
+
+## 2026-12-15: review summary and checklist
+
+- Step 6 and the report open with "Where this design stands" (Rev, WQv, CPv, Qp, Qf, overflow: meets, short by,
+  or show on the plans). Project information box in step 1 (location, applicant, engineer, stage). Report: values
+  changed from the defaults, then the construction and long-term checklist (G.checklist: one row per credit
+  claimed). Committee row added for checklist items (tree replacement period, lot practice assurance).
+- Tests 221/221.
 
 ## 2026-12-15: wet pond credit fixed
 

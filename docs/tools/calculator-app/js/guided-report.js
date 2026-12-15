@@ -202,6 +202,13 @@
     };
     D.inp = inp;
     D.outlets = out.outlets;
+    D.reqHtml = G.requirementsHtml(inp, out, { report: true });
+    D._entries = out.entries;
+    D.checkHtml = G.checklistHtml(inp, out, { report: true });
+    D.checklist = G.checklist(inp, out);
+    var pj = inp.project || {};
+    D.project.location = pj.location || ''; D.project.applicant = pj.applicant || ''; D.project.engineer = pj.engineer || '';
+    D.project.stage = G.STAGES[pj.stage] || '';
     D.needs = G.needsList(inp, out);
     inp.areas.forEach(function (a, i) {
       var la = L.areas[i];
@@ -268,15 +275,32 @@
 
   G.reportHtml = function (D) {
     var p = D.project;
-    var h = '<header class="rp-head"><div><h1>Site design report</h1><div class="rp-sub">Iowa Stormwater Management Manual: ' +
+    var kv = function (k, v) { return v ? '<tr><th>' + k + '</th><td>' + esc(v) + '</td></tr>' : ''; };
+    var h = '<header class="rp-head"><div><h1>Site design report' + (p.stage ? ': ' + esc(p.stage.toLowerCase()) : '') + '</h1><div class="rp-sub">Iowa Stormwater Management Manual: ' +
       'Site design and BMP calculator, version ' + esc(p.version) + '</div></div>' +
       '<table class="rp-kv"><tr><th>Project</th><td>' + (p.name ? esc(p.name) : '<span class="rp-blank">not named</span>') + '</td></tr>' +
+      kv('Location', p.location) + kv('Applicant', p.applicant) + kv('Engineer', p.engineer) +
       '<tr><th>Date</th><td>' + p.date + '</td></tr><tr><th>Rainfall</th><td>' + esc(p.county) + '; storm type ' + esc(p.storm) + '</td></tr></table></header>';
     h += '<p class="rp-note">Screening estimate for comparing site designs; not a routed design. Credits marked ' +
       '<em>proposed</em> are drafts for committee review. Methods and values: see the tables below.</p>';
     h += '<p class="rp-lead">Water quality volume: ' + f(D.headline.wqvConv) + ' cf conventional, ' + f(D.headline.wqvDesign) +
       ' cf this design. Left for practices after site design: ' + f(D.headline.needDesign) + ' cf (' + f(D.headline.savedPct) +
       '% less than conventional).</p>';
+
+    // Review summary: where the design stands, the city check, outlets, what is still needed, values changed.
+    h += '<h2>Where this design stands</h2>' + D.reqHtml;
+    if (D.city) h += TR55.Jurisdictions.reportHtml(D.city, esc);
+    h += '<h2>' + (D.outlets.length > 1 ? 'Outlets: allowable release and detention' : 'Allowable release and detention') + '</h2>' +
+      D.outlets.map(function (R) { return G.outletBlockHtml(R, D.inp, { report: true }); }).join('');
+    h += '<h2>What this design still needs</h2><ul class="rp-p">' + D.needs.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+    if (D.inp.wqModel) h += '<p class="rp-p">Water quality also shown by ' + esc(D.inp.wqModel) + (D.inp.wqResult ? ': ' + esc(D.inp.wqResult) : '') +
+      ' (attached; for the city or county to confirm).</p>';
+    var changed = D.methods.filter(function (x) { return !x.isDefault; }).map(function (x) { return 'Method: ' + esc(x.name) + ': ' + esc(x.choice); })
+      .concat(D.assumptions.filter(function (x) { return x.status === 'changed'; }).map(function (x) { return esc(x.name) + ': ' + esc(String(x.value)) + ' (default ' + esc(String(x.base)) + ')'; }));
+    h += '<h2>Values changed from the defaults</h2>' + (changed.length ? '<ul class="rp-p">' + changed.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>'
+      : '<p class="rp-p">None. Every method and assumed value is the default.</p>');
+
+    h += D.checkHtml;
 
     // Results
     h += '<h2>Results</h2><table class="rp-t"><thead><tr><th class="l">Result</th><th>Existing</th><th>Conventional</th><th>This design</th></tr></thead><tbody>';
@@ -288,12 +312,6 @@
         cell(r.e) + '</td><td>' + cell(r.c) + '</td><td><strong>' + cell(r.d) + '</strong></td></tr>';
     });
     h += '</tbody></table>';
-    if (D.city) h += TR55.Jurisdictions.reportHtml(D.city, esc);
-    h += '<h2>' + (D.outlets.length > 1 ? 'Outlets: allowable release and detention' : 'Allowable release and detention') + '</h2>' +
-      D.outlets.map(function (R) { return G.outletBlockHtml(R, D.inp, { report: true }); }).join('');
-    h += '<h2>What this design still needs</h2><ul class="rp-p">' + D.needs.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
-    if (D.inp.wqModel) h += '<p class="rp-p">Water quality also shown by ' + esc(D.inp.wqModel) + (D.inp.wqResult ? ': ' + esc(D.inp.wqResult) : '') +
-      ' (attached; for the city or county to confirm).</p>';
 
     // WQv by source
     h += '<h2>Water quality volume by source (this design, estimate)</h2><table class="rp-t"><thead><tr><th class="l">Source</th><th>Area (ac)</th><th>WQv (cf)</th><th>Share</th></tr></thead><tbody>' +
@@ -373,7 +391,8 @@
     var sec = function (t) { if (rows.length) rows.push([]); rows.push([t]); };
     var p = D.project;
     sec('Project');
-    rows.push(['Project name', p.name], ['Date', p.date], ['Calculator version', p.version],
+    rows.push(['Project name', p.name], ['Location', p.location], ['Applicant', p.applicant], ['Engineer', p.engineer], ['Stage', p.stage],
+      ['Date', p.date], ['Calculator version', p.version],
       ['Calculator', 'Iowa Stormwater Management Manual, Site design and BMP calculator'],
       ['Note', 'Screening estimate, not a routed design. Credits marked proposed are drafts for committee review.']);
     sec('Rainfall');
@@ -405,6 +424,9 @@
       var v = function (x) { return x === null || x === undefined ? '' : round(x, r.dec); };
       rows.push([r.label, r.unit, v(r.e), v(r.c), v(r.d), r.note]);
     });
+    sec('Where this design stands (Unified Sizing Criteria)');
+    rows.push(['Criterion', 'Target', 'This design', 'Status']);
+    G.requirementRows(D.inp, { entries: D._entries, outlets: D.outlets }).forEach(function (r) { rows.push([r.label, r.target, r.design, r.text]); });
     sec('Outlets: allowable release and detention');
     rows.push(['Outlet', 'Storm', 'Allowable on-site (cfs)', 'Off-site peak (cfs)', 'Allowable release (cfs)', 'Peak, this design, before detention (cfs)',
       'Peak at the outlet (cfs)', 'Detention estimate (cf)', 'Strongly recommended, not required']);
@@ -419,6 +441,9 @@
     sec('What this design still needs');
     D.needs.forEach(function (t) { rows.push([strip(t)]); });
     if (D.inp.wqModel) rows.push(['Water quality also shown by', D.inp.wqModel, D.inp.wqResult]);
+    sec('Construction and long-term checklist');
+    rows.push(['Credit claimed', 'Amount', 'Before and during construction', 'At completion', 'After completion']);
+    D.checklist.forEach(function (x) { rows.push([x.credit, strip(x.amount), strip(x.before), strip(x.done), strip(x.ongoing)]); });
     sec('WQv by source (this design, estimate)');
     rows.push(['Source', 'Area (ac)', 'WQv (cf)']);
     D.sources.rows.forEach(function (x) { rows.push([x.label, round(x.ac, 3), round(x.cf)]); });

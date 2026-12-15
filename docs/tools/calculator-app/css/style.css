@@ -881,3 +881,9 @@ details.fold[open] > summary { margin-bottom: 8px; }
 .gd-req { margin: 8px 0 14px; }
 .rp-proj { margin: 4px 0 8px; }
 .gd-check { width: 100%; }
+/* Practice design details (guided step 5) */
+.pr-more { margin-top: 4px; font-size: 0.85em; }
+.pr-more > summary { cursor: pointer; color: var(--dnr-blue, #2A3E92); }
+.pr-more-grid { display: grid; grid-template-columns: repeat(2, minmax(110px, 1fr)); gap: 4px 8px; margin-top: 4px; min-width: 260px; }
+.pr-more-grid label { display: flex; flex-direction: column; font-size: 0.95em; }
+.pr-more-grid input, .pr-more-grid select { width: 100%; }

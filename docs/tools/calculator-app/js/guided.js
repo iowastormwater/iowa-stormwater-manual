@@ -329,7 +329,8 @@ TR55.Guided = {
                impPct: tr.querySelector('.pr-imp').value === '' ? null : tr.querySelector('.pr-imp').value,
                volume: tr.querySelector('.pr-vol').value, retains: tr.querySelector('.pr-retains').value === 'yes', street: tr.dataset.street === '1',
                lot: tr.dataset.lot === '1', lotRoofSf: parseFloat(tr.dataset.lotRoof) || 0,
-               outlet: tr.querySelector('.pr-outlet') ? parseInt(tr.querySelector('.pr-outlet').value || '0', 10) || 0 : 0 };
+               outlet: tr.querySelector('.pr-outlet') ? parseInt(tr.querySelector('.pr-outlet').value || '0', 10) || 0 : 0,
+               detail: TR55.UI.readPracticeDetail(tr) };
     });
     return o;
   };
@@ -1492,6 +1493,7 @@ TR55.Guided = {
         var notes = [];
         if (r.capped) notes.push('pretreatment credit capped at ' + TR55.CONFIG.methods.pretreatCapPct + '% of its WQv');
         if (r.belowMin) notes.push('treats less than ' + TR55.CONFIG.methods.minTreatmentPct + '% of its WQv (IDALS spreadsheet rule, under review)');
+        if (G.practiceDetailNotes) notes = notes.concat(G.practiceDetailNotes(r));
         if (notes.length) html += '<div class="practice-warn">Practice ' + (r.row - off) + ' (' + r.label + '): ' + notes.join('; ') + '.</div>';
       });
     }

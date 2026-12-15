@@ -70,7 +70,10 @@ each step and result. "Clear" empties the form.
    swales); "Where does street runoff go?" adds a practice row for the street drainage (curb-cut
    bioretention or tree trenches, a downstream basin, or swales) or records that it is not treated
    on site. A rain garden is a practice homeowners and businesses usually add on their own lot after
-   development; developers rarely build them, and they are not for street runoff.
+   development; developers rarely build them, and they are not for street runoff. "Design details" under each
+   practice takes the footprint, storage depth, underdrain, infiltration rate and its source, drawdown time,
+   pretreatment and who maintains it, for the report and the checklist
+   ([how](calculator-methods.md#practice-details)).
    <span class="cr">A collapsed box, "Practices the developer builds on lots (optional)", adds rain barrels,
    permeable patios and (rarely) rain gardens built on each lot as practice rows: a proposed credit for committee
    review. Rain barrels count only with a slow drain to lawn or a planting bed, at 50% of their volume. A roof area

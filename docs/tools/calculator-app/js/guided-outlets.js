@@ -734,6 +734,36 @@
    * One entry per credit claimed: { credit, amount, before, done, ongoing, link }. A credit not claimed adds nothing.
    * before = before and during construction; done = at completion; ongoing = after completion.
    */
+  // -------------------------------------------------------------------------
+  // Practice design details (step 5, optional)
+  // -------------------------------------------------------------------------
+  var mv = function (id, fb) { var it = TR55.Manual.values[id]; var v = it ? parseFloat(it.value) : NaN; return isFinite(v) ? v : fb; };
+
+  /** Drawdown time: entered, else storage depth ÷ rate when there is no underdrain. { hr, est } or null. */
+  G.practiceDrawdown = function (d) {
+    if (!d) return null;
+    if (d.drawHr > 0) return { hr: d.drawHr, est: false };
+    if (d.depthFt > 0 && d.rate > 0 && d.underdrain === 'none') return { hr: d.depthFt * 12 / d.rate, est: true };
+    return null;
+  };
+
+  /** Problems found in a practice's design details (acct row with .detail). */
+  G.practiceDetailNotes = function (r) {
+    var d = r.detail, notes = [];
+    if (!d) return notes;
+    if (d.footSf > 0 && d.depthFt > 0 && r.volume > d.footSf * d.depthFt + 0.5)
+      notes.push('volume entered (' + f(r.volume) + ' cf) is more than footprint × storage depth (' + f(d.footSf * d.depthFt) + ' cf)');
+    if (!r.retains && d.underdrain === 'none' && !r.pretreatment) notes.push('no underdrain, but Retains volume is No: choose Yes if the water soaks in');
+    if (r.retains && d.underdrain === 'yes') notes.push('an underdrain drains the storage, but Retains volume is Yes: only storage below the underdrain or a raised outlet soaks in');
+    var minR = mv('infil_min_rate_in_hr', 0.5);
+    if (r.retains && d.underdrain === 'none' && d.rate > 0 && d.rate < minR)
+      notes.push('infiltration rate ' + f(d.rate, 2) + ' in/hr is below the ' + f(minR, 2) + ' in/hr minimum without an underdrain (under committee review, C-033)');
+    var dd = G.practiceDrawdown(d), maxD = mv('infil_drawdown_max_hr', 72);
+    if (r.retains && dd && dd.hr > maxD + 0.05)
+      notes.push('drawdown ' + (dd.est ? 'about ' : '') + f(dd.hr) + ' hr is longer than ' + f(maxD) + ' hr (under committee review, C-014)');
+    return notes;
+  };
+
   G.checklist = function (inp, out) {
     var L = out.built.land, des = out.entries[2], items = [];
     var V = function (id, fb, u) { return TR55.Manual.valueText(id, fb, u); };
@@ -766,16 +796,24 @@
       ongoing: 'Survival checked and dead trees replaced (time frame is a committee item).', link: link('../../site-design/trees/', 'Trees') });
     var byType = {};
     (des.acct.practices || []).forEach(function (r) {
-      var k = r.label; byType[k] = byType[k] || { n: 0, cf: 0, url: r.url, type: r.type };
+      var k = r.label; byType[k] = byType[k] || { n: 0, cf: 0, url: r.url, type: r.type, own: [], pre: [], untested: 0 };
       byType[k].n++; byType[k].cf += r.volume;
+      var d = r.detail || {};
+      var ow = TR55.UI.prDetailLabel('owner', d.owner), pt = d.pretreat && d.pretreat !== 'none' ? TR55.UI.prDetailLabel('pretreat', d.pretreat) : '';
+      if (ow && byType[k].own.indexOf(ow) < 0) byType[k].own.push(ow);
+      if (pt && byType[k].pre.indexOf(pt.toLowerCase()) < 0) byType[k].pre.push(pt.toLowerCase());
+      if (r.retains && d.rateSrc !== 'test' && d.rateSrc !== 'lab') byType[k].untested++;
     });
     Object.keys(byType).forEach(function (k) {
       var b = byType[k], lot = b.type === 'rwh';
       add({ credit: k, amount: b.n + (b.n > 1 ? ' rows, ' : ' row, ') + f(b.cf) + ' cf entered',
         before: lot ? 'Shown on the lot plans with a slow drain to lawn or a planting bed.'
-          : 'Area protected from compaction and sediment; built after the area draining to it is stabilized.',
-        done: lot ? 'Installed with the slow drain.' : 'As-built volume and elevations; media or stone as specified; drawdown seen after a storm.',
-        ongoing: lot ? 'Owner upkeep; how this is assured is a committee item.' : 'Maintenance agreement, inspection schedule and who is responsible.',
+          : (b.untested ? 'Infiltration rate tested at the practice location before final design. ' : '') +
+            'Area protected from compaction and sediment; built after the area draining to it is stabilized.',
+        done: lot ? 'Installed with the slow drain.' : 'As-built volume and elevations; media or stone as specified' +
+          (b.pre.length ? '; pretreatment (' + b.pre.join(', ') + ') in place' : '') + '; drawdown seen after a storm.',
+        ongoing: lot ? 'Owner upkeep; how this is assured is a committee item.' : 'Maintenance agreement and inspection schedule' +
+          (b.own.length ? '. Maintained by: ' + b.own.join(', ') + '.' : ', and who is responsible.'),
         link: b.url ? link(b.url, 'Manual page') : '' });
     });
     var store = (out.outlets || []).reduce(function (t, R) { return t + (R.check ? R.check.storage : 0); }, 0);

@@ -490,4 +490,8 @@ routing is left for later.
 - Planned basin (`planVol`, `planRates`): `G.planCheck(R)` gives the release for each storm (entered, or solved
   from the storage with `TR55.Detention.requiredStorage` by bisection, r = 0.1 to 0.9) and a status (ok, sr,
   over); `G.planVerdict(P, storms)` gives the text used in the requirement table and the needs list.
-- Tests: 218/218 (219 after the wet pond fix; 224 with the planned basin).
+- Practice design details (guided rows only): `TR55.UI.practiceDetailHtml`, `readPracticeDetail`, `PR_DETAIL`,
+  `prDetailLabel` (ui.js); stored as `practice.detail` `{ footSf, depthFt, underdrain, rate, rateSrc, drawHr, pretreat,
+  owner }` and copied onto the accounting row. `G.practiceDrawdown`, `G.practiceDetailNotes` (guided-outlets.js).
+  No credit changes.
+- Tests: 218/218 (219 after the wet pond fix; 224 with the planned basin; 225 with practice details).

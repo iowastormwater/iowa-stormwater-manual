@@ -425,6 +425,27 @@ and off-site flow passed through.
 practice sizes (as in step 5), the Rev still to keep, and for each outlet the 1-year runoff to infiltrate or hold
 for 24 hours (outlets with developed land), the detention estimate and the 100-year flow for the overflow route.
 
+### Practice design details { #practice-details }
+
+Optional, under "Design details" in each practice row in step 5: footprint (sf), storage depth (ft, ponding plus
+the void space of media and stone as an equivalent depth of water), underdrain (none, underdrain, or underdrain with
+a raised outlet), infiltration rate (in/hr) and where it came from, drawdown time (hr), pretreatment, and who
+maintains it. They do not change any credit. The calculator checks them and prints them in the report and the
+spreadsheet.
+
+| Check | Note shown |
+| --- | --- |
+| Volume entered more than footprint × storage depth | The volume cannot fit |
+| No underdrain, Retains volume No | Choose Yes if the water soaks in |
+| Underdrain (no raised outlet), Retains volume Yes | Only storage below the underdrain or a raised outlet soaks in |
+| Retains volume, no underdrain, rate below {{ v('infil_min_rate_in_hr') }} | Below the minimum without an underdrain |
+| Retains volume, drawdown over {{ v('infil_drawdown_max_hr') }} | Drawdown too long |
+
+With no drawdown time entered and no underdrain, the drawdown is estimated as storage depth × 12 ÷ rate (marked
+"about"). In the construction and long-term checklist, a practice type that retains volume without a rate from a
+field or lab test gets "Infiltration rate tested at the practice location before final design", and the
+pretreatment and the party that maintains it are named.
+
 ### Planned detention basin { #planned-basin }
 
 Optional, in each outlet's box in step 1: the storage below the emergency spillway, and the peak release at the
@@ -1010,6 +1031,8 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
   the strongly recommended marking, off-site flow passed through or detained, the split of areas, practices and trees
   between two outlets, the summary rows, the example's single outlet, adding an outlet and removing one;
 - the wet pond pool credited at half (pool ≥ 2 × WQv) and a constructed wetland pool in full;
+- the practice design details: footprint × depth, the minimum rate, the drawdown estimate, the checklist rows and
+  the report table, and the entries kept on save and reload;
 - the planned basin check: storage only (40,000 cf short, 50,000 cf meets), routed releases with a rate that meets
   the required rate only (SR), and the entries kept on save and reload;
 - the checklist rows for the example's credits, none for credits not claimed, and the WQv status in the
@@ -1020,7 +1043,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
   Compare.
 
-On 2026-12-15 the result was **224/224 tests passed**.
+On 2026-12-15 the result was **225/225 tests passed**.
 
 ## Related pages { #related-pages }
 

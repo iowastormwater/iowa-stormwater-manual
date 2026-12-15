@@ -287,7 +287,52 @@ TR55.UI.buildPracticeTypeOptions = function (selected) {
   return html;
 };
 
-// Add a practice row. `opts` (optional): { type, area, impPct, volume, retains, drainsTo }
+// Design details for a guided practice row (optional, for a submittal): footprint, storage depth, underdrain,
+// infiltration rate and its source, drawdown time, pretreatment and who maintains it.
+TR55.UI.PR_DETAIL = {
+  underdrain: [['none', 'No underdrain'], ['yes', 'Underdrain'], ['raised', 'Underdrain with a raised outlet']],
+  rateSrc: [['test', 'Field test at the practice'], ['lab', 'Soil borings or lab test'], ['survey', 'Soil survey (not tested)'], ['assumed', 'Assumed']],
+  pretreat: [['none', 'None'], ['forebay', 'Forebay or sediment chamber'], ['strip', 'Filter strip'], ['swale', 'Grass swale'],
+    ['sump', 'Sump or catch basin insert'], ['device', 'Manufactured device'], ['other', 'Other']],
+  owner: [['hoa', 'HOA or owners\u2019 association'], ['lot', 'Lot owner'], ['city', 'City'], ['dev', 'Developer until turnover'], ['other', 'Other']]
+};
+TR55.UI.prDetailLabel = function (key, v) {
+  var m = (TR55.UI.PR_DETAIL[key] || []).filter(function (x) { return x[0] === v; })[0];
+  return m ? m[1] : '';
+};
+TR55.UI.practiceDetailHtml = function (d) {
+  d = d || {};
+  var num = function (cls, label, v, step, title) {
+    return '<label>' + label + ' <input type="number" class="' + cls + '" min="0" step="' + step + '"' + (v > 0 ? ' value="' + v + '"' : '') +
+      (title ? ' title="' + title + '"' : '') + '></label>';
+  };
+  var sel = function (cls, label, key, v) {
+    return '<label>' + label + ' <select class="' + cls + '"><option value="">—</option>' + TR55.UI.PR_DETAIL[key].map(function (x) {
+      return '<option value="' + x[0] + '"' + (x[0] === v ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>';
+  };
+  var any = d.footSf > 0 || d.depthFt > 0 || d.rate > 0 || d.drawHr > 0 || d.underdrain || d.rateSrc || d.pretreat || d.owner;
+  return '<details class="pr-more"' + (any ? ' open' : '') + '><summary>Design details</summary><div class="pr-more-grid">' +
+    num('prd-foot', 'Footprint (sf)', d.footSf, '10') +
+    num('prd-depth', 'Storage depth (ft)', d.depthFt, '0.1', 'Ponding plus the void space of media and stone, as an equivalent depth of water') +
+    sel('prd-ud', 'Underdrain', 'underdrain', d.underdrain) +
+    num('prd-rate', 'Infiltration rate (in/hr)', d.rate, '0.01', 'Design rate of the soil below the practice') +
+    sel('prd-src', 'Rate from', 'rateSrc', d.rateSrc) +
+    num('prd-draw', 'Drawdown time (hr)', d.drawHr, '1', 'Leave blank to estimate from the storage depth and rate (no underdrain)') +
+    sel('prd-pre', 'Pretreatment', 'pretreat', d.pretreat) +
+    sel('prd-own', 'Maintained by', 'owner', d.owner) +
+    '</div></details>';
+};
+TR55.UI.readPracticeDetail = function (tr) {
+  if (!tr.querySelector('.prd-foot')) return null;
+  var n = function (c) { var v = parseFloat(tr.querySelector(c).value); return v > 0 ? v : 0; };
+  var s = function (c) { return tr.querySelector(c).value || ''; };
+  var d = { footSf: n('.prd-foot'), depthFt: n('.prd-depth'), underdrain: s('.prd-ud'), rate: n('.prd-rate'), rateSrc: s('.prd-src'),
+    drawHr: n('.prd-draw'), pretreat: s('.prd-pre'), owner: s('.prd-own') };
+  for (var k in d) if (d[k]) return d;
+  return null;
+};
+
+// Add a practice row. `opts` (optional): { type, area, impPct, volume, retains, drainsTo, outlet, detail }
 TR55.UI.addPractice = function (scenario, opts) {
   opts = opts || {};
   var tbody = document.querySelector('#practices-' + scenario + ' tbody');
@@ -303,7 +348,8 @@ TR55.UI.addPractice = function (scenario, opts) {
     '<td><select class="pr-type">' + TR55.UI.buildPracticeTypeOptions(type) + '</select>' +
       '<a class="pr-link" href="' + t.url + '" target="_top">Manual page</a>' +
       '<div class="hint pr-type-hint"' + (t.hint ? '' : ' hidden') + '>' + (t.hint || '') + '</div>' +
-      (scenario === 'gd' ? '<label class="pr-outlet-wrap" hidden>Outlet <select class="pr-outlet" data-v="' + (parseInt(opts.outlet, 10) || 0) + '"></select></label>' : '') +
+      (scenario === 'gd' ? '<label class="pr-outlet-wrap" hidden>Outlet <select class="pr-outlet" data-v="' + (parseInt(opts.outlet, 10) || 0) + '"></select></label>' +
+        TR55.UI.practiceDetailHtml(opts.detail) : '') +
       '</td>' +
     '<td><input type="number" class="pr-area" min="0" step="0.01" placeholder="ac"' +
       (opts.area !== undefined ? ' value="' + opts.area + '"' : '') + '></td>' +
@@ -383,6 +429,7 @@ TR55.UI.readPractices = function (scenario) {
       volume: Math.max(0, parseFloat(tr.querySelector('.pr-vol').value) || 0),
       retains: tr.querySelector('.pr-retains').value === 'yes',
       outlet: tr.querySelector('.pr-outlet') ? parseInt(tr.querySelector('.pr-outlet').value || tr.querySelector('.pr-outlet').dataset.v || '0', 10) || 0 : 0,
+      detail: TR55.UI.readPracticeDetail(tr),
       _drainUid: tr.querySelector('.pr-drains').value
     });
   });
@@ -3753,6 +3800,28 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     results.push({ name: 'Planned basin, routed releases: a 5-yr release above the natural-condition rate but below the existing 5-yr peak meets the required rate only (SR); entries survive save and reload',
       pass: bR.P.ok && bR.P.srOnly.join() === '5-yr' && !bR.P.est && reR.planVol === 30000 && reR.planRates['100-yr'] === 20,
       actual: bR.P.srOnly.length, expected: 1 });
+    G.loadExample({ quiet: true });
+    // Practice design details (step 5, optional): checks, checklist, report, save and reload.
+    G.loadExample({ quiet: true });
+    var pRows = document.querySelectorAll('#practices-gd tbody tr');
+    var cr = pRows[pRows.length - 1];   // the common-area bioretention, 800 cf
+    var setP = function (c, v) { var el = cr.querySelector(c); el.value = v; el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); };
+    setP('.pr-retains', 'yes'); setP('.prd-foot', 600); setP('.prd-depth', 1); setP('.prd-ud', 'none'); setP('.prd-rate', 0.1);
+    setP('.prd-src', 'survey'); setP('.prd-pre', 'forebay'); setP('.prd-own', 'hoa');
+    G.update();
+    var dIn = G.read(), dOut = G.computeAll(dIn);
+    var dRow = dOut.entries[2].acct.practices.filter(function (r) { return r.detail; })[0];
+    var dNotes = dRow ? G.practiceDetailNotes(dRow) : [];
+    var dBio = G.checklist(dIn, dOut).filter(function (x) { return x.credit === 'Bioretention'; })[0];
+    var dRep = G.reportHtml(G.reportData());
+    var dState = G.formState();
+    G.fill(dState, { quiet: true });
+    var dBack = TR55.UI.readPractices('gd').filter(function (p) { return p.detail; })[0];
+    results.push({ name: 'Practice details: 800 cf in a 600 sf × 1 ft footprint, 0.1 in/hr with no underdrain (below 0.5 in/hr; drawdown about 120 hr over 72 hr) are flagged; the checklist asks for a rate test and names the HOA; the report has the details table; the details survive save and reload',
+      pass: dNotes.length === 3 && /footprint/.test(dNotes[0]) && /0\.5/.test(dNotes[1]) && /about 120 hr/.test(dNotes[2]) &&
+        /tested at the practice/.test(dBio.before) && /forebay/.test(dBio.done) && /Maintained by: HOA/.test(dBio.ongoing) &&
+        /Practice design details/.test(dRep) && !!dBack && dBack.detail.footSf === 600 && dBack.detail.owner === 'hoa' && dBack.detail.rate === 0.1,
+      actual: dNotes.length, expected: 3 });
     G.loadExample({ quiet: true });
     var bare = oIn({ areas: [G.newArea({ area: 2, hsg: 'B', existing: 'Cultivated — Straight row, good', dev: 'manual', impAc: 0.5 })], sqrDepth: '8+ in' });
     var bareCk = G.checklist(bare, G.computeAll(bare)).map(function (x) { return x.credit; });

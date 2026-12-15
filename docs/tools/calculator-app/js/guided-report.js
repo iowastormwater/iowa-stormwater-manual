@@ -246,8 +246,9 @@
       if (dsc) m('Disconnection', 'WQv held in the soil', round(dsc.heldWqvCf), 'cf', dsc.meetsLimits ? '' : 'not credited');
     }
     des.acct.practices.forEach(function (r) {
-      D.practices.push({ type: r.label, area: r.area, impPct: r.impPct, volume: r.volume, credited: r.treated,
-        retains: r.retains ? 'yes' : 'no', note: [r.capped ? 'pretreatment cap' : '', r.belowMin ? 'below ' + c.methods.minTreatmentPct + '% of its WQv' : ''].filter(Boolean).join('; ') });
+      D.practices.push({ type: r.label, area: r.area, impPct: r.impPct, volume: r.volume, credited: r.treated, detail: r.detail,
+        retains: r.retains ? 'yes' : 'no', note: [r.capped ? 'pretreatment cap' : '', r.belowMin ? 'below ' + c.methods.minTreatmentPct + '% of its WQv' : '']
+          .concat(G.practiceDetailNotes ? G.practiceDetailNotes(r) : []).filter(Boolean).join('; ') });
     });
     L.warn.forEach(function (w) { D.warnings.push(strip(w)); });
     (des.acct.warnings || []).forEach(function (w) { D.warnings.push(strip(w)); });
@@ -353,6 +354,19 @@
           f(r.volume) + '</td><td>' + f(r.credited) + '</td><td>' + r.retains + '</td></tr>';
       });
       h += '</tbody></table>';
+      if (D.practices.some(function (r) { return r.detail; })) {
+        h += '<h3>Practice design details</h3><table class="rp-t"><thead><tr><th class="l">#</th><th class="l">Practice</th><th>Footprint (sf)</th><th>Storage depth (ft)</th>' +
+          '<th class="l">Underdrain</th><th>Infiltration rate (in/hr)</th><th>Drawdown (hr)</th><th class="l">Pretreatment</th><th class="l">Maintained by</th></tr></thead><tbody>';
+        D.practices.forEach(function (r, i) {
+          var x = r.detail;
+          if (!x) return;
+          var dd = G.practiceDrawdown(x), L = TR55.UI.prDetailLabel;
+          h += '<tr><td class="l">' + (i + 1) + '</td><td class="l">' + esc(r.type) + '</td><td>' + (x.footSf ? f(x.footSf) : '—') + '</td><td>' + (x.depthFt ? f(x.depthFt, 2) : '—') +
+            '</td><td class="l">' + (L('underdrain', x.underdrain) || '—') + '</td><td>' + (x.rate ? f(x.rate, 2) + (x.rateSrc ? ' (' + L('rateSrc', x.rateSrc).toLowerCase() + ')' : '') : '—') +
+            '</td><td>' + (dd ? (dd.est ? 'about ' : '') + f(dd.hr) : '—') + '</td><td class="l">' + (L('pretreat', x.pretreat) || '—') + '</td><td class="l">' + (L('owner', x.owner) || '—') + '</td></tr>';
+        });
+        h += '</tbody></table>';
+      }
     } else h += '<p class="rp-p">None entered.</p>';
 
     // Methods and assumptions
@@ -413,6 +427,17 @@
     rows.push(['#', 'Practice', 'Area (ac)', 'Impervious (%)', 'Volume provided (cf)', 'Credited (cf)', 'Retains', 'Note']);
     D.practices.forEach(function (r, i) { rows.push([i + 1, r.type, round(r.area, 3), round(r.impPct, 1), round(r.volume), round(r.credited), r.retains, r.note]); });
     if (!D.practices.length) rows.push(['', 'None entered']);
+    if (D.practices.some(function (r) { return r.detail; })) {
+      sec('Practice design details');
+      rows.push(['#', 'Practice', 'Footprint (sf)', 'Storage depth (ft)', 'Underdrain', 'Infiltration rate (in/hr)', 'Rate from', 'Drawdown (hr)', 'Drawdown estimated', 'Pretreatment', 'Maintained by']);
+      D.practices.forEach(function (r, i) {
+        var x = r.detail;
+        if (!x) return;
+        var dd = G.practiceDrawdown(x), L = TR55.UI.prDetailLabel;
+        rows.push([i + 1, r.type, x.footSf || '', x.depthFt || '', L('underdrain', x.underdrain), x.rate || '', L('rateSrc', x.rateSrc), dd ? round(dd.hr, 1) : '', dd && dd.est ? 'yes' : '',
+          L('pretreat', x.pretreat), L('owner', x.owner)]);
+      });
+    }
     sec('Methods and assumptions');
     rows.push(['Item', 'In use', 'Default', 'Status', 'Source']);
     D.methods.forEach(function (x) { rows.push(['Method: ' + x.name, x.choice, '', x.isDefault ? 'default' : 'changed', x.source]); });

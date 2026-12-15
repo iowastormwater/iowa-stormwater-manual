@@ -19,8 +19,7 @@ Updated at the end of every session.
   Coralville check per outlet, "what this design still needs" and the WinSLAMM note are built (js/guided-outlets.js).
   Status 2026-12-15 (later): requirement status table (Unified Sizing Criteria), project information and stage,
   values changed from the defaults, and the construction and long-term checklist are built.
-  Planned basin check built 2026-12-15. Next, in order: practice row fields
-  (footprint, depth, underdrain, tested rate, drawdown, pretreatment, owner); saved input file and revision
+  Planned basin check and practice design details built 2026-12-15. Next: saved input file and revision
   comparison. Lead to review the outlets on the live site.
 - **Possible later step: routed results and routing.** No tool input needs a routed model; detention is the TR-55
   storage-chart estimate. Options later: (1) the engineer types in routed results (release, storage, freeboard per
@@ -44,6 +43,13 @@ Updated at the end of every session.
 - **Merge candidates (round 3), waiting on the lead:** section lookup + status dashboard; Plans & Review and
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
+
+## 2026-12-15: practice design details
+
+- Step 5 practice rows: collapsed "Design details" (footprint, storage depth, underdrain, infiltration rate and
+  source, drawdown, pretreatment, maintained by). Checks: volume vs footprint × depth, underdrain vs Retains,
+  minimum rate without an underdrain (C-033), drawdown over 72 hr (C-014). Report and CSV table; checklist asks
+  for a rate test and names pretreatment and the maintaining party. No credit changes. Tests 225/225.
 
 ## 2026-12-15: planned basin check; example back to one outlet
 

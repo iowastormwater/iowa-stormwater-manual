@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Condensed:wght@600;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=2026-12-15e">
+  <link rel="stylesheet" href="css/style.css?v=2026-12-15f">
 </head>
 <body>
 
@@ -347,9 +347,15 @@
         <div class="form-group"><label for="gd-wqm-result">Result</label><input type="text" id="gd-wqm-result" placeholder="e.g. 80% TSS removal"></div>
       </div></details>
     <div class="gd-actions">
+      <button type="button" class="btn btn-outline" id="gd-save" title="Download a file with every input. Open it later to keep working, or send it with the report.">Save design</button>
+      <button type="button" class="btn btn-outline" id="gd-open">Open design</button>
+      <input type="file" id="gd-open-file" accept=".json,application/json" hidden>
+      <button type="button" class="btn btn-link" id="gd-compare" title="Choose an earlier saved file to list the inputs and results that changed.">Compare with an earlier file</button>
+      <input type="file" id="gd-compare-file" accept=".json,application/json" hidden>
       <button type="button" class="btn btn-primary" id="gd-print">Print report</button>
       <button type="button" class="btn btn-outline" id="gd-csv">Download spreadsheet (CSV)</button>
       <button type="button" class="btn btn-outline" id="gd-open-adv">Open in advanced view</button>
+      <div class="hint gd-file-msg" id="gd-file-msg" role="status"></div>
       <span class="hint">The report lists the inputs, methods, changed values, results and warnings for a reviewer.
         Advanced view loads Pre-Development = existing, Scenario 1 = conventional, Scenario 2 = this design.</span>
     </div>
@@ -705,21 +711,22 @@
 <!-- Scripts -->
 <div id="gd-report" class="gd-report" aria-hidden="true"></div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
-<script src="js/tr55-data.js?v=2026-12-15e"></script>
-<script src="js/manual-values.js?v=2026-12-15e"></script>
-<script src="js/tr55-engine.js?v=2026-12-15e"></script>
-<script src="js/tr55-hydrograph.js?v=2026-12-15e"></script>
-<script src="js/bmp.js?v=2026-12-15e"></script>
-<script src="js/water-quality.js?v=2026-12-15e"></script>
-<script src="js/detention.js?v=2026-12-15e"></script>
-<script src="js/canopy-credit.js?v=2026-12-15e"></script>
-<script src="js/jurisdictions.js?v=2026-12-15e"></script>
-<script src="js/ui.js?v=2026-12-15e"></script>
-<script src="js/guided.js?v=2026-12-15e"></script>
-<script src="js/guided-help.js?v=2026-12-15e"></script>
-<script src="js/guided-outlets.js?v=2026-12-15e"></script>
-<script src="js/guided-report.js?v=2026-12-15e"></script>
-<script src="js/main.js?v=2026-12-15e"></script>
+<script src="js/tr55-data.js?v=2026-12-15f"></script>
+<script src="js/manual-values.js?v=2026-12-15f"></script>
+<script src="js/tr55-engine.js?v=2026-12-15f"></script>
+<script src="js/tr55-hydrograph.js?v=2026-12-15f"></script>
+<script src="js/bmp.js?v=2026-12-15f"></script>
+<script src="js/water-quality.js?v=2026-12-15f"></script>
+<script src="js/detention.js?v=2026-12-15f"></script>
+<script src="js/canopy-credit.js?v=2026-12-15f"></script>
+<script src="js/jurisdictions.js?v=2026-12-15f"></script>
+<script src="js/ui.js?v=2026-12-15f"></script>
+<script src="js/guided.js?v=2026-12-15f"></script>
+<script src="js/guided-help.js?v=2026-12-15f"></script>
+<script src="js/guided-outlets.js?v=2026-12-15f"></script>
+<script src="js/guided-report.js?v=2026-12-15f"></script>
+<script src="js/guided-file.js?v=2026-12-15f"></script>
+<script src="js/main.js?v=2026-12-15f"></script>
 
 <!-- Populate reference tables on load -->
 <script>

@@ -203,6 +203,8 @@
     D.inp = inp;
     D.outlets = out.outlets;
     D.reqHtml = G.requirementsHtml(inp, out, { report: true });
+    D.compare = G.comparison ? G.comparison(inp, out) : null;
+    D.compareHtml = G.compareHtml ? G.compareHtml(inp, out, { report: true }) : '';
     D._entries = out.entries;
     D.checkHtml = G.checklistHtml(inp, out, { report: true });
     D.checklist = G.checklist(inp, out);
@@ -289,7 +291,7 @@
       '% less than conventional).</p>';
 
     // Review summary: where the design stands, the city check, outlets, what is still needed, values changed.
-    h += '<h2>Where this design stands</h2>' + D.reqHtml;
+    h += '<h2>Where this design stands</h2>' + D.reqHtml + (D.compareHtml || '');
     if (D.city) h += TR55.Jurisdictions.reportHtml(D.city, esc);
     h += '<h2>' + (D.outlets.length > 1 ? 'Outlets: allowable release and detention' : 'Allowable release and detention') + '</h2>' +
       D.outlets.map(function (R) { return G.outletBlockHtml(R, D.inp, { report: true }); }).join('');
@@ -449,6 +451,11 @@
       var v = function (x) { return x === null || x === undefined ? '' : round(x, r.dec); };
       rows.push([r.label, r.unit, v(r.e), v(r.c), v(r.d), r.note]);
     });
+    if (D.compare) {
+      sec('Changes since the earlier file (saved ' + String(D.compare.file.saved).slice(0, 10) + ')');
+      rows.push(['Item', 'Earlier', 'Now']);
+      D.compare.inputs.concat(D.compare.results).forEach(function (r) { rows.push([r.label, r.was, r.now]); });
+    }
     sec('Where this design stands (Unified Sizing Criteria)');
     rows.push(['Criterion', 'Target', 'This design', 'Status']);
     G.requirementRows(D.inp, { entries: D._entries, outlets: D.outlets }).forEach(function (r) { rows.push([r.label, r.target, r.design, r.text]); });

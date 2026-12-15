@@ -476,6 +476,26 @@ Example (10-acre example, storage only): 40,000 cf meets the allowable release i
 estimated 50-year release is 17.09 cfs against 15.80 cfs, and the storage is 9,100 cf less than the 49,100 cf
 estimate. 50,000 cf meets every storm.
 
+## Saved design file and comparison { #saved-file }
+
+**Save design** (step 6) downloads a file with every input: site areas, outlets and planned basin, site design
+measures, practices and their design details, project information, the walk-through and lot practice boxes, and any
+value changed on the Assumptions tab. It also records the calculator version, the date and the main results. The file
+is written in the browser and stays on the user's computer until they send it.
+
+**Open design** fills the calculator from a saved file and recalculates with the current version. If the file was
+saved with another version, a note says so and whether the results differ.
+
+**Compare with an earlier file** lists, for the design on screen and an earlier saved file:
+
+- inputs changed (each site area, outlet, practice and setting by name), earlier and now;
+- results changed (the summary results for this design, each Unified Sizing Criteria status and the planned basin
+  result), earlier and now.
+
+The list appears in step 6 and as "Changes since the last submittal" after "Where this design stands" in the report and
+the spreadsheet. A result can change because of a design change or, between calculator versions, a method change;
+the note gives both versions.
+
 ## Review summary and checklist { #review-summary }
 
 **Project information** (step 1, optional, collapsed): location or parcel, applicant, engineer and stage (concept,
@@ -1039,6 +1059,8 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the tree credit on detention storage through the 50-year storm and none in the 100-year;
 - the practice design details: footprint × depth, the minimum rate, the drawdown estimate, the checklist rows and
   the report table, and the entries kept on save and reload;
+- the saved design file: compare lists the changed practice volume and the WQv status, the report has the changes
+  section, and opening the file restores every input and result;
 - the planned basin check: storage only (40,000 cf short, 50,000 cf meets), routed releases with a rate that meets
   the required rate only (SR), and the entries kept on save and reload;
 - the checklist rows for the example's credits, none for credits not claimed, and the WQv status in the
@@ -1049,7 +1071,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
   Compare.
 
-On 2026-12-15 the result was **226/226 tests passed**.
+On 2026-12-15 the result was **227/227 tests passed**.
 
 ## Related pages { #related-pages }
 

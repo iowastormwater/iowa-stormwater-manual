@@ -3812,6 +3812,27 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     results.push({ name: 'Tree credit: subtracted from detention storage through the 50-yr storm, not in the 100-yr (example: 100-yr 49,100 cf, 50-yr 42,100 cf)',
       pass: TR55.Detention.treeCreditFor('50-yr', 493) === 493 && TR55.Detention.treeCreditFor('100-yr', 493) === 0 && s100.store === 49100 && s50.store === 42100,
       actual: s100.store, expected: 49100 });
+    // Saved design file: save, change, compare, open again (guided-file.js).
+    G.loadExample({ quiet: true });
+    var fA = JSON.parse(JSON.stringify(G.designFile()));
+    var fRows = document.querySelectorAll('#practices-gd tbody tr'), fVol = fRows[fRows.length - 1].querySelector('.pr-vol');
+    fVol.value = 1500; fVol.dispatchEvent(new Event('input', { bubbles: true }));
+    G.update();
+    G.setCompare(fA);
+    var fIn = G.read(), fC = G.comparison(fIn, G.computeAll(fIn));
+    var fRep = G.reportHtml(G.reportData());
+    var fB = JSON.parse(JSON.stringify(G.designFile()));
+    G.clearCompare();
+    G.loadExample({ quiet: true });
+    G.openDesign(fB);
+    var fBack = G.designFile();
+    results.push({ name: 'Saved design file: comparing with the earlier file lists the changed practice volume and the WQv still to treat (6,134 -> 5,482 cf); the report has "Changes since the last submittal"; opening the later file restores every input and result; a file that is not a design is refused',
+      pass: fA.format === G.FILE_FORMAT && fA.calculator === TR55.VERSION && fC.inputs.length === 1 && /volume/.test(fC.inputs[0].label) && fC.inputs[0].now === '1,500' &&
+        fC.results.some(function (r) { return /Short by 5,482 cf/.test(r.now) && /Short by 6,134 cf/.test(r.was); }) && /Changes since the last submittal/.test(fRep) &&
+        G.diffInputs(fB.state, fBack.state).length === 0 && G.diffResults(fB.results, fBack.results).length === 0 &&
+        !!G.fileProblem({ format: 'other' }) && !G.fileProblem(fA),
+      actual: fC.inputs.length, expected: 1 });
+    G.loadExample({ quiet: true });
     // Practice design details (step 5, optional): checks, checklist, report, save and reload.
     G.loadExample({ quiet: true });
     var pRows = document.querySelectorAll('#practices-gd tbody tr');

@@ -88,8 +88,10 @@ each step and result. "Clear" empties the form.
    reviewer report (project, date, calculator version, rainfall, site areas, site design measures,
    practices, methods with defaults marked, assumed and changed values, results, outlets, what the design still
    needs, WQv by source and warnings). An optional line records water quality shown by another model, such as
-   WinSLAMM. **Download spreadsheet (CSV)** saves the same content for Excel. There
-   is no save-and-reopen yet. The report and spreadsheet come from the guided tab only. **Open in
+   WinSLAMM. **Download spreadsheet (CSV)** saves the same content for Excel. **Save design** downloads a file with
+   every input; **Open design** fills the calculator from it. **Compare with an earlier file** lists the inputs and
+   results that changed, on screen and in the report ([how](calculator-methods.md#saved-file)). The report,
+   spreadsheet and design file come from the guided tab only. **Open in
    advanced view** loads the three scenarios into the scenario cards.
 
 "Conventional" is the same development with natural areas graded to lawn and no soil restoration,

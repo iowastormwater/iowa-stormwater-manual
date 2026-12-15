@@ -259,7 +259,7 @@ Following the lead's decisions of 2026-12-07.
   (project, date, version, rainfall, results, WQv by source, site areas, site design measures, practices, methods with
   default/changed, assumed values and every value changed from the register or the defaults, warnings; 2 pages for a
   typical site). **Download spreadsheet (CSV)** has the same sections, UTF-8 with a byte order mark for Excel. Guided tab
-  only; there is no save-and-reopen.
+  only. (Save and reopen added 2026-12-15: see "Saved design file" below.)
 - **Validation: 146 tests.** Pinned the ISWEP method in the three original soil restoration tests; lot tests updated
   for the street share (10 ac of 1/4-acre lots = 32 lots, 1.62 ac roofs, 1.2 ac streets, 0.98 ac drives, walks and
   parking). New: default methods are the IDALS ones and listed first; Load example curve numbers under the defaults and
@@ -495,3 +495,20 @@ routing is left for later.
   owner }` and copied onto the accounting row. `G.practiceDrawdown`, `G.practiceDetailNotes` (guided-outlets.js).
   No credit changes.
 - Tests: 218/218 (219 after the wet pond fix; 224 with the planned basin; 225 with practice details).
+
+## Saved design file and comparison (2026-12-15)
+
+`js/guided-file.js` (loaded after `guided-report.js`). **Save design** downloads `<name>-<date>.iswmm.json`:
+`{ format: 'iswmm-site-design', formatVersion: 1, calculator, saved, state, boxes, config, results }`.
+
+- `state` = `G.formState()` (every guided input, outlets with planned basin, practices with design details, project).
+- `boxes` = walk-through, "Help me choose" and lot practice boxes (ids starting `gd-tcw-`, `gd-de-`, `gd-hc-`, `gd-lot-`).
+- `config` = Assumptions tab values that differ from `TR55.UI._defaultConfig`, as dotted paths (`G.configChanges`).
+- `results` = `G.resultList`: the summary rows for this design, the requirement table text and the planned basin
+  result, kept so a later version can show what changed.
+- **Open design** (`G.openDesign`): applies `config`, `G.fill(state)`, `G.fillBoxes`, then notes when the file came from
+  another calculator version and whether its results differ.
+- **Compare** (`G.setCompare`, `G.comparison`, `G.compareHtml`): `G.diffInputs` (readable input rows) and
+  `G.diffResults`; shown in step 6 and as "Changes since the last submittal" in the report and CSV.
+- Nothing is sent anywhere; the file is written and read in the browser.
+

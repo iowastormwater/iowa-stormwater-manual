@@ -48,7 +48,7 @@ Decisions made by the project lead so far, newest first. Open choices are on
 | 2026-12-10 | Calculator: soil storage computed the manual's way. | Calculator |
 | 2026-12-10 | Always document values like these in the calculator's Assumptions tab or on the page. | Calculator, Assumptions tab |
 | 2026-12-10 | Next step: keep building and work through the open questions. | [Questions for the lead](questions.md) |
-| 2026-12-07 | Calculator output: a printable report and a spreadsheet export for reviewers. No save-and-reopen project file yet. | Calculator |
+| 2026-12-07 | Calculator output: a printable report and a spreadsheet export for reviewers. No save-and-reopen project file yet (added 2026-12-15). | Calculator |
 | 2026-12-07 | Calculator defaults follow the manual and IDALS: TR-55 poor / fair / good open space for soil restoration curve numbers, and the 7.04 canopy method for trees. The tool labels these as the IDALS default; the calculator's original methods stay as secondary options, documented with their source. | [Site design and BMP calculator](../tools/bmp-calculator.md) |
 | 2026-12-07 | Make the calculator easy for anyone: where a value has no default, offer an optional "help me choose" walk-through; add small optional helpers throughout. | Calculator |
 | 2026-12-07 | Calculator purpose: a starting point to explore scenarios early in site planning. Cities may ask developers to run it and review the output, and IDALS may use it to evaluate projects and grant viability, so results must be reviewable. Later: jurisdiction presets (pick a city or county to load its requirements) and GIS. | [Site design and BMP calculator](../tools/bmp-calculator.md) |

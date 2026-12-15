@@ -19,8 +19,8 @@ Updated at the end of every session.
   Coralville check per outlet, "what this design still needs" and the WinSLAMM note are built (js/guided-outlets.js).
   Status 2026-12-15 (later): requirement status table (Unified Sizing Criteria), project information and stage,
   values changed from the defaults, and the construction and long-term checklist are built.
-  Planned basin check and practice design details built 2026-12-15. Next: saved input file and revision
-  comparison. Lead to review the outlets on the live site.
+  Planned basin check, practice design details, saved design file and comparison built 2026-12-15. Next (scheduled
+  build): large-storm safety, where each outlet drains, disturbed soils, usability pass. Lead to review the outlets on the live site.
 - **Possible later step: routed results and routing.** No tool input needs a routed model; detention is the TR-55
   storage-chart estimate. Options later: (1) the engineer types in routed results (release, storage, freeboard per
   storm per basin) to fill the city table; (2) built-in routing of one basin per outlet (stage-storage from basin
@@ -43,6 +43,11 @@ Updated at the end of every session.
 - **Merge candidates (round 3), waiting on the lead:** section lookup + status dashboard; Plans & Review and
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
+
+## 2026-12-15: saved design file and comparison
+
+- `js/guided-file.js`: Save design (JSON with inputs, boxes, changed assumptions, results, version, date), Open
+  design, Compare with an earlier file (inputs and results changed; step 6, report and CSV). Tests 227/227.
 
 ## 2026-12-15: report table fix
 

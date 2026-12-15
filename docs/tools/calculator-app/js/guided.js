@@ -147,6 +147,7 @@ TR55.Guided = {
       if (mc) mc.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     $('gd-print').addEventListener('click', function () { G.print(); });
+    if (G.initFile) G.initFile();
     $('gd-csv').addEventListener('click', function () { G.downloadCsv(); });
     $('gd-open-adv').addEventListener('click', G.openAdvanced);
     $('gd-example').addEventListener('click', function () { G.loadExample(); });
@@ -1874,7 +1875,7 @@ TR55.Guided = {
 
     var sumWarn = L.warn.filter(function (w) { return /lot practices/.test(w); });
     box.innerHTML =
-      '<div class="summary-callout gd-sentence">' + sentence + '</div>' + warnHtml(sumWarn) + G.requirementsHtml(inp, out) +
+      '<div class="summary-callout gd-sentence">' + sentence + '</div>' + warnHtml(sumWarn) + G.requirementsHtml(inp, out) + (G.compareHtml ? G.compareHtml(inp, out) : '') +
       '<div class="gd-sum-grid"><div>' + bar('Volume practices must treat', needC, needD, ' cf') +
         bar('Recharge volume practices must keep', revC, revD, ' cf') +
         (p10c && p10d ? bar('10-year runoff volume', p10c.vol.cubicFeet, p10d.vol.cubicFeet, ' cf') : '') + '</div>' +

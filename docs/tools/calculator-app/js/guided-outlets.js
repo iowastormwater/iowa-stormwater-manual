@@ -834,7 +834,7 @@
         (x.link && !opts.report ? '<br>' + x.link : '') + '</div></th><td class="td-left l">' + x.before + '</td><td class="td-left l">' + x.done +
         '</td><td class="td-left l">' + x.ongoing + '</td></tr>';
     }).join('');
-    var t = '<table class="' + (opts.report ? 'rp-t' : 'results-table gd-sum-table') + ' gd-check"><thead><tr><th scope="col" class="td-left l">Credit claimed</th>' +
+    var t = '<table class="' + (opts.report ? 'rp-t' : 'results-table gd-sum-table') + ' gd-checklist"><thead><tr><th scope="col" class="td-left l">Credit claimed</th>' +
       '<th scope="col" class="td-left l">Before and during construction</th><th scope="col" class="td-left l">At completion</th><th scope="col" class="td-left l">After completion</th></tr></thead><tbody>' +
       rows + '</tbody></table>';
     if (opts.report) return '<h2>Construction and long-term checklist</h2><p class="rp-p">One row for each credit this design claims.</p>' + t;

@@ -44,6 +44,12 @@ Updated at the end of every session.
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
 
+## 2026-12-15: report table fix
+
+- Checklist table headers did not line up with their columns (screen and printed report): the table reused the
+  class `gd-check`, which is a flex layout for a checkbox wrapper. Renamed to `gd-checklist`. An alignment check
+  (header cells against the first body row, every visible table, screen and print) found no other cases.
+
 ## 2026-12-15: tree credit and large storms
 
 - Lead: don't credit trees too heavily in large storms; keep the credit through the 50-yr. New register value

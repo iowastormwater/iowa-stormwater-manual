@@ -880,7 +880,7 @@ details.fold[open] > summary { margin-bottom: 8px; }
 .gdo-plan { color: #6a4a00; }
 .gd-req { margin: 8px 0 14px; }
 .rp-proj { margin: 4px 0 8px; }
-.gd-check { width: 100%; }
+.gd-checklist { width: 100%; }
 /* Practice design details (guided step 5) */
 .pr-more { margin-top: 4px; font-size: 0.85em; }
 .pr-more > summary { cursor: pointer; color: var(--dnr-blue, #2A3E92); }

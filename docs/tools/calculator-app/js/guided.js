@@ -1475,7 +1475,7 @@ TR55.Guided = {
       // Rough planning footprints (storage depths are illustrative, as in the manual's worked example).
       sugg = 'Rough sizes for the ' + f(left) + ' cf still to treat: bioretention about <strong>' + f(left / 1.5) +
         ' sf</strong> (1.5 ft of storage in ponding, media and stone); infiltration trench about <strong>' + f(left / (3 * 0.4)) +
-        ' sf</strong> (3 ft of stone at 40% voids); wet pond with a permanent pool of about <strong>' + f(left) + ' cf</strong>. ' +
+        ' sf</strong> (3 ft of stone at 40% voids); wet pond with a permanent pool of about <strong>' + f(left * TR55.WQ.poolMultiple('wet-pond')) + ' cf</strong> (' + f(TR55.WQ.poolMultiple('wet-pond')) + ' &times; the volume). ' +
         'Planning only; size each practice with its ' + link('../../filtration/bioretention/', 'manual page') + '.';
       $('gd-add-suggested').hidden = false;
     } else {
@@ -1574,7 +1574,8 @@ TR55.Guided = {
     var tr = G.streetRow();
     if (!tr) return;
     var area = parseFloat(tr.querySelector('.pr-area').value) || 0, imp = parseFloat(tr.querySelector('.pr-imp').value) || 0;
-    tr.querySelector('.pr-vol').value = Math.round(TR55.WQ.wqvCf(area, imp));
+    // A wet pond's permanent pool is a multiple of the WQv (pond_pool_wqv_multiple, 2).
+    tr.querySelector('.pr-vol').value = Math.round(TR55.WQ.wqvCf(area, imp) * TR55.WQ.poolMultiple(tr.querySelector('.pr-type').value));
     G.update();
   };
 

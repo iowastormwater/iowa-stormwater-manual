@@ -3697,6 +3697,13 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
       pass: twoCity.multi && twoCity.outlets.length === 2 && twoCity.outlets[0].allowCfs > 0 && Math.abs(twoCity.design.storageCf - twoCity.outlets[0].storageCf - twoCity.outlets[1].storageCf) < 1,
       actual: twoCity.design.storageCf, expected: 0 });
 
+    // Wet pond: the volume entered is the permanent pool, at least 2 × WQv (pond_pool_wqv_multiple), so half is credited.
+    var wp = TR55.WQ.practiceAccounting([{ type: 'wet-pond', area: 4, impPct: 40, volume: 3000, retains: false, drainsTo: -1 },
+      { type: 'wetland', area: 4, impPct: 40, volume: 3000, retains: false, drainsTo: -1 }], 40);
+    results.push({ name: 'Wet pond: a 3,000 cf permanent pool is credited as 1,500 cf of WQv (pool ≥ 2 × WQv); a constructed wetland pool counts in full (1 × WQv)',
+      pass: TR55.WQ.poolMultiple('wet-pond') === 2 && Math.abs(wp.rows[0].treated - Math.min(1500, wp.rows[0].wqv)) < 1e-6 &&
+        Math.abs(wp.rows[1].treated - Math.min(3000, wp.rows[1].wqv)) < 1e-6 && wp.rows[0].wqv > 1500,
+      actual: wp.rows[0].treated, expected: 1500 });
     // Rain gardens are a homeowner practice, never suggested for street runoff (lead, 2026-12-11).
     var stTypes = Object.keys(G.STREET_DEST).map(function (k) { return G.STREET_DEST[k]; });
     var rgHint = TR55.practiceType('rain-garden').hint || '';

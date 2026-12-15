@@ -21,10 +21,6 @@ Updated at the end of every session.
   basin check (volume and release entered, meets or short by); follow-up checklist from the credits claimed;
   practice row fields (footprint, depth, underdrain, tested rate, drawdown, pretreatment, owner); saved input file
   and revision comparison.
-- **Wet pond credit fix (found 2026-12-15).** The calculator credits a wet pond's permanent pool 1:1 against the
-  WQv, and step 5's rough size says a pool of 1 × WQv. The manual (wet ponds page, `pond_pool_wqv_multiple` = 2)
-  asks for a pool of at least 2 × WQv. Fix: credit pool ÷ 2 and size the pool at 2 × WQv. The 10-acre example uses
-  no wet pond.
 - **Possible later step: routed results and routing.** No tool input needs a routed model; detention is the TR-55
   storage-chart estimate. Options later: (1) the engineer types in routed results (release, storage, freeboard per
   storm per basin) to fill the city table; (2) built-in routing of one basin per outlet (stage-storage from basin
@@ -47,6 +43,13 @@ Updated at the end of every session.
 - **Merge candidates (round 3), waiting on the lead:** section lookup + status dashboard; Plans & Review and
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
+
+## 2026-12-15: wet pond credit fixed
+
+- Lead asked why a wet pond's permanent pool counts toward the WQv. ISWMM credits it (pool ≥ 2 × WQv,
+  pond_pool_wqv_multiple; treatment by displacement and settling, never Rev). The calculator credited the pool 1:1;
+  now pool ÷ 2 (TR55.WQ.poolMultiple, from the register). Street "wet pond" fill and the step 5 rough size use
+  2 × the volume. Wetlands stay at 1 × WQv. Test added (219/219). Example unchanged (no wet pond).
 
 ## 2026-12-15: outlets, allowable release and off-site flow in the calculator
 

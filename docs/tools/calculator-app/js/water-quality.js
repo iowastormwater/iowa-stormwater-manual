@@ -382,11 +382,23 @@ TR55.WQ.rwhCredit = function (areaAc, impPct, usedPct) {
  * If a retaining practice (with what is retained upstream) holds the full
  * retention target of its area (Rev under ISWMM 3.01, RRv under the original
  * method), the WQv of its area is met: treated_i = remaining_i.
+ * Wet ponds: the volume entered is the permanent pool, which must be at least
+ * pond_pool_wqv_multiple (2) × the WQv it treats, so the volume credited is
+ * pool ÷ that multiple (TR55.WQ.poolMultiple). Other types: multiple 1.
  * Rainwater harvesting rows (type 'rwh') with usedPct > 0 use the 6.03 credit
  * instead (TR55.WQ.rwhCredit): treated = min(WQv credit, remaining), kept =
  * min(Rev credit, remaining), and the volume entered is not used. Without
  * usedPct they use the volume entered (screening estimate).
  */
+/** Permanent pool multiple of a practice type (wet pond: register pond_pool_wqv_multiple, 2); 1 for other types. */
+TR55.WQ.poolMultiple = function (type) {
+  var t = TR55.practiceType(type);
+  if (!t || !t.poolMultipleId) return 1;
+  var it = TR55.Manual && TR55.Manual.values && TR55.Manual.values[t.poolMultipleId];
+  var v = it ? parseFloat(it.value) : NaN;
+  return isFinite(v) && v >= 1 ? v : (t.poolMultiple || 1);
+};
+
 TR55.WQ.practiceAccounting = function (practices, siteImpPct) {
   var m = TR55.CONFIG.methods || {};
   var cap = Math.max(0, m.pretreatCapPct || 0);
@@ -425,7 +437,7 @@ TR55.WQ.practiceAccounting = function (practices, siteImpPct) {
     var area = Math.max(0, p.area || 0);
     return {
       index: i, row: rowNo(i), type: p.type, label: t.label, url: t.url, pretreatment: !!t.pretreatment,
-      area: area, impPct: imp, volume: Math.max(0, p.volume || 0), retains: !!p.retains,
+      area: area, impPct: imp, volume: Math.max(0, p.volume || 0), retains: !!p.retains, poolMultiple: TR55.WQ.poolMultiple(p.type),
       drainsTo: down[i], wqv: TR55.WQ.wqvCf(area, imp), target: TR55.WQ.retentionTargetCf(area, imp),
       upstreamTreated: 0, upstreamRetained: 0, upstreamArea: 0,
       guidedReuse: !!p.guidedReuse,  // the guided tab's rainwater reuse row (not a Practices table row)
@@ -438,7 +450,7 @@ TR55.WQ.practiceAccounting = function (practices, siteImpPct) {
   order.forEach(function (i) {
     var r = rows[i];
     r.remaining = Math.max(0, r.wqv - r.upstreamTreated);
-    var held = Math.min(r.rwh ? r.rwh.wqvCreditCf : r.volume, r.remaining);
+    var held = Math.min(r.rwh ? r.rwh.wqvCreditCf : r.volume / r.poolMultiple, r.remaining);
     r.retained = !r.retains ? 0 : r.rwh ? (r.rwh.revCreditCf === null ? 0 : Math.min(r.rwh.revCreditCf, r.remaining)) : held;
     r.capCf = r.pretreatment ? cap / 100 * r.wqv : null;
     // The 6.03 credit stands on its own: keeping the Rev does not also meet the WQv of the roof.

@@ -713,6 +713,13 @@ reuses it) and which practice it drains to. Practices are taken upstream first. 
 - A practice that treats less than {{ v('treatment_min_pct_wqv') }} of its WQv gets a note. It is still credited.
 - Pretreatment cap: 5.01 ([Pretreatment](../pretreatment/index.md#how-credit-works)); sections disagree
   ([C-060](../reference/contradictions.md#c-060)).
+- **Wet ponds.** The volume entered is the permanent pool. The pool must be at least
+  {{ v('pond_pool_wqv_multiple', 'value') }} × the WQv it treats ([Wet ponds](../detention/wet-ponds.md); register
+  `pond_pool_wqv_multiple`), so \(V_i\) above is the pool ÷ {{ v('pond_pool_wqv_multiple', 'value') }}. The pool
+  treats by displacement and settling: each storm pushes out water that has already settled. It is not empty
+  storage, so a wet pond never counts toward the Rev. A constructed wetland's pool needs only
+  {{ v('wetland_pool_wqv_multiple', 'value') }} × WQv, so its pool counts in full. Before 2026-12-15 the calculator
+  credited a wet pond's pool in full.
 
 ### Whole site { #whole-site }
 
@@ -938,13 +945,14 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - outlets and allowable release: the natural condition with the CN cap, land cover today, rates entered by the user,
   the strongly recommended marking, off-site flow passed through or detained, the split of areas, practices and trees
   between two outlets, the summary rows, the example's two outlets and removing an outlet;
+- the wet pond pool credited at half (pool ≥ 2 × WQv) and a constructed wetland pool in full;
 - street runoff choices never adding a rain garden, and the lot practices rows and volumes (rain barrels only with a
   slow drain, at 50% and with the WQv cap; permeable patio; rain garden), the roof area budget, the disabled button
   when the roofs do not fit, and the warning when step 4 disconnection grows after the rows exist;
 - the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
   Compare.
 
-On 2026-12-15 the result was **218/218 tests passed**.
+On 2026-12-15 the result was **219/219 tests passed**.
 
 ## Related pages { #related-pages }
 

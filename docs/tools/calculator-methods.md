@@ -1279,7 +1279,7 @@ On 2026-12-15 the result was **233/233 tests passed**.
 
 ## Related pages { #related-pages }
 
-- [Site design and BMP calculator](bmp-calculator.md) and the [calculator itself](calculator-app/index.html)
+- [Site design and BMP calculator](bmp-calculator.md)
 - [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md) and
   [Water quality volume and small storms](../hydrology/water-quality-volume.md)
 - [Curve number and TR-55](../hydrology/curve-number-tr55.md),

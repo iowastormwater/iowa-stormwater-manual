@@ -4,7 +4,9 @@ Compares a site before and after development. Reports runoff, peak flow, detenti
 recharge and water quality volumes required by the [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md),
 with credit for soil restoration, natural areas, trees and stormwater practices (BMPs).
 
-[Open the calculator :material-open-in-new:](calculator-app/index.html){ .md-button .md-button--primary target="_blank" }
+!!! note "Calculator offline"
+
+    The calculator is offline while it is reviewed.
 
 !!! warning "Screening tool, not a routed design"
 
@@ -189,5 +191,3 @@ Every equation, method and assumed value, with its source and a worked example, 
 Originally developed by the Iowa Storm Water Education Partnership (ISWEP) as the Stormwater BMP
 Comparison Calculator, and adapted for this manual.
 
-<iframe src="../calculator-app/index.html" title="Site design and BMP calculator" width="100%" height="1400"
-  style="border:1px solid #D8F1F9;border-radius:6px" loading="lazy"></iframe>

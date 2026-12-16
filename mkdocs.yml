@@ -128,8 +128,8 @@ extra:
   generator: false
 
 exclude_docs: |
-  tools/calculator-app/README.md
-  tools/calculator-app/WQv-Open-Issues.md
+  tools/preview-66a8f126f48f/README.md
+  tools/preview-66a8f126f48f/WQv-Open-Issues.md
 
 nav:
   - Home:

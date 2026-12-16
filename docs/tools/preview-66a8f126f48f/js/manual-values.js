@@ -10,7 +10,7 @@
  */
 window.TR55 = window.TR55 || {};
 TR55.Manual = {
-  // Paths relative to this app (tools/calculator-app/) on the built site.
+  // Paths relative to this app (tools/<app folder>/) on the built site.
   VALUES_URL: '../../assets/data/design-values.json',
   RAINFALL_URL: '../../assets/data/iowa-rainfall-atlas14.json',
   REGISTER_URL: '../../reference/design-values/',

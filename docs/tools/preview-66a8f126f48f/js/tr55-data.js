@@ -507,7 +507,7 @@ TR55.TREE_SIZES = [
 // Practice types for the Practices table, grouped by function as in the manual.
 //   pretreatment: credited at most CONFIG.methods.pretreatCapPct of its WQv
 //   retains: default for "retains volume (infiltrates or reuses)"
-//   url: manual page, relative to this app (tools/calculator-app/)
+//   url: manual page, relative to this app (tools/<app folder>/)
 //   hint: optional short note shown under the type (lead, 2026-12-11: rain gardens are a homeowner practice)
 // ---------------------------------------------------------------------------
 TR55.PRACTICE_GROUPS = ['Pretreatment', 'Infiltration', 'Biofiltration', 'Filtration', 'Storage', 'Reuse', 'Lot practices'];

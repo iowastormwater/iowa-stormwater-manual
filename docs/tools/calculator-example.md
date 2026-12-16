@@ -11,7 +11,9 @@ method is explained on [Calculator methods and equations](calculator-methods.md)
 **Load example (10-acre site)** to follow along. The example fills every step and runs each "Help me calculate this"
 walk-through and its button, as a user would. **Clear** empties the form.
 
-[Open the calculator :material-open-in-new:](calculator-app/index.html){ .md-button .md-button--primary target="_blank" }
+!!! note "Calculator offline"
+
+    The calculator is offline while it is reviewed.
 
 The numbers below come from the calculator (version 2026-12-10) with its default methods and assumed values. If a
 method or an assumed value on the Assumptions tab is changed, the numbers change too.

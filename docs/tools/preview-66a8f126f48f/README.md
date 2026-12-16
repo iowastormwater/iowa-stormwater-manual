@@ -56,7 +56,7 @@ credit method, "poor" under the TR-55 condition method.
 
 ## Running it
 
-On the manual site it is served at `tools/calculator-app/` and embedded on the
+On the manual site it is served at `tools/preview-66a8f126f48f/` (unlisted while offline for review; was `tools/calculator-app/`) and embedded on the
 `tools/bmp-calculator/` page. It can also be opened straight from disk (`index.html`); then it
 cannot fetch the design values or county rainfall and uses its built-in values. Chart.js and the
 Roboto fonts load from the internet; without Chart.js the charts are skipped and every number is

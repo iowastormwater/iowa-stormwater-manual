@@ -16,7 +16,7 @@ Working notes for the lead's review of the Kansas City metro manual (requested 2
 
 | File | Source | Status |
 | --- | --- | --- |
-| Section 5600 Version 2025.01 (the new manual) | kcmetro.apwa.org | Not downloaded yet: the chapter site refused the download (403) |
+| Section 5600 Version 2025.01 (the new manual, 760 pp., InDesign, text layer reads cleanly) | Lead's Box copy (the chapter site refuses automated downloads) | Downloaded 2026-12-16 |
 | Supplement to Section 5600 Version 2025.01 (9 pp., 2025-11-07) | marc.org | Read (OCR) |
 | KC Compliance Calculator (.xlsm) | marc2.org | Structure and lookup tables read; macros not run |
 | Compliance Calculator Start-Up Guide (1 p.) | marc.org | Read |
@@ -72,15 +72,42 @@ Close to our calculator's approach. Per drainage area:
 - PT% by project type, and redevelopment rules, as a model for an Iowa applicability table.
 - Adoption supplement: a way to offer cities alternatives while keeping one manual.
 
+## Structure of the 2025 manual (PDF page numbers)
+
+| Part | Pages | Contents |
+| --- | --- | --- |
+| Preamble | 3-6 | Vision for resilient watersheds, Sustainable Stormwater Task Force, why APWA 5600 and the MARC BMP manual were merged |
+| 5601 Introduction | 18-23 | Regional standards, applicability, project types, priorities of stormwater management, how to use the manual |
+| 5602 Stormwater Management Requirements | 24-53 | Applicability, project types, runoff reduction performance requirements, collection and conveyance requirements, example applications and renderings |
+| 5603 Hydrology | 54-68 | Application of methods, meteorology, runoff generation methods, Rational Method, 2D modeling, validation |
+| 5604 Preservation and/or Restoration | 69-78 | Performance requirements, preservation practices, restoration practices |
+| 5605 Retention and Detention | 79-138 | Performance requirements, retention and detention practices, standardized roadway retention practices |
+| 5606 Components (GSI-1 to GSI-11) | 139-223 | Inlets, energy dissipation and pretreatment, area protection, permeable pavements, soil and aggregate media, liners, landscaping, piping, outlets, storage chambers, internal control |
+| 5607 Collection | 224-231 | Collection requirements, roadway and parking lot inlets |
+| 5608 Conveyance | 232-261 | Overflow routing, pipes, open channels, energy management, floodplain modifications, stream restoration, comprehensive stream management |
+| 5609 Operations and Maintenance | 262-279 | Planning, maintenance manual, access and easements, tasks and frequencies, natural area management |
+| 5610 Submittals | 280-305 | Stormwater concept analysis, drainage report, drawings, specifications, stream assessment |
+| Appendix A to D | 306-335 | Definitions; guidelines for adoption; rainfall tables (depths, nested and temporal hyetographs); KC Compliance Calculator |
+| Appendix E Landscaping | 336-350 | Plant matrices and information (trees, shrubs, perennials, grasses, sedges and rushes, wetland plants) |
+| Appendix F Scenario examples | 351-413 | Urban mixed-use redevelopment, industrial new, multifamily redevelopment, residential new, small commercial redevelopment (2) |
+| Appendix G Component details | 414-467 | Detail templates (inlets, curb cuts, splash pads, weirs, curbs and more) |
+| Appendix H Construction specifications | 468-760 | GSI construction specifications |
+
 ## Proposed review steps
 
-1. **Inventory, supplement and calculator** (this file).
-2. **Sections 5601 to 5602:** applicability, definitions, the runoff reduction method, RRV, PT%, credits for natural
-   area preservation and restoration, trees and disconnection. Compare with ISWMM 3.01, 7.03, 7.04 and our credits.
-3. **Hydrology and detention:** methods and their limits (Rational Method), release rates, retention-adjusted CN,
-   back-to-back storms, overflow. Compare with our outlets, detention and safety checks.
-4. **Practices (GSI):** design criteria, runoff reduction factors, materials, pretreatment, maintenance, and the
-   GSI Site Activity Plan template (construction and maintenance tracking).
-5. **Streams, conveyance, plans and appendices:** stream setbacks, conveyance, submittal and plan requirements,
-   component details.
-6. **Synthesis:** recommendations for the calculator and the manual update, and items for the committee.
+1. **Inventory, supplement and calculator** (done 2026-12-16).
+2. **Requirements (5601, 5602; pp. 18-53):** applicability, project types, the runoff reduction requirement (RRV,
+   PT%), collection and conveyance requirements, example applications. Compare with ISWMM's Unified Sizing Criteria
+   and our step 6 summaries.
+3. **Credits (5604; pp. 69-78):** natural area preservation and restoration, stream setbacks, trees, disconnection,
+   soil. Compare with our site design credits (soil restoration, natural areas, native plantings, trees).
+4. **Hydrology and detention (5603, 5605.1; pp. 54-68, 79-83):** methods and their limits, rainfall, retention-adjusted
+   curve number, detention performance requirements. Compare with our hydrology, outlets and safety checks.
+5. **Practices and components (5605.2 to 5606; pp. 84-223):** design criteria, runoff reduction factors, roadway
+   practices, components. Compare with ISWMM's practice chapters.
+6. **Collection, conveyance and streams (5607, 5608; pp. 224-261).**
+7. **Maintenance and submittals (5609, 5610, Appendices D and F; pp. 262-305, 322-413):** maintenance manual,
+   concept analysis, drainage report, scenario examples. Compare with our report, checklist and the stormwater
+   management plan page.
+8. **Appendices E, G and H (plants, details, specifications; pp. 336-760):** skim for material worth adapting.
+9. **Synthesis:** recommendations for the calculator and the manual update, and items for the committee.

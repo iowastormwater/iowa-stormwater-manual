@@ -169,6 +169,66 @@ streetscape. Described as ideas, not templates.
 | Building openings | 2 ft above the 100-yr overflow | 1 ft (3 ft in FEMA floodplains or over 80 ac) |
 | Conveyance | 10-yr pipes with 0.5 ft below openings; 2 ac threshold | Checklist item, not computed |
 
+## Step 3 notes: preservation and restoration (5604; pp. 69-78), read 2026-12-16
+
+**Approach.** Only stream setbacks are required. All other preservation and restoration is voluntary and earns RRV and
+detention reductions. Natural areas meeting 5604 get Rv = 0 up to the water quality storm. Preserved areas that take no
+site runoff can be left out of the disturbed area; those that take runoff, and all restored areas, stay in it.
+
+**Stream setbacks (5604.1, Table 5604-1).** Communities are encouraged to adopt their own; the default applies otherwise.
+Measured from top of bank (or the 2-yr bankfull flow), on each side, recorded on a plat, deed, easement or covenant.
+
+| Drainage area | Zone 1 (streamside) | Zone 2 (preservation) | Status |
+| --- | --- | --- | --- |
+| 40 ac or more | 25 ft | 1% flood extent + 25 ft | Required, no exceptions (engineered channels only if natural design precludes reasonable options) |
+| 20 to 40 ac | 10 ft | Greater of 50 ft from Zone 1 or 1% flood extent + 10 ft | Required; relocation allowed with functional equivalent, same setbacks and clear benefits |
+| 10 to 20 ac | 5 ft | 45 ft from Zone 1 | Recommended |
+
+Zone 1 allows only utility and road crossings. Zone 2 also allows linear utilities, trails and open-sided structures.
+No clearing, grading, fill or paving in either zone without permission. Wider setbacks for unstable streams; meander belt
+by a fluvial geomorphologist; geotechnical study where slopes may fail. "Preserve streams as systems, not segmented
+project by project."
+
+**Preserved natural area (5604.2 A).** Woods, grassland, wetland or other native community. Criteria: protected in
+perpetuity (covenant, easement, restricted lot); each area at least 1/2 ac and 50 ft wide and long; all natural areas on
+the site total at least 1 ac; fenced during construction. Areas receiving runoff: average slope at most 5%; at least
+75% native species (or under 25% invasive cover); sites needing heavy invasive control count as restoration instead;
+management plan with mowing no more than twice a year. Deliverables: plan with slopes and contributing area, fence and
+signs, vegetation survey by a landscape architect, forester or ecologist, management plan, covenant language.
+
+**Tree preservation (5604.2 B).** 20 cf each. DBH at least 6 in; inventory by a landscape architect, forester or
+arborist (plot sampling for large sites); not invasive (need not be native); protected from construction; work in the
+critical root zone needs a certified tree preservation plan.
+
+**Restored natural area (5604.3 A).** Same protection and size rules. Soil restoration (deep tilling, compost) is
+required, except where existing infiltration exceeds 0.5 in/hr, the water table or bedrock is within 1.5 ft, soils are
+wet, roots of kept trees would be harmed, or slopes exceed 5%. Compost to at least 5% organic matter to 6 in depth,
+with soil tests (pH, organic matter, texture). Planting by a landscape architect, forester or ecologist, at least 75%
+native. Minimum sizes and spacing (shade trees 1.5 in caliper at 20 to 30 ft; shrubs #3 at 5 to 10 ft; perennials 15
+in on center). Seeding cover targets: year 1 75% total (30% native); year 2 85% (50%); year 3 100% (75%). Plant
+replacement for three growing seasons. No further disturbance once graded and planted. Management plan for years 1-3
+and after.
+
+**Tree planting (5604.3 B).** 10 cf each. Deciduous at least 2 in caliper, evergreen 6 ft, multi-stem 8 ft;
+**1,000 cf of rootable soil per tree** to 3 ft depth (street trees with constraints: 150 sf at 3 ft); soil cells or
+structural soil allowed; not invasive (state lists); watering during establishment.
+
+### Comparison with ISWMM and our calculator
+
+| Topic | KC 2025 | ISWMM / calculator now |
+| --- | --- | --- |
+| Stream setbacks | Fixed widths by drainage area (10, 20, 40 ac thresholds), required at 20 ac | Buffer built from elements (stream width, meanders, slope projection, 100-yr flood, access path, extra setback); no fixed widths or area threshold |
+| Natural area minimum | 1/2 ac each, 50 ft wide, 1 ac total | 0.25 ac, 35 ft wide (proposed, for committee) |
+| Native share | 75% native or under 25% invasive | TSI good condition: invasive woody cover at most 10%, ground cover at least 75% |
+| Natural area credit | Rv = 0 to the WQ storm; 100% credit for runoff sent to it (area and slope tests) | Woods and prairie curve numbers by condition; ledger credit by area |
+| Restored soil | Required in restored natural areas; 5% OM to 6 in | SQR its own credit; 8 in target, 4 in minimum, OM at least 2% (3-5% preferred) |
+| Soil restoration exemptions | Infiltration over 0.5 in/hr, shallow water table or rock, wet soils, tree roots, slopes over 5% | Not listed as exemptions |
+| Tree credit | Flat 20 cf preserved, 10 cf new; preserved DBH at least 6 in | Canopy interception by tree type and size; trunk within 20 ft of pavement |
+| Tree soil | 1,000 cf per planted tree | 640 cf (small) to 1,420 cf (large) per tree pit |
+| Who certifies | Named professionals for surveys, planting plans and tree plans | Forester's or ecologist's letter (default in questions.md) |
+| Establishment | Year-by-year cover targets, 3-yr replacement | Native establishment tasks; no cover targets by year |
+| Wetlands | Listed as natural areas | Left out of the calculator (lead, 2026-12-10) |
+
 ## Held for discussion (lead, 2026-12-16)
 
 Raised during step 2; discuss later, before the step 9 synthesis.
@@ -192,7 +252,7 @@ Raised during step 2; discuss later, before the step 9 synthesis.
 2. **Requirements (5601, 5602; pp. 18-53)** (done 2026-12-16): applicability, project types, the runoff reduction requirement (RRV,
    PT%), collection and conveyance requirements, example applications. Compare with ISWMM's Unified Sizing Criteria
    and our step 6 summaries.
-3. **Credits (5604; pp. 69-78):** natural area preservation and restoration, stream setbacks, trees, disconnection,
+3. **Credits (5604; pp. 69-78)** (done 2026-12-16): natural area preservation and restoration, stream setbacks, trees, disconnection,
    soil. Compare with our site design credits (soil restoration, natural areas, native plantings, trees).
 4. **Hydrology and detention (5603, 5605.1; pp. 54-68, 79-83):** methods and their limits, rainfall, retention-adjusted
    curve number, detention performance requirements. Compare with our hydrology, outlets and safety checks.

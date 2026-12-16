@@ -664,6 +664,8 @@ textarea:focus {
 .gd-conditions { font-size: 12.5px; color: #33414E; background: var(--color-tint); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 8px 12px; margin: 6px 0; }
 .gd-limits { font-size: 13px; background: var(--color-tint); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 10px 14px; margin: 6px 0 8px; }
 .gd-limits ul { margin: 6px 0 8px 18px; line-height: 1.55; }
+.gd-sqr-steps { font-size: 13px; background: var(--color-tint); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 10px 14px; margin: 6px 0 8px; }
+.gd-sqr-steps .check-label { display: block; margin-top: 6px; font-weight: 400; }
 .gd-suggest { font-size: 13px; margin: 4px 0 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .gd-nav { display: flex; justify-content: space-between; margin: -4px 0 20px; }
 .gd-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }

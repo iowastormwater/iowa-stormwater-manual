@@ -286,13 +286,13 @@
     var V = { over: over, sr: sr, miss: miss, est: est };
     if (over.length) {
       V.status = 'short';
-      V.text = 'Planned basin: peak release above the allowable release in the ' + list(over) + (est && P.short > 0 ? '; storage ' + f(P.short) + ' cf less than the estimate' : '');
+      V.text = 'Detention basin: peak release above the allowable release in the ' + list(over) + (est && P.short > 0 ? '; storage ' + f(P.short) + ' cf less than the estimate' : '');
     } else if (miss.length) {
       V.status = 'plan';
-      V.text = 'Planned basin: enter the storage, or the release for the ' + list(miss);
+      V.text = 'Detention basin: enter the storage, or the release for the ' + list(miss);
     } else {
       V.status = 'ok';
-      V.text = 'Planned basin meets ' + (sr.length ? 'the required rates; strongly recommended rate not met in the ' + list(sr) : 'the allowable release') +
+      V.text = 'Detention basin meets ' + (sr.length ? 'the required rates; strongly recommended rate not met in the ' + list(sr) : 'the allowable release') +
         (est ? ' (release estimated from the storage)' : '');
     }
     return V;
@@ -428,8 +428,9 @@
           'Passed through: its peak is added to the allowable release. Detaining it is strongly recommended, not required.') +
         '</div><div class="hint gdo-off-out" data-o="' + k + '"></div></details>';
       var hasPlan = o.planVol > 0 || o.planDrawHr > 0 || o.planSpillCfs > 0 || o.planDamFt > 0 || o.planPoolCf > 0 || Object.keys(o.planRates || {}).length > 0;
-      var basin = '<details class="gd-details gdo-basin"' + (hasPlan ? ' open' : '') + '><summary>Planned detention basin (optional)</summary>' +
-        '<p class="hint">Checked against the allowable release in the summary (step 6). With storage only, the release is a screening estimate.</p>' +
+      var basin = '<details class="gd-details gdo-basin"' + (hasPlan ? ' open' : '') + '><summary>Planned or existing detention basin (optional)</summary>' +
+        '<p class="hint">For a basin downstream that was built with capacity for this site, or a basin design to test. For an existing basin, enter the ' +
+        'storage set aside for this site. Checked against the allowable release in the summary (step 6). With storage only, the release is a screening estimate.</p>' +
         '<div class="gd-grid">' + fg('gdo-planVol-' + k, 'Flood storage below the emergency spillway (cf)', numIn(k, 'planVol', o.planVol, '', '100'),
           'Above any permanent pool and extended detention volume.') +
           fg('gdo-planDrawHr-' + k, 'Drawdown time (hr)', numIn(k, 'planDrawHr', o.planDrawHr, '', '1')) +
@@ -438,7 +439,7 @@
           fg('gdo-planPoolCf-' + k, 'Permanent pool (cf)', numIn(k, 'planPoolCf', o.planPoolCf, '', '100')) + '</div>' +
         '<div class="hint">Peak release at the outlet from the routed design (cfs), if known:</div><div class="gdo-rate-grid">' +
         G.OUTLET_STORMS.map(function (rp) {
-          return '<label>' + rp + ' ' + numIn(k, 'prate-' + rp, o.planRates[rp] !== undefined ? o.planRates[rp] : '', nm + ': planned peak release, ' + rp + ' (cfs)', '0.01') + '</label>';
+          return '<label>' + rp + ' ' + numIn(k, 'prate-' + rp, o.planRates[rp] !== undefined ? o.planRates[rp] : '', nm + ': basin peak release, ' + rp + ' (cfs)', '0.01') + '</label>';
         }).join('') + '</div></details>';
       return '<div class="gdo' + (multi ? ' multi' : '') + '" data-o="' + k + '">' + head + tc +
         '<div class="gd-grid"><div class="form-group"><label for="gdo-basis-' + k + '">Allowable release based on</label>' +
@@ -630,7 +631,7 @@
     var h = head + '<div style="overflow-x:auto"><table class="' + cls + ' gdo-table"><thead><tr><th scope="col" class="td-left l">Storm</th>' +
       th('Allowable on-site (cfs)') + (hasOff ? th('Off-site peak (cfs)') + th('Allowable release (cfs)') : '') +
       th('Peak, this design, before detention (cfs)') + (hasOff ? th('Peak at the outlet (cfs)') : '') + th('Detention estimate (cf)') +
-      (P ? th('Planned release (cfs)') + th('Planned basin') : '') + '</tr></thead><tbody>';
+      (P ? th('Basin release (cfs)') + th('Detention basin') : '') + '</tr></thead><tbody>';
     var pCell = function (rp) {
       var x = P ? P.storms.filter(function (y) { return y.rp === rp; })[0] : null;
       if (!P) return '';
@@ -702,7 +703,7 @@
       var devAc = R.run.built.land.D || 0;
       if (devAc > 0 && R.wq.cpvLeft > 0.5) items.push(lab('channel protection: ' + f(R.wq.cpvLeft) + ' cf of 1-year runoff to infiltrate or hold for 24 hours (extended detention).'));
       var pv = R.plan ? G.planVerdict(R.plan) : null;
-      if (R.check.storage > 0 && pv && pv.status === 'ok') items.push(lab('detention: planned basin' + (R.plan.vol > 0 ? ' of ' + f(R.plan.vol) + ' cf' : '') + ' meets ' +
+      if (R.check.storage > 0 && pv && pv.status === 'ok') items.push(lab('detention: basin' + (R.plan.vol > 0 ? ' of ' + f(R.plan.vol) + ' cf' : '') + ' meets ' +
         (pv.sr.length ? 'the required rates' : 'the allowable release') + ' (screening estimate ' + f(R.check.storage) + ' cf' + (pv.est ? '; release estimated from the storage' : '') + ').'));
       else if (R.check.storage > 0 && pv) items.push(lab('detention about ' + f(R.check.storage) + ' cf (screening estimate). ' + pv.text + '.'));
       else if (R.check.storage > 0) items.push(lab('detention about ' + f(R.check.storage) + ' cf (' + f(R.check.storage / 43560, 2) + ' ac-ft)' +
@@ -784,10 +785,10 @@
       if (d.cf > 0 && needs.length && needs.every(function (R) { return R.plan; })) {
         var vs = needs.map(function (R) { var v = G.planVerdict(R.plan, q[2]); v.name = R.name; return v; });
         var worst = vs.filter(function (v) { return v.status === 'short'; })[0] || vs.filter(function (v) { return v.status === 'plan'; })[0] || vs[0];
-        row.design = 'Planned basin' + (needs.length > 1 ? 's' : '') + ': ' + needs.map(function (R) { return (multi ? R.name + ' ' : '') + (R.plan.vol > 0 ? f(R.plan.vol) + ' cf' : 'release entered'); }).join(', ') +
+        row.design = 'Detention basin' + (needs.length > 1 ? 's' : '') + ': ' + needs.map(function (R) { return (multi ? R.name + ' ' : '') + (R.plan.vol > 0 ? f(R.plan.vol) + ' cf' : 'release entered'); }).join(', ') +
           '; screening estimate ' + f(d.cf) + ' cf';
         row.status = worst.status;
-        row.text = (multi && worst.status !== 'ok' ? worst.name + ': ' : '') + (worst.status === 'ok' && multi ? 'Planned basins meet' : worst.text);
+        row.text = (multi && worst.status !== 'ok' ? worst.name + ': ' : '') + (worst.status === 'ok' && multi ? 'Detention basins meet' : worst.text);
       }
       rows.push(row);
     });
@@ -880,9 +881,10 @@
     var L = out.built.land, des = out.entries[2], items = [];
     var V = function (id, fb, u) { return TR55.Manual.valueText(id, fb, u); };
     var add = function (o) { items.push(o); };
+    var sqrM = G.SQR_METHODS && G.SQR_METHODS[inp.sqrMethod];
     if (L.sqr > 0) add({ credit: 'Soil quality restoration', amount: f(L.sqr, 2) + ' ac, ' + (TR55.UI.RESTORE_LABEL[inp.sqrDepth] || inp.sqrDepth) +
-        ', ' + TR55.CONFIG.topsoil.somPercent + '% organic matter',
-      before: 'Topsoil management plan approved. Topsoil stripped and stockpiled where shown, stockpiles stabilized. Restored areas kept out of traffic once restored.',
+        ', ' + TR55.CONFIG.topsoil.somPercent + '% organic matter' + (sqrM ? '; ' + sqrM.name : ''),
+      before: 'Topsoil management plan approved. ' + (sqrM ? sqrM.step(V) + ' ' : '') + 'No soil work when wet or frozen. Restored areas kept out of traffic once restored.',
       done: 'On the restored areas, before seeding: topsoil depth, organic matter (lab test) and rod penetrometer readings (' + V('sqr_penetrometer_tests_per_ac', 10) +
         ' per acre; no more than ' + V('sqr_penetrometer_max_psi', 200, 'psi') + ' to ' + V('sqr_target_depth_in', 8, 'in') + ', strongly recommended).',
       ongoing: 'Lots built later are checked the same way; lawn compacted by later construction is restored again.',
@@ -898,7 +900,7 @@
     var dsc = des.soilCredit && des.soilCredit.disc;
     if (dsc && dsc.meetsLimits) add({ credit: 'Disconnection', amount: f(dsc.impSf) + ' sf onto ' + f(dsc.receivingAc, 2) + ' ac of restored lawn',
       before: 'Downspout locations and lawn grading shown on each lot plan.',
-      done: 'Downspouts discharge onto restored lawn with the flow path clear; drives slope to lawn where shown.',
+      done: 'Downspouts discharge onto restored lawn with the flow path clear.',
       ongoing: 'Downspouts not tied back into the storm sewer or onto pavement.', link: link('../../site-design/disconnection/', 'Disconnection') });
     var nT = (inp.newDecid || 0) + (inp.newEver || 0);
     if (nT > 0 || inp.preservedTrees > 0) add({ credit: 'Trees', amount: (nT ? nT + ' new' : '') + (nT && inp.preservedTrees ? ', ' : '') +

@@ -200,7 +200,9 @@ for credit is **proposed**; the open-space curve numbers are an open issue
 - <span class="cr">:material-snowflake: **Winter:** These credits assume unfrozen soil. On frozen ground, disconnected runoff flows
   over the lawn to the street; downstream conveyance must carry it.</span>
 
-Try your own site in the [Site design and BMP calculator](../tools/bmp-calculator.md).
+Try your own site in the [Site design and BMP calculator](../tools/bmp-calculator.md). The calculator credits
+disconnected roofs only. Driveways and walks on residential lots are taken to drain to the street, and their runoff is
+treated with the street runoff ([street runoff](../tools/calculator-methods.md#street-runoff)).
 
 ## Design checklist
 

@@ -26,29 +26,28 @@ Table 1. Site design practices and the credit each earns.
 
 ## Example: a 10-acre residential site { #what-it-adds-up-to }
 
-A farmed 10-acre site in Polk County becomes 27 houses on 1/4-acre lots (9 ac, soil group B). A 0.6-acre woodlot and
-a 1-acre creek corridor (soil group C, pasture today) stay out of grading. Conventional development grades the woods
-to lawn and leaves the lawns compacted. The site design:
+A farmed 10-acre site in Polk County (soil group B) becomes 30 houses on 1/4-acre lots. A 0.6-acre woodlot stays
+out of grading. Conventional development grades the woods to lawn and leaves the lawns compacted. The site design:
 
-- keeps the woodlot (with timber stand improvement), the wetland and the stream buffer;
-- restores 4.5 ac of lawn with {{ v('sqr_target_depth_in') }} of topsoil at 5% organic matter, converts 0.7 ac to
+- keeps the woodlot, with timber stand improvement;
+- restores 4.5 ac of lawn with {{ v('sqr_target_depth_in') }} of topsoil at 5% organic matter, converts 0.4 ac to
   prairie, and plants 40 trees near streets and drives;
-- sends back-yard downspouts and part of each driveway across restored lawn (40,500 sf onto 1.24 ac).
+- sends back-yard downspouts across restored lawn (33,000 sf of roof onto 1.38 ac).
 
 | | Conventional | Site design | Change |
 | --- | --: | --: | --: |
-| Effective impervious cover | 61% | 33% | |
-| Water quality volume (WQv) | 27,163 cf | 15,933 cf | 41% less |
-| WQv left for practices after site design | 27,163 cf | 11,432 cf | **58% less** |
-| Recharge volume (Rev) left for practices | 21,022 cf | 7,839 cf | **63% less** |
-| Curve number (today: 76.3) | 84.4 | 73.9 | 10.5 points |
-| 10-year runoff, 4.36 in of rain | 98,845 cf | 67,397 cf | 32% less |
-| Detention estimate, to the allowable release | 72,500 cf | 49,100 cf | 32% less |
+| Effective impervious cover | 68% | 40% | |
+| Water quality volume (WQv) | 29,981 cf | 18,751 cf | 37% less |
+| WQv left for practices after site design | 29,981 cf | 14,992 cf | **50% less** |
+| Recharge volume (Rev) left for practices | 23,402 cf | 10,812 cf | **54% less** |
+| Curve number (today: 76.9) | 85.8 | 75.4 | 10.4 points |
+| 10-year runoff, 4.36 in of rain | 103,624 cf | 71,605 cf | 31% less |
+| Detention estimate, to the allowable release | 78,600 cf | 54,500 cf | 31% less |
 
 Restored lawn counts as pervious instead of {{ v('unrestored_open_space_impervious_pct') }} impervious, and its spare
-soil storage holds the WQv of the disconnected roofs and drives (4,008 cf); the trees earn 493 cf. Street runoff
-still needs a practice. Curb-cut bioretention along the streets and a bioretention cell in the common area treat 5,298 cf, leaving
-6,134 cf. Each step, input and result is
+soil storage holds the WQv of the disconnected roofs (3,266 cf); the trees earn 493 cf. Street and driveway runoff
+still needs a practice. Curb-cut bioretention along the streets and a bioretention cell in the common area treat 9,815 cf, leaving
+5,177 cf. Each step, input and result is
 explained on [Calculator worked example (10-acre site)](../tools/calculator-example.md). In the calculator, click
 "Load example (10-acre site)".
 

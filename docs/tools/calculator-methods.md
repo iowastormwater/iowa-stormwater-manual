@@ -2,15 +2,14 @@
 
 This page lists the equations, methods and assumed values used by the
 [Site design and BMP calculator](bmp-calculator.md), with the source of each. It describes what the calculator code
-does (calculator version 2026-12-15). Where the code and a manual page differ, a Caution box says so.
+does (calculator version 2026-12-16). Where the code and a manual page differ, a Caution box says so.
 
 Worked numbers come from the 10-acre example ("Load example (10-acre site)" in the calculator), explained step by
 step on [Calculator worked example (10-acre site)](calculator-example.md). It is a farmed site in Polk County:
-"Homes", 9 ac of 1/4-acre lots on HSG B soil (straight row crops, good condition, today) with 0.6 ac of woods kept
-(fair, with timber stand improvement); and "Creek corridor", 1 ac on HSG C soil (pasture, good, today), not
-developed, with 0.7 ac of stream buffer kept. 4.5 ac of lawn is restored to 8 in at 5%
-organic matter, 0.7 ac is converted to prairie, 40 trees are planted and 6 kept, and 40,500 sf of roofs and drives
-is disconnected onto 1.24 ac of restored lawn. Street runoff goes to curb-cut
+"Homes", one site area of 10 ac of 1/4-acre lots on HSG B soil (straight row crops, good condition, today) with
+0.6 ac of woods kept (fair, with timber stand improvement). 4.5 ac of lawn is restored to 8 in at 5%
+organic matter, 0.4 ac is converted to prairie, 40 trees are planted and 6 kept, and 33,000 sf of roofs
+is disconnected onto 1.38 ac of restored lawn. Street and driveway runoff goes to curb-cut
 bioretention, and a bioretention cell in the common area takes part of the lots. Times of concentration are 29.3 min today and 14.6 min after
 development. Methods the example does not use have a short hand example.
 
@@ -68,7 +67,10 @@ Rainfall factors (Assumptions tab, all off by default) change each storm depth:
 
 ## Site areas and impervious area { #site-areas }
 
-Each site area has its own size, soil group, land cover today and development type. The guided tab splits each area
+A site area is a part of the site, like a subwatershed, with one soil group, one land cover today and one
+development type. A site that is the same throughout is one area; a new area is added where one of these changes.
+Each area gets its own curve number and impervious area, and each drains to one outlet. The calculator is for new
+development on land that is not built on today; redevelopment is not yet included. The guided tab splits each area
 into parts:
 
 \[ A_{dev} = A - A_{kept} \qquad A_{imp} = \frac{I_{type}}{100} \times A_{dev} \qquad A_{lawn} = A_{dev} - A_{imp} - A_{prairie} \]
@@ -102,15 +104,16 @@ impervious area:
 | \(s_{paved}\) | share of the right-of-way that is paved | 60% (assumed) |
 
 For other areas, roofs can be typed in, and the rest of the impervious area counts as drives, walks and parking.
+On residential lots, drives and walks are taken to drain to the street ([street runoff](#street-runoff)).
 
 Example (hand, matches a Validation test): 10 ac of 1/4-acre lots, nothing kept. \(A_{imp} = 0.38 \times 10 = 3.8\)
 ac; right-of-way 2.0 ac; lots \(= 8.0 / 0.25 = 32\); roofs \(= 32 \times 2{,}200 / 43{,}560 = 1.62\) ac; streets
 \(= 2.0 \times 0.60 = 1.20\) ac; drives, walks and parking \(= 3.80 - 1.62 - 1.20 = 0.98\) ac.
 
-10-acre example, Homes: 9 ac less 0.6 ac of woods kept = 8.40 ac developed. \(A_{imp} = 0.38 \times 8.40 = 3.19\)
-ac; right-of-way 1.68 ac; lots \(= 6.72 / 0.25 = 26.9\), rounded to 27; roofs \(= 27 \times 2{,}200 / 43{,}560 = 1.36\)
-ac; streets \(= 1.68 \times 0.60 = 1.01\) ac; drives, walks and parking 0.82 ac; lawn and open space
-\(8.40 - 3.19 - 0.40 = 4.81\) ac after 0.4 ac of prairie conversion.
+10-acre example, Homes: 10 ac less 0.6 ac of woods kept = 9.40 ac developed. \(A_{imp} = 0.38 \times 9.40 = 3.57\)
+ac; right-of-way 1.88 ac; lots \(= 7.52 / 0.25 = 30.1\), rounded to 30; roofs \(= 30 \times 2{,}200 / 43{,}560 = 1.52\)
+ac; streets \(= 1.88 \times 0.60 = 1.13\) ac; drives, walks and parking 0.93 ac; lawn and open space
+\(9.40 - 3.57 - 0.40 = 5.43\) ac after 0.4 ac of prairie conversion.
 
 !!! caution "Use care: development type and lot split"
 
@@ -166,8 +169,8 @@ inch of rain. The reductions are:
 | Rev: 0.95 × 1 in × 0.5 ac × 3,630 | 1,724 cf |
 
 10-acre example, 0.40 ac of planting in the homes area: WQv 2,042 × 0.40 = 817 cf and Rev 1,724 × 0.40 = 690 cf.
-These are the "Converted to native prairie" lines in step 6. A planting in an area that is not developed (the creek
-corridor) earns nothing here, because that area is the same in every scenario.
+These are the "Converted to native prairie" lines in step 6. A planting in a site area that is not developed earns
+nothing here, because that area is the same in every scenario.
 
 Restored lawn also counts as pervious, so for these two volumes a planting earns the same as soil quality restoration
 on the same area. The difference is in larger storms.
@@ -421,11 +424,11 @@ For each storm, the storage needed to bring the post-development peak down to th
 
 No storage is needed when \(q_i \le q_o\). MSE3 and MSE4 have no published coefficients, so they use the Type II set.
 
-Example (10-acre, this design, 10-year, natural condition): \(r = 6.67 / 22.19 = 0.301\);
-\(V_s/V_r = 0.683 - 1.43(0.301) + 1.64(0.301)^2 - 0.804(0.301)^3 = 0.379\);
-\(0.379 \times 67{,}397 = 25{,}570\) cf; \(\times 1.15 = 29{,}410\) cf; less 493 cf of tree credit, rounded:
-28,900 cf. Conventional: 51,000 cf. The largest storage over the 2- to 100-year storms is the estimate shown
-(49,100 cf, the 100-year storm, with no tree credit).
+Example (10-acre, this design, 10-year, natural condition): \(r = 5.94 / 23.61 = 0.252\);
+\(V_s/V_r = 0.683 - 1.43(0.252) + 1.64(0.252)^2 - 0.804(0.252)^3 = 0.414\);
+\(0.414 \times 71{,}605 = 29{,}650\) cf; \(\times 1.15 = 34{,}100\) cf; less 493 cf of tree credit, rounded:
+33,600 cf. Conventional: 56,700 cf. The largest storage over the 2- to 100-year storms is the estimate shown
+(54,500 cf, the 100-year storm, with no tree credit).
 
 !!! note "Detention constant: 0.683"
 
@@ -510,11 +513,12 @@ With no drawdown time entered and no underdrain, the drawdown is estimated as st
 field or lab test gets "Infiltration rate tested at the practice location before final design", and the
 pretreatment and the party that maintains it are named.
 
-### Planned detention basin { #planned-basin }
+### Planned or existing detention basin { #planned-basin }
 
-Optional, in each outlet's box in step 1: the storage below the emergency spillway, and the peak release at the
-outlet from a routed design for any storm. The outlet table in the summary then adds the planned release and a
-status for each storm.
+Optional, in each outlet's box in step 1, for a basin downstream that was built with capacity for this site, or a
+basin design to test: the storage below the emergency spillway (for an existing basin, the storage set aside for this
+site), and the peak release at the outlet from a routed design for any storm. The outlet table in the summary then
+adds the basin release and a status for each storm.
 
 | Entered | Release used for each storm |
 | --- | --- |
@@ -529,13 +533,13 @@ Status for each storm: **Meets** (at or below the allowable release), **Meets re
 strongly recommended rate, at or below the required rate), or **Over by** the difference. The storage entered is
 also compared with the screening estimate. A routed release that meets governs over that comparison.
 
-When every outlet that needs detention has a planned basin, the overbank (2- to 10-year) and extreme flood (25- to
+When every outlet that needs detention has a basin entered, the overbank (2- to 10-year) and extreme flood (25- to
 100-year) rows of "Where this design stands" show the basin result instead of "Detention about … (estimate)", and
 the needs list says whether the basin meets.
 
-Example (10-acre example, storage only): 40,000 cf meets the allowable release in the 2- to 25-year storms, but the
-estimated 50-year release is 17.09 cfs against 15.80 cfs, and the storage is 9,100 cf less than the 49,100 cf
-estimate. 50,000 cf meets every storm.
+Example (10-acre example, storage only): 40,000 cf meets the allowable release in the 2- to 10-year storms and the
+required rate in the 25-year storm, but the estimated 50-year release is 19.06 cfs against 14.70 cfs, and the storage
+is 14,500 cf less than the 54,500 cf estimate. 55,000 cf meets every storm.
 
 ## Disturbed or unknown soils { #disturbed-soils }
 
@@ -571,7 +575,7 @@ for lakes, wetland water supply and permits, and no concentrated infiltration ne
 
 For each outlet, step 6 has a "Large storms and safety" section, collapsed unless something needs attention.
 
-**Where water is held:** each practice that drains to the outlet and the planned basin, with volume, watershed inches,
+**Where water is held:** each practice that drains to the outlet and the detention basin entered, with volume, watershed inches,
 storage depth and drawdown time where entered. Watershed inches = volume ÷ (drainage area × 3,630 cf per acre-inch),
 over the practice's own drainage area or, for the basin, the outlet's area. The overflow route carries the 500-year
 peak with no detention.
@@ -584,7 +588,7 @@ peak with no detention.
 | Emergency spillway capacity | Less than the {{ v('aux_spillway_design_storm_yr') }} peak ([C-039](../reference/contradictions.md#c-039), open) |
 
 Flood storage is counted above any permanent pool and above the extended detention volume, which may still be full
-from an earlier storm. The planned basin box takes the flood storage, drawdown time, spillway capacity, embankment
+from an earlier storm. The detention basin box takes the flood storage, drawdown time, spillway capacity, embankment
 height and permanent pool.
 
 **Wet ground** (*proposed*, step 1 check box): the 100-year storm with each curve number raised to its wet-ground
@@ -593,8 +597,8 @@ value, as after back-to-back storms:
 \[ CN_{wet} = \frac{23\, CN}{10 + 0.13\, CN} \]
 
 (NRCS antecedent moisture condition III, NEH 630 Chapter 10; Chow, Maidment and Mays 1988). The 10-acre example goes
-from CN 73.9 to 85.2; its 100-year peak from 46.7 to 58.7 cfs and its detention estimate from 49,100 to about
-74,500 cf. Shown for comparison; it does not change the requirement table.
+from CN 75.4 to 86.0; its 100-year peak from 48.4 to 59.5 cfs and its detention estimate from 54,500 to about
+79,100 cf. Shown for comparison; it does not change the requirement table.
 
 The overflow row of "Where this design stands" gives the 100- and 500-year peaks, and reads "Emergency spillway
 smaller than the 500-year peak" when the spillway entered is too small.
@@ -612,7 +616,7 @@ wet pond and wetland rows add the safety bench ({{ v('safety_bench_width_ft') }}
 
 ## Saved design file and comparison { #saved-file }
 
-**Save design** (step 6) downloads a file with every input: site areas, outlets and planned basin, site design
+**Save design** (step 6) downloads a file with every input: site areas, outlets and detention basin, site design
 measures, practices and their design details, project information, the walk-through and lot practice boxes, and any
 value changed on the Assumptions tab. It also records the calculator version, the date and the main results. The file
 is written in the browser and stays on the user's computer until they send it.
@@ -623,7 +627,7 @@ saved with another version, a note says so and whether the results differ.
 **Compare with an earlier file** lists, for the design on screen and an earlier saved file:
 
 - inputs changed (each site area, outlet, practice and setting by name), earlier and now;
-- results changed (the summary results for this design, each Unified Sizing Criteria status and the planned basin
+- results changed (the summary results for this design, each Unified Sizing Criteria status and the detention basin
   result), earlier and now.
 
 The list appears in step 6 and as "Changes since the last submittal" after "Where this design stands" in the report and
@@ -644,17 +648,17 @@ remains. For the 10-acre example:
 
 | WQv | cf | Rev | cf |
 | --- | --: | --- | --: |
-| Required | 27,163 | Required | 21,022 |
+| Required | 29,981 | Required | 23,402 |
 | Soil quality restoration, 4.50 ac | 9,188 | Soil quality restoration | 7,759 |
 | Woods preserved, with timber stand improvement, 0.60 ac | 1,225 | Woods preserved | 1,035 |
 | Converted to native prairie, 0.40 ac | 817 | Converted to native prairie | 690 |
-| Disconnection: downspouts and drives directed to restored soil | 4,008 | Disconnection | 3,206 |
+| Disconnection: downspouts directed to restored soil | 3,266 | Disconnection | 2,612 |
 | Trees | 493 | Trees | 493 |
-| Bioretention along the streets | 4,498 | Practices that keep water | 0 |
+| Bioretention along the streets (streets and driveways) | 9,015 | Practices that keep water | 0 |
 | Bioretention in the common area | 800 | | |
-| **Remaining to treat** | **6,134** | **Remaining to keep** | **7,839** |
+| **Remaining to treat** | **5,177** | **Remaining to keep** | **10,812** |
 
-The site design reduction (27,163 − 15,933 = 11,230 cf of WQv) is split among the measures by the lawn area each
+The site design reduction (29,981 − 18,751 = 11,230 cf of WQv) is split among the measures by the lawn area each
 turns pervious, because WQv (\(P \times R_v \times A\), with \(R_v\) linear in impervious percent) and Rev
 (\(0.95 \times\) impervious area \(\times 1\) in) are linear in effective impervious area. Each acre that would have
 been unrestored lawn changes the same amount, so the split is exact and does not depend on order. Areas not
@@ -670,20 +674,20 @@ Required (conventional 1-year runoff), reduced by site design, soaked in or reus
 
 | Term | Meaning | Example |
 | --- | --- | --: |
-| \(V_{1yr,conv} - V_{1yr,design}\) | less 1-year runoff from the lower curve number (restored soil, woods preserved, prairie) | 20,669 cf |
+| \(V_{1yr,conv} - V_{1yr,design}\) | less 1-year runoff from the lower curve number (restored soil, woods preserved, prairie) | 21,620 cf |
 | \(V_{trees}\) | tree interception (the [tree credit](#trees)) | 493 cf |
-| \(V_{soil,disc}\) | WQv held in restored soil from roofs and drives directed onto it ([disconnection](#soil-storage-routed)), only when the layout meets the limits | 4,008 cf |
+| \(V_{soil,disc}\) | WQv held in restored soil from roofs directed onto it ([disconnection](#soil-storage-routed)), only when the layout meets the limits | 3,266 cf |
 | \(V_{kept}\) | volume kept by practices that soak in or reuse water | 0 cf |
 
 The tree and soil storage terms are *proposed* (lead, 2026-12-15) and can be turned off on the Assumptions tab
 ("Channel protection: count tree and disconnection storage"). The soil storage is computed for the
 {{ v('wq_rainfall_in') }} water quality storm, so counting it in the larger 1-year storm is conservative. For the example
-the remaining volume is 45,902 − 20,669 − 493 − 4,008 − 0 = 20,731 cf (25,233 cf with the switch off). The same
+the remaining volume is 49,389 − 21,620 − 493 − 3,266 − 0 = 24,011 cf (27,770 cf with the switch off). The same
 remaining volume is used in the needs list and the city check.
 
 **Peak flows and detention:** for the 2- to 10-year and 25- to 100-year storms (governing storm of each group, each
 outlet): allowable release, detention required (conventional), reduced by site design and practices, remaining,
-and the planned basin result. For the example: 51,000 − 22,100 = 28,900 cf and 72,500 − 23,400 = 49,100 cf. The
+and the basin result. For the example: 56,700 − 23,100 = 33,600 cf and 78,600 − 24,100 = 54,500 cf. The
 overflow line gives the 100- and 500-year peaks.
 
 The spreadsheet lists the same lines; the earlier status table ("Where this design stands", below) stays in the
@@ -760,13 +764,12 @@ Example (10-acre):
 
 | | Conventional | This design |
 | --- | --: | --: |
-| Effective impervious | \(3.19 + 0.5 \times 5.81 = 6.10\) ac, 61.0% | \(3.19 + 0.5 \times 0.31 = 3.35\) ac, 33.5% |
-| \(R_v\) | 0.599 | 0.351 |
-| WQv | \(0.599 \times 1.25\ \text{in} \times 10\ \text{ac} \times 3{,}630\ \tfrac{\text{cf}}{\text{ac·in}} = 27{,}163\) cf | 15,933 cf |
-| Rev | \(0.95 \times 0.610 \times 10\ \text{ac} \times 43{,}560\ \tfrac{\text{sf}}{\text{ac}} \times \tfrac{1\ \text{in}}{12\ \text{in/ft}} = 21{,}022\) cf | 11,539 cf |
+| Effective impervious | \(3.57 + 0.5 \times 6.43 = 6.79\) ac, 67.9% | \(3.57 + 0.5 \times 0.93 = 4.04\) ac, 40.4% |
+| \(R_v\) | 0.661 | 0.413 |
+| WQv | \(0.661 \times 1.25\ \text{in} \times 10\ \text{ac} \times 3{,}630\ \tfrac{\text{cf}}{\text{ac·in}} = 29{,}981\) cf | 18,751 cf |
+| Rev | \(0.95 \times 0.679 \times 10\ \text{ac} \times 43{,}560\ \tfrac{\text{sf}}{\text{ac}} \times \tfrac{1\ \text{in}}{12\ \text{in/ft}} = 23{,}402\) cf | 13,918 cf |
 
-The creek corridor (1 ac) counts as pervious in both. Unrestored lawn: all 5.81 ac conventional, 0.31 ac in this
-design.
+Unrestored lawn: all 6.43 ac conventional (the woods and the prairie area graded to lawn), 0.93 ac in this design.
 
 **Water quality peak flow** (Results tab;
 [Adjusted curve number](../hydrology/water-quality-volume.md#adjusted-curve-number-and-wqv-peak-flow)). The
@@ -785,6 +788,26 @@ gross value (no credits). This design: \(Q_a = 0.439\) in, \(CN_{adj} = 88.8\), 
       the Assumptions tab ("Water Quality").
     - The manual runs the adjusted CN with the TR-55 peak discharge method. The calculator uses the unit hydrograph
       and the storm shape chosen, which can give a somewhat different peak.
+
+### Restoration method and steps { #sqr-method }
+
+Step 3 asks which restoration method the plans use, from
+[Table 1 of Soil quality restoration](../site-design/soil-quality-restoration.md#methods) (7.03): Method 3 (till
+compacted topsoil), 4 (strip, stockpile and respread, the default), 5 (respread plus tillage), 6 (topsoil and compost
+blend) or 7 (engineered profile). Methods 1 and 2 preserve soil that is not disturbed (step 2), and Method 8 is for
+existing lawns on built sites, so they are not offered. Four boxes confirm that the plans include the steps:
+
+1. the method's own step (for Method 4: topsoil stripped before grading, stockpiled with erosion controls, and
+   respread at least {{ v('sqr_target_depth_in') }} deep after all grading and trenching);
+2. a soil management plan showing the restored areas, method, topsoil depth and any compost;
+3. no soil work when wet or frozen, and restored areas kept free of traffic, stockpiles and snow storage;
+4. verification before seeding: shovel holes and penetrometer readings ({{ v('sqr_penetrometer_tests_per_ac') }} per
+   acre), topsoil depth and lab organic matter, recorded on a field form.
+
+Restored lawn is credited (counted as pervious, with its curve number and soil storage) only when all four are ticked
+(*proposed*, lead 2026-12-16). Otherwise step 3 says it is not credited and the lawn counts as unrestored. The method
+and the confirmation are listed in the report, the spreadsheet and the checklist. A design file saved before these
+boxes existed opens with them ticked if it restores lawn.
 
 ## Soil storage credit { #soil-storage-credit }
 
@@ -849,8 +872,8 @@ Example (hand): 0.5 ac (21,780 sf) of lawn restored with 8 in of silt loam at 5%
   spare storage is 0 cf.
 - All surplus storage: the credit is 1,761 cf whether or not any runoff reaches the lawn.
 
-Example (10-acre): \(S_{soil} = 2.22\) in (8 in at 5%, Table 2); \(E = 0.97\) in; the 1.24 ac receiving lawn can take
-\(54{,}014\ \text{sf} \times 0.97\ \text{in} / 1.1875\ \text{in} = 44{,}121\) sf of roofs and pavement and holds \(54{,}014\ \text{sf} \times 0.97\ \text{in} / 12\ \text{in/ft} = 4{,}366\) cf.
+Example (10-acre): \(S_{soil} = 2.22\) in (8 in at 5%, Table 2); \(E = 0.97\) in; the 1.377 ac receiving lawn can take
+\(59{,}982\ \text{sf} \times 0.97\ \text{in} / 1.1875\ \text{in} = 48{,}996\) sf of roof and holds \(59{,}982\ \text{sf} \times 0.97\ \text{in} / 12\ \text{in/ft} = 4{,}849\) cf.
 
 ### How the restored soil credits fit together { #soil-credits-by-storm }
 
@@ -903,7 +926,7 @@ is listed on [Items for committee review](../review/committee-review.md).
 
 ## Disconnection { #disconnection }
 
-Roofs and drives, walks and parking disconnected onto restored lawn (*proposed*,
+Roofs disconnected onto restored lawn (*proposed*,
 [Impervious area disconnection](../site-design/disconnection.md#what-it-earns)) are credited with the soil storage of
 the receiving lawn, only when "the layout meets the limits" is ticked:
 
@@ -911,19 +934,19 @@ the receiving lawn, only when "the layout meets the limits" is ticked:
 
 \[ WQv_{held} = \min(WQv_{disc},\ V_{soil}) \qquad Rev_{held} = \min(WQv_{held},\ Rev_{disc}) \]
 
-with \(A_{disc}\) in sf. Disconnected roofs cannot be more than the area's roofs, and disconnected pavement cannot be
-more than its drives, walks and parking. Streets drain to the storm sewer and cannot be disconnected unless they have
-no curb and drain to swales.
+with \(A_{disc}\) in sf. Disconnected roofs cannot be more than the area's roofs. The calculator credits roofs only
+(lead, 2026-12-16): driveways, walks, parking and streets are not counted as disconnected. On residential lots,
+driveways join the street drainage ([street runoff](#street-runoff)).
 
 Limits shown in step 4 (all *proposed*): receiving slope {{ v('sqr_adjacent_max_slope_pct') }} or less; no more than
 {{ v('sd_disc_roof_max_sf_per_downspout') }} of roof per downspout, released at least
 {{ v('sd_disc_foundation_offset_ft') }} from the foundation, with at least {{ v('sd_disc_min_flow_length_ft') }} of
 pervious flow path. The calculator does not check them; the user ticks the box.
 
-Example (10-acre): 29,700 sf of roofs and 10,800 sf of drives, 40,500 sf in all, onto 1.24 ac.
-\(WQv_{disc} = 0.95 \times 1.25\ \text{in} \times 40{,}500\ \text{sf} / 12\ \text{in/ft} = 4{,}008\) cf, less than the 4,366 cf the lawn holds, so all of it
-is held. \(Rev_{held} = 0.95 \times 1\ \text{in} \times 40{,}500\ \text{sf} / 12\ \text{in/ft} = 3{,}206\) cf. With the 493 cf tree credit, WQv left for practices:
-\(15{,}933 - 4{,}008 - 493 = 11{,}432\) cf. Rev left: \(11{,}539 - 3{,}206 - 493 = 7{,}839\) cf.
+Example (10-acre): 33,000 sf of roofs onto 1.377 ac.
+\(WQv_{disc} = 0.95 \times 1.25\ \text{in} \times 33{,}000\ \text{sf} / 12\ \text{in/ft} = 3{,}266\) cf, less than the 4,849 cf the lawn holds, so all of it
+is held. \(Rev_{held} = 0.95 \times 1\ \text{in} \times 33{,}000\ \text{sf} / 12\ \text{in/ft} = 2{,}612.5\) cf. With the 493 cf tree credit, WQv left for practices:
+\(18{,}751 - 3{,}266 - 493 = 14{,}992\) cf. Rev left: \(13{,}918 - 2{,}612.5 - 493 \approx 10{,}812\) cf.
 
 ### Walk-through estimate { #disconnection-estimate }
 
@@ -932,11 +955,9 @@ is held. \(Rev_{held} = 0.95 \times 1\ \text{in} \times 40{,}500\ \text{sf} / 12
 \[ A_{roof} = N \times R \times \frac{p}{100} \qquad N_{ds} = N \times n_{ds} \times \frac{p}{100} \qquad A_{receiving} = L_{path} \times w \times N_{ds} \]
 
 with \(N\) buildings (filled from the lots in step 1), \(R\) roof area per building, \(p\) share of downspouts to
-lawn, \(n_{ds}\) downspouts per building, \(L_{path}\) flow path and \(w\) spread width. Paved areas add count ×
-area each. The receiving area is capped at the restored lawn. Example (hand, matches a Validation test): 20 houses
+lawn, \(n_{ds}\) downspouts per building, \(L_{path}\) flow path and \(w\) spread width. The receiving area is capped at the restored lawn. Example (hand, matches a Validation test): 20 houses
 × 2,200 sf × 50% = 22,000 sf of roof; 20 × 4 × 50% = 40 downspouts; 25 ft × 10 ft × 40 = 10,000 sf of receiving
-lawn. 10-acre example: 27 lots × 2,200 sf × 50% = 29,700 sf; 27 driveways × 400 sf = 10,800 sf; 54 downspouts ×
-50 ft × 20 ft = 54,000 sf = 1.24 ac.
+lawn. 10-acre example: 30 lots × 2,200 sf × 50% = 33,000 sf; 60 downspouts × 50 ft × 20 ft = 60,000 sf = 1.38 ac.
 
 !!! caution "Use care: disconnection"
 
@@ -1070,11 +1091,11 @@ more than the roof area left after step 4, the button is disabled with the reaso
 disconnection is raised after the rows exist so that the roofs no longer fit, a warning shows in step 5, the summary
 and the report. The same roof is never counted twice.
 
-Example (Validation tests, 10-acre example): 27 lots × 2,200 sf = 59,400 sf of roofs, less 29,700 sf disconnected,
-leaves 29,700 sf. Per lot, two 55-gallon barrels with a slow drain on 500 sf of roof:
-\(27 \times 2 \times 55 / 7.48 \times 0.50 = 199\) cf (below the 1,336 cf WQv of 13,500 sf of roof). 400 sf of roof
-to a rain garden: 0.2479 ac, volume \(0.95 \times 1.25 \times 0.2479 \times 3{,}630 = 1{,}069\) cf. Roof left:
-\(29{,}700 - 13{,}500 - 10{,}800 = 5{,}400\) sf. With 700 sf to the rain garden (13,500 + 18,900 = 32,400 sf in all)
+Example (Validation tests, 10-acre example): 30 lots × 2,200 sf = 66,000 sf of roofs, less 33,000 sf disconnected,
+leaves 33,000 sf. Per lot, two 55-gallon barrels with a slow drain on 500 sf of roof:
+\(30 \times 2 \times 55 / 7.48 \times 0.50 = 221\) cf (below the 1,484 cf WQv of 15,000 sf of roof). 400 sf of roof
+to a rain garden: 0.2755 ac, volume \(0.95 \times 1.25 \times 0.2755 \times 3{,}630 = 1{,}188\) cf. Roof left:
+\(33{,}000 - 15{,}000 - 12{,}000 = 6{,}000\) sf. With 700 sf to the rain garden (15,000 + 21,000 = 36,000 sf in all)
 the button is disabled.
 
 Open for the committee: homeowner upkeep is not assured once lots are sold, and whether rain barrels earn any credit.
@@ -1090,16 +1111,19 @@ source and a part for the rest:
 \[ WQv_{source} = WQv \times \frac{100\, b\, A_{source}}{a A + 100\, b\, A_{eff}} \]
 
 where \(A_{eff}\) is the effective impervious area (ac); lawn and other pervious ground get the remainder. Sources:
-roofs (connected, disconnected), streets, drives, walks and parking (connected, disconnected), and impervious area
-not split by type. 10-acre example: \(a A + 100 b A_{eff} = 0.5 + 0.9 \times 3.35 = 3.51\); streets
-\(15{,}933 \times 0.9 \times 1.01 / 3.51 = 4{,}116\) cf; connected roofs and disconnected roofs 2,784 cf each; drives,
-walks and parking 2,338 cf connected and 1,013 cf disconnected; lawn and other pervious ground 2,898 cf.
+roofs (connected, disconnected), streets and driveways (streets plus the drives and walks of residential lots),
+parking and other pavement, and impervious area not split by type. 10-acre example:
+\(a A + 100 b A_{eff} = 0.5 + 0.9 \times 4.04 = 4.13\); streets and driveways
+\(18{,}751 \times 0.9 \times 2.06 / 4.13 = 8{,}400\) cf; connected roofs and disconnected roofs 3,094 cf each; lawn and
+other pervious ground 4,164 cf.
 
 ### Street runoff { #street-runoff }
 
-Step 5. "Where does street runoff go?" adds a practice row for the right-of-way: area = street
-right-of-way, impervious share = paved street ÷ right-of-way (60% with the defaults), volume = the WQv of that area.
-10-acre example: 1.68 ac at 60%, \(R_v = 0.59\), \(0.59 \times 1.25 \times 1.68 \times 3{,}630 = 4{,}498\) cf.
+Step 5. "Where does street runoff go?" adds a practice row for the street drainage: area = street right-of-way plus
+the drives and walks of residential lots, which slope to the street (*assumed*, lead 2026-12-16); impervious share =
+(paved street + those drives and walks) ÷ that area; volume = the WQv of that area. 10-acre example: 1.88 ac of
+right-of-way + 0.93 ac of drives and walks = 2.81 ac at 73%, \(R_v = 0.707\),
+\(0.707 \times 1.25 \times 2.81 \times 3{,}630 = 9{,}015\) cf.
 
 !!! caution "Caution: minimum treatment"
 
@@ -1142,7 +1166,9 @@ Example (this design): \(R_v = (0.695 - 493/36{,}300) / 2.66 = 0.256\); TSS \(= 
 
 ## Assumptions { #assumptions }
 
-Every assumed value and default, where it is set, and its status. "Manual value" means it is in the
+Every assumed value and default, where it is set, where it comes from, and its status. Assumed values have no Iowa
+data behind them yet: each is a starting value set by engineering judgment for committee review, and the Source column
+gives the reasoning. Replace them with the numbers from the plans. "Manual value" means it is in the
 [design values register](../reference/design-values.md) and loads into the calculator from there. Assumptions tab
 groups are in quotes.
 
@@ -1189,13 +1215,13 @@ groups are in quotes.
 | \(P_j\) | 0.9 | "Water Quality (pollutant loads)" | Schueler (1987) | Assumed (no Iowa data yet) |
 | Event mean concentrations | TSS 80, TP 0.26, TN 2.00 mg/L | "Water Quality (pollutant loads)" | ISWEP calculator | Assumed (no Iowa data yet) |
 | TSS removal expected of WQv practices | {{ v('usc_tss_reduction_pct') }} | "Water Quality (pollutant loads)" | 3.01; 1.04 | Manual value (C-057) |
-| Roof area per house or lot | 2,200 sf | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
-| Downspouts per building | 4 | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
-| Share of downspouts to lawn | 50% | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
-| Spread width per downspout | 10 ft | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
-| Flow path across lawn | 25 ft | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
-| Street right-of-way share of lot land | 20% | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
-| Paved share of right-of-way | 60% | "Assumed values (no Iowa data yet)" | none | Assumed (no Iowa data yet) |
+| Roof area per house or lot | 2,200 sf | "Assumed values (no Iowa data yet)" | Judgment: about the footprint of a one-story house with an attached two-car garage; a two-story house of the same floor area has a smaller roof | Assumed (no Iowa data yet) |
+| Downspouts per building | 4 | "Assumed values (no Iowa data yet)" | Judgment: one at each corner of a simple gable or hip roof | Assumed (no Iowa data yet) |
+| Share of downspouts to lawn | 50% | "Assumed values (no Iowa data yet)" | Judgment: the two back-yard downspouts of four; front downspouts usually discharge toward the driveway or walk | Assumed (no Iowa data yet) |
+| Spread width per downspout | 10 ft | "Assumed values (no Iowa data yet)" | Judgment: width of the fan of water below a splash block on lawn at 2 to 6% slope | Assumed (no Iowa data yet) |
+| Flow path across lawn | 25 ft | "Assumed values (no Iowa data yet)" | The shortest flow path the disconnection limits accept ({{ v('sd_disc_min_flow_length_ft') }}), so the default is the least that earns credit | Assumed (no Iowa data yet) |
+| Street right-of-way share of lot land | 20% | "Assumed values (no Iowa data yet)" | Judgment: a typical share of a residential subdivision in streets; TR-55 lot percentages are commonly read to include local streets and walks | Assumed (no Iowa data yet) |
+| Paved share of right-of-way | 60% | "Assumed values (no Iowa data yet)" | Arithmetic for common sections: a 60 ft right-of-way with a 31 ft street and two 5 ft sidewalks is 68% paved; 50 ft with a 26 ft street and one walk is 62% | Assumed (no Iowa data yet) |
 
 ## City requirement check (prototype) { #city-check }
 
@@ -1255,7 +1281,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the tree credit on detention storage through the 50-year storm and none in the 100-year;
 - the practice design details: footprint × depth, the minimum rate, the drawdown estimate, the checklist rows and
   the report table, and the entries kept on save and reload;
-- channel protection with the tree and disconnection storage switch on (20,731 cf) and off (25,233 cf);
+- channel protection with the tree and disconnection storage switch on (24,011 cf) and off (27,770 cf);
 - requirement summaries: the WQv and Rev lines add up to the totals and the example's figures;
 - disturbed soils: group C not restored, B restored, the report mark and the checklist row;
 - where the outlet drains: the site share and the 10% point, guidance by type, the impaired water note;
@@ -1265,7 +1291,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
   the four safety rows of the checklist;
 - the saved design file: compare lists the changed practice volume and the WQv status, the report has the changes
   section, and opening the file restores every input and result;
-- the planned basin check: storage only (40,000 cf short, 50,000 cf meets), routed releases with a rate that meets
+- the detention basin check: storage only (40,000 cf short, 55,000 cf meets), routed releases with a rate that meets
   the required rate only (SR), and the entries kept on save and reload;
 - the checklist rows for the example's credits, none for credits not claimed, and the WQv status in the
   requirement table;
@@ -1275,7 +1301,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the "Inputs changed" notice on the Advanced and Results tabs, shown after a change and cleared by Calculate &
   Compare.
 
-On 2026-12-15 the result was **233/233 tests passed**.
+On 2026-12-16 the result was **233/233 tests passed**.
 
 ## Related pages { #related-pages }
 

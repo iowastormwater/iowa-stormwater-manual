@@ -135,7 +135,7 @@
   G.depthChoice = function (a) {
     var m = { none: ['None', 'None: the lawn counts as ' + TR55.CONFIG.waterQuality.unrestoredOpenSpacePct + '% impervious in the water quality and recharge volumes, and as poor open space for larger storms.'],
       mid: ['4-8 in', '4 to 8 in: the lawn counts as pervious and as fair open space. It has no spare storage for roof runoff.'],
-      deep: ['8+ in', '8 in or more: counts as pervious and as good open space, and has spare storage for roof and pavement runoff (step 4). Strongly recommended.'] };
+      deep: ['8+ in', '8 in or more: counts as pervious and as good open space, and has spare storage for roof runoff (step 4). Strongly recommended.'] };
     return m[a.work] ? { value: m[a.work][0], text: m[a.work][1] } : null;
   };
 

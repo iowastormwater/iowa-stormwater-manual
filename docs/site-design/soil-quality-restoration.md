@@ -126,6 +126,33 @@ A **healthy soil profile** is the goal of every method. 7.03 defines it as topso
 - **Minimum for credit:** open space with less than {{ v('sqr_min_depth_in') }} of healthy topsoil or restoration
   counts as {{ v('unrestored_open_space_impervious_pct') }} impervious (3.01). See [What it earns](#what-it-earns).
 
+### Organic matter to expect on site { #organic-matter }
+
+<div class="cr" markdown>
+
+*Proposed addition.* Organic matter sets how much water the restored topsoil stores
+([Table 2](#soil-storage-credit-for-adjacent-impervious-area)), so the value used in design should come from a test.
+
+- **Before design:** Web Soil Survey gives an organic matter range for the surface layer of each soil map unit (Soil
+  Data Explorer, Soil Properties and Qualities, Soil Chemical Properties, Organic Matter). For topsoil that will be
+  stripped and stockpiled, use the low end.
+- **Typical ranges** (approximate, for planning only; confirm by test):
+
+| Condition | Organic matter |
+| --- | --- |
+| Topsoil formed under prairie, not eroded | about 3 to 5% |
+| Cropland topsoil on eroded slopes | about 1 to 3% |
+| Woodland topsoil | high at the surface but often thin |
+| Subsoil or fill exposed by grading | below 1% |
+| Topsoil blended with compost | 5% or more, depending on the compost rate |
+
+- **Test the topsoil** that is placed, or the stockpile before it is spread (lab organic matter by loss on ignition),
+  as the [verification](#verification) table asks. Long storage in stockpiles lowers organic matter somewhat.
+- **If the test comes in low,** add compost ([compost substitution](#methods)) or redo the storage credit with the
+  tested value.
+
+</div>
+
 !!! warning "Correction"
 
     7.03 prints the bulk density limit as "80 lb/ft (1.3 gm/cm3)". The units are lb/ft³; 1.3 g/cm³ is about 81 lb/ft³.

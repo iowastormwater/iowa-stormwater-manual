@@ -58,7 +58,7 @@
     w.site = split(cA.wqvRequired - dA.wqvRequired, ms);
     var soilTrees = Math.max(0, dA.wqvRequired - sv.practiceNeedWith);
     var discW = dsc && dsc.meetsLimits ? Math.min(dsc.heldWqvCf || 0, soilTrees) : 0;
-    if (discW > 0.5) w.site.push({ label: 'Disconnection: downspouts and drives directed to restored soil', cf: discW, tip: 'Restored lawn soaks up the runoff from the roofs and drives sent across it.', anchor: 'soil-storage-routed' });
+    if (discW > 0.5) w.site.push({ label: 'Disconnection: downspouts directed to restored soil', cf: discW, tip: 'Restored lawn soaks up the runoff from the roofs sent across it.', anchor: 'soil-storage-routed' });
     if (soilTrees - discW > 0.5) w.site.push({ label: 'Trees', cf: soilTrees - discW, tip: 'Rain held on the canopy of new and kept trees.', anchor: 'trees' });
     w.siteTotal = w.site.reduce(function (s, x) { return s + x.cf; }, 0);
     w.prac = (dA.practices || []).filter(function (r) { return r.treated > 0.5; }).map(function (r) { return { label: 'Practice ' + r.row + ': ' + r.label, cf: r.treated }; });
@@ -72,7 +72,7 @@
     var r = { required: cA.revRequired };
     r.site = split(cA.revRequired - sv.withSD.revRequired, ms);
     var held = sv.withSD.retainedCf || 0, treeR = Math.min(tree, held), discR = held - treeR;
-    if (discR > 0.5) r.site.push({ label: 'Disconnection: downspouts and drives directed to restored soil', cf: discR, tip: 'Recharge volume held in the restored soil.', anchor: 'soil-storage-routed' });
+    if (discR > 0.5) r.site.push({ label: 'Disconnection: downspouts directed to restored soil', cf: discR, tip: 'Recharge volume held in the restored soil.', anchor: 'soil-storage-routed' });
     if (treeR > 0.5) r.site.push({ label: 'Trees', cf: treeR, tip: 'Rain held on the canopy of new and kept trees.', anchor: 'trees' });
     r.siteTotal = r.site.reduce(function (s, x) { return s + x.cf; }, 0);
     var kept = dA.practicesRetainedCf || 0;

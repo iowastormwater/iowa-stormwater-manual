@@ -71,7 +71,7 @@
     // Planned basin.
     var vol = ot.planVol || 0;
     if (vol > 0) {
-      S.stored.push({ what: 'Planned detention basin', cf: vol, inches: ac ? vol / (ac * CF_PER_AC_IN) : null, over: 'the outlet’s ' + f(ac, 2) + ' ac',
+      S.stored.push({ what: 'Detention basin (planned or existing)', cf: vol, inches: ac ? vol / (ac * CF_PER_AC_IN) : null, over: 'the outlet’s ' + f(ac, 2) + ' ac',
         depthFt: null, drawHr: ot.planDrawHr || null });
       if (p100 && vol > p100.vol.cubicFeet + (R.check.detain ? R.check.storms.filter(function (x) { return x.rp === '100-yr'; })[0].offVol : 0))
         note('The basin holds more than the 100-year runoff from this outlet (' + f(S.runoff100In, 2) + ' in); check the storage and the drainage area.');

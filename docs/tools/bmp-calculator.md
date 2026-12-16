@@ -24,8 +24,9 @@ each step and result. "Clear" empties the form.
 
 1. **Site:** county (sets rainfall), times of concentration, and the site areas. Each area has its
    own size, soil group, existing land cover, development type, and impervious area (roofs, streets,
-   drives, walks and parking). Add an area
-   where the soil group, land cover or type of development changes. A development type (residential
+   drives, walks and parking). A site area is a part of the site, like a subwatershed, with one soil group, land
+   cover and development type; add an area where one of these changes. The calculator is for new development on
+   land that is not built on today; redevelopment is not yet included. A development type (residential
    lots from 1/8 to 2 acres, commercial, industrial) fills in the impervious area from the NRCS TR-55
    impervious percentage, which can be changed on the Assumptions tab. You can also enter the
    impervious area directly, or leave an area undeveloped. TR-55 does not say whether its lot
@@ -45,8 +46,8 @@ each step and result. "Clear" empties the form.
    <span class="cr">**Outlets and allowable release:** each outlet has an allowable release basis (natural
    condition by default, land cover today, the city's rule, or rates you enter) and optional off-site flow that
    drains across the site. "Add an outlet" splits the site where parts drain to different points; each site area
-   and practice then picks its outlet ([how](calculator-methods.md#outlets)). "Planned detention basin" takes the
-   storage and, if known, the routed peak releases, drawdown time, spillway capacity, embankment height and permanent
+   and practice then picks its outlet ([how](calculator-methods.md#outlets)). "Planned or existing detention basin" is for a basin downstream built with capacity for this site, or a
+   basin design to test. It takes the storage and, if known, the routed peak releases, drawdown time, spillway capacity, embankment height and permanent
    pool; the summary says whether it meets the allowable release ([how](calculator-methods.md#planned-basin)). A check
    box adds a wet-ground run of the 100-year storm (*proposed*). "Where this outlet drains" records the receiving
    water, its drainage area from USGS StreamStats and any impairment, and gives the site's share of that watershed
@@ -56,11 +57,12 @@ each step and result. "Clear" empties the form.
    modeled: they may need federal and state permits, so leave them out of the areas entered
    ([wetlands](calculator-methods.md#wetlands)). "Help me choose"
    describes poor, fair and good woods in field terms.
-3. **Restore:** [soil quality restoration](../site-design/soil-quality-restoration.md) area and depth,
+3. **Restore:** [soil quality restoration](../site-design/soil-quality-restoration.md) area, depth and method (credited once
+   the boxes confirm the plans include the method's steps; [how](calculator-methods.md#sqr-method)),
    prairie conversion, and new and preserved [trees](../site-design/trees.md) outside the protected
    woods, in addition to the woods credit. "Help me choose" helpers explain the restoration depths and
    the tree size classes (mature height, canopy area, example species).
-4. **Reduce:** roofs, drives, walks and parking [disconnected](../site-design/disconnection.md) onto restored lawn
+4. **Reduce:** roofs [disconnected](../site-design/disconnection.md) onto restored lawn
    (*proposed*; credited only within the limits shown). The number of lots and
    roof area from step 1 fill the walk-through, and disconnected roofs cannot exceed the area's roofs.
    Each can be typed in, or
@@ -69,10 +71,10 @@ each step and result. "Clear" empties the form.
    are an optional lot practice in step 5 (lead, 2026-12-14). The walk-through starting values (roof area,
    downspouts, share to lawn, spread width, flow path) are assumptions with no Iowa data yet, listed on
    the Assumptions tab.
-5. **Treat what's left:** remaining WQv and Rev, the WQv by source (roofs, streets, drives, walks and
-   parking, lawn), approximate practice sizes, and the practices table. Street runoff goes straight to
-   the storm sewer, so streets cannot be disconnected onto lawn (unless they have no curb and drain to
-   swales); "Where does street runoff go?" adds a practice row for the street drainage (curb-cut
+5. **Treat what's left:** remaining WQv and Rev, the WQv by source (roofs, streets and driveways, other
+   pavement, lawn), approximate practice sizes, and the practices table. Street runoff goes straight to
+   the storm sewer, and driveways on residential lots drain to the street; "Where does street runoff go?" adds a
+   practice row for the street and driveway drainage (curb-cut
    bioretention or tree trenches, a downstream basin, or swales) or records that it is not treated
    on site. A rain garden is a practice homeowners and businesses usually add on their own lot after
    development; developers rarely build them, and they are not for street runoff. "Design details" under each
@@ -129,7 +131,7 @@ applies to both views; the report marks any choice changed from the default.
 | --- | --- | --- |
 | Recharge and water quality volume | **ISWMM 3.01:** Rev = {{ v('rev_impervious_factor', 'value') }} × impervious area × {{ v('rev_depth_in') }}. Open space without {{ v('sqr_min_depth_in') }} of restored soil counts as {{ v('unrestored_open_space_impervious_pct') }} impervious. If the full Rev is kept on site, the WQv for that area is met. A local {{ v('usc_rev_local_depth_in') }} depth can be chosen. | The calculator's original method: Rev 0.5 in and runoff reduction volume (RRv) 1.0 in, both from the runoff coefficient Rv; keeping the RRv meets the WQv. |
 | Soil restoration curve numbers | **TR-55 condition** (IDALS design checklists; [7.03](../site-design/soil-quality-restoration.md#curve-number-reduction)): lawns, and the lawn part of a lot, are poor, fair or good open space for no restoration, 4–8 in, or 8 in or more. | **Curve number credit** (ISWEP Stormwater BMP Comparison Calculator): 8 or 13 points off the lawn part of the TR-55 cover; unrestored lawn one soil group worse. Gives lower curve numbers. |
-| Soil storage credit | **Routed:** surplus storage in restored soil (beyond {{ v('wq_rainfall_in') }}) is credited only for roofs and pavement that drain across it, up to what it holds ([disconnection](../site-design/disconnection.md#what-it-earns), *proposed*). | **All surplus storage:** every restored area's surplus counts, as if roofs drained onto all of it (the calculator's original method). |
+| Soil storage credit | **Routed:** surplus storage in restored soil (beyond {{ v('wq_rainfall_in') }}) is credited only for roofs that drain across it, up to what it holds ([disconnection](../site-design/disconnection.md#what-it-earns), *proposed*). | **All surplus storage:** every restored area's surplus counts, as if roofs drained onto all of it (the calculator's original method). |
 | Tree credit | **Canopy interception** (IDALS; 7.04, [Section 8.4](../filtration/planters-tree-trenches.md#tree-canopy-interception-credit)): interception depth ({{ v('tree_ic_deciduous_in') }} deciduous, {{ v('tree_ic_conifer_in') }} conifer) × mature canopy area ({{ v('tree_canopy_small_sf') }} to {{ v('tree_canopy_large_sf') }}), for trees within {{ v('tree_credit_max_distance_ft') }} of roofs or pavement. | **Flat credit per tree** (ISWEP Stormwater BMP Comparison Calculator): {{ v('sd_tree_flat_deciduous_cf') }} per new deciduous tree, {{ v('sd_tree_flat_evergreen_cf') }} per evergreen, any size, anywhere on the site. |
 
 ## How it accounts for the water quality volume
@@ -157,7 +159,7 @@ trains. For each practice the calculator:
    spreadsheets' minimum-treatment rule, which is still under committee review.
 
 Each post-development scenario also has **Site design credits** (*proposed*): preserved trees
-({{ v('sd_tree_flat_preserved_cf') }} each) and roofs and pavement disconnected onto restored soil.
+({{ v('sd_tree_flat_preserved_cf') }} each) and roofs disconnected onto restored soil.
 
 For the whole site it reports the WQv required, the amount met by soil restoration, trees and
 practices, and the amount still needed; and the Rev required and kept. If the Rev is met, the WQv is met.

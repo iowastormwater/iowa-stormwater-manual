@@ -87,7 +87,7 @@
     if (G.requirementRows) G.requirementRows(inp, out).forEach(function (r) { add('req:' + r.key, r.label, r.text, ''); });
     (out.outlets || []).forEach(function (R) {
       if (!R.plan) return;
-      add('plan:' + R.k, (inp.outlets.length > 1 ? R.name + ': planned basin' : 'Planned basin'), G.planVerdict(R.plan).text, '');
+      add('plan:' + R.k, (inp.outlets.length > 1 ? R.name + ': detention basin' : 'Detention basin'), G.planVerdict(R.plan).text, '');
     });
     return list;
   };
@@ -98,10 +98,10 @@
   var LABELS = {
     name: 'Project name', county: 'County', jur: 'City or county code', tcPre: 'Time of concentration today (min)',
     tcPost: 'Time of concentration after development (min)', woodsCond: 'Woods condition', tsi: 'Timber stand improvement',
-    sqrDepth: 'Restored topsoil depth', om: 'Organic matter (%)', newDecid: 'New deciduous trees', newEver: 'New evergreen trees',
+    sqrDepth: 'Restored topsoil profile (including tillage depth)', om: 'Organic matter (%)', newDecid: 'New deciduous trees', newEver: 'New evergreen trees',
     sizeDecid: 'Deciduous tree size', sizeEver: 'Evergreen tree size', preservedTrees: 'Existing trees kept',
     discArea: 'Site area receiving disconnected runoff', discRoofSf: 'Roofs directed to restored soil (sf)',
-    discPavedSf: 'Drives and walks directed to restored soil (sf)', discRecvAc: 'Restored lawn receiving it (ac)',
+    sqrMethod: 'Soil restoration method', sqrOk: 'Soil restoration steps confirmed', discPavedSf: 'Drives and walks directed to restored soil (sf)', discRecvAc: 'Restored lawn receiving it (ac)',
     discOk: 'Disconnection meets the limits', streetsToSwale: 'Streets drain to swales', streetDest: 'Street runoff goes to',
     roofSfPerLot: 'Roof area per lot (sf)', wetCheck: 'Wet-ground check of the 100-year storm', wqModel: 'Water quality model', wqResult: 'Water quality model result'
   };
@@ -111,8 +111,8 @@
   var PR_LABELS = { type: 'type', area: 'drainage area (ac)', impPct: 'impervious (%)', volume: 'volume (cf)', retains: 'retains volume',
     outlet: 'outlet' };
   var OUT_LABELS = { name: 'name', basis: 'allowable release basis', tcPre: 'Tc today (min)', tcPost: 'Tc after (min)', offAc: 'off-site area (ac)',
-    offHsg: 'off-site soil group', offCover: 'off-site cover', offTc: 'off-site Tc (min)', offMode: 'off-site flow', planVol: 'planned basin storage (cf)',
-    planDrawHr: 'planned basin drawdown (hr)', planSpillCfs: 'emergency spillway capacity (cfs)', planDamFt: 'embankment height (ft)', planPoolCf: 'permanent pool (cf)',
+    offHsg: 'off-site soil group', offCover: 'off-site cover', offTc: 'off-site Tc (min)', offMode: 'off-site flow', planVol: 'detention basin storage (cf)',
+    planDrawHr: 'detention basin drawdown (hr)', planSpillCfs: 'emergency spillway capacity (cfs)', planDamFt: 'embankment height (ft)', planPoolCf: 'permanent pool (cf)',
     recvType: 'receiving water', recvSqmi: 'drainage area at the receiving point (sq mi)', impaired: 'drains to an impaired water', pollutant: 'pollutant of concern' };
   var show = function (v) {
     if (v === true) return 'yes';
@@ -138,7 +138,7 @@
         if (!(k in o) || k === 'name') return;
         add('out' + i + '.' + k, nm + ': ' + OUT_LABELS[k], /^plan|^offAc$|^offTc$|^recvSqmi$/.test(k) && !o[k] ? '' : k === 'recvType' ? (G.RECEIVING.filter(function (x) { return x[0] === o[k]; }).map(function (x) { return x[1]; })[0] || '') : o[k]);
       });
-      Object.keys(o.planRates || {}).forEach(function (rp) { add('out' + i + '.prate.' + rp, nm + ': planned release, ' + rp + ' (cfs)', o.planRates[rp]); });
+      Object.keys(o.planRates || {}).forEach(function (rp) { add('out' + i + '.prate.' + rp, nm + ': basin release, ' + rp + ' (cfs)', o.planRates[rp]); });
       Object.keys(o.rates || {}).forEach(function (rp) { add('out' + i + '.rate.' + rp, nm + ': allowable release entered, ' + rp + ' (cfs)', o.rates[rp]); });
     });
     (s.practices || []).forEach(function (p, i) {

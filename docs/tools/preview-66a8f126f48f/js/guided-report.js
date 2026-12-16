@@ -44,7 +44,7 @@
         short: canopy ? '7.04 canopy tree credit' : 'flat tree credit (ISWEP calculator)',
         source: canopy ? 'IDALS; ISWMM 7.04 appendix A' : 'ISWEP Stormwater BMP Comparison Calculator' },
       { name: 'Soil storage credit', isDefault: (routed ? 'routed' : 'all') === D.soilStorageCredit,
-        choice: routed ? 'Only for roofs and pavement routed onto restored soil' : 'All surplus storage in restored soil on the site',
+        choice: routed ? 'Only for roofs routed onto restored soil' : 'All surplus storage in restored soil on the site',
         short: routed ? 'soil storage credited only where runoff is routed onto it' : 'all surplus soil storage credited (ISWEP calculator)',
         source: routed ? 'ISWMM 7.03; disconnection method (proposed)' : 'ISWEP Stormwater BMP Comparison Calculator' },
       { name: 'Pretreatment credit cap', isDefault: m.pretreatCapPct === base.methods.pretreatCapPct,
@@ -109,7 +109,8 @@
     var asNow = c.assumed || {}, asBase = base.assumed || {};
     (TR55.UI.ASSUMED || []).forEach(function (x) {
       var v = asNow[x[0]], b = asBase[x[0]] !== undefined ? asBase[x[0]] : G.ASSUMED_DEFAULTS[x[0]];
-      out.push({ name: x[1], value: v, base: b, status: +v === +b ? 'default' : 'changed', source: 'Assumed (no Iowa data yet)' });
+      out.push({ name: x[1], value: v, base: b, status: +v === +b ? 'default' : 'changed', source: 'Assumed (no Iowa data yet)',
+        basis: (TR55.UI.ASSUMED_BASIS || {})[x[0]] || '' });
     });
     // Rain barrel credit (proposed): listed when lot practice rows include rain barrels.
     if (Array.prototype.some.call(document.querySelectorAll('#practices-gd tbody tr[data-lot="1"] .pr-type'), function (x) { return x.value === 'rwh'; })) {
@@ -230,7 +231,9 @@
       if (inp.bufferAc) m('Natural areas kept', 'Stream buffer kept', inp.bufferAc, 'ac', P);
     }
     m('Soil quality restoration', 'Lawn and open space restored', L.sqr, 'ac', 'of ' + f(L.lawn, 2) + ' ac of lawn');
-    m('Soil quality restoration', 'Restored topsoil depth', TR55.UI.RESTORE_LABEL[inp.sqrDepth] || inp.sqrDepth, '');
+    m('Soil quality restoration', 'Restored topsoil profile (including tillage depth)', TR55.UI.RESTORE_LABEL[inp.sqrDepth] || inp.sqrDepth, '');
+    if (G.SQR_METHODS && G.SQR_METHODS[inp.sqrMethod]) m('Soil quality restoration', 'Restoration method', G.SQR_METHODS[inp.sqrMethod].name, '', '7.03 Table 1');
+    m('Soil quality restoration', 'Method steps on the plans (confirmed)', inp.sqrOk === false ? 'no' : 'yes', '', inp.sqrOk === false ? 'restored lawn not credited' : '');
     m('Soil quality restoration', 'Organic matter of restored topsoil', c.topsoil.somPercent, '%');
     if (L.pc > 0) m('Soil quality restoration', 'Converted to native prairie', L.pc, 'ac', P);
     if (inp.newDecid || inp.newEver || inp.preservedTrees) {
@@ -244,7 +247,6 @@
     var dsc = des.soilCredit && des.soilCredit.disc;
     if (inp.discSf > 0) {
       m('Disconnection', 'Roofs onto restored lawn', inp.discRoofSf, 'sf', P);
-      m('Disconnection', 'Drives, walks and parking onto restored lawn', inp.discPavedSf, 'sf', P);
       m('Disconnection', 'Restored lawn the runoff crosses', inp.discRecvAc, 'ac', multi ? G.areaLabel(inp.areas[inp.discArea], inp.discArea) : '');
       m('Disconnection', 'Layout meets the limits', inp.discOk ? 'yes' : 'no', '');
       if (dsc) m('Disconnection', 'WQv held in the soil', round(dsc.heldWqvCf), 'cf', dsc.meetsLimits ? '' : 'not credited');
@@ -263,6 +265,7 @@
     if (D.sources.rowAc > 0) {
       m('Streets', 'Street right-of-way', D.sources.rowAc, 'ac', inp.streetSharePct + '% of residential lot areas (assumed)');
       m('Streets', 'Street pavement', D.sources.streetPaveAc, 'ac', inp.streetPavedPct + '% of the right-of-way (assumed)');
+      m('Streets', 'Driveways and walks draining to the street', D.sources.drivewayAc, 'ac', 'pavement on residential lots other than roofs (assumed)');
       m('Streets', 'Street runoff goes to', sd && sd.value ? sd.options[sd.selectedIndex].textContent : 'not chosen', '');
       if (sd && sd.value === 'none') D.warnings.push('Street runoff is not treated on this site; its WQv stays in the total still to treat.');
     }
@@ -388,7 +391,8 @@
         num(x.base, typeof x.base === 'number' && x.base % 1 ? 3 : 0) + '</td><td class="l rp-n">' + esc(x.source) + '</td><td class="l">' +
         (x.status === 'changed' ? '<strong class="rp-chg">changed</strong>' : 'default') + '</td></tr>';
     });
-    h += '</tbody></table><p class="rp-note">All other values are from the manual&rsquo;s design values register' +
+    h += '</tbody></table><p class="rp-note">Assumed values are starting values set by engineering judgment, with no Iowa data yet; the reasoning ' +
+      'for each is on the Assumptions tab and in the calculator methods (Assumptions). All other values are from the manual&rsquo;s design values register' +
       (TR55.Manual.loaded ? '' : ' (not loaded: the calculator&rsquo;s built-in values were used)') + '.</p>';
 
     h += '<h2>Warnings</h2>' + (D.warnings.length ? '<ul class="rp-w">' + D.warnings.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>'
@@ -447,7 +451,7 @@
     sec('Methods and assumptions');
     rows.push(['Item', 'In use', 'Default', 'Status', 'Source']);
     D.methods.forEach(function (x) { rows.push(['Method: ' + x.name, x.choice, '', x.isDefault ? 'default' : 'changed', x.source]); });
-    D.assumptions.forEach(function (x) { rows.push([x.name, x.value, x.base, x.status, x.source]); });
+    D.assumptions.forEach(function (x) { rows.push([x.name, x.value, x.base, x.status, x.source + (x.basis ? ': ' + x.basis : '')]); });
     sec('Results');
     rows.push(['Result', 'Unit', 'Existing', 'Conventional', 'This design', 'Note']);
     D.results.forEach(function (r) {
@@ -475,7 +479,7 @@
       if (D.ledger.cpv) [['Required', 'required'], ['Reduced by site design', 'site'], ['Soaked in or reused by practices', 'prac'], ['Remaining', 'remaining']].forEach(function (k) {
         rows.push(['Channel protection (1-year runoff)', k[0], round(D.ledger.cpv[k[1]])]);
       });
-      rows.push(['Detention', 'Outlet', 'Storms', 'Governing storm', 'Allowable release (cfs)', 'Detention required (cf)', 'Reduced by site design and practices (cf)', 'Remaining (cf)', 'Planned basin']);
+      rows.push(['Detention', 'Outlet', 'Storms', 'Governing storm', 'Allowable release (cfs)', 'Detention required (cf)', 'Reduced by site design and practices (cf)', 'Remaining (cf)', 'Detention basin']);
       D.ledger.det.forEach(function (x) { rows.push(['Detention', x.outlet || 'Site outlet', x.group, x.rp, x.allow === null || x.allow === undefined ? '' : round(x.allow, 3), round(x.required), round(x.reduced), round(x.remaining), x.plan ? x.plan.text : '']); });
     }
     sec('Where this design stands (Unified Sizing Criteria)');
@@ -483,7 +487,7 @@
     G.requirementRows(D.inp, { entries: D._entries, outlets: D.outlets }).forEach(function (r) { rows.push([r.label, r.target, r.design, r.text]); });
     sec('Outlets: allowable release and detention');
     rows.push(['Outlet', 'Storm', 'Allowable on-site (cfs)', 'Off-site peak (cfs)', 'Allowable release (cfs)', 'Peak, this design, before detention (cfs)',
-      'Peak at the outlet (cfs)', 'Detention estimate (cf)', 'Strongly recommended, not required', 'Planned release (cfs)', 'Planned release estimated from storage', 'Planned basin']);
+      'Peak at the outlet (cfs)', 'Detention estimate (cf)', 'Strongly recommended, not required', 'Basin release (cfs)', 'Basin release estimated from storage', 'Detention basin']);
     D.outlets.forEach(function (R) {
       if (!R.check) { rows.push([R.name, R.empty ? 'no site area drains here' : 'not run']); return; }
       R.check.storms.forEach(function (x) {
@@ -497,7 +501,7 @@
       if (R.outlet.recvType || R.outlet.recvSqmi > 0 || R.outlet.impaired) rows.push([R.name, 'Drains to: ' + ((G.RECEIVING.filter(function (x) { return x[0] === R.outlet.recvType; })[0] || ['', 'not given'])[1]) +
         (R.outlet.recvSqmi > 0 ? ', ' + R.outlet.recvSqmi + ' sq mi at the receiving point' : '') + (R.outlet.impaired ? ', impaired' + (R.outlet.pollutant ? ' (' + R.outlet.pollutant + ')' : '') : ''),
         '', '', '', '', '', '', '', '', '', strip(G.receivingNotes(R.outlet, R.ac).join(' '))]);
-      if (R.plan) rows.push([R.name, 'Planned basin' + (R.plan.vol ? ', storage ' + round(R.plan.vol) + ' cf' : ''), '', '', '', '', '', '', '', '', '', G.planVerdict(R.plan).text]);
+      if (R.plan) rows.push([R.name, 'Detention basin' + (R.plan.vol ? ', storage ' + round(R.plan.vol) + ' cf' : ''), '', '', '', '', '', '', '', '', '', G.planVerdict(R.plan).text]);
     });
     if (G.safetyCheck) {
       sec('Large storms and safety');
@@ -520,7 +524,7 @@
     D.checklist.forEach(function (x) { rows.push([x.credit, strip(x.amount), strip(x.before), strip(x.done), strip(x.ongoing)]); });
     sec('WQv by source (this design, estimate)');
     rows.push(['Source', 'Area (ac)', 'WQv (cf)']);
-    D.sources.rows.forEach(function (x) { rows.push([x.label, round(x.ac, 3), round(x.cf)]); });
+    D.sources.rows.filter(function (x) { return x.ac > 1e-9 || x.key === 'pervious'; }).forEach(function (x) { rows.push([x.label, round(x.ac, 3), round(x.cf)]); });
     rows.push(['Total', '', round(D.sources.total)]);
     sec('Warnings');
     if (D.warnings.length) D.warnings.forEach(function (w) { rows.push([w]); }); else rows.push(['None']);

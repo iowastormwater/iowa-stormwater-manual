@@ -1549,7 +1549,7 @@ TR55.UI.buildWQvCallout = function (posts) {
     '<li>Sand and proprietary filters</li>' +
     '<li>Green roofs</li>' +
     '</ul>' +
-    'Put pretreatment (forebays, filter strips, sumps, separators) ahead of them to protect the practice. ' +
+    'Put pretreatment ahead of them to protect the practice. ' +
     'Where the receiving water is impaired for bacteria, nitrogen or phosphorus, choose practices known ' +
     'to remove that pollutant. Size each practice using its own section of the manual. This tool ' +
     'checks volumes; it does not design the practice.</div>';

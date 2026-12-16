@@ -1658,8 +1658,7 @@ TR55.Guided = {
     }
     var left = Math.min(des.stillNeeded, Math.max(0, S.streetsCf - credited));
     $('gd-street-line').innerHTML = 'Streets make about <strong>' + f(S.streetsCf) + ' cf</strong> (' + f(S.total > 0 ? S.streetsCf / S.total * 100 : 0) +
-      '%) of this design&rsquo;s WQv. Street runoff goes straight to the storm sewer, so practices that receive street drainage must treat it: ' +
-      'bioretention, tree trenches, permeable pavement, swales, or a pond or constructed wetland downstream.' +
+      '%) of this design&rsquo;s WQv. Street runoff goes straight to the storm sewer, so a practice that receives it must treat it.' +
       (left > 0.5 ? ' About <strong>' + f(left) + ' cf</strong> of the WQv still to treat is street runoff.' : '') + how('street-runoff', 'assumed');
     var v = $('gd-street-dest').value, html = '';
     if (v === 'none') {
@@ -1668,7 +1667,7 @@ TR55.Guided = {
       var area = parseFloat(tr.querySelector('.pr-area').value) || 0, imp = parseFloat(tr.querySelector('.pr-imp').value) || 0;
       if (tr.querySelector('.pr-type').value === 'rain-garden') {
         html += '<p class="practice-warn">A rain garden is a practice owners usually add on their own lot after development, not for street runoff. ' +
-          'Choose bioretention, a stormwater planter or tree trench, a bioswale or a pond for the street row.</p>';
+          'Choose another practice type for the street row.</p>';
       }
       var sw = TR55.WQ.wqvCf(area, imp);
       html += '<p class="gd-live">Practice row ' + (Array.prototype.indexOf.call(tr.parentNode.children, tr) + 1) + ' takes the street drainage: ' +
@@ -1677,7 +1676,7 @@ TR55.Guided = {
         '<p>The WQv of the street drainage is ' + f(sw) + ' cf (' + f(area, 2) + ' ac at ' + f(imp) + '% impervious). A practice that provides at least ' +
         'this volume below its overflow treats all of it.</p>' +
         '<button type="button" class="btn btn-sm btn-outline" id="gd-street-vol">Use ' + f(sw) + ' cf as the volume</button></div></details>' +
-        '<p class="hint">Add pretreatment (a forebay, sump or grass strip) ahead of it for winter sand and salt. ' +
+        '<p class="hint">Add pretreatment ahead of it for winter sand and salt. ' +
         '<a href="../../planning/principles/winter/" target="_top">Winter operations and low-salt design</a> &middot; ' +
         '<a href="../../pretreatment/" target="_top">Pretreatment</a></p>';
     } else if (v) {

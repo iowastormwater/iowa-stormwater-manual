@@ -72,6 +72,8 @@ Updated at the end of every session.
 - Step 3 text rewritten: "Pervious credit" (with the source of the 50% rule: ISWMM 3.01, IDALS checklists, compacted
   soil runs off in small storms) and "Room for roof runoff" in plain terms. Methods and worked example match.
 - "Curb-cut" dropped: the street choice and texts name the practice type only (bioretention or tree trenches).
+- Lead: no example lists in parentheses that some communities may not allow (pretreatment, street practices). Removed
+  from step 5 hints, the street runoff note and the practice guidance; the choice lists themselves stay.
 - Tests: 236/236.
 
 ## 2026-12-16: native plantings method written out

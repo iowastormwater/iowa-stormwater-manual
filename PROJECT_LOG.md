@@ -74,7 +74,10 @@ Updated at the end of every session.
 - "Curb-cut" dropped: the street choice and texts name the practice type only (bioretention or tree trenches).
 - Lead: no example lists in parentheses that some communities may not allow (pretreatment, street practices). Removed
   from step 5 hints, the street runoff note and the practice guidance; the choice lists themselves stay.
-- Tests: 236/236.
+- Lead: each step 5 practice asks for the pretreatment ahead of it (list, Other typed in, or None needed), shown in the
+  row (not in Design details); blank gives a note in step 5 and the report. Not asked of pretreatment rows, rain barrels
+  or lot practices; a pretreatment row draining to the practice counts. Example: sump (street row), forebay (common area).
+- Tests: 237/237.
 
 ## 2026-12-16: native plantings method written out
 

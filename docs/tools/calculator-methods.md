@@ -493,14 +493,21 @@ for 24 hours (outlets with developed land), the detention estimate and the 100-y
 
 ### Practice design details { #practice-details }
 
-Optional, under "Design details" in each practice row in step 5: footprint (sf), storage depth (ft, ponding plus
+**Pretreatment ahead of it:** each practice row in step 5 asks for the pretreatment that comes before the practice
+(a choice from the list, "Other" with the pretreatment typed in, or "None needed"). It is asked of every practice
+except pretreatment rows themselves, rain barrels and the lot practices that take roof runoff. A pretreatment row in
+the Practices table that drains to the practice also counts. When it is left blank, step 5 and the report say so
+(lead, 2026-12-16). It does not change any credit.
+
+Optional, under "Design details" in each practice row: footprint (sf), storage depth (ft, ponding plus
 the void space of media and stone as an equivalent depth of water), underdrain (none, underdrain, or underdrain with
-a raised outlet), infiltration rate (in/hr) and where it came from, drawdown time (hr), pretreatment, and who
-maintains it. They do not change any credit. The calculator checks them and prints them in the report and the
-spreadsheet.
+a raised outlet), infiltration rate (in/hr) and where it came from, drawdown time (hr), and who
+maintains it. They do not change any credit. The calculator checks them and prints them, with the pretreatment, in
+the report and the spreadsheet.
 
 | Check | Note shown |
 | --- | --- |
+| Pretreatment ahead of it not chosen | Choose the pretreatment ahead of it, or None needed |
 | Volume entered more than footprint × storage depth | The volume cannot fit |
 | No underdrain, Retains volume No | Choose Yes if the water soaks in |
 | Underdrain (no raised outlet), Retains volume Yes | Only storage below the underdrain or a raised outlet soaks in |

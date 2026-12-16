@@ -178,8 +178,8 @@ must treat it.
 | Entry | Value | Why |
 | --- | --- | --- |
 | Street runoff goes to | Bioretention or tree trenches along the street | Bioretention cells in the terrace, with a sump ahead of each for winter sand |
-| Practice 1: bioretention | 1.88 ac at 60% impervious, 5,033 cf, does not keep water | Added by the street choice. "Use 5,033 cf as the volume" set the volume to the WQv of the right-of-way |
-| Practice 2: bioretention | 1.0 ac at 30% impervious, 800 cf, does not keep water | In the common area (HOA land); takes front yards and front roofs of nearby lots. Bioretention, since developers rarely build rain gardens; owners add those later |
+| Practice 1: bioretention | 1.88 ac at 60% impervious, 5,033 cf, does not keep water; pretreatment ahead of it: sump or catch basin insert | Added by the street choice. "Use 5,033 cf as the volume" set the volume to the WQv of the right-of-way |
+| Practice 2: bioretention | 1.0 ac at 30% impervious, 800 cf, does not keep water; pretreatment ahead of it: forebay | In the common area (HOA land); takes front yards and front roofs of nearby lots. Bioretention, since developers rarely build rain gardens; owners add those later |
 
 The street practice's own WQv (5,033 cf) is larger than the streets' share above (4,606 cf). The practice drains the
 whole right-of-way, grass terrace included, and its WQv uses the runoff coefficient of that area. The common-area

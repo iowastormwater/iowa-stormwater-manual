@@ -913,7 +913,7 @@
       var k = r.label; byType[k] = byType[k] || { n: 0, cf: 0, url: r.url, type: r.type, own: [], pre: [], untested: 0 };
       byType[k].n++; byType[k].cf += r.volume;
       var d = r.detail || {};
-      var ow = TR55.UI.prDetailLabel('owner', d.owner), pt = d.pretreat && d.pretreat !== 'none' ? TR55.UI.prDetailLabel('pretreat', d.pretreat) : '';
+      var ow = TR55.UI.prDetailLabel('owner', d.owner), pt = d.pretreat && d.pretreat !== 'none' ? TR55.UI.pretreatLabel(d) : '';
       if (ow && byType[k].own.indexOf(ow) < 0) byType[k].own.push(ow);
       if (pt && byType[k].pre.indexOf(pt.toLowerCase()) < 0) byType[k].pre.push(pt.toLowerCase());
       if (r.retains && d.rateSrc !== 'test' && d.rateSrc !== 'lab') byType[k].untested++;

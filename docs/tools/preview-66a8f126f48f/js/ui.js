@@ -303,9 +303,22 @@ TR55.UI.buildPracticeTypeOptions = function (selected) {
 TR55.UI.PR_DETAIL = {
   underdrain: [['none', 'No underdrain'], ['yes', 'Underdrain'], ['raised', 'Underdrain with a raised outlet']],
   rateSrc: [['test', 'Field test at the practice'], ['lab', 'Soil borings or lab test'], ['survey', 'Soil survey (not tested)'], ['assumed', 'Assumed']],
-  pretreat: [['none', 'None'], ['forebay', 'Forebay or sediment chamber'], ['strip', 'Filter strip'], ['swale', 'Grass swale'],
-    ['sump', 'Sump or catch basin insert'], ['device', 'Manufactured device'], ['other', 'Other']],
+  pretreat: [['forebay', 'Forebay or sediment chamber'], ['strip', 'Filter strip'], ['swale', 'Grass swale'],
+    ['sump', 'Sump or catch basin insert'], ['device', 'Manufactured device'], ['other', 'Other (type it in)'], ['none', 'None needed']],
   owner: [['hoa', 'HOA or owners\u2019 association'], ['lot', 'Lot owner'], ['city', 'City'], ['dev', 'Developer until turnover'], ['other', 'Other']]
+};
+/** Pretreatment ahead of a practice as text: the choice, or what was typed for "Other". */
+TR55.UI.pretreatLabel = function (d) {
+  if (!d || !d.pretreat) return '';
+  return d.pretreat === 'other' ? (d.pretreatTxt || 'Other') : TR55.UI.prDetailLabel('pretreat', d.pretreat);
+};
+/** True when a practice row needs a pretreatment choice and has none (pretreatment rows, rain barrels and lot rows do not). */
+TR55.UI.pretreatMissing = function (r, rows) {
+  if (!r || r.pretreatment || r.type === 'rwh' || r.lot || r.guidedReuse) return false;
+  var d = r.detail || {};
+  if (d.pretreat && (d.pretreat !== 'other' || d.pretreatTxt)) return false;
+  // A pretreatment row that drains into this practice counts.
+  return !(rows || []).some(function (u) { return u.pretreatment && u.drainsTo === r.index; });
 };
 TR55.UI.prDetailLabel = function (key, v) {
   var m = (TR55.UI.PR_DETAIL[key] || []).filter(function (x) { return x[0] === v; })[0];
@@ -321,15 +334,18 @@ TR55.UI.practiceDetailHtml = function (d) {
     return '<label>' + label + ' <select class="' + cls + '"><option value="">—</option>' + TR55.UI.PR_DETAIL[key].map(function (x) {
       return '<option value="' + x[0] + '"' + (x[0] === v ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label>';
   };
-  var any = d.footSf > 0 || d.depthFt > 0 || d.rate > 0 || d.drawHr > 0 || d.underdrain || d.rateSrc || d.pretreat || d.owner;
-  return '<details class="pr-more"' + (any ? ' open' : '') + '><summary>Design details</summary><div class="pr-more-grid">' +
+  var any = d.footSf > 0 || d.depthFt > 0 || d.rate > 0 || d.drawHr > 0 || d.underdrain || d.rateSrc || d.owner;
+  var pre = '<div class="pr-pre-wrap"><label>Pretreatment ahead of it <select class="prd-pre"><option value="">Choose&hellip;</option>' +
+    TR55.UI.PR_DETAIL.pretreat.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === d.pretreat ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') +
+    '</select></label><input type="text" class="prd-pre-txt" aria-label="Pretreatment, typed in" placeholder="Pretreatment"' +
+    (d.pretreatTxt ? ' value="' + String(d.pretreatTxt).replace(/"/g, '&quot;') + '"' : '') + (d.pretreat === 'other' ? '' : ' hidden') + '></div>';
+  return pre + '<details class="pr-more"' + (any ? ' open' : '') + '><summary>Design details</summary><div class="pr-more-grid">' +
     num('prd-foot', 'Footprint (sf)', d.footSf, '10') +
     num('prd-depth', 'Storage depth (ft)', d.depthFt, '0.1', 'Ponding plus the void space of media and stone, as an equivalent depth of water') +
     sel('prd-ud', 'Underdrain', 'underdrain', d.underdrain) +
     num('prd-rate', 'Infiltration rate (in/hr)', d.rate, '0.01', 'Design rate of the soil below the practice') +
     sel('prd-src', 'Rate from', 'rateSrc', d.rateSrc) +
     num('prd-draw', 'Drawdown time (hr)', d.drawHr, '1', 'Leave blank to estimate from the storage depth and rate (no underdrain)') +
-    sel('prd-pre', 'Pretreatment', 'pretreat', d.pretreat) +
     sel('prd-own', 'Maintained by', 'owner', d.owner) +
     '</div></details>';
 };
@@ -338,7 +354,7 @@ TR55.UI.readPracticeDetail = function (tr) {
   var n = function (c) { var v = parseFloat(tr.querySelector(c).value); return v > 0 ? v : 0; };
   var s = function (c) { return tr.querySelector(c).value || ''; };
   var d = { footSf: n('.prd-foot'), depthFt: n('.prd-depth'), underdrain: s('.prd-ud'), rate: n('.prd-rate'), rateSrc: s('.prd-src'),
-    drawHr: n('.prd-draw'), pretreat: s('.prd-pre'), owner: s('.prd-own') };
+    drawHr: n('.prd-draw'), pretreat: s('.prd-pre'), pretreatTxt: (tr.querySelector('.prd-pre-txt').value || '').trim(), owner: s('.prd-own') };
   for (var k in d) if (d[k]) return d;
   return null;
 };
@@ -393,7 +409,11 @@ TR55.UI.addPractice = function (scenario, opts) {
     tr.querySelector('.pr-how').setAttribute('href', TR55.UI.practiceMethodHref(typeSel.value));
     tr.querySelector('.pr-type-hint').textContent = tt.hint || '';
     tr.querySelector('.pr-type-hint').hidden = !tt.hint;
+    TR55.UI.syncPretreat(tr);
   });
+  var preSel = tr.querySelector('.prd-pre');
+  if (preSel) preSel.addEventListener('change', function () { TR55.UI.syncPretreat(tr); });
+  TR55.UI.syncPretreat(tr);
   tr.querySelector('.btn-remove').addEventListener('click', function () {
     tr.remove();
     TR55.UI.refreshPracticeRows(scenario);
@@ -403,6 +423,14 @@ TR55.UI.addPractice = function (scenario, opts) {
 };
 
 // Renumber rows and rebuild every "Drains to" list (keeps current choices).
+/** Show the pretreatment choice only where it applies, and the text box only for "Other". */
+TR55.UI.syncPretreat = function (tr) {
+  var wrap = tr.querySelector('.pr-pre-wrap');
+  if (!wrap) return;
+  var tt = TR55.practiceType(tr.querySelector('.pr-type').value) || {};
+  wrap.hidden = !!tt.pretreatment || tr.querySelector('.pr-type').value === 'rwh' || tr.dataset.lot === '1';
+  tr.querySelector('.prd-pre-txt').hidden = tr.querySelector('.prd-pre').value !== 'other';
+};
 TR55.UI.refreshPracticeRows = function (scenario) {
   var rows = document.querySelectorAll('#practices-' + scenario + ' tbody tr');
   var ids = [];
@@ -450,6 +478,7 @@ TR55.UI.readPractices = function (scenario) {
       retains: tr.querySelector('.pr-retains').value === 'yes',
       outlet: tr.querySelector('.pr-outlet') ? parseInt(tr.querySelector('.pr-outlet').value || tr.querySelector('.pr-outlet').dataset.v || '0', 10) || 0 : 0,
       detail: TR55.UI.readPracticeDetail(tr),
+      lot: tr.dataset.lot === '1',
       _drainUid: tr.querySelector('.pr-drains').value
     });
   });
@@ -3903,6 +3932,23 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     results.push({ name: 'Step 1: the basin box reads "Planned or existing detention basin" and says when to use it',
       pass: /Planned or existing detention basin/.test($('gd-outlets').textContent) && /built with capacity for this site/.test($('gd-outlets').textContent),
       actual: 0, expected: 0 });
+    // Pretreatment ahead of each practice (lead, 2026-12-16): chosen in the row; blank gives a note; Other takes typed text.
+    G.loadExample({ quiet: true });
+    var ptRows = document.querySelectorAll('#practices-gd tbody tr'), ptSt = ptRows[0], ptCm = ptRows[ptRows.length - 1];
+    var ptEx = G._last.acc.design.acct.practices.filter(function (r) { return TR55.UI.pretreatMissing(r, G._last.acc.design.acct.practices); }).length;
+    ptCm.querySelector('.prd-pre').value = ''; ptCm.querySelector('.prd-pre').dispatchEvent(new Event('change', { bubbles: true }));
+    G.update();
+    var ptMsg = $('gd-prac-result').textContent;
+    ptCm.querySelector('.prd-pre').value = 'other'; ptCm.querySelector('.prd-pre').dispatchEvent(new Event('change', { bubbles: true }));
+    var ptTxtShown = !ptCm.querySelector('.prd-pre-txt').hidden;
+    ptCm.querySelector('.prd-pre-txt').value = 'Stone diaphragm'; ptCm.querySelector('.prd-pre-txt').dispatchEvent(new Event('input', { bubbles: true }));
+    G.update();
+    var ptCk = G.checklist(G.read(), G.computeAll(G.read())).filter(function (x) { return x.credit === 'Bioretention'; })[0];
+    results.push({ name: 'Pretreatment: the example rows have it (sump, forebay); a blank choice gives a step 5 note; Other shows a text box and the typed text reaches the checklist',
+      pass: ptEx === 0 && ptSt.querySelector('.prd-pre').value === 'sump' && /choose the pretreatment ahead of it/.test(ptMsg) && ptTxtShown &&
+        !!ptCk && /stone diaphragm/i.test(ptCk.done),
+      actual: ptEx, expected: 0 });
+    G.loadExample({ quiet: true });
     // Disturbed or unknown soils: the soil group helper sets C (not restored) or B (restored, verified) and marks the area.
     G.loadExample({ quiet: true });
     var dsPick = function (name, v) { var r = document.querySelector('input[name="' + name + '"][value="' + v + '"]'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); };
@@ -3970,13 +4016,13 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     setP('.prd-src', 'survey'); setP('.prd-pre', 'forebay'); setP('.prd-own', 'hoa');
     G.update();
     var dIn = G.read(), dOut = G.computeAll(dIn);
-    var dRow = dOut.entries[2].acct.practices.filter(function (r) { return r.detail; })[0];
+    var dRow = dOut.entries[2].acct.practices.filter(function (r) { return r.detail && r.detail.footSf; })[0];
     var dNotes = dRow ? G.practiceDetailNotes(dRow) : [];
     var dBio = G.checklist(dIn, dOut).filter(function (x) { return x.credit === 'Bioretention'; })[0];
     var dRep = G.reportHtml(G.reportData());
     var dState = G.formState();
     G.fill(dState, { quiet: true });
-    var dBack = TR55.UI.readPractices('gd').filter(function (p) { return p.detail; })[0];
+    var dBack = TR55.UI.readPractices('gd').filter(function (p) { return p.detail && p.detail.footSf; })[0];
     results.push({ name: 'Practice details: 800 cf in a 600 sf × 1 ft footprint, 0.1 in/hr with no underdrain (below 0.5 in/hr; drawdown about 120 hr over 72 hr) are flagged; the checklist asks for a rate test and names the HOA; the report has the details table; the details survive save and reload',
       pass: dNotes.length === 3 && /footprint/.test(dNotes[0]) && /0\.5/.test(dNotes[1]) && /about 120 hr/.test(dNotes[2]) &&
         /tested at the practice/.test(dBio.before) && /forebay/.test(dBio.done) && /Maintained by: HOA/.test(dBio.ongoing) &&

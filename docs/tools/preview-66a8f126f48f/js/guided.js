@@ -238,7 +238,8 @@ TR55.Guided = {
       ['gd-hc-depth-w', 'deep'], ['gd-hc-tree-s', 'mlarge']],
     // Added after the street practice: a bioretention cell in the common area (HOA land) for nearby roofs and lawn.
     // Not a rain garden: rain gardens are what owners add later, not what a developer builds (lead, 2026-12-11).
-    morePractices: [{ type: 'bioretention', area: 1, impPct: 30, volume: 800, retains: false }]
+    morePractices: [{ type: 'bioretention', area: 1, impPct: 30, volume: 800, retains: false, detail: { pretreat: 'forebay' } }],
+    streetPretreat: 'sump'
   };
 
   // Soil quality restoration methods for new development (7.03 Table 1; Methods 1 and 2 preserve soil that is not
@@ -392,7 +393,7 @@ TR55.Guided = {
   G.loadExample = function (opts) {
     var E = G.EXAMPLE, W = E.walks;
     var base = {};
-    for (var k in E) if (['walks', 'helpers', 'morePractices', 'streetDest'].indexOf(k) < 0) base[k] = E[k];
+    for (var k in E) if (['walks', 'helpers', 'morePractices', 'streetDest', 'streetPretreat'].indexOf(k) < 0) base[k] = E[k];
     G.fill(base, { resetWalks: true, quiet: opts && opts.quiet });
     // Step 1: both time of concentration walk-throughs, then "Use this Tc".
     [['pre', W.tcPre], ['post', W.tcPost]].forEach(function (x) {
@@ -410,6 +411,8 @@ TR55.Guided = {
     $('gd-street-dest').value = E.streetDest;
     G.setStreetDest(E.streetDest);
     G.useStreetVolume();
+    var stRow = G.streetRow();
+    if (stRow && E.streetPretreat) { stRow.querySelector('.prd-pre').value = E.streetPretreat; TR55.UI.syncPretreat(stRow); }
     (E.morePractices || []).forEach(function (p) { TR55.UI.addPractice('gd', p); });
     TR55.UI.refreshPracticeRows('gd');
     // "Help me choose" answers (closed; open one to see the suggestion).
@@ -1553,6 +1556,7 @@ TR55.Guided = {
         if (r.capped) notes.push('pretreatment credit capped at ' + TR55.CONFIG.methods.pretreatCapPct + '% of its WQv');
         if (r.belowMin) notes.push('treats less than ' + TR55.CONFIG.methods.minTreatmentPct + '% of its WQv (IDALS spreadsheet rule, under review)');
         if (G.practiceDetailNotes) notes = notes.concat(G.practiceDetailNotes(r));
+        if (TR55.UI.pretreatMissing(r, des.practices)) notes.push('choose the pretreatment ahead of it, or None needed');
         if (notes.length) html += '<div class="practice-warn">Practice ' + (r.row - off) + ' (' + r.label + '): ' + notes.join('; ') + '.</div>';
       });
     }

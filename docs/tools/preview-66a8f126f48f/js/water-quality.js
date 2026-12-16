@@ -442,6 +442,7 @@ TR55.WQ.practiceAccounting = function (practices, siteImpPct) {
       upstreamTreated: 0, upstreamRetained: 0, upstreamArea: 0,
       detail: p.detail || null,       // guided tab: design details (footprint, depth, underdrain, rate, drawdown, pretreatment, owner)
       guidedReuse: !!p.guidedReuse,  // the guided tab's rainwater reuse row (not a Practices table row)
+      lot: !!p.lot,                  // guided tab: a practice the developer builds on lots (roof runoff)
       // Rainwater harvesting: '6.03' (share of harvested rain used entered) or 'screening' (volume entered).
       rwhMethod: p.type === 'rwh' ? (p.usedPct > 0 ? '6.03' : 'screening') : null,
       rwh: p.type === 'rwh' && p.usedPct > 0 ? TR55.WQ.rwhCredit(area, imp, p.usedPct) : null

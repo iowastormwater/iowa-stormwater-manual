@@ -254,7 +254,8 @@
     des.acct.practices.forEach(function (r) {
       D.practices.push({ type: r.label, area: r.area, impPct: r.impPct, volume: r.volume, credited: r.treated, detail: r.detail,
         retains: r.retains ? 'yes' : 'no', note: [r.capped ? 'pretreatment cap' : '', r.belowMin ? 'below ' + c.methods.minTreatmentPct + '% of its WQv' : '']
-          .concat(G.practiceDetailNotes ? G.practiceDetailNotes(r) : []).filter(Boolean).join('; ') });
+          .concat(G.practiceDetailNotes ? G.practiceDetailNotes(r) : [])
+          .concat(TR55.UI.pretreatMissing(r, des.acct.practices) ? ['pretreatment ahead of it not chosen'] : []).filter(Boolean).join('; ') });
     });
     L.warn.forEach(function (w) { D.warnings.push(strip(w)); });
     (des.acct.warnings || []).forEach(function (w) { D.warnings.push(strip(w)); });
@@ -371,7 +372,7 @@
           var dd = G.practiceDrawdown(x), L = TR55.UI.prDetailLabel;
           h += '<tr><td class="l">' + (i + 1) + '</td><td class="l">' + esc(r.type) + '</td><td>' + (x.footSf ? f(x.footSf) : '—') + '</td><td>' + (x.depthFt ? f(x.depthFt, 2) : '—') +
             '</td><td class="l">' + (L('underdrain', x.underdrain) || '—') + '</td><td>' + (x.rate ? f(x.rate, 2) + (x.rateSrc ? ' (' + L('rateSrc', x.rateSrc).toLowerCase() + ')' : '') : '—') +
-            '</td><td>' + (dd ? (dd.est ? 'about ' : '') + f(dd.hr) : '—') + '</td><td class="l">' + (L('pretreat', x.pretreat) || '—') + '</td><td class="l">' + (L('owner', x.owner) || '—') + '</td></tr>';
+            '</td><td>' + (dd ? (dd.est ? 'about ' : '') + f(dd.hr) : '—') + '</td><td class="l">' + (esc(TR55.UI.pretreatLabel(x)) || '—') + '</td><td class="l">' + (L('owner', x.owner) || '—') + '</td></tr>';
         });
         h += '</tbody></table>';
       }
@@ -444,7 +445,7 @@
         if (!x) return;
         var dd = G.practiceDrawdown(x), L = TR55.UI.prDetailLabel;
         rows.push([i + 1, r.type, x.footSf || '', x.depthFt || '', L('underdrain', x.underdrain), x.rate || '', L('rateSrc', x.rateSrc), dd ? round(dd.hr, 1) : '', dd && dd.est ? 'yes' : '',
-          L('pretreat', x.pretreat), L('owner', x.owner)]);
+          TR55.UI.pretreatLabel(x), L('owner', x.owner)]);
       });
     }
     sec('Methods and assumptions');

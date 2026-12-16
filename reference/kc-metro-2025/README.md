@@ -169,6 +169,23 @@ streetscape. Described as ideas, not templates.
 | Building openings | 2 ft above the 100-yr overflow | 1 ft (3 ft in FEMA floodplains or over 80 ac) |
 | Conveyance | 10-yr pipes with 0.5 ft below openings; 2 ac threshold | Checklist item, not computed |
 
+## Held for discussion (lead, 2026-12-16)
+
+Raised during step 2; discuss later, before the step 9 synthesis.
+
+1. Applicability flowchart for ISWMM and calculator step 1 (committee item).
+2. Reduced retention share for redevelopment (like KC's 40%), as a committee item and an Assumptions setting.
+3. Retention-adjusted curve number in place of the 10-yr practice credit cap (revisit in step 4).
+4. KC's fixed release rates per acre compared with Iowa's natural-condition rule on the 10-acre example (background
+   for C-006).
+5. Design storm methods by place: KC offers NOAA temporal (Huff-type) distributions and recorded rainfall alongside
+   nested storms. Could ISWMM and the calculator offer distributions or real storms chosen by location? Read 5603
+   and Appendix C in step 4.
+6. Regional models: could Iowa DNR's 2D base level engineering (BLE) models, the Iowa Flood Center's models, or city
+   models feed the manual or the calculator (receiving-water checks, overflow routes, downstream effects), and is
+   there something regional worth building? Ties to questions.md item 89 (city-wide model) and the open StreamStats
+   to-dos.
+
 ## Proposed review steps
 
 1. **Inventory, supplement and calculator** (done 2026-12-16).

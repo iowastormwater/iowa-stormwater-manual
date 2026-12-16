@@ -3533,11 +3533,11 @@ TR55.UI.guidedLinkValidation = function (check, results, C) {
       check('Load example: this design WQv = 18,751 cf', acc.design.acct.wqvRequired, 18751, 0.001);
       check('Load example: left for practices after site design = 14,992 cf', acc.design.savings.practiceNeedWith, 14992, 0.001);
       check('Load example: soil holds 3,266 cf of the 33,000 sf of roof disconnected', acc.design.soil.disc.heldWqvCf, 3266, 0.001);
-      // 5,177 and 10,812 cf since 2026-12-16 (one 10-ac area, roofs-only disconnection, driveways in the street
-      // drainage). No rain tanks (lead, 2026-12-14). Neither bioretention cell keeps water.
-      results.push({ name: 'Load example: the tally shows 5,177 cf still to treat and 10,812 cf of recharge volume still to keep',
-        pass: $('gd-t-wqv').textContent === '5,177 cf' && $('gd-t-rev').textContent === '10,812 cf',
-        actual: parseFloat($('gd-t-wqv').textContent.replace(/,/g, '')), expected: 5177 });
+      // 9,159 and 10,812 cf since 2026-12-16 (one 10-ac area, roofs-only disconnection; driveways are not in the
+      // street drainage). No rain tanks (lead, 2026-12-14). Neither bioretention cell keeps water.
+      results.push({ name: 'Load example: the tally shows 9,159 cf still to treat and 10,812 cf of recharge volume still to keep',
+        pass: $('gd-t-wqv').textContent === '9,159 cf' && $('gd-t-rev').textContent === '10,812 cf',
+        actual: parseFloat($('gd-t-wqv').textContent.replace(/,/g, '')), expected: 9159 });
       // Wetlands are not modeled (lead, 2026-12-10): no wetland box, the creek corridor keeps 0.7 ac of stream buffer,
       // the summary and CSV name no wetland, and step 2 has the note on wetland permits.
       var sumTxt = $('gd-summary').textContent, csvTxt = G.reportData() ? G.csvText(G.reportData()) : '';
@@ -3546,8 +3546,8 @@ TR55.UI.guidedLinkValidation = function (check, results, C) {
           !/wetland/i.test(sumTxt) && !/wetland/i.test(csvTxt) && /Section 404/.test($('tab-guided').textContent) && /Section 401/.test($('tab-guided').textContent),
         actual: G._last.inp.areas.length, expected: 1 });
       var s3txt = $('gd-s3-live').textContent;
-      results.push({ name: '(e) Load example: step 3 says "Its topsoil stores 2.22 in" and 0.97 in more than the 1.25 in that falls on it',
-        pass: /Its topsoil stores 2\.22 in/.test(s3txt) && /0\.97 in more than/.test(s3txt), actual: 0, expected: 0 });
+      results.push({ name: '(e) Load example: step 3 says the restored topsoil holds about 2.22 in, leaves 0.97 in for roof runoff, and gives the source of the 50% rule',
+        pass: /holds about 2\.22 in/.test(s3txt) && /leaves 0\.97 in to hold runoff from roofs/.test(s3txt) && /ISWMM 3\.01/.test(s3txt), actual: 0, expected: 0 });
       var hb = $('hydrology-basis') ? $('hydrology-basis').textContent : '';
       results.push({ name: '(a)–(e) Assumptions tab lists the manual values with sources: rainfall, minimum Tc, time step, 0.683 (TR-55 0.682), 2.22 in',
         pass: /rainfall_24hr_10yr_central_in/.test(hb) && /tc_min_min/.test(hb) && /time_step_small_min/.test(hb) &&
@@ -3559,9 +3559,9 @@ TR55.UI.guidedLinkValidation = function (check, results, C) {
         pass: parseFloat($('gd-tc-pre').value) === tcPre && parseFloat($('gd-tc-post').value) === tcPost && tcPre > tcPost &&
           $('gd-disc-sf').value === '33000' && $('gd-disc-recv').value === '1.377' && $('gd-disc-ok').checked, actual: parseFloat($('gd-tc-pre').value), expected: tcPre });
       var st = G.streetRow();
-      var stVol = Math.round(TR55.WQ.wqvCf(2.81, 73));
+      var stVol = Math.round(TR55.WQ.wqvCf(1.88, 60));
       var prRows = document.querySelectorAll('#practices-gd tbody tr');
-      results.push({ name: 'Load example: street and driveway runoff (2.81 ac, 73% paved) to curb-cut bioretention, volume = its WQv (' + TR55.UI.formatNum(stVol) + ' cf), plus bioretention in the common area (800 cf, does not keep water)',
+      results.push({ name: 'Load example: street runoff (1.88 ac right-of-way, 60% paved) to bioretention, volume = its WQv (' + TR55.UI.formatNum(stVol) + ' cf), plus bioretention in the common area (800 cf, does not keep water)',
         pass: $('gd-street-dest').value === 'curbcut' && !!st && st.querySelector('.pr-type').value === 'bioretention' &&
           parseFloat(st.querySelector('.pr-vol').value) === stVol && prRows.length === 2 && prRows[1].querySelector('.pr-type').value === 'bioretention' &&
           prRows[1].querySelector('.pr-retains').value === 'no' && prRows[1].querySelector('.pr-vol').value === '800',
@@ -3676,13 +3676,12 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     var before2 = G._last.acc.design.acct.stillNeeded;
     $('gd-street-dest').value = 'curbcut'; $('gd-street-dest').dispatchEvent(new Event('change', { bubbles: true }));
     var tr = G.streetRow();
-    var stA = +src.drainAc.toFixed(2), stP = Math.round(src.drainPaveAc / src.drainAc * 100);
-    var rowOk = !!tr && tr.querySelector('.pr-type').value === 'bioretention' && Math.abs(parseFloat(tr.querySelector('.pr-area').value) - stA) < 1e-9 &&
-      parseFloat(tr.querySelector('.pr-imp').value) === stP && src.drivewayAc > 0 && Math.abs(src.drainAc - src.rowAc - src.drivewayAc) < 1e-9;
+    var rowOk = !!tr && tr.querySelector('.pr-type').value === 'bioretention' && Math.abs(parseFloat(tr.querySelector('.pr-area').value) - 2) < 1e-9 &&
+      parseFloat(tr.querySelector('.pr-imp').value) === 60;
     G.useStreetVolume();
-    var sw = TR55.WQ.wqvCf(stA, stP);
+    var sw = TR55.WQ.wqvCf(2, 60);
     var pr = G._last.acc.design.acct.practices.filter(function (r) { return r.type === 'bioretention'; })[0];
-    results.push({ name: 'Street runoff to curb-cut bioretention: adds a row draining the 2 ac street right-of-way plus the lot driveways (' + stA + ' ac, ' + stP + '% paved); its volume (' +
+    results.push({ name: 'Street runoff to bioretention: adds a row draining the 2 ac street right-of-way (60% paved; driveways are not included); its volume (' +
       TR55.UI.formatNum(sw, 0) + ' cf) is credited and the WQv still to treat drops by that much',
       pass: rowOk && !!pr && Math.abs(pr.treated - sw) < 1 && Math.abs(before2 - G._last.acc.design.acct.stillNeeded - sw) < 1,
       actual: pr ? pr.treated : 0, expected: sw });
@@ -3812,9 +3811,9 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     var exAll = G.computeAll(G.read());
     var ck = G.checklist(G.read(), exAll).filter(function (x) { return !x.group; }).map(function (x) { return x.credit; });
     var reqK = G.requirementRows(G.read(), exAll);
-    results.push({ name: 'Example: the construction and long-term checklist has one row per credit claimed (restoration, natural areas, prairie, disconnection, trees, bioretention, detention); requirement table: WQv short by 5,177 cf',
+    results.push({ name: 'Example: the construction and long-term checklist has one row per credit claimed (restoration, natural areas, prairie, disconnection, trees, bioretention, detention); requirement table: WQv short by 9,159 cf',
       pass: ['Soil quality restoration', 'Natural areas kept', 'Converted to native prairie', 'Disconnection', 'Trees', 'Bioretention', 'Detention'].every(function (c) { return ck.indexOf(c) >= 0; }) &&
-        ck.length === 7 && reqK.filter(function (r) { return r.key === 'wqv'; })[0].text === 'Short by 5,177 cf',
+        ck.length === 7 && reqK.filter(function (r) { return r.key === 'wqv'; })[0].text === 'Short by 9,159 cf',
       actual: ck.length, expected: 7 });
     // Planned detention basin (step 1, each outlet): storage only gives a screening estimate of the release; routed
     // releases entered replace it.
@@ -3865,12 +3864,12 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     var lgI = G.read(), lgD = G.ledger(lgI, G.computeAll(lgI));
     var lgSum = function (a) { return a.reduce(function (s, x) { return s + x.cf; }, 0); };
     var lgW = lgD.wqv, lgR = lgD.rev;
-    results.push({ name: 'Requirement summaries: WQv 29,981 - 14,989 (site design, 5 lines) - 9,815 (practices) = 5,177 cf; Rev 23,402 - 12,589 - 0 = 10,812 cf; detention 56,700 - 23,100 = 33,600 and 78,600 - 24,100 = 54,500 cf',
-      pass: Math.round(lgW.required) === 29981 && Math.round(lgW.siteTotal) === 14989 && lgW.site.length === 5 && Math.round(lgW.pracTotal) === 9815 &&
+    results.push({ name: 'Requirement summaries: WQv 29,981 - 14,989 (site design, 5 lines) - 5,833 (practices) = 9,159 cf; Rev 23,402 - 12,589 - 0 = 10,812 cf; detention 56,700 - 23,100 = 33,600 and 78,600 - 24,100 = 54,500 cf',
+      pass: Math.round(lgW.required) === 29981 && Math.round(lgW.siteTotal) === 14989 && lgW.site.length === 5 && Math.round(lgW.pracTotal) === 5833 &&
         Math.abs(lgW.required - lgW.siteTotal - lgW.pracTotal - lgW.remaining) < 1 && Math.abs(lgSum(lgW.site) - lgW.siteTotal) < 1e-6 &&
         Math.round(lgR.required) === 23402 && Math.round(lgR.siteTotal) === 12589 && Math.abs(lgR.required - lgR.siteTotal - lgR.pracTotal - lgR.remaining) < 1 &&
         lgD.det.length === 2 && lgD.det[0].required === 56700 && lgD.det[0].remaining === 33600 && lgD.det[1].reduced === 24100,
-      actual: Math.round(lgW.remaining), expected: 5177 });
+      actual: Math.round(lgW.remaining), expected: 9159 });
     // Channel protection credits tree and disconnection storage when the Assumptions switch is on (proposed).
     G.loadExample({ quiet: true });
     var cpI = G.read(), cpOn = G.ledger(cpI, G.computeAll(cpI)).cpv;
@@ -3897,10 +3896,10 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
       actual: sqB, expected: 0 });
     // Disconnection credits roofs only; driveways on residential lots join the street drainage (lead, 2026-12-16).
     var dsSrc = G.wqvBySource(G._last.acc), dsLa = G._last.acc.built.land.areas[0];
-    results.push({ name: 'Disconnection: roofs only (no pavement box; pavement read as 0); the street drainage takes the right-of-way plus the lots\u2019 drives and walks (1.88 + 0.93 = 2.81 ac)',
+    results.push({ name: 'Disconnection: roofs only (no pavement box; pavement read as 0); drives, walks and parking stay connected (0.93 ac) and are not in the street drainage (1.88 ac)',
       pass: !$('gd-disc-pave') && !$('gd-disc-streets') && G.read().discPavedSf === 0 && G.read().streetsToSwale === false &&
-        Math.abs(dsSrc.drivewayAc - dsLa.drives) < 1e-9 && Math.abs(dsSrc.drainAc - 2.81) < 0.01 && dsSrc.rows[2].label === 'Streets and driveways',
-      actual: +dsSrc.drainAc.toFixed(2), expected: 2.81 });
+        Math.abs(dsSrc.rows[3].ac - dsLa.drives) < 1e-9 && Math.abs(dsSrc.rowAc - 1.88) < 1e-9 && dsSrc.rows[2].label === 'Streets',
+      actual: +dsSrc.rows[3].ac.toFixed(2), expected: 0.93 });
     results.push({ name: 'Step 1: the basin box reads "Planned or existing detention basin" and says when to use it',
       pass: /Planned or existing detention basin/.test($('gd-outlets').textContent) && /built with capacity for this site/.test($('gd-outlets').textContent),
       actual: 0, expected: 0 });
@@ -3955,9 +3954,9 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     G.loadExample({ quiet: true });
     G.openDesign(fB);
     var fBack = G.designFile();
-    results.push({ name: 'Saved design file: comparing with the earlier file lists the changed practice volume and the WQv still to treat (5,177 -> 4,525 cf); the report has "Changes since the last submittal"; opening the later file restores every input and result; a file that is not a design is refused',
+    results.push({ name: 'Saved design file: comparing with the earlier file lists the changed practice volume and the WQv still to treat (9,159 -> 8,507 cf); the report has "Changes since the last submittal"; opening the later file restores every input and result; a file that is not a design is refused',
       pass: fA.format === G.FILE_FORMAT && fA.calculator === TR55.VERSION && fC.inputs.length === 1 && /volume/.test(fC.inputs[0].label) && fC.inputs[0].now === '1,500' &&
-        fC.results.some(function (r) { return /Short by 4,525 cf/.test(r.now) && /Short by 5,177 cf/.test(r.was); }) && /Changes since the last submittal/.test(fRep) &&
+        fC.results.some(function (r) { return /Short by 8,507 cf/.test(r.now) && /Short by 9,159 cf/.test(r.was); }) && /Changes since the last submittal/.test(fRep) &&
         G.diffInputs(fB.state, fBack.state).length === 0 && G.diffResults(fB.results, fBack.results).length === 0 &&
         !!G.fileProblem({ format: 'other' }) && !G.fileProblem(fA),
       actual: fC.inputs.length, expected: 1 });

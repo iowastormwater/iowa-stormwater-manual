@@ -45,9 +45,9 @@ out of grading. Conventional development grades the woods to lawn and leaves the
 | Detention estimate, to the allowable release | 78,600 cf | 54,500 cf | 31% less |
 
 Restored lawn counts as pervious instead of {{ v('unrestored_open_space_impervious_pct') }} impervious, and its spare
-soil storage holds the WQv of the disconnected roofs (3,266 cf); the trees earn 493 cf. Street and driveway runoff
-still needs a practice. Curb-cut bioretention along the streets and a bioretention cell in the common area treat 9,815 cf, leaving
-5,177 cf. Each step, input and result is
+soil storage holds the WQv of the disconnected roofs (3,266 cf); the trees earn 493 cf. Street runoff
+still needs a practice. Bioretention along the streets and a bioretention cell in the common area treat 5,833 cf, leaving
+9,159 cf. Each step, input and result is
 explained on [Calculator worked example (10-acre site)](../tools/calculator-example.md). In the calculator, click
 "Load example (10-acre site)".
 

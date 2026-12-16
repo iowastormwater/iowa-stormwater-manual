@@ -201,8 +201,7 @@ for credit is **proposed**; the open-space curve numbers are an open issue
   over the lawn to the street; downstream conveyance must carry it.</span>
 
 Try your own site in the [Site design and BMP calculator](../tools/bmp-calculator.md). The calculator credits
-disconnected roofs only. Driveways and walks on residential lots are taken to drain to the street, and their runoff is
-treated with the street runoff ([street runoff](../tools/calculator-methods.md#street-runoff)).
+disconnected roofs only; driveways, walks and parking are not counted as disconnected.
 
 ## Design checklist
 

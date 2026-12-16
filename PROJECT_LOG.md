@@ -52,12 +52,11 @@ Updated at the end of every session.
 ## 2026-12-16: one-area example, roofs-only disconnection, restoration method
 
 - Lead: remove driveways from disconnection. The calculator now credits roofs only (pavement and "streets to
-  swales" boxes removed; engine still accepts discPavedSf for older files but the form sends 0). Driveways and walks
-  on residential lots join the street drainage: the street practice row drains the right-of-way plus those drives
-  (wqvBySource: drivewayAc, drainAc, drainPaveAc).
+  swales" boxes removed; engine still accepts discPavedSf for older files but the form sends 0). Driveways stay in
+  the WQv as pavement and are not added to the street drainage (lead: "just leave them off").
 - Lead: the creek corridor confused people. The 10-acre example is now one 10-ac "Homes" area (woods 0.6 ac kept,
   4.5 ac restored, 0.4 ac prairie). New figures: WQv 29,981 conventional / 18,751 design; left after site design
-  14,992; still to treat 5,177; Rev to keep 10,812; detention 33,600 (2-10 yr) and 54,500 cf (100-yr); CPv 24,011.
+  14,992; still to treat 9,159; Rev to keep 10,812; detention 33,600 (2-10 yr) and 54,500 cf (100-yr); CPv 24,011.
   Worked example, methods, site design overview and tests updated.
 - Step 1: site areas explained (like subwatersheds); note that redevelopment is not yet included.
 - Basin box renamed "Planned or existing detention basin" with when to use it (existing basin downstream with
@@ -70,6 +69,9 @@ Updated at the end of every session.
 - Step 3: depth label now "Restored topsoil profile (including tillage depth)"; organic matter hint links Table 2 and has
   a collapsed "Organic matter to expect" (typical ranges, planning only). Manual: new proposed section "Organic matter
   to expect on site" on the soil quality restoration page (ranges are general, for committee review).
+- Step 3 text rewritten: "Pervious credit" (with the source of the 50% rule: ISWMM 3.01, IDALS checklists, compacted
+  soil runs off in small storms) and "Room for roof runoff" in plain terms. Methods and worked example match.
+- "Curb-cut" dropped: the street choice and texts name the practice type only (bioretention or tree trenches).
 - Tests: 236/236.
 
 ## 2026-12-16: native plantings method written out

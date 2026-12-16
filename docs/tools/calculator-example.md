@@ -22,8 +22,7 @@ method or an assumed value on the Assumptions tab is changed, the numbers change
 
 A 10-acre farm field at the edge of a town in Polk County, planned for houses on 1/4-acre lots. Most of the site is
 loam (soil group B) in row crops. A 0.6-acre woodlot stands at one corner. The plan keeps the woodlot, restores the
-lawns, plants street trees, sends back-yard downspouts across lawn, and treats street and driveway runoff in curb-cut
-bioretention.
+lawns, plants street trees, sends back-yard downspouts across lawn, and treats street runoff in bioretention.
 
 ## Step 1. Site { #step-1-site }
 
@@ -112,11 +111,14 @@ keep (conventional 23,402 cf).
 Trees are counted only where the trunk is within {{ v('tree_credit_max_distance_ft') }} of roofs or pavement (7.04
 canopy method).
 
-**What the calculator shows.** Restored lawn counts as pervious instead of
-{{ v('unrestored_open_space_impervious_pct') }} impervious. Its topsoil stores 2.22 in (8 in of soil at 5% organic matter, about
-{{ v('sd_sqr_awc_5pct_in_per_in') }}; the profile total from
-[Table 2](../site-design/soil-quality-restoration.md#soil-storage-credit-for-adjacent-impervious-area)), 0.97 in more than the {{ v('wq_rainfall_in') }} that falls on it, so it can take runoff from roofs
-in step 4. With steps 2 and 3, the WQv is 11,230 cf (37%) lower than conventional development.
+**What the calculator shows.** Restored lawn counts as pervious. Lawn that is not restored counts as
+{{ v('unrestored_open_space_impervious_pct') }} impervious, because compacted soil makes runoff even in small storms
+(ISWMM 3.01; IDALS design checklists; [Water quality volume](../hydrology/water-quality-volume.md)). 8 in of restored
+topsoil at 5% organic matter holds about 2.22 in of water (about {{ v('sd_sqr_awc_5pct_in_per_in') }}; the profile
+total from [Table 2](../site-design/soil-quality-restoration.md#soil-storage-credit-for-adjacent-impervious-area)). The
+{{ v('wq_rainfall_in') }} water quality storm falling on the lawn uses {{ v('wq_rainfall_in') }} of that, which leaves
+0.97 in to hold runoff from roofs sent across the lawn in step 4. With steps 2 and 3, the WQv is 11,230 cf (37%) lower
+than conventional development.
 
 Tree credit: 30 × {{ v('tree_ic_deciduous_in') }} ÷ 12 × {{ v('rp_tree_canopy_mlarge_sf') }} = 210 cf for the deciduous
 trees, 10 × {{ v('tree_ic_conifer_in') }} ÷ 12 × {{ v('rp_tree_canopy_medium_sf') }} = 163 cf for the evergreens, and 6 × {{ v('sd_tree_flat_preserved_cf') }} = 120 cf for the trees kept, 493 cf in all.
@@ -143,8 +145,8 @@ With steps 1 to 3 filled, the tally would show 18,257 cf to treat and 13,425 cf 
 The walk-through checks two limits from the numbers: 550 sf of roof per downspout (at most
 {{ v('sd_disc_roof_max_sf_per_downspout') }}) and a 50 ft flow path (at least {{ v('sd_disc_min_flow_length_ft') }}).
 It fills 33,000 sf of roofs (30 × 2,200 sf × 50%) and 1.38 ac of receiving lawn (50 ft × 20 ft × 60 downspouts),
-and ticks "The layout meets these limits". The calculator credits roofs only; driveways drain to the street and are
-treated with the street runoff in step 5.
+and ticks "The layout meets these limits". The calculator credits roofs only; driveways, walks and parking are not
+counted as disconnected.
 
 **What the calculator shows.** 1.38 ac of lawn with 0.97 in of spare storage can take up to 48,996 sf of roof. The
 33,000 sf is within that, so its WQv (3,266 cf) and Rev (2,612 cf) are held in the soil. Roofs still connected:
@@ -165,29 +167,30 @@ After site design, practices must treat 14,992 cf of WQv and keep 10,812 cf of R
 | --- | --: | --: |
 | Roofs, connected | 0.76 | 3,094 |
 | Roofs, disconnected onto restored lawn | 0.76 | 3,094 |
-| Streets and driveways | 2.06 | 8,400 |
+| Streets | 1.13 | 4,606 |
+| Drives, walks and parking | 0.93 | 3,793 |
 | Lawn and other pervious ground | 6.43 | 4,164 |
 | **Total** | **10.00** | **18,751** |
 
-Streets and driveways make about 8,400 cf (45%) of the WQv. Driveways on the lots slope to the street, so their runoff
-joins the street runoff. It goes to the storm sewer, so a practice that receives it must treat it.
+Streets make about 4,606 cf (25%) of the WQv. Street runoff goes to the storm sewer, so a practice that receives it
+must treat it.
 
 | Entry | Value | Why |
 | --- | --- | --- |
-| Street runoff goes to | Curb-cut bioretention or tree trenches along the street | Cells in the terrace at curb cuts, with a sump ahead of each for winter sand |
-| Practice 1: bioretention | 2.81 ac at 73% impervious, 9,015 cf, does not keep water | Added by the street choice: the 1.88 ac right-of-way plus 0.93 ac of driveways. "Use 9,015 cf as the volume" set the volume to the WQv of that drainage |
+| Street runoff goes to | Bioretention or tree trenches along the street | Bioretention cells in the terrace, with a sump ahead of each for winter sand |
+| Practice 1: bioretention | 1.88 ac at 60% impervious, 5,033 cf, does not keep water | Added by the street choice. "Use 5,033 cf as the volume" set the volume to the WQv of the right-of-way |
 | Practice 2: bioretention | 1.0 ac at 30% impervious, 800 cf, does not keep water | In the common area (HOA land); takes front yards and front roofs of nearby lots. Bioretention, since developers rarely build rain gardens; owners add those later |
 
-The street practice's own WQv (9,015 cf) is larger than the streets' and driveways' share above (8,400 cf). The
-practice drains the whole right-of-way, grass terrace included, and its WQv uses the runoff coefficient of that area. The common-area
+The street practice's own WQv (5,033 cf) is larger than the streets' share above (4,606 cf). The practice drains the
+whole right-of-way, grass terrace included, and its WQv uses the runoff coefficient of that area. The common-area
 cell provides 55% of its 1,452 cf WQv, more than the {{ v('treatment_min_pct_wqv') }} minimum, so no note appears.
 
-**What the calculator shows.** Practices treat 9,815 cf (9,015 cf of street bioretention, 800 cf of common-area
+**What the calculator shows.** Practices treat 5,833 cf (5,033 cf of street bioretention, 800 cf of common-area
 bioretention). Neither bioretention cell keeps water, so none counts toward the Rev.
-Still to treat: 5,177 cf. The rough sizes for the rest are about 3,452 sf of
-bioretention or 4,314 sf of infiltration trench. The tally reads 5,177 cf still to treat (conventional 29,981 cf) and
+Still to treat: 9,159 cf. The rough sizes for the rest are about 6,106 sf of
+bioretention or 7,632 sf of infiltration trench. The tally reads 9,159 cf still to treat (conventional 29,981 cf) and
 10,812 cf of Rev still to keep (conventional 23,402 cf). Site design handles 50% of the conventional WQv and
-practices 33%.
+practices 19%.
 
 [How this is calculated: practices accounting](calculator-methods.md#practices) ·
 [WQv by source (estimate)](calculator-methods.md#wqv-by-source) ·
@@ -204,7 +207,7 @@ with the woods graded to lawn, no soil restoration, trees or disconnection. This
 | Recharge volume (Rev) | | 23,402 cf | 13,918 cf |
 | Volume practices must treat | | 29,981 cf | 14,992 cf |
 | Recharge volume practices must keep | | 23,402 cf | 10,812 cf |
-| Still to treat after practices | | 29,981 cf | 5,177 cf |
+| Still to treat after practices | | 29,981 cf | 9,159 cf |
 | Curve number | 76.9 | 85.8 | 75.4 |
 | 1-year runoff volume (2.66 in of rain) | 30,438 cf | 49,389 cf | 27,770 cf |
 | 10-year runoff volume (4.36 in of rain) | 75,908 cf | 103,624 cf | 71,605 cf |
@@ -230,7 +233,7 @@ the tree credit (493 cf). Site design cut it from 29,981 cf to 14,992 cf (50%).
 (493 cf). If practices kept all of it, the WQv would be met too. [Method](calculator-methods.md#whole-site)
 
 **Still to treat after practices.** What is left after the street bioretention and the common-area
-bioretention: 5,177 cf. The design still needs about that much more treatment, for example a larger common-area
+bioretention: 9,159 cf. The design still needs about that much more treatment, for example a larger common-area
 cell or a second bioretention cell. Conventional has no practices entered, so its row repeats its WQv.
 [Method](calculator-methods.md#practices)
 
@@ -270,8 +273,8 @@ storms are below the site's existing 5-year peak (13.98 cfs). Here the 100-year 
 detention to the required rates only is also 54,500 cf. [Method (screening estimate)](calculator-methods.md#detention) ·
 [Outlets and allowable release](calculator-methods.md#outlets)
 
-**What this design still needs.** The summary ends with a list: 5,177 cf of WQv still to treat (about 3,452 sf of
-bioretention or 4,314 sf of infiltration trench), 10,812 cf of Rev still to keep, 24,011 cf of 1-year runoff to
+**What this design still needs.** The summary ends with a list: 9,159 cf of WQv still to treat (about 6,106 sf of
+bioretention or 7,632 sf of infiltration trench), 10,812 cf of Rev still to keep, 24,011 cf of 1-year runoff to
 infiltrate or hold for 24 hours, about 54,500 cf of detention, and an overflow route for 48.4 cfs.
 
 ## What the report and spreadsheet contain { #report-and-spreadsheet }
@@ -282,7 +285,7 @@ infiltrate or hold for 24 hours, about 54,500 cf of detention, and an overflow r
 - how the design meets the requirements: water quality and recharge volume from required to remaining, line by line,
   then channel protection and detention ([requirement summaries](calculator-methods.md#requirement-summaries));
 - in the spreadsheet, where the design stands on each of the Unified Sizing Criteria (here: Rev short by 10,812 cf, WQv short by
-  5,177 cf, extended detention for 24,011 cf (the 1-year runoff less the tree and restored-soil storage), detention about 33,600 cf for the 2- to 10-year storms (22,400 cf
+  9,159 cf, extended detention for 24,011 cf (the 1-year runoff less the tree and restored-soil storage), detention about 33,600 cf for the 2- to 10-year storms (22,400 cf
   required, the rest strongly recommended) and 54,500 cf for the 25- to 100-year storms, overflow route to show);
 - values changed from the defaults (none for this example);
 - the construction and long-term checklist, one row for each credit claimed (restoration, natural areas kept,
@@ -291,8 +294,8 @@ infiltrate or hold for 24 hours, about 54,500 cf of detention, and an overflow r
 - the site areas table: area, soil group, land cover today, development type, impervious area, roofs, streets,
   drives, lots, lawn, natural areas kept, restored area and prairie conversion for each site area (here, Homes);
 - site design measures: natural areas and woods condition, restoration depth and organic matter, trees and their
-  credit, disconnection with the WQv held in the soil, and the street right-of-way, the driveways that drain to it
-  and where that runoff goes;
+  credit, disconnection with the WQv held in the soil, and the street right-of-way and where its
+  runoff goes;
 - the practices table with the volume credited to each;
 - methods in use and assumed values, each marked default or changed. The walk-through entries typed for this site
   (50 ft flow path, 20 ft width) are not assumed values, so the list still shows the defaults (25 ft, 10 ft);

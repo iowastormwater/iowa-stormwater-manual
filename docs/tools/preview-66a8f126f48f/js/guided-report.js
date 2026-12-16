@@ -265,7 +265,6 @@
     if (D.sources.rowAc > 0) {
       m('Streets', 'Street right-of-way', D.sources.rowAc, 'ac', inp.streetSharePct + '% of residential lot areas (assumed)');
       m('Streets', 'Street pavement', D.sources.streetPaveAc, 'ac', inp.streetPavedPct + '% of the right-of-way (assumed)');
-      m('Streets', 'Driveways and walks draining to the street', D.sources.drivewayAc, 'ac', 'pavement on residential lots other than roofs (assumed)');
       m('Streets', 'Street runoff goes to', sd && sd.value ? sd.options[sd.selectedIndex].textContent : 'not chosen', '');
       if (sd && sd.value === 'none') D.warnings.push('Street runoff is not treated on this site; its WQv stays in the total still to treat.');
     }

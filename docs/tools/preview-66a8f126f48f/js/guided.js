@@ -406,7 +406,7 @@ TR55.Guided = {
     G.update();
     $('gd-de-box').open = true;
     G.useDiscHelp();
-    // Step 5: street runoff to curb-cut bioretention sized with the street WQv, then one more practice.
+    // Step 5: street runoff to bioretention sized with the street WQv, then one more practice.
     $('gd-street-dest').value = E.streetDest;
     G.setStreetDest(E.streetDest);
     G.useStreetVolume();
@@ -737,8 +737,8 @@ TR55.Guided = {
         f(dA.roofs * 43560) + ' sf is used.');
       dRoof = dA.roofs * 43560;
     }
-    // Street runoff goes to the storm sewer: only drives, walks and parking can be disconnected onto lawn,
-    // unless the streets have no curb and drain to swales.
+    // Street runoff goes to the storm sewer. Older inputs could disconnect drives, walks and parking onto lawn.
+    // (Pavement disconnection is no longer entered; lead, 2026-12-16.)
     var paveCap = dA.drives === null ? null : (dA.drives + (inp.streetsToSwale ? dA.streets : 0)) * 43560;
     if (inp.discSplit && paveCap !== null && dPave > paveCap + 1) {
       warn.push(dPre + 'Disconnected pavement (' + f(dPave) + ' sf) is more than the ' + (inp.streetsToSwale ? 'streets, drives, walks and parking ' : 'drives, walks and parking ') +
@@ -1437,17 +1437,22 @@ TR55.Guided = {
     } else if (sqrAsked && inp.sqrDepth !== 'None' && !inp.sqrOk) {
       html += '<span class="gd-no">Restored lawn not credited:</span> tick the boxes above once the plans include these steps.';
     } else if (inp.sqrDepth !== 'None' && L.sqr > 0) {
-      html += 'Restored lawn counts as pervious instead of ' + c.waterQuality.unrestoredOpenSpacePct + '% impervious. ' +
-        'Its topsoil stores ' + f(store, 2) + ' in (' + depth + ' in of soil at ' + t.somPercent + '% organic matter, about ' + f(per, 2) + ' in per inch; manual Table 2)' +
+      html += '<strong>Pervious credit.</strong> Restored lawn counts as pervious. Lawn that is not restored counts as ' +
+        c.waterQuality.unrestoredOpenSpacePct + '% impervious, because compacted soil makes runoff even in small storms (ISWMM 3.01; IDALS design checklists).' +
+        how('effective-impervious') + '<br><strong>Room for roof runoff.</strong> ' + depth + ' in of restored topsoil at ' + t.somPercent +
+        '% organic matter holds about ' + f(store, 2) + ' in of water (manual Table 2). ' +
         (store > t.directRainfallInches
-          ? ', ' + f(store - t.directRainfallInches, 2) + ' in more than the ' + t.directRainfallInches + ' in that falls on it. The extra can take runoff from roofs (step 4).'
-          : ', no more than the ' + t.directRainfallInches + ' in that falls on it, so it cannot take runoff from roofs. 8 in of topsoil is strongly recommended.') + how('soil-storage-credit', 'assumed');
+          ? 'The ' + t.directRainfallInches + ' in water quality storm falling on the lawn uses ' + t.directRainfallInches + ' in of that, which leaves ' +
+            f(store - t.directRainfallInches, 2) + ' in to hold runoff from roofs sent across the lawn (step 4).'
+          : 'The ' + t.directRainfallInches + ' in water quality storm falling on the lawn fills it, so no room is left for runoff from roofs. ' +
+            'Disconnecting roofs onto it (step 4) needs 8 in or more.') + how('soil-storage-credit', 'assumed');
     } else if (L.lawn > 0) {
-      html += 'Lawn that is not restored counts as ' + c.waterQuality.unrestoredOpenSpacePct + '% impervious in the water quality and recharge volumes.' + how('effective-impervious');
+      html += 'Lawn that is not restored counts as ' + c.waterQuality.unrestoredOpenSpacePct + '% impervious in the water quality and recharge volumes, ' +
+        'because compacted soil makes runoff even in small storms (ISWMM 3.01; IDALS design checklists).' + how('effective-impervious');
     }
     var cw = a.conv.acct.wqvRequired, dw = a.design.acct.wqvRequired;
     if (ok3 && cw - dw > 0.5) {
-      html += ' With steps 2 and 3, the water quality volume is <strong>' + f(cw - dw) + ' cf (' + f((cw - dw) / cw * 100) +
+      html += (html ? '<br>' : '') + 'With steps 2 and 3, the water quality volume is <strong>' + f(cw - dw) + ' cf (' + f((cw - dw) / cw * 100) +
         '%) lower</strong> than conventional development.';
     }
     var woods = inp.areas.reduce(function (t, ar) { return t + (ar.woodsAc || 0); }, 0);
@@ -1566,14 +1571,10 @@ TR55.Guided = {
   G.wqvBySource = function (acc) {
     var L = acc.built.land, a = acc.design.acct, wq = TR55.CONFIG.waterQuality;
     var A = L.A, effAc = (a.effImpPct || 0) / 100 * A;
-    var roofs = 0, streets = 0, drives = 0, unsplit = 0, lotDrives = 0;
+    var roofs = 0, streets = 0, drives = 0, unsplit = 0;
     L.areas.forEach(function (la) {
       if (la.roofs === null) unsplit += la.imp;
-      else {
-        roofs += la.roofs; streets += la.streets || 0; drives += la.drives || 0;
-        // Residential lots: driveways and front walks slope to the street, so they join the street drainage (lead, 2026-12-16).
-        if (la.lots !== null && la.rowAc > 0) lotDrives += la.drives || 0;
-      }
+      else { roofs += la.roofs; streets += la.streets || 0; drives += la.drives || 0; }
     });
     var take = function (want, from) { var t = Math.min(want, from.v); from.v -= t; return t; };
     var R0 = { v: roofs }, D0 = { v: drives + (L.streetsToSwale ? streets : 0) }, U0 = { v: unsplit };
@@ -1582,12 +1583,12 @@ TR55.Guided = {
     var pDisc = take(pD, D0); pDisc += take(pD - pDisc, U0);
     var stConn = L.streetsToSwale ? Math.max(0, streets - Math.max(0, pDisc - drives)) : streets;
     var drConn = Math.max(0, drives - Math.min(pDisc, drives));
-    var lotDrConn = Math.min(lotDrives, drConn);
+    // Driveways are not disconnected and not counted as street drainage (lead, 2026-12-16): they stay in the WQv as pavement.
     var src = [
       { key: 'roofs', label: 'Roofs, connected', ac: R0.v },
       { key: 'roofsDisc', label: 'Roofs, disconnected onto restored lawn', ac: rDisc },
-      { key: 'streets', label: 'Streets and driveways', ac: stConn + lotDrConn },
-      { key: 'drives', label: 'Parking and other pavement', ac: drConn - lotDrConn },
+      { key: 'streets', label: 'Streets', ac: stConn },
+      { key: 'drives', label: 'Drives, walks and parking', ac: drConn },
       { key: 'drivesDisc', label: 'Drives, walks and parking (or streets to swales), disconnected', ac: pDisc },
       { key: 'unsplit', label: 'Impervious area not split by type', ac: U0.v }
     ];
@@ -1599,8 +1600,7 @@ TR55.Guided = {
     src.push({ key: 'pervious', label: 'Lawn and other pervious ground', ac: Math.max(0, A - impAc),
       cf: W > 0 ? total * (wq.rvIntercept * A + wq.rvSlope * 100 * Math.max(0, effAc - impAc)) / W : 0 });
     var rowAc = L.areas.reduce(function (t, la) { return t + (la.rowAc || 0); }, 0);
-    return { rows: src, total: total, streetsCf: src[2].cf, streetsAc: stConn + lotDrConn, rowAc: rowAc,
-      streetPaveAc: streets, drivewayAc: lotDrConn, drainAc: rowAc + lotDrConn, drainPaveAc: streets + lotDrConn };
+    return { rows: src, total: total, streetsCf: src[2].cf, streetsAc: stConn, rowAc: rowAc, streetPaveAc: streets };
   };
 
   // Street runoff: practice types for each choice in step 5.
@@ -1619,8 +1619,8 @@ TR55.Guided = {
         sel.value = G.STREET_DEST[v];
         sel.dispatchEvent(new Event('change'));
       } else {
-        tr = TR55.UI.addPractice('gd', { type: G.STREET_DEST[v], area: +src.drainAc.toFixed(2),
-          impPct: Math.round(src.drainPaveAc / src.drainAc * 100), retains: false });
+        tr = TR55.UI.addPractice('gd', { type: G.STREET_DEST[v], area: +src.rowAc.toFixed(2),
+          impPct: Math.round(src.streetPaveAc / src.rowAc * 100), retains: false });
         if (tr) { tr.dataset.street = '1'; TR55.UI.refreshPracticeRows('gd'); }
       }
     }
@@ -1648,7 +1648,7 @@ TR55.Guided = {
         return '<tr><td class="td-left">' + x.label + '</td><td>' + f(x.ac, 2) + '</td><td>' + f(x.cf) + '</td><td>' + f(S.total > 0 ? x.cf / S.total * 100 : 0) + '%</td></tr>';
       }).join('') + '<tr class="tot"><th class="td-left">Total</th><td>' + f(a.built.land.A, 2) + '</td><td>' + f(S.total) + '</td><td>100%</td></tr></tbody></table>' +
       '<p class="hint">Estimate: the WQv split by each source&rsquo;s share of the runoff coefficient. Disconnected roofs are held in the ' +
-      'restored soil (step 4). Driveways on residential lots drain to the street.' + how('wqv-by-source', 'estimate') + '</p>';
+      'restored soil (step 4).' + how('wqv-by-source', 'estimate') + '</p>';
     if (!(S.rowAc > 0)) return;
     $('gd-street-wrap').hidden = false;
     var des = a.design.acct, tr = G.streetRow(), credited = 0;
@@ -1657,10 +1657,10 @@ TR55.Guided = {
       des.practices.forEach(function (r) { if (r.row === n) credited = r.treated; });
     }
     var left = Math.min(des.stillNeeded, Math.max(0, S.streetsCf - credited));
-    $('gd-street-line').innerHTML = 'Streets and driveways make about <strong>' + f(S.streetsCf) + ' cf</strong> (' + f(S.total > 0 ? S.streetsCf / S.total * 100 : 0) +
-      '%) of this design&rsquo;s WQv. This runoff goes straight to the storm sewer, so practices that receive street drainage must treat it: ' +
-      'curb-cut bioretention, tree trenches, permeable pavement, swales, or a pond or constructed wetland downstream.' +
-      (left > 0.5 ? ' About <strong>' + f(left) + ' cf</strong> of the WQv still to treat is street and driveway runoff.' : '') + how('street-runoff', 'assumed');
+    $('gd-street-line').innerHTML = 'Streets make about <strong>' + f(S.streetsCf) + ' cf</strong> (' + f(S.total > 0 ? S.streetsCf / S.total * 100 : 0) +
+      '%) of this design&rsquo;s WQv. Street runoff goes straight to the storm sewer, so practices that receive street drainage must treat it: ' +
+      'bioretention, tree trenches, permeable pavement, swales, or a pond or constructed wetland downstream.' +
+      (left > 0.5 ? ' About <strong>' + f(left) + ' cf</strong> of the WQv still to treat is street runoff.' : '') + how('street-runoff', 'assumed');
     var v = $('gd-street-dest').value, html = '';
     if (v === 'none') {
       html = '<p class="practice-warn">Street runoff is not treated on this site: its ' + f(S.streetsCf) + ' cf stays in the WQv still to treat.</p>';
@@ -1672,7 +1672,7 @@ TR55.Guided = {
       }
       var sw = TR55.WQ.wqvCf(area, imp);
       html += '<p class="gd-live">Practice row ' + (Array.prototype.indexOf.call(tr.parentNode.children, tr) + 1) + ' takes the street drainage: ' +
-        f(area, 2) + ' ac of right-of-way and driveways, ' + f(imp) + '% paved. Credited: <strong>' + f(credited) + ' cf</strong>.</p>' +
+        f(area, 2) + ' ac of right-of-way, ' + f(imp) + '% paved. Credited: <strong>' + f(credited) + ' cf</strong>.</p>' +
         '<details class="gd-help"><summary>Help me calculate this<span class="sr-only"> (street practice volume)</span></summary><div class="gd-help-body">' +
         '<p>The WQv of the street drainage is ' + f(sw) + ' cf (' + f(area, 2) + ' ac at ' + f(imp) + '% impervious). A practice that provides at least ' +
         'this volume below its overflow treats all of it.</p>' +

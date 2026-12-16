@@ -9,7 +9,7 @@ step on [Calculator worked example (10-acre site)](calculator-example.md). It is
 "Homes", one site area of 10 ac of 1/4-acre lots on HSG B soil (straight row crops, good condition, today) with
 0.6 ac of woods kept (fair, with timber stand improvement). 4.5 ac of lawn is restored to 8 in at 5%
 organic matter, 0.4 ac is converted to prairie, 40 trees are planted and 6 kept, and 33,000 sf of roofs
-is disconnected onto 1.38 ac of restored lawn. Street and driveway runoff goes to curb-cut
+is disconnected onto 1.38 ac of restored lawn. Street runoff goes to
 bioretention, and a bioretention cell in the common area takes part of the lots. Times of concentration are 29.3 min today and 14.6 min after
 development. Methods the example does not use have a short hand example.
 
@@ -104,7 +104,6 @@ impervious area:
 | \(s_{paved}\) | share of the right-of-way that is paved | 60% (assumed) |
 
 For other areas, roofs can be typed in, and the rest of the impervious area counts as drives, walks and parking.
-On residential lots, drives and walks are taken to drain to the street ([street runoff](#street-runoff)).
 
 Example (hand, matches a Validation test): 10 ac of 1/4-acre lots, nothing kept. \(A_{imp} = 0.38 \times 10 = 3.8\)
 ac; right-of-way 2.0 ac; lots \(= 8.0 / 0.25 = 32\); roofs \(= 32 \times 2{,}200 / 43{,}560 = 1.62\) ac; streets
@@ -654,9 +653,9 @@ remains. For the 10-acre example:
 | Converted to native prairie, 0.40 ac | 817 | Converted to native prairie | 690 |
 | Disconnection: downspouts directed to restored soil | 3,266 | Disconnection | 2,612 |
 | Trees | 493 | Trees | 493 |
-| Bioretention along the streets (streets and driveways) | 9,015 | Practices that keep water | 0 |
+| Bioretention along the streets | 5,033 | Practices that keep water | 0 |
 | Bioretention in the common area | 800 | | |
-| **Remaining to treat** | **5,177** | **Remaining to keep** | **10,812** |
+| **Remaining to treat** | **9,159** | **Remaining to keep** | **10,812** |
 
 The site design reduction (29,981 − 18,751 = 11,230 cf of WQv) is split among the measures by the lawn area each
 turns pervious, because WQv (\(P \times R_v \times A\), with \(R_v\) linear in impervious percent) and Rev
@@ -740,6 +739,10 @@ WinSLAMM. The model and result are added as a line to the summary and the report
 
 [Water quality volume](../hydrology/water-quality-volume.md#calculating-the-wqv), 3.01. Developed open space (lawn) without at least {{ v('sqr_min_depth_in') }} of restored soil counts as
 {{ v('unrestored_open_space_impervious_pct') }} impervious. Natural cover and restored lawn count as pervious.
+The {{ v('unrestored_open_space_impervious_pct') }} rule is from ISWMM 3.01 (2019) and the IDALS design checklists
+([design values register](../reference/design-values.md)): open space with compacted soil, or too little organic
+matter to grow good vegetation without heavy watering, makes runoff even in small storms. The manual sets one
+share for all such lawn; it does not vary with soil group or how badly the soil is compacted.
 
 \[ I = \frac{100 \times \big(A_{imp} + \tfrac{ {{ v('unrestored_open_space_impervious_pct', 'value') }} }{100}\, A_{unrestored}\big)}{A} \qquad R_v = {{ v('rv_intercept', 'value') }} + {{ v('rv_slope', 'value') }}\, I \]
 
@@ -935,8 +938,8 @@ the receiving lawn, only when "the layout meets the limits" is ticked:
 \[ WQv_{held} = \min(WQv_{disc},\ V_{soil}) \qquad Rev_{held} = \min(WQv_{held},\ Rev_{disc}) \]
 
 with \(A_{disc}\) in sf. Disconnected roofs cannot be more than the area's roofs. The calculator credits roofs only
-(lead, 2026-12-16): driveways, walks, parking and streets are not counted as disconnected. On residential lots,
-driveways join the street drainage ([street runoff](#street-runoff)).
+(lead, 2026-12-16): driveways, walks, parking and streets are not counted as disconnected. Driveways stay in the
+WQv as pavement; they are not added to the street drainage.
 
 Limits shown in step 4 (all *proposed*): receiving slope {{ v('sqr_adjacent_max_slope_pct') }} or less; no more than
 {{ v('sd_disc_roof_max_sf_per_downspout') }} of roof per downspout, released at least
@@ -1111,19 +1114,17 @@ source and a part for the rest:
 \[ WQv_{source} = WQv \times \frac{100\, b\, A_{source}}{a A + 100\, b\, A_{eff}} \]
 
 where \(A_{eff}\) is the effective impervious area (ac); lawn and other pervious ground get the remainder. Sources:
-roofs (connected, disconnected), streets and driveways (streets plus the drives and walks of residential lots),
-parking and other pavement, and impervious area not split by type. 10-acre example:
-\(a A + 100 b A_{eff} = 0.5 + 0.9 \times 4.04 = 4.13\); streets and driveways
-\(18{,}751 \times 0.9 \times 2.06 / 4.13 = 8{,}400\) cf; connected roofs and disconnected roofs 3,094 cf each; lawn and
-other pervious ground 4,164 cf.
+roofs (connected, disconnected), streets, drives, walks and parking, and impervious area not split by type.
+10-acre example: \(a A + 100 b A_{eff} = 0.5 + 0.9 \times 4.04 = 4.13\); streets
+\(18{,}751 \times 0.9 \times 1.13 / 4.13 = 4{,}606\) cf; connected roofs and disconnected roofs 3,094 cf each; drives,
+walks and parking 3,793 cf; lawn and other pervious ground 4,164 cf.
 
 ### Street runoff { #street-runoff }
 
-Step 5. "Where does street runoff go?" adds a practice row for the street drainage: area = street right-of-way plus
-the drives and walks of residential lots, which slope to the street (*assumed*, lead 2026-12-16); impervious share =
-(paved street + those drives and walks) ÷ that area; volume = the WQv of that area. 10-acre example: 1.88 ac of
-right-of-way + 0.93 ac of drives and walks = 2.81 ac at 73%, \(R_v = 0.707\),
-\(0.707 \times 1.25 \times 2.81 \times 3{,}630 = 9{,}015\) cf.
+Step 5. "Where does street runoff go?" adds a practice row for the right-of-way: area = street
+right-of-way, impervious share = paved street ÷ right-of-way (60% with the defaults), volume = the WQv of that area.
+Driveways are not included (lead, 2026-12-16). 10-acre example: 1.88 ac at 60%, \(R_v = 0.59\),
+\(0.59 \times 1.25 \times 1.88 \times 3{,}630 = 5{,}033\) cf.
 
 !!! caution "Caution: minimum treatment"
 

@@ -284,7 +284,7 @@ outputs").
   Tc walk-throughs and clicks **Use this Tc** (29.3 and 14.6 min), fills the disconnection walk-through (27 lots from
   step 1, 4 downspouts, 50% to lawn, 27 driveways × 400 sf, 50 ft path, 20 ft width, limits ticked) and clicks **Use
   this estimate** (29,700 + 10,800 sf onto 1.24 ac), fills the reuse walk-through (4,400 sf, 1,200 gal, 6,000 sf at
-  1 in per week) and clicks it (160 cf), chooses curb-cut bioretention for street runoff and uses the street WQv as
+  1 in per week) and clicks it (160 cf), chooses bioretention for street runoff and uses the street WQv as
   its volume (4,498 cf), and adds bioretention in the common area (1 ac, 30%, 800 cf, does not keep water; a rain
   garden until 2026-12-11). It also answers the "Help me choose" helpers
   (`G.answerHelpers`; left closed). The development type helper is left blank: its lot rule (developed area ÷ lots,

@@ -518,7 +518,7 @@ TR55.Guided = {
         (multi ? ' aria-label="Restore all of ' + esc(G.areaLabel(areas[i], i)) + '"' : '') + '>All of it</button>';
     };
     var pcHint = 'Part of the developed area planted to natives instead of lawn' +
-      (multi || areas[0].dev === 'none' ? ' (or cropland in an area that is not developed)' : '') + '. Counts as meadow once established. ' + PROPOSED;
+      (multi || areas[0].dev === 'none' ? ' (or cropland in an area that is not developed)' : '') + '. Counts as meadow once established. ' + how('native-plantings', 'proposed');
     $('gd-sqr-merge').classList.toggle('single', !multi);
     if (!multi) {
       $('gd-sqr-areas').innerHTML = '<div class="gd-grid">' +

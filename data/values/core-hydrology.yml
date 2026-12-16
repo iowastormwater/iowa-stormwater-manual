@@ -182,6 +182,78 @@
   applies_to: ['4.3', '4.8', '3.4']
   source: 3.01; 2.05; 11 Table 11-2-1
 
+- id: cn_open_space_good_hsg_a
+  name: Curve number, open space (lawn) in good condition, HSG A
+  group: Curve numbers
+  value: 39
+  units: ''
+  status: adopted
+  applies_to: ['4.3']
+  source: TR-55 (1986) Table 2-2a
+
+- id: cn_open_space_good_hsg_b
+  name: Curve number, open space (lawn) in good condition, HSG B
+  group: Curve numbers
+  value: 61
+  units: ''
+  status: adopted
+  applies_to: ['4.3']
+  source: TR-55 (1986) Table 2-2a
+
+- id: cn_open_space_good_hsg_c
+  name: Curve number, open space (lawn) in good condition, HSG C
+  group: Curve numbers
+  value: 74
+  units: ''
+  status: adopted
+  applies_to: ['4.3']
+  source: TR-55 (1986) Table 2-2a
+
+- id: cn_open_space_good_hsg_d
+  name: Curve number, open space (lawn) in good condition, HSG D
+  group: Curve numbers
+  value: 80
+  units: ''
+  status: adopted
+  applies_to: ['4.3']
+  source: TR-55 (1986) Table 2-2a
+
+- id: cn_open_space_poor_hsg_a
+  name: Curve number, open space (lawn) in poor condition (compacted), HSG A
+  group: Curve numbers
+  value: 68
+  units: ''
+  status: adopted
+  applies_to: ['4.3']
+  source: TR-55 (1986) Table 2-2a
+
+- id: cn_open_space_poor_hsg_b
+  name: Curve number, open space (lawn) in poor condition (compacted), HSG B
+  group: Curve numbers
+  value: 79
+  units: ''
+  status: adopted
+  applies_to: ['4.3']
+  source: TR-55 (1986) Table 2-2a
+
+- id: cn_open_space_poor_hsg_c
+  name: Curve number, open space (lawn) in poor condition (compacted), HSG C
+  group: Curve numbers
+  value: 86
+  units: ''
+  status: adopted
+  applies_to: ['4.3']
+  source: TR-55 (1986) Table 2-2a
+
+- id: cn_open_space_poor_hsg_d
+  name: Curve number, open space (lawn) in poor condition (compacted), HSG D
+  group: Curve numbers
+  value: 89
+  units: ''
+  status: adopted
+  applies_to: ['4.3']
+  source: TR-55 (1986) Table 2-2a
+
 - id: cn_meadow_hsg_c
   name: Curve number, meadow in good condition (natural condition), HSG C
   group: Curve numbers

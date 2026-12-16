@@ -29,7 +29,7 @@
       { key: 'woods', label: wLabel, ac: m.woods, tip: 'Woods kept out of grading stay pervious instead of becoming lawn. Timber stand improvement lowers the curve number for larger storms.', anchor: 'natural-areas' },
       { key: 'prairie', label: 'Prairie or meadow preserved', ac: m.prairie, tip: 'Prairie kept out of grading stays pervious instead of becoming lawn.', anchor: 'natural-areas' },
       { key: 'buffer', label: 'Stream buffer preserved', ac: m.buffer, tip: 'Buffer kept out of grading stays pervious instead of becoming lawn.', anchor: 'natural-areas' },
-      { key: 'pc', label: 'Converted to native prairie', ac: m.pc, tip: 'Lawn converted to prairie counts as pervious.', anchor: 'natural-areas' }
+      { key: 'pc', label: 'Converted to native prairie', ac: m.pc, tip: 'Counts as pervious instead of lawn that is not restored (counted as partly impervious); lower curve number in larger storms.', anchor: 'native-plantings' }
     ].filter(function (x) { return x.ac > 0; });
   };
   /** Split total T among the measures by area; rounding goes to the largest so the lines add up. */

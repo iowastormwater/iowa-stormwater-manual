@@ -49,6 +49,13 @@ Updated at the end of every session.
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
 
+## 2026-12-16: native plantings method written out
+
+- Lead could not follow the native plant credit. Methods page: "Natural areas and woods" rewritten as two numbered
+  parts; new "Native plantings (prairie conversion)" section with the per-acre WQv and Rev arithmetic (2,042 and
+  1,724 cf per acre), the curve number table and a runoff comparison for the example. Register: TR-55 open space CNs
+  (good, poor; A-D). Step 2 field and step 6 line link to it.
+
 ## 2026-12-15: method links land on the explanation
 
 - Each practice row has "How it is credited" next to "Manual page", linking to that type's explanation on the

@@ -129,11 +129,71 @@ Roofs and pavement are CN {{ v('cn_impervious', 'value') }}. Lawn is TR-55 open 
 
 ### Natural areas and woods { #natural-areas }
 
-Natural areas kept out of grading count as 0% impervious in the WQv and Rev (*proposed*). Kept prairie and stream
-buffer, and prairie conversion, are TR-55 meadow (HSG B: {{ v('cn_meadow_hsg_b', 'value') }}). Woods use the
-condition chosen in step 2 (HSG B: poor 66, fair {{ v('sd_cn_woods_fair_hsg_b', 'value') }}, good
-{{ v('sd_cn_woods_good_hsg_b', 'value') }}); with timber stand improvement, the woods use the good-condition CN
-after development ([natural areas](../site-design/natural-areas.md#curve-numbers-for-larger-storms), *proposed*).
+Woods, prairie and stream buffer kept out of grading earn credit two ways (*proposed*; conditions on
+[Natural areas](../site-design/natural-areas.md#conditions-to-earn-the-credit)):
+
+1. **Water quality and recharge volume:** they count as 0% impervious, where the conventional development would have
+   graded them to lawn that counts as {{ v('unrestored_open_space_impervious_pct') }} impervious. The arithmetic is the
+   same as for native plantings, below.
+2. **Larger storms:** they keep a lower curve number. Kept prairie and stream buffer use TR-55 meadow in good
+   condition. Woods use the condition chosen in step 2 (HSG B: poor {{ v('sd_cn_woods_poor_hsg_b', 'value') }}, fair
+   {{ v('sd_cn_woods_fair_hsg_b', 'value') }}, good {{ v('sd_cn_woods_good_hsg_b', 'value') }}); with timber stand
+   improvement, the woods use the good condition after development
+   ([natural areas](../site-design/natural-areas.md#curve-numbers-for-larger-storms)).
+
+### Native plantings (prairie conversion) { #native-plantings }
+
+*Proposed credit.* Step 2, "Turf or cropland converted to native prairie (ac)", is the part of the developed area
+planted to native prairie or meadow instead of lawn. It earns credit two ways.
+
+**1. Water quality volume and recharge volume.** The planting counts as pervious (0% impervious). Without it, the
+same area would be lawn that is not restored, which ISWMM counts as {{ v('unrestored_open_space_impervious_pct') }}
+impervious. So each acre of planting takes half an acre off the effective impervious area.
+
+\[ \Delta A_{imp} = A_{native} \times \tfrac{ {{ v('unrestored_open_space_impervious_pct', 'value') }} }{100} \]
+
+The WQv runoff coefficient is \(R_v = {{ v('rv_intercept', 'value') }} + {{ v('rv_slope', 'value') }}\,I\) (I in
+percent), so one acre of impervious area carries \({{ v('rv_slope', 'value') }} \times 100 = 0.9\) in of runoff per
+inch of rain. The reductions are:
+
+\[ \Delta WQv = 0.9 \times {{ v('wq_rainfall_in', 'value') }}\ \text{in} \times \Delta A_{imp}\ (\text{ac}) \times 3{,}630\ \tfrac{\text{cf}}{\text{ac·in}}
+\qquad \Delta Rev = {{ v('rev_impervious_factor', 'value') }} \times {{ v('rev_depth_in', 'value') }}\ \text{in} \times \Delta A_{imp} \times 3{,}630 \]
+
+| Per acre of native planting | Value |
+| --- | --: |
+| Effective impervious area removed | 0.5 ac |
+| WQv: 0.9 × 1.25 in × 0.5 ac × 3,630 | 2,042 cf |
+| Rev: 0.95 × 1 in × 0.5 ac × 3,630 | 1,724 cf |
+
+10-acre example, 0.40 ac of planting in the homes area: WQv 2,042 × 0.40 = 817 cf and Rev 1,724 × 0.40 = 690 cf.
+These are the "Converted to native prairie" lines in step 6. A planting in an area that is not developed (the creek
+corridor) earns nothing here, because that area is the same in every scenario.
+
+Restored lawn also counts as pervious, so for these two volumes a planting earns the same as soil quality restoration
+on the same area. The difference is in larger storms.
+
+**2. Larger storms (curve number).** The planting uses TR-55 meadow in good condition:
+
+| Cover | A | B | C | D |
+| --- | --: | --: | --: | --: |
+| Native planting (meadow, good) | {{ v('cn_meadow_hsg_a', 'value') }} | {{ v('cn_meadow_hsg_b', 'value') }} | {{ v('cn_meadow_hsg_c', 'value') }} | {{ v('cn_meadow_hsg_d', 'value') }} |
+| Restored lawn (open space, good) | {{ v('cn_open_space_good_hsg_a', 'value') }} | {{ v('cn_open_space_good_hsg_b', 'value') }} | {{ v('cn_open_space_good_hsg_c', 'value') }} | {{ v('cn_open_space_good_hsg_d', 'value') }} |
+| Lawn not restored (open space, poor) | {{ v('cn_open_space_poor_hsg_a', 'value') }} | {{ v('cn_open_space_poor_hsg_b', 'value') }} | {{ v('cn_open_space_poor_hsg_c', 'value') }} | {{ v('cn_open_space_poor_hsg_d', 'value') }} |
+
+The calculator weights these by area into the site curve number, then runs the storms ([runoff](#runoff)). To see
+the size of the effect, runoff from the 0.40 ac on its own (soil group B, \(Q = (P - 0.2S)^2 / (P + 0.8S)\),
+\(S = 1000/CN - 10\)):
+
+| Storm | Lawn not restored (79) | Restored lawn (61) | Native planting (58) | Planting vs lawn not restored |
+| --- | --: | --: | --: | --: |
+| 1-year, 2.66 in | 0.95 in | 0.25 in | 0.17 in | 1,122 cf less |
+| 10-year, 4.36 in | 2.26 in | 1.00 in | 0.84 in | 2,068 cf less |
+
+That lower runoff carries into the channel protection volume, the peak flows and the detention estimate.
+
+**What the credit needs:** the seed mix and seeding dates on the plans, native cover established by the end of the
+third growing season, and no mowing as turf or conversion back to lawn (construction and long-term checklist;
+[Natural areas](../site-design/natural-areas.md#restoring-prairie-and-meadow)).
 
 ### Existing wetlands { #wetlands }
 

@@ -73,9 +73,8 @@ each step and result. "Clear" empties the form.
    the Assumptions tab.
 5. **Treat what's left:** remaining WQv and Rev, the WQv by source (roofs, streets, drives, walks and
    parking, lawn), approximate practice sizes, and the practices table. Street runoff goes straight to
-   the storm sewer; "Where does street runoff go?" adds a
-   practice row for the street drainage (bioretention or tree trenches, a downstream basin, or swales) or records that it is not treated
-   on site. A rain garden is a practice homeowners and businesses usually add on their own lot after
+   the storm sewer. "Add a practice for the street right-of-way" adds a practice row with the right-of-way area,
+   its paved share and its WQv as the volume; change the practice type in the row. A rain garden is a practice homeowners and businesses usually add on their own lot after
    development; developers rarely build them, and they are not for street runoff. Each practice row asks for the
    pretreatment ahead of it. "Design details" under each practice takes the footprint, storage depth, underdrain,
    infiltration rate and its source, drawdown time and who maintains it, for the report and the checklist

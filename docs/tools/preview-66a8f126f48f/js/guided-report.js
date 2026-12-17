@@ -262,12 +262,12 @@
     D.practices.forEach(function (p, i) { if (p.note) D.warnings.push('Practice ' + (i + 1) + ' (' + p.type + '): ' + p.note + '.'); });
     if (dsc && !dsc.meetsLimits) D.warnings.push('Disconnection not credited: the layout limits are not confirmed.');
     D.sources = G.wqvBySource({ built: out.built, design: { acct: des.acct } });
-    var sd = $('gd-street-dest');
+    var stTr = G.streetRow ? G.streetRow() : null;
     if (D.sources.rowAc > 0) {
       m('Streets', 'Street right-of-way', D.sources.rowAc, 'ac', inp.streetSharePct + '% of residential lot areas (assumed)');
       m('Streets', 'Street pavement', D.sources.streetPaveAc, 'ac', inp.streetPavedPct + '% of the right-of-way (assumed)');
-      m('Streets', 'Street runoff goes to', sd && sd.value ? sd.options[sd.selectedIndex].textContent : 'not chosen', '');
-      if (sd && sd.value === 'none') D.warnings.push('Street runoff is not treated on this site; its WQv stays in the total still to treat.');
+      m('Streets', 'Practice for the street right-of-way', stTr ? 'Practice ' + (Array.prototype.indexOf.call(stTr.parentNode.children, stTr) + 1) + ': ' +
+        TR55.practiceType(stTr.querySelector('.pr-type').value).label : 'none entered', '');
     }
     var needC = conv.savings.practiceNeedWith, needD = des.savings.practiceNeedWith;
     D.headline = { wqvConv: conv.acct.wqvRequired, wqvDesign: des.acct.wqvRequired, needConv: needC, needDesign: needD,

@@ -77,6 +77,9 @@ Updated at the end of every session.
 - Lead: each step 5 practice asks for the pretreatment ahead of it (list, Other typed in, or None needed), shown in the
   row (not in Design details); blank gives a note in step 5 and the report. Not asked of pretreatment rows, rain barrels
   or lot practices; a pretreatment row draining to the practice counts. Example: sump (street row), forebay (common area).
+- 2026-12-17, lead: the street runoff drop-down is replaced by "Add a practice for the street right-of-way (x ac, y%
+  paved)": adds a bioretention row with the right-of-way's WQv as volume; type is changed in the row; button hides
+  while the row exists. Report lists the practice for the right-of-way.
 - Tests: 237/237.
 
 ## 2026-12-16: native plantings method written out

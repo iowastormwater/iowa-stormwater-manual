@@ -3591,7 +3591,7 @@ TR55.UI.guidedLinkValidation = function (check, results, C) {
       var stVol = Math.round(TR55.WQ.wqvCf(1.88, 60));
       var prRows = document.querySelectorAll('#practices-gd tbody tr');
       results.push({ name: 'Load example: street runoff (1.88 ac right-of-way, 60% paved) to bioretention, volume = its WQv (' + TR55.UI.formatNum(stVol) + ' cf), plus bioretention in the common area (800 cf, does not keep water)',
-        pass: $('gd-street-dest').value === 'curbcut' && !!st && st.querySelector('.pr-type').value === 'bioretention' &&
+        pass: $('gd-street-add').hidden && !!st && st.querySelector('.pr-type').value === 'bioretention' &&
           parseFloat(st.querySelector('.pr-vol').value) === stVol && prRows.length === 2 && prRows[1].querySelector('.pr-type').value === 'bioretention' &&
           prRows[1].querySelector('.pr-retains').value === 'no' && prRows[1].querySelector('.pr-vol').value === '800',
         actual: st ? parseFloat(st.querySelector('.pr-vol').value) : 0, expected: stVol });
@@ -3606,7 +3606,7 @@ TR55.UI.guidedLinkValidation = function (check, results, C) {
         actual: warnsShown.length + chooseLeft.length, expected: 0 });
       // Clear empties what the example filled, walk-throughs and helper answers included.
       G.clear();
-      var leftover = ['gd-tcw-pre-sl', 'gd-tcw-post-cl', 'gd-tc-pre', 'gd-disc-sf', 'gd-street-dest']
+      var leftover = ['gd-tcw-pre-sl', 'gd-tcw-post-cl', 'gd-tc-pre', 'gd-disc-sf']
         .filter(function (id) { return $(id).value !== ''; });
       var radiosOn = document.querySelectorAll('#tab-guided .gd-choose input[type=radio]:checked').length;
       results.push({ name: 'Clear after Load example: walk-throughs, street choice, practices and helper answers emptied' +
@@ -3703,20 +3703,20 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     var sum = src.rows.reduce(function (t, x) { return t + x.cf; }, 0);
     check('WQv by source (roofs, streets, drives, lawn, disconnected) adds up to the WQv', sum, src.total, 1e-9);
     var before2 = G._last.acc.design.acct.stillNeeded;
-    $('gd-street-dest').value = 'curbcut'; $('gd-street-dest').dispatchEvent(new Event('change', { bubbles: true }));
+    var addLbl = $('gd-street-add').textContent;
+    $('gd-street-add').click();
     var tr = G.streetRow();
     var rowOk = !!tr && tr.querySelector('.pr-type').value === 'bioretention' && Math.abs(parseFloat(tr.querySelector('.pr-area').value) - 2) < 1e-9 &&
-      parseFloat(tr.querySelector('.pr-imp').value) === 60;
-    G.useStreetVolume();
+      parseFloat(tr.querySelector('.pr-imp').value) === 60 && /2\.00 ac, 60% paved/.test(addLbl) && $('gd-street-add').hidden;
     var sw = TR55.WQ.wqvCf(2, 60);
     var pr = G._last.acc.design.acct.practices.filter(function (r) { return r.type === 'bioretention'; })[0];
-    results.push({ name: 'Street runoff to bioretention: adds a row draining the 2 ac street right-of-way (60% paved; driveways are not included); its volume (' +
+    results.push({ name: 'Street practice button: adds a row draining the 2 ac street right-of-way (60% paved; driveways are not included) with its volume (' +
       TR55.UI.formatNum(sw, 0) + ' cf) is credited and the WQv still to treat drops by that much',
       pass: rowOk && !!pr && Math.abs(pr.treated - sw) < 1 && Math.abs(before2 - G._last.acc.design.acct.stillNeeded - sw) < 1,
       actual: pr ? pr.treated : 0, expected: sw });
-    $('gd-street-dest').value = 'none'; $('gd-street-dest').dispatchEvent(new Event('change', { bubbles: true }));
-    results.push({ name: 'Street runoff "Not treated on this site" removes the street row and says the street WQv stays in the total',
-      pass: !G.streetRow() && /not treated on this site/.test($('gd-street-out').textContent), actual: 0, expected: 0 });
+    tr.querySelector('.btn-remove').click(); G.update();
+    results.push({ name: 'Removing the street row brings the button back',
+      pass: !G.streetRow() && !$('gd-street-add').hidden, actual: 0, expected: 0 });
 
     // City preset (Coralville Ch. 159): pre-development = meadow in good condition; peak cap = 5-yr meadow peak.
     var JZ = TR55.Jurisdictions, rain = { '1-yr': 2.67, '5-yr': 3.7, '10-yr': 4.46, '100-yr': 7.2 };
@@ -3820,10 +3820,9 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
         Math.abs(wp.rows[1].treated - Math.min(3000, wp.rows[1].wqv)) < 1e-6 && wp.rows[0].wqv > 1500,
       actual: wp.rows[0].treated, expected: 1500 });
     // Rain gardens are a homeowner practice, never suggested for street runoff (lead, 2026-12-11).
-    var stTypes = Object.keys(G.STREET_DEST).map(function (k) { return G.STREET_DEST[k]; });
     var rgHint = TR55.practiceType('rain-garden').hint || '';
-    results.push({ name: 'Street runoff choices add bioretention, a wet pond or a bioswale, never a rain garden; the rain garden type says owners add it after development and developers rarely build it',
-      pass: stTypes.indexOf('rain-garden') < 0 && /after development/.test(rgHint) && /rarely built by developers/.test(rgHint) && !/common area/.test(rgHint),
+    results.push({ name: 'The street practice starts as bioretention, never a rain garden; the rain garden type says owners add it after development and developers rarely build it',
+      pass: !!G.addStreetPractice && /after development/.test(rgHint) && /rarely built by developers/.test(rgHint) && !/common area/.test(rgHint),
       actual: 0, expected: 0 });
 
     // Practices the developer builds on lots (step 5, proposed), on the 10-acre example: 30 lots with 2,200 sf of roof

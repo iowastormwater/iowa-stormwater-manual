@@ -177,8 +177,7 @@ must treat it.
 
 | Entry | Value | Why |
 | --- | --- | --- |
-| Street runoff goes to | Bioretention or tree trenches along the street | Bioretention cells in the terrace, with a sump ahead of each for winter sand |
-| Practice 1: bioretention | 1.88 ac at 60% impervious, 5,033 cf, does not keep water; pretreatment ahead of it: sump or catch basin insert | Added by the street choice. "Use 5,033 cf as the volume" set the volume to the WQv of the right-of-way |
+| Practice 1: bioretention | 1.88 ac at 60% impervious, 5,033 cf, does not keep water; pretreatment ahead of it: sump or catch basin insert | Added by "Add a practice for the street right-of-way", with the WQv of the right-of-way as its volume. Bioretention cells in the terrace, with a sump ahead of each for winter sand |
 | Practice 2: bioretention | 1.0 ac at 30% impervious, 800 cf, does not keep water; pretreatment ahead of it: forebay | In the common area (HOA land); takes front yards and front roofs of nearby lots. Bioretention, since developers rarely build rain gardens; owners add those later |
 
 The street practice's own WQv (5,033 cf) is larger than the streets' share above (4,606 cf). The practice drains the
@@ -294,8 +293,8 @@ infiltrate or hold for 24 hours, about 54,500 cf of detention, and an overflow r
 - the site areas table: area, soil group, land cover today, development type, impervious area, roofs, streets,
   drives, lots, lawn, natural areas kept, restored area and prairie conversion for each site area (here, Homes);
 - site design measures: natural areas and woods condition, restoration depth and organic matter, trees and their
-  credit, disconnection with the WQv held in the soil, and the street right-of-way and where its
-  runoff goes;
+  credit, disconnection with the WQv held in the soil, and the street right-of-way and the practice
+  that takes its runoff;
 - the practices table with the volume credited to each;
 - methods in use and assumed values, each marked default or changed. The walk-through entries typed for this site
   (50 ft flow path, 20 ft width) are not assumed values, so the list still shows the defaults (25 ft, 10 ft);

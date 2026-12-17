@@ -142,7 +142,7 @@ TR55.Guided = {
     $('gd-add-practice').addEventListener('click', function () { TR55.UI.addPractice('gd'); G.update(); });
     $('gd-add-suggested').addEventListener('click', G.addSuggested);
     $('gd-lot-add').addEventListener('click', function () { G.addLotPractices(); });
-    $('gd-street-dest').addEventListener('change', function (ev) { ev.stopPropagation(); G.setStreetDest($('gd-street-dest').value); });
+    $('gd-street-add').addEventListener('click', function () { G.addStreetPractice(); });
     $('gd-change-methods').addEventListener('click', function () {
       document.querySelector('[data-tab="tab-input"]').click();
       var mc = $('methods-container');
@@ -226,7 +226,7 @@ TR55.Guided = {
     ],
     woodsCond: 'Fair', tsi: true, sqrDepth: '8+ in', sqrMethod: '4', sqrOk: true, om: 5,
     newDecid: 30, newEver: 10, sizeDecid: 'mlarge', sizeEver: 'medium', preservedTrees: 6,
-    discArea: 0, streetDest: 'curbcut',
+    discArea: 0,
     // Walk-through inputs (ids without the gd-tcw-pre-, gd-tcw-post- and gd-de- prefixes).
     walks: {
       tcPre: { sn: '0.17', sl: 100, ss: 1.5, hp: '0', hl: 900, hs: 1, cl: 600, cs: 0.5, cn: 0.05, cr: 0.5 },
@@ -324,7 +324,6 @@ TR55.Guided = {
     $('gd-tree-ever-size').value = o.sizeEver || 'medium';
     setBox('gd-disc-sf', o.discRoofSf); setBox('gd-disc-recv', o.discRecvAc);
     $('gd-disc-ok').checked = o.discOk !== false;
-    $('gd-street-dest').value = o.streetDest || '';
     setBox('gd-roof-lot', o.roofSfPerLot);
     if (o.roofLotUser) $('gd-roof-lot').dataset.user = '1'; else delete $('gd-roof-lot').dataset.user;
     var tb = document.querySelector('#practices-gd tbody');
@@ -366,7 +365,6 @@ TR55.Guided = {
       return a;
     });
     o.county = $('gd-county').value;
-    o.streetDest = $('gd-street-dest').value;
     o.om = parseInt($('gd-om').value, 10);
     o.roofLotUser = $('gd-roof-lot').dataset.user === '1';
     o.roofSfPerLot = o.roofLotUser ? num('gd-roof-lot') : 0;
@@ -393,7 +391,7 @@ TR55.Guided = {
   G.loadExample = function (opts) {
     var E = G.EXAMPLE, W = E.walks;
     var base = {};
-    for (var k in E) if (['walks', 'helpers', 'morePractices', 'streetDest', 'streetPretreat'].indexOf(k) < 0) base[k] = E[k];
+    for (var k in E) if (['walks', 'helpers', 'morePractices', 'streetPretreat'].indexOf(k) < 0) base[k] = E[k];
     G.fill(base, { resetWalks: true, quiet: opts && opts.quiet });
     // Step 1: both time of concentration walk-throughs, then "Use this Tc".
     [['pre', W.tcPre], ['post', W.tcPost]].forEach(function (x) {
@@ -408,9 +406,7 @@ TR55.Guided = {
     $('gd-de-box').open = true;
     G.useDiscHelp();
     // Step 5: street runoff to bioretention sized with the street WQv, then one more practice.
-    $('gd-street-dest').value = E.streetDest;
-    G.setStreetDest(E.streetDest);
-    G.useStreetVolume();
+    G.addStreetPractice();
     var stRow = G.streetRow();
     if (stRow && E.streetPretreat) { stRow.querySelector('.prd-pre').value = E.streetPretreat; TR55.UI.syncPretreat(stRow); }
     (E.morePractices || []).forEach(function (p) { TR55.UI.addPractice('gd', p); });
@@ -1608,27 +1604,19 @@ TR55.Guided = {
   };
 
   // Street runoff: practice types for each choice in step 5.
-  G.STREET_DEST = { curbcut: 'bioretention', basin: 'wet-pond', swale: 'bioswale' };
   G.streetRow = function () { return document.querySelector('#practices-gd tbody tr[data-street="1"]'); };
 
-  /** Add, change or remove the Practices row for street drainage (step 5 choice). */
-  G.setStreetDest = function (v) {
-    var tr = G.streetRow();
+  /** Add a Practices row for the street right-of-way (area and paved share from step 1, volume = its WQv).
+   *  The practice type starts as bioretention; the user changes it in the row (lead, 2026-12-17: no drop-down). */
+  G.addStreetPractice = function () {
     var src = G.wqvBySource(G._last.acc);
-    if (v === 'none' || v === '') {
-      if (v === 'none' && tr) { tr.remove(); TR55.UI.refreshPracticeRows('gd'); }
-    } else if (G.STREET_DEST[v] && src.rowAc > 0) {
-      if (tr) {
-        var sel = tr.querySelector('.pr-type');
-        sel.value = G.STREET_DEST[v];
-        sel.dispatchEvent(new Event('change'));
-      } else {
-        tr = TR55.UI.addPractice('gd', { type: G.STREET_DEST[v], area: +src.rowAc.toFixed(2),
-          impPct: Math.round(src.streetPaveAc / src.rowAc * 100), retains: false });
-        if (tr) { tr.dataset.street = '1'; TR55.UI.refreshPracticeRows('gd'); }
-      }
-    }
-    G.update();
+    if (G.streetRow() || !(src.rowAc > 0)) return;
+    var tr = TR55.UI.addPractice('gd', { type: 'bioretention', area: +src.rowAc.toFixed(2),
+      impPct: Math.round(src.streetPaveAc / src.rowAc * 100), retains: false });
+    if (!tr) return;
+    tr.dataset.street = '1';
+    TR55.UI.refreshPracticeRows('gd');
+    G.useStreetVolume();
   };
 
   /** Fill the street practice's volume with the WQv of the street drainage. */
@@ -1664,17 +1652,18 @@ TR55.Guided = {
     $('gd-street-line').innerHTML = 'Streets make about <strong>' + f(S.streetsCf) + ' cf</strong> (' + f(S.total > 0 ? S.streetsCf / S.total * 100 : 0) +
       '%) of this design&rsquo;s WQv. Street runoff goes straight to the storm sewer, so a practice that receives it must treat it.' +
       (left > 0.5 ? ' About <strong>' + f(left) + ' cf</strong> of the WQv still to treat is street runoff.' : '') + how('street-runoff', 'assumed');
-    var v = $('gd-street-dest').value, html = '';
-    if (v === 'none') {
-      html = '<p class="practice-warn">Street runoff is not treated on this site: its ' + f(S.streetsCf) + ' cf stays in the WQv still to treat.</p>';
-    } else if (v && tr) {
+    var html = '';
+    var add = $('gd-street-add');
+    add.hidden = !!tr;
+    add.textContent = 'Add a practice for the street right-of-way (' + f(S.rowAc, 2) + ' ac, ' + f(S.rowAc > 0 ? S.streetPaveAc / S.rowAc * 100 : 0) + '% paved)';
+    if (tr) {
       var area = parseFloat(tr.querySelector('.pr-area').value) || 0, imp = parseFloat(tr.querySelector('.pr-imp').value) || 0;
       if (tr.querySelector('.pr-type').value === 'rain-garden') {
         html += '<p class="practice-warn">A rain garden is a practice owners usually add on their own lot after development, not for street runoff. ' +
           'Choose another practice type for the street row.</p>';
       }
       var sw = TR55.WQ.wqvCf(area, imp);
-      html += '<p class="gd-live">Practice row ' + (Array.prototype.indexOf.call(tr.parentNode.children, tr) + 1) + ' takes the street drainage: ' +
+      html += '<p class="gd-live">Practice ' + (Array.prototype.indexOf.call(tr.parentNode.children, tr) + 1) + ' takes the street drainage: ' +
         f(area, 2) + ' ac of right-of-way, ' + f(imp) + '% paved. Credited: <strong>' + f(credited) + ' cf</strong>.</p>' +
         '<details class="gd-help"><summary>Help me calculate this<span class="sr-only"> (street practice volume)</span></summary><div class="gd-help-body">' +
         '<p>The WQv of the street drainage is ' + f(sw) + ' cf (' + f(area, 2) + ' ac at ' + f(imp) + '% impervious). A practice that provides at least ' +
@@ -1683,8 +1672,6 @@ TR55.Guided = {
         '<p class="hint">Add pretreatment ahead of it for winter sand and salt. ' +
         '<a href="../../planning/principles/winter/" target="_top">Winter operations and low-salt design</a> &middot; ' +
         '<a href="../../pretreatment/" target="_top">Pretreatment</a></p>';
-    } else if (v) {
-      html = '<p class="hint">The street row was removed from the Practices table. Choose again to add it back.</p>';
     }
     var wasOpen = !!document.querySelector('#gd-street-out details[open]');
     $('gd-street-out').innerHTML = html;

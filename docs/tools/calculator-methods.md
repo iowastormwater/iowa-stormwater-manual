@@ -1128,8 +1128,9 @@ walks and parking 3,793 cf; lawn and other pervious ground 4,164 cf.
 
 ### Street runoff { #street-runoff }
 
-Step 5. "Where does street runoff go?" adds a practice row for the right-of-way: area = street
-right-of-way, impervious share = paved street ÷ right-of-way (60% with the defaults), volume = the WQv of that area.
+Step 5. "Add a practice for the street right-of-way" adds a practice row: area = street right-of-way, impervious
+share = paved street ÷ right-of-way (60% with the defaults), volume = the WQv of that area, type bioretention (changed
+in the row).
 Driveways are not included (lead, 2026-12-16). 10-acre example: 1.88 ac at 60%, \(R_v = 0.59\),
 \(0.59 \times 1.25 \times 1.88 \times 3{,}630 = 5{,}033\) cf.
 

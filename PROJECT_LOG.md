@@ -116,6 +116,8 @@ Updated at the end of every session.
   practices must treat ..." in place of "After site design".
 - Step 5 and the ledger tip explain briefly why keeping the full Rev meets the WQv, linking USC #rules; USC page adds
   a proposed-addition sentence with the reasoning.
+- Lead: example practices have no underdrains (both bioretention cells keep water). Rev still to keep 2,367 cf,
+  channel protection 14,912 cf, detention 2- to 10-yr 27,800 cf (16,600 required); WQv still to treat 5,893 cf.
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

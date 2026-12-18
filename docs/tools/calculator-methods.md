@@ -425,8 +425,8 @@ No storage is needed when \(q_i \le q_o\). MSE3 and MSE4 have no published coeff
 
 Example (10-acre, this design, 10-year, natural condition): \(r = 5.94 / 23.61 = 0.252\);
 \(V_s/V_r = 0.683 - 1.43(0.252) + 1.64(0.252)^2 - 0.804(0.252)^3 = 0.414\);
-\(0.414 \times 71{,}605 = 29{,}650\) cf; \(\times 1.15 = 34{,}100\) cf; less 493 cf of tree credit, rounded:
-33,600 cf. Conventional: 56,700 cf. The largest storage over the 2- to 100-year storms is the estimate shown
+\(0.414 \times 71{,}605 = 29{,}650\) cf; \(\times 1.15 = 34{,}100\) cf; less 493 cf of tree credit and the 5,833 cf kept by
+the two bioretention cells (no underdrains), rounded: 27,800 cf. Conventional: 56,700 cf. The largest storage over the 2- to 100-year storms is the estimate shown
 (54,500 cf, the 100-year storm, with no tree credit).
 
 !!! note "Detention constant: 0.683"
@@ -660,9 +660,9 @@ remains. For the 10-acre example:
 | Converted to native prairie, 0.40 ac | 817 | Converted to native prairie | 690 |
 | Disconnection: downspouts directed to restored soil | 6,531 | Disconnection | 5,225 |
 | Trees | 493 | Trees | 493 |
-| Bioretention along the streets | 5,033 | Practices that keep water | 0 |
-| Bioretention in the common area | 800 | | |
-| **Remaining to treat** | **5,893** | **Remaining to keep** | **8,200** |
+| Bioretention along the streets | 5,033 | Bioretention along the streets (no underdrain) | 5,033 |
+| Bioretention in the common area | 800 | Bioretention in the common area (no underdrain) | 800 |
+| **Remaining to treat** | **5,893** | **Remaining to keep** | **2,367** |
 
 The site design reduction (29,981 − 18,751 = 11,230 cf of WQv) is split among the measures by the lawn area each
 turns pervious, because WQv (\(P \times R_v \times A\), with \(R_v\) linear in impervious percent) and Rev
@@ -683,17 +683,17 @@ Required (conventional 1-year runoff), reduced by site design, soaked in or reus
 | \(V_{1yr,conv} - V_{1yr,design}\) | less 1-year runoff from the lower curve number (restored soil, woods preserved, prairie) | 21,620 cf |
 | \(V_{trees}\) | tree interception (the [tree credit](#trees)) | 493 cf |
 | \(V_{soil,disc}\) | WQv held in restored soil from roofs directed onto it ([disconnection](#soil-storage-routed)), only when the layout meets the limits | 6,531 cf |
-| \(V_{kept}\) | volume kept by practices that soak in or reuse water | 0 cf |
+| \(V_{kept}\) | volume kept by practices that soak in or reuse water (the two bioretention cells) | 5,833 cf |
 
 The tree and soil storage terms are *proposed* (lead, 2026-12-15) and can be turned off on the Assumptions tab
 ("Channel protection: count tree and disconnection storage"). The soil storage is computed for the
 {{ v('wq_rainfall_in') }} water quality storm, so counting it in the larger 1-year storm is conservative. For the example
-the remaining volume is 49,389 − 21,620 − 493 − 6,531 − 0 = 20,745 cf (27,770 cf with the switch off). The same
+the remaining volume is 49,389 − 21,620 − 493 − 6,531 − 5,833 = 14,912 cf (21,937 cf with the switch off). The same
 remaining volume is used in the needs list and the city check.
 
 **Peak flows and detention:** for the 2- to 10-year and 25- to 100-year storms (governing storm of each group, each
 outlet): allowable release, detention required (conventional), reduced by site design and practices, remaining,
-and the basin result. For the example: 56,700 − 23,100 = 33,600 cf and 78,600 − 24,100 = 54,500 cf. The
+and the basin result. For the example: 56,700 − 28,900 = 27,800 cf and 78,600 − 24,100 = 54,500 cf. The
 overflow line gives the 100- and 500-year peaks.
 
 The spreadsheet lists the same lines; the earlier status table ("Where this design stands", below) stays in the
@@ -1315,7 +1315,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the tree credit on detention storage through the 50-year storm and none in the 100-year;
 - the practice design details: footprint × depth, the minimum rate, the drawdown estimate, the checklist rows and
   the report table, and the entries kept on save and reload;
-- channel protection with the tree and disconnection storage switch on (20,745 cf) and off (27,770 cf);
+- channel protection with the tree and disconnection storage switch on (14,912 cf) and off (21,937 cf);
 - requirement summaries: the WQv and Rev lines add up to the totals and the example's figures;
 - disturbed soils: group C not restored, B restored, the report mark and the checklist row;
 - where the outlet drains: the site share and the 10% point, guidance by type, the impaired water note;

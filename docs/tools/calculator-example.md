@@ -177,18 +177,18 @@ must treat it.
 
 | Entry | Value | Why |
 | --- | --- | --- |
-| Practice 1: bioretention | 1.88 ac at 60% impervious, 5,033 cf, does not keep water; pretreatment ahead of it: sump or catch basin insert | Added by "Add a practice for the street right-of-way", with the WQv of the right-of-way as its volume. Bioretention cells in the terrace, with a sump ahead of each for winter sand |
-| Practice 2: bioretention | 1.0 ac at 30% impervious, 800 cf, does not keep water; pretreatment ahead of it: forebay | In the common area (HOA land); takes front yards and front roofs of nearby lots. Bioretention, since developers rarely build rain gardens; owners add those later |
+| Practice 1: bioretention | 1.88 ac at 60% impervious, 5,033 cf, no underdrain, so it keeps water; pretreatment ahead of it: sump or catch basin insert | Added by "Add a practice for the street right-of-way", with the WQv of the right-of-way as its volume. Bioretention cells in the terrace, with a sump ahead of each for winter sand |
+| Practice 2: bioretention | 1.0 ac at 30% impervious, 800 cf, no underdrain, so it keeps water; pretreatment ahead of it: forebay | In the common area (HOA land); takes front yards and front roofs of nearby lots. Bioretention, since developers rarely build rain gardens; owners add those later |
 
 The street practice's own WQv (5,033 cf) is larger than the streets' share above (4,606 cf). The practice drains the
 whole right-of-way, grass terrace included, and its WQv uses the runoff coefficient of that area. The common-area
 cell provides 55% of its 1,452 cf WQv, more than the {{ v('treatment_min_pct_wqv') }} minimum, so no note appears.
 
 **What the calculator shows.** Practices treat 5,833 cf (5,033 cf of street bioretention, 800 cf of common-area
-bioretention). Neither bioretention cell keeps water, so none counts toward the Rev.
+bioretention). Neither cell has an underdrain, so both soak in and the 5,833 cf counts toward the Rev too.
 Still to treat: 5,893 cf. The rough sizes for the rest are about 3,929 sf of
 bioretention or 4,911 sf of infiltration trench. The tally reads 5,893 cf still to treat (conventional 29,981 cf) and
-8,200 cf of Rev still to keep (conventional 23,402 cf). Site design handles 61% of the conventional WQv and
+2,367 cf of Rev still to keep (conventional 23,402 cf). Site design handles 61% of the conventional WQv and
 practices 19%.
 
 [How this is calculated: practices accounting](calculator-methods.md#practices) ·
@@ -254,16 +254,17 @@ reaches the outlet in 14.6 min instead of 29.3 min, so the peak of this design i
 
 | Storm | Allowable release | Peak, this design | Detention estimate |
 | --- | --: | --: | --: |
-| 2-yr | 1.35 cfs | 11.94 cfs | 22,400 cf |
-| 5-yr | 3.44 cfs SR | 17.91 cfs | 28,500 cf |
-| 10-yr | 5.94 cfs SR | 23.61 cfs | 33,600 cf |
+| 2-yr | 1.35 cfs | 11.94 cfs | 16,600 cf |
+| 5-yr | 3.44 cfs SR | 17.91 cfs | 22,700 cf |
+| 10-yr | 5.94 cfs SR | 23.61 cfs | 27,800 cf |
 | 25-yr | 10.47 cfs SR | 32.52 cfs | 41,100 cf |
 | 50-yr | 14.70 cfs | 40.12 cfs | 47,300 cf |
 | 100-yr | 19.69 cfs | 48.44 cfs | 54,500 cf |
 
 Detention is a TR-55 Chapter 6 screening estimate of the storage that brings the peak down to the allowable release,
-times the safety factor ({{ v('detention_storage_fs') }}), less the tree credit (storms up to the {{ v('tree_credit_detention_max_yr') }} storm only). For the 10-year storm: outflow ÷
-inflow = 5.94 ÷ 23.61 = 0.25, storage ÷ runoff = 0.41, 0.41 × 71,605 cf × 1.15 − 493 cf ≈ 33,600 cf. The 100-year
+times the safety factor ({{ v('detention_storage_fs') }}), less the tree credit (storms up to the {{ v('tree_credit_detention_max_yr') }} storm only) and the volume practices keep
+(storms up to the {{ v('practice_credit_detention_max_yr') }} storm only). For the 10-year storm: outflow ÷
+inflow = 5.94 ÷ 23.61 = 0.25, storage ÷ runoff = 0.41, 0.41 × 71,605 cf × 1.15 − 493 cf (trees) − 5,833 cf (kept by the two bioretention cells) ≈ 27,800 cf. The 100-year
 storm governs: 54,500 cf (1.25 ac-ft; no tree credit in the 100-year storm), against 78,600 cf for conventional development. The overflow route must carry
 the 100-year peak, 48.4 cfs.
 
@@ -273,7 +274,7 @@ detention to the required rates only is also 54,500 cf. [Method (screening estim
 [Outlets and allowable release](calculator-methods.md#outlets)
 
 **What this design still needs.** The summary ends with a list: 5,893 cf of WQv still to treat (about 3,929 sf of
-bioretention or 4,911 sf of infiltration trench), 8,200 cf of Rev still to keep, 20,745 cf of 1-year runoff to
+bioretention or 4,911 sf of infiltration trench), 2,367 cf of Rev still to keep, 14,912 cf of 1-year runoff to
 infiltrate or hold for 24 hours, about 54,500 cf of detention, and an overflow route for 48.4 cfs.
 
 ## What the report and spreadsheet contain { #report-and-spreadsheet }
@@ -283,8 +284,9 @@ infiltrate or hold for 24 hours, about 54,500 cf of detention, and an overflow r
 - project name, location, applicant, engineer, stage, date and calculator version;
 - how the design meets the requirements: water quality and recharge volume from required to remaining, line by line,
   then channel protection and detention ([requirement summaries](calculator-methods.md#requirement-summaries));
-- in the spreadsheet, where the design stands on each of the Unified Sizing Criteria (here: Rev short by 8,200 cf, WQv short by
-  5,893 cf, extended detention for 20,745 cf (the 1-year runoff less the tree and restored-soil storage), detention about 33,600 cf for the 2- to 10-year storms (22,400 cf
+- in the spreadsheet, where the design stands on each of the Unified Sizing Criteria (here: Rev short by 2,367 cf, WQv short by
+  5,893 cf, extended detention for 14,912 cf (the 1-year runoff less the tree and restored-soil storage and the volume
+  the bioretention cells keep), detention about 27,800 cf for the 2- to 10-year storms (16,600 cf
   required, the rest strongly recommended) and 54,500 cf for the 25- to 100-year storms, overflow route to show);
 - values changed from the defaults (none for this example);
 - the construction and long-term checklist, one row for each credit claimed (restoration, natural areas kept,

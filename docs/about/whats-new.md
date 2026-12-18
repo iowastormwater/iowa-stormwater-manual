@@ -2,7 +2,7 @@
 
 | Date | Change |
 | --- | --- |
-| 2026-12-18 | Calculator: the disconnection walk-through calculates the restored lawn each downspout needs to hold its roof runoff, so flow path and width are entered only when measured on the grading plan ([how it works](../tools/calculator-methods.md#disconnection-estimate)). The 10-acre example now disconnects every downspout; its numbers changed ([worked example](../tools/calculator-example.md)). |
+| 2026-12-18 | Calculator: the disconnection walk-through calculates the restored lawn each downspout needs to hold its roof runoff, so flow path and width are entered only when measured on the grading plan ([how it works](../tools/calculator-methods.md#disconnection-estimate)). The 10-acre example now disconnects every downspout and its two bioretention cells have no underdrains; its numbers changed ([worked example](../tools/calculator-example.md)). |
 | 2026-12-18 | [Trees](../site-design/trees.md#species): Iowa species examples and grass strip widths from the Iowa DNR's *Rethinking Maples* (2025) (proposed additions). The calculator's tree size helper uses the same Iowa examples. |
 | 2026-12-18 | Tables are numbered by section (for example [Table 3.7.1-2](../site-design/soil-quality-restoration.md#table-3-7-1-2)), and each has its own link. The site design pages are numbered 3.7 to 3.7.4. The calculator links to the tables it uses. |
 | 2026-12-18 | Calculator: step 3 asks for the soil restoration method (Methods 1 to 7 from the manual), and the restored profile is taken as 8 in or more. Boxes show the steps the plans include ([how it works](../tools/calculator-methods.md#sqr-method)). Step 1's heading reads Site areas (subwatersheds). |

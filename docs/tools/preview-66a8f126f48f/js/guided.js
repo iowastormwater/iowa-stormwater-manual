@@ -238,7 +238,8 @@ TR55.Guided = {
       ['gd-hc-tree-s', 'mlarge']],
     // Added after the street practice: a bioretention cell in the common area (HOA land) for nearby roofs and lawn.
     // Not a rain garden: rain gardens are what owners add later, not what a developer builds (lead, 2026-12-11).
-    morePractices: [{ type: 'bioretention', area: 1, impPct: 30, volume: 800, retains: false, detail: { pretreat: 'forebay' } }],
+    // No underdrains in the example (lead, 2026-12-18): both bioretention cells soak in, so they keep water.
+    morePractices: [{ type: 'bioretention', area: 1, impPct: 30, volume: 800, retains: true, detail: { pretreat: 'forebay', underdrain: 'none' } }],
     streetPretreat: 'sump'
   };
 
@@ -426,6 +427,7 @@ TR55.Guided = {
     G.addStreetPractice();
     var stRow = G.streetRow();
     if (stRow && E.streetPretreat) { stRow.querySelector('.prd-pre').value = E.streetPretreat; TR55.UI.syncPretreat(stRow); }
+    if (stRow) { stRow.querySelector('.pr-retains').value = 'yes'; stRow.querySelector('.prd-ud').value = 'none'; }
     (E.morePractices || []).forEach(function (p) { TR55.UI.addPractice('gd', p); });
     TR55.UI.refreshPracticeRows('gd');
     // "Help me choose" answers (closed; open one to see the suggestion).

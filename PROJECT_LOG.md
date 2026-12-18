@@ -107,6 +107,11 @@ Updated at the end of every session.
   medium-large river birch, thornless honeylocust, hackberry; large oaks, American linden, Kentucky coffeetree, ginkgo.
   Trees page: proposed additions on Iowa species and DNR grass strip widths and spacing (register sd_tree_strip_*,
   sd_tree_spacing_large_ft).
+- Lead: example disconnects 100% of downspouts. Receiving lawn defaults to "Enough to hold the roof runoff
+  (calculated)": per downspout roof × 0.95 × 1.25 in ÷ spare storage (673 sf for 550 sf of roof), confirmed by a box with
+  at least 25 ft of flow path; "Measured on the grading plan" keeps flow path × width with brief guidance. "No snow
+  storage" removed from the disconnection limits. Example now: 66,000 sf onto 1.855 ac; WQv still to treat 5,893 cf,
+  Rev 8,200 cf, channel protection 20,745 cf. Lot practice tests disconnect half to leave roof for lot practices.
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

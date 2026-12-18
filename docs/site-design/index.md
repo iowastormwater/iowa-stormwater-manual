@@ -34,22 +34,22 @@ out of grading. Conventional development grades the woods to lawn and leaves the
 - keeps the woodlot, with timber stand improvement;
 - restores 4.5 ac of lawn with {{ v('sqr_target_depth_in') }} of topsoil at 5% organic matter, converts 0.4 ac to
   prairie, and plants 40 trees near streets and drives;
-- sends back-yard downspouts across restored lawn (33,000 sf of roof onto 1.38 ac).
+- sends every downspout across restored lawn (66,000 sf of roof onto 1.86 ac).
 
 | | Conventional | Site design | Change |
 | --- | --: | --: | --: |
 | Effective impervious cover | 68% | 40% | |
 | Water quality volume (WQv) | 29,981 cf | 18,751 cf | 37% less |
-| WQv left for practices after site design | 29,981 cf | 14,992 cf | **50% less** |
-| Recharge volume (Rev) left for practices | 23,402 cf | 10,812 cf | **54% less** |
+| WQv left for practices after site design | 29,981 cf | 11,726 cf | **61% less** |
+| Recharge volume (Rev) left for practices | 23,402 cf | 8,200 cf | **65% less** |
 | Curve number (today: 76.9) | 85.8 | 75.4 | 10.4 points |
 | 10-year runoff, 4.36 in of rain | 103,624 cf | 71,605 cf | 31% less |
 | Detention estimate, to the allowable release | 78,600 cf | 54,500 cf | 31% less |
 
 Restored lawn counts as pervious instead of {{ v('unrestored_open_space_impervious_pct') }} impervious, and its spare
-soil storage holds the WQv of the disconnected roofs (3,266 cf); the trees earn 493 cf. Street runoff
+soil storage holds the WQv of the disconnected roofs (6,531 cf); the trees earn 493 cf. Street runoff
 still needs a practice. Bioretention along the streets and a bioretention cell in the common area treat 5,833 cf, leaving
-9,159 cf. Each step, input and result is
+5,893 cf. Each step, input and result is
 explained on [Calculator worked example (10-acre site)](../tools/calculator-example.md). In the calculator, click
 "Load example (10-acre site)".
 

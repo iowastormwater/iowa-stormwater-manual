@@ -8,8 +8,8 @@ Worked numbers come from the 10-acre example ("Load example (10-acre site)" in t
 step on [Calculator worked example (10-acre site)](calculator-example.md). It is a farmed site in Polk County:
 "Homes", one site area of 10 ac of 1/4-acre lots on HSG B soil (straight row crops, good condition, today) with
 0.6 ac of woods kept (fair, with timber stand improvement). 4.5 ac of lawn is restored to 8 in at 5%
-organic matter, 0.4 ac is converted to prairie, 40 trees are planted and 6 kept, and 33,000 sf of roofs
-is disconnected onto 1.38 ac of restored lawn. Street runoff goes to
+organic matter, 0.4 ac is converted to prairie, 40 trees are planted and 6 kept, and all downspouts (66,000 sf of roofs)
+are disconnected onto 1.855 ac of restored lawn. Street runoff goes to
 bioretention, and a bioretention cell in the common area takes part of the lots. Times of concentration are 29.3 min today and 14.6 min after
 development. Methods the example does not use have a short hand example.
 
@@ -658,11 +658,11 @@ remains. For the 10-acre example:
 | Soil quality restoration, 4.50 ac | 9,188 | Soil quality restoration | 7,759 |
 | Woods preserved, with timber stand improvement, 0.60 ac | 1,225 | Woods preserved | 1,035 |
 | Converted to native prairie, 0.40 ac | 817 | Converted to native prairie | 690 |
-| Disconnection: downspouts directed to restored soil | 3,266 | Disconnection | 2,612 |
+| Disconnection: downspouts directed to restored soil | 6,531 | Disconnection | 5,225 |
 | Trees | 493 | Trees | 493 |
 | Bioretention along the streets | 5,033 | Practices that keep water | 0 |
 | Bioretention in the common area | 800 | | |
-| **Remaining to treat** | **9,159** | **Remaining to keep** | **10,812** |
+| **Remaining to treat** | **5,893** | **Remaining to keep** | **8,200** |
 
 The site design reduction (29,981 − 18,751 = 11,230 cf of WQv) is split among the measures by the lawn area each
 turns pervious, because WQv (\(P \times R_v \times A\), with \(R_v\) linear in impervious percent) and Rev
@@ -682,13 +682,13 @@ Required (conventional 1-year runoff), reduced by site design, soaked in or reus
 | --- | --- | --: |
 | \(V_{1yr,conv} - V_{1yr,design}\) | less 1-year runoff from the lower curve number (restored soil, woods preserved, prairie) | 21,620 cf |
 | \(V_{trees}\) | tree interception (the [tree credit](#trees)) | 493 cf |
-| \(V_{soil,disc}\) | WQv held in restored soil from roofs directed onto it ([disconnection](#soil-storage-routed)), only when the layout meets the limits | 3,266 cf |
+| \(V_{soil,disc}\) | WQv held in restored soil from roofs directed onto it ([disconnection](#soil-storage-routed)), only when the layout meets the limits | 6,531 cf |
 | \(V_{kept}\) | volume kept by practices that soak in or reuse water | 0 cf |
 
 The tree and soil storage terms are *proposed* (lead, 2026-12-15) and can be turned off on the Assumptions tab
 ("Channel protection: count tree and disconnection storage"). The soil storage is computed for the
 {{ v('wq_rainfall_in') }} water quality storm, so counting it in the larger 1-year storm is conservative. For the example
-the remaining volume is 49,389 − 21,620 − 493 − 3,266 − 0 = 24,011 cf (27,770 cf with the switch off). The same
+the remaining volume is 49,389 − 21,620 − 493 − 6,531 − 0 = 20,745 cf (27,770 cf with the switch off). The same
 remaining volume is used in the needs list and the city check.
 
 **Peak flows and detention:** for the 2- to 10-year and 25- to 100-year storms (governing storm of each group, each
@@ -892,8 +892,8 @@ Example (hand): 0.5 ac (21,780 sf) of lawn restored with 8 in of silt loam at 5%
   spare storage is 0 cf.
 - All surplus storage: the credit is 1,761 cf whether or not any runoff reaches the lawn.
 
-Example (10-acre): \(S_{soil} = 2.22\) in (8 in at 5%, [Table 3.7.1-2](../site-design/soil-quality-restoration.md#table-3-7-1-2)); \(E = 0.97\) in; the 1.377 ac receiving lawn can take
-\(59{,}982\ \text{sf} \times 0.97\ \text{in} / 1.1875\ \text{in} = 48{,}996\) sf of roof and holds \(59{,}982\ \text{sf} \times 0.97\ \text{in} / 12\ \text{in/ft} = 4{,}849\) cf.
+Example (10-acre): \(S_{soil} = 2.22\) in (8 in at 5%, [Table 3.7.1-2](../site-design/soil-quality-restoration.md#table-3-7-1-2)); \(E = 0.97\) in; the 1.855 ac receiving lawn can take
+\(80{,}804\ \text{sf} \times 0.97\ \text{in} / 1.1875\ \text{in} = 66{,}004\) sf of roof and holds \(80{,}804\ \text{sf} \times 0.97\ \text{in} / 12\ \text{in/ft} = 6{,}532\) cf.
 
 ### How the restored soil credits fit together { #soil-credits-by-storm }
 
@@ -963,21 +963,35 @@ Limits shown in step 4 (all *proposed*): receiving slope {{ v('sqr_adjacent_max_
 {{ v('sd_disc_foundation_offset_ft') }} from the foundation, with at least {{ v('sd_disc_min_flow_length_ft') }} of
 pervious flow path. The calculator does not check them; the user ticks the box.
 
-Example (10-acre): 33,000 sf of roofs onto 1.377 ac.
-\(WQv_{disc} = 0.95 \times 1.25\ \text{in} \times 33{,}000\ \text{sf} / 12\ \text{in/ft} = 3{,}266\) cf, less than the 4,849 cf the lawn holds, so all of it
-is held. \(Rev_{held} = 0.95 \times 1\ \text{in} \times 33{,}000\ \text{sf} / 12\ \text{in/ft} = 2{,}612.5\) cf. With the 493 cf tree credit, WQv left for practices:
-\(18{,}751 - 3{,}266 - 493 = 14{,}992\) cf. Rev left: \(13{,}918 - 2{,}612.5 - 493 \approx 10{,}812\) cf.
+Example (10-acre): 66,000 sf of roofs (all downspouts) onto 1.855 ac.
+\(WQv_{disc} = 0.95 \times 1.25\ \text{in} \times 66{,}000\ \text{sf} / 12\ \text{in/ft} = 6{,}531\) cf, no more than the 6,532 cf the lawn holds, so all
+of it is held. \(Rev_{held} = 0.95 \times 1\ \text{in} \times 66{,}000\ \text{sf} / 12\ \text{in/ft} = 5{,}225\) cf. With the 493 cf tree credit, WQv left for
+practices: \(18{,}751 - 6{,}531 - 493 \approx 11{,}726\) cf. Rev left: \(13{,}918 - 5{,}225 - 493 = 8{,}200\) cf.
 
 ### Walk-through estimate { #disconnection-estimate }
 
 "Help me calculate this" in step 4.
 
-\[ A_{roof} = N \times R \times \frac{p}{100} \qquad N_{ds} = N \times n_{ds} \times \frac{p}{100} \qquad A_{receiving} = L_{path} \times w \times N_{ds} \]
+\[ A_{roof} = N \times R \times \frac{p}{100} \qquad N_{ds} = N \times n_{ds} \times \frac{p}{100} \]
 
 with \(N\) buildings (filled from the lots in step 1), \(R\) roof area per building, \(p\) share of downspouts to
-lawn, \(n_{ds}\) downspouts per building, \(L_{path}\) flow path and \(w\) spread width. The receiving area is capped at the restored lawn. Example (hand, matches a Validation test): 20 houses
+lawn and \(n_{ds}\) downspouts per building. The receiving lawn has two options:
+
+- **Calculated to hold the runoff (the default;** lead 2026-12-18): each downspout gets the restored lawn
+  whose spare storage holds the WQv of its roof, and a box confirms the layout has it, with at least
+  {{ v('sd_disc_min_flow_length_ft') }} of flow path:
+
+  \[ A_{receiving} = N_{ds} \times \frac{R}{n_{ds}} \times \frac{0.95 \times 1.25\ \text{in}}{E} \]
+
+  with \(E\) the spare storage of the restored soil (0.97 in for 8 in at 5% organic matter).
+- **Measured on the grading plan:** \(A_{receiving} = L_{path} \times w \times N_{ds}\), with \(L_{path}\) the flow path from
+  the splash block downhill to where the water reaches a swale, inlet, pavement or the lot line, and \(w\) the spread
+  width (10 ft below a splash block by default, or the length of a level spreader).
+
+The receiving area is capped at the restored lawn. Example (hand, matches a Validation test, measured): 20 houses
 × 2,200 sf × 50% = 22,000 sf of roof; 20 × 4 × 50% = 40 downspouts; 25 ft × 10 ft × 40 = 10,000 sf of receiving
-lawn. 10-acre example: 30 lots × 2,200 sf × 50% = 33,000 sf; 60 downspouts × 50 ft × 20 ft = 60,000 sf = 1.38 ac.
+lawn. 10-acre example (calculated): 30 lots × 2,200 sf × 100% = 66,000 sf; 550 sf of roof per downspout needs
+\(550 \times 0.95 \times 1.25 / 0.97 = 673\) sf; 120 downspouts × 673 sf = 80,799 sf = 1.855 ac.
 
 !!! caution "Use care: disconnection"
 
@@ -1111,7 +1125,8 @@ more than the roof area left after step 4, the button is disabled with the reaso
 disconnection is raised after the rows exist so that the roofs no longer fit, a warning shows in step 5, the summary
 and the report. The same roof is never counted twice.
 
-Example (Validation tests, 10-acre example): 30 lots × 2,200 sf = 66,000 sf of roofs, less 33,000 sf disconnected,
+Example (Validation tests, 10-acre example with half the downspouts disconnected): 30 lots × 2,200 sf = 66,000 sf of
+roofs, less 33,000 sf disconnected,
 leaves 33,000 sf. Per lot, two 55-gallon barrels with a slow drain on 500 sf of roof:
 \(30 \times 2 \times 55 / 7.48 \times 0.50 = 221\) cf (below the 1,484 cf WQv of 15,000 sf of roof). 400 sf of roof
 to a rain garden: 0.2755 ac, volume \(0.95 \times 1.25 \times 0.2755 \times 3{,}630 = 1{,}188\) cf. Roof left:
@@ -1133,7 +1148,7 @@ source and a part for the rest:
 where \(A_{eff}\) is the effective impervious area (ac); lawn and other pervious ground get the remainder. Sources:
 roofs (connected, disconnected), streets, drives, walks and parking, and impervious area not split by type.
 10-acre example: \(a A + 100 b A_{eff} = 0.5 + 0.9 \times 4.04 = 4.13\); streets
-\(18{,}751 \times 0.9 \times 1.13 / 4.13 = 4{,}606\) cf; connected roofs and disconnected roofs 3,094 cf each; drives,
+\(18{,}751 \times 0.9 \times 1.13 / 4.13 = 4{,}606\) cf; disconnected roofs 6,187 cf (no roofs stay connected); drives,
 walks and parking 3,793 cf; lawn and other pervious ground 4,164 cf.
 
 ### Street runoff { #street-runoff }
@@ -1300,7 +1315,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - the tree credit on detention storage through the 50-year storm and none in the 100-year;
 - the practice design details: footprint × depth, the minimum rate, the drawdown estimate, the checklist rows and
   the report table, and the entries kept on save and reload;
-- channel protection with the tree and disconnection storage switch on (24,011 cf) and off (27,770 cf);
+- channel protection with the tree and disconnection storage switch on (20,745 cf) and off (27,770 cf);
 - requirement summaries: the WQv and Rev lines add up to the totals and the example's figures;
 - disturbed soils: group C not restored, B restored, the report mark and the checklist row;
 - where the outlet drains: the site share and the 10% point, guidance by type, the impaired water note;

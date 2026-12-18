@@ -231,7 +231,7 @@ TR55.Guided = {
     walks: {
       tcPre: { sn: '0.17', sl: 100, ss: 1.5, hp: '0', hl: 900, hs: 1, cl: 600, cs: 0.5, cn: 0.05, cr: 0.5 },
       tcPost: { sn: '0.24', sl: 60, ss: 2, hp: '1', hl: 350, hs: 1.5, cl: 900, cs: 1, cn: 0.013, cr: 0.375 },
-      disc: { ds: 4, pct: 50, len: 50, w: 20 }
+      disc: { ds: 4, pct: 100, mode: 'calc' }
     },
     // "Help me choose" answers: [radio group, value].
     helpers: [['gd-hc-hsg-g', 'B'], ['gd-hc-cover-u', 'crops'], ['gd-hc-cover-cc', 'good'], ['gd-hc-woods-l', 'fair'],
@@ -355,7 +355,8 @@ TR55.Guided = {
     if (opts.resetWalks) {
       WALK_COUNTS.forEach(function (id) { $(id).value = ''; });
       G.PREFILL_IDS.forEach(function (id) { delete $(id).dataset.user; });
-      ['gd-de-c1', 'gd-de-c2', 'gd-de-c3'].forEach(function (id) { $(id).checked = false; });
+      ['gd-de-c1', 'gd-de-c2', 'gd-de-c3', 'gd-de-c4'].forEach(function (id) { $(id).checked = false; });
+      $('gd-de-mode').value = 'calc';
       ['gd-de-msg', 'gd-tcw-pre-msg', 'gd-tcw-post-msg'].forEach(function (id) { $(id).textContent = ''; });
       G._deOpened = false;
       G.resetTcWalks();
@@ -417,7 +418,7 @@ TR55.Guided = {
     });
     // Step 4: disconnection (buildings and roof area per building come from step 1), limits checked, "Use this estimate".
     for (var d in W.disc) put('gd-de-' + d, W.disc[d]);
-    ['gd-de-c1', 'gd-de-c2', 'gd-de-c3'].forEach(function (id) { $(id).checked = true; });
+    ['gd-de-c1', 'gd-de-c2', 'gd-de-c3', 'gd-de-c4'].forEach(function (id) { $(id).checked = true; });
     G.update();
     $('gd-de-box').open = true;
     G.useDiscHelp();
@@ -976,12 +977,17 @@ TR55.Guided = {
     var roof = hasCap(o.roofCapSf) ? Math.min(roofRaw, o.roofCapSf) : roofRaw;
     var pave = hasCap(o.pavedCapSf) ? Math.min(paveRaw, o.pavedCapSf) : paveRaw;
     var nDs = (o.buildings || 0) * (o.downspouts || 0) * share;
-    var recvSf = (o.pathFt || 0) * (o.widthFt || 0) * nDs;
+    // Receiving lawn: by default the lawn each downspout needs to hold the WQv of its roof in the soil's spare storage
+    // (lead, 2026-12-18: practical default); or flow path × width measured on the grading plan.
+    var perDs = o.downspouts > 0 ? (o.roofSf || 0) / o.downspouts : 0;
+    var needPerDs = o.excessIn > 0 ? perDs * (o.wqvIn || 0) / o.excessIn : 0;
+    var measured = o.recvMode !== 'calc';
+    var recvSf = measured ? (o.pathFt || 0) * (o.widthFt || 0) * nDs : needPerDs * nDs;
     var restSf = (o.restoredAc || 0) * 43560;
     return {
       roofSf: roof, pavedSf: pave, sf: roof + pave, downspouts: nDs, roofRawSf: roofRaw, pavedRawSf: paveRaw,
       roofCapped: roofRaw > roof + 1e-6, pavedCapped: paveRaw > pave + 1e-6,
-      sfPerDownspout: o.downspouts > 0 ? (o.roofSf || 0) / o.downspouts : 0,
+      sfPerDownspout: perDs, needPerDsSf: needPerDs, measured: measured,
       recvSfPaths: recvSf, recvAc: Math.min(recvSf, restSf) / 43560, capped: recvSf > restSf + 1e-6
     };
   };
@@ -1047,17 +1053,27 @@ TR55.Guided = {
         fld('gd-de-n', 'Buildings or lots', nIn('gd-de-n', '', '1'), 'Filled from step 1 for residential lots.') +
         fld('gd-de-roof', 'Roof area per building (sf)', nIn('gd-de-roof', G.assumed('roofSf'), '50')) +
         fld('gd-de-ds', 'Downspouts per building', nIn('gd-de-ds', G.assumed('downspouts'), '1')) +
-        fld('gd-de-pct', 'Downspouts pointed to lawn (%)', nIn('gd-de-pct', G.assumed('pctToLawn'), '5', ' max="100"'), 'Back-yard downspouts are usually the ones that can go to lawn.') +
+        fld('gd-de-pct', 'Downspouts pointed to lawn (%)', nIn('gd-de-pct', G.assumed('pctToLawn'), '5', ' max="100"'), 'Downspouts that can reach restored lawn without crossing walks or drives.') +
       '</div></fieldset>' +
       '<fieldset><legend>Lawn the roof water crosses</legend><div class="gd-help-grid">' +
-        fld('gd-de-len', 'Flow path length (ft)', nIn('gd-de-len', G.assumed('flowPathFt'), '1'), 'From the splash block to the end of the restored lawn.') +
-        fld('gd-de-w', 'Width per downspout (ft)', nIn('gd-de-w', G.assumed('spreadWidthFt'), '1'), 'How wide the water spreads.') +
-      '</div></fieldset>' +
+        fld('gd-de-mode', 'Receiving lawn', '<select id="gd-de-mode"><option value="calc">Calculated to hold the runoff</option>' +
+          '<option value="measured">Measured on the grading plan</option></select>', '', 'gd-wide') +
+        '<div class="gd-wide hint" id="gd-de-need"></div>' +
+        '<div class="gd-wide" id="gd-de-measure" hidden><div class="gd-help-grid">' +
+          fld('gd-de-len', 'Flow path length (ft)', nIn('gd-de-len', G.assumed('flowPathFt'), '1'), 'From the splash block to the end of the restored lawn.') +
+          fld('gd-de-w', 'Width per downspout (ft)', nIn('gd-de-w', G.assumed('spreadWidthFt'), '1'), 'How wide the water spreads.') +
+        '</div></div>' +
+      '</div>' +
+      '<details class="gd-more" id="gd-de-howto" hidden><summary>How to measure the receiving lawn</summary><p class="hint">On the grading plan, follow the water ' +
+        'from each splash block downhill to where it reaches a swale, inlet, pavement or the lot line: that is the flow path. Use ' +
+        f(G.assumed('spreadWidthFt')) + ' ft of width below a splash block, or the length of a level spreader where one is used. ' +
+        'Only restored lawn counts. Downspouts that share a back yard can share its lawn.</p></details></fieldset>' +
       '<fieldset><legend>Limits</legend><div id="gd-de-auto"></div>' +
         chk('gd-de-c1', 'Water is released at least ' + off + ' from the foundation, onto a splash block or spreader') +
         chk('gd-de-c2', 'Receiving lawn slopes ' + TR55.Manual.valueText('sqr_adjacent_max_slope_pct', 6, '%') + ' or less, away from buildings, with sheet flow') +
-        chk('gd-de-c3', 'Flow does not cross walks, drives, steps or parking stalls; no snow storage on the lawn') +
-        '<div class="hint">Roof per downspout at most ' + f(maxDs) + ' sf and flow path at least ' + f(minLen) + ' ft are checked from the numbers above.</div>' +
+        chk('gd-de-c3', 'Flow does not cross walks, drives, steps or parking stalls') +
+        '<span id="gd-de-c4-wrap">' + chk('gd-de-c4', 'Each downspout has the restored lawn shown above below it, with at least ' + f(minLen) + ' ft of flow path') + '</span>' +
+        '<div class="hint">Roof per downspout (at most ' + f(maxDs) + ' sf) and a measured flow path (at least ' + f(minLen) + ' ft) are checked from the numbers above.</div>' +
       '</fieldset>' +
       '<div class="gd-help-out" id="gd-de-out"></div>' +
       '<button type="button" class="btn btn-sm btn-outline" id="gd-de-use">Use this estimate</button> <span class="hint" id="gd-de-msg" aria-live="polite"></span>' +
@@ -1082,6 +1098,9 @@ TR55.Guided = {
     var dA = L && inp ? L.areas[inp.discArea] : null;
     return { buildings: val('gd-de-n'), roofSf: val('gd-de-roof'), downspouts: val('gd-de-ds'), pctToLawn: val('gd-de-pct'),
              paved: 0, pavedSf: 0, pathFt: val('gd-de-len'), widthFt: val('gd-de-w'),
+             recvMode: $('gd-de-mode') ? $('gd-de-mode').value : 'calc',
+             wqvIn: TR55.WQ.impervWqvRunoffIn(),
+             excessIn: inp ? Math.max(0, TR55.WQ.topsoilStorageIn(TR55.CONFIG.topsoil.sqrDepthInches[inp.sqrDepth] || 0) - TR55.CONFIG.topsoil.directRainfallInches) : 0,
              restoredAc: dA ? dA.sqr : 0,
              roofCapSf: dA && dA.roofs !== null ? dA.roofs * 43560 : null,
              pavedCapSf: null };
@@ -1112,11 +1131,18 @@ TR55.Guided = {
     if ($('gd-de-out')) {
       var o = G.readDiscHelp(), d = G.discEstimate(o);
       var maxDs = reg('sd_disc_roof_max_sf_per_downspout', 1000), minLen = reg('sd_disc_min_flow_length_ft', 25);
-      var okDs = d.downspouts > 0 ? d.sfPerDownspout <= maxDs + 1e-9 : true, okLen = d.downspouts > 0 ? o.pathFt >= minLen - 1e-9 : true;
+      var okDs = d.downspouts > 0 ? d.sfPerDownspout <= maxDs + 1e-9 : true, okLen = d.downspouts > 0 && d.measured ? o.pathFt >= minLen - 1e-9 : true;
+      $('gd-de-measure').hidden = !d.measured;
+      $('gd-de-howto').hidden = !d.measured;
+      $('gd-de-c4-wrap').hidden = d.measured;
+      $('gd-de-need').innerHTML = d.downspouts > 0 && d.needPerDsSf > 0
+        ? 'Each downspout drains about ' + f(d.sfPerDownspout) + ' sf of roof. Holding its runoff takes about <strong>' + f(d.needPerDsSf) +
+          ' sf</strong> of restored lawn, for example ' + f(minLen) + ' ft long by ' + f(Math.ceil(d.needPerDsSf / minLen)) + ' ft wide.'
+        : d.downspouts > 0 ? 'Restore the lawn to 8 in in step 3 so it has spare storage for roof runoff.' : '';
       var mark = function (ok) { return ok ? '<span class="gd-ok">Meets</span>' : '<span class="gd-no">Does not meet</span>'; };
       $('gd-de-auto').innerHTML = d.downspouts > 0
         ? '<div class="hint">Roof per downspout: ' + f(d.sfPerDownspout) + ' sf. ' + mark(okDs) + '</div>' +
-          '<div class="hint">Flow path: ' + f(o.pathFt) + ' ft. ' + mark(okLen) + '</div>' : '';
+          (d.measured ? '<div class="hint">Flow path: ' + f(o.pathFt) + ' ft. ' + mark(okLen) + '</div>' : '') : '';
       var multi = inp.areas.length > 1, where = multi ? ' in ' + esc(G.areaLabel(inp.areas[inp.discArea], inp.discArea)) : ' on the site';
       var html = '';
       if (d.sf > 0) {
@@ -1126,14 +1152,14 @@ TR55.Guided = {
             (d.pavedCapped ? ', more than the ' + f(o.pavedCapSf) + ' sf of ' + (inp.streetsToSwale ? 'streets, drives, walks and parking' : 'drives, walks and parking') + where + ', so ' + f(d.pavedSf) + ' sf is used' : '') : '') +
           '. Total <strong>' + f(d.sf) + ' sf</strong>.</p>';
         if (d.downspouts > 0) {
-          html += '<p>Receiving lawn: ' + f(o.pathFt) + ' ft &times; ' + f(o.widthFt) + ' ft &times; ' + f(d.downspouts, d.downspouts % 1 ? 1 : 0) +
+          html += '<p>Receiving lawn: ' + (d.measured ? f(o.pathFt) + ' ft &times; ' + f(o.widthFt) + ' ft' : f(d.needPerDsSf) + ' sf') + ' &times; ' + f(d.downspouts, d.downspouts % 1 ? 1 : 0) +
             ' downspouts = ' + f(d.recvSfPaths) + ' sf' + (d.capped ? ', more than the ' + f(o.restoredAc, 2) + ' ac of restored lawn' + where +
             '; <strong>' + f(d.recvAc, 2) + ' ac</strong> is used.' : ' = <strong>' + f(d.recvAc, 2) + ' ac</strong>.') +
             '</p>';
         }
         var t3 = TR55.CONFIG.topsoil, depth = t3.sqrDepthInches[inp.sqrDepth] || 0;
         var excess = TR55.WQ.topsoilStorageIn(depth) - t3.directRainfallInches;
-        if (excess > 0) {
+        if (excess > 0 && d.measured) {
           html += '<p>To hold all of it, the lawn would need about ' + f(d.sf * TR55.WQ.impervWqvRunoffIn() / excess) + ' sf (' +
             f(excess, 2) + ' in of spare soil storage).</p>';
         }
@@ -1165,8 +1191,8 @@ TR55.Guided = {
     var o = G.readDiscHelp(), d = G.discEstimate(o);
     if (!(d.sf > 0)) return;
     var maxDs = reg('sd_disc_roof_max_sf_per_downspout', 1000), minLen = reg('sd_disc_min_flow_length_ft', 25);
-    var ok = (d.downspouts > 0 ? d.sfPerDownspout <= maxDs + 1e-9 && o.pathFt >= minLen - 1e-9 : true) &&
-      ['gd-de-c1', 'gd-de-c2', 'gd-de-c3'].every(function (id) { return $(id).checked; });
+    var ok = (d.downspouts > 0 ? d.sfPerDownspout <= maxDs + 1e-9 && (!d.measured || o.pathFt >= minLen - 1e-9) : true) &&
+      ['gd-de-c1', 'gd-de-c2', 'gd-de-c3'].concat(d.measured ? [] : ['gd-de-c4']).every(function (id) { return $(id).checked; });
     $('gd-disc-ok').checked = ok;
     fill('gd-disc-sf', d.roofSf > 0 ? Math.round(d.roofSf) : '');
     if (d.downspouts > 0) fill('gd-disc-recv', +d.recvAc.toFixed(3));
@@ -1491,7 +1517,7 @@ TR55.Guided = {
       '<li>No more than ' + TR55.Manual.valueText('sd_disc_roof_max_sf_per_downspout', 1000, 'sf') + ' of roof per downspout, released at least ' +
         TR55.Manual.valueText('sd_disc_foundation_offset_ft', 5, 'ft') + ' from the foundation, with at least ' +
         TR55.Manual.valueText('sd_disc_min_flow_length_ft', 25, 'ft') + ' of pervious flow path.</li>' +
-      '<li>Never across walks, drives, steps or parking stalls (winter ice). No snow storage on the receiving area.</li>';
+      '<li>Never across walks, drives, steps or parking stalls (winter ice).</li>';
     var d = a.design.soil.disc;
     var dA = L.areas[inp.discArea];
     // What step 1 says about this area's roofs, and how much of them is still connected.

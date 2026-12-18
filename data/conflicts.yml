@@ -1604,7 +1604,8 @@
   - value: Overbank Qf, extreme Qe
     where: 9.13 p. 5 (2024)
   recommendation: Use Qp and Qf everywhere (as in 3.01) and define them once in the glossary.
-  decision: null
+  decision: 'Lead decision 2026-12-18: use Qp (overbank) and Qf (extreme) as in 3.01, the calculator and most pages; the glossary notes the Qf/Qe letters of 9.08 and 9.13. To discuss with the committee (Committee review).'
+  resolved_by: lead
 
 - id: C-102
   topic: Design emphasis levels defined and used inconsistently

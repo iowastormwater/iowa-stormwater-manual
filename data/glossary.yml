@@ -686,7 +686,8 @@
   - Qe
   definition: One of the Unified Sizing Criteria. Peak outflow from the 25-, 50- and 100-year storms is limited
     to the peak that the same storm would produce under natural conditions (or the local limit). Section 3.01 uses
-    the symbol Qf; sections 9.08 and 9.13 use Qe for this criterion and Qf for overbank flood protection.
+    the symbol Qf; sections 9.08 and 9.13 use Qe for this criterion and Qf for overbank flood protection. This manual
+    uses Qf (3.01), from the Georgia Stormwater Management Manual where the Unified Sizing Criteria began.
   hover: Unified Sizing Criteria for 25- to 100-year storms; peak outflow limited to natural-condition peaks. Symbol
     Qf (3.01) or Qe (9.08, 9.13).
   source: '3.01; 9.08; 9.09; 9.10; 9.13 (symbols differ: see contradictions register)'
@@ -1446,7 +1447,8 @@
   - Qp
   definition: One of the Unified Sizing Criteria. Peak outflow from the 2-, 5- and 10-year storms is limited to
     the peak the same storm would produce under natural conditions (or the local limit), to avoid surcharging storm
-    sewers and flooding small urban streams. Sections 9.08 and 9.13 use the symbol Qf for this criterion.
+    sewers and flooding small urban streams. This manual uses Qp (3.01; p for the peak discharge it limits). Sections
+    9.08 and 9.13 use the symbol Qf for this criterion.
   hover: Unified Sizing Criteria for 2- to 10-year storms; peak outflow limited to natural-condition peaks. Symbol
     Qp (Qf in 9.08, 9.13).
   source: '3.01; 9.08; 9.09; 9.10; 9.13 (symbols differ: see contradictions register)'

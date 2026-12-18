@@ -29,6 +29,7 @@ These need a decision by the full committee before the manual is final.
 
 | Item | Question | Where |
 | --- | --- | --- |
+| Flood criteria symbols ([C-101](../reference/contradictions.md#c-101)) | 3.01 uses Qp (overbank) and Qf (extreme), from the Georgia manual; 9.08 and 9.13 use Qf (overbank) and Qe (extreme), so Qf means different storms in different chapters. The draft uses Qp and Qf (lead, 2026-12-18). Keep them, or switch to Qf and Qe throughout? | [Unified Sizing Criteria](../hydrology/unified-sizing-criteria.md), [Glossary](../reference/glossary.md) |
 | Rain garden soil test safety factor | Should the homeowner soil test rate be divided by a safety factor before sizing? The page follows the Iowa rain garden guide, which does not divide it. Small test holes tend to read faster than the soil under a whole garden. | [Rain gardens](../filtration/rain-gardens.md#simple-soil-test) |
 | Shallow rain gardens on slow soils | Should shallow rain gardens be allowed on soils that drain 0.25 to 0.5 in/hr? The page follows the Iowa guide minimum of 0.5 in/hr. | [Rain gardens](../filtration/rain-gardens.md#simple-soil-test) |
 | Typical design storms | Keep the old 2.02 typical return periods (storm sewers 2 to 10 years, culverts 25 to 50 years, 5-minute minimum duration) on the rainfall page, labeled "SUDAS and local codes govern", or remove them and point only to SUDAS? Two sources for the same values can drift apart. | [Iowa design rainfall](../hydrology/rainfall.md#choosing-a-design-storm) |

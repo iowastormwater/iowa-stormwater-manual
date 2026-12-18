@@ -130,7 +130,8 @@ Updated at the end of every session.
   (corrected), C-103 (no abbreviations: "SWMP" written out across the site), C-105 (stormwater, CPv, Unified Sizing
   Criteria; published titles keep their spelling), C-137 (burns from August 1), C-152 (calculator credits trees
   site-wide; 20 ft rule removed from the tool text). Not contradictions: C-024, C-109, C-144, C-146. C-101 (Qp/Qf vs
-  Qf/Qe) left open with the explanation for the lead. IDs are not renumbered (they are cited across pages and notes).
+  Qf/Qe): lead chose Qp/Qf (3.01), glossary notes 9.08/9.13 letters, listed for committee discussion. IDs are not
+  renumbered (they are cited across pages and notes).
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

@@ -39,6 +39,12 @@ Updated at the end of every session.
   from the manual's guidance; nothing more for now. Prototype: Coralville Ch. 159. Developers report using soil quality
   restoration because it is cheaper and reduces downstream practices; the tool should make that visible.
   (Lead, 2026-12-10)
+  Status 2026-12-18: the calculator changes of 2026-12-10 to 2026-12-18 came from working through the tool with the
+  City of Coralville (lead). They apply to the whole tool; the Coralville check reuses the same results, so it picks
+  them up. When the Coralville ordinance review resumes, re-check the Ch. 159 rows against: roofs-only disconnection
+  with the calculated receiving lawn, the soil restoration method and boxes (8 in profile), pretreatment ahead of each
+  practice, the street right-of-way practice button, practices without underdrains keeping water, and the one-area
+  example.
   Status 2026-12-11: prototype built (js/jurisdictions.js). Waiting on the lead's review and on Coralville staff
   answers: (1) how the "greater of" pre-development wording in 159.05(19) is applied; (2) which rule governs sites
   under 1 acre with more than 5,000 sf impervious (159.03 trigger vs the 43,560 sf exemption); (3) the waiver cost

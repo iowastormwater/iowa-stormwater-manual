@@ -89,6 +89,9 @@ Updated at the end of every session.
   jurisdiction (not prescriptive). Five required boxes (method step, soil management plan, no wet or frozen work,
   checks before seeding, agreed with the jurisdiction) so users see what they agree to. Blank form: no method.
   Older files with restored lawn open as Method 4, ticked.
+- Lead: softer wording. Box header "The soil quality restoration credit includes these steps"; snow storage dropped
+  (traffic and stockpiles stay); checks before seeding listed without the count; step 3 says "Restored lawn is counted
+  once the steps above are ticked".
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

@@ -251,15 +251,15 @@ TR55.Guided = {
       V('sqr_target_depth_in', 8, 'in') + ' of healthy topsoil, and the area is fenced before any work, with traffic and storage kept out.'; } },
     '2': { name: 'Method 2: preserve permeable soil', step: function (V) { return 'The area is not disturbed: HSG A or B soil that percolates at least ' +
       V('sd_sqr_perc_alt_in_hr', 0.5, 'in/hr') + ' in tests, fenced before any work, with traffic and storage kept out.'; } },
-    '3': { name: 'Method 3: till compacted topsoil', step: function (V) { return 'Topsoil still in place is tilled to at least ' + V('sqr_target_depth_in', 8, 'in') + '.'; } },
-    '4': { name: 'Method 4: strip, stockpile and respread', step: function (V) { return 'Topsoil is stripped before grading, stockpiled with erosion controls, and respread at least ' +
-      V('sqr_target_depth_in', 8, 'in') + ' deep after all grading and trenching, then tilled as needed.'; } },
+    '3': { name: 'Method 3: till compacted topsoil', step: function (V) { return 'Topsoil still in place is tilled to the profile depth above (' + V('sqr_target_depth_in', 8, 'in') + ' is the goal).'; } },
+    '4': { name: 'Method 4: strip, stockpile and respread', step: function (V) { return 'Topsoil is stripped before grading, stockpiled with erosion controls, and respread after all grading and ' +
+      'trenching to the profile depth above (' + V('sqr_target_depth_in', 8, 'in') + ' is the goal), then tilled as needed.'; } },
     '5': { name: 'Method 5: respread plus tillage', step: function (V) { return 'The subsoil is scarified ' + V('sd_sqr_m5_scarify_in', '1-4', 'in') +
-      ', the topsoil respread, and both tilled into a profile at least ' + V('sqr_target_depth_in', 8, 'in') + ' deep.'; } },
+      ', the topsoil respread, and both tilled into a profile of the depth above (' + V('sqr_target_depth_in', 8, 'in') + ' is the goal).'; } },
     '6': { name: 'Method 6: topsoil and compost blend', step: function (V) { return 'The subsoil is tilled ' + V('sd_sqr_m6_till_in', 6, 'in') +
       ', a blend of 1 in of topsoil and 1 in of compost is spread, and tilled into at least the top 4 in.'; } },
     '7': { name: 'Method 7: engineered profile (compost)', step: function (V) { return V('sd_sqr_m7_compost_in', 2, 'in') +
-      ' of compost (and sand on heavy soils) is spread and tilled to at least ' + V('sqr_target_depth_in', 8, 'in') + '.'; } },
+      ' of compost (and sand on heavy soils) is spread and tilled to the profile depth above (' + V('sqr_target_depth_in', 8, 'in') + ' is the goal).'; } },
     'other': { name: 'Another method (describe it)', other: true, step: function () { return 'The plans describe the method and how it reaches the profile depth chosen.'; } }
   };
   G.sqrIsManual = function (m) { return !!G.SQR_METHODS[m] && !G.SQR_METHODS[m].other; };
@@ -277,11 +277,11 @@ TR55.Guided = {
     $('gd-sqr-other-wrap').hidden = sel.value !== 'other';
     var steps = [
       sel.value ? G.SQR_METHODS[sel.value].step(V) : 'Choose the restoration method above.',
-      'A soil management plan on the plans shows the restored areas, method, topsoil depth and any compost.',
-      'No soil work when the soil is wet or frozen. Restored areas are kept free of traffic, stockpiles and snow storage.',
-      'Before seeding, the restored areas are checked: shovel holes and penetrometer readings (' + V('sqr_penetrometer_tests_per_ac', 10) +
-        ' per acre), topsoil depth and lab organic matter, recorded on a field form.',
-      'The soil restoration requirements and how they are checked are agreed on with the jurisdiction.'
+      'The plans include a soil management plan showing the restored areas, method, topsoil depth and any compost.',
+      'Soil work is done when the soil is not wet or frozen, and restored areas are kept free of traffic and stockpiles.',
+      'Before seeding, topsoil depth, compaction and organic matter are checked on the restored areas (shovel holes, penetrometer ' +
+        'readings and a lab test).',
+      'Restoration requirements and checks are agreed on with the jurisdiction.'
     ];
     var box = $('gd-sqr-checks');
     if (!box.children.length) {
@@ -1479,8 +1479,8 @@ TR55.Guided = {
     $('gd-tree-woods').textContent = woods > 0 ? 'Step 2 keeps ' + f(woods, 2) + ' ac of woods' + (inp.tsi ? ' with timber stand improvement' : '') +
       '; leave its trees out of these counts.' : '';
     if (ok3 && sqrAsked && inp.sqrDepth !== 'None' && !inp.sqrOk) {
-      html = '<span class="gd-no">Restored lawn not credited:</span> ' + (inp.sqrMethod ? 'tick the boxes once the plans include these steps.'
-        : 'choose the restoration method and tick the boxes once the plans include its steps.');
+      html = inp.sqrMethod ? 'Restored lawn is counted once the steps above are ticked.'
+        : 'Choose the restoration method and tick its steps to count the restored lawn.';
     }
     $('gd-s3-live').innerHTML = (html ? '<p class="gd-live">' + html + '</p>' : '') +
       warnHtml(L.warn.filter(function (w) { return /Prairie conversion|Restored area/.test(w); }));

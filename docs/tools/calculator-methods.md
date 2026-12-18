@@ -811,19 +811,19 @@ The restored profile (topsoil plus tillage depth) is chosen next. {{ v('sqr_targ
 and the default. Where it cannot be reached, for example where too little topsoil is available, the user chooses 4 to
 8 in and agrees on the restoration with the jurisdiction (lead, 2026-12-18: guidance, not prescriptive).
 
-Five boxes show what the plans commit to:
+Five boxes show the steps the soil quality restoration credit includes:
 
 1. the method's own step (for Method 4: topsoil stripped before grading, stockpiled with erosion controls, and
-   respread at least {{ v('sqr_target_depth_in') }} deep after all grading and trenching; for another method: the
+   respread after all grading and trenching to the profile depth chosen ({{ v('sqr_target_depth_in') }} is the goal); for another method: the
    plans describe it and how it reaches the depth chosen);
 2. a soil management plan showing the restored areas, method, topsoil depth and any compost;
-3. no soil work when wet or frozen, and restored areas kept free of traffic, stockpiles and snow storage;
-4. checks before seeding: shovel holes and penetrometer readings ({{ v('sqr_penetrometer_tests_per_ac') }} per acre),
-   topsoil depth and lab organic matter, recorded on a field form;
-5. the soil restoration requirements and how they are checked agreed on with the jurisdiction.
+3. soil work done when the soil is not wet or frozen, and restored areas kept free of traffic and stockpiles;
+4. checks before seeding of topsoil depth, compaction and organic matter (shovel holes, penetrometer readings and a lab
+   test; see [verification](../site-design/soil-quality-restoration.md#verification) for how many);
+5. restoration requirements and checks agreed on with the jurisdiction.
 
-Restored lawn is credited (counted as pervious, with its curve number and soil storage) once a method is chosen and
-all five are ticked (*proposed*). Otherwise step 3 says it is not credited and the lawn counts as unrestored. The
+Restored lawn is counted (as pervious, with its curve number and soil storage) once a method is chosen and all five
+are ticked (*proposed*). Until then step 3 says so and the lawn counts as unrestored. The
 method, any description and the confirmation are listed in the report, the spreadsheet and the checklist. A design
 file saved before the method choice existed opens as Method 4 with the boxes ticked if it restores lawn.
 

@@ -3919,7 +3919,7 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     G.loadExample({ quiet: true });
     var sqCk2 = G.checklist(G.read(), G.computeAll(G.read())).filter(function (x) { return x.credit === 'Soil quality restoration'; })[0];
     results.push({ name: 'Soil quality restoration: the example (Method 4, all four steps ticked) credits 4.5 ac; unticking one step drops the credit, raises the WQv and says why; Method 6 shows its own step; the checklist names the method',
-      pass: Math.abs(sqA - 4.5) < 1e-9 && sqB === 0 && sqWB > sqW + 1 && /not credited/.test(sqMsg) && sqCk === 0 && /1 in of compost/.test(sqStep) &&
+      pass: Math.abs(sqA - 4.5) < 1e-9 && sqB === 0 && sqWB > sqW + 1 && /counted once the steps above are ticked/.test(sqMsg) && sqCk === 0 && /1 in of compost/.test(sqStep) &&
         $('gd-sqr-method').options.length === 9 && G.read().sqrMethod === '4' && G.read().sqrOk === true && !!sqCk2 && /Method 4/.test(sqCk2.amount) && /stripped before grading/.test(sqCk2.before),
       actual: sqB, expected: 0 });
     // 8 in is the goal, not a lock; another method is described; the boxes stay required (lead, 2026-12-18).

@@ -113,9 +113,9 @@ canopy method).
 
 **What the calculator shows.** Restored lawn counts as pervious. Lawn that is not restored counts as
 {{ v('unrestored_open_space_impervious_pct') }} impervious, because compacted soil makes runoff even in small storms
-(ISWMM 3.01; IDALS design checklists; [Water quality volume](../hydrology/water-quality-volume.md)). 8 in of restored
-topsoil at 5% organic matter holds about 2.22 in of water (about {{ v('sd_sqr_awc_5pct_in_per_in') }}; the profile
-total from [Table 2](../site-design/soil-quality-restoration.md#soil-storage-credit-for-adjacent-impervious-area)). The
+(ISWMM 3.01; IDALS design checklists; [Water quality volume](../hydrology/water-quality-volume.md)). Restored soil at 5%
+organic matter holds about 2.22 in of water (about {{ v('sd_sqr_awc_5pct_in_per_in') }}; the profile
+total from [Table 3.7.1-2](../site-design/soil-quality-restoration.md#table-3-7-1-2)). The
 {{ v('wq_rainfall_in') }} water quality storm falling on the lawn uses {{ v('wq_rainfall_in') }} of that, which leaves
 0.97 in to hold runoff from roofs sent across the lawn in step 4. With steps 2 and 3, the WQv is 11,230 cf (37%) lower
 than conventional development.

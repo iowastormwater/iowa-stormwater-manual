@@ -40,6 +40,8 @@ rules.
 
 ## Key points: every credit rule
 
+<span id="table-4-5-1"></span>
+
 | Credit | Rule | Counts toward | Status | Where stated | Details |
 | --- | --- | --- | --- | --- | --- |
 | Rev retained | If a site retains its full Rev, its WQv is met | WQv | Current | 3.01 (2019) | [Unified Sizing Criteria](unified-sizing-criteria.md#rules) |

@@ -191,6 +191,8 @@ wetlands.
 <span class="cr">**Rule:** model natural areas with the TR-55 curve number for their cover and **verified** condition. Credit
 for restoration is the change from the existing to the restored cover or condition.</span>
 
+<span id="table-3-7-2-1"></span>
+
 | Cover and condition | HSG A | HSG B | HSG C | HSG D |
 | --- | :-: | :-: | :-: | :-: |
 | Woods, poor | {{ v('sd_cn_woods_poor_hsg_a', 'value') }} | {{ v('sd_cn_woods_poor_hsg_b', 'value') }} | {{ v('sd_cn_woods_poor_hsg_c', 'value') }} | {{ v('sd_cn_woods_poor_hsg_d', 'value') }} |
@@ -199,11 +201,13 @@ for restoration is the change from the existing to the restored cover or conditi
 | Meadow or native prairie (good) | {{ v('cn_meadow_hsg_a', 'value') }} | {{ v('cn_meadow_hsg_b', 'value') }} | {{ v('cn_meadow_hsg_c', 'value') }} | {{ v('cn_meadow_hsg_d', 'value') }} |
 | For comparison: graded open space, no restoration (poor) | {{ v('sd_sqr_cn_poor_hsg_a', 'value') }} | {{ v('sqr_cn_poor_hsg_b', 'value') }} | {{ v('sd_sqr_cn_poor_hsg_c', 'value') }} | {{ v('sd_sqr_cn_poor_hsg_d', 'value') }} |
 
-Table 1. Curve numbers for natural cover (NRCS TR-55 Tables 2-2a and 2-2c; meadow as in Chapter 11 Table 11-2-1).
+Table 3.7.2-1. Curve numbers for natural cover (NRCS TR-55 Tables 2-2a and 2-2c; meadow as in Chapter 11 Table 11-2-1).
 Brush in good condition, if needed: {{ v('sd_cn_brush_good_hsg_b', 'value') }} on HSG B.
 
 **Runoff by cover.** Runoff per acre on HSG B soil, central Iowa 24-hour rainfall (NRCS runoff equation,
 \(I_a = 0.2S\)):
+
+<span id="table-3-7-2-2"></span>
 
 | Cover (HSG B) | CN | 1-year ({{ v('rainfall_24hr_1yr_central_in') }}) | 10-year ({{ v('rainfall_24hr_10yr_central_in') }}) | 100-year ({{ v('rainfall_24hr_100yr_central_in') }}) |
 | --- | :-: | --: | --: | --: |
@@ -214,7 +218,7 @@ Brush in good condition, if needed: {{ v('sd_cn_brush_good_hsg_b', 'value') }} o
 | Woods, fair | 60 | 810 cf | 3,620 cf | 9,760 cf |
 | Woods, good | 55 | 420 cf | 2,630 cf | 7,990 cf |
 
-Table 2. Runoff volume per acre by cover. Calculated for this page.
+Table 3.7.2-2. Runoff volume per acre by cover. Calculated for this page.
 
 - Converting an acre of unrestored lawn to prairie cuts its 1-year runoff by over 80% (3,460 to 640 cf) and its
   100-year runoff by almost half.
@@ -222,6 +226,8 @@ Table 2. Runoff volume per acre by cover. Calculated for this page.
   (1,440 to 420 cf) and its 10-year runoff by almost half.
 
 ### Conditions to earn the credit
+
+<span id="table-3-7-2-3"></span>
 
 | Condition | Preserved areas | Restored prairie and wetlands | Woods credited after timber stand improvement |
 | --- | --- | --- | --- |
@@ -232,7 +238,7 @@ Table 2. Runoff volume per acre by cover. Calculated for this page.
 | Verification | Area shown on plans; fence inspected; no disturbance at final walk-through | Meets the native establishment standards (cover {{ v('native_cover_year3_pct') }} by year 3); re-seed if not | Forester's report showing the "good" condition criteria are met |
 | Condition used for the curve number | Existing condition, as found | Meadow (good) once established | Condition verified after the work; until then, the existing condition |
 
-Table 3. Proposed conditions for the natural area credit.
+Table 3.7.2-3. Proposed conditions for the natural area credit.
 
 - If a credited natural area is later cleared or degraded, the owner must restore it or provide equivalent treatment.
   The easement or HOA documents should say so.

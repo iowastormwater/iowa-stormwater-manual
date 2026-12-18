@@ -2131,7 +2131,7 @@ TR55.UI.buildWorkedExample = function () {
     ' cf un-restored).<br>' +
     '&bull; <u>Restored-soil storage credit</u>: ' + cfg.topsoil.texture + ' at ' + cfg.topsoil.somPercent +
     '% organic matter holds about ' + f(perInch, 2) + '&Prime;/inch; 8&Prime; stores ' + f(storeIn, 2) +
-    '&Prime; (manual Table 2, from unrounded per-inch values). Above the ' + f(reserve, 2) + '&Prime; WQv reserve leaves ' + f(Math.max(0, storeIn - reserve), 2) +
+    '&Prime; (<a href="../../site-design/soil-quality-restoration/#table-3-7-1-2" target="_top">Table 3.7.1-2</a>, from unrounded per-inch values). Above the ' + f(reserve, 2) + '&Prime; WQv reserve leaves ' + f(Math.max(0, storeIn - reserve), 2) +
     '&Prime; surplus over the pervious area = <strong>' + f(infil.sqrCf, 0) + ' cf</strong>.<br>' +
     '&bull; <u>After soil storage</u>: <span style="' + eq + '">' + f(wqvReq, 0) + ' &minus; ' + f(infil.totalCf, 0) +
     ' = ' + f(wqvNeed, 0) + ' cf</span>.<br>' +
@@ -2534,7 +2534,7 @@ TR55.UI.buildHydrologyBasisCard = function () {
       'The difference is about 0.1% of the runoff volume.'],
     ['Soil storage of a restored profile', f(TR55.WQ.topsoilStorageIn(8), 2) + ' in for 8 in of ' + t.texture.toLowerCase() +
       ' at ' + som + '% organic matter (' + f(TR55.WQ.topsoilStorageIn(4), 2) + ' in for 4 in)',
-      'Manual: Soil quality restoration Table 2 (7.03 Table C5-S6-6), profile totals from unrounded per-inch values ' +
+      'Manual: Soil quality restoration Table 3.7.1-2 (7.03 Table C5-S6-6), profile totals from unrounded per-inch values ' +
       '(2.22 in, not 0.28 &times; 8 = 2.24 in, at 5%). Used for the soil storage credit, disconnection and the step 3 text.']
   ];
   var html = '<div class="card"><h3>Hydrology values from the manual</h3>' +
@@ -3068,9 +3068,9 @@ TR55.UI.guidedValidation = function (check, results, C) {
   var d2 = TR55.WQ.disconnectionCredit(12000, 6000 / 43560, '8+ in');
   check('Disconnection partial: 12,000 sf pavement onto 6,000 sf strip holds 6,000 × 0.97 / 12 = 485 cf (manual)', d2.heldWqvCf, 485, 0.001);
   // (e) Soil storage the manual's way: 8 in at 5% stores 2.22 in (Table 2), not 0.28 × 8 = 2.24 in.
-  check('(e) Soil storage: 8 in of silt loam at 5% organic matter stores 2.22 in (manual Table 2)', TR55.WQ.topsoilStorageIn(8), 2.22, 1e-9);
+  check('(e) Soil storage: 8 in of silt loam at 5% organic matter stores 2.22 in (Table 3.7.1-2)', TR55.WQ.topsoilStorageIn(8), 2.22, 1e-9);
   check('(e) Soil storage: disconnection uses 2.22 − 1.25 = 0.97 in of spare storage', d2.excessIn, 0.97, 1e-9);
-  check('(e) Soil storage: 4 in at 5% stores 1.11 in (manual Table 2)', TR55.WQ.topsoilStorageIn(4), 1.11, 1e-9);
+  check('(e) Soil storage: 4 in at 5% stores 1.11 in (Table 3.7.1-2)', TR55.WQ.topsoilStorageIn(4), 1.11, 1e-9);
   C.topsoil.capacityPerInch['Silt loam'][5] = 0.30;
   check('(e) Soil storage: a per-inch value changed to 0.30 is used as entered (8 in stores 2.40 in)', TR55.WQ.topsoilStorageIn(8), 2.40, 1e-9);
   C.topsoil.capacityPerInch['Silt loam'][5] = 0.28;

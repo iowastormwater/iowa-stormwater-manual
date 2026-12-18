@@ -15,6 +15,8 @@ they hold does not need a practice downstream.
 Plan them at the concept stage, with the [natural resource inventory](../planning/better-site-design.md) and the soil
 management plan. Choose the downstream practices after.
 
+<span id="table-3-7-1"></span>
+
 | Practice | What it does | What it earns | Status of the credit method |
 | --- | --- | --- | --- |
 | [Soil quality restoration](soil-quality-restoration.md) | Loosens compacted soil and restores topsoil and organic matter on lawns and open space | **Rev and WQv:** restored open space counts as pervious, not {{ v('unrestored_open_space_impervious_pct') }} impervious. **Soil storage credit:** storage above {{ v('wq_rainfall_in') }} treats runoff from adjacent roofs and pavement. **Curve number:** lower CN for open space. | Open-space rule: current (3.01). Soil storage credit: 7.03 (2016), also used in 5.03 (2024). Curve number: spreadsheet only, two methods, **proposed** |
@@ -22,7 +24,7 @@ management plan. Choose the downstream practices after.
 | [Tree planting and preservation](trees.md) | Canopy catches rain; roots and soil take up and store water | **WQv:** a volume per tree, deducted from the downstream practice | Canopy method near pavement: current (7.04, 2024). Flat per-tree method and preserved trees: **proposed** |
 | [Impervious area disconnection](disconnection.md) | Sends roof and pavement runoff across restored or natural ground instead of into pipes | **Rev and WQv:** runoff held in the soil counts, using the soil storage credit. **Curve number:** TR-55 disconnected-impervious adjustment. | Soil storage credit: 7.03 / 5.03. Disconnection rules and CN adjustment: **proposed** |
 
-Table 1. Site design practices and the credit each earns.
+Table 3.7-1. Site design practices and the credit each earns.
 
 ## Example: a 10-acre residential site { #what-it-adds-up-to }
 

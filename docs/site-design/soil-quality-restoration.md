@@ -131,7 +131,7 @@ A **healthy soil profile** is the goal of every method. 7.03 defines it as topso
 <div class="cr" markdown>
 
 *Proposed addition.* Organic matter sets how much water the restored topsoil stores
-([Table 2](#soil-storage-credit-for-adjacent-impervious-area)), so the value used in design should come from a test.
+([Table 3.7.1-2](#table-3-7-1-2)), so the value used in design should come from a test.
 
 - **Before design:** Web Soil Survey gives an organic matter range for the surface layer of each soil map unit (Soil
   Data Explorer, Soil Properties and Qualities, Soil Chemical Properties, Organic Matter). For topsoil that will be
@@ -232,6 +232,8 @@ construction. Method 8 improves existing lawns; its results are weaker and it is
   <figcaption>Figure 2. Choosing a method (7.03 Figure C5-S6-3).</figcaption>
 </figure>
 
+<span id="table-3-7-1-1"></span>
+
 | Method | When | What to do | Can treat run-on from roofs and pavement? |
 | --- | --- | --- | --- |
 | **1. Preserve a healthy profile** | Undisturbed area with at least {{ v('sqr_target_depth_in') }} of healthy topsoil over intact subsoil | Test before design to confirm. Fence it and keep all traffic and storage out. | Yes |
@@ -243,7 +245,7 @@ construction. Method 8 improves existing lawns; its results are weaker and it is
 | **7. Engineered profile** | No topsoil available (absent, or exported for lack of stockpile space) | Spread {{ v('sd_sqr_m7_compost_in') }} of compost (and sand on heavy soils), then till to at least {{ v('sqr_target_depth_in') }}. | Yes |
 | **8. Aerate and topdress** | Existing lawn on a built site | Mow to about {{ v('sd_sqr_m8_mow_in') }}, core aerate at least {{ v('sd_sqr_m8_aerate_in') }} deep (6 to 8 in preferred), spread {{ v('cp_spec_compost_blanket_in') }} of compost, overseed and water until established. | **No.** It helps the lawn absorb its own rain only. |
 
-Table 1. Soil management and restoration methods (7.03 Part F).
+Table 3.7.1-1. Soil management and restoration methods (7.03 Part F).
 
 **Tillage, topsoil and compost combinations for an {{ v('sqr_target_depth_in') }} healthy profile** (7.03 Table
 C5-S6-4)
@@ -478,6 +480,8 @@ Method 8 does not.
 
 **Step 1. Storage in the soil profile** = available water capacity (by organic matter) × profile depth.
 
+<span id="table-3-7-1-2"></span>
+
 | Organic matter | Storage per inch of soil (in/in) | 4 in profile (in) | 6 in profile (in) | 8 in profile (in) | Excess over {{ v('wq_rainfall_in') }}, 8 in profile (in) | Impervious area treated per sf of restored soil, 8 in profile |
 | --: | --: | --: | --: | --: | --: | --: |
 | 1% | {{ v('sqr_avail_water_1pct_in_per_in', 'value') }} | 0.52 | 0.77 | 1.03 | none | none |
@@ -489,7 +493,7 @@ Method 8 does not.
 | 7% | {{ v('sd_sqr_awc_7pct_in_per_in', 'value') }} | 1.40 | 2.11 | 2.81 | 1.56 | 1.31 |
 | 8% | {{ v('sqr_avail_water_8pct_in_per_in', 'value') }} | 1.55 | 2.33 | 3.10 | 1.85 | 1.56 |
 
-Table 2. Available water storage in healthy soil by organic matter (7.03 Table C5-S6-6, from Hudson 1994: silt loam at
+Table 3.7.1-2. Available water storage in healthy soil by organic matter (7.03 Table C5-S6-6, from Hudson 1994: silt loam at
 a bulk density of 1.25 g/cm³). The last two columns are calculated from it. Profile totals are as printed in 7.03 and
 use unrounded per-inch values, so they can differ by 0.01 from the per-inch value × depth.
 
@@ -517,7 +521,7 @@ offset runoff that leaves the site untreated somewhere else.
 
     | Step | Calculation | Result |
     | --- | --- | --- |
-    | Storage | \(0.28 \times 8\) in (Table 2) | 2.22 in |
+    | Storage | \(0.28 \times 8\) in (Table 3.7.1-2) | 2.22 in |
     | Excess | \(2.22 - 1.25\) | 0.97 in |
     | Roof area the yard can treat | \(3{,}000 \text{ sf} \times 0.97 / 1.1875\) | 2,450 sf, more than the 2,400 sf roof |
     | Roof WQv | \(2{,}400 \text{ sf} \times 1.1875 / 12\) | 238 cf |
@@ -554,13 +558,15 @@ to match the IDALS checklists, and offers Method B as an option.
 **Method A: TR-55 condition by restoration depth** (7.03 Part H; IDALS checklists). Model open space with the TR-55
 "open space" curve number for the condition that matches the verified restoration:
 
+<span id="table-3-7-1-3"></span>
+
 | Open space | Condition | HSG A | HSG B | HSG C | HSG D |
 | --- | --- | :-: | :-: | :-: | :-: |
 | No preservation or SQR (less than {{ v('sqr_min_depth_in') }}) | Poor | {{ v('sd_sqr_cn_poor_hsg_a', 'value') }} | {{ v('sqr_cn_poor_hsg_b', 'value') }} | {{ v('sd_sqr_cn_poor_hsg_c', 'value') }} | {{ v('sd_sqr_cn_poor_hsg_d', 'value') }} |
 | Healthy soil verified to at least {{ v('sqr_min_depth_in') }} | Fair | {{ v('sd_sqr_cn_fair_hsg_a', 'value') }} | {{ v('sqr_cn_fair_hsg_b', 'value') }} | {{ v('sd_sqr_cn_fair_hsg_c', 'value') }} | {{ v('sd_sqr_cn_fair_hsg_d', 'value') }} |
 | Healthy soil verified to at least {{ v('sqr_target_depth_in') }} | Good | {{ v('sd_sqr_cn_good_hsg_a', 'value') }} | {{ v('sqr_cn_good_hsg_b', 'value') }} | {{ v('sd_sqr_cn_good_hsg_c', 'value') }} | {{ v('sd_sqr_cn_good_hsg_d', 'value') }} |
 
-Table 3. Open-space curve numbers by restoration depth (TR-55 Table 2-2a, as used in the IDALS workbooks).
+Table 3.7.1-3. Open-space curve numbers by restoration depth (TR-55 Table 2-2a, as used in the IDALS workbooks).
 
 **Method B: curve number credit** (the lead's BMP Comparison Calculator). Start from the textbook TR-55 curve number for
 the cover (which already assumes open space in good condition) and subtract {{ v('sd_cn_credit_fair_pts', 'value') }}

@@ -58,6 +58,8 @@ Look for areas to set aside: high-quality soils, steep slopes to avoid, wetlands
 prairie remnants, and room for stream buffers. These define an effective **buildable footprint**. Plan the
 development to avoid disturbing the sensitive areas.
 
+<span id="table-3-1-1"></span>
+
 | Item | Why it matters | Where to find it | What to show |
 | --- | --- | --- | --- |
 | Soils and hydric rating | Infiltration potential, wet soils, likely wetlands | NRCS Web Soil Survey | Soil map units, hydric rating |

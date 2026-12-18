@@ -802,7 +802,7 @@ gross value (no credits). This design: \(Q_a = 0.439\) in, \(CN_{adj} = 88.8\), 
 ### Restoration method and steps { #sqr-method }
 
 Step 3 first asks which restoration method the plans use, from
-[Table 1 of Soil quality restoration](../site-design/soil-quality-restoration.md#methods) (7.03): Method 1 (preserve a
+[Table 3.7.1-1](../site-design/soil-quality-restoration.md#table-3-7-1-1) (7.03): Method 1 (preserve a
 healthy profile), 2 (preserve permeable soil), 3 (till compacted topsoil), 4 (strip, stockpile and respread), 5
 (respread plus tillage), 6 (topsoil and compost blend) or 7 (engineered profile). Method 8 is for existing lawns on
 built sites, so it is not offered.
@@ -892,7 +892,7 @@ Example (hand): 0.5 ac (21,780 sf) of lawn restored with 8 in of silt loam at 5%
   spare storage is 0 cf.
 - All surplus storage: the credit is 1,761 cf whether or not any runoff reaches the lawn.
 
-Example (10-acre): \(S_{soil} = 2.22\) in (8 in at 5%, Table 2); \(E = 0.97\) in; the 1.377 ac receiving lawn can take
+Example (10-acre): \(S_{soil} = 2.22\) in (8 in at 5%, [Table 3.7.1-2](../site-design/soil-quality-restoration.md#table-3-7-1-2)); \(E = 0.97\) in; the 1.377 ac receiving lawn can take
 \(59{,}982\ \text{sf} \times 0.97\ \text{in} / 1.1875\ \text{in} = 48{,}996\) sf of roof and holds \(59{,}982\ \text{sf} \times 0.97\ \text{in} / 12\ \text{in/ft} = 4{,}849\) cf.
 
 ### How the restored soil credits fit together { #soil-credits-by-storm }
@@ -932,8 +932,8 @@ is listed on [Items for committee review](../review/committee-review.md).
 
 !!! note "Soil storage: profile totals from the manual"
 
-    The calculator uses the profile totals in Table 2 on
-    [Soil quality restoration](../site-design/soil-quality-restoration.md#soil-storage-credit-for-adjacent-impervious-area)
+    The calculator uses the profile totals in
+    [Table 3.7.1-2](../site-design/soil-quality-restoration.md#table-3-7-1-2) of Soil quality restoration
     (7.03 Table C5-S6-6), which come from unrounded per-inch values: 8 in of silt loam at 5% organic matter stores
     2.22 in, not \(0.28 \times 8 = 2.24\) in. The soil storage credit, the disconnection capacity and the step 3 text all
     use it.
@@ -1279,7 +1279,7 @@ The Validation tab ("Run Validation Tests") checks the calculator against:
 - unit hydrograph peaks from a professional stormwater report, and the MSE3 and MSE4 storm shapes;
 - both soil restoration CN methods and the effective impervious rule;
 - the 3.01 WQv examples, the adjusted CN table, the Rev (manual and local depth) and "Rev kept, WQv met";
-- soil storage (profile totals from Table 2), disconnection (full and partial), the detention estimate (with the
+- soil storage (profile totals from Table 3.7.1-2), disconnection (full and partial), the detention estimate (with the
   TR-55 and the manual's constant) and its safety factor, and both tree methods;
 - the built-in central Iowa rainfall against the register, the minimum Tc, the 1-minute time step under 10 ac (and
   its run time), and the Assumptions tab's list of these values;

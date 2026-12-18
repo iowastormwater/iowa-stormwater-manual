@@ -117,6 +117,8 @@ volume:
 
 with \(I_c\) = {{ v('tree_ic_conifer_in') }} for conifers and {{ v('tree_ic_deciduous_in') }} for deciduous trees.
 
+<span id="table-3-7-3-1"></span>
+
 | Mature size | Canopy area | Conifer (cf) | Deciduous (cf) |
 | --- | --- | --: | --: |
 | Small | {{ v('tree_canopy_small_sf') }} | 11 | 4 |
@@ -124,7 +126,7 @@ with \(I_c\) = {{ v('tree_ic_conifer_in') }} for conifers and {{ v('tree_ic_deci
 | Medium-large | {{ v('rp_tree_canopy_mlarge_sf') }} | 20 | 7 |
 | Large | {{ v('tree_canopy_large_sf') }} | 24 | 8 |
 
-Table 1. Canopy interception credit per tree (7.04 appendix A). Details and the correction to 7.04's units are on
+Table 3.7.3-1. Canopy interception credit per tree (7.04 appendix A). Details and the correction to 7.04's units are on
 [Tree canopy interception credit](../filtration/planters-tree-trenches.md#tree-canopy-interception-credit).
 
 ### Method 2: flat credit per tree

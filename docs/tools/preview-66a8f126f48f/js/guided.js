@@ -242,7 +242,7 @@ TR55.Guided = {
     streetPretreat: 'sump'
   };
 
-  // Soil quality restoration methods (7.03 Table 1). The restored profile is taken as 8 in or more (lead, 2026-12-18:
+  // Soil quality restoration methods (Table 3.7.1-1; 7.03 Table 1). The restored profile is taken as 8 in or more (lead, 2026-12-18:
   // no depth box and no other method; 8 in is the goal, agreed on with the jurisdiction where it cannot be reached).
   // Restored lawn is credited once a method is chosen and the step boxes are ticked, so the user sees what the plans
   // commit to. Method 8 is for existing lawns on built sites and is not offered. 'other'
@@ -1453,8 +1453,8 @@ TR55.Guided = {
     } else if (inp.sqrDepth !== 'None' && L.sqr > 0) {
       html += '<strong>Pervious credit.</strong> Restored lawn counts as pervious. Lawn that is not restored counts as ' +
         c.waterQuality.unrestoredOpenSpacePct + '% impervious, because compacted soil makes runoff even in small storms (ISWMM 3.01; IDALS design checklists).' +
-        how('effective-impervious') + '<br><strong>Room for roof runoff.</strong> ' + depth + ' in of restored topsoil at ' + t.somPercent +
-        '% organic matter holds about ' + f(store, 2) + ' in of water (manual Table 2). ' +
+        how('effective-impervious') + '<br><strong>Room for roof runoff.</strong> Restored soil at ' + t.somPercent +
+        '% organic matter holds about ' + f(store, 2) + ' in of water (<a href="../../site-design/soil-quality-restoration/#table-3-7-1-2" target="_top">Table 3.7.1-2</a>). ' +
         (store > t.directRainfallInches
           ? 'The ' + t.directRainfallInches + ' in water quality storm falling on the lawn uses ' + t.directRainfallInches + ' in of that, which leaves ' +
             f(store - t.directRainfallInches, 2) + ' in to hold runoff from roofs sent across the lawn (step 4).'

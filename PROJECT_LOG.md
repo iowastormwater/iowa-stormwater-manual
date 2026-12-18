@@ -98,6 +98,10 @@ Updated at the end of every session.
 - Lead: Methods 1 and 2 show only the method step, soil management plan and jurisdiction boxes (no soil work or
   seeding checks). Shovel holes, penetrometer and lab test wording removed from the boxes and the checklist row.
 - Method steps say "to an 8 in profile"; Method 3: "The profile is tilled to 8 in." No reference to a depth box.
+- Lead: tables numbered by section with link anchors (#table-x-y-z). Site design pages given numbers 3.7 to 3.7.4
+  (default, questions.md item 90); their tables are now 3.7-1, 3.7.1-1 to -3, 3.7.2-1 to -3, 3.7.3-1. Anchors added
+  to 3.1-1, 4.4-1, 4.5-1. Tool and methods references link to Table 3.7.1-1 and 3.7.1-2. Step 3 "Room for roof runoff"
+  says "Restored soil at x% organic matter holds about y in". Figures on the site design pages still use page numbers.
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

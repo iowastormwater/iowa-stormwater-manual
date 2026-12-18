@@ -373,7 +373,7 @@ TR55.CONFIG = {
     // Runoff depth from impervious surface in the WQv storm (0.95 x 1.25 in);
     // surplus soil storage / this depth = impervious area treated (Table C5-S6-8).
     adjacentDivisorIn: 1.1875,
-    // Storage in an 8 in profile as printed in 7.03 Table C5-S6-6 (manual Table 2 on
+    // Storage in an 8 in profile as printed in 7.03 Table C5-S6-6 (manual Table 3.7.1-2 on
     // Soil quality restoration), from unrounded per-inch values: 5% gives 2.22 in, not
     // 0.28 x 8 = 2.24 in. Used (÷ 8 × depth) while the per-inch value in use is the
     // rounded table value; a changed per-inch value is used as entered.

@@ -164,7 +164,7 @@ TR55.WQ.topsoilCapacityPerInch = function () {
 
 /**
  * Water stored in a restored profile `depth` inches deep (in), the way the
- * manual's Table 2 (7.03 Table C5-S6-6) gives it: profile totals from
+ * manual's Table 3.7.1-2 (7.03 Table C5-S6-6) gives it: profile totals from
  * unrounded per-inch values, so 8 in of silt loam at 5% organic matter stores
  * 2.22 in (not 0.28 x 8 = 2.24 in). The unrounded value (8 in total / 8) is
  * used while the per-inch value in use is the table's rounded one; a per-inch
@@ -219,7 +219,7 @@ TR55.WQ.infiltrationProvided = function (params, treeCreditCf) {
   for (var i = 0; i < subs.length; i++) {
     var depth = t.sqrDepthInches[subs[i].restoration] || 0;
     if (depth > 0) {
-      var capacity = TR55.WQ.topsoilStorageIn(depth);       // inches stored (manual Table 2)
+      var capacity = TR55.WQ.topsoilStorageIn(depth);       // inches stored (manual Table 3.7.1-2)
       var usable = Math.max(0, capacity - t.directRainfallInches);
       // Topsoil exists only on the pervious portion of the cover.
       var pervArea = subs[i].area * TR55.BMP.perviousFraction(subs[i].coverType);

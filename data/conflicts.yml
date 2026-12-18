@@ -242,7 +242,8 @@
   - value: 24-48 hr, 48 hr, 48-72 hr and 72 hr in different parts
     where: 8 p. 16, 25, 30, 32 (2019)
   recommendation: Adopt one maximum drawdown time (and one minimum, if any) for all infiltration practices and use it in 7.2 and the calculators. Under the lead's rule (2026-12-02) the 2009 values (7.01, 7.05, 7.08) drop out; Chapter 8 itself still gives several drawdown times.
-  decision: null
+  decision: 'Lead decision 2026-12-18: follow the most recent section for each practice; drawdown times may differ by practice. The 2009 values (7.01, 7.05, 7.08) are superseded.'
+  resolved_by: lead
 
 - id: C-015
   topic: Void ratio (porosity) of stone storage layers used in sizing
@@ -421,7 +422,8 @@
   - value: 30-40% for underground systems
     where: 9.13 p. 18 (2024)
   recommendation: Adopt 1.15 for surface basins and a separate stated factor for underground systems, and fix the workbooks to match.
-  decision: null
+  decision: 'Not a contradiction (lead, 2026-12-18): the factors are practice-specific. Use 1.15 for surface basins (9.02 text; the 10-15% figure follows the text), 1.2 in the permeable pavement workbooks and 30-40% for underground systems (9.13), each stated with its practice.'
+  resolved_by: lead
 
 - id: C-025
   topic: Ponding depth and surface drain time over bioretention
@@ -569,7 +571,8 @@
   - value: Underdrain required below 1 in/hr
     where: 8 (2019)
   recommendation: Use one minimum rate (0.5 in/hr) and explain how it relates to the underdrain threshold.
-  decision: null
+  decision: 'Lead decision 2026-12-18: use the most recent guidance for each practice. Permeable pavement: an underdrain below 1 in/hr (Chapter 8, 2019). Other infiltration practices: 0.5 in/hr minimum without an underdrain (2009, the only source) until their sections are updated.'
+  resolved_by: lead
 
 - id: C-034
   topic: Bioretention footprint as a share of impervious area
@@ -626,7 +629,8 @@
   - value: Strip stays level when travelling across it parallel to flow
     where: '5.03 p. 9 body and Essential #8 (2024)'
   recommendation: Correct the definition to "perpendicular to flow" in the body and checklist.
-  decision: null
+  decision: 'Lead decision 2026-12-18: correct the error. On contour means level across the strip, perpendicular to flow; the parallel-to-flow wording in 5.03 is wrong (corrected on the filter strips page).'
+  resolved_by: lead
 
 - id: C-038
   topic: Green roof plant cover and fertilizer guidance
@@ -1637,7 +1641,8 @@
   - value: '"Stormwater Management Report"'
     where: 3.01 p. 3 (2019)
   recommendation: Use SWMP for the stormwater plan and spell out "soil management plan". Under the lead's rule (2026-12-02) the old 1.02 use of SMP drops out.
-  decision: null
+  decision: 'Lead decision 2026-12-18: avoid abbreviations for plan names. Write stormwater management plan and soil management plan in full.'
+  resolved_by: lead
 
 - id: C-104
   topic: Practice names differ between files, web page and text
@@ -1669,7 +1674,8 @@
   - value: '"STORMWATER" (covers) vs "STORM WATER" (running headers)'
     where: Most new-format files
   recommendation: Use the glossary spelling everywhere. Under the lead's rule (2026-12-02) use CPv (1.04, 3.01), not Cpv (old 2.01, 7.01, 7.05); the sizing-criteria name is still open.
-  decision: null
+  decision: 'Lead decision 2026-12-18: use one form everywhere: stormwater (one word), CPv and Unified Sizing Criteria. Titles of published documents keep their own spelling.'
+  resolved_by: lead
 
 - id: C-106
   topic: Meaning of "shallow" in wet ponds and wetlands
@@ -1729,7 +1735,8 @@
   - value: '"WQv = Rv x P" used for the Rev formula'
     where: 9.13 (2024)
   recommendation: Report WQv and Rev in cubic feet on every page and calculator.
-  decision: null
+  decision: 'Not a contradiction (lead, 2026-12-18): units depend on the calculation and convert as needed. The 9.13 label that writes the Rev formula as WQv is a labeling error to fix when 9.13 is converted.'
+  resolved_by: lead
 
 - id: C-110
   topic: Other inconsistent terms
@@ -2159,7 +2166,8 @@
   - value: Primary nesting season, do not burn, May 15 - August 1
     where: 11-4.A, p. 35 (2024 draft)
   recommendation: Start the late-summer window on August 1 (or state the exception) so the exhibit and text agree. The web page says not to start late-summer burns before August 1 until decided.
-  decision: null
+  decision: 'Lead decision 2026-12-18: start late-summer burns on or after August 1, after the primary nesting season (May 15 - August 1).'
+  resolved_by: lead
 
 - id: C-138
   topic: Seed mix totals that do not match the species listed
@@ -2259,7 +2267,8 @@
   - value: 4:1 preferred
     where: 9.08 figure (2021)
   recommendation: State 3:1 as the limit and 4:1 as preferred in one place (11.9), if both are intended.
-  decision: null
+  decision: 'Not a contradiction (lead, 2026-12-18): 3:1 is the limit and 4:1 the preferred slope; state both together.'
+  resolved_by: lead
 
 - id: C-145
   topic: Depth of an auxiliary spillway crest below the embankment crest
@@ -2287,7 +2296,8 @@
   - value: '3.33'
     where: 9.04 (2021)
   recommendation: Use the 9.04 value from the design values register in all examples (the difference is rounding).
-  decision: null
+  decision: 'Not a contradiction (lead, 2026-12-18): rounding. Use 3.33 (9.04) from the design values register.'
+  resolved_by: lead
 
 - id: C-147
   topic: Which practices the forebay sizing rule covers
@@ -2370,4 +2380,5 @@
   - value: Only trees within 20 ft of pavement or roofs, with enough soil volume
     where: 7.04 appendix (2024)
   recommendation: Decide whether the manual's tree credit applies site-wide or only near impervious surfaces.
-  decision: null
+  decision: 'Lead decision 2026-12-18: the calculator credits planted trees anywhere on the site. 7.04''s 20 ft limit stays noted on the trees page.'
+  resolved_by: lead

@@ -1321,7 +1321,7 @@ TR55.Guided = {
     var tp = c.treePlanting;
     $('gd-tree-hint').innerHTML = (canopy
       ? '7.04 canopy method (default): ' + tp.deciduousIcIn + ' in (deciduous) or ' + tp.coniferIcIn + ' in (conifer) &times; mature canopy area. ' +
-        'Count only trees whose trunk is within ' + TR55.Manual.valueText('tree_credit_max_distance_ft', 20, 'ft') + ' of roofs or pavement.'
+        'Trees anywhere on the site count.'
       : 'Flat credit (ISWEP calculator) ' + PROPOSED + ': ' + tp.deciduousVolumeCf + ' cf per deciduous, ' + tp.evergreenVolumeCf + ' cf per evergreen, any size.') +
       ' Existing trees kept: ' + tp.preservedVolumeCf + ' cf each ' + PROPOSED + '. ' +
       link('../../site-design/trees/#what-it-earns', 'Tree credits') + how('trees');

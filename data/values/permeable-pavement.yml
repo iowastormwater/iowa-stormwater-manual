@@ -145,8 +145,7 @@
   group: Permeable pavement
   value: 1.2
   units: ''
-  status: conflict
-  conflict: C-024
+  status: adopted
   applies_to: ['7.5', '12.3']
   source: Workbooks 8944, 8946
-  notes: Spreadsheet only; 9.02 uses 1.15. See C-024.
+  notes: 'Permeable pavement workbooks. C-024: practice-specific, not a contradiction.'

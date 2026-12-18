@@ -46,8 +46,8 @@ still open for the committee.
 | Setback from property lines | {{ v('setback_property_line_ft') }} | Open (C-017): 10 ft or 5 ft. |
 | Steepest contributing site slope | {{ v('infil_max_site_slope_pct') }} | Open (C-013). |
 | Measured rates: safety factor | Divide by {{ v('infil_safety_factor') }} | Adopted (C-004). Replaces the 0.5 multiplier (7.01) and the 2.5-8.5 correction factors (7.02). |
-| Minimum infiltration rate without an underdrain | {{ v('infil_min_rate_in_hr') }} | Open (C-033). Permeable pavement needs an underdrain below {{ v('pp_underdrain_threshold_in_hr') }}. |
-| Longest drawdown time | {{ v('infil_drawdown_max_hr') }} | Open (C-014). |
+| Minimum infiltration rate without an underdrain | {{ v('infil_min_rate_in_hr') }} | Most recent guidance for each practice (C-033): permeable pavement needs an underdrain below {{ v('pp_underdrain_threshold_in_hr') }}; other infiltration practices use this minimum until their sections are updated. |
+| Longest drawdown time | {{ v('infil_drawdown_max_hr') }} | Follow the most recent section for each practice; times may differ by practice (C-014). |
 
 **Design infiltration rates for unmeasured soils** (Chapter 8 Table C8-S1-2; adopted, C-003). Use
 these only for planning or where testing is not required. Field-measured rates, divided by the safety
@@ -89,8 +89,7 @@ factor above, govern final design.
 ## Main updates needed
 
 - **Lead priority (7.02).** Rewrite for Iowa and merge with 7.01 §E-F.
-- Settle the open items with the committee: setbacks (C-017), slope (C-013), minimum rate (C-033),
-  drawdown (C-014), test counts (C-016).
+- Settle the open items with the committee: setbacks (C-017), slope (C-013), test counts (C-016).
 - Add an Iowa groundwater mounding method; 7.02 requires a check but gives none.
 - Remove untranslated Wisconsin references and name the test methods.
 - Add chloride and winter guidance, linked to [Winter operations and low-salt design](../planning/principles/winter.md).

@@ -38,8 +38,7 @@ HOAs who mow and inspect basins.
   with detention (2009 text; open, C-012).
 - Separation {{ v('gw_separation_ft') }} and setbacks from [Site evaluation](site-evaluation.md)
   replace the 2009 values. Design rate is the measured rate divided by {{ v('infil_safety_factor') }}.
-- Side slopes 3:1 or flatter (4:1 for mowing); drawdown {{ v('infil_drawdown_max_hr') }} (open,
-  C-014); floor bulk density {{ v('infil_bulk_density_max_g_cm3') }} or less (proposed).
+- Side slopes 3:1 or flatter (4:1 for mowing); drawdown {{ v('infil_drawdown_max_hr') }} (C-014); floor bulk density {{ v('infil_bulk_density_max_g_cm3') }} or less (proposed).
 - Entrance velocity {{ v('bio_entrance_velocity_max_fps') }} at the 10-year storm (adopted, C-020).
   Pretreatment: {{ v('pretreat_forebay_pct_wqv') }} of the WQv ([pretreatment sizing table](../pretreatment/index.md#pretreatment-volume-by-downstream-practice)).
 - Winter: bypass or low-level outlet for snowmelt. Safety: fencing where needed, safety bench if

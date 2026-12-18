@@ -763,7 +763,7 @@ example, is on [Off-site flow](offsite-flow.md).
     - 3.01 Table 3.01-2.5 (extreme flood protection) is titled "Overbank Flood Protection Criteria Summary". It covers
       Qf.
     - 3.01 calls the submittal a "Stormwater Management Report"; 1.04 and 1.05 call it a stormwater management plan
-      (SWMP). This page uses the plan name.
+      . This page uses the plan name.
 
 ## References
 

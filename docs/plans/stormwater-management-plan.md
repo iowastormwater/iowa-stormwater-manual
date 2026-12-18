@@ -1,11 +1,11 @@
 ---
 title: Stormwater management plan
-description: What a stormwater management plan (SWMP) contains, who prepares and seals it, the standard tables and appendices, and how it ties to the construction plans. Includes the Word template.
+description: What a stormwater management plan contains, who prepares and seals it, the standard tables and appendices, and how it ties to the construction plans. Includes the Word template.
 ---
 
 # Stormwater management plan
 
-A stormwater management plan (SWMP) is the design report for a project's stormwater practices and conveyance. It
+A stormwater management plan is the design report for a project's stormwater practices and conveyance. It
 describes the project, the site before and after, the methods used to size storm sewers, culverts and best management
 practices (BMPs), and the results. Reviewers working for the local jurisdiction use it to decide whether the proposed
 improvements generally comply with local requirements.
@@ -27,7 +27,7 @@ The same format also serves agencies that review projects for grant funding.
     | **Who prepares it** | A licensed professional engineer, the Engineer of Record, who signs, dates and seals it. |
     | **Who reviews it** | The local jurisdiction, under its own review process, plus any agency funding the project. |
     | **Contents** | Ten parts (I to X), up to 19 standard tables, and appendices A to K. See [Plan contents](#plan-contents). |
-    | **Template** | [Download the SWMP template (Word)](https://www.iowadnr.gov/media/7418/download), Iowa DNR, 2020. |
+    | **Template** | [Download the stormwater management plan template (Word)](https://www.iowadnr.gov/media/7418/download), Iowa DNR, 2020. |
     | **Does not replace** | Other federal, state or local permits: dam construction, floodplain, NPDES, local construction site erosion and sediment control (COSESCO), Section 404 and others. |
     | **Winter** | <span class="cr">Not covered in 1.05. This page adds snow storage, salt-sensitive practices and winter maintenance as plan items.</span> |
 
@@ -35,7 +35,7 @@ The same format also serves agencies that review projects for grant funding.
 
 ### The Engineer of Record
 
-The SWMP is prepared by the Engineer of Record for the project. The engineer:
+The stormwater management plan is prepared by the Engineer of Record for the project. The engineer:
 
 - Performs all analyses by accepted methods, such as those in this manual, [SUDAS](https://iowasudas.org) and other
   standards the local jurisdiction or review authority accepts for the project type.
@@ -50,20 +50,20 @@ The SWMP is prepared by the Engineer of Record for the project. The engineer:
        Draft or preliminary versions need not be signed if the page with the seal is clearly marked "PRELIMINARY".
 - Includes a **table of contents** listing the parts below and every appendix.
 - Addresses **every** heading in the outline. If a heading does not apply, says so, with a short reason where useful.
-- Puts detailed calculations and supporting information in **appendices** attached to the SWMP.
+- Puts detailed calculations and supporting information in **appendices** attached to the plan.
 
 !!! info "Wording"
 
-    1.05 says the SWMP "shall be prepared by the Engineer of Record" and uses "will" for the engineer's duties.
+    1.05 says the plan "shall be prepared by the Engineer of Record" and uses "will" for the engineer's duties.
     Elsewhere the manual calls itself a guideline, not a standard. How firm this wording should be is an open
     question for the committee (C-061). Local ordinances decide what is required.
 
 ### Review by the jurisdiction
 
-- Each jurisdiction or review agency sets its own process to receive and review SWMPs.
-- The review checks whether the SWMP is consistent with locally adopted design standards and requirements. It is
+- Each jurisdiction or review agency sets its own process to receive and review stormwater management plans.
+- The review checks whether the plan is consistent with locally adopted design standards and requirements. It is
   **not** full acceptance of the improvement plans, alignments, grades or other design elements.
-- The Engineer of Record keeps sole responsibility for the project design and every calculation in the SWMP.
+- The Engineer of Record keeps sole responsibility for the project design and every calculation in the plan.
 
 ### Rounding
 
@@ -74,7 +74,7 @@ Round reported routing results to a sensible number of significant digits. This 
 
 ## Plan contents
 
-Organize the SWMP in this order unless the local jurisdiction changes it.
+Organize the plan in this order unless the local jurisdiction changes it.
 
 - If more than one table of a type is needed, add a letter (Table 1a, 1b, and so on).
 - For a site draining to more than one location or BMP, give separate tables for the watershed draining to each.
@@ -497,7 +497,7 @@ Anything else relevant, including a summary of past studies used as a basis for 
 | **H. Floodplain maps** (if needed) | FIRM excerpt if the site is in a Special Flood Hazard Area. Historic aerial photos used to evaluate stream migration. |
 | **I. Permit documentation** | Evidence that required federal or state permits (floodplain, dam construction, Section 404) are being pursued or have been obtained. See [Regulations and permits](../stormwater-in-iowa/regulations.md). |
 | **J. Maintenance plan** | <span class="cr">Maintenance plans for the BMPs, as the jurisdiction or funding source requires. See [Maintenance and ownership](../planning/principles/maintenance.md). :material-snowflake: **Winter:** include winter tasks: snow storage locations, spring sediment cleanout, outlet ice checks and the salt-reduction practices the owner will follow.</span> |
-| **K. Past related studies** | PDF copies of past studies used as a basis for the SWMP. |
+| **K. Past related studies** | PDF copies of past studies used as a basis for the plan. |
 | <span class="cr">**L. Practice inventory and as-built certification**</span> | <span class="cr">One row per practice in the inventory sheet below, and the as-built certification once construction is complete. See [What the city needs after construction](#what-the-city-needs-after-construction).</span> |
 
 !!! note cr "Minimum content of the maintenance plan"
@@ -551,12 +551,12 @@ The plan should give the city:
 
 ## Plan integration
 
-The SWMP may call for design information on the preliminary plat, site plan or construction documents. Those documents
+The stormwater management plan may call for design information on the preliminary plat, site plan or construction documents. Those documents
 should:
 
-1. Label and number culverts, storm structures and pipes the same way as the SWMP's calculations and maps. Structure
-   types, pipe slopes, lengths and sizes match the SWMP.
-2. Detail every stormwater control structure. Sizes and elevations of each control stage match the SWMP summary and
+1. Label and number culverts, storm structures and pipes the same way as the stormwater management plan's calculations and maps. Structure
+   types, pipe slopes, lengths and sizes match the stormwater management plan.
+2. Detail every stormwater control structure. Sizes and elevations of each control stage match the stormwater management plan summary and
    model input.
 3. Show erosion protection at pipe outfalls, labeled with area, depth, quantity and material.
 4. Show the expected 100-year high-water contour on the grading plan, to define overflow paths and the extent of
@@ -568,7 +568,7 @@ should:
 
 ## Template
 
-[:material-file-word: Download the SWMP template (Word, Iowa DNR, 2020)](https://www.iowadnr.gov/media/7418/download){ .md-button }
+[:material-file-word: Download the stormwater management plan template (Word, Iowa DNR, 2020)](https://www.iowadnr.gov/media/7418/download){ .md-button }
 
 The template follows the outline above, part for part. Its conventions:
 
@@ -588,7 +588,7 @@ The template follows the outline above, part for part. Its conventions:
     - The template has no section for the natural resource inventory or the soil management plan (see the proposed
       additions above).
 
-    Plan: generate the template and an online SWMP form from the same source as this page, so they cannot drift
+    Plan: generate the template and an online plan form from the same source as this page, so they cannot drift
     apart.
 
 ## Corrections

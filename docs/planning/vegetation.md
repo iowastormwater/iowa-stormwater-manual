@@ -983,8 +983,8 @@ strongly" stand for the two and three icons in the original exhibit.
     - Chapter 11 says "See Exhibit 11-4-1 for how **mowing** schedules may have positive or negative impacts". The
       exhibit is a **burn** schedule. Corrected above.
     - The exhibit's July 15 - August 31 window overlaps the "do not burn" nesting season of
-      {{ v('veg_no_burn_window') }}. Until the committee resolves this, do not start late-summer burns before
-      August 1.
+      {{ v('veg_no_burn_window') }}. Start late-summer burns on or after August 1, after the nesting season
+      (lead, 2026-12-18).
 
 ### Adaptive management
 

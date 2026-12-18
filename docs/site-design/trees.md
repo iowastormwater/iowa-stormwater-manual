@@ -36,8 +36,9 @@ are designed and credited on that page. Groups of trees large enough to be woods
 
 **Best fits**
 
-- **Next to pavement and roofs**, where the canopy covers the hard surface. Only trees within
-  {{ v('tree_credit_max_distance_ft') }} of impervious surface earn the 7.04 credit.
+- **Next to pavement and roofs**, where the canopy covers the hard surface. 7.04 credits only trees within
+  {{ v('tree_credit_max_distance_ft') }} of impervious surface; the calculator credits planted trees anywhere on the
+  site (lead, 2026-12-18; [C-152](../reference/contradictions.md#c-152)).
 - **Parking lots**: islands and perimeter strips with enough soil volume.
 - **Mature trees that can be kept** by fitting grading and buildings around them.
 
@@ -188,7 +189,7 @@ Try your own site in the [Site design and BMP calculator](../tools/bmp-calculato
 
 **Essential**
 
-- [ ] Credited trees within {{ v('tree_credit_max_distance_ft') }} of impervious surface (canopy method) with adequate soil volume.
+- [ ] Credited trees have adequate soil volume.
 - <span class="cr">[ ] Root zones of preserved trees fenced before work starts; no traffic, storage, trenching, cuts or fill inside.</span>
 - [ ] No tree credited twice (natural area, tree trench and tree credit).
 

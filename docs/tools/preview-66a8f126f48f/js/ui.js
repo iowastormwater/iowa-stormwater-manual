@@ -505,7 +505,6 @@ TR55.UI.buildMethodsCard = function () {
   var sf = tp.canopySf;
   var bigD = tp.deciduousIcIn / 12 * sf.large, bigC = tp.coniferIcIn / 12 * sf.large;
 
-  var dist = TR55.Manual.valueText('tree_credit_max_distance_ft', 20, 'ft');
   var ISWEP = '<a href="../../tools/bmp-calculator/#credits" target="_top">ISWEP Stormwater BMP Comparison Calculator</a>';
 
   var html = '<div class="card"><h3>Methods</h3>' +
@@ -558,7 +557,7 @@ TR55.UI.buildMethodsCard = function () {
       'credit = interception depth &times; mature canopy area, with ' + tp.deciduousIcIn + ' in for deciduous trees and ' +
       tp.coniferIcIn + ' in for conifers, and canopy area by mature size (small ' + f(sf.small, 0) + ' sf to large ' +
       f(sf.large, 0) + ' sf). A large deciduous tree earns about ' + f(bigD, 0) + ' cf and a large conifer about ' +
-      f(bigC, 0) + ' cf. Only trees within ' + dist + ' of roofs or pavement, with enough soil, count. ' +
+      f(bigC, 0) + ' cf. Trees anywhere on the site count, given enough soil. ' +
       '<strong>Flat credit</strong> (from the ' + ISWEP + '): ' + tp.deciduousVolumeCf + ' cf per new deciduous tree and ' +
       tp.evergreenVolumeCf + ' cf per evergreen, any size, anywhere on the site. Preserved trees earn ' +
       tp.preservedVolumeCf + ' cf each under either method (proposed).</p></div>';
@@ -628,7 +627,7 @@ TR55.UI.refreshMethodText = function () {
   var treeHint = canopy
     ? 'ISWMM 7.04 canopy interception: each tree earns its interception depth (' + tp.deciduousIcIn + ' in deciduous, ' +
       tp.coniferIcIn + ' in conifer) &times; mature canopy area. Pick the size class from the manual&rsquo;s species list. ' +
-      'Count only trees within ' + TR55.Manual.valueText('tree_credit_max_distance_ft', 20, 'ft') + ' of pavement or roofs that have enough soil.'
+      'Trees anywhere on the site count, given enough soil.'
     : 'Flat credit (ISWEP calculator): ' + tp.deciduousVolumeCf + ' cf per deciduous tree, ' + tp.evergreenVolumeCf + ' cf per evergreen. ';
   treeHint += ' The tree volume counts toward the recharge and water quality volumes and lowers detention storage and ' +
     'pollutant load; peak flow is left unchanged.';
@@ -2236,7 +2235,7 @@ TR55.UI.buildAssumptionsPanel = function () {
     '</div>' +
     '<h4 style="margin-top:8px">Canopy interception method (default: IDALS / ISWMM 7.04)</h4>' +
     '<p class="hint" style="margin-bottom:6px">Credit per tree = interception depth &divide; 12 &times; mature canopy area, ' +
-    'for trees within ' + TR55.Manual.valueText('tree_credit_max_distance_ft', 20, 'ft') + ' of roofs or pavement.</p>' +
+    'for trees anywhere on the site.</p>' +
     '<div class="form-row">' +
     '<div class="form-group"><label>Deciduous interception (in)</label>' + num('cfg-tp-icd', tp.deciduousIcIn, '0.01') + '</div>' +
     '<div class="form-group"><label>Conifer interception (in)</label>' + num('cfg-tp-icc', tp.coniferIcIn, '0.01') + '</div>' +

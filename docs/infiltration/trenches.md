@@ -37,7 +37,7 @@ reviewers and owners who inspect and maintain them.
 - Separation {{ v('gw_separation_ft') }} and setbacks from [Site evaluation](site-evaluation.md)
   replace the 2009 values. Trenches under pavement are now allowed (C-044).
 - Design rate: measured rate divided by {{ v('infil_safety_factor') }}. Drawdown
-  {{ v('infil_drawdown_max_hr') }} (open, C-014).
+  {{ v('infil_drawdown_max_hr') }} (C-014).
 - Depth 3-8 ft; stone 1-3 in, porosity {{ v('stone_porosity') }} (open, C-015); 4-6 in sand bottom;
   geotextile on sides; 4-6 in observation well; 20-25 ft grass buffer (2009 text).
 - Pretreatment: {{ v('pretreat_forebay_pct_wqv') }} of the WQv from the
@@ -50,7 +50,7 @@ reviewers and owners who inspect and maintain them.
 - **Lead priority (7.05).** Convert to the new format with emphasis tags.
 - Fix the equation and example errors (C-085) and add the safety factor to the example.
 - Link screening, pretreatment and stone specs instead of restating them; resolve C-001, C-002,
-  C-014, C-015 and C-017.
+  C-015 and C-017.
 - Add a construction sequence and acceptance testing, cost, safety, dry wells and chambers, and
   winter and chloride guidance.
 - Replace 1987-1992 pollutant data with International Stormwater BMP Database summaries.

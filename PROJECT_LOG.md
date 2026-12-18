@@ -126,6 +126,11 @@ Updated at the end of every session.
   channel protection 14,912 cf, detention 2- to 10-yr 27,800 cf (16,600 required); WQv still to treat 5,893 cf.
 - C-008 resolved (lead): Rev default 0.95 × impervious × 1 in (3.01), depending on the local jurisdiction (0.5 in
   local option, 1.04); register values adopted; USC page and step 5 link to Local options in the criteria.
+- Contradictions settled with the lead (2026-12-18): C-014 and C-033 (most recent guidance per practice), C-037
+  (corrected), C-103 (no abbreviations: "SWMP" written out across the site), C-105 (stormwater, CPv, Unified Sizing
+  Criteria; published titles keep their spelling), C-137 (burns from August 1), C-152 (calculator credits trees
+  site-wide; 20 ft rule removed from the tool text). Not contradictions: C-024, C-109, C-144, C-146. C-101 (Qp/Qf vs
+  Qf/Qe) left open with the explanation for the lead. IDs are not renumbered (they are cited across pages and notes).
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

@@ -39,7 +39,7 @@
         short: cond ? 'TR-55 condition curve numbers' : 'curve number credit (ISWEP calculator)',
         source: cond ? 'IDALS design checklists; ISWMM 7.03' : 'ISWEP Stormwater BMP Comparison Calculator' },
       { name: 'Tree credit', isDefault: m.treeMethod === D.treeMethod,
-        choice: canopy ? 'Canopy interception: Ic × mature canopy area, trees within ' + TR55.Manual.valueText('tree_credit_max_distance_ft', 20, 'ft') + ' of roofs or pavement'
+        choice: canopy ? 'Canopy interception: Ic × mature canopy area, trees anywhere on the site'
           : 'Flat credit: ' + c.treePlanting.deciduousVolumeCf + ' cf per deciduous tree, ' + c.treePlanting.evergreenVolumeCf + ' cf per evergreen',
         short: canopy ? '7.04 canopy tree credit' : 'flat tree credit (ISWEP calculator)',
         source: canopy ? 'IDALS; ISWMM 7.04 appendix A' : 'ISWEP Stormwater BMP Comparison Calculator' },
@@ -243,7 +243,7 @@
       m('Trees', 'New deciduous trees', inp.newDecid, '', canopy ? sz(inp.sizeDecid) + ' (' + f(tp.canopySf[inp.sizeDecid]) + ' sf canopy)' : 'flat credit, ' + P);
       m('Trees', 'New evergreen trees', inp.newEver, '', canopy ? sz(inp.sizeEver) + ' (' + f(tp.canopySf[inp.sizeEver]) + ' sf canopy)' : 'flat credit, ' + P);
       m('Trees', 'Existing trees kept', inp.preservedTrees, '', tp.preservedVolumeCf + ' cf each, ' + P);
-      m('Trees', 'Tree credit', round(des.treeCreditCf || 0), 'cf', canopy ? 'trees within ' + TR55.Manual.valueText('tree_credit_max_distance_ft', 20, 'ft') + ' of roofs or pavement' : '');
+      m('Trees', 'Tree credit', round(des.treeCreditCf || 0), 'cf', canopy ? 'trees anywhere on the site' : '');
     }
     var dsc = des.soilCredit && des.soilCredit.disc;
     if (inp.discSf > 0) {

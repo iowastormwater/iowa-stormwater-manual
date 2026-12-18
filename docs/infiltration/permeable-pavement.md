@@ -185,7 +185,7 @@ The storage aggregate type differs for pervious concrete; see [Materials](#mater
     Chapter 8 says underdrains are "required" for HSG C and D soils, "should be considered" on sandy sites, and are
     "always recommended". These fit together as above: required below {{ v('pp_underdrain_threshold_in_hr') }},
     recommended everywhere else. 2009-era chapters used a {{ v('infil_min_rate_in_hr') }} minimum for infiltration
-    without an underdrain; see the open issue on minimum rates (C-033).
+    without an underdrain; the most recent guidance governs for each practice (C-033).
 
 ### Groundwater, karst and hotspots
 

@@ -125,11 +125,10 @@
   group: Infiltration
   value: 0.5
   units: in/hr
-  status: conflict
-  conflict: C-033
+  status: adopted
   applies_to: ['7.2', '7.3', '7.4', '7.5']
   source: 7.01, 7.05, 7.08 (2009)
-  notes: No current section states it; 7.01 also uses 0.52. Permeable pavement needs an underdrain below 1 in/hr. See C-033.
+  notes: 'Infiltration practices other than permeable pavement (only source: 2009). Permeable pavement: underdrain below 1 in/hr (Chapter 8, 2019). C-033 (lead, 2026-12-18): most recent guidance for each practice.'
 
 - id: pp_underdrain_threshold_in_hr
   name: Infiltration rate below which permeable pavement needs an underdrain
@@ -195,11 +194,10 @@
   group: Infiltration
   value: 72
   units: hr
-  status: conflict
-  conflict: C-014
+  status: adopted
   applies_to: ['7.2', '7.3', '7.4', '7.5']
   source: 8 (2019, dmax); 7.05; 7.08 (2009)
-  notes: Placeholder from the newest current section; see C-014. 7.01 uses 48 hr; Chapter 8 also states 48 hr in places.
+  notes: 'C-014 (lead, 2026-12-18): follow the most recent section for each practice; drawdown times may differ by practice. 2009 values superseded.'
 
 - id: trench_max_drainage_area_ac
   name: Largest drainage area for an infiltration trench

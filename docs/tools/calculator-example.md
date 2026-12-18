@@ -108,8 +108,7 @@ keep (conventional 23,402 cf).
 | New evergreen trees | 10, medium | Along the north edge, near the street |
 | Existing trees kept outside the woods | 6 | Fence-line trees left in back yards |
 
-Trees are counted only where the trunk is within {{ v('tree_credit_max_distance_ft') }} of roofs or pavement (7.04
-canopy method).
+The calculator counts planted trees anywhere on the site (C-152).
 
 **What the calculator shows.** Restored lawn counts as pervious. Lawn that is not restored counts as
 {{ v('unrestored_open_space_impervious_pct') }} impervious, because compacted soil makes runoff even in small storms

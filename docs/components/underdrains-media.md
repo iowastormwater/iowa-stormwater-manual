@@ -92,7 +92,7 @@ reviewers.
     and "septic rock" (7.05, 2009); use clean, washed crushed stone.
 
     **Underdrains.** Cleanouts and observation ports; outlet control (orifice cap) on
-    [Outlet structures](outlets.md); when other practices need an underdrain is open (C-033). Settle
+    [Outlet structures](outlets.md); when other practices need an underdrain follows the most recent guidance for each practice (C-033). Settle
     "underdrain" vs "subdrain" (C-110); AASHTO M252 is polyethylene, not PVC. 7.07 (2016): 6 in
     minimum (8 in recommended); stone drains in 24 hr. Specifications (2023): 4 in pipe unless noted
     (6 in collectors and 4 in laterals for pavements). :material-snowflake: **Winter:** outlets

@@ -70,7 +70,7 @@ DNR posts these files with the manual. They are listed with the related pages.
 
 | File | What it is | Where |
 | --- | --- | --- |
-| Stormwater management plan (SWMP) template (Word) | A starting point for a plan in the format of Section 1.05. Jurisdictions may encourage its use so key design information is easy to find. | [Stormwater management plan](../plans/stormwater-management-plan.md) |
+| Stormwater management plan template (Word) | A starting point for a plan in the format of Section 1.05. Jurisdictions may encourage its use so key design information is easy to find. | [Stormwater management plan](../plans/stormwater-management-plan.md) |
 | Design checklists (Excel) | Enter key design values; the sheet shows whether criteria are met. Some grant programs require them. Posted for permeable pavement, stormwater wetlands, dry detention and wet ponds, and bioretention. | [Design review checklists](../plans/checklists.md) |
 | Storm sewer design tables (Excel) | Blank tables for presenting storm sewer and inlet design under SUDAS Chapter 2. No formulas; designers enter their own calculations. | [Stormwater management plan](../plans/stormwater-management-plan.md) |
 | Engineering Technical Documents (Word) | Short summaries of manual topics that a city or county can adapt and adopt as local technical standards. (Called "Engineering Technical Standards" on the About page.) | [For local jurisdictions](../stormwater-in-iowa/jurisdictions.md) |

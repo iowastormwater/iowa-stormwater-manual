@@ -201,7 +201,7 @@ Legacy summary; the original manual has no rain garden design section.
     - Use [bioretention](bioretention.md) instead for tight soils, larger drainage areas, commercial
       sites, or where an underdrain is needed.
     - Design values for ponding, slopes and inlet protection are new content, to be set by the
-      committee. Drawdown rule: [Site evaluation](../infiltration/site-evaluation.md) (open, C-014);
+      committee. Drawdown rule: [Site evaluation](../infiltration/site-evaluation.md) (C-014);
       the garden should drain fast enough not to breed mosquitoes.
     - Sizing: homeowner table derived from the adopted design rates and WQv; designer method is the
       [WQv](../hydrology/water-quality-volume.md) or Rev volume divided by ponding depth, checked

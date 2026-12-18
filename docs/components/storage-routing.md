@@ -149,25 +149,25 @@ following the list below.
 
 ## Documentation for review
 
-Include the basis of design for each detention practice in the stormwater management plan (SWMP) for local review and
-for other agencies with an interest. Highlight the items below in the SWMP narrative and put the details in its
+Include the basis of design for each detention practice in the stormwater management plan for local review and
+for other agencies with an interest. Highlight the items below in the plan narrative and put the details in its
 appendices. What is submitted should show a clear **chain of information**: the assumed watershed properties went into
-the model, and the model output matches the values reported in the SWMP.
+the model, and the model output matches the values reported in the plan.
 
-This is the single documentation list for detention modeling. The SWMP page, the IDALS
+This is the single documentation list for detention modeling. The stormwater management plan page, the IDALS
 [supporting documentation checklists](../plans/checklists.md) and the Engineering Technical Documents all point here.
 
 1. **Subwatershed properties** (land use calculations) in tables: soil type, impervious cover and land use for each
-   subwatershed, for existing and post-developed conditions, including upstream off-site areas (SWMP Appendix A).
+   subwatershed, for existing and post-developed conditions, including upstream off-site areas (plan Appendix A).
 2. **Curve numbers** (or other loss parameters): how they were calculated and why they were chosen, consistent with
    [Curve number and TR-55](../hydrology/curve-number-tr55.md). Include software input and output, spreadsheets or other
-   calculations (SWMP Appendix A).
-3. **Time of concentration** calculations, with software input and output or spreadsheets (SWMP Appendix A or C).
-4. **Rev and WQv** calculations, as applicable (SWMP Appendix B).
+   calculations (plan Appendix A).
+3. **Time of concentration** calculations, with software input and output or spreadsheets (plan Appendix A or C).
+4. **Rev and WQv** calculations, as applicable (plan Appendix B).
 5. **Rainfall depths** for each storm reviewed (WQv, 1-, 5-, 10-, 25-, 50- and 100-year) for the site's region of the
    state ([Iowa design rainfall](../hydrology/rainfall.md)). Show that 24-hour storms used the NRCS Type II
-   distribution (SWMP Appendix C).
-6. **Model inputs and outputs** for natural, existing and post-developed conditions (SWMP Appendix C):
+   distribution (plan Appendix C).
+6. **Model inputs and outputs** for natural, existing and post-developed conditions (plan Appendix C):
     1. A summary of runoff volumes and peak flows for every storm in item 5, for each watershed feeding a detention
        practice, and the routed outflow leaving each basin.
     2. For each subwatershed and condition: area (ac), curve number and time of concentration (min).
@@ -198,7 +198,7 @@ This is the single documentation list for detention modeling. The SWMP page, the
               (equations below).
 7. **Drainage maps** of watersheds and subwatersheds for natural, existing and post-development conditions, with flow
    paths and land uses. Label subareas with numbers or letters used consistently in all calculations, so the
-   assumptions are easy to review (SWMP Appendix E).
+   assumptions are easy to review (plan Appendix E).
 8. **Soil maps or geotechnical reports** supporting the HSG used. The NRCS Web Soil Survey is the preferred first
    source. Soil maps are generalized; where borings are taken, use the geotechnical report to confirm or adjust the
    HSG for final design. Geotechnical reports may also be needed to design pond liners.

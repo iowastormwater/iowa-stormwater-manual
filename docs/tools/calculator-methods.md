@@ -1012,8 +1012,8 @@ lawn. 10-acre example (calculated): 30 lots × 2,200 sf × 100% = 66,000 sf; 550
 | \(I_c\), conifer | {{ v('tree_ic_conifer_in') }} |
 | \(A_{canopy}\) at maturity | small {{ v('tree_canopy_small_sf') }}, medium {{ v('rp_tree_canopy_medium_sf') }}, medium-large {{ v('rp_tree_canopy_mlarge_sf') }}, large {{ v('tree_canopy_large_sf') }} |
 
-Only trees within {{ v('tree_credit_max_distance_ft') }} of roofs or pavement, with enough soil volume, qualify. The
-calculator does not check this; count only qualifying trees.
+The calculator credits planted trees anywhere on the site (lead, 2026-12-18; C-152). 7.04 limits its credit to trees
+within {{ v('tree_credit_max_distance_ft') }} of roofs or pavement; give each tree enough soil volume either way.
 
 **Alternative: flat credit per tree** (ISWEP calculator, *proposed*): {{ v('sd_tree_flat_deciduous_cf') }} per new
 deciduous tree and {{ v('sd_tree_flat_evergreen_cf') }} per new evergreen, any size, anywhere on the site.
@@ -1036,8 +1036,8 @@ medium-large deciduous \(30 \times 0.14/12 \times 600 = 210\) cf, 10 medium ever
     trees (flat, or the canopy method with the measured crown). The calculator uses the flat value under both tree
     methods.
 
-    Use care: the calculator does not check the {{ v('tree_credit_max_distance_ft') }} distance rule or soil volume.
-    Count only trees that meet them, and use the mature canopy of the species planted.
+    Use care: the calculator does not check soil volume. Count only trees with enough soil, and use the mature canopy
+    of the species planted.
 
 ## Rainwater reuse { #rainwater-reuse }
 
@@ -1229,7 +1229,7 @@ groups are in quotes.
 | Tree method | canopy interception | Methods card | 7.04 | Manual value |
 | \(I_c\) deciduous, conifer | {{ v('tree_ic_deciduous_in') }}; {{ v('tree_ic_conifer_in') }} | "Newly Planted Trees" | 7.04 | Manual value |
 | Canopy area, small to large | {{ v('tree_canopy_small_sf') }}, {{ v('rp_tree_canopy_medium_sf') }}, {{ v('rp_tree_canopy_mlarge_sf') }}, {{ v('tree_canopy_large_sf') }} | "Newly Planted Trees" | 7.04 | Manual value |
-| Tree distance to roofs or pavement | {{ v('tree_credit_max_distance_ft') }} | not checked | 7.04 | Manual value |
+| Tree distance to roofs or pavement | {{ v('tree_credit_max_distance_ft') }} (7.04) | not used: trees anywhere on the site count (C-152) | 7.04 | Manual value |
 | Flat tree credit: deciduous, evergreen, preserved | {{ v('sd_tree_flat_deciduous_cf') }}, {{ v('sd_tree_flat_evergreen_cf') }}, {{ v('sd_tree_flat_preserved_cf') }} | "Newly Planted Trees" | ISWEP calculator | Proposed |
 | Pretreatment credit cap | {{ v('pretreat_credit_cap_pct_wqv') }} | Methods card | 5.01 | Manual value (C-060) |
 | Minimum treatment (note only) | {{ v('treatment_min_pct_wqv') }} | Methods card | 9.12; 7.04; IDALS spreadsheets | Manual value (C-062) |

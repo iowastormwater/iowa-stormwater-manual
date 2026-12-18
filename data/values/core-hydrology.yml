@@ -376,11 +376,10 @@
   group: Detention storage
   value: 1.15
   units: ''
-  status: conflict
-  conflict: C-024
+  status: adopted
   applies_to: ['9.2', '9.3', '9.4', '9.5']
   source: 9.02 (2019); 9.08 (2021); 9.10 (2019)
-  notes: Placeholder from the newest current section; see C-024. Permeable pavement workbooks use 1.2.
+  notes: 'Surface basins. Other practices use their own factor (permeable pavement workbooks 1.2; underground 30-40%). C-024: practice-specific, not a contradiction.'
 
 - id: practice_credit_detention_max_yr
   name: Largest storm in which practices that soak in or reuse water reduce the detention storage estimate

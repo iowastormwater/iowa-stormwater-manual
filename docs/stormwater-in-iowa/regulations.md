@@ -114,7 +114,7 @@ even when they are activities such as a website or an inspection), a measurable 
 position responsible, and how the city will judge whether it is working. Progress goes to DNR in an annual report.
 
 !!! info "Two plans with the same name"
-    MS4 permits call the city's program document a stormwater management plan (SWMP). This manual uses the same name
+    MS4 permits call the city's program document a stormwater management plan. This manual uses the same name
     for a project's design report: see [Stormwater management plan](../plans/stormwater-management-plan.md). The
     project plan is one of the tools a city uses to meet MCM 5.
 

@@ -114,6 +114,8 @@ Updated at the end of every session.
   Rev 8,200 cf, channel protection 20,745 cf. Lot practice tests disconnect half to leave roof for lot practices.
 - Step 5 lede: "After steps 1 to 4 (protecting natural areas, restoring soil, planting trees and disconnecting roofs),
   practices must treat ..." in place of "After site design".
+- Step 5 and the ledger tip explain briefly why keeping the full Rev meets the WQv, linking USC #rules; USC page adds
+  a proposed-addition sentence with the reasoning.
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

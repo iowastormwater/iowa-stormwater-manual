@@ -131,7 +131,10 @@ Rev\ (\text{cf}) = {{ v('rev_impervious_factor', 'value') }} \times \text{imperv
   acceptable. Almost every site can use soil quality restoration, rainwater reuse or other ways to capture, use or
   infiltrate water.
 - **If a site (or subwatershed) fully retains the Rev for the {{ v('rev_depth_in') }} storm, the WQv for that same
-  area is met.** No further water quality practices are needed for it.
+  area is met.** No further water quality practices are needed for it. <span class="cr">*Proposed addition:* water that soaks in or is reused
+  carries no pollutants downstream, while WQv practices treat and release it; the Rev also covers the first inch of
+  roof and pavement runoff, where most pollutants come from. The Rev definition is open
+  ([C-008](../reference/contradictions.md#c-008)).</span>
 - If the full Rev cannot be reached, add practices for the WQv. Any volume reduction achieved counts toward the WQv.
 - Volume only counts toward Rev if it is used or drains away (into subsoil, by plant uptake or evaporation) within
   {{ v('rev_drawdown_hr') }}.

@@ -64,7 +64,7 @@
     w.prac = (dA.practices || []).filter(function (r) { return r.treated > 0.5; }).map(function (r) { return { label: 'Practice ' + r.row + ': ' + r.label, cf: r.treated }; });
     w.remaining = dA.stillNeeded || 0;
     var pracW = Math.max(0, sv.practiceNeedWith - w.remaining), listed = w.prac.reduce(function (s, x) { return s + x.cf; }, 0);
-    if (pracW - listed > 0.5) w.prac.push({ label: 'Met by keeping the full recharge volume', cf: pracW - listed, tip: 'ISWMM 3.01: when practices keep the full Rev, the rest of the WQv is met.' });
+    if (pracW - listed > 0.5) w.prac.push({ label: 'Met by keeping the full recharge volume', cf: pracW - listed, tip: 'ISWMM 3.01: when practices keep the full Rev, the rest of the WQv is met, because water kept on site carries no pollutants downstream.' });
     w.pracTotal = pracW;
     D.wqv = w;
 

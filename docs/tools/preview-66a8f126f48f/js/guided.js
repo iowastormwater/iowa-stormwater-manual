@@ -242,9 +242,15 @@ TR55.Guided = {
     streetPretreat: 'sump'
   };
 
-  // Soil quality restoration methods for new development (7.03 Table 1; Methods 1 and 2 preserve soil that is not
-  // disturbed, Method 8 is for existing lawns on built sites). Each has the step the plans must show.
+  // Soil quality restoration methods (7.03 Table 1). Methods 1 to 7 are credited as an 8 in or deeper profile
+  // (lead, 2026-12-18); Method 8 is for existing lawns on built sites and is not offered. 'other' is a method not in
+  // the manual: the user picks the profile depth and writes the method and justification. Each has the step the
+  // plans must show.
   G.SQR_METHODS = {
+    '1': { name: 'Method 1: preserve a healthy profile', step: function (V) { return 'The area is not disturbed: a test before design confirms at least ' +
+      V('sqr_target_depth_in', 8, 'in') + ' of healthy topsoil, and the area is fenced before any work, with traffic and storage kept out.'; } },
+    '2': { name: 'Method 2: preserve permeable soil', step: function (V) { return 'The area is not disturbed: HSG A or B soil that percolates at least ' +
+      V('sd_sqr_perc_alt_in_hr', 0.5, 'in/hr') + ' in tests, fenced before any work, with traffic and storage kept out.'; } },
     '3': { name: 'Method 3: till compacted topsoil', step: function (V) { return 'Topsoil still in place is tilled to at least ' + V('sqr_target_depth_in', 8, 'in') + '.'; } },
     '4': { name: 'Method 4: strip, stockpile and respread', step: function (V) { return 'Topsoil is stripped before grading, stockpiled with erosion controls, and respread at least ' +
       V('sqr_target_depth_in', 8, 'in') + ' deep after all grading and trenching, then tilled as needed.'; } },
@@ -253,19 +259,30 @@ TR55.Guided = {
     '6': { name: 'Method 6: topsoil and compost blend', step: function (V) { return 'The subsoil is tilled ' + V('sd_sqr_m6_till_in', 6, 'in') +
       ', a blend of 1 in of topsoil and 1 in of compost is spread, and tilled into at least the top 4 in.'; } },
     '7': { name: 'Method 7: engineered profile (compost)', step: function (V) { return V('sd_sqr_m7_compost_in', 2, 'in') +
-      ' of compost (and sand on heavy soils) is spread and tilled to at least ' + V('sqr_target_depth_in', 8, 'in') + '.'; } }
+      ' of compost (and sand on heavy soils) is spread and tilled to at least ' + V('sqr_target_depth_in', 8, 'in') + '.'; } },
+    'other': { name: 'Another method (describe it)', other: true, step: function () { return 'The plans describe the method above and show how it reaches the profile depth chosen.'; } }
   };
+  G.sqrIsManual = function (m) { return !!G.SQR_METHODS[m] && !G.SQR_METHODS[m].other; };
   G.SQR_CHECKS = ['gd-sqr-c1', 'gd-sqr-c2', 'gd-sqr-c3', 'gd-sqr-c4'];
   G.renderSqrMethod = function () {
     var sel = $('gd-sqr-method');
     if (!sel) return;
     if (!sel.options.length) {
-      sel.innerHTML = Object.keys(G.SQR_METHODS).map(function (k) { return '<option value="' + k + '"' + (k === '4' ? ' selected' : '') + '>' + G.SQR_METHODS[k].name + '</option>'; }).join('');
+      sel.innerHTML = '<option value="">Choose&hellip;</option>' +
+        Object.keys(G.SQR_METHODS).map(function (k) { return '<option value="' + k + '">' + G.SQR_METHODS[k].name + '</option>'; }).join('');
     }
+    // Methods 1 to 7 give an 8 in or deeper profile; another method asks for the depth and a justification.
+    var manual = G.sqrIsManual(sel.value), other = sel.value === 'other';
+    $('gd-sqr-depth').disabled = manual;
+    if (manual) $('gd-sqr-depth').value = '8+ in';
+    $('gd-sqr-depth-hint').textContent = manual ? 'Methods 1 to 7 are credited as an 8 in or deeper profile.'
+      : 'At least 4 in counts as pervious; 8 in also stores runoff from roofs.';
+    $('gd-sqr-other-wrap').hidden = !other;
+    if ($('gd-hc-depth-wrap')) $('gd-hc-depth-wrap').hidden = manual;
     var V = function (id, fb, u) { return TR55.Manual.valueText(id, fb, u); };
     var box = $('gd-sqr-checks');
     var texts = [
-      G.SQR_METHODS[sel.value].step(V),
+      sel.value ? G.SQR_METHODS[sel.value].step(V) : 'Choose the restoration method above.',
       'A soil management plan on the plans shows the restored areas, method, topsoil depth and any compost.',
       'No soil work when the soil is wet or frozen. Restored areas are kept free of traffic, stockpiles and snow storage.',
       'Checked before seeding: shovel holes and penetrometer readings (' + V('sqr_penetrometer_tests_per_ac', 10) + ' per acre), topsoil depth and lab ' +
@@ -279,7 +296,11 @@ TR55.Guided = {
       box.querySelector('label[for="gd-sqr-c1"] span').textContent = texts[0];
     }
   };
-  G.sqrConfirmed = function () { return G.SQR_CHECKS.every(function (id) { return $(id) && $(id).checked; }); };
+  G.sqrConfirmed = function () {
+    var m = $('gd-sqr-method') ? $('gd-sqr-method').value : '';
+    if (!m || (m === 'other' && !$('gd-sqr-other').value.trim())) return false;
+    return G.SQR_CHECKS.every(function (id) { return $(id) && $(id).checked; });
+  };
 
   var setBox = function (id, v) { var el = $(id); if (el) el.value = v > 0 ? +(+v).toFixed(4) : ''; };
   var WALK_COUNTS = ['gd-de-n'];
@@ -309,10 +330,16 @@ TR55.Guided = {
     $('gd-tsi').checked = !!o.tsi;
     $('gd-sqr-depth').value = o.sqrDepth || '8+ in';
     G.renderSqrMethod();
-    $('gd-sqr-method').value = G.SQR_METHODS[o.sqrMethod] ? String(o.sqrMethod) : '4';
+    // A file saved before the method choice existed (no sqrMethod or sqrOk) that restores lawn keeps its credit
+    // (Method 4 at 8 in or more, another method otherwise); a blank form starts with no method and nothing ticked.
+    var hasSqr = (o.areas || []).some(function (a) { return a.sqrAc > 0; }) || o.sqrAc > 0;
+    var legacy = o.sqrMethod === undefined && hasSqr;
+    $('gd-sqr-method').value = G.SQR_METHODS[o.sqrMethod] ? String(o.sqrMethod)
+      : legacy ? ((o.sqrDepth || '8+ in') === '8+ in' ? '4' : 'other') : '';
+    $('gd-sqr-other').value = o.sqrOther || (legacy && $('gd-sqr-method').value === 'other' ? 'Entered before the method choice existed.' : '');
     G.renderSqrMethod();
-    // A file saved before the method boxes existed (no sqrOk) that restores lawn keeps its credit; a blank form starts unticked.
-    var sqrOk = o.sqrOk !== undefined ? !!o.sqrOk : (o.areas || []).some(function (a) { return a.sqrAc > 0; }) || o.sqrAc > 0;
+    $('gd-sqr-depth').value = G.sqrIsManual($('gd-sqr-method').value) ? '8+ in' : (o.sqrDepth || '8+ in');
+    var sqrOk = o.sqrOk !== undefined ? !!o.sqrOk : hasSqr;
     G.SQR_CHECKS.forEach(function (id) { $(id).checked = sqrOk; });
     if (o.om && String(o.om) !== $('gd-om').value) {
       $('gd-om').value = String(o.om);
@@ -356,7 +383,7 @@ TR55.Guided = {
   G.formState = function () {
     var inp = G.read();
     var o = {};
-    ['name', 'tcPre', 'tcPost', 'woodsCond', 'tsi', 'sqrDepth', 'sqrMethod', 'sqrOk', 'newDecid', 'newEver', 'sizeDecid', 'sizeEver', 'preservedTrees', 'discArea',
+    ['name', 'tcPre', 'tcPost', 'woodsCond', 'tsi', 'sqrDepth', 'sqrMethod', 'sqrOther', 'sqrOk', 'newDecid', 'newEver', 'sizeDecid', 'sizeEver', 'preservedTrees', 'discArea',
       'discRoofSf', 'discRecvAc', 'discOk', 'jur', 'wqModel', 'wqResult', 'project'].forEach(function (k) { o[k] = inp[k]; });
     o.outlets = G.readOutlets();
     o.wetCheck = !!($('gd-wet') && $('gd-wet').checked);
@@ -599,8 +626,9 @@ TR55.Guided = {
       project: G.readProject ? G.readProject() : {},
       woodsCond: $('gd-woods-cond').value,
       tsi: $('gd-tsi').checked,
-      sqrDepth: $('gd-sqr-depth').value,
+      sqrDepth: G.sqrIsManual($('gd-sqr-method').value) ? '8+ in' : $('gd-sqr-depth').value,
       sqrMethod: $('gd-sqr-method').value,
+      sqrOther: $('gd-sqr-other').value.trim(),
       sqrOk: G.sqrConfirmed(),
       newDecid: int('gd-tree-decid'),
       newEver: int('gd-tree-ever'),
@@ -1430,9 +1458,13 @@ TR55.Guided = {
     var html = '';
     var ok3 = !G._last.miss.tally.length;
     var sqrAsked = inp.areas.some(function (ar) { return ar.sqrAc > 0; });
-    $('gd-sqr-steps').hidden = !sqrAsked || inp.sqrDepth === 'None';
+    $('gd-sqr-steps').hidden = !sqrAsked || !inp.sqrMethod || inp.sqrDepth === 'None';
     if (!ok3) {
       // Nothing to report until the site is entered.
+    } else if (sqrAsked && !inp.sqrMethod) {
+      html += '<span class="gd-no">Restored lawn not credited:</span> choose the restoration method.';
+    } else if (sqrAsked && inp.sqrMethod === 'other' && !inp.sqrOther) {
+      html += '<span class="gd-no">Restored lawn not credited:</span> describe the method and how it reaches the profile depth.';
     } else if (sqrAsked && inp.sqrDepth !== 'None' && !inp.sqrOk) {
       html += '<span class="gd-no">Restored lawn not credited:</span> tick the boxes above once the plans include these steps.';
     } else if (inp.sqrDepth !== 'None' && L.sqr > 0) {

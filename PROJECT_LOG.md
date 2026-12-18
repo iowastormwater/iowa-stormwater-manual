@@ -45,6 +45,10 @@ Updated at the end of every session.
   threshold per impervious acre (159.07); (4) whether the codified Ch. 159 differs from the 2014 ordinance; (5)
   whether regional (development-wide) detention for the large storms is accepted; (6) drawdown time beyond the
   24-hour extended detention.
+- **Total roof area (pick back up soon; lead 2026-12-18):** residential areas take only roofs = lots × roof per lot
+  (2,200 sf assumed) and an estimated lot count. Plan: an optional total roofs box for every developed area (sf or ac;
+  replaces lots × roof per lot and shows the per-lot average), an optional number of lots from the plat, same checks
+  (roofs within impervious area; no roof counted twice in disconnection and lot practices).
 - **Merge candidates (round 3), waiting on the lead:** section lookup + status dashboard; Plans & Review and
   Reference hubs; Modeling software + Hydrology overview; Capture & reuse overview into Choosing practices.
   Listed in the Planned table on docs/review/structure-changes.md.
@@ -80,7 +84,11 @@ Updated at the end of every session.
 - 2026-12-17, lead: the street runoff drop-down is replaced by "Add a practice for the street right-of-way (x ac, y%
   paved)": adds a bioretention row with the right-of-way's WQv as volume; type is changed in the row; button hides
   while the row exists. Report lists the practice for the right-of-way.
-- Tests: 237/237.
+- 2026-12-18, lead: step 3 asks for the restoration method first. Methods 1 to 7 are credited as 8 in or more (depth
+  locked); "Another method" needs a depth and a written method and justification. Blank form: no method chosen.
+  Older files with restored lawn open as Method 4 (or another method if the depth was under 8 in).
+- Step 1 heading: "Site areas (subwatersheds)".
+- Tests: 238/238.
 
 ## 2026-12-16: native plantings method written out
 

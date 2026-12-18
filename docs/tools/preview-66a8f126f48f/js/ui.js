@@ -3920,8 +3920,25 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     var sqCk2 = G.checklist(G.read(), G.computeAll(G.read())).filter(function (x) { return x.credit === 'Soil quality restoration'; })[0];
     results.push({ name: 'Soil quality restoration: the example (Method 4, all four steps ticked) credits 4.5 ac; unticking one step drops the credit, raises the WQv and says why; Method 6 shows its own step; the checklist names the method',
       pass: Math.abs(sqA - 4.5) < 1e-9 && sqB === 0 && sqWB > sqW + 1 && /not credited/.test(sqMsg) && sqCk === 0 && /1 in of compost/.test(sqStep) &&
-        $('gd-sqr-method').options.length === 5 && G.read().sqrMethod === '4' && G.read().sqrOk === true && !!sqCk2 && /Method 4/.test(sqCk2.amount) && /stripped before grading/.test(sqCk2.before),
+        $('gd-sqr-method').options.length === 9 && G.read().sqrMethod === '4' && G.read().sqrOk === true && !!sqCk2 && /Method 4/.test(sqCk2.amount) && /stripped before grading/.test(sqCk2.before),
       actual: sqB, expected: 0 });
+    // Methods 1 to 7 give an 8 in profile; another method needs a depth and a justification (lead, 2026-12-18).
+    G.loadExample({ quiet: true });
+    var omSel = $('gd-sqr-method'), omDepth = $('gd-sqr-depth');
+    var omLocked = omDepth.disabled && omDepth.value === '8+ in';
+    omSel.value = 'other'; omSel.dispatchEvent(new Event('change', { bubbles: true }));
+    omDepth.value = '4-8 in'; omDepth.dispatchEvent(new Event('change', { bubbles: true }));
+    var omNo = G._last.acc.built.land.sqr, omMsg = $('gd-s3-live').textContent;
+    $('gd-sqr-other').value = 'Deep ripping to 12 in with 1 in of compost; penetrometer tests on a test plot.'; $('gd-sqr-other').dispatchEvent(new Event('input', { bubbles: true }));
+    var omYes = G._last.acc.built.land.sqr, omDep = G.read().sqrDepth;
+    var omRep = G.reportData().measures.filter(function (x) { return x.item === 'Restoration method'; })[0];
+    G.clear();
+    var omBlank = $('gd-sqr-method').value === '' && !G.sqrConfirmed();
+    results.push({ name: 'Soil restoration method first: Methods 1 to 7 lock the profile at 8 in or more; another method asks for a depth and a justification and gets no credit without it; Clear leaves no method chosen',
+      pass: omLocked && omNo === 0 && /describe the method/.test(omMsg) && Math.abs(omYes - 4.5) < 1e-9 && omDep === '4-8 in' &&
+        !!omRep && /Deep ripping/.test(omRep.value) && omBlank,
+      actual: omYes, expected: 4.5 });
+    G.loadExample({ quiet: true });
     // Disconnection credits roofs only; driveways on residential lots join the street drainage (lead, 2026-12-16).
     var dsSrc = G.wqvBySource(G._last.acc), dsLa = G._last.acc.built.land.areas[0];
     results.push({ name: 'Disconnection: roofs only (no pavement box; pavement read as 0); drives, walks and parking stay connected (0.93 ac) and are not in the street drainage (1.88 ac)',

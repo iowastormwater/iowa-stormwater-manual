@@ -100,9 +100,9 @@ keep (conventional 23,402 cf).
 | Entry | Value | Why |
 | --- | --- | --- |
 | Lawn restored | 4.5 of 5.43 ac | All lawn except the strips beside foundations and walks that cannot be loosened |
-| Restored topsoil profile (including tillage depth) | {{ v('sqr_target_depth_in') }} or more | Topsoil stockpiled during grading and put back on loosened subsoil |
-| Organic matter | 5% | Compost mixed into the topsoil |
 | Restoration method | Method 4: strip, stockpile and respread; all four steps ticked | Topsoil is stripped from the field before grading and put back after; the plans show the soil management plan and the checks before seeding |
+| Restored topsoil profile (including tillage depth) | {{ v('sqr_target_depth_in') }} or more | Set by the method: Methods 1 to 7 are credited as 8 in or more |
+| Organic matter | 5% | Compost mixed into the topsoil |
 | Converted to native prairie | 0.4 ac | A common area |
 | New deciduous trees | 30, medium-large | One street tree per lot, plus three at the common area |
 | New evergreen trees | 10, medium | Along the north edge, near the street |

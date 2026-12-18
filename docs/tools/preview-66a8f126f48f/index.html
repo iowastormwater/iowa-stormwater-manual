@@ -226,10 +226,16 @@
     <div class="gd-merge" id="gd-sqr-merge">
     <div id="gd-sqr-areas"></div>
     <div class="gd-grid">
-      <div class="form-group"><label for="gd-sqr-depth">Restored topsoil profile (including tillage depth)</label>
+      <div class="form-group"><label for="gd-sqr-method">Restoration method</label>
+        <select id="gd-sqr-method"></select>
+        <div class="hint"><a href="../../site-design/soil-quality-restoration/#methods" target="_top">Restoration methods</a> (7.03 Table 1)</div></div>
+      <div class="form-group" id="gd-sqr-depth-wrap"><label for="gd-sqr-depth">Restored topsoil profile (including tillage depth)</label>
         <select id="gd-sqr-depth"><option value="None">None</option><option value="4-8 in">4 to 8 in</option>
           <option value="8+ in" selected>8 in or more (strongly recommended)</option></select>
-        <div class="hint">At least 4 in counts as pervious; 8 in also stores runoff from roofs.</div></div>
+        <div class="hint" id="gd-sqr-depth-hint">At least 4 in counts as pervious; 8 in also stores runoff from roofs.</div></div>
+      <div class="form-group gd-wide" id="gd-sqr-other-wrap" hidden><label for="gd-sqr-other">Method and justification</label>
+        <textarea id="gd-sqr-other" rows="3"></textarea>
+        <div class="hint">How the soil is restored, and the tests or references showing it reaches the profile depth chosen.</div></div>
       <div class="form-group"><label for="gd-om">Organic matter of restored topsoil</label>
         <select id="gd-om"></select><div class="hint">Sets soil storage (<a href="../../site-design/soil-quality-restoration/#soil-storage-credit-for-adjacent-impervious-area" target="_top">7.03 Table C5-S6-6</a>). Also set on the Assumptions tab.</div>
         <details class="gd-more"><summary>Organic matter to expect</summary>
@@ -241,11 +247,6 @@
     </div>
     </div>
     <div id="gd-hc-depth-wrap"></div>
-    <div class="gd-grid">
-      <div class="form-group"><label for="gd-sqr-method">Restoration method</label>
-        <select id="gd-sqr-method"></select>
-        <div class="hint"><a href="../../site-design/soil-quality-restoration/#methods" target="_top">Restoration methods</a> (7.03 Table 1)</div></div>
-    </div>
     <div class="gd-sqr-steps" id="gd-sqr-steps"><strong>Credited only when the plans include these steps</strong> (7.03):
       <div id="gd-sqr-checks"></div>
     </div>

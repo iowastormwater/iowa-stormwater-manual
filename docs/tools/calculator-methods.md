@@ -801,23 +801,32 @@ gross value (no credits). This design: \(Q_a = 0.439\) in, \(CN_{adj} = 88.8\), 
 
 ### Restoration method and steps { #sqr-method }
 
-Step 3 asks which restoration method the plans use, from
-[Table 1 of Soil quality restoration](../site-design/soil-quality-restoration.md#methods) (7.03): Method 3 (till
-compacted topsoil), 4 (strip, stockpile and respread, the default), 5 (respread plus tillage), 6 (topsoil and compost
-blend) or 7 (engineered profile). Methods 1 and 2 preserve soil that is not disturbed (step 2), and Method 8 is for
-existing lawns on built sites, so they are not offered. Four boxes confirm that the plans include the steps:
+Step 3 first asks which restoration method the plans use, from
+[Table 1 of Soil quality restoration](../site-design/soil-quality-restoration.md#methods) (7.03): Method 1 (preserve a
+healthy profile), 2 (preserve permeable soil), 3 (till compacted topsoil), 4 (strip, stockpile and respread), 5
+(respread plus tillage), 6 (topsoil and compost blend) or 7 (engineered profile), or another method. Method 8 is for
+existing lawns on built sites, so it is not offered.
 
-1. the method's own step (for Method 4: topsoil stripped before grading, stockpiled with erosion controls, and
-   respread at least {{ v('sqr_target_depth_in') }} deep after all grading and trenching);
+- **Methods 1 to 7** are credited as a profile of {{ v('sqr_target_depth_in') }} or more (*proposed*, lead
+  2026-12-18); the depth box is set and locked.
+- **Another method** (not in the manual): the user chooses the profile depth and writes the method and the tests or
+  references showing it reaches that depth. No credit until the description is entered. The report marks it for the
+  reviewer to confirm.
+
+Four boxes then confirm that the plans include the steps:
+
+1. the method's own step (for another method: the plans describe it and show how it reaches the depth chosen) ; for Method 4: topsoil stripped before grading, stockpiled with erosion controls, and
+   respread at least {{ v('sqr_target_depth_in') }} deep after all grading and trenching;
 2. a soil management plan showing the restored areas, method, topsoil depth and any compost;
 3. no soil work when wet or frozen, and restored areas kept free of traffic, stockpiles and snow storage;
 4. verification before seeding: shovel holes and penetrometer readings ({{ v('sqr_penetrometer_tests_per_ac') }} per
    acre), topsoil depth and lab organic matter, recorded on a field form.
 
-Restored lawn is credited (counted as pervious, with its curve number and soil storage) only when all four are ticked
-(*proposed*, lead 2026-12-16). Otherwise step 3 says it is not credited and the lawn counts as unrestored. The method
+Restored lawn is credited (counted as pervious, with its curve number and soil storage) only when a method is chosen
+and all four are ticked (*proposed*, lead 2026-12-16). Otherwise step 3 says it is not credited and the lawn counts as unrestored. The method
 and the confirmation are listed in the report, the spreadsheet and the checklist. A design file saved before these
-boxes existed opens with them ticked if it restores lawn.
+boxes existed opens with them ticked if it restores lawn (Method 4 at 8 in or more; otherwise another method, noted as
+entered before the method choice existed).
 
 ## Soil storage credit { #soil-storage-credit }
 

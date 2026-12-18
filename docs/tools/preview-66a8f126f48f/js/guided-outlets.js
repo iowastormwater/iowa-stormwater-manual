@@ -883,8 +883,9 @@
     var add = function (o) { items.push(o); };
     var sqrM = G.SQR_METHODS && G.SQR_METHODS[inp.sqrMethod];
     if (L.sqr > 0) add({ credit: 'Soil quality restoration', amount: f(L.sqr, 2) + ' ac, ' + (TR55.UI.RESTORE_LABEL[inp.sqrDepth] || inp.sqrDepth) +
-        ', ' + TR55.CONFIG.topsoil.somPercent + '% organic matter' + (sqrM ? '; ' + sqrM.name : ''),
-      before: 'Topsoil management plan approved. ' + (sqrM ? sqrM.step(V) + ' ' : '') + 'No soil work when wet or frozen. Restored areas kept out of traffic once restored.',
+        ', ' + TR55.CONFIG.topsoil.somPercent + '% organic matter' + (sqrM ? '; ' + (sqrM.other ? 'another method (not in the manual)' : sqrM.name) : ''),
+      before: 'Topsoil management plan approved. ' + (sqrM ? (sqrM.other ? 'Method on the plans: ' + (inp.sqrOther || 'not described') + '.' : sqrM.step(V)) + ' ' : '') +
+        'No soil work when wet or frozen. Restored areas kept out of traffic once restored.',
       done: 'On the restored areas, before seeding: topsoil depth, organic matter (lab test) and rod penetrometer readings (' + V('sqr_penetrometer_tests_per_ac', 10) +
         ' per acre; no more than ' + V('sqr_penetrometer_max_psi', 200, 'psi') + ' to ' + V('sqr_target_depth_in', 8, 'in') + ', strongly recommended).',
       ongoing: 'Lots built later are checked the same way; lawn compacted by later construction is restored again.',

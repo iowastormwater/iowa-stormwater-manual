@@ -112,6 +112,8 @@ Updated at the end of every session.
   at least 25 ft of flow path; "Measured on the grading plan" keeps flow path × width with brief guidance. "No snow
   storage" removed from the disconnection limits. Example now: 66,000 sf onto 1.855 ac; WQv still to treat 5,893 cf,
   Rev 8,200 cf, channel protection 20,745 cf. Lot practice tests disconnect half to leave roof for lot practices.
+- Step 5 lede: "After steps 1 to 4 (protecting natural areas, restoring soil, planting trees and disconnecting roofs),
+  practices must treat ..." in place of "After site design".
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

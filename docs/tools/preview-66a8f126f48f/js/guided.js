@@ -1566,7 +1566,7 @@ TR55.Guided = {
     var afterSD = sv.practiceNeedWith;
     var revAfterSD = Math.max(0, sv.withSD.revRequired - sv.withSD.retainedCf);
     $('gd-s5-left').innerHTML = !G._last.miss.tally.length
-      ? 'After site design, practices must treat <strong>' + f(afterSD) + ' cf</strong> of water quality volume and keep <strong>' +
+      ? 'After steps 1 to 4 (protecting natural areas, restoring soil, planting trees and disconnecting roofs), practices must treat <strong>' + f(afterSD) + ' cf</strong> of water quality volume and keep <strong>' +
         f(revAfterSD) + ' cf</strong> of recharge volume (soak in or reuse). If they keep the full recharge volume, the water quality volume is met.' + how('whole-site')
       : 'Enter the site in step 1.';
     var left = des.stillNeeded;

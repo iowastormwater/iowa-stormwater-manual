@@ -159,7 +159,8 @@ With steps 1 to 4 filled, the tally shows 11,726 cf to treat and 8,200 cf of Rev
 
 ## Step 5. Treat what's left { #step-5-treat }
 
-After site design, practices must treat 11,726 cf of WQv and keep 8,200 cf of Rev.
+After steps 1 to 4 (protecting natural areas, restoring soil, planting trees and disconnecting roofs), practices must
+treat 11,726 cf of WQv and keep 8,200 cf of Rev.
 
 **Where the WQv comes from** (this design, an estimate):
 

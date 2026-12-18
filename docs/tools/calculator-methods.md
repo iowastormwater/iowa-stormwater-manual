@@ -65,7 +65,7 @@ Rainfall factors (Assumptions tab, all off by default) change each storm depth:
     those stay at the calculator's values (NOAA Atlas 14 Vol. 8, central Iowa point). Choose the county for a real
     site, as the 10-acre example does (Polk County: 1-yr 2.66 in, 2-yr 3.05 in, 10-yr 4.36 in, 100-yr 6.89 in).
 
-## Site areas and impervious area { #site-areas }
+## Site areas (subwatersheds) and impervious area { #site-areas }
 
 A site area is a part of the site, like a subwatershed, with one soil group, one land cover today and one
 development type. A site that is the same throughout is one area; a new area is added where one of these changes.

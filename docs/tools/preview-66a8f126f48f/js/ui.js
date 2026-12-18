@@ -3660,7 +3660,7 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
 
     // Spreadsheet: every section and the fixed case's WQv.
     var csv = G.csv();
-    var secs = ['Project', 'Rainfall', 'Site areas', 'Site design measures', 'Practices', 'Methods and assumptions', 'Results'];
+    var secs = ['Project', 'Rainfall', 'Site areas (subwatersheds)', 'Site design measures', 'Practices', 'Methods and assumptions', 'Results'];
     var missing = secs.filter(function (t) { return csv.split('\r\n').indexOf(t) < 0; });
     results.push({ name: 'Spreadsheet (CSV) has each section (' + secs.join(', ') + ') and the fixed case WQv 29834 and 16562 cf' +
       (missing.length ? ' (missing: ' + missing.join(', ') + ')' : ''),

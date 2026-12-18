@@ -423,7 +423,7 @@
     rows.push(['County', p.county], ['Storm type', p.storm], ['Storm', '24-hour depth (in)']);
     D.rainfall.forEach(function (r) { rows.push([r.rp, round(r.depth, 3)]); });
     rows.push(['Time of concentration today (min)', D.tc.pre], ['Time of concentration after development (min)', D.tc.post]);
-    sec('Site areas');
+    sec('Site areas (subwatersheds)');
     rows.push(['Site area', 'Area (ac)', 'Soil group', 'Soil group basis', 'Land cover today', 'Development type', 'Impervious area (ac)', 'Roofs (ac)', 'Streets (ac)', 'Drives, walks and parking (ac)', 'Lots',
       'Lawn and open space (ac)', 'Woods kept (ac)', 'Prairie kept (ac)', 'Stream buffer kept (ac)', 'Restored (ac)', 'Converted to prairie (ac)']);
     D.areas.forEach(function (a) {

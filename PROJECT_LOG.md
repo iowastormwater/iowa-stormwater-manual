@@ -124,6 +124,8 @@ Updated at the end of every session.
   a proposed-addition sentence with the reasoning.
 - Lead: example practices have no underdrains (both bioretention cells keep water). Rev still to keep 2,367 cf,
   channel protection 14,912 cf, detention 2- to 10-yr 27,800 cf (16,600 required); WQv still to treat 5,893 cf.
+- C-008 resolved (lead): Rev default 0.95 × impervious × 1 in (3.01), depending on the local jurisdiction (0.5 in
+  local option, 1.04); register values adopted; USC page and step 5 link to Local options in the criteria.
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

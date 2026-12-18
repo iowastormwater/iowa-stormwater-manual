@@ -118,8 +118,9 @@ Rev\ (\text{cf}) = {{ v('rev_impervious_factor', 'value') }} \times \text{imperv
 
 - The manual default recharge depth is {{ v('rev_depth_in') }}. {{ v('rev_impervious_factor', 'value') }} is the
   runoff coefficient for impervious surfaces.
-- A local jurisdiction may set its goal as retaining a smaller storm, such as {{ v('usc_rev_local_depth_in') }}
-  (1.04). Whatever the local rule, designers should reduce runoff as much as they can; it is the first line of
+- The {{ v('rev_depth_in') }} depth is the manual default. It depends on the local jurisdiction, which may set its
+  goal as retaining a smaller storm, such as {{ v('usc_rev_local_depth_in') }} (1.04;
+  [Local options in the criteria](../stormwater-in-iowa/jurisdictions.md#local-options-in-the-criteria)). Whatever the local rule, designers should reduce runoff as much as they can; it is the first line of
   defense.
 - Sites, or parts of sites, with less than {{ v('sqr_min_depth_in') }} of topsoil or
   [soil quality restoration](../site-design/soil-quality-restoration.md) count as {{ v('unrestored_open_space_impervious_pct') }}
@@ -133,8 +134,7 @@ Rev\ (\text{cf}) = {{ v('rev_impervious_factor', 'value') }} \times \text{imperv
 - **If a site (or subwatershed) fully retains the Rev for the {{ v('rev_depth_in') }} storm, the WQv for that same
   area is met.** No further water quality practices are needed for it. <span class="cr">*Proposed addition:* water that soaks in or is reused
   carries no pollutants downstream, while WQv practices treat and release it; the Rev also covers the first inch of
-  roof and pavement runoff, where most pollutants come from. The Rev definition is open
-  ([C-008](../reference/contradictions.md#c-008)).</span>
+  roof and pavement runoff, where most pollutants come from.</span>
 - If the full Rev cannot be reached, add practices for the WQv. Any volume reduction achieved counts toward the WQv.
 - Volume only counts toward Rev if it is used or drains away (into subsoil, by plant uptake or evaporation) within
   {{ v('rev_drawdown_hr') }}.

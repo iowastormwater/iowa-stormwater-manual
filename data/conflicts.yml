@@ -146,7 +146,8 @@
   - value: Rev not required at all
     where: Engineering Technical Documents (Green/Yellow/Red levels)
   recommendation: Keep the 3.01 equation as the manual default, say in 1.04 that 1 inch is the default and 0.5 inch a local option, and remove the HSG-based method from 2.07 and 7.08. Under the lead's rule (2026-12-02) the HSG-based Rev method (2.07, 7.08, old 1.04) drops out; still open between 3.01, the 1.04 local option and the Engineering Technical Documents.
-  decision: null
+  decision: 'Lead decision 2026-12-18: the default is Rev = 0.95 × impervious area × 1 in (3.01). The depth depends on the local jurisdiction, which may set a smaller retention goal such as 0.5 in (1.04; see Local options in the criteria). The HSG-based method (2.07, 7.08, old 1.04) is superseded.'
+  resolved_by: lead
 
 - id: C-009
   topic: Highest curve number allowed for the "natural" (meadow) condition

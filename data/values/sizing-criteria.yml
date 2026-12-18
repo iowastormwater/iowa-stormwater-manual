@@ -6,11 +6,10 @@
   group: Unified Sizing Criteria
   value: 0.5
   units: in
-  status: conflict
-  conflict: C-008
+  status: adopted
   applies_to: ['4.3', '2.3']
   source: '1.04 #2 (2024): "a half inch or one inch rainfall event"'
-  notes: 3.01 (2019) uses 1 in as the manual default. See C-008.
+  notes: 'C-008 resolved (lead, 2026-12-18): 1 in is the manual default; the local jurisdiction may set a smaller goal such as 0.5 in.'
 
 - id: usc_tss_reduction_pct
   name: Average annual TSS reduction expected from practices sized for the WQv

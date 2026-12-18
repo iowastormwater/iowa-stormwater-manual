@@ -101,7 +101,7 @@
     sqrDepth: 'Restored topsoil profile (including tillage depth)', om: 'Organic matter (%)', newDecid: 'New deciduous trees', newEver: 'New evergreen trees',
     sizeDecid: 'Deciduous tree size', sizeEver: 'Evergreen tree size', preservedTrees: 'Existing trees kept',
     discArea: 'Site area receiving disconnected runoff', discRoofSf: 'Roofs directed to restored soil (sf)',
-    sqrMethod: 'Soil restoration method', sqrOther: 'Soil restoration method described', sqrOk: 'Soil restoration steps confirmed', discPavedSf: 'Drives and walks directed to restored soil (sf)', discRecvAc: 'Restored lawn receiving it (ac)',
+    sqrMethod: 'Soil restoration method', sqrOk: 'Soil restoration steps confirmed', discPavedSf: 'Drives and walks directed to restored soil (sf)', discRecvAc: 'Restored lawn receiving it (ac)',
     discOk: 'Disconnection meets the limits', streetsToSwale: 'Streets drain to swales',
     roofSfPerLot: 'Roof area per lot (sf)', wetCheck: 'Wet-ground check of the 100-year storm', wqModel: 'Water quality model', wqResult: 'Water quality model result'
   };

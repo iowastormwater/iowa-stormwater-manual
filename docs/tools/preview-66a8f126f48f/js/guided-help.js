@@ -131,14 +131,6 @@
     return m[a.look] ? { value: m[a.look][0], text: m[a.look][1] } : null;
   };
 
-  /** Restoration depth from the soil work planned. */
-  G.depthChoice = function (a) {
-    var m = { none: ['None', 'None: the lawn counts as ' + TR55.CONFIG.waterQuality.unrestoredOpenSpacePct + '% impervious in the water quality and recharge volumes, and as poor open space for larger storms.'],
-      mid: ['4-8 in', '4 to 8 in: the lawn counts as pervious and as fair open space. It has no spare storage for roof runoff.'],
-      deep: ['8+ in', '8 in or more: counts as pervious and as good open space, and has spare storage for roof runoff (step 4). Strongly recommended.'] };
-    return m[a.work] ? { value: m[a.work][0], text: m[a.work][1] } : null;
-  };
-
   // ---------------------------------------------------------------------------
   // Helper html
   // ---------------------------------------------------------------------------
@@ -204,15 +196,6 @@
         link('../../site-design/natural-areas/#restoring-woods-timber-stand-improvement', 'Timber stand improvement') + '</p>');
   }
 
-  function depthHtml() {
-    return shell('depth', 'restoration depth',
-      radios('gd-hc-depth-w', [['none', 'Topsoil stripped and not put back, or less than ' + V('sqr_min_depth_in', 4, 'in') + ' over compacted subsoil'],
-        ['mid', 'Subsoil loosened; 4 to 8 in of topsoil (with compost as needed) put back'],
-        ['deep', 'Subsoil loosened; 8 in or more of topsoil put back']], 'What soil work is planned for the lawns?') +
-      '<p class="hint">The credit uses the depth checked after construction. ' +
-        link('../../site-design/soil-quality-restoration/#verification', 'Verification') + '</p>');
-  }
-
   function treeHtml() {
     var sf = TR55.CONFIG.treePlanting.canopySf, tp = TR55.CONFIG.treePlanting;
     var cf = function (ic, a) { return f(ic / 12 * a); };
@@ -247,7 +230,6 @@
       return { build: picked('gd-hc-dev-b'), lots: n > 0 ? n : 0, ac: ac > 0 ? ac : 0 };
     }, decide: function (a) { return G.devChoice(a); } },
     woods: { target: 'gd-woods-cond', read: function () { return { look: picked('gd-hc-woods-l') }; }, decide: function (a) { return G.woodsChoice(a); } },
-    depth: { target: 'gd-sqr-depth', read: function () { return { work: picked('gd-hc-depth-w') }; }, decide: function (a) { return G.depthChoice(a); } },
     tree: { read: function () { return { size: picked('gd-hc-tree-s') }; }, decide: function (a) {
       var z = TR55.TREE_SIZES.filter(function (t) { return t.key === a.size; })[0];
       return z ? { value: z.key, text: z.label + ': ' + f(TR55.CONFIG.treePlanting.canopySf[z.key]) + ' sf of canopy per tree.' } : null;
@@ -323,7 +305,6 @@
     put('gd-hc-cover-wrap', coverHtml());
     put('gd-hc-dev-wrap', devHtml());
     put('gd-hc-woods-wrap', woodsHtml());
-    put('gd-hc-depth-wrap', depthHtml());
     put('gd-hc-tree-wrap', treeHtml());
     Object.keys(HELPERS).forEach(function (k) {
       var box = $('gd-hc-' + k + '-box');

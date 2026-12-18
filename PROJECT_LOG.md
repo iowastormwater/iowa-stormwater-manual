@@ -93,6 +93,11 @@ Updated at the end of every session.
   (traffic and stockpiles stay); checks before seeding listed without the count; step 3 says "Restored lawn is counted
   once the steps above are ticked". Header: "For this credit, follow the manual's method and specifications (7.03).
   Tick each step the plans include"; method steps say 8 in is the goal.
+- Lead: "Another method" and the profile depth box removed; the restored profile is taken as 8 in or more (the
+  "Help me choose" for depth removed too). Methods 1 to 7 only.
+- Lead: Methods 1 and 2 show only the method step, soil management plan and jurisdiction boxes (no soil work or
+  seeding checks). Shovel holes, penetrometer and lab test wording removed from the boxes and the checklist row.
+- Method steps say "to an 8 in profile"; Method 3: "The profile is tilled to 8 in." No reference to a depth box.
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

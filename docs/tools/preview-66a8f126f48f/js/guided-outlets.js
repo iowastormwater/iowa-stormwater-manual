@@ -881,13 +881,13 @@
     var L = out.built.land, des = out.entries[2], items = [];
     var V = function (id, fb, u) { return TR55.Manual.valueText(id, fb, u); };
     var add = function (o) { items.push(o); };
-    var sqrM = G.SQR_METHODS && G.SQR_METHODS[inp.sqrMethod];
+    var sqrM = G.SQR_METHODS && G.SQR_METHODS[inp.sqrMethod], sqrKeep = inp.sqrMethod === '1' || inp.sqrMethod === '2';
     if (L.sqr > 0) add({ credit: 'Soil quality restoration', amount: f(L.sqr, 2) + ' ac, ' + (TR55.UI.RESTORE_LABEL[inp.sqrDepth] || inp.sqrDepth) +
-        ', ' + TR55.CONFIG.topsoil.somPercent + '% organic matter' + (sqrM ? '; ' + (sqrM.other ? 'another method (not in the manual)' : sqrM.name) : ''),
-      before: 'Topsoil management plan approved. ' + (sqrM ? (sqrM.other ? 'Method on the plans: ' + (inp.sqrOther || 'not described') + '.' : sqrM.step(V)) + ' ' : '') +
-        'Soil work done when the soil is not wet or frozen. Restored areas kept free of traffic and stockpiles.',
-      done: 'On the restored areas, before seeding: topsoil depth, organic matter (lab test) and rod penetrometer readings (' + V('sqr_penetrometer_tests_per_ac', 10) +
-        ' per acre; no more than ' + V('sqr_penetrometer_max_psi', 200, 'psi') + ' to ' + V('sqr_target_depth_in', 8, 'in') + ', strongly recommended).',
+        ', ' + TR55.CONFIG.topsoil.somPercent + '% organic matter' + (sqrM ? '; ' + sqrM.name : ''),
+      before: 'Topsoil management plan approved. ' + (sqrM ? sqrM.step(V) + ' ' : '') +
+        (sqrKeep ? '' : 'Soil work done when the soil is not wet or frozen. Restored areas kept free of traffic and stockpiles.'),
+      done: sqrKeep ? 'Preserved areas intact as shown, with no traffic or storage inside.'
+        : 'Before seeding, topsoil depth, compaction and organic matter checked on the restored areas, as agreed with the jurisdiction.',
       ongoing: 'Lots built later are checked the same way; lawn compacted by later construction is restored again.',
       link: link('../../tools/topsoil-management-plan/', 'Topsoil management plan') + ', ' + link('../../site-design/soil-quality-restoration/#verification', 'verification') });
     if (L.protectedAc > 0) add({ credit: 'Natural areas kept', amount: f(L.protectedAc, 2) + ' ac' + (inp.woodsAc > 0 ? ' (' + f(inp.woodsAc, 2) + ' ac woods)' : ''),

@@ -91,7 +91,8 @@ Updated at the end of every session.
   Older files with restored lawn open as Method 4, ticked.
 - Lead: softer wording. Box header "The soil quality restoration credit includes these steps"; snow storage dropped
   (traffic and stockpiles stay); checks before seeding listed without the count; step 3 says "Restored lawn is counted
-  once the steps above are ticked".
+  once the steps above are ticked". Header: "For this credit, follow the manual's method and specifications (7.03).
+  Tick each step the plans include"; method steps say 8 in is the goal.
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

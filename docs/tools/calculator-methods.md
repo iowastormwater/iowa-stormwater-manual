@@ -811,7 +811,8 @@ The restored profile (topsoil plus tillage depth) is chosen next. {{ v('sqr_targ
 and the default. Where it cannot be reached, for example where too little topsoil is available, the user chooses 4 to
 8 in and agrees on the restoration with the jurisdiction (lead, 2026-12-18: guidance, not prescriptive).
 
-Five boxes show the steps the soil quality restoration credit includes:
+For this credit the plans follow the manual's method and [specifications](../plans/specifications.md) (7.03). Five
+boxes list the steps the plans include:
 
 1. the method's own step (for Method 4: topsoil stripped before grading, stockpiled with erosion controls, and
    respread after all grading and trenching to the profile depth chosen ({{ v('sqr_target_depth_in') }} is the goal); for another method: the

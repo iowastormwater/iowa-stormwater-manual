@@ -84,9 +84,11 @@ Updated at the end of every session.
 - 2026-12-17, lead: the street runoff drop-down is replaced by "Add a practice for the street right-of-way (x ac, y%
   paved)": adds a bioretention row with the right-of-way's WQv as volume; type is changed in the row; button hides
   while the row exists. Report lists the practice for the right-of-way.
-- 2026-12-18, lead: step 3 asks for the restoration method first. Methods 1 to 7 are credited as 8 in or more (depth
-  locked); "Another method" needs a depth and a written method and justification. Blank form: no method chosen.
-  Older files with restored lawn open as Method 4 (or another method if the depth was under 8 in).
+- 2026-12-18, lead: step 3 asks for the restoration method first (Methods 1 to 7, or another method described in a
+  box). Profile depth stays a choice with 8 in as the goal; where it cannot be reached, 4 to 8 in and agree with the
+  jurisdiction (not prescriptive). Five required boxes (method step, soil management plan, no wet or frozen work,
+  checks before seeding, agreed with the jurisdiction) so users see what they agree to. Blank form: no method.
+  Older files with restored lawn open as Method 4, ticked.
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

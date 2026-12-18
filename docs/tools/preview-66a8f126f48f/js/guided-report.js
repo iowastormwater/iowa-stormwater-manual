@@ -232,9 +232,9 @@
     }
     m('Soil quality restoration', 'Lawn and open space restored', L.sqr, 'ac', 'of ' + f(L.lawn, 2) + ' ac of lawn');
     m('Soil quality restoration', 'Restored topsoil profile (including tillage depth)', TR55.UI.RESTORE_LABEL[inp.sqrDepth] || inp.sqrDepth, '');
-    if (G.SQR_METHODS && G.SQR_METHODS[inp.sqrMethod]) m('Soil quality restoration', 'Restoration method',
-      inp.sqrMethod === 'other' ? 'Another method: ' + (inp.sqrOther || 'not described') : G.SQR_METHODS[inp.sqrMethod].name, '',
-      inp.sqrMethod === 'other' ? 'not in the manual; reviewer to confirm' : '7.03 Table 1; credited as 8 in or more');
+    if (G.SQR_METHODS) m('Soil quality restoration', 'Restoration method',
+      !G.SQR_METHODS[inp.sqrMethod] ? 'not chosen' : inp.sqrMethod === 'other' ? 'Another method: ' + (inp.sqrOther || 'not described') : G.SQR_METHODS[inp.sqrMethod].name, '',
+      inp.sqrMethod === 'other' ? 'not in the manual; agree on it with the jurisdiction' : '7.03 Table 1');
     m('Soil quality restoration', 'Method steps on the plans (confirmed)', inp.sqrOk === false ? 'no' : 'yes', '', inp.sqrOk === false ? 'restored lawn not credited' : '');
     m('Soil quality restoration', 'Organic matter of restored topsoil', c.topsoil.somPercent, '%');
     if (L.pc > 0) m('Soil quality restoration', 'Converted to native prairie', L.pc, 'ac', P);

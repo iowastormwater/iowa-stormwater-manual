@@ -204,8 +204,12 @@ TR55.Manual.statusLabel = function (item) {
  */
 TR55.Manual.valueText = function (id, fallback, units) {
   var item = TR55.Manual.values[id];
-  var v = item && isFinite(parseFloat(item.value)) ? parseFloat(item.value) : fallback;
   var u = item && item.units !== undefined ? item.units : (units || '');
+  // A range such as "1-4" (register or fallback) reads "1 to 4".
+  var raw = item && item.value !== undefined ? item.value : fallback;
+  var rng = /^\s*(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*$/.exec(String(raw));
+  if (rng) return rng[1] + ' to ' + rng[2] + (u ? (u === '%' ? '%' : ' ' + u) : '');
+  var v = item && isFinite(parseFloat(item.value)) ? parseFloat(item.value) : fallback;
   if (v === undefined || v === null) return '';
   var txt = Number(v).toLocaleString('en-US');
   if (!u) return txt;

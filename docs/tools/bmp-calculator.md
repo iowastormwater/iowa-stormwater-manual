@@ -57,9 +57,9 @@ each step and result. "Clear" empties the form.
    modeled: they may need federal and state permits, so leave them out of the areas entered
    ([wetlands](calculator-methods.md#wetlands)). "Help me choose"
    describes poor, fair and good woods in field terms.
-3. **Restore:** [soil quality restoration](../site-design/soil-quality-restoration.md) area and method (Methods 1 to 7
-   from the manual are credited as an 8 in profile; another method needs a depth and a justification; credited once the
-   boxes confirm the plans include the method's steps; [how](calculator-methods.md#sqr-method)),
+3. **Restore:** [soil quality restoration](../site-design/soil-quality-restoration.md) method (Methods 1 to 7 from the
+   manual, or another method described), area and profile depth (8 in is the goal); credited once the boxes confirm the
+   plans include the method's steps ([how](calculator-methods.md#sqr-method)),
    prairie conversion, and new and preserved [trees](../site-design/trees.md) outside the protected
    woods, in addition to the woods credit. "Help me choose" helpers explain the restoration depths and
    the tree size classes (mature height, canopy area, example species).

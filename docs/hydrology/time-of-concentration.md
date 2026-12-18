@@ -17,8 +17,9 @@ check the flow path and inputs.
 2. **Sheet flow**: kinematic wave equation, TR-55 roughness table and a maximum length.
 3. **Shallow concentrated and channel flow**: velocity equations and Manning's equation, with one
    shared Manning's n table.
-4. **Natural-condition Tc and minimum Tc**: one rule for each (committee decisions).
-5. **Lag method**: a short alternative for rural watersheds, with equations instead of charts.
+4. **Natural-condition Tc and minimum Tc**: the velocity method for both natural and developed conditions, and a
+   {{ v('tc_min_min') }} minimum (lead, 2026-12-18; [C-011](../reference/contradictions.md#c-011)).
+5. **Lag method**: not recommended for stormwater design; note why (it was built for larger rural watersheds).
 6. **Choosing the flow path**: pre- and post-development paths, disconnected impervious areas and how
    site design lengthens Tc.
 7. **Tc calculator**: build segments, pick roughness, Iowa 2-year rainfall filled in, printable
@@ -34,8 +35,8 @@ check the flow path and inputs.
   woods with light underbrush 0.40, dense underbrush 0.80).
 - (old text) Shallow concentrated flow: \( V = 16.1345\,s^{0.5} \) unpaved and \( V = 20.3282\,s^{0.5} \)
   paved (ft/s, s in ft/ft). Each segment \( T_t = L / (3600\,V) \).
-- (old text) Minimum Tc 0.1 hr (6 min). The Engineering Technical Documents use {{ v('tc_min_min') }}
-  (open issue).
+- (old text) Minimum Tc 0.1 hr (6 min). The Engineering Technical Documents use {{ v('tc_min_min') }}, the
+  minimum this manual now uses (C-011).
 - (old text) Lag method: \( T_c = L_{lag} / 0.6 \), limited to 1-2,000 acres, curve numbers 40-98,
   slopes 0.5-64% and urban area of 10% or less.
 
@@ -43,9 +44,9 @@ check the flow path and inputs.
 
 - Medium-high priority: the method is sound, but the errors and the calculator make it worth doing
   early.
-- Committee decision: the Tc method for the natural (meadow) condition. 3.01 (2019) used the lag
-  equation, but 2.03 limits the lag method to rural watersheds. This sets allowable release rates.
-- Committee decision: one minimum Tc for small sites.
+- Decided (lead, 2026-12-18; C-011): the velocity method for the natural (meadow) condition as well as developed
+  conditions, and a {{ v('tc_min_min') }} minimum. The lag equation (used in a 3.01 study and allowed by the
+  Engineering Technical Documents for natural conditions) is not recommended for stormwater design.
 - Redo the example with Iowa rainfall (it uses the national P2 of 3.6 in; Iowa 2-year, 24-hour depths
   are 2.92-3.20 in).
 - Fix equation and reference errors (superseded on conversion).

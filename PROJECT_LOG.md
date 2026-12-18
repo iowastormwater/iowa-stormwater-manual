@@ -132,6 +132,8 @@ Updated at the end of every session.
   site-wide; 20 ft rule removed from the tool text). Not contradictions: C-024, C-109, C-144, C-146. C-101 (Qp/Qf vs
   Qf/Qe): lead chose Qp/Qf (3.01), glossary notes 9.08/9.13 letters, listed for committee discussion. IDs are not
   renumbered (they are cited across pages and notes).
+- C-009 closed (not a contradiction: 71 cap, 58 local option). C-011 (lead): velocity method for natural and
+  developed conditions, 5 min minimum; lag equation not recommended for stormwater design.
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

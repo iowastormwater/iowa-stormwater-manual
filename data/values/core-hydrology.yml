@@ -147,11 +147,10 @@
   group: Unified Sizing Criteria
   value: 71
   units: ''
-  status: conflict
-  conflict: C-009
+  status: adopted
   applies_to: ['4.3', '2.3']
   source: 3.01 (2019)
-  notes: Placeholder from the newest current section; see C-009. Templates use 58 as the default cap.
+  notes: 'Manual cap. 58 is a local option (natural_cn_local_cap). C-009: not a contradiction.'
 
 - id: natural_cn_local_cap
   name: Optional local cap on the natural-condition curve number (HSG B meadow)
@@ -325,11 +324,10 @@
   group: Hydrology methods
   value: 5
   units: min
-  status: conflict
-  conflict: C-011
+  status: adopted
   applies_to: ['4.6', '4.7']
   source: Engineering Technical Documents; 2.03 (0.1 hr)
-  notes: Placeholder from the newest current section; see C-011. No current section states it; 2.03 uses 0.1 hr (6 min).
+  notes: 'C-011 (lead, 2026-12-18): 5 min minimum; NRCS velocity method for natural and developed conditions.'
 
 - id: sheet_flow_max_ft
   name: Maximum sheet-flow length in time of concentration calculations

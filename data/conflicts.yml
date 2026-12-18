@@ -161,7 +161,8 @@
   - value: CN 58 used as the default cap
     where: Engineering Technical Documents; SWMP template p. 1 example; 1.05 downstream note p. 8 (2020)
   recommendation: State the manual default (71 or 58) once on the release-rate page and label the other as a local option in the ordinance guidance.
-  decision: null
+  decision: 'Not a contradiction (lead, 2026-12-18): the natural-condition curve number depends on the site''s soils (meadow in good condition). 3.01 caps it at 71; 58 is a local option, which the Engineering Technical Documents and plan template adopt.'
+  resolved_by: lead
 
 - id: C-010
   topic: Largest drainage area for the Rational and Modified Rational methods
@@ -195,7 +196,8 @@
   - value: Minimum Tc 5 min
     where: Engineering Technical Documents (rational method)
   recommendation: Name one method for natural-condition Tc (it controls allowable release rates) and one minimum Tc for small sites.
-  decision: null
+  decision: 'Lead decision 2026-12-18: use the NRCS velocity method for both natural and developed conditions, with a 5 min minimum. The lag equation is not recommended for stormwater design.'
+  resolved_by: lead
 
 - id: C-012
   topic: Largest drainage area for infiltration trenches and basins

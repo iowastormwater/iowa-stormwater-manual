@@ -144,7 +144,7 @@ and choices. It is a starting point, not part of the manual.
   (see [Better site design](../planning/better-site-design.md)).
 - **Sizing criteria** in three levels: Green (WQv), Yellow (CPv) and Red (Qp and Qf), with Central Iowa rainfall.
 - **Preferred design assumptions:** time of concentration (lag method for natural conditions, velocity method for
-  developed), rainfall intensities and depths, the rational method, TR-55 curve number tables, small-storm hydrology,
+  developed; this manual uses the velocity method for both, [C-011](../reference/contradictions.md#c-011)), rainfall intensities and depths, the rational method, TR-55 curve number tables, small-storm hydrology,
   hydrograph and routing submittal rules (2-minute time step, 1-ft stage-storage steps), forebays, outlet structures,
   storm sewers (SUDAS, 5-year storm without surcharge), curve numbers for practice surfaces, riprap aprons and the
   stormwater management plan.

@@ -102,6 +102,11 @@ Updated at the end of every session.
   (default, questions.md item 90); their tables are now 3.7-1, 3.7.1-1 to -3, 3.7.2-1 to -3, 3.7.3-1. Anchors added
   to 3.1-1, 4.4-1, 4.5-1. Tool and methods references link to Table 3.7.1-1 and 3.7.1-2. Step 3 "Room for roof runoff"
   says "Restored soil at x% organic matter holds about y in". Figures on the site design pages still use page numbers.
+- Lead: tree size helper uses Iowa examples from the Iowa DNR's Rethinking Maples (2025; iowadnr.gov media 6229):
+  small serviceberry, redbud, crabapple, blue beech, pagoda dogwood; medium blackgum, ironwood, yellowwood, Ohio buckeye;
+  medium-large river birch, thornless honeylocust, hackberry; large oaks, American linden, Kentucky coffeetree, ginkgo.
+  Trees page: proposed additions on Iowa species and DNR grass strip widths and spacing (register sd_tree_strip_*,
+  sd_tree_spacing_large_ft).
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

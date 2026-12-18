@@ -601,6 +601,46 @@
   - '8.4'
   source: Lead's BMP Comparison Calculator (TR55.Canopy.volumeCredit)
 
+- id: sd_tree_strip_large_ft
+  name: Narrowest grass strip between sidewalk and street for a large shade tree
+  group: Site design - trees
+  value: 8
+  units: ft
+  status: proposed
+  applies_to:
+  - '3.7.3'
+  source: Iowa DNR, Rethinking Maples (2025)
+
+- id: sd_tree_strip_medium_ft
+  name: Narrowest grass strip between sidewalk and street for a medium shade tree
+  group: Site design - trees
+  value: 6
+  units: ft
+  status: proposed
+  applies_to:
+  - '3.7.3'
+  source: Iowa DNR, Rethinking Maples (2025)
+
+- id: sd_tree_strip_small_ft
+  name: Narrowest grass strip between sidewalk and street for a low-growing tree (under 30 ft)
+  group: Site design - trees
+  value: 5
+  units: ft
+  status: proposed
+  applies_to:
+  - '3.7.3'
+  source: Iowa DNR, Rethinking Maples (2025)
+
+- id: sd_tree_spacing_large_ft
+  name: Spacing between large shade trees
+  group: Site design - trees
+  value: '25-30'
+  units: ft
+  status: proposed
+  applies_to:
+  - '3.7.3'
+  source: Iowa DNR, Rethinking Maples (2025)
+
 - id: sd_tree_min_caliper_in
   name: Smallest planted tree that can earn a tree credit (trunk caliper)
   group: Site design - trees

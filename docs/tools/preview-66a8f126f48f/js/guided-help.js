@@ -205,13 +205,16 @@
     };
     return shell('tree', 'tree size',
       radios('gd-hc-tree-s', [
-        row('small', 'Small', R('rp_tree_small_height_ft', '15 to 30', 'ft'), 'serviceberry, eastern redbud, crabapple, hawthorn'),
-        row('medium', 'Medium', R('rp_tree_medium_height_ft', '30 to 50', 'ft'), 'American hornbeam, ironwood, Japanese tree lilac, Amur corktree'),
-        row('mlarge', 'Medium-large', 'about 45 to 50 ft', 'trees near the top of the medium range'),
-        row('large', 'Large', 'more than ' + V('rp_tree_large_height_ft', 50, 'ft'), 'bur oak, swamp white oak, hackberry, Kentucky coffeetree, basswood')],
+        row('small', 'Small', R('rp_tree_small_height_ft', '15 to 30', 'ft'), 'serviceberry, eastern redbud, flowering crabapple, blue beech, pagoda dogwood'),
+        row('medium', 'Medium', R('rp_tree_medium_height_ft', '30 to 50', 'ft'), 'blackgum, ironwood, yellowwood, Ohio buckeye'),
+        row('mlarge', 'Medium-large', 'about 45 to 50 ft', 'river birch, thornless honeylocust, hackberry'),
+        row('large', 'Large', 'more than ' + V('rp_tree_large_height_ft', 50, 'ft'), 'bur oak, swamp white oak, white oak, northern red oak, American linden, Kentucky coffeetree, ginkgo')],
         'How big will most of the trees be when grown?') +
-      '<p class="hint">Use the mature height on the nursery tag or the ' +
-        link('../../filtration/planters-tree-trenches/#tree-list', 'tree list') + '. Evergreens: pick by mature height the same way.</p>',
+      '<p class="hint">Examples are common Iowa trees from the Iowa DNR&rsquo;s ' +
+        link('https://www.iowadnr.gov/media/6229/download?inline', 'Rethinking Maples') + ' (2025), which also suggests fewer maples where they are ' +
+        'already common. Use the mature height on the nursery tag or the ' + link('../../filtration/planters-tree-trenches/#tree-list', 'tree list') +
+        '. Evergreens: pick by mature height the same way; Norway spruce and eastern white pine are large. ' +
+        link('../../site-design/trees/#species', 'Choosing species') + '</p>',
       false, [{ id: 'gd-hc-tree-use-d', text: 'Use for deciduous trees' }, { id: 'gd-hc-tree-use-e', text: 'Use for evergreen trees' }]);
   }
 

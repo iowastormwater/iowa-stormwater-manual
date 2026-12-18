@@ -55,6 +55,12 @@ are designed and credited on that page. Groups of trees large enough to be woods
   relying on any one genus. <span class="em em-target">Target</span>
 - The [tree list](../filtration/planters-tree-trenches.md#tree-list) from 7.04 gives about 50 species with mature
   height, canopy and size class. See its open issue on maples ([C-041](../reference/contradictions.md#c-041)).
+- <span class="cr">*Proposed addition.* The Iowa DNR's *Rethinking Maples* (2025) lists trees for Iowa yards and streets by
+  size, with mature heights, Iowa natives and traits such as clay, compaction and salt tolerance. Examples: large shade
+  trees (bur, swamp white, white and northern red oak, American linden, Kentucky coffeetree, hackberry, ginkgo, thornless
+  honeylocust, river birch); medium shade trees (blackgum, ironwood, yellowwood); low-growing trees under 30 ft (blue
+  beech, eastern redbud, flowering crabapple, pagoda dogwood, serviceberry). The DNR suggests fewer maples where maples
+  are already common.</span>
 - <span class="cr">:material-snowflake: **Winter:** Within the salt spray and splash zone of salted roads, walks and parking lots, pick
   salt-tolerant species. Conifers next to busy roads are often damaged by salt spray. Keep root zones out of snow
   storage, which piles salt where roots are. See [Winter operations and low-salt design](../planning/principles/winter.md).</span>
@@ -73,6 +79,11 @@ are designed and credited on that page. Groups of trees large enough to be woods
 ### Spacing and placement
 
 - Space trees for their mature canopy so crowns do not compete; use the canopy widths in the tree list.
+- <span class="cr">*Proposed addition* (Iowa DNR, 2025): a grass strip between sidewalk and street at least
+  {{ v('sd_tree_strip_large_ft') }} wide for large shade trees, {{ v('sd_tree_strip_medium_ft') }} for medium shade
+  trees and {{ v('sd_tree_strip_small_ft') }} for low-growing trees; large shade trees
+  {{ v('sd_tree_spacing_large_ft') }} apart, and at least half the mature width from buildings. Check the city's
+  approved species list and permits before planting in the right-of-way.</span>
 - Keep clear of utilities, sight triangles and signs. Leave room for snow storage elsewhere, not in the tree lawn.
 - <span class="cr">Plant at least {{ v('sd_tree_min_caliper_in') }} caliper to earn a credit.</span>
 
@@ -211,3 +222,5 @@ Try your own site in the [Site design and BMP calculator](../tools/bmp-calculato
   <https://stormwater.pca.state.mn.us/>
 - MnDOT / Kestrel Design Group. *Stormwater Treatment with Trees*. 2013 (soil volumes in 7.04).
 - 7.04, Stormwater Planters and Tree Trenches (Iowa DNR, 2024), appendix A.
+- Iowa DNR. *Rethinking Maples: A Case for Cultivating Tomorrow's Canopy*. 2025.
+  <https://www.iowadnr.gov/media/6229/download?inline>

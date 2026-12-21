@@ -176,7 +176,7 @@ must treat it.
 
 | Entry | Value | Why |
 | --- | --- | --- |
-| Practice 1: bioretention | 1.88 ac at 60% impervious, 5,033 cf, no underdrain, so it keeps water; pretreatment ahead of it: sump or catch basin insert | Added by "Add a practice for the street right-of-way", with the WQv of the right-of-way as its volume. Bioretention cells in the terrace, with a sump ahead of each for winter sand |
+| Practice 1: bioretention | 1.88 ac at 60% impervious, 5,033 cf, no underdrain, so it keeps water; pretreatment ahead of it: sump or modified catch basin | Added by "Add a practice for the street right-of-way", with the WQv of the right-of-way as its volume. Bioretention cells in the terrace, with a sump ahead of each for winter sand |
 | Practice 2: bioretention | 1.0 ac at 30% impervious, 800 cf, no underdrain, so it keeps water; pretreatment ahead of it: forebay | In the common area (HOA land); takes front yards and front roofs of nearby lots. Bioretention, since developers rarely build rain gardens; owners add those later |
 
 The street practice's own WQv (5,033 cf) is larger than the streets' share above (4,606 cf). The practice drains the

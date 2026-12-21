@@ -134,6 +134,10 @@ Updated at the end of every session.
   renumbered (they are cited across pages and notes).
 - C-009 closed (not a contradiction: 71 cap, 58 local option). C-011 (lead): velocity method for natural and
   developed conditions, 5 min minimum; lag equation not recommended for stormwater design.
+- 2026-12-21, lead: the tool is a planning step. Checklist opens with "Planning estimates checked against the final
+  plans (every design)": impervious area, roof area, drainage areas/soils/flow paths, practice and detention sizes;
+  needs list ends with the same reminder; column header "Item"; group headings in the checklist and CSV.
+- Pretreatment option renamed "Sump or modified catch basin".
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

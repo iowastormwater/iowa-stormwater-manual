@@ -721,8 +721,12 @@ and **values changed from the defaults** (methods and assumed values), so a revi
 
 ### Construction and long-term checklist { #checklist }
 
-One row for each credit the design claims, with what to check before and during construction, at completion and
-after completion. A credit not claimed adds no row. Shown collapsed in step 6 and in full in the report and the
+The calculator is a planning step, so the checklist opens with the planning estimates to check against the final
+plans before final design and approval (lead, 2026-12-21): the impervious area, the roof area, drainage areas, soils
+and flow paths, and the practice and detention sizes, with the design rerun on the measured values. The list of what
+the design still needs ends with the same reminder. Then comes one row for each credit the design claims, with what
+to check before and during construction, at completion and after completion; a credit not claimed adds no row. The
+conveyance, overflow and flood safety rows close the list. Shown collapsed in step 6 and in full in the report and the
 spreadsheet.
 
 | Credit claimed | Checks (summary) |

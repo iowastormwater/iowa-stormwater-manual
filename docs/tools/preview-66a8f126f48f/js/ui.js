@@ -304,7 +304,7 @@ TR55.UI.PR_DETAIL = {
   underdrain: [['none', 'No underdrain'], ['yes', 'Underdrain'], ['raised', 'Underdrain with a raised outlet']],
   rateSrc: [['test', 'Field test at the practice'], ['lab', 'Soil borings or lab test'], ['survey', 'Soil survey (not tested)'], ['assumed', 'Assumed']],
   pretreat: [['forebay', 'Forebay or sediment chamber'], ['strip', 'Filter strip'], ['swale', 'Grass swale'],
-    ['sump', 'Sump or catch basin insert'], ['device', 'Manufactured device'], ['other', 'Other (type it in)'], ['none', 'None needed']],
+    ['sump', 'Sump or modified catch basin'], ['device', 'Manufactured device'], ['other', 'Other (type it in)'], ['none', 'None needed']],
   owner: [['hoa', 'HOA or owners\u2019 association'], ['lot', 'Lot owner'], ['city', 'City'], ['dev', 'Developer until turnover'], ['other', 'Other']]
 };
 /** Pretreatment ahead of a practice as text: the choice, or what was typed for "Other". */
@@ -3953,6 +3953,15 @@ TR55.UI.guidedReportValidation = function (check, results, C) {
     results.push({ name: 'Step 1: the basin box reads "Planned or existing detention basin" and says when to use it',
       pass: /Planned or existing detention basin/.test($('gd-outlets').textContent) && /built with capacity for this site/.test($('gd-outlets').textContent),
       actual: 0, expected: 0 });
+    // Planning estimates are checked against the final plans before final design and approval (lead, 2026-12-21).
+    G.loadExample({ quiet: true });
+    var vfI = G.read(), vfO = G.computeAll(vfI);
+    var vf = G.checklist(vfI, vfO).filter(function (x) { return x.group === 'verify'; });
+    var vfN = G.needsList(vfI, vfO);
+    results.push({ name: 'Checklist starts with the planning estimates to check against the final plans (impervious area, roof area 66,000 sf, drainage areas and soils, practice sizes); the needs list ends with the same reminder',
+      pass: vf.length === 4 && vf[0].credit === 'Impervious area' && /estimated from the development type/.test(vf[0].amount) && /66,000 sf/.test(vf[1].amount) &&
+        /final plans/.test(vfN[vfN.length - 1]) && G.checklist(vfI, vfO)[0].group === 'verify',
+      actual: vf.length, expected: 4 });
     // Pretreatment ahead of each practice (lead, 2026-12-16): chosen in the row; blank gives a note; Other takes typed text.
     G.loadExample({ quiet: true });
     var ptRows = document.querySelectorAll('#practices-gd tbody tr'), ptSt = ptRows[0], ptCm = ptRows[ptRows.length - 1];

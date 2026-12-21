@@ -521,8 +521,13 @@
     D.needs.forEach(function (t) { rows.push([strip(t)]); });
     if (D.inp.wqModel) rows.push(['Water quality also shown by', D.inp.wqModel, D.inp.wqResult]);
     sec('Construction and long-term checklist');
-    rows.push(['Credit claimed', 'Amount', 'Before and during construction', 'At completion', 'After completion']);
-    D.checklist.forEach(function (x) { rows.push([x.credit, strip(x.amount), strip(x.before), strip(x.done), strip(x.ongoing)]); });
+    rows.push(['Item', 'Amount', 'Before and during construction', 'At completion', 'After completion']);
+    var cg0 = null, CH = { verify: 'Planning estimates checked against the final plans', '': 'Credits this design claims', safety: 'Conveyance, overflow and flood safety' };
+    D.checklist.forEach(function (x) {
+      var g = x.group || '';
+      if (g !== cg0) { cg0 = g; rows.push([CH[g]]); }
+      rows.push([x.credit, strip(x.amount), strip(x.before), strip(x.done), strip(x.ongoing)]);
+    });
     sec('WQv by source (this design, estimate)');
     rows.push(['Source', 'Area (ac)', 'WQv (cf)']);
     D.sources.rows.filter(function (x) { return x.ac > 1e-9 || x.key === 'pervious'; }).forEach(function (x) { rows.push([x.label, round(x.ac, 3), round(x.cf)]); });

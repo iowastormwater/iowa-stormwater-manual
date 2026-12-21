@@ -712,6 +712,7 @@
       var s100 = R.check.storms.filter(function (s) { return s.rp === '100-yr'; })[0];
       if (s100) items.push(lab('overflow route for ' + f(s100.atOutlet, 1) + ' cfs (100-year).'));
     });
+    items.push('Before final design and approval: check the impervious area, roof area, drainage areas, soils and practice sizes against the final plans, and rerun the design with the measured values.');
     return items;
   };
 
@@ -944,31 +945,57 @@
       done: 'Soil group and infiltration rates confirmed or the design updated; restored areas verified (depth, organic matter, compaction).',
       ongoing: 'Records kept with the stormwater management plan.', link: link('../../infiltration/site-evaluation/#disturbed-soils', 'Disturbed or unknown soils') });
     if (G.safetyChecklist) G.safetyChecklist(inp, out).forEach(add);
-    return items;
+    return G.verifyChecklist(inp, out).concat(items);
+  };
+
+  /** The planning estimates to check against the final plans before final design and approval (lead, 2026-12-21). */
+  G.verifyChecklist = function (inp, out) {
+    var L = out.built.land, rows = [];
+    var roofSf = L.areas.reduce(function (t, la) { return t + (la.roofs || 0); }, 0) * 43560;
+    var lots = L.areas.reduce(function (t, la) { return t + (la.lots || 0); }, 0);
+    var est = L.areas.some(function (la, i) { return inp.areas[i] && inp.areas[i].dev && inp.areas[i].dev !== 'manual' && inp.areas[i].dev !== 'none'; });
+    rows.push({ group: 'verify', credit: 'Impervious area', amount: f(L.imp, 2) + ' ac (' + f(L.A > 0 ? L.imp / L.A * 100 : 0) + '% of the site)' +
+        (est ? ', estimated from the development type' : ', as entered'),
+      before: 'Roofs, streets, driveways, walks and parking measured from the final site plan and plat and compared with this estimate; the design rerun with the measured areas.',
+      done: 'Built impervious area checked against the approved plan.',
+      ongoing: 'Later additions (driveways, patios, sheds, building additions) counted against the plan.' });
+    if (roofSf > 0) rows.push({ group: 'verify', credit: 'Roof area', amount: f(roofSf) + ' sf' + (lots ? ' (' + f(lots) + ' lots × ' + f(inp.roofSfPerLot) + ' sf, estimated)' : ''),
+      before: 'Roof area from the house plans or building footprints; downspout locations for disconnected roofs shown on each lot plan.',
+      done: 'Built roofs and downspout locations checked at final lot inspection.',
+      ongoing: 'Downspouts stay pointed to the restored lawn.' });
+    rows.push({ group: 'verify', credit: 'Drainage areas, soils and flow paths', amount: 'Site areas, outlets, soil groups and times of concentration',
+      before: 'Drainage areas to each outlet and practice, and flow paths, from the final grading plan; soil groups confirmed in the field; times of concentration recomputed.',
+      done: 'As-built grading drains to the outlets and practices as designed.',
+      ongoing: 'Grading and drainage paths not changed without review.' });
+    rows.push({ group: 'verify', credit: 'Practice and detention sizes', amount: 'Screening estimates in this report',
+      before: 'Each practice sized with its manual section; detention from a routed design (stage, storage and discharge) using the final areas.',
+      done: 'As-built volumes and elevations match the approved design.',
+      ongoing: 'Records kept with the stormwater management plan.' });
+    return rows;
   };
 
   G.checklistHtml = function (inp, out, opts) {
     opts = opts || {};
     var items = G.checklist(inp, out);
     if (!items.length) return '';
-    var firstSafety = true;
+    var HEADS = { verify: 'Planning estimates checked against the final plans (every design)', '': 'Credits this design claims',
+      safety: 'Conveyance, overflow and flood safety (every design)' };
+    var g0 = null;
     var rows = items.map(function (x) {
-      var head = '';
-      if (x.group === 'safety' && firstSafety) {
-        firstSafety = false;
-        head = '<tr class="gd-check-group"><th colspan="4" class="td-left l">Conveyance, overflow and flood safety (every design)</th></tr>';
-      }
+      var head = '', g = x.group || '';
+      if (g !== g0) { g0 = g; head = '<tr class="gd-check-group"><th colspan="4" class="td-left l">' + HEADS[g] + '</th></tr>'; }
       return head + '<tr><th scope="row" class="td-left l">' + esc(x.credit) + '<div class="' + (opts.report ? 'rp-n' : 'hint') + '">' + x.amount +
         (x.link && !opts.report ? '<br>' + x.link : '') + '</div></th><td class="td-left l">' + x.before + '</td><td class="td-left l">' + x.done +
         '</td><td class="td-left l">' + x.ongoing + '</td></tr>';
     }).join('');
-    var t = '<table class="' + (opts.report ? 'rp-t' : 'results-table gd-sum-table') + ' gd-checklist"><thead><tr><th scope="col" class="td-left l">Credit claimed</th>' +
+    var t = '<table class="' + (opts.report ? 'rp-t' : 'results-table gd-sum-table') + ' gd-checklist"><thead><tr><th scope="col" class="td-left l">Item</th>' +
       '<th scope="col" class="td-left l">Before and during construction</th><th scope="col" class="td-left l">At completion</th><th scope="col" class="td-left l">After completion</th></tr></thead><tbody>' +
       rows + '</tbody></table>';
-    var nC = items.filter(function (x) { return !x.group; }).length;
-    var lede = 'One row for each credit this design claims, then the conveyance, overflow and flood safety checks every design needs.';
+    var nC = items.filter(function (x) { return !x.group; }).length, nV = items.filter(function (x) { return x.group === 'verify'; }).length;
+    var lede = 'The calculator is a planning step: check its estimates against the final plans before final design and approval. The list ' +
+      'then has one row for each credit this design claims and the conveyance, overflow and flood safety checks every design needs.';
     if (opts.report) return '<h2>Construction and long-term checklist</h2><p class="rp-p">' + lede + '</p>' + t;
-    return '<details class="gd-details" id="gd-check-box"><summary>Construction and long-term checklist (' + nC + ' credits, ' + (items.length - nC) + ' safety checks)</summary>' +
+    return '<details class="gd-details" id="gd-check-box"><summary>Construction and long-term checklist (' + nV + ' checks of the estimates, ' + nC + ' credits, ' + (items.length - nC - nV) + ' safety checks)</summary>' +
       '<p class="hint">' + lede + ' ' +
       link('../../plans/stormwater-management-plan/#what-the-city-needs-after-construction', 'What the city needs after construction') + '</p>' +
       '<div style="overflow-x:auto">' + t + '</div></details>';

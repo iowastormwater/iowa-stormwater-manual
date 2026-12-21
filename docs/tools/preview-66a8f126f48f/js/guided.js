@@ -1570,8 +1570,11 @@ TR55.Guided = {
     $('gd-s5-left').innerHTML = !G._last.miss.tally.length
       ? 'After steps 1 to 4 (protecting natural areas, restoring soil, planting trees and disconnecting roofs), practices must treat <strong>' + f(afterSD) + ' cf</strong> of water quality volume and keep <strong>' +
         f(revAfterSD) + ' cf</strong> of recharge volume (soak in or reuse; ' + TR55.Manual.valueText('rev_depth_in', 1, 'in') +
-        ' over impervious area by default, which the <a href="../../stormwater-in-iowa/jurisdictions/#local-options-in-the-criteria" target="_top">local jurisdiction</a> may change). If they keep the full recharge volume, the water quality volume is met: water kept on site carries no pollutants ' +
-        'downstream (<a href="../../hydrology/unified-sizing-criteria/#rules" target="_top">ISWMM 3.01</a>).' + how('whole-site')
+        ' over impervious area by default, which the <a href="../../stormwater-in-iowa/jurisdictions/#local-options-in-the-criteria" target="_top">local jurisdiction</a> may change).' +
+        // The ISWMM 3.01 rule that keeping the full recharge volume meets the water quality volume is off for now
+        // (lead, 2026-12-21; each city decides): text kept here for when it is turned back on.
+        (TR55.CONFIG.methods.revMeetsWqv ? ' If they keep the full recharge volume, the water quality volume is met: water kept on site carries no pollutants ' +
+        'downstream (<a href="../../hydrology/unified-sizing-criteria/#rules" target="_top">ISWMM 3.01</a>).' : '') + how('whole-site')
       : 'Enter the site in step 1.';
     var left = des.stillNeeded;
     var sugg = '';

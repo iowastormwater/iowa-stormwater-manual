@@ -138,6 +138,11 @@ Updated at the end of every session.
   plans (every design)": impervious area, roof area, drainage areas/soils/flow paths, practice and detention sizes;
   needs list ends with the same reminder; column header "Item"; group headings in the checklist and CSV.
 - Pretreatment option renamed "Sump or modified catch basin".
+- Lead: the ISWMM 3.01 rule "keeping the full Rev meets the WQv" is off in the calculator for now (each city decides,
+  case by case). Switch TR55.CONFIG.methods.revMeetsWqv = false: not applied and not mentioned (step 5 text, practice
+  notes, Advanced tab chart and text, ledger line). Methods and calculator pages: rule text commented out. The Rev
+  itself still shows as a requirement. The USC manual page keeps the rule.
+- Step 5 practice table: column lines, shaded header, cells aligned to the top (lead asked for clearer header-to-input links).
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

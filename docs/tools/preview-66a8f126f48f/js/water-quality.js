@@ -458,7 +458,7 @@ TR55.WQ.practiceAccounting = function (practices, siteImpPct) {
     // The 6.03 credit stands on its own: keeping the Rev does not also meet the WQv of the roof.
     r.targetMet = r.retains && !r.pretreatment && !r.rwh && r.target > 0 &&
       (r.retained + r.upstreamRetained) >= r.target - 0.5;
-    if (r.targetMet) {
+    if (r.targetMet && TR55.CONFIG.methods.revMeetsWqv) {
       r.treated = r.remaining;
     } else {
       r.treated = r.pretreatment ? Math.min(held, r.capCf) : held;
@@ -525,7 +525,8 @@ TR55.WQ.siteAccounting = function (params, soilTreesCf, practices, opts) {
   var targetMet = target > 0 && retained >= target - 0.5;
   var soil = Math.min(soilTreesCf, wqv);
   var practicesCf = Math.min(pa.treatedCf, Math.max(0, wqv - soil));
-  var byRev = targetMet ? Math.max(0, wqv - soil - practicesCf) : 0;
+  var revRule = !!TR55.CONFIG.methods.revMeetsWqv;   // off for now (lead, 2026-12-21)
+  var byRev = targetMet && revRule ? Math.max(0, wqv - soil - practicesCf) : 0;
   var still = Math.max(0, wqv - soil - practicesCf - byRev);
 
   return {
@@ -538,7 +539,7 @@ TR55.WQ.siteAccounting = function (params, soilTreesCf, practices, opts) {
     retainedCf: retained,
     revMet: rev > 0 && retained >= rev - 0.5,
     targetMet: targetMet,
-    wqvMet: targetMet || still <= 0.5,
+    wqvMet: (targetMet && revRule) || still <= 0.5,
     handledBySoilTrees: soil,
     treatedByPractices: practicesCf,
     metByRetention: byRev,

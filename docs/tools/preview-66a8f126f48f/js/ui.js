@@ -1660,7 +1660,7 @@ TR55.UI.buildPracticesResults = function (posts) {
       var notes = [];
       if (r.drainsTo >= 0) notes.push('Drains to practice ' + rows[r.drainsTo].row + '.');
       if (r.capped) notes.push('Pretreatment: credit capped at ' + m.pretreatCapPct + '% of its WQv.');
-      if (r.targetMet) notes.push('Keeps the full ' + tName + ' of its area, so the WQv of its area is met.');
+      if (r.targetMet && TR55.CONFIG.methods.revMeetsWqv) notes.push('Keeps the full ' + tName + ' of its area, so the WQv of its area is met.');
       var rwhNote = TR55.UI.rwhMethodNote(r);
       if (rwhNote) notes.push(rwhNote);
       if (r.belowMin) notes.push('Treats less than ' + m.minTreatmentPct + '% of its WQv. The IDALS spreadsheets give ' +
@@ -1723,7 +1723,7 @@ TR55.UI.buildWQSection = function (entries, ref, posts) {
       '<td>' + f0(a.wqvRequired) + '</td><td>' + f0(a.handledBySoilTrees) + '</td>' +
       '<td>' + f0(a.treatedByPractices) + '</td>' +
       '<td class="' + (a.wqvMet ? 'row-diff' : 'row-diff-neg') + '">' +
-        (a.wqvMet ? '0 <span class="hint">(met' + (a.targetMet ? ', ' + a.targetLabel + ' kept' : '') + ')</span>' : f0(a.stillNeeded)) +
+        (a.wqvMet ? '0 <span class="hint">(met' + (a.targetMet && TR55.CONFIG.methods.revMeetsWqv ? ', ' + a.targetLabel + ' kept' : '') + ')</span>' : f0(a.stillNeeded)) +
       '</td></tr>';
   });
   html += '</table></div>' +
@@ -1968,11 +1968,12 @@ TR55.UI.renderCharts = function (entries) {
             backgroundColor: 'rgba(46,133,64,0.75)', borderColor: '#2E8540', borderWidth: 1 },
           { label: 'Practices', data: pick('treatedByPractices'),
             backgroundColor: 'rgba(0,173,239,0.75)', borderColor: '#00ADEF', borderWidth: 1 },
-          { label: 'Met by keeping the full recharge volume', data: pick('metByRetention'),
-            backgroundColor: 'rgba(42,62,146,0.35)', borderColor: '#2A3E92', borderWidth: 1 },
+          // Shown only when the Rev-meets-WQv rule is on (off for now, lead 2026-12-21).
+          TR55.CONFIG.methods.revMeetsWqv ? { label: 'Met by keeping the full recharge volume', data: pick('metByRetention'),
+            backgroundColor: 'rgba(42,62,146,0.35)', borderColor: '#2A3E92', borderWidth: 1 } : null,
           { label: 'Still to treat', data: pick('stillNeeded'),
             backgroundColor: 'rgba(217,72,15,0.75)', borderColor: '#D9480F', borderWidth: 1 }
-        ]
+        ].filter(Boolean)
       },
       options: {
         responsive: true, maintainAspectRatio: false, indexAxis: 'y',
@@ -2141,7 +2142,7 @@ TR55.UI.buildWorkedExample = function () {
         ' &times; ' + f(effImp, 0) + '% &times; ' + f(area, 0) + ' ac &times; 43,560 &times; ' + acct.revDepth + '/12 = ' +
         f(acct.revRequired, 0) + ' cf</span>. ') +
     'The restored soil keeps ' + f(acct.retainedCf, 0) + ' cf, so the ' + acct.targetLabel + ' is ' +
-    (acct.targetMet ? '<strong>met, and the WQv is met</strong>.' : 'not met; practices must treat the rest of the WQv.') + '<br>' +
+    (acct.targetMet ? (TR55.CONFIG.methods.revMeetsWqv ? '<strong>met, and the WQv is met</strong>.' : '<strong>met</strong>.') : 'not met; practices must treat the rest of the WQv.') + '<br>' +
     '&bull; <u>Still to treat</u>: <strong>' + f(acct.stillNeeded, 0) + ' cf</strong> with practices designed for ' +
     'about ' + (cfg.waterQuality.tssRemovalTarget || 80) + '% total suspended solids removal. Enter them in the ' +
     'Practices table; pretreatment rows earn at most ' + cfg.methods.pretreatCapPct + '% of the WQv of their area.<br>' +
@@ -2947,6 +2948,12 @@ TR55.UI.runValidation = function () {
   check('ISWMM 3.01 local option (0.5 in): Rev = 1,293 cf', TR55.WQ.siteAccounting(site75, 0, []).revRequired, 1293.2, 0.001);
   C.methods.revDepthOption = 'manual';
   // Rev kept → WQv met; just short → WQv still needs 3,289.7 − 2,500 = 789.7 cf.
+  // The ISWMM 3.01 rule (keeping the full Rev meets the WQv) is off by default (lead, 2026-12-21); tested with it on.
+  var metOff = TR55.WQ.siteAccounting(site75, 2600, []);
+  results.push({ name: 'Rev kept with the Rev-meets-WQv rule off (default): WQv not met, 3,290 − 2,600 = 690 cf still to treat; no "met by keeping" volume',
+    pass: !metOff.wqvMet && Math.abs(metOff.stillNeeded - 689.6875) < 0.01 && metOff.metByRetention === 0 && TR55.CONFIG.methods.revMeetsWqv === false,
+    actual: metOff.stillNeeded, expected: 689.69 });
+  C.methods.revMeetsWqv = true;
   var met = TR55.WQ.siteAccounting(site75, 2600, []);
   results.push({ name: 'Rev kept (2,600 ≥ 2,586 cf) → WQv met, nothing left to treat',
     pass: met.targetMet && met.wqvMet && met.stillNeeded === 0, actual: met.stillNeeded, expected: 0 });
@@ -2981,6 +2988,7 @@ TR55.UI.runValidation = function () {
   results.push({ name: 'Practices: bioretention keeps 3,500 cf ≥ Rev 3,449 cf → its area\'s WQv met, still needed 0',
     pass: tB.practices[1].targetMet && tB.revMet && tB.stillNeeded === 0, actual: tB.stillNeeded, expected: 0 });
   check('Practices: kept volume counted toward Rev = 3,500 cf', tB.retainedCf, 3500, 0.001);
+  C.methods.revMeetsWqv = false;
 
   // ISWMM 7.04 canopy method: 4 large deciduous + 2 small conifers
   // = 4 × 0.14/12 × 710 + 2 × 0.4/12 × 320 = 33.13 + 21.33 = 54.47 cf
@@ -3014,12 +3022,12 @@ TR55.UI.runValidation = function () {
   //            ≥ Rev 0.95 × 0.38 × 3630 = 1,310.4 cf → met, practices need 0
   //   Without: 69% → WQv = 0.671 × 1.25 × 3630 = 3,044.7 cf, all for practices
   // (Written for the calculator's original soil storage credit: all surplus storage counts.)
-  C.methods.soilStorageCredit = 'all';
+  C.methods.soilStorageCredit = 'all'; C.methods.revMeetsWqv = true;
   var sv = TR55.WQ.siteDesignSavings({ totalArea: 1, subareas: [
     { coverType: 'Residential 1/4 acre (38% imp)', area: 1, baseHSG: 'B', restoration: '8+ in' }] }, 0);
   check('Site design saved: WQv 3,045 − 1,779 = 1,266 cf lower', sv.wqvSaved, 1266.0, 0.002);
   check('Site design saved: practices must provide 3,045 cf less (100%)', sv.practiceSaved, 3044.7, 0.002);
-  C.methods.soilStorageCredit = 'routed';
+  C.methods.soilStorageCredit = 'routed'; C.methods.revMeetsWqv = false;
 
   // ===================== Guided design and site design credits ==============
   if (TR55.Guided) TR55.UI.guidedValidation(check, results, C);

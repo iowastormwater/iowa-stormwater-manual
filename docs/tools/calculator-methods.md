@@ -668,8 +668,8 @@ The site design reduction (29,981 − 18,751 = 11,230 cf of WQv) is split among 
 turns pervious, because WQv (\(P \times R_v \times A\), with \(R_v\) linear in impervious percent) and Rev
 (\(0.95 \times\) impervious area \(\times 1\) in) are linear in effective impervious area. Each acre that would have
 been unrestored lawn changes the same amount, so the split is exact and does not depend on order. Areas not
-developed are the same in every scenario and add nothing. If practices keep the full Rev, the line "Met by keeping
-the full recharge volume" shows the rest of the WQv met under ISWMM 3.01.
+developed are the same in every scenario and add nothing.
+<!-- Rev-meets-WQv rule off for now (lead, 2026-12-21): If practices keep the full Rev, the line "Met by keeping the full recharge volume" shows the rest of the WQv met under ISWMM 3.01. -->
 
 ### Channel protection { #channel-protection }
 
@@ -767,9 +767,10 @@ share for all such lawn; it does not vary with soil group or how badly the soil 
 \[ Rev\ (\text{cf}) = {{ v('rev_impervious_factor', 'value') }} \times \frac{I\ (\%)}{100} \times A\ (\text{ac}) \times 43{,}560\ \tfrac{\text{sf}}{\text{ac}} \times \frac{d\ (\text{in})}{12\ \text{in/ft}} \]
 
 with \(d\) = {{ v('rev_depth_in') }} (manual default) or {{ v('usc_rev_local_depth_in') }} (local option on the
-Advanced tab). If the volume kept on site (soaked in or reused) is at least the Rev, the WQv for that area is met.
+Advanced tab).
+<!-- Rev-meets-WQv rule off for now (lead, 2026-12-21): If the volume kept on site (soaked in or reused) is at least the Rev, the WQv for that area is met. -->
 
-| Method (Advanced tab) | Recharge | Volume that meets the WQv when kept |
+| Method (Advanced tab) | Recharge | Retention target |
 | --- | --- | --- |
 | Default: ISWMM 3.01 | Rev as above | Rev |
 | Alternative: calculator's original method | \(R_v \times 0.5 \text{ in} \times A\ (\text{ac}) \times 3{,}630\ \tfrac{\text{cf}}{\text{ac·in}}\) | runoff reduction volume RRv \(= R_v \times 1.0 \text{ in} \times A\ (\text{ac}) \times 3{,}630\ \tfrac{\text{cf}}{\text{ac·in}}\) |
@@ -1070,8 +1071,10 @@ reuses it) and which practice it drains to. Practices are taken upstream first. 
   and only where the tests show the soil drains it within the practice's drawdown time. Otherwise it is No. The
   volume above the outlet stays in the main row as No.
 - A practice that keeps water adds \(\min(V_i, \text{remaining}_i)\) to the volume kept toward the Rev.
+<!-- Rev-meets-WQv rule off for now (lead, 2026-12-21):
 - If a practice that keeps water (with what is kept upstream) holds the full Rev of its area
-  (\(0.95 \times I_i/100 \times A_i\ (\text{ac}) \times 43{,}560\ \text{sf/ac} \times d\ (\text{in}) / 12\ \text{in/ft}\)), its credit is the whole remaining WQv.
+  (0.95 × I/100 × A × 43,560 × d / 12), its credit is the whole remaining WQv.
+-->
 - A practice that treats less than {{ v('treatment_min_pct_wqv') }} of its WQv gets a note. It is still credited.
 - <span id="pretreatment-cap"></span>**Pretreatment** practices (forebays, filter strips, grass channels and similar):
   credit no more than the cap above. Cap: 5.01 ([Pretreatment](../pretreatment/index.md#how-credit-works)); sections disagree
@@ -1091,13 +1094,13 @@ reuses it) and which practice it drains to. Practices are taken upstream first. 
 
 \[ \text{kept} = Rev_{held} + V_{trees} + \textstyle\sum \text{kept}_i \qquad \text{if kept} \ge Rev:\ \text{WQv met} \]
 
-The WQv still to treat is what is left after soil, trees and practices, or zero when the Rev is kept.
+The WQv still to treat is what is left after soil, trees and practices.
 
 Example (hand, matches Validation tests): 1 ac of parking (100% impervious), WQv \(= 0.95 \times 1.25\ \text{in} \times 1\ \text{ac} \times 3{,}630\ \tfrac{\text{cf}}{\text{ac·in}}
 = 4{,}311\) cf, Rev \(= 0.95 \times 1\ \text{in} \times 43{,}560\ \text{sf} / 12\ \text{in/ft} = 3{,}449\) cf. A forebay (600 cf) drains to bioretention
 (3,000 cf, does not keep water). Forebay credit \(= \min(600, 0.10 \times 4{,}311) = 431\) cf. Bioretention
-credit \(= \min(3{,}000, 4{,}311 - 431) = 3{,}000\) cf (70% of its WQv). Still to treat: 880 cf. If the cell
-infiltrates 3,500 cf instead, it keeps more than the 3,449 cf Rev, so the WQv is met.
+credit \(= \min(3{,}000, 4{,}311 - 431) = 3{,}000\) cf (70% of its WQv). Still to treat: 880 cf.
+<!-- Rev-meets-WQv rule off for now (lead, 2026-12-21): If the cell infiltrates 3,500 cf instead, it keeps more than the 3,449 cf Rev, so the WQv is met. -->
 
 ### Practices the developer builds on lots { #lot-practices }
 

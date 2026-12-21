@@ -128,7 +128,7 @@ applies to both views; the report marks any choice changed from the default.
 
 | Choice | Default (IDALS / ISWMM) | Alternative (ISWEP calculator) |
 | --- | --- | --- |
-| Recharge and water quality volume | **ISWMM 3.01:** Rev = {{ v('rev_impervious_factor', 'value') }} × impervious area × {{ v('rev_depth_in') }}. Open space without {{ v('sqr_min_depth_in') }} of restored soil counts as {{ v('unrestored_open_space_impervious_pct') }} impervious. If the full Rev is kept on site, the WQv for that area is met. A local {{ v('usc_rev_local_depth_in') }} depth can be chosen. | The calculator's original method: Rev 0.5 in and runoff reduction volume (RRv) 1.0 in, both from the runoff coefficient Rv; keeping the RRv meets the WQv. |
+| Recharge and water quality volume | **ISWMM 3.01:** Rev = {{ v('rev_impervious_factor', 'value') }} × impervious area × {{ v('rev_depth_in') }}. Open space without {{ v('sqr_min_depth_in') }} of restored soil counts as {{ v('unrestored_open_space_impervious_pct') }} impervious. A local {{ v('usc_rev_local_depth_in') }} depth can be chosen. | The calculator's original method: Rev 0.5 in and runoff reduction volume (RRv) 1.0 in, both from the runoff coefficient Rv. |
 | Soil restoration curve numbers | **TR-55 condition** (IDALS design checklists; [7.03](../site-design/soil-quality-restoration.md#curve-number-reduction)): lawns, and the lawn part of a lot, are poor, fair or good open space for no restoration, 4–8 in, or 8 in or more. | **Curve number credit** (ISWEP Stormwater BMP Comparison Calculator): 8 or 13 points off the lawn part of the TR-55 cover; unrestored lawn one soil group worse. Gives lower curve numbers. |
 | Soil storage credit | **Routed:** surplus storage in restored soil (beyond {{ v('wq_rainfall_in') }}) is credited only for roofs that drain across it, up to what it holds ([disconnection](../site-design/disconnection.md#what-it-earns), *proposed*). | **All surplus storage:** every restored area's surplus counts, as if roofs drained onto all of it (the calculator's original method). |
 | Tree credit | **Canopy interception** (IDALS; 7.04, [Section 8.4](../filtration/planters-tree-trenches.md#tree-canopy-interception-credit)): interception depth ({{ v('tree_ic_deciduous_in') }} deciduous, {{ v('tree_ic_conifer_in') }} conifer) × mature canopy area ({{ v('tree_canopy_small_sf') }} to {{ v('tree_canopy_large_sf') }}), for trees anywhere on the site (C-152). | **Flat credit per tree** (ISWEP Stormwater BMP Comparison Calculator): {{ v('sd_tree_flat_deciduous_cf') }} per new deciduous tree, {{ v('sd_tree_flat_evergreen_cf') }} per evergreen, any size, anywhere on the site. |
@@ -152,8 +152,7 @@ trains. For each practice the calculator:
    ([internal water storage](../filtration/bioretention.md#6-bioretention-cell-design-option-internal-water-storage))
    soaks in only if infiltration tests show the native soil drains it within the practice's drawdown time and the
    practice is not lined ([site evaluation](../infiltration/site-evaluation.md)). Enter only the storage below the
-   underdrain outlet as its own Yes row; otherwise it is No. A practice that keeps the full Rev of its area meets
-   the WQv of that area.
+   underdrain outlet as its own Yes row; otherwise it is No.
 5. Notes any practice that treats less than {{ v('treatment_min_pct_wqv') }} of its WQv, the IDALS
    spreadsheets' minimum-treatment rule, which is still under committee review.
 
@@ -161,7 +160,7 @@ Each post-development scenario also has **Site design credits** (*proposed*): pr
 ({{ v('sd_tree_flat_preserved_cf') }} each) and roofs disconnected onto restored soil.
 
 For the whole site it reports the WQv required, the amount met by soil restoration, trees and
-practices, and the amount still needed; and the Rev required and kept. If the Rev is met, the WQv is met.
+practices, and the amount still needed; and the Rev required and kept.
 
 ## Where the numbers come from
 

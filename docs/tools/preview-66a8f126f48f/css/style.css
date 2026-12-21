@@ -537,6 +537,13 @@ textarea:focus {
   color: var(--color-muted); padding: 4px 6px; border-bottom: 2px solid var(--color-border); vertical-align: bottom;
 }
 .practices-table td { padding: 4px 6px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+/* Column lines and a tinted header tie each heading to its inputs (lead, 2026-12-21). */
+.practices-table { border: 1px solid var(--color-border); }
+.practices-table th { background: var(--dnr-pale); color: var(--dnr-blue); border-left: 1px solid #B9DDEA; padding: 6px 8px; }
+.practices-table td { border-left: 1px solid var(--color-border); vertical-align: top; padding: 6px 8px; }
+.practices-table th:first-child, .practices-table td:first-child { border-left: none; }
+.practices-table tbody tr:nth-child(even) td { background: #F7FAFC; }
+.practices-table td.pr-num { padding-top: 12px; }
 .practices-table select, .practices-table input {
   width: 100%; padding: 6px 7px; border: 1px solid var(--color-input-border); border-radius: var(--radius-sm);
   font-family: var(--font-body); font-size: 13px; background: #fff;

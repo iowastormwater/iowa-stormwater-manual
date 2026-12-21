@@ -6,7 +6,7 @@ window.TR55 = window.TR55 || {};
 
 // Calculator version, shown on the printed report and in the spreadsheet export.
 // Change it here when the methods or defaults change.
-TR55.VERSION = '2026-12-16';
+TR55.VERSION = '2026-12-21';
 
 // ---------------------------------------------------------------------------
 // Curve Number Tables (TR-55 Table 2-2)
@@ -353,6 +353,9 @@ TR55.CONFIG = {
     // Largest WQv credit for a pretreatment practice, % of the WQv of its
     // drainage area (ISWMM 5.01; sections disagree: 2.5%, 5% or 10%).
     pretreatCapPct: 10,
+    // ISWMM 3.01: keeping the full Rev meets the WQv. Off for now (lead, 2026-12-21): each city decides whether it
+    // accepts this, case by case. When off, the rule is neither applied nor mentioned.
+    revMeetsWqv: false,
     // IDALS spreadsheet rule: a practice treating less than this share of its
     // WQv gets a note (pending committee review; see C-062).
     minTreatmentPct: 30

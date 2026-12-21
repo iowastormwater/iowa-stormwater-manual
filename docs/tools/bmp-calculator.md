@@ -17,7 +17,7 @@ with credit for soil restoration, natural areas, trees and stormwater practices 
 ## Guided design
 
 The calculator opens on the Guided design tab with an empty form. A bar at the top shows the water
-quality volume (WQv) and recharge volume (Rev) left to treat, compared with conventional development.
+quality volume (WQv) and recharge volume (Rev) left to treat, compared with the amounts required before site design.
 "Load example (10-acre site)" fills every step with a farmed 10-acre site in Polk County, including the
 walk-throughs and the street practice. [Calculator worked example (10-acre site)](calculator-example.md) explains
 each step and result. "Clear" empties the form.
@@ -90,7 +90,7 @@ each step and result. "Clear" empties the form.
    site design reduces and what practices treat or keep (click a line to see each measure), and what remains.
    Channel protection and detention follow the same pattern, with the allowable release and the overflow and
    500-year peaks ([how](calculator-methods.md#requirement-summaries)). The rest is in collapsed sections: all
-   results (existing, conventional and this design), allowable release and detention by storm, what the design
+   results (existing, before site design and this design), allowable release and detention by storm, what the design
    still needs, large storms and safety, and the construction and long-term checklist. A section opens by itself
    when it needs attention. **Print report** gives a
    reviewer report (project, date, calculator version, rainfall, site areas, site design measures,
@@ -102,10 +102,10 @@ each step and result. "Clear" empties the form.
    spreadsheet and design file come from the guided tab only. **Open in
    advanced view** loads the three scenarios into the scenario cards.
 
-"Conventional" is the same development with natural areas graded to lawn and no soil restoration,
+"Before site design" is the same development with natural areas graded to lawn and no soil restoration,
 trees or disconnection. Each site area keeps its soil group in all three scenarios. The guided
 and advanced views use the same calculations and method settings. For the 10-acre example, the WQv is 27,163 cf
-conventional and 15,933 cf with site design, leaving 11,432 cf for practices after site design and 6,134 cf after
+required before site design and 15,933 cf with site design, leaving 11,432 cf for practices after site design and 6,134 cf after
 the practices entered ([worked example](calculator-example.md)).
 
 ## Advanced view

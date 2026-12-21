@@ -135,7 +135,7 @@
         return '<tr class="gd-led-sum"><th scope="row" class="td-left l">' + btn + '</th><td>' + f(total) + '</td></tr>' + sub(rows, cls);
       };
       return '<table class="' + tcls + '"><caption>' + title + ' ' + (rep ? '' : how(anchor)) + '</caption><thead><tr><th scope="col" class="td-left l">Item</th><th scope="col">cf</th></tr></thead><tbody>' +
-        '<tr class="gd-led-req"><th scope="row" class="td-left l"' + tip('For the conventional development: the same lots and streets, woods graded, soil not restored, no trees or disconnection.') +
+        '<tr class="gd-led-req"><th scope="row" class="td-left l"' + tip('Required before site design: the same lots and streets, with the woods graded, the soil not restored, and no trees or disconnection.') +
           '>Required</th><td>' + f(L.required) + '</td></tr>' +
         toggle(siteVerb, L.siteTotal, 's', L.site) + toggle(pracVerb, L.pracTotal, 'p', L.prac) +
         '<tr class="gd-led-rem"><th scope="row" class="td-left l">Remaining ' + remText + '</th><td>' + STATUS(L.remaining) + '</td></tr></tbody></table>';
@@ -160,7 +160,7 @@
           var st = x.remaining <= 0 ? '<span class="row-diff">Meets</span>'
             : x.plan ? '<span class="' + (x.plan.status === 'ok' ? 'row-diff' : x.plan.status === 'short' ? 'row-diff-neg' : 'gdo-plan') + '">' + f(x.remaining) + ' cf; ' + x.plan.text.charAt(0).toLowerCase() + x.plan.text.slice(1) + '</span>'
             : '<span class="gdo-plan">' + f(x.remaining) + ' cf' + (x.reqOnly < x.remaining ? ' (' + f(x.reqOnly) + ' cf required, the rest strongly recommended)' : '') + '</span>';
-          var peaks = 'Peak before detention, ' + x.rp + ': ' + f(x.peakConv, 1) + ' cfs conventional, ' + f(x.peakDes, 1) + ' cfs this design';
+          var peaks = 'Peak before detention, ' + x.rp + ': ' + f(x.peakConv, 1) + ' cfs before site design, ' + f(x.peakDes, 1) + ' cfs this design';
           return '<tr>' + (multi ? '<th scope="row" class="td-left l">' + esc(x.outlet) + '</th>' : '') + '<th scope="row" class="td-left l"' + tip(peaks) + '>' + x.group +
             '<div class="' + (rep ? 'rp-n' : 'hint') + '">' + x.rp.replace('-yr', '-year') + ' governs; ' + peaks.charAt(0).toLowerCase() + peaks.slice(1) + '</div></th>' +
             '<td>' + (x.allow === null || x.allow === undefined ? '—' : f(x.allow, 2) + ' cfs') + '</td><td>' + f(x.required) + ' cf</td><td>' + f(x.reduced) + ' cf</td><td>' + st + '</td></tr>';
@@ -168,7 +168,7 @@
     }
     if (D.overflow) h += '<p class="' + (rep ? 'rp-p' : 'gd-led-note') + '"><strong>Overflow:</strong> ' + D.overflow.design + '. ' +
       '<span class="' + (D.overflow.status === 'short' ? 'row-diff-neg' : 'gdo-plan') + '">' + D.overflow.text + '.</span></p>';
-    h += '<p class="' + (rep ? 'rp-p' : 'hint') + '">Required amounts are for the conventional development: the same lots and streets, with the woods graded, the soil not ' +
+    h += '<p class="' + (rep ? 'rp-p' : 'hint') + '">Required amounts are before site design: the same lots and streets, with the woods graded, the soil not ' +
       'restored and no trees or disconnection. ISWMM computes WQv and Rev from impervious cover, so site design lowers them; that drop is listed as a reduction. ' +
       'Screening estimates, not a routed design.</p>';
     return h;

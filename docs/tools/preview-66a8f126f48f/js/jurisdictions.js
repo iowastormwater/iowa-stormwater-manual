@@ -160,7 +160,7 @@ TR55.Jurisdictions.evaluate = function (key, inp, out) {
   TR55.Jurisdictions.rows = function (r) {
     var J = r.J, c = r.conv, d = r.design, rows = [];
     rows.push(['Water quality volume (159.08(2))', 'Manage the WQv of ' + J.wqvDepthIn + ' in by infiltration',
-      f(c.wqvLeft) + ' cf still to infiltrate', f(d.wqvLeft) + ' cf still to infiltrate',
+      f(c.wqvLeft) + ' cf to infiltrate', f(d.wqvLeft) + ' cf still to infiltrate',
       d.wqvLeft <= 0.5 ? [true, 'Met by infiltration and soil storage'] : [null, 'Infiltrating practices needed']]);
     rows.push(['Channel protection (159.08(3))', 'Infiltrate the 1-year, 24-hour storm runoff, or hold it for ' + J.cpvEdHours + ' hours (extended detention)',
       c.cpvLeft === null ? '—' : f(c.cpvLeft) + ' cf', d.cpvLeft === null ? '—' : f(d.cpvLeft) + ' cf',
@@ -213,7 +213,7 @@ TR55.Jurisdictions.evaluate = function (key, inp, out) {
     if (c.cpvLeft !== null && d.cpvLeft !== null && c.cpvLeft - d.cpvLeft > 0.5) sd.push('the channel protection volume by ' + f(c.cpvLeft - d.cpvLeft) + ' cf');
     if (c.storageCf - d.storageCf > 0.5) sd.push('the detention estimate by ' + f(c.storageCf - d.storageCf) + ' cf');
     var sdText = sd.length
-      ? '<p>Compared with conventional development, site design cut ' + (sd.length > 1 ? sd.slice(0, -1).join(', ') + ' and ' + sd[sd.length - 1] : sd[0]) +
+      ? '<p>Compared with the amounts required before site design, site design cut ' + (sd.length > 1 ? sd.slice(0, -1).join(', ') + ' and ' + sd[sd.length - 1] : sd[0]) +
         '. Smaller volumes mean smaller basins and infiltration practices.</p>'
       : '<p>Site design has not reduced the city&rsquo;s volumes yet. ' + link('../../site-design/soil-quality-restoration/', 'Soil quality restoration') +
         ' (step 3) usually lowers all three: the WQv still to infiltrate, the channel protection volume and the detention estimate.</p>';
@@ -222,7 +222,7 @@ TR55.Jurisdictions.evaluate = function (key, inp, out) {
       '. Checked ' + J.checked + ' against the adopted 2014 ordinance; confirm the current code with the city.</p>' +
       '<p>' + appl + ' ' + TR55.Jurisdictions.peakText(r) + '</p>' +
       '<div style="overflow-x:auto"><table class="results-table gd-sum-table"><thead><tr><th scope="col" class="td-left">City requirement</th>' +
-      '<th scope="col">Conventional</th><th scope="col">This design</th><th scope="col" class="td-left">Where this design stands</th></tr></thead><tbody>' +
+      '<th scope="col">Required before site design</th><th scope="col">This design</th><th scope="col" class="td-left">Where this design stands</th></tr></thead><tbody>' +
       body + '</tbody></table></div>' + sdText +
       '<h4>Next step: routed design</h4><p>These are screening estimates. For the concept and final plans, model the practices and outlets in ' +
       'routing software (stage, storage and discharge) for the 1- to 100-year, 24-hour storms with NOAA Atlas 14 rainfall: check the ' +
@@ -238,7 +238,7 @@ TR55.Jurisdictions.evaluate = function (key, inp, out) {
     var J = r.J;
     var h = '<h2>City requirements: ' + esc(J.name) + '</h2><p class="rp-p">' + esc(J.code) + '. Checked ' + J.checked +
       ' against the adopted 2014 ordinance. ' + TR55.Jurisdictions.peakText(r) + ' Developed area about ' + f(r.disturbedAc, 2) + ' ac; impervious area ' + f(r.impSf) + ' sf.</p>';
-    h += '<table class="rp-t"><thead><tr><th class="l">City requirement</th><th>Conventional</th><th>This design</th><th class="l">Where this design stands</th></tr></thead><tbody>' +
+    h += '<table class="rp-t"><thead><tr><th class="l">City requirement</th><th>Required before site design</th><th>This design</th><th class="l">Where this design stands</th></tr></thead><tbody>' +
       TR55.Jurisdictions.rows(r).map(function (x) {
         return '<tr><th class="l">' + esc(x[0]) + ' <span class="rp-n">(' + esc(x[1]) + ')</span></th><td>' + x[2] + '</td><td><strong>' + x[3] +
           '</strong></td><td class="l">' + esc(x[4][1]) + '</td></tr>';

@@ -63,7 +63,7 @@
   <div class="card guidance-card gd-intro">
     <h3>Design the site first</h3>
     <p>Enter the site, then the natural areas kept, soil restoration, trees and disconnected roofs. The bar shows the
-      volume downstream practices still have to handle, compared with conventional development.</p>
+      volume downstream practices still have to handle, compared with the volume required before site design.</p>
     <p class="hint" style="margin-top:6px">Methods in use: <span id="gd-methods"></span>
       <button type="button" class="link-btn" id="gd-change-methods">Change methods</button>
       &middot; <a class="gd-methods-link" href="../calculator-methods/" target="_top">Methods and equations</a></p>
@@ -177,7 +177,7 @@
         <span id="gd-tc-pre-home"><input type="number" id="gd-tc-pre" min="5" step="0.1"></span><div class="hint">Travel time from the farthest point to the outlet.</div></div>
         <div id="gd-tcw-pre-wrap"></div></div>
       <div class="gd-tc-col"><div class="form-group"><label for="gd-tc-post">Time of concentration after development (min)</label>
-        <span id="gd-tc-post-home"><input type="number" id="gd-tc-post" min="5" step="0.1"></span><div class="hint">Used for both conventional and this design.</div></div>
+        <span id="gd-tc-post-home"><input type="number" id="gd-tc-post" min="5" step="0.1"></span><div class="hint">Used for both before site design and this design.</div></div>
         <div id="gd-tcw-post-wrap"></div></div>
     </div>
     <p class="hint" id="gd-tc-multi-note" hidden>The walk-throughs fill outlet 1. Enter the times for the other outlets in their boxes below.</p>
@@ -197,7 +197,7 @@
   <section class="card gd-step" data-step="1" aria-labelledby="gd-h-1" hidden>
     <h3 id="gd-h-1" tabindex="-1">Step 2. Protect what&rsquo;s there <span class="proposed-tag">proposed</span></h3>
     <p class="gd-lede">Areas kept out of grading keep their healthy soil. They count as 0% impervious and use natural-cover
-      curve numbers. In the conventional comparison they are graded to lawn.
+      curve numbers. Before site design they are counted as graded to lawn.
       <a href="../../site-design/natural-areas/#what-it-earns" target="_top">Natural area credit</a></p>
     <div id="gd-na-areas"></div>
     <p class="hint gd-wetland-note" style="margin-bottom:12px">Existing wetlands are not modeled. They may be protected by federal and state law. Placing fill in a
@@ -349,7 +349,7 @@
       <input type="file" id="gd-compare-file" accept=".json,application/json" hidden>
       <button type="button" class="btn btn-primary" id="gd-print" title="The report lists the inputs, methods, changed values, results and warnings for a reviewer.">Print report</button>
       <button type="button" class="btn btn-outline" id="gd-csv">Download spreadsheet (CSV)</button>
-      <button type="button" class="btn btn-outline" id="gd-open-adv" title="Loads Pre-Development = existing, Scenario 1 = conventional, Scenario 2 = this design.">Open in advanced view</button>
+      <button type="button" class="btn btn-outline" id="gd-open-adv" title="Loads Pre-Development = existing, Scenario 1 = before site design, Scenario 2 = this design.">Open in advanced view</button>
       <div class="hint gd-file-msg" id="gd-file-msg" role="status"></div>
     </div>
     <div id="gd-summary"></div>

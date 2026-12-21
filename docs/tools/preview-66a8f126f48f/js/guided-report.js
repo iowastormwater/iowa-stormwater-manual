@@ -150,7 +150,7 @@
     row('Recharge volume (Rev)', null, cA.revRequired, dA.revRequired, 0, 'cf', '', ['recharge-and-water-quality-volumes', 'open']);
     row('Volume practices must treat', null, needC, needD, 0, 'cf', 'WQv left after site design', ['whole-site']);
     row('Recharge volume practices must keep', null, revC, revD, 0, 'cf', '', ['whole-site']);
-    if (dA.practices.length) row('Still to treat after your practices', null, needC, dA.stillNeeded, 0, 'cf', 'conventional has no practices entered', ['practices']);
+    if (dA.practices.length) row('Still to treat after your practices', null, needC, dA.stillNeeded, 0, 'cf', 'no practices before site design', ['practices']);
     rows.push({ group: 'Larger storms: runoff and peak flow' });
     row('Curve number', pre.res.CN, conv.res.CN, des.res.CN, 1, '', '', ['restoration-cn', 'open']);
     row('1-year runoff volume', per(pre, '1-yr', 'vol'), per(conv, '1-yr', 'vol'), per(des, '1-yr', 'vol'), 0, 'cf', f(per(conv, '1-yr', 'P'), 2) + ' in of rain', ['runoff']);
@@ -292,9 +292,9 @@
       '<tr><th>Date</th><td>' + p.date + '</td></tr><tr><th>Rainfall</th><td>' + esc(p.county) + '; storm type ' + esc(p.storm) + '</td></tr></table></header>';
     h += '<p class="rp-note">Screening estimate for comparing site designs; not a routed design. Credits marked ' +
       '<em>proposed</em> are drafts for committee review. Methods and values: see the tables below.</p>';
-    h += '<p class="rp-lead">Water quality volume: ' + f(D.headline.wqvConv) + ' cf conventional, ' + f(D.headline.wqvDesign) +
+    h += '<p class="rp-lead">Water quality volume: ' + f(D.headline.wqvConv) + ' cf required before site design, ' + f(D.headline.wqvDesign) +
       ' cf this design. Left for practices after site design: ' + f(D.headline.needDesign) + ' cf (' + f(D.headline.savedPct) +
-      '% less than conventional).</p>';
+      '% less than before site design).</p>';
 
     // Review summary: where the design stands, the city check, outlets, what is still needed, values changed.
     h += D.ledgerHtml ? '<h2>How this design meets the requirements</h2>' + D.ledgerHtml + (D.compareHtml || '')
@@ -314,7 +314,7 @@
     h += D.checkHtml;
 
     // Results
-    h += '<h2>Results</h2><table class="rp-t"><thead><tr><th class="l">Result</th><th>Existing</th><th>Conventional</th><th>This design</th></tr></thead><tbody>';
+    h += '<h2>Results</h2><table class="rp-t"><thead><tr><th class="l">Result</th><th>Existing</th><th>Before site design</th><th>This design</th></tr></thead><tbody>';
     D.results.forEach(function (r) {
       if (r.group) { h += '<tr class="rp-g"><th colspan="4" class="l">' + esc(r.group) + '</th></tr>'; return; }
       var u = r.unit ? ' ' + r.unit : '';
@@ -454,7 +454,7 @@
     D.methods.forEach(function (x) { rows.push(['Method: ' + x.name, x.choice, '', x.isDefault ? 'default' : 'changed', x.source]); });
     D.assumptions.forEach(function (x) { rows.push([x.name, x.value, x.base, x.status, x.source + (x.basis ? ': ' + x.basis : '')]); });
     sec('Results');
-    rows.push(['Result', 'Unit', 'Existing', 'Conventional', 'This design', 'Note']);
+    rows.push(['Result', 'Unit', 'Existing', 'Before site design', 'This design', 'Note']);
     D.results.forEach(function (r) {
       if (r.group) { rows.push([r.group]); return; }
       var v = function (x) { return x === null || x === undefined ? '' : round(x, r.dec); };

@@ -143,6 +143,7 @@ Updated at the end of every session.
   notes, Advanced tab chart and text, ledger line). Methods and calculator pages: rule text commented out. The Rev
   itself still shows as a requirement. The USC manual page keeps the rule.
 - Step 5 practice table: column lines, shaded header, cells aligned to the top (lead asked for clearer header-to-input links).
+- "Conventional" renamed (lead): "Required before site design" for required amounts; "Before site design" for result columns and bars. Methods, calculator and example pages updated. The Advanced tab's generic scenario names ("Scenario 1: Conventional Post-Development") and the site design overview page are unchanged.
 - Step 1 heading: "Site areas (subwatersheds)".
 - Tests: 238/238.
 

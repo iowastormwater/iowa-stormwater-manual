@@ -891,7 +891,7 @@ TR55.Guided = {
     var metas = TR55.UI.SCENARIOS;
     var entries = [
       { meta: metas[0], params: b.pre, name: 'Existing', res: null },
-      { meta: metas[1], params: b.conv, name: 'Conventional', res: null },
+      { meta: metas[1], params: b.conv, name: 'Before site design', res: null },
       { meta: metas[2], params: b.design, name: 'This design', res: null }
     ];
     TR55.UI.applyRainfallFactors(entries);
@@ -1335,12 +1335,12 @@ TR55.Guided = {
     var miss = G._last.miss.tally;
     var ok = !miss.length;
     $('gd-t-wqv').textContent = ok ? f(left) + ' cf' : '—';
-    $('gd-t-wqv-was').textContent = ok ? '(conventional: ' + f(was) + ' cf)'
+    $('gd-t-wqv-was').textContent = ok ? '(required before site design: ' + f(was) + ' cf)'
       : !(inp.area > 0) ? 'Enter the site area to start.' : 'Choose a development type in step 1.';
     var revWas = conv.revRequired;
     var revLeft = Math.max(0, des.revRequired - des.retainedCf);
     $('gd-t-rev').textContent = ok ? f(revLeft) + ' cf' : '—';
-    $('gd-t-rev-was').textContent = ok ? '(conventional: ' + f(revWas) + ' cf)' : '';
+    $('gd-t-rev-was').textContent = ok ? '(required before site design: ' + f(revWas) + ' cf)' : '';
     var pSD = ok && was > 0 ? Math.max(0, (was - afterSD) / was * 100) : 0;
     var pPr = ok && was > 0 ? Math.max(0, (afterSD - left) / was * 100) : 0;
     $('gd-bar-sd').style.width = Math.min(100, pSD) + '%';
@@ -1495,7 +1495,7 @@ TR55.Guided = {
     var cw = a.conv.acct.wqvRequired, dw = a.design.acct.wqvRequired;
     if (ok3 && cw - dw > 0.5) {
       html += (html ? '<br>' : '') + 'With steps 2 and 3, the water quality volume is <strong>' + f(cw - dw) + ' cf (' + f((cw - dw) / cw * 100) +
-        '%) lower</strong> than conventional development.';
+        '%) lower</strong> than required before site design.';
     }
     var woods = inp.areas.reduce(function (t, ar) { return t + (ar.woodsAc || 0); }, 0);
     $('gd-tree-woods').hidden = !(woods > 0);
@@ -1901,11 +1901,11 @@ TR55.Guided = {
     var sentence = saved > 0.5
       ? 'Site design reduced the volume practices must treat by <strong>' + f(savedPct) + '% (' + f(saved) + ' cf)</strong>' +
         (revC - revD > 0.5 ? ', and the recharge volume still to keep by ' + f(pctChange(revC, revD) * -1) + '% (' + f(revC - revD) + ' cf)' : '') + '.'
-      : 'No site design entered yet. Practices must treat the same volume as conventional development.';
+      : 'No site design entered yet. Practices must treat the full volume required before site design.';
     var p10c = conv.res.periods['10-yr'], p10d = des.res.periods['10-yr'];
     if (p10c && p10d && p10c.qp > 0) {
       var dq = pctChange(p10c.qp, p10d.qp);
-      if (Math.abs(dq) >= 0.5) sentence += ' The 10-year peak flow is ' + f(Math.abs(dq)) + '% ' + (dq < 0 ? 'lower' : 'higher') + ' than conventional.';
+      if (Math.abs(dq) >= 0.5) sentence += ' The 10-year peak flow is ' + f(Math.abs(dq)) + '% ' + (dq < 0 ? 'lower' : 'higher') + ' than before site design.';
     }
 
     var rows = [];
@@ -1928,7 +1928,7 @@ TR55.Guided = {
     var bar = function (label, c, d, unit) {
       var mx = Math.max(c, d, 1);
       return '<div class="gd-cmp"><div class="gd-cmp-label">' + label + '</div>' +
-        '<div class="gd-cmp-row"><span class="gd-cmp-name">Conventional</span><span class="gd-cmp-track"><span class="gd-cmp-bar conv" style="width:' + (c / mx * 100) + '%"></span></span><span class="gd-cmp-val">' + f(c) + unit + '</span></div>' +
+        '<div class="gd-cmp-row"><span class="gd-cmp-name">Before site design</span><span class="gd-cmp-track"><span class="gd-cmp-bar conv" style="width:' + (c / mx * 100) + '%"></span></span><span class="gd-cmp-val">' + f(c) + unit + '</span></div>' +
         '<div class="gd-cmp-row"><span class="gd-cmp-name">This design</span><span class="gd-cmp-track"><span class="gd-cmp-bar des" style="width:' + (d / mx * 100) + '%"></span></span><span class="gd-cmp-val">' + f(d) + unit + '</span></div></div>';
     };
 
@@ -1986,16 +1986,16 @@ TR55.Guided = {
     box.innerHTML =
       '<div class="summary-callout gd-sentence">' + sentence + '</div>' + warnHtml(sumWarn) +
       (G.ledgerHtml ? G.ledgerHtml(inp, out) : G.requirementsHtml(inp, out)) + (G.compareHtml ? G.compareHtml(inp, out) : '') +
-      sec('gd-allres', 'All results: existing, conventional and this design',
+      sec('gd-allres', 'All results: existing, before site design and this design',
         '<div class="gd-sum-grid"><div>' + bar('Volume practices must treat', needC, needD, ' cf') +
           bar('Recharge volume practices must keep', revC, revD, ' cf') +
           (p10c && p10d ? bar('10-year runoff volume', p10c.vol.cubicFeet, p10d.vol.cubicFeet, ' cf') : '') + '</div>' +
         '<div><h4>' + (inp.name ? inp.name.replace(/</g, '&lt;') + ': ' : '') + 'what this design includes</h4><ul class="gd-inputs">' + items.join('') + '</ul>' +
-        '<p class="hint">Conventional: the same site built without the site design practices (woods graded, soil not restored, no trees or disconnection)' +
+        '<p class="hint">Before site design: the same site built without the site design practices (woods graded, soil not restored, no trees or disconnection)' +
         (inp.areas.some(function (ar) { return ar.dev === 'none'; }) ? '; areas not developed are the same in all three' : '') +
         '. Existing: the site today.</p></div></div>' +
         '<div style="overflow-x:auto"><table class="results-table gd-sum-table"><thead><tr><th scope="col" class="td-left">Result</th>' +
-        '<th scope="col" title="The site today.">Existing</th><th scope="col" title="The same site built without the site design practices (woods graded, soil not restored, no trees or disconnection). Used for the required amounts, to measure how much site design helps meet each requirement.">Conventional</th>' +
+        '<th scope="col" title="The site today.">Existing</th><th scope="col" title="The same site built without the site design practices (woods graded, soil not restored, no trees or disconnection). Used for the required amounts, to measure how much site design helps meet each requirement.">Before site design</th>' +
         '<th scope="col">This design</th><th scope="col">Change</th></tr></thead><tbody>' +
         rows.join('') + '</tbody></table></div>' +
         '<p class="hint" style="margin-top:8px">Methods: ' + $('gd-methods').textContent + ' Proposed credit methods (natural areas, timber stand ' +
@@ -2132,7 +2132,7 @@ TR55.Guided = {
       storm: inp.stormType, county: countyEl && $('rain-county') &&
         Array.prototype.some.call($('rain-county').options, function (o) { return o.value === countyEl.value; }) ? countyEl.value : '',
       rain: rain, record: false,
-      scen: { pre: scen(b.pre, nm + 'Existing condition', true), s1: scen(b.conv, nm + 'Conventional', false),
+      scen: { pre: scen(b.pre, nm + 'Existing condition', true), s1: scen(b.conv, nm + 'Before site design', false),
               s2: scen(b.design, nm + 'This design', false) }
     };
   };
@@ -2148,7 +2148,7 @@ TR55.Guided = {
     var note = $('adv-loaded-note');
     if (note) {
       note.hidden = false;
-      note.innerHTML = 'Loaded from Guided design: Pre-Development = existing condition, Scenario 1 = conventional, ' +
+      note.innerHTML = 'Loaded from Guided design: Pre-Development = existing condition, Scenario 1 = before site design, ' +
         'Scenario 2 = this design. Click <strong>Calculate &amp; Compare Scenarios</strong> for the full results.';
     }
   };

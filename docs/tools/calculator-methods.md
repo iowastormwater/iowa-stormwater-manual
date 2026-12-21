@@ -16,8 +16,9 @@ development. Methods the example does not use have a short hand example.
 ## How the calculator works { #how-the-calculator-works }
 
 The calculator runs three scenarios: existing (pre-development), a post-development alternative, and a second
-alternative. On the Guided design tab these are "Existing", "Conventional" (the same development with natural areas
-graded to lawn and no soil restoration, trees or disconnection) and "This design". The guided tab has no math
+alternative. On the Guided design tab these are "Existing", "Before site design" (the same development with natural areas
+graded to lawn and no soil restoration, trees or disconnection) and "This design". Amounts required before site design are
+labeled "Required before site design". The guided tab has no math
 of its own: it turns the answers into the same three scenarios the Advanced tab uses and runs them through the same
 functions, so both tabs give the same numbers. Each scenario is one drainage area with one time of concentration
 and one outlet. Runoff is not routed through ponds or pipes. Results are screening estimates for planning and for
@@ -134,8 +135,8 @@ Roofs and pavement are CN {{ v('cn_impervious', 'value') }}. Lawn is TR-55 open 
 Woods, prairie and stream buffer kept out of grading earn credit two ways (*proposed*; conditions on
 [Natural areas](../site-design/natural-areas.md#conditions-to-earn-the-credit)):
 
-1. **Water quality and recharge volume:** they count as 0% impervious, where the conventional development would have
-   graded them to lawn that counts as {{ v('unrestored_open_space_impervious_pct') }} impervious. The arithmetic is the
+1. **Water quality and recharge volume:** they count as 0% impervious, where, before site design, they would have been
+   graded to lawn that counts as {{ v('unrestored_open_space_impervious_pct') }} impervious. The arithmetic is the
    same as for native plantings, below.
 2. **Larger storms:** they keep a lower curve number. Kept prairie and stream buffer use TR-55 meadow in good
    condition. Woods use the condition chosen in step 2 (HSG B: poor {{ v('sd_cn_woods_poor_hsg_b', 'value') }}, fair
@@ -233,11 +234,11 @@ Example (10-acre, default method):
 | Scenario | Calculation | CN |
 | --- | --- | --: |
 | Existing | \((0.6 \times 60 + 8.4 \times 78 + 0.7 \times 71 + 0.3 \times 74) / 10\) | 76.3 |
-| Conventional | \((3.19 \times 98 + 5.81 \times 79 + 0.7 \times 71 + 0.3 \times 74) / 10\) | 84.4 |
+| Before site design | \((3.19 \times 98 + 5.81 \times 79 + 0.7 \times 71 + 0.3 \times 74) / 10\) | 84.4 |
 | This design | \((3.19 \times 98 + 4.5 \times 61 + 0.31 \times 79 + 0.4 \times 58 + 0.6 \times 55 + 1.0 \times 71) / 10\) | 73.9 |
 
 Woods fair 60 today and good 55 after timber stand improvement; HSG C meadow (buffer, prairie) 71 and good
-pasture 74; HSG B meadow (prairie) 58. With the CN credit method the conventional and design values are 81.5 and
+pasture 74; HSG B meadow (prairie) 58. With the CN credit method the before-site-design and design values are 81.5 and
 67.9.
 
 !!! caution "Caution: open questions on curve numbers"
@@ -284,7 +285,7 @@ Example (this design, 1-year): \(S = 1000/73.88 - 10 = 3.54\) in; \(I_a = 0.71\)
 | Scenario | 1-yr runoff | 10-yr runoff | 100-yr runoff |
 | --- | --: | --: | --: |
 | Existing | 0.81 in, 29,300 cf | 2.04 in, 74,200 cf | 4.19 in, 152,200 cf |
-| Conventional | 1.26 in, 45,900 cf | 2.72 in, 98,800 cf | 5.08 in, 184,200 cf |
+| Before site design | 1.26 in, 45,900 cf | 2.72 in, 98,800 cf | 5.08 in, 184,200 cf |
 | This design | 0.70 in, 25,200 cf | 1.86 in, 67,400 cf | 3.93 in, 142,800 cf |
 
 ## Time of concentration { #time-of-concentration }
@@ -387,7 +388,7 @@ Example (10-acre, Type II):
 | Scenario | Tc | 1-yr peak | 10-yr peak | 100-yr peak |
 | --- | --: | --: | --: | --: |
 | Existing | 29.3 min | 6.7 cfs | 17.9 cfs | 36.8 cfs |
-| Conventional | 14.6 min | 15.1 cfs | 32.0 cfs | 57.9 cfs |
+| Before site design | 14.6 min | 15.1 cfs | 32.0 cfs | 57.9 cfs |
 | This design | 14.6 min | 7.9 cfs | 22.2 cfs | 46.7 cfs |
 
 The example site is 10 ac, so \(D = 2\) min. For this design, \(T_p = 1/60 + 0.6 \times 0.243 = 0.163\) hr and
@@ -426,7 +427,7 @@ No storage is needed when \(q_i \le q_o\). MSE3 and MSE4 have no published coeff
 Example (10-acre, this design, 10-year, natural condition): \(r = 5.94 / 23.61 = 0.252\);
 \(V_s/V_r = 0.683 - 1.43(0.252) + 1.64(0.252)^2 - 0.804(0.252)^3 = 0.414\);
 \(0.414 \times 71{,}605 = 29{,}650\) cf; \(\times 1.15 = 34{,}100\) cf; less 493 cf of tree credit and the 5,833 cf kept by
-the two bioretention cells (no underdrains), rounded: 27,800 cf. Conventional: 56,700 cf. The largest storage over the 2- to 100-year storms is the estimate shown
+the two bioretention cells (no underdrains), rounded: 27,800 cf. Required before site design: 56,700 cf. The largest storage over the 2- to 100-year storms is the estimate shown
 (54,500 cf, the 100-year storm, with no tree credit).
 
 !!! note "Detention constant: 0.683"
@@ -643,7 +644,7 @@ the note gives both versions.
 ## Requirement summaries { #requirement-summaries }
 
 Step 6 and page 1 of the report open with one summary for each requirement. Each starts from the amount
-**required** for the conventional development: the same lots and streets, with the woods graded, the soil not
+**required before site design**: the same lots and streets, with the woods graded, the soil not
 restored and no trees or disconnection. ISWMM computes WQv and Rev from impervious cover, so site design lowers
 them; that drop is listed as a reduction. Totals are the same as computing the design's own WQv and Rev; only the
 presentation differs (lead decision, 2026-12-15).
@@ -673,7 +674,7 @@ developed are the same in every scenario and add nothing.
 
 ### Channel protection { #channel-protection }
 
-Required (conventional 1-year runoff), reduced by site design, soaked in or reused by practices, remaining to hold
+Required before site design (1-year runoff), reduced by site design, soaked in or reused by practices, remaining to hold
 24 hours or infiltrate.
 
 \[ CPv_{remaining} = V_{1yr,conv} - (V_{1yr,conv} - V_{1yr,design}) - V_{trees} - V_{soil,disc} - V_{kept} \]
@@ -692,7 +693,7 @@ the remaining volume is 49,389 − 21,620 − 493 − 6,531 − 5,833 = 14,912 c
 remaining volume is used in the needs list and the city check.
 
 **Peak flows and detention:** for the 2- to 10-year and 25- to 100-year storms (governing storm of each group, each
-outlet): allowable release, detention required (conventional), reduced by site design and practices, remaining,
+outlet): allowable release, detention required before site design, reduced by site design and practices, remaining,
 and the basin result. For the example: 56,700 − 28,900 = 27,800 cf and 78,600 − 24,100 = 54,500 cf. The
 overflow line gives the 100- and 500-year peaks.
 
@@ -777,14 +778,14 @@ Advanced tab).
 
 Example (10-acre):
 
-| | Conventional | This design |
+| | Before site design | This design |
 | --- | --: | --: |
 | Effective impervious | \(3.57 + 0.5 \times 6.43 = 6.79\) ac, 67.9% | \(3.57 + 0.5 \times 0.93 = 4.04\) ac, 40.4% |
 | \(R_v\) | 0.661 | 0.413 |
 | WQv | \(0.661 \times 1.25\ \text{in} \times 10\ \text{ac} \times 3{,}630\ \tfrac{\text{cf}}{\text{ac·in}} = 29{,}981\) cf | 18,751 cf |
 | Rev | \(0.95 \times 0.679 \times 10\ \text{ac} \times 43{,}560\ \tfrac{\text{sf}}{\text{ac}} \times \tfrac{1\ \text{in}}{12\ \text{in/ft}} = 23{,}402\) cf | 13,918 cf |
 
-Unrestored lawn: all 6.43 ac conventional (the woods and the prairie area graded to lawn), 0.93 ac in this design.
+Unrestored lawn: all 6.43 ac before site design (the woods and the prairie area graded to lawn), 0.93 ac in this design.
 
 **Water quality peak flow** (Results tab;
 [Adjusted curve number](../hydrology/water-quality-volume.md#adjusted-curve-number-and-wqv-peak-flow)). The
@@ -799,7 +800,7 @@ gross value (no credits). This design: \(Q_a = 0.439\) in, \(CN_{adj} = 88.8\), 
 
     - The Rev factor and depths are under committee review ([C-008](../reference/contradictions.md#c-008)).
     - Use care: counting unrestored lawn as {{ v('unrestored_open_space_impervious_pct') }} impervious is a manual
-      rule, not a measurement, and it makes most of the gap between conventional and this design. The value is on
+      rule, not a measurement, and it makes most of the gap between before site design and this design. The value is on
       the Assumptions tab ("Water Quality").
     - The manual runs the adjusted CN with the TR-55 peak discharge method. The calculator uses the unit hydrograph
       and the storm shape chosen, which can give a somewhat different peak.
@@ -1196,7 +1197,7 @@ so cover, soil restoration and trees change the result:
 | 0.2266 | unit conversion: 1 in of runoff over 1 ac at 1 mg/L carries 0.2266 lb (3,630 cf × 28.32 L/cf ÷ 453,592 mg/lb) | lb/(in·ac·mg/L) |
 
 Example (this design): \(R_v = (0.695 - 493/36{,}300) / 2.66 = 0.256\); TSS \(= 0.2266 \times 35 \times 0.9 \times
-0.256 \times 80 \times 10 = 1{,}463\) lb/yr. Existing 1,735 lb/yr; conventional 2,715 lb/yr. TP: 5.6, 8.8 and
+0.256 \times 80 \times 10 = 1{,}463\) lb/yr. Existing 1,735 lb/yr; before site design 2,715 lb/yr. TP: 5.6, 8.8 and
 4.8 lb/yr.
 
 !!! caution "Caution: pollutant loads"
@@ -1269,7 +1270,7 @@ groups are in quotes.
 <div class="cr" markdown>
 
 In step 1, "City or county code" can be set to a city. The summary and the printed report then add a table that
-compares conventional development and this design with that city's requirements. Each row is labeled with the
+compares the amounts required before site design and this design with that city's requirements. Each row is labeled with the
 city's code section. The check uses the same TR-55 runs as the rest of the calculator; it does not change the
 manual's methods or credits. Only Coralville is set up so far, from Chapter 159 (Ord. 2014-1005), checked on
 2026-12-10 against the adopted ordinance and the city's current final plan checklist.

@@ -56,7 +56,7 @@ impervious area (36% of the site). About 30 lots: 9.40 ac less 20% for street ri
 about 1.52 ac (30 × 2,200 sf), streets 1.13 ac (60% of the 1.88 ac right-of-way), drives, walks and parking 0.93 ac.
 
 With only step 1 filled, the tally would show 30,447 cf of water quality volume (WQv) to treat and 23,795 cf of
-recharge volume (Rev) to keep, the same as conventional development.
+recharge volume (Rev) to keep, the same as required before site design.
 
 **Outlets and allowable release.** The whole site drains to one outlet, with no off-site water. With no city chosen,
 the allowable release is the manual's natural condition: meadow in good condition on the site's soils (CN 58 on soil
@@ -84,13 +84,13 @@ lawn and open space). Keeping these areas out of grading lowers the WQv by about
 1,428 cf compared with grading them to lawn. Part of that drop comes from fewer lots: the lot percentage applies only
 to the land that is developed.
 
-Natural areas count as 0% impervious. In the conventional comparison the woods are graded to lawn.
+Natural areas count as 0% impervious. Before site design, the woods are counted as graded to lawn.
 
 The calculator does not model existing wetlands. If a site has them, leave them out of the areas entered; they may
 need federal and state permits ([wetlands](calculator-methods.md#wetlands)).
 
-With steps 1 and 2 filled, the tally would show 28,756 cf to treat (conventional 29,981 cf) and 22,367 cf of Rev to
-keep (conventional 23,402 cf).
+With steps 1 and 2 filled, the tally would show 28,756 cf to treat (required before site design: 29,981 cf) and 22,367 cf of Rev to
+keep (required before site design: 23,402 cf).
 
 [How this is calculated: natural areas and woods (proposed)](calculator-methods.md#natural-areas) ·
 [effective impervious area](calculator-methods.md#effective-impervious)
@@ -117,7 +117,7 @@ organic matter holds about 2.22 in of water (about {{ v('sd_sqr_awc_5pct_in_per_
 total from [Table 3.7.1-2](../site-design/soil-quality-restoration.md#table-3-7-1-2)). The
 {{ v('wq_rainfall_in') }} water quality storm falling on the lawn uses {{ v('wq_rainfall_in') }} of that, which leaves
 0.97 in to hold runoff from roofs sent across the lawn in step 4. With steps 2 and 3, the WQv is 11,230 cf (37%) lower
-than conventional development.
+than required before site design.
 
 Tree credit: 30 × {{ v('tree_ic_deciduous_in') }} ÷ 12 × {{ v('rp_tree_canopy_mlarge_sf') }} = 210 cf for the deciduous
 trees, 10 × {{ v('tree_ic_conifer_in') }} ÷ 12 × {{ v('rp_tree_canopy_medium_sf') }} = 163 cf for the evergreens, and 6 × {{ v('sd_tree_flat_preserved_cf') }} = 120 cf for the trees kept, 493 cf in all.
@@ -186,8 +186,8 @@ cell provides 55% of its 1,452 cf WQv, more than the {{ v('treatment_min_pct_wqv
 **What the calculator shows.** Practices treat 5,833 cf (5,033 cf of street bioretention, 800 cf of common-area
 bioretention). Neither cell has an underdrain, so both soak in and the 5,833 cf counts toward the Rev too.
 Still to treat: 5,893 cf. The rough sizes for the rest are about 3,929 sf of
-bioretention or 4,911 sf of infiltration trench. The tally reads 5,893 cf still to treat (conventional 29,981 cf) and
-2,367 cf of Rev still to keep (conventional 23,402 cf). Site design handles 61% of the conventional WQv and
+bioretention or 4,911 sf of infiltration trench. The tally reads 5,893 cf still to treat (required before site design: 29,981 cf) and
+2,367 cf of Rev still to keep (required before site design: 23,402 cf). Site design handles 61% of the WQv required before site design and
 practices 19%.
 
 [How this is calculated: practices accounting](calculator-methods.md#practices) ·
@@ -196,10 +196,10 @@ practices 19%.
 
 ## Results { #results }
 
-The Summary step compares three scenarios. Existing is the site today. Conventional is the same lots and streets
+The Summary step compares three scenarios. Existing is the site today. Before site design is the same lots and streets
 with the woods graded to lawn, no soil restoration, trees or disconnection. This design is the plan above.
 
-| Result | Existing | Conventional | This design |
+| Result | Existing | Before site design | This design |
 | --- | --: | --: | --: |
 | Water quality volume (WQv) | | 29,981 cf | 18,751 cf |
 | Recharge volume (Rev) | | 23,402 cf | 13,918 cf |
@@ -214,8 +214,8 @@ with the woods graded to lawn, no soil restoration, trees or disconnection. This
 | 100-year peak flow | 37.4 cfs | 59.3 cfs | 48.4 cfs |
 | Detention storage to the allowable release | | 78,600 cf | 54,500 cf |
 
-**Water quality volume.** Runoff from the {{ v('wq_rainfall_in') }} storm that practices must capture and treat. Conventional
-development counts the 6.43 ac of compacted lawn as half impervious, so its effective impervious cover is 68%. This
+**Water quality volume.** Runoff from the {{ v('wq_rainfall_in') }} storm that practices must capture and treat. Before site design,
+the development counts the 6.43 ac of compacted lawn as half impervious, so its effective impervious cover is 68%. This
 design restores most of the lawn and keeps the woods, so its effective impervious cover is 40% and its WQv is 37%
 lower. [Method](calculator-methods.md#effective-impervious)
 
@@ -232,17 +232,17 @@ the tree credit (493 cf). Site design cut it from 29,981 cf to 11,726 cf (61%).
 
 **Still to treat after practices.** What is left after the street bioretention and the common-area
 bioretention: 5,893 cf. The design still needs about that much more treatment, for example a larger common-area
-cell or a second bioretention cell. Conventional has no practices entered, so its row repeats its WQv.
+cell or a second bioretention cell. Before site design has no practices entered, so its row repeats its WQv.
 [Method](calculator-methods.md#practices)
 
-**Curve number.** For storms larger than the WQv. Today the site is crops (78) with woods (60): 76.9. Conventional
-development adds 3.57 ac of roofs and pavement (98) and compacted lawn ("poor", 79): 85.8. This design has restored
+**Curve number.** For storms larger than the WQv. Today the site is crops (78) with woods (60): 76.9. Before site design,
+the development adds 3.57 ac of roofs and pavement (98) and compacted lawn ("poor", 79): 85.8. This design has restored
 lawn ("good", 61), prairie (58) and woods in good condition after timber stand improvement (55): 75.4, below today's
 value.
 [Method (restoration method open)](calculator-methods.md#restoration-cn)
 
 **1- and 10-year runoff.** The NRCS runoff equation with each scenario's curve number. This design makes less runoff
-than the farm field today in both storms, and about a third less than conventional development in the 10-year storm.
+than the farm field today in both storms, and about a third less than before site design in the 10-year storm.
 [Method](calculator-methods.md#runoff)
 
 **Peak flow.** From the SCS unit hydrograph with the times of concentration from step 1. After development, water
@@ -264,7 +264,7 @@ Detention is a TR-55 Chapter 6 screening estimate of the storage that brings the
 times the safety factor ({{ v('detention_storage_fs') }}), less the tree credit (storms up to the {{ v('tree_credit_detention_max_yr') }} storm only) and the volume practices keep
 (storms up to the {{ v('practice_credit_detention_max_yr') }} storm only). For the 10-year storm: outflow ÷
 inflow = 5.94 ÷ 23.61 = 0.25, storage ÷ runoff = 0.41, 0.41 × 71,605 cf × 1.15 − 493 cf (trees) − 5,833 cf (kept by the two bioretention cells) ≈ 27,800 cf. The 100-year
-storm governs: 54,500 cf (1.25 ac-ft; no tree credit in the 100-year storm), against 78,600 cf for conventional development. The overflow route must carry
+storm governs: 54,500 cf (1.25 ac-ft; no tree credit in the 100-year storm), against 78,600 cf required before site design. The overflow route must carry
 the 100-year peak, 48.4 cfs.
 
 SR marks a rate that is strongly recommended, not required: the natural-condition rates for the 5- to 25-year

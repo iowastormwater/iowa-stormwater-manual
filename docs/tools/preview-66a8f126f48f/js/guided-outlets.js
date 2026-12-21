@@ -652,7 +652,7 @@
     h += '</tbody></table></div>';
     var notes = [];
     notes.push('Detention estimate for this outlet: <strong>' + f(C.storage) + ' cf</strong>' + (C.worst ? ' (' + C.worst + ' storm governs)' : '') +
-      '; conventional development: ' + f(C.storageConv) + ' cf.');
+      '; required before site design: ' + f(C.storageConv) + ' cf.');
     if (C.sr) notes.push(SR + ' = strongly recommended, not required: ' +
       (C.storms.some(function (s) { return s.srRate; }) ? 'a rate for the 5- to 100-year storms below the existing 5-year peak (' + f(C.exist5, 2) + ' cfs)' : '') +
       (C.storms.some(function (s) { return s.srRate; }) && C.detain ? '; ' : '') + (C.detain ? 'detaining off-site flow beyond passing it through' : '') +
@@ -722,7 +722,7 @@
     var h = '<section class="gd-outlets-sum"' + (opts.noTitle ? '' : ' aria-labelledby="gd-out-h"><h4 id="gd-out-h">' + (outs.length > 1 ? 'Outlets: allowable release and detention' : 'Allowable release and detention') + '</h4>') + (opts.noTitle ? '>' : '');
     outs.forEach(function (R) { h += G.outletBlockHtml(R, inp); });
     var T = G.outletTotals(outs);
-    if (outs.length > 1 && T.ok) h += '<p><strong>All outlets:</strong> detention about ' + f(T.storage) + ' cf (conventional ' + f(T.storageConv) + ' cf)' +
+    if (outs.length > 1 && T.ok) h += '<p><strong>All outlets:</strong> detention about ' + f(T.storage) + ' cf (required before site design ' + f(T.storageConv) + ' cf)' +
       (T.storage > T.storageReq ? '; to the required rates only, ' + f(T.storageReq) + ' cf' : '') + '.</p>';
     h += '<p class="hint">Screening estimates (TR-55 Ch. 6 storage, safety factor ' + f(TR55.CONFIG.detentionSafetyFactor || 1, 2) +
       ', less the tree credit up to the ' + (TR55.CONFIG.treeCreditDetentionMaxYr || 50) + '-year storm). Confirm with a routed design. ' + G.how('outlets', 'estimate') + '</p>';

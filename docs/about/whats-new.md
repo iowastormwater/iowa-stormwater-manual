@@ -2,6 +2,7 @@
 
 | Date | Change |
 | --- | --- |
+| 2026-12-21 | Calculator, City of Coralville check: labeled "City of Coralville" throughout, with a note that the city uses the site's existing condition as the pre-development condition in practice. The notes on sites under 1 acre and on cost waivers are removed for now. |
 | 2026-12-21 | [Openings next to flow paths](../planning/principles/safety.md#openings-next-to-flow-paths) and the calculator checklist no longer list covered window wells as protection. |
 | 2026-12-21 | Calculator: "Conventional" is renamed. Amounts a requirement starts from read "Required before site design" (the same lots and streets with the woods graded, the soil not restored, and no trees or disconnection); result columns read "Before site design". Site design lowers those amounts, and practices meet what is left. |
 | 2026-12-21 | Calculator: the step 5 practice table has column lines and a shaded header row, and each row's inputs line up at the top with the practice type. The rule that keeping the full recharge volume meets the water quality volume is not used in the calculator for now; each city decides whether it accepts it. |

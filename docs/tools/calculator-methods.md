@@ -470,7 +470,7 @@ an "Outlet" choice. With two or more outlets:
 | --- | --- |
 | Natural condition (manual; the default with no city chosen) | Peak of the outlet's site areas as meadow in good condition on their own soil groups, same storm and today's Tc. The area-weighted curve number is capped at CN {{ v('natural_cn_max') }} (register `natural_cn_max`; the IDALS templates use 58, open conflict [C-009](../reference/contradictions.md#c-009)) |
 | Land cover today | Peak of the Existing scenario for the same storm |
-| City or county rule (the default with a city chosen) | The preset's rule. Coralville: the 5-year meadow peak for the 5- to 100-year storms; 2-year not checked |
+| City or county rule (the default with a city chosen) | The preset's rule. City of Coralville: the 5-year meadow peak for the 5- to 100-year storms; 2-year not checked |
 | Enter the rates myself | The rates typed for each storm; a storm left blank is not checked |
 
 **Off-site flow** (optional, for each outlet): land upstream that drains across the site. It is run as it is
@@ -1272,12 +1272,12 @@ groups are in quotes.
 In step 1, "City or county code" can be set to a city. The summary and the printed report then add a table that
 compares the amounts required before site design and this design with that city's requirements. Each row is labeled with the
 city's code section. The check uses the same TR-55 runs as the rest of the calculator; it does not change the
-manual's methods or credits. Only Coralville is set up so far, from Chapter 159 (Ord. 2014-1005), checked on
+manual's methods or credits. Only the City of Coralville is set up so far, from Chapter 159 (Ord. 2014-1005), checked on
 2026-12-10 against the adopted ordinance and the city's current final plan checklist.
 
-| Coralville requirement | How the calculator checks it |
+| City of Coralville requirement | How the calculator checks it |
 | --- | --- |
-| Applies at 1 acre disturbed, or under 1 acre with more than 5,000 sf of impervious area (159.03) | Developed area (site areas less natural areas kept and areas left as they are) and the impervious area. Under 1 acre with more than 5,000 sf is shown as unclear, because 159.03 also exempts sites that disturb 43,560 sf or less. |
+| Applies at 1 acre or more disturbed (159.03) | Developed area: site areas less natural areas kept and areas left as they are. Sites under 1 acre are not addressed for now; this will follow the city's new ordinance. |
 | WQv of 1.25 in managed by infiltration (159.08(2)) | WQv less soil storage and practices set to "retains" (infiltrate). Practices that filter and discharge do not count. |
 | 1-year, 24-hour storm infiltrated or held 24 hours (159.08(3)) | The scenario's 1-year runoff volume less the volume practices infiltrate. |
 | 5- to 100-year peaks no higher than the 5-year pre-development peak, meadow in good condition (159.08(4), 159.05(19)) | Each outlet is rerun with its sub-areas as meadow in good condition (same soil groups, the "today" time of concentration). Its 5-year peak, plus off-site flow passed through, is the cap for every storm at that outlet. Detention storage is the [outlet estimate](#outlets) to that cap, summed over the outlets. A cap below the existing 5-year peak is strongly recommended, not required; the row then also gives the detention to the required rates. |
@@ -1287,8 +1287,12 @@ manual's methods or credits. Only Coralville is set up so far, from Chapter 159 
 Because every storm is held to the 5-year meadow rate, the 10- to 100-year peaks of even an undeveloped meadow are
 above the cap. Most developed sites need detention or routed infiltration for those storms.
 
-Open items for the city: how the "greater of" wording in 159.05(19) applies (the calculator uses meadow for every
-storm), which rule governs sites under 1 acre, the cost threshold for waivers, and whether the cap applies at an
+Pre-development condition: Ch. 159 (159.05(19)) says meadow in good condition, and the calculator follows it. In
+practice the City of Coralville uses the site's existing condition, which gives higher limits. Rates below the existing
+5-year peak are therefore marked strongly recommended. This is an open item to settle with the city.
+
+Open items for the City of Coralville: the pre-development condition (above), how the "greater of" wording in
+159.05(19) applies (the calculator uses meadow for every storm), and whether the cap applies at an
 outlet that drains only undisturbed land, such as a creek corridor that flows straight to the creek. Redevelopment follows the
 city's 2016 redevelopment policy and is not checked.
 

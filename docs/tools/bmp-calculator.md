@@ -41,7 +41,7 @@ each step and result. "Clear" empties the form.
    ([time of concentration](../hydrology/time-of-concentration.md)) and fills the box. Sheet flow is limited to
    {{ v('sheet_flow_max_ft') }} unless changed on the Assumptions tab
    ([why](calculator-methods.md#sheet-flow-limit)).
-   <span class="cr">"City or county code" (prototype, Coralville only) adds a check against that city's
+   <span class="cr">"City or county code" (prototype, City of Coralville only) adds a check against that city's
    requirements to the summary and the report ([how](calculator-methods.md#city-check)).</span>
    <span class="cr">**Outlets and allowable release:** each outlet has an allowable release basis (natural
    condition by default, land cover today, the city's rule, or rates you enter) and optional off-site flow that

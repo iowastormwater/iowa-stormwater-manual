@@ -349,7 +349,7 @@
   function basisOptions(sel, jur) {
     var J = jur && TR55.Jurisdictions ? TR55.Jurisdictions.LIST[jur] : null;
     return ['natural', 'existing', 'city', 'user'].filter(function (b) { return b !== 'city' || J; }).map(function (b) {
-      var lbl = b === 'city' ? J.name + ' rule' : G.BASES[b].label;
+      var lbl = b === 'city' ? (J.fullName || J.name) + ' rule' : G.BASES[b].label;
       return '<option value="' + b + '"' + (b === sel ? ' selected' : '') + '>' + lbl + '</option>';
     }).join('');
   }

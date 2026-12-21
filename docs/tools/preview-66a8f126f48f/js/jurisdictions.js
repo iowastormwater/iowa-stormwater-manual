@@ -15,7 +15,10 @@ TR55.Jurisdictions.LIST = {
   coralville: {
     key: 'coralville',
     name: 'Coralville',
-    label: 'City requirement (Coralville Ch. 159)',
+    fullName: 'City of Coralville',
+    label: 'City of Coralville requirement (Ch. 159)',
+    // In practice the city uses the site's existing condition as pre-development, not the meadow in 159.05(19) (lead, 2026-12-21).
+    practiceNote: 'In practice, the City of Coralville uses the site\u2019s existing condition as the pre-development condition. Ch. 159 says meadow in good condition, which this check follows, so its limits are lower than the city\u2019s practice. To be settled with the City of Coralville.',
     code: 'Coralville Code of Ordinances Chapter 159, Post-Construction Stormwater Control (Ord. 2014-1005, 2014)',
     codeUrl: 'https://www.coralville.org/DocumentCenter/View/3205',
     checklistUrl: 'https://www.coralville.org/DocumentCenter/View/5296',
@@ -32,11 +35,10 @@ TR55.Jurisdictions.LIST = {
     overflowStorm: '100-yr',   // 159.08(6)
     bufferFt: { residential: 30, other: 50 },  // 159.08(8)
     openQuestions: [
-      'Pre-development is "the greater of" the meadow response or the 1-year, 24-hour storm (159.05(19)). The tool uses meadow in good condition for every storm. Ask the city how the "greater of" test applies.',
-      'Sites under 1 acre: 159.03 applies the chapter to more than 5,000 sf of new or replaced impervious area, but also exempts sites that disturb no more than 43,560 sf. Ask the city which governs.',
-      'Waivers for excessive cost use a dollar amount per impervious acre set by Council resolution (159.07). The amount was not found.',
-      'Redevelopment follows the city\'s 2016 redevelopment policy, with different rules. The tool checks new development only.',
-      'The meadow cap is applied at every outlet, including one that drains only undisturbed land (for example a creek corridor left as it is). Ask whether the city applies it there.'
+      'Pre-development condition: Ch. 159 (159.05(19)) says meadow in good condition; in practice the City of Coralville uses the existing condition. Which should the tool use?',
+      'Pre-development is "the greater of" the meadow response or the 1-year, 24-hour storm (159.05(19)). The tool uses meadow in good condition for every storm. Ask the City of Coralville how the "greater of" test applies.',
+      'Redevelopment follows the City of Coralville\'s 2016 redevelopment policy, with different rules. The tool checks new development only.',
+      'The meadow cap is applied at every outlet, including one that drains only undisturbed land (for example a creek corridor left as it is). Ask whether the City of Coralville applies it there.'
     ]
   }
 };
@@ -199,11 +201,9 @@ TR55.Jurisdictions.evaluate = function (key, inp, out) {
   TR55.Jurisdictions.summaryHtml = function (r) {
     if (!r) return '';
     var J = r.J;
-    var appl = r.applies === 'yes'
-      ? 'Ch. 159 applies: about ' + f(r.disturbedAc, 2) + ' ac developed (1 acre or more).'
-      : r.applies === 'unclear'
-        ? 'Ch. 159 may apply: under 1 acre developed, but ' + f(r.impSf) + ' sf of impervious area (more than 5,000 sf). See the open questions below.'
-        : 'Ch. 159 may not apply: under 1 acre developed and 5,000 sf or less of impervious area. Check the exemptions in 159.03.';
+    // Sites under 1 acre: not stated for now; to follow the city's new ordinance (lead, 2026-12-21).
+    var full = J.fullName || J.name;
+    var appl = r.applies === 'yes' ? full + ' Ch. 159 applies: about ' + f(r.disturbedAc, 2) + ' ac developed (1 acre or more).' : '';
     var body = TR55.Jurisdictions.rows(r).map(function (x) {
       return '<tr><th scope="row" class="td-left">' + x[0] + '<div class="hint">' + x[1] + '</div></th><td>' + x[2] + '</td><td><strong>' + x[3] +
         '</strong></td><td class="td-left">' + status(x[4][0], x[4][1]) + '</td></tr>';
@@ -215,35 +215,36 @@ TR55.Jurisdictions.evaluate = function (key, inp, out) {
     var sdText = sd.length
       ? '<p>Compared with the amounts required before site design, site design cut ' + (sd.length > 1 ? sd.slice(0, -1).join(', ') + ' and ' + sd[sd.length - 1] : sd[0]) +
         '. Smaller volumes mean smaller basins and infiltration practices.</p>'
-      : '<p>Site design has not reduced the city&rsquo;s volumes yet. ' + link('../../site-design/soil-quality-restoration/', 'Soil quality restoration') +
+      : '<p>Site design has not lowered the volumes for the ' + full + ' requirements yet. ' + link('../../site-design/soil-quality-restoration/', 'Soil quality restoration') +
         ' (step 3) usually lowers all three: the WQv still to infiltrate, the channel protection volume and the detention estimate.</p>';
-    return '<section class="gd-city" aria-labelledby="gd-city-h"><h4 id="gd-city-h">City requirements: ' + J.name + '</h4>' +
+    return '<section class="gd-city" aria-labelledby="gd-city-h"><h4 id="gd-city-h">' + full + ' requirements</h4>' +
       '<p class="hint">' + J.label + '. ' + link(J.codeUrl, 'Ordinance (PDF)') + ' &middot; ' + link(J.checklistUrl, 'Final plan checklist (PDF)') +
-      '. Checked ' + J.checked + ' against the adopted 2014 ordinance; confirm the current code with the city.</p>' +
-      '<p>' + appl + ' ' + TR55.Jurisdictions.peakText(r) + '</p>' +
-      '<div style="overflow-x:auto"><table class="results-table gd-sum-table"><thead><tr><th scope="col" class="td-left">City requirement</th>' +
+      '. Checked ' + J.checked + ' against the adopted 2014 ordinance; confirm the current code with the ' + full + '.</p>' +
+      '<p>' + (appl ? appl + ' ' : '') + TR55.Jurisdictions.peakText(r) + '</p>' + (J.practiceNote ? '<p class="hint">' + J.practiceNote + '</p>' : '') +
+      '<div style="overflow-x:auto"><table class="results-table gd-sum-table"><thead><tr><th scope="col" class="td-left">' + full + ' requirement</th>' +
       '<th scope="col">Required before site design</th><th scope="col">This design</th><th scope="col" class="td-left">Where this design stands</th></tr></thead><tbody>' +
       body + '</tbody></table></div>' + sdText +
       '<h4>Next step: routed design</h4><p>These are screening estimates. For the concept and final plans, model the practices and outlets in ' +
       'routing software (stage, storage and discharge) for the 1- to 100-year, 24-hour storms with NOAA Atlas 14 rainfall: check the ' +
       J.cpvEdHours + '-hour extended detention, the peak at each storm against the limit' + (r.multi ? ' at each outlet' : ' (' + f(r.allowableCfs, 2) + ' cfs)') + ', and the 100-year overflow route. See ' +
       link('../../components/storage-routing/', 'Storage routing') + ' and ' + link('../../hydrology/#which-software-fits', 'Choosing a hydrology method and software') +
-      '. The city also requires soil borings where infiltration is proposed, a pre-application meeting, a maintenance agreement and security.</p>' +
-      '<details><summary>Open questions for the city</summary><ul>' + J.openQuestions.map(function (q) { return '<li>' + q + '</li>'; }).join('') +
+      '. The ' + full + ' also requires soil borings where infiltration is proposed, a pre-application meeting, a maintenance agreement and security.</p>' +
+      '<details><summary>Open questions for the ' + full + '</summary><ul>' + J.openQuestions.map(function (q) { return '<li>' + q + '</li>'; }).join('') +
       '</ul></details></section>';
   };
 
   TR55.Jurisdictions.reportHtml = function (r, esc) {
     if (!r) return '';
     var J = r.J;
-    var h = '<h2>City requirements: ' + esc(J.name) + '</h2><p class="rp-p">' + esc(J.code) + '. Checked ' + J.checked +
-      ' against the adopted 2014 ordinance. ' + TR55.Jurisdictions.peakText(r) + ' Developed area about ' + f(r.disturbedAc, 2) + ' ac; impervious area ' + f(r.impSf) + ' sf.</p>';
-    h += '<table class="rp-t"><thead><tr><th class="l">City requirement</th><th>Required before site design</th><th>This design</th><th class="l">Where this design stands</th></tr></thead><tbody>' +
+    var full = J.fullName || J.name;
+    var h = '<h2>' + esc(full) + ' requirements</h2><p class="rp-p">' + esc(J.code) + '. Checked ' + J.checked +
+      ' against the adopted 2014 ordinance. ' + TR55.Jurisdictions.peakText(r) + (J.practiceNote ? ' ' + esc(J.practiceNote) : '') + ' Developed area about ' + f(r.disturbedAc, 2) + ' ac; impervious area ' + f(r.impSf) + ' sf.</p>';
+    h += '<table class="rp-t"><thead><tr><th class="l">' + esc(full) + ' requirement</th><th>Required before site design</th><th>This design</th><th class="l">Where this design stands</th></tr></thead><tbody>' +
       TR55.Jurisdictions.rows(r).map(function (x) {
         return '<tr><th class="l">' + esc(x[0]) + ' <span class="rp-n">(' + esc(x[1]) + ')</span></th><td>' + x[2] + '</td><td><strong>' + x[3] +
           '</strong></td><td class="l">' + esc(x[4][1]) + '</td></tr>';
       }).join('') + '</tbody></table>';
-    h += '<p class="rp-p">Next step: a routed design of the practices and outlets for the 1- to 100-year storms. Open questions for the city: ' +
+    h += '<p class="rp-p">Next step: a routed design of the practices and outlets for the 1- to 100-year storms. Open questions for the ' + esc(full) + ': ' +
       J.openQuestions.map(esc).join(' ') + '</p>';
     return h;
   };

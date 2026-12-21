@@ -174,3 +174,9 @@ proposed content until then. Each question has the default the draft would use.
     and inspection and maintenance tracking from the construction and long-term checklists. Ties to the map features
     in question 66. Should the committee scope this, and who would keep the data?
 90. **Section numbers for the site design pages (2026-12-18):** tables are numbered by section, and the site design pages had no section number. *Default: 3.7 Site design practices, 3.7.1 Soil quality restoration, 3.7.2 Natural areas, 3.7.3 Trees, 3.7.4 Disconnection, next to 3.1 Site planning and better site design; the menu is unchanged.* Keep, or number them with the practices (which would renumber chapters 5 to 11)? Tool pages (such as the topsoil management plan) are not numbered, so their tables keep page numbers.
+91. **City of Coralville pre-development condition (2026-12-21):** Ch. 159 (159.05(19)) says meadow in good condition,
+    and the calculator follows it. In practice the city uses the site's existing condition, which gives higher
+    allowable peaks. That is why the 5- to 100-year limits below the existing 5-year peak show as strongly
+    recommended. Should the tool use the existing condition for the City of Coralville, show both, or keep the
+    ordinance text until the new ordinance? *Default: keep the ordinance text, with a note in the tool that the city
+    uses the existing condition in practice.* Sites under 1 acre are not addressed until the new ordinance.

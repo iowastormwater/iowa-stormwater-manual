@@ -129,8 +129,7 @@ pages link here and add only their own items.
 
 *Proposed addition.* Water in a swale, overflow route or practice can enter a building through a window well, egress
 well, basement window, walkout door, garage door or utility penetration. Each opening beside a flow path needs a curb,
-raised rim or wall above the drainage grade and the flow depth, or other protection: grading away from the opening, a
-sealed or covered well, or a berm. The lowest opening must be at least {{ v('structure_freeboard_100yr_ft') }} above
+raised rim or wall above the drainage grade and the flow depth, or other protection: grading away from the opening or a berm. The lowest opening must be at least {{ v('structure_freeboard_100yr_ft') }} above
 the 100-year high water near practices and overland flow paths ({{ v('structure_freeboard_floodplain_ft') }} in a FEMA
 floodplain or where the watershed is over {{ v('usc_freeboard_watershed_ac') }}).
 
@@ -141,7 +140,7 @@ Houses and their wells are usually designed after the subdivision, so this is ch
 2. **Building permit plot plan for each lot:** window and egress well rims, walkout and garage elevations at or above
    that lot's minimum, and protection shown where an opening is near the flow path.
 3. **Foundation and final lot inspections:** elevations and well rims confirmed; the swale is not filled or regraded.
-4. **After completion:** owners do not regrade swales or remove well curbs or covers (HOA covenant or city ordinance).
+4. **After completion:** owners do not regrade swales or remove well curbs (HOA covenant or city ordinance).
 
 </div>
 

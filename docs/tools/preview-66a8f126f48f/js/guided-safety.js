@@ -161,7 +161,7 @@
         'Emergency spillway armored if it flows in the ' + mv('dx_spillway_armor_storm_yr', 10) + '-year storm or a more frequent one; embankment crest ' + V('dam_freeboard_ft', 1, 'ft') +
         ' above the 100-year high water.',
       done: 'Easements recorded; spillway and overflow route built as shown.',
-      ongoing: 'Route kept open: no fences, sheds, fill or plantings that block it.',
+      ongoing: 'Route kept open: no fill or structures, such as sheds. Fences only with an agreement or the city’s approval. No plantings that block it.',
       link: '<a href="../../planning/principles/safety/" target="_top">Safety and access</a>' });
     rows.push({ group: 'safety', credit: 'Flood elevations', amount: 'Lowest openings at least ' + fb + ' above the 100-year high water',
       before: '100-year high water elevation computed at each basin, practice and along each overflow route. Lowest openings of new and neighboring buildings, including walkouts and ' +
@@ -171,10 +171,10 @@
       link: '<a href="../../planning/principles/larger-storms/" target="_top">Larger storms</a>' });
     rows.push({ group: 'safety', credit: 'Openings next to flow paths, lot by lot', amount: 'Window and egress wells, basement windows, walkout and garage doors',
       before: 'Subdivision plans: a minimum lowest opening elevation for each lot next to a flow path, swale, practice or basin, on the grading plan or plat. Each lot’s building permit ' +
-        'plot plan: well rims, walkout and garage elevations at or above that minimum, and a curb, raised rim or wall above the drainage grade and flow depth (or a covered well, grading away, or a berm) ' +
+        'plot plan: well rims, walkout and garage elevations at or above that minimum, and a curb, raised rim or wall above the drainage grade and flow depth (or grading away from the opening, or a berm) ' +
         'where an opening is near the flow path.',
       done: 'Foundation and final lot inspections confirm the elevations and well rims; the swale is not filled or regraded.',
-      ongoing: 'Owners do not regrade swales or remove well curbs or covers (HOA covenant or city ordinance).',
+      ongoing: 'Owners do not regrade swales or remove well curbs (HOA covenant or city ordinance).',
       link: '<a href="../../planning/principles/safety/#openings-next-to-flow-paths" target="_top">Openings next to flow paths</a>' });
     return rows;
   };

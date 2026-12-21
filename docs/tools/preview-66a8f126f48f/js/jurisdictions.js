@@ -180,11 +180,11 @@ TR55.Jurisdictions.evaluate = function (key, inp, out) {
       [null, 'Show the overflow route on the plan']]);
     rows.push(['Topsoil (159.08(1), (7))', 'Preserve existing topsoil and reapply it uncompacted; soil management plan with the concept plan',
       'Not shown', r.sqrAc > 0 ? f(r.sqrAc, 2) + ' ac of soil quality restoration' : 'Not shown',
-      r.sqrAc > 0 ? [true, 'Shown in this design'] : [null, 'Add soil quality restoration in step 3']]);
+      r.sqrAc > 0 ? [true, 'Met by this design'] : [null, 'Add soil quality restoration in step 3']]);
     rows.push(['Stream buffers (159.08(8))', J.bufferFt.residential + ' ft from top of bank (residential), ' + J.bufferFt.other +
       ' ft (commercial, industrial, mid and high density residential), where the site borders a channel or water',
       'Not shown', r.bufferAc > 0 ? f(r.bufferAc, 2) + ' ac of stream buffer kept' : 'Not shown',
-      r.bufferAc > 0 ? [true, 'Shown; check the width'] : [null, 'Check whether the site needs one']]);
+      r.bufferAc > 0 ? [true, 'Met by this design if the width matches'] : [null, 'Check whether the site needs one']]);
     return rows;
   };
 

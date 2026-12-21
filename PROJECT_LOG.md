@@ -143,6 +143,7 @@ Updated at the end of every session.
   notes, Advanced tab chart and text, ledger line). Methods and calculator pages: rule text commented out. The Rev
   itself still shows as a requirement. The USC manual page keeps the rule.
 - Step 5 practice table: column lines, shaded header, cells aligned to the top (lead asked for clearer header-to-input links).
+- City requirements table: "Shown in this design" now reads "Met by this design" (topsoil); stream buffer: "Met by this design if the width matches".
 - Overflow routes checklist row (lead): no fill or structures; fences only with an agreement or the city's approval.
 - Openings next to flow paths: well covers removed as an option (lead: do not encourage them), in the calculator checklist and on the Safety page.
 - "Conventional" renamed (lead): "Required before site design" for required amounts; "Before site design" for result columns and bars. Methods, calculator and example pages updated. The Advanced tab's generic scenario names ("Scenario 1: Conventional Post-Development") and the site design overview page are unchanged.
